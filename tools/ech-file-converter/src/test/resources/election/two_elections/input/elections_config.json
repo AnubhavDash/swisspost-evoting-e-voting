@@ -1,0 +1,2443 @@
+{
+	"resourceType": "configuration",
+	"tenant": {
+		"tenantId": "100",
+		"tenantDefaultName": "Swiss Post"
+	},
+	"electionEvents": [{
+		"id": "f2795c9c1812402783ccd08d2050f221",
+		"defaultTitle": "Elections cantonales (2e tour)",
+		"defaultDescription": "Elections cantonales (2e tour)",
+		"alias": "josevi_duplicated_writeIns",
+		"dateFrom": "19/12/2017 23:00",
+		"dateTo": "31/12/2018 22:59",
+		"gracePeriod": "900",
+		"administrationAuthority": {
+			"id": "df5d5110480a4a848128c056e63b9e9f"
+		},
+		"status": "LOCKED"
+	}],
+	"settings": [{
+		"electionEvent": {
+			"id": "f2795c9c1812402783ccd08d2050f221"
+		},
+		"encryptionParameters": {
+			"p": "16370518994319586760319791526293535327576438646782139419846004180837103527129035954742043590609421369665944746587885814920851694546456891767644945459124422553763416586515339978014154452159687109161090635367600349264934924141746082060353483306855352192358732451955232000593777554431798981574529854314651092086488426390776811367125009551346089319315111509277347117467107914073639456805159094562593954195960531136052208019343392906816001017488051366518122404819967204601427304267380238263913892658950281593755894747339126531018026798982785331079065126375455293409065540731646939808640273393855256230820509217411510058759",
+			"q": "8185259497159793380159895763146767663788219323391069709923002090418551763564517977371021795304710684832972373293942907460425847273228445883822472729562211276881708293257669989007077226079843554580545317683800174632467462070873041030176741653427676096179366225977616000296888777215899490787264927157325546043244213195388405683562504775673044659657555754638673558733553957036819728402579547281296977097980265568026104009671696453408000508744025683259061202409983602300713652133690119131956946329475140796877947373669563265509013399491392665539532563187727646704532770365823469904320136696927628115410254608705755029379",
+			"g": "2"
+		},
+		"certificatesValidityPeriod": 1,
+		"challengeLength": 16,
+		"challengeResponseExpirationTime": 2000,
+		"authTokenExpirationTime": 3600,
+		"numberVotesPerVotingCard": 1,
+		"numberVotesPerAuthToken": 1,
+		"maximumNumberOfAttempts": 5,
+		"writeInAlphabet": "IyAnKCksLS4vMDEyMzQ1Njc4OUFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXrCoMKixaDFocW9xb7FksWTxbjDgMOBw4LDg8OEw4XDhsOHw4jDicOKw4vDjMONw47Dj8OQw5HDksOTw5TDlcOWw5jDmcOaw5vDnMOdw57Dn8Ogw6HDosOjw6TDpcOmw6fDqMOpw6rDq8Osw63DrsOvw7DDscOyw7PDtMO1w7bDuMO5w7rDu8O8w73DvsO/"
+	}],
+	"ballots": [
+	{
+		"id": "49b71d7717bd4d9eb261c51cfe885a40",
+		"defaultTitle": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+		"defaultDescription": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+		"alias": "ballot_1",
+		"electionEvent": {
+			"id": "f2795c9c1812402783ccd08d2050f221"
+		},
+		"contests": [{
+			"id": "3b95f7ab8210433489107dc18573232d",
+			"defaultTitle": "Election du Conseil d'Etat (2ème tour)",
+			"alias": "majorz_wahl",
+			"defaultDescription": "Election du Conseil d'Etat (2ème tour)",
+			"electionEvent": {
+				"id": "f2795c9c1812402783ccd08d2050f221"
+			},
+			"template": "listsAndCandidates",
+			"fullBlank": "true",
+			"options": [{
+				"id": "963958facce04a6b93cdbe6c37a56288",
+				"representation": "143257",
+				"attribute": "a0357f93087e422d96e8a17f940007a6"
+			},
+			{
+				"id": "3e0b0e42a4d141b4b65a2eafac287407",
+				"representation": "14327",
+				"attribute": "5f6df3cc0625478fbab890b28c9e4714"
+			},
+			{
+				"id": "9461b0aa704448598e04d0f9f07403ef",
+				"representation": "143387",
+				"attribute": "b03639b750f34dd2bf226940e8a36c61"
+			},
+			{
+				"id": "fd0b4ec317a049f0bbcc897f67dabb44",
+				"representation": "143159",
+				"attribute": "c02e6d49f4e847b99c49ba1bc667d879"
+			},
+			{
+				"id": "b9540d3ef16846e980edc24fa09747da",
+				"representation": "143413",
+				"attribute": "8421b9e04423492c8dfb6ac8dcdc66e2"
+			},
+			{
+				"id": "2fece30d87314d1a84b108c39f06f17d",
+				"representation": "143177",
+				"attribute": "d72fe0fb43a5441194385b6c7803e5d5"
+			},
+			{
+				"id": "935370a6f6794584be388aabd45c9e0c",
+				"representation": "143419",
+				"attribute": "397704a9a34f451ca43ce212e97b5316"
+			},
+			{
+				"id": "b0c66cc506ca4b91b07df1427cd46de9",
+				"representation": "14303",
+				"attribute": "57f7235528ae4f4eba5810799a9dc80f"
+			},
+			{
+				"id": "fe2ed40741734c3b9d2ac1ee50ac40ec",
+				"representation": "143063",
+				"attribute": "25a5bcfc0fb1473dbf17ebd7f8161f61"
+			},
+			{
+				"id": "e5979367fe414570a0750e9c69b85e0f",
+				"representation": "143093",
+				"attribute": "d1ab3a7a3f6c445cad0f5ff6e65aaf8c"
+			},
+			{
+				"id": "ca6bdf88d8254ec595316598154c875c",
+				"representation": "143137",
+				"attribute": "16c3ad7ca3bf483cad4a506ce1bc41f3"
+			},
+			{
+				"id": "5a8f9c00684a411baf170ee2e2cc7e1d",
+				"representation": "143141",
+				"attribute": "425fa1ddda2f44d198c967a5cd72250a"
+			},
+			{
+				"id": "69f0a171706044029d9264f3618af3f2",
+				"representation": "14321",
+				"attribute": "894461f4beb34fceaf672b8f1b57a4e6"
+			},
+			{
+				"id": "77e805510e5d4f84a15d74885945b046",
+				"representation": "143249",
+				"attribute": "6c19294e46b240da87dae6ffe7a7a5f3"
+			},
+			{
+				"id": "d72c241e4bff466bb28c7cd052a8335c",
+				"representation": "143263",
+				"attribute": "441bfd0b42064bf68adc1500a32f02b3"
+			},
+			{
+				"id": "3713c8373b8d4dbfaaa8f5a51049a3fd",
+				"representation": "143401",
+				"attribute": "d9b202cd2be6445fb715b16f3e7b6f10"
+			},
+			{
+				"id": "ef5bf005bfd94c75b2b92bd07719d0e7",
+				"representation": "143467",
+				"attribute": "d1ab3a7a3f6c445cad0f5ff6e65aaf8c"
+			},
+			{
+				"id": "ef20e336f54a4ea7919cfafa89539011",
+				"representation": "143483",
+				"attribute": "c4352fb7f465423cbdce3e6dfd0cb12c"
+			},
+			{
+				"id": "e896c7dc06c745ea959897e1ac64c7b5",
+				"representation": "143501",
+				"attribute": "441bfd0b42064bf68adc1500a32f02b3"
+			},
+			{
+				"id": "fef452f722214b49b80a96e01f08661e",
+				"representation": "143503",
+				"attribute": "cba6a531f3a4499fa331eeb5fc6a618f"
+			}],
+			"attributes": [{
+				"id": "8fab3ad7f6324628a95103f3191a525e",
+				"alias": "candidates",
+				"correctness": "true",
+				"related": []
+			},
+			{
+				"id": "1e09e3f1f67443728ba55540be009aac",
+				"alias": "lists",
+				"correctness": "true",
+				"related": []
+			},
+			{
+				"id": "c02e6d49f4e847b99c49ba1bc667d879",
+				"alias": "BLANK_6b0e304f537a45deb67e2c55dcea4dd2",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "da7a88cf24874fe3b8c0a8a169b717fc",
+				"alias": "WRITE_IN_6b0e304f537a45deb67e2c55dcea4dd2",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "441bfd0b42064bf68adc1500a32f02b3",
+				"alias": "BLANK_e6bfbc669cfe42b380512c955c02ceef",
+				"correctness": "false",
+				"related": ["8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "d1ab3a7a3f6c445cad0f5ff6e65aaf8c",
+				"alias": "WRITE_IN_e6bfbc669cfe42b380512c955c02ceef",
+				"correctness": "false",
+				"related": ["8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "b03639b750f34dd2bf226940e8a36c61",
+				"alias": "16123755-A5A8-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "a0357f93087e422d96e8a17f940007a6",
+				"alias": "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "8421b9e04423492c8dfb6ac8dcdc66e2",
+				"alias": "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "397704a9a34f451ca43ce212e97b5316",
+				"alias": "1430301D-A5B3-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "d72fe0fb43a5441194385b6c7803e5d5",
+				"alias": "71275251-A5B3-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "5f6df3cc0625478fbab890b28c9e4714",
+				"alias": "00A49147-A5B4-11E6-ACC2-00155D28151E",
+				"correctness": "false",
+				"related": ["1e09e3f1f67443728ba55540be009aac"]
+			},
+			{
+				"id": "894461f4beb34fceaf672b8f1b57a4e6",
+				"alias": "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+				"correctness": "false",
+				"related": ["8fab3ad7f6324628a95103f3191a525e",
+				"b03639b750f34dd2bf226940e8a36c61"]
+			},
+			{
+				"id": "6c19294e46b240da87dae6ffe7a7a5f3",
+				"alias": "3c150624-8567-36e6-9429-409c7d8d1a13",
+				"correctness": "false",
+				"related": ["a0357f93087e422d96e8a17f940007a6",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "57f7235528ae4f4eba5810799a9dc80f",
+				"alias": "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+				"correctness": "false",
+				"related": ["a0357f93087e422d96e8a17f940007a6",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "c4352fb7f465423cbdce3e6dfd0cb12c",
+				"alias": "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+				"correctness": "false",
+				"related": ["8421b9e04423492c8dfb6ac8dcdc66e2",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "425fa1ddda2f44d198c967a5cd72250a",
+				"alias": "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+				"correctness": "false",
+				"related": ["397704a9a34f451ca43ce212e97b5316",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "cba6a531f3a4499fa331eeb5fc6a618f",
+				"alias": "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+				"correctness": "false",
+				"related": ["397704a9a34f451ca43ce212e97b5316",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "16c3ad7ca3bf483cad4a506ce1bc41f3",
+				"alias": "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+				"correctness": "false",
+				"related": ["8fab3ad7f6324628a95103f3191a525e",
+				"d72fe0fb43a5441194385b6c7803e5d5"]
+			},
+			{
+				"id": "25a5bcfc0fb1473dbf17ebd7f8161f61",
+				"alias": "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+				"correctness": "false",
+				"related": ["5f6df3cc0625478fbab890b28c9e4714",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			},
+			{
+				"id": "d9b202cd2be6445fb715b16f3e7b6f10",
+				"alias": "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+				"correctness": "false",
+				"related": ["5f6df3cc0625478fbab890b28c9e4714",
+				"8fab3ad7f6324628a95103f3191a525e"]
+			}],
+			"questions": [{
+				"id": "6b0e304f537a45deb67e2c55dcea4dd2",
+				"max": "1",
+				"min": "0",
+				"accumulation": "1",
+				"writeIn": "false",
+				"blankAttribute": "c02e6d49f4e847b99c49ba1bc667d879",
+				"writeInAttribute": "da7a88cf24874fe3b8c0a8a169b717fc",
+				"attribute": "1e09e3f1f67443728ba55540be009aac",
+				"fusions": []
+			},
+			{
+				"id": "e6bfbc669cfe42b380512c955c02ceef",
+				"max": "2",
+				"min": "0",
+				"accumulation": "1",
+				"writeIn": "true",
+				"blankAttribute": "441bfd0b42064bf68adc1500a32f02b3",
+				"writeInAttribute": "d1ab3a7a3f6c445cad0f5ff6e65aaf8c",
+				"attribute": "8fab3ad7f6324628a95103f3191a525e",
+				"fusions": [["8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+				"8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+				"ff6822d2-8d46-3ac3-871e-ae2048a7807f"],
+				["3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+				"a76e0f7f-716d-3804-9b42-3fa303eb3033"],
+				["e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+				"3c150624-8567-36e6-9429-409c7d8d1a13",
+				"e80ae267-637b-3a90-ac8f-99a2b0fbd59f"]]
+			}]
+		},
+		{
+			"id": "9f17b015af724ca58242fd9fadd96e7d",
+			"defaultTitle": "Démo Election du Conseil cantonal",
+			"alias": "Eidgenoessische_Wahlen",
+			"defaultDescription": "Démo Election du Conseil cantonal",
+			"electionEvent": {
+				"id": "f2795c9c1812402783ccd08d2050f221"
+			},
+			"template": "listsAndCandidates",
+			"fullBlank": "true",
+			"options": [{
+				"id": "1f215cd9521f4aa3a971852393fb0830",
+				"representation": "144161",
+				"attribute": "4bdf902fd73140bba8f7b50b0e6c40cc"
+			},
+			{
+				"id": "87c5c3f6a3cb4dffbde6fe609694cb35",
+				"representation": "144341",
+				"attribute": "e010c5f3b855485f84bda7b6795ec668"
+			},
+			{
+				"id": "abc8d21f44fc444ba1f80728a4ee5f10",
+				"representation": "144223",
+				"attribute": "5871560958ea40638e6385268fa0038c"
+			},
+			{
+				"id": "fb7c63486c344420b3d571b1c1020dbf",
+				"representation": "14437",
+				"attribute": "748957e54e83411ab25070c2ccd2ed30"
+			},
+			{
+				"id": "018f6a6017ff4bb2a550c1ca72f72f84",
+				"representation": "144709",
+				"attribute": "cdfc21ce4f8144e49ef62dee6f60a9d4"
+			},
+			{
+				"id": "f652ea89eab845df9df5ba5cb9d568a2",
+				"representation": "143629",
+				"attribute": "8ca424216cf24f9eac7ab86e6a884c00"
+			},
+			{
+				"id": "a7344a70ce30410db8cfa803cded404c",
+				"representation": "143509",
+				"attribute": "857e7492db924c1db6e2f8072d0bc686"
+			},
+			{
+				"id": "ec6e29eb07a24c4fb452c5ec2aeaea94",
+				"representation": "143513",
+				"attribute": "fdd545ee5068489b915543f71bf8fd73"
+			},
+			{
+				"id": "fe2d72a232d949659e3914a273ef85b6",
+				"representation": "143519",
+				"attribute": "69903e2206ff4c1b98f38e9d023d772f"
+			},
+			{
+				"id": "ce1b67590df44ce28c4605424734a1c2",
+				"representation": "143527",
+				"attribute": "9a9436c8063542b3aae772a63cc61f19"
+			},
+			{
+				"id": "b836cb0c8dcc45e39a50cc5c6dbe7d3d",
+				"representation": "143537",
+				"attribute": "8047e542c73c40eca8f96e3b4c0b06e4"
+			},
+			{
+				"id": "24bba5c820ce4353845b441cc2cc60c8",
+				"representation": "143593",
+				"attribute": "e79050198eb74e19ac418e24b9e1cfda"
+			},
+			{
+				"id": "480e43265a994de59a8e4533076b0bcf",
+				"representation": "143617",
+				"attribute": "8047e542c73c40eca8f96e3b4c0b06e4"
+			},
+			{
+				"id": "ad5cef56ff0b4d95bd37cb86cb81a127",
+				"representation": "143651",
+				"attribute": "222998dd36f0445a910179431f94a5a8"
+			},
+			{
+				"id": "de9b6d6fcade4e22b5789c242be113b9",
+				"representation": "143669",
+				"attribute": "ad36da35039045d6bba915304709095e"
+			},
+			{
+				"id": "3c2fa02c3fb74210a71e54e3febb8d0c",
+				"representation": "143677",
+				"attribute": "db2ff3015dd049a09075a06371813df6"
+			},
+			{
+				"id": "b88675c795dd4f62a1fe384f5d27e2b1",
+				"representation": "143699",
+				"attribute": "00fb9aeebb3a45f2a6f53e63881f156c"
+			},
+			{
+				"id": "28a5dfe39ef6403b80055ca7514c26e0",
+				"representation": "143711",
+				"attribute": "2bb51d3eb93c44dcbd00a6fc2a74b1eb"
+			},
+			{
+				"id": "3acb14fbb04e4742be962ac47f8471cc",
+				"representation": "143719",
+				"attribute": "fdd545ee5068489b915543f71bf8fd73"
+			},
+			{
+				"id": "3b388c578adc42ad84c86d87e45fb934",
+				"representation": "143729",
+				"attribute": "00fb9aeebb3a45f2a6f53e63881f156c"
+			},
+			{
+				"id": "0f515b207af74ea5acacfc0fa223d7a9",
+				"representation": "143743",
+				"attribute": "f8367a089740485bb0f747c663b89ad2"
+			},
+			{
+				"id": "1aeb02e7dcbf4c01bc5a1f371214a357",
+				"representation": "143791",
+				"attribute": "857e7492db924c1db6e2f8072d0bc686"
+			},
+			{
+				"id": "e98df3fa3fa04888b342d43718bba327",
+				"representation": "143797",
+				"attribute": "7fc0971144134181ace9fe8201e66603"
+			},
+			{
+				"id": "e46f05c997d148cfba8460ced639c2de",
+				"representation": "143807",
+				"attribute": "8adc062e7cc54c58ba3a8fd9032921dc"
+			},
+			{
+				"id": "b08d1a273d43491ebe9bad8c01a08330",
+				"representation": "143813",
+				"attribute": "ad36da35039045d6bba915304709095e"
+			},
+			{
+				"id": "ccdafa7e2fc24afe9b68ba7f1418a92f",
+				"representation": "143821",
+				"attribute": "e4bf5e798b8943d299f82ffd322e37bb"
+			},
+			{
+				"id": "b2b73fc8713c4d70bd071f7cec5edf3d",
+				"representation": "143827",
+				"attribute": "300144e701fd40b7a6c534a5c3bc7664"
+			},
+			{
+				"id": "a90c1305b0494bac925670a1e20754ae",
+				"representation": "143831",
+				"attribute": "e79050198eb74e19ac418e24b9e1cfda"
+			},
+			{
+				"id": "1c89048a2a4249f2bd6950c19e984d67",
+				"representation": "14387",
+				"attribute": "69903e2206ff4c1b98f38e9d023d772f"
+			},
+			{
+				"id": "c23b78b1b6ce4129b92cf887f85036b8",
+				"representation": "14389",
+				"attribute": "3a06d664d6d34d3ba7287d5eae6766c1"
+			},
+			{
+				"id": "8e0106f0a8a34ca4a8dab3919e96307b",
+				"representation": "143947",
+				"attribute": "3a06d664d6d34d3ba7287d5eae6766c1"
+			},
+			{
+				"id": "4769b775db814d709a6128713b63e1fe",
+				"representation": "143953",
+				"attribute": "1c109a73c38343f78125b95c229aa053"
+			},
+			{
+				"id": "ed88c012bb4740e78ddc0a445867d8b7",
+				"representation": "143971",
+				"attribute": "e79050198eb74e19ac418e24b9e1cfda"
+			},
+			{
+				"id": "c528e86fd9f641c79484f9cd88208b9d",
+				"representation": "143981",
+				"attribute": "857e7492db924c1db6e2f8072d0bc686"
+			},
+			{
+				"id": "24f8491ab5c740c18fe6759560842f6d",
+				"representation": "143999",
+				"attribute": "300144e701fd40b7a6c534a5c3bc7664"
+			},
+			{
+				"id": "2501f89c2ee64c49a9e7c51df74d048a",
+				"representation": "14401",
+				"attribute": "ef68830481194639bc76174e31251495"
+			},
+			{
+				"id": "2e44b0b04c2a492eadd5c395f214671c",
+				"representation": "144013",
+				"attribute": "ef68830481194639bc76174e31251495"
+			},
+			{
+				"id": "85e5b098b28a4759b81aa4511c122ac1",
+				"representation": "144031",
+				"attribute": "db2ff3015dd049a09075a06371813df6"
+			},
+			{
+				"id": "0f1ac7eb085648c0aebb8355fcdb5f89",
+				"representation": "144037",
+				"attribute": "2bb51d3eb93c44dcbd00a6fc2a74b1eb"
+			},
+			{
+				"id": "1cd94cc7d28f4029b2fec3f503560f48",
+				"representation": "144071",
+				"attribute": "1c109a73c38343f78125b95c229aa053"
+			},
+			{
+				"id": "2f864c565b454a0a95cdc7d28e3f5b25",
+				"representation": "14411",
+				"attribute": "8047e542c73c40eca8f96e3b4c0b06e4"
+			},
+			{
+				"id": "f558d8cbb5b140818da05236cd4c0c75",
+				"representation": "144139",
+				"attribute": "9a9436c8063542b3aae772a63cc61f19"
+			},
+			{
+				"id": "ea0416baf39f40ae8641882bdbbf3317",
+				"representation": "144173",
+				"attribute": "f8367a089740485bb0f747c663b89ad2"
+			},
+			{
+				"id": "70129c8c154941e6ad4131a59509a0d1",
+				"representation": "14423",
+				"attribute": "37794686d90e4379b9a7c0d055ec7394"
+			},
+			{
+				"id": "4a3e07e8bef74711ad28d3914f4052a3",
+				"representation": "144241",
+				"attribute": "69903e2206ff4c1b98f38e9d023d772f"
+			},
+			{
+				"id": "7af284e763cf42f08aa406d604a93f54",
+				"representation": "144247",
+				"attribute": "ef68830481194639bc76174e31251495"
+			},
+			{
+				"id": "0c8b84f098ce4973bf8deab27edc6746",
+				"representation": "144259",
+				"attribute": "fdd545ee5068489b915543f71bf8fd73"
+			},
+			{
+				"id": "b1fdc04c82d34c5eb4c4f7c73b306480",
+				"representation": "144289",
+				"attribute": "2bb51d3eb93c44dcbd00a6fc2a74b1eb"
+			},
+			{
+				"id": "2c8f2d2df0e44424b5de48e4d0df59f9",
+				"representation": "144307",
+				"attribute": "e4bf5e798b8943d299f82ffd322e37bb"
+			},
+			{
+				"id": "c4da5cf0955044c7a6181ddab6968991",
+				"representation": "14431",
+				"attribute": "ad36da35039045d6bba915304709095e"
+			},
+			{
+				"id": "2759d555d6b549909d19fa885dff40b5",
+				"representation": "144349",
+				"attribute": "7fc0971144134181ace9fe8201e66603"
+			},
+			{
+				"id": "3bf30ca0242f4d549d69875e494acf49",
+				"representation": "144383",
+				"attribute": "1c109a73c38343f78125b95c229aa053"
+			},
+			{
+				"id": "d77ad912c47d4109882d58a93d4baa30",
+				"representation": "144407",
+				"attribute": "ad36da35039045d6bba915304709095e"
+			},
+			{
+				"id": "eaabe80cf830495880238c4724aca611",
+				"representation": "144409",
+				"attribute": "8adc062e7cc54c58ba3a8fd9032921dc"
+			},
+			{
+				"id": "e7d0b6c598554daf90d0cfdb260d1ea6",
+				"representation": "144479",
+				"attribute": "3a06d664d6d34d3ba7287d5eae6766c1"
+			},
+			{
+				"id": "35181a4842bb4dbe8fa04847f4ee5748",
+				"representation": "14449",
+				"attribute": "9a9436c8063542b3aae772a63cc61f19"
+			},
+			{
+				"id": "a404b324552143a99787203382ca0dac",
+				"representation": "144497",
+				"attribute": "7fc0971144134181ace9fe8201e66603"
+			},
+			{
+				"id": "c8f80b55bc864180a9efd8b9cb51a149",
+				"representation": "144539",
+				"attribute": "222998dd36f0445a910179431f94a5a8"
+			},
+			{
+				"id": "31e0d56a309441e3ab9c1d0187350bfc",
+				"representation": "144541",
+				"attribute": "300144e701fd40b7a6c534a5c3bc7664"
+			},
+			{
+				"id": "a405ea17d1a24964b18e6d3edf9004fa",
+				"representation": "144563",
+				"attribute": "f8367a089740485bb0f747c663b89ad2"
+			},
+			{
+				"id": "af6bf0733f3c4e7ca4de28894f2a611f",
+				"representation": "144583",
+				"attribute": "ad36da35039045d6bba915304709095e"
+			},
+			{
+				"id": "b7d694c3672f4135949f5b727c1a67d2",
+				"representation": "144589",
+				"attribute": "00fb9aeebb3a45f2a6f53e63881f156c"
+			},
+			{
+				"id": "2cce34b857ad4df39fdd9bdc096d9d4b",
+				"representation": "144671",
+				"attribute": "222998dd36f0445a910179431f94a5a8"
+			},
+			{
+				"id": "681f3926ec7a4809b0c3c21a854f7346",
+				"representation": "144701",
+				"attribute": "db2ff3015dd049a09075a06371813df6"
+			},
+			{
+				"id": "4a6f5a7129e44035859d52b7883cb4b1",
+				"representation": "144719",
+				"attribute": "8adc062e7cc54c58ba3a8fd9032921dc"
+			},
+			{
+				"id": "57d1f110eb314578b6b02009cd992f03",
+				"representation": "144731",
+				"attribute": "37794686d90e4379b9a7c0d055ec7394"
+			},
+			{
+				"id": "b3bb80debd7246b6b64fe7f8076ab66d",
+				"representation": "144751",
+				"attribute": "37794686d90e4379b9a7c0d055ec7394"
+			},
+			{
+				"id": "049c85bbd24c4c919a0cf0c195448402",
+				"representation": "144763",
+				"attribute": "e4bf5e798b8943d299f82ffd322e37bb"
+			}],
+			"attributes": [{
+				"id": "524c38d1c7b04f02825b8e0076549073",
+				"alias": "WRITE_IN_ee5bb06bd76d4de397dad598d1c7e8c0",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "a7bef6ea22194f0786e064a965524580",
+				"alias": "candidates",
+				"correctness": "true",
+				"related": []
+			},
+			{
+				"id": "e010c5f3b855485f84bda7b6795ec668",
+				"alias": "BLANK_ee5bb06bd76d4de397dad598d1c7e8c0",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "6a58c52b42cd4ef1b01a37e4b9fbc88c",
+				"alias": "lists",
+				"correctness": "true",
+				"related": []
+			},
+			{
+				"id": "ad36da35039045d6bba915304709095e",
+				"alias": "BLANK_2465c740c7474b3799f4124dbf3e55e9",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "cb7da1fe69f040b5ac409004bb8452d0",
+				"alias": "WRITE_IN_2465c740c7474b3799f4124dbf3e55e9",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "748957e54e83411ab25070c2ccd2ed30",
+				"alias": "L1",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "8ca424216cf24f9eac7ab86e6a884c00",
+				"alias": "L2",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "5871560958ea40638e6385268fa0038c",
+				"alias": "L3",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "cdfc21ce4f8144e49ef62dee6f60a9d4",
+				"alias": "L4",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "4bdf902fd73140bba8f7b50b0e6c40cc",
+				"alias": "L5",
+				"correctness": "false",
+				"related": ["6a58c52b42cd4ef1b01a37e4b9fbc88c"]
+			},
+			{
+				"id": "00fb9aeebb3a45f2a6f53e63881f156c",
+				"alias": "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+				"correctness": "false",
+				"related": ["748957e54e83411ab25070c2ccd2ed30",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "3a06d664d6d34d3ba7287d5eae6766c1",
+				"alias": "8463349b-681a-3840-883a-3c6b9d76b859",
+				"correctness": "false",
+				"related": ["748957e54e83411ab25070c2ccd2ed30",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "2bb51d3eb93c44dcbd00a6fc2a74b1eb",
+				"alias": "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+				"correctness": "false",
+				"related": ["748957e54e83411ab25070c2ccd2ed30",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "db2ff3015dd049a09075a06371813df6",
+				"alias": "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"8ca424216cf24f9eac7ab86e6a884c00"]
+			},
+			{
+				"id": "1c109a73c38343f78125b95c229aa053",
+				"alias": "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"8ca424216cf24f9eac7ab86e6a884c00"]
+			},
+			{
+				"id": "69903e2206ff4c1b98f38e9d023d772f",
+				"alias": "0cfb211b-0f83-3dae-8651-db6b1d600782",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"8ca424216cf24f9eac7ab86e6a884c00"]
+			},
+			{
+				"id": "300144e701fd40b7a6c534a5c3bc7664",
+				"alias": "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+				"correctness": "false",
+				"related": ["5871560958ea40638e6385268fa0038c",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "857e7492db924c1db6e2f8072d0bc686",
+				"alias": "8e7f887a-b478-309c-87be-9ca34330bcdf",
+				"correctness": "false",
+				"related": ["5871560958ea40638e6385268fa0038c",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "9a9436c8063542b3aae772a63cc61f19",
+				"alias": "d200acdc-84fb-32bf-8cef-fb7131505619",
+				"correctness": "false",
+				"related": ["5871560958ea40638e6385268fa0038c",
+				"a7bef6ea22194f0786e064a965524580"]
+			},
+			{
+				"id": "f8367a089740485bb0f747c663b89ad2",
+				"alias": "cf878505-fa4a-359b-9030-582d7c43c98e",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"cdfc21ce4f8144e49ef62dee6f60a9d4"]
+			},
+			{
+				"id": "222998dd36f0445a910179431f94a5a8",
+				"alias": "0e83280f-68c6-3961-89b7-19dc889fba53",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"cdfc21ce4f8144e49ef62dee6f60a9d4"]
+			},
+			{
+				"id": "37794686d90e4379b9a7c0d055ec7394",
+				"alias": "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"cdfc21ce4f8144e49ef62dee6f60a9d4"]
+			},
+			{
+				"id": "e79050198eb74e19ac418e24b9e1cfda",
+				"alias": "a7792448-091c-34dd-9dce-1a194a706f82",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"cdfc21ce4f8144e49ef62dee6f60a9d4"]
+			},
+			{
+				"id": "e4bf5e798b8943d299f82ffd322e37bb",
+				"alias": "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"cdfc21ce4f8144e49ef62dee6f60a9d4"]
+			},
+			{
+				"id": "7fc0971144134181ace9fe8201e66603",
+				"alias": "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"4bdf902fd73140bba8f7b50b0e6c40cc"]
+			},
+			{
+				"id": "fdd545ee5068489b915543f71bf8fd73",
+				"alias": "78044b2a-1a5c-387d-9a06-78687bc962e7",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"4bdf902fd73140bba8f7b50b0e6c40cc"]
+			},
+			{
+				"id": "8adc062e7cc54c58ba3a8fd9032921dc",
+				"alias": "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"4bdf902fd73140bba8f7b50b0e6c40cc"]
+			},
+			{
+				"id": "8047e542c73c40eca8f96e3b4c0b06e4",
+				"alias": "6d82cd23-63af-3690-836c-86191d0f9d2a",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"4bdf902fd73140bba8f7b50b0e6c40cc"]
+			},
+			{
+				"id": "ef68830481194639bc76174e31251495",
+				"alias": "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+				"correctness": "false",
+				"related": ["a7bef6ea22194f0786e064a965524580",
+				"4bdf902fd73140bba8f7b50b0e6c40cc"]
+			}],
+			"questions": [{
+				"id": "ee5bb06bd76d4de397dad598d1c7e8c0",
+				"max": "1",
+				"min": "0",
+				"accumulation": "1",
+				"writeIn": "false",
+				"blankAttribute": "e010c5f3b855485f84bda7b6795ec668",
+				"writeInAttribute": "524c38d1c7b04f02825b8e0076549073",
+				"attribute": "6a58c52b42cd4ef1b01a37e4b9fbc88c",
+				"fusions": []
+			},
+			{
+				"id": "2465c740c7474b3799f4124dbf3e55e9",
+				"max": "5",
+				"min": "0",
+				"accumulation": "3",
+				"writeIn": "false",
+				"blankAttribute": "ad36da35039045d6bba915304709095e",
+				"writeInAttribute": "cb7da1fe69f040b5ac409004bb8452d0",
+				"attribute": "a7bef6ea22194f0786e064a965524580",
+				"fusions": []
+			}]
+		}],
+		"status": "LOCKED"
+	}],
+	"ballotBoxes": [
+	{
+		"id": "fe49007f29174bfa8f750e242814d36a",
+		"defaultTitle": "Wünnewil-Flamatt",
+		"defaultDescription": "Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+		"alias": "FR-BZ-1006|FR-MU-2309",
+		"dateFrom": "19/12/2017 23:00",
+		"dateTo": "31/12/2018 22:59",
+		"electionEvent": {
+			"id": "f2795c9c1812402783ccd08d2050f221"
+		},
+		"ballot": {
+			"id": "49b71d7717bd4d9eb261c51cfe885a40"
+		},
+		"electoralAuthority": {
+			"id": "fb310aa96b8e4bd89671f0c0a611a0ac"
+		},
+		"test": "true",
+		"status": "LOCKED",
+		"gracePeriod": "900"
+	}],
+	"votingCardSets": [
+	{
+		"id": "813571e236fb4d6090dc8fe4c32a55d9",
+		"defaultTitle": "vcs_Wünnewil-Flamatt",
+		"defaultDescription": "vcs_Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+		"alias": "vcs_FR-BZ-1006|FR-MU-2309",
+		"numberOfVotingCardsToGenerate": 100,
+		"electionEvent": {
+			"id": "f2795c9c1812402783ccd08d2050f221"
+		},
+		"ballotBox": {
+			"id": "fe49007f29174bfa8f750e242814d36a"
+		},
+		"status": "LOCKED"
+	}],
+	"electoralAuthorities": [
+	{
+		"id": "fb310aa96b8e4bd89671f0c0a611a0ac",
+		"defaultTitle": "ea1",
+		"defaultDescription": "ea1",
+		"alias": "ea1",
+		"minimumThreshold": "1",
+		"electionEvent": {
+			"id": "f2795c9c1812402783ccd08d2050f221"
+		},
+		"electoralBoard": ["Member 1",
+		"Member 2"],
+		"status": "LOCKED"
+	}],
+	"administrationAuthorities": [
+	{
+		"id": "df5d5110480a4a848128c056e63b9e9f",
+		"defaultTitle": "AB_josevi_duplicated_writeIns",
+		"defaultDescription": "AB_josevi_duplicated_writeIns",
+		"alias": "AB_josevi_duplicated_writeIns",
+		"minimumThreshold": "1",
+		"administrationBoard": ["AB1",
+		"AB2"],
+		"status": "LOCKED"
+	}],
+	"translations": [
+	{
+		"ballot": {
+			"id": "49b71d7717bd4d9eb261c51cfe885a40"
+		},
+		"locale": "fr-CH",
+		"status": "LOCKED",
+		"texts": {
+			"894461f4beb34fceaf672b8f1b57a4e6": [{
+				"candidateType_attribute1": "01.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"a0357f93087e422d96e8a17f940007a6": [{
+				"listType_attribute1": "Parti socialiste fribourgeois (PS)"
+			},
+			{
+				"listType_attribute2": "PS"
+			}],
+			"5871560958ea40638e6385268fa0038c": [{
+				"listType_attribute1": "Liste 3: Musiciens/Musiciennes"
+			},
+			{
+				"listType_attribute2": "L3"
+			},
+			{
+				"listType_apparentment": "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"8047e542c73c40eca8f96e3b4c0b06e4": [{
+				"candidateType_attribute1": "05.04 Germain Sophie"
+			},
+			{
+				"candidateType_attribute2": "1776-04-01"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"00fb9aeebb3a45f2a6f53e63881f156c": [{
+				"candidateType_attribute1": "01.01 Chopin Fréderic"
+			},
+			{
+				"candidateType_attribute2": "1810-03-01"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"57f7235528ae4f4eba5810799a9dc80f": [{
+				"candidateType_attribute1": "02.02 Steiert Jean-François"
+			},
+			{
+				"candidateType_attribute2": "1961-02-07+01:00"
+			}],
+			"9f17b015af724ca58242fd9fadd96e7d": {
+				"title": "Démo Election du Conseil cantonal",
+				"description": "Démo Election du Conseil cantonal",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"candidateType_initialAccumulation": "Cumul initial",
+					"listType_apparentment": "Apparentment",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short",
+					"listType_sousApparentment": "Sous-apparentement"
+				}
+			},
+			"c02e6d49f4e847b99c49ba1bc667d879": [{
+				"text": "Vide"
+			}],
+			"8adc062e7cc54c58ba3a8fd9032921dc": [{
+				"candidateType_attribute1": "05.03 Descartes René"
+			},
+			{
+				"candidateType_attribute2": "1596-03-31"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"fdd545ee5068489b915543f71bf8fd73": [{
+				"candidateType_attribute1": "05.02 Keppler Johannes"
+			},
+			{
+				"candidateType_attribute2": "1571-12-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"d72fe0fb43a5441194385b6c7803e5d5": [{
+				"listType_attribute1": "UDC - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "UDC"
+			}],
+			"397704a9a34f451ca43ce212e97b5316": [{
+				"listType_attribute1": "Centre Gauche-PCS"
+			},
+			{
+				"listType_attribute2": "PCS"
+			}],
+			"c4352fb7f465423cbdce3e6dfd0cb12c": [{
+				"candidateType_attribute1": "03.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"f8367a089740485bb0f747c663b89ad2": [{
+				"candidateType_attribute1": "04.01 Newton Isaac"
+			},
+			{
+				"candidateType_attribute2": "1643-01-04"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"222998dd36f0445a910179431f94a5a8": [{
+				"candidateType_attribute1": "04.02 Einstein Albert"
+			},
+			{
+				"candidateType_attribute2": "1879-03-14"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"cdfc21ce4f8144e49ef62dee6f60a9d4": [{
+				"listType_attribute1": "Liste 4: Scientifiques"
+			},
+			{
+				"listType_attribute2": "L4"
+			},
+			{
+				"listType_apparentment": "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Listes sous-apparentées Mathematiker, Wissenschafter"
+			}],
+			"2bb51d3eb93c44dcbd00a6fc2a74b1eb": [{
+				"candidateType_attribute1": "01.05 Liszt Franz"
+			},
+			{
+				"candidateType_attribute2": "1811-10-22"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3b95f7ab8210433489107dc18573232d": {
+				"title": "Election du Conseil d'Etat (2ème tour)",
+				"description": "Election du Conseil d'Etat (2ème tour)",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short"
+				}
+			},
+			"441bfd0b42064bf68adc1500a32f02b3": [{
+				"text": "Aucun nom sélectionné"
+			}],
+			"ad36da35039045d6bba915304709095e": [{
+				"text": "Aucun nom sélectionné"
+			}],
+			"ef68830481194639bc76174e31251495": [{
+				"candidateType_attribute1": "05.05 Kopernikus Nikolaus"
+			},
+			{
+				"candidateType_attribute2": "1543-02-19"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"300144e701fd40b7a6c534a5c3bc7664": [{
+				"candidateType_attribute1": "03.01 Jagger Mick"
+			},
+			{
+				"candidateType_attribute2": "1943-07-26"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"8421b9e04423492c8dfb6ac8dcdc66e2": [{
+				"listType_attribute1": "PLR - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "PLR"
+			}],
+			"16c3ad7ca3bf483cad4a506ce1bc41f3": [{
+				"candidateType_attribute1": "05.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"25a5bcfc0fb1473dbf17ebd7f8161f61": [{
+				"candidateType_attribute1": "07.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"49b71d7717bd4d9eb261c51cfe885a40": {
+				"title": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+				"description": "ballot_majorz_wahl_Eidgenoessische_Wahlen"
+			},
+			"db2ff3015dd049a09075a06371813df6": [{
+				"candidateType_attribute1": "02.01 King Stephen"
+			},
+			{
+				"candidateType_attribute2": "1947-09-21"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"4bdf902fd73140bba8f7b50b0e6c40cc": [{
+				"listType_attribute1": "Liste 5: Mathématiciens/Mathématiciennes"
+			},
+			{
+				"listType_attribute2": "L5"
+			},
+			{
+				"listType_apparentment": "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Listes sous-apparentées Mathematiker, Wissenschafter"
+			}],
+			"7fc0971144134181ace9fe8201e66603": [{
+				"candidateType_attribute1": "05.01 Galilei Galileo"
+			},
+			{
+				"candidateType_attribute2": "1564-02-15"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"1c109a73c38343f78125b95c229aa053": [{
+				"candidateType_attribute1": "02.04 Lee Harper"
+			},
+			{
+				"candidateType_attribute2": "1926-04-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"b03639b750f34dd2bf226940e8a36c61": [{
+				"listType_attribute1": "PDC - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "PDC"
+			}],
+			"69903e2206ff4c1b98f38e9d023d772f": [{
+				"candidateType_attribute1": "02.05 Orwell George"
+			},
+			{
+				"candidateType_attribute2": "1903-06-25"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"37794686d90e4379b9a7c0d055ec7394": [{
+				"candidateType_attribute1": "04.03 Curie Marie"
+			},
+			{
+				"candidateType_attribute2": "1867-11-07"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"8ca424216cf24f9eac7ab86e6a884c00": [{
+				"listType_attribute1": "Liste 2: Écrivains/Écrivaines"
+			},
+			{
+				"listType_attribute2": "L2"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"5f6df3cc0625478fbab890b28c9e4714": [{
+				"listType_attribute1": "Les Verts"
+			},
+			{
+				"listType_attribute2": "Verts"
+			}],
+			"748957e54e83411ab25070c2ccd2ed30": [{
+				"listType_attribute1": "Liste 1: Compositeurs/Compositrices"
+			},
+			{
+				"listType_attribute2": "L1"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"cba6a531f3a4499fa331eeb5fc6a618f": [{
+				"candidateType_attribute1": "04.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"857e7492db924c1db6e2f8072d0bc686": [{
+				"candidateType_attribute1": "03.04 Turner Tina"
+			},
+			{
+				"candidateType_attribute2": "1939-11-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3a06d664d6d34d3ba7287d5eae6766c1": [{
+				"candidateType_attribute1": "01.04 Strozzi Barbara"
+			},
+			{
+				"candidateType_attribute2": "1619-08-05"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"6c19294e46b240da87dae6ffe7a7a5f3": [{
+				"candidateType_attribute1": "02.01 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"425fa1ddda2f44d198c967a5cd72250a": [{
+				"candidateType_attribute1": "04.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"9a9436c8063542b3aae772a63cc61f19": [{
+				"candidateType_attribute1": "03.05 Wonder Stevie"
+			},
+			{
+				"candidateType_attribute2": "1950-05-13"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e79050198eb74e19ac418e24b9e1cfda": [{
+				"candidateType_attribute1": "04.04 Meitner Lise"
+			},
+			{
+				"candidateType_attribute2": "1968-10-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e4bf5e798b8943d299f82ffd322e37bb": [{
+				"candidateType_attribute1": "04.05 Hawking Stephen"
+			},
+			{
+				"candidateType_attribute2": "1942-01-08"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e010c5f3b855485f84bda7b6795ec668": [{
+				"text": "Blanc"
+			}],
+			"d9b202cd2be6445fb715b16f3e7b6f10": [{
+				"candidateType_attribute1": "07.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}]
+		}
+	},
+	{
+		"ballot": {
+			"id": "49b71d7717bd4d9eb261c51cfe885a40"
+		},
+		"locale": "de-CH",
+		"status": "LOCKED",
+		"texts": {
+			"894461f4beb34fceaf672b8f1b57a4e6": [{
+				"candidateType_attribute1": "01.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"a0357f93087e422d96e8a17f940007a6": [{
+				"listType_attribute1": "Sozialdemokratische Partei des Kantons Freiburg (SP)"
+			},
+			{
+				"listType_attribute2": "SP"
+			}],
+			"5871560958ea40638e6385268fa0038c": [{
+				"listType_attribute1": "Liste 3: Musiker/innen"
+			},
+			{
+				"listType_attribute2": "L3"
+			},
+			{
+				"listType_apparentment": "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"8047e542c73c40eca8f96e3b4c0b06e4": [{
+				"candidateType_attribute1": "05.04 Germain Sophie"
+			},
+			{
+				"candidateType_attribute2": "1776-04-01"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"00fb9aeebb3a45f2a6f53e63881f156c": [{
+				"candidateType_attribute1": "01.01 Chopin Fréderic"
+			},
+			{
+				"candidateType_attribute2": "1810-03-01"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"57f7235528ae4f4eba5810799a9dc80f": [{
+				"candidateType_attribute1": "02.02 Steiert Jean-François"
+			},
+			{
+				"candidateType_attribute2": "1961-02-07+01:00"
+			}],
+			"9f17b015af724ca58242fd9fadd96e7d": {
+				"title": "Demo Kantonasratswahl BS",
+				"description": "Demo Kantonasratswahl BS",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"candidateType_initialAccumulation": "Initiales Kumulieren",
+					"listType_apparentment": "Listenverbindung",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short",
+					"listType_sousApparentment": "Unterlistenverbindung"
+				}
+			},
+			"c02e6d49f4e847b99c49ba1bc667d879": [{
+				"text": "Leer"
+			}],
+			"8adc062e7cc54c58ba3a8fd9032921dc": [{
+				"candidateType_attribute1": "05.03 Descartes René"
+			},
+			{
+				"candidateType_attribute2": "1596-03-31"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"fdd545ee5068489b915543f71bf8fd73": [{
+				"candidateType_attribute1": "05.02 Keppler Johannes"
+			},
+			{
+				"candidateType_attribute2": "1571-12-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"d72fe0fb43a5441194385b6c7803e5d5": [{
+				"listType_attribute1": "SVP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "SVP"
+			}],
+			"397704a9a34f451ca43ce212e97b5316": [{
+				"listType_attribute1": "Mitte Links-CSP"
+			},
+			{
+				"listType_attribute2": "CSP"
+			}],
+			"c4352fb7f465423cbdce3e6dfd0cb12c": [{
+				"candidateType_attribute1": "03.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"f8367a089740485bb0f747c663b89ad2": [{
+				"candidateType_attribute1": "04.01 Newton Isaac"
+			},
+			{
+				"candidateType_attribute2": "1643-01-04"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"222998dd36f0445a910179431f94a5a8": [{
+				"candidateType_attribute1": "04.02 Einstein Albert"
+			},
+			{
+				"candidateType_attribute2": "1879-03-14"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"cdfc21ce4f8144e49ef62dee6f60a9d4": [{
+				"listType_attribute1": "Liste 4: Wissenschaftler/innen"
+			},
+			{
+				"listType_attribute2": "L4"
+			},
+			{
+				"listType_apparentment": "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Unterlistenverbindung Mathematiker, Wissenschafter"
+			}],
+			"2bb51d3eb93c44dcbd00a6fc2a74b1eb": [{
+				"candidateType_attribute1": "01.05 Liszt Franz"
+			},
+			{
+				"candidateType_attribute2": "1811-10-22"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3b95f7ab8210433489107dc18573232d": {
+				"title": "Staatsratswahl (2. Wahlgang)",
+				"description": "Staatsratswahl (2. Wahlgang)",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short"
+				}
+			},
+			"441bfd0b42064bf68adc1500a32f02b3": [{
+				"text": "Kein Name ausgewählt"
+			}],
+			"ad36da35039045d6bba915304709095e": [{
+				"text": "Kein Name ausgewählt"
+			}],
+			"ef68830481194639bc76174e31251495": [{
+				"candidateType_attribute1": "05.05 Kopernikus Nikolaus"
+			},
+			{
+				"candidateType_attribute2": "1543-02-19"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"300144e701fd40b7a6c534a5c3bc7664": [{
+				"candidateType_attribute1": "03.01 Jagger Mick"
+			},
+			{
+				"candidateType_attribute2": "1943-07-26"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"8421b9e04423492c8dfb6ac8dcdc66e2": [{
+				"listType_attribute1": "FDP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "FDP"
+			}],
+			"16c3ad7ca3bf483cad4a506ce1bc41f3": [{
+				"candidateType_attribute1": "05.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"25a5bcfc0fb1473dbf17ebd7f8161f61": [{
+				"candidateType_attribute1": "07.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"49b71d7717bd4d9eb261c51cfe885a40": {
+				"title": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+				"description": "ballot_majorz_wahl_Eidgenoessische_Wahlen"
+			},
+			"db2ff3015dd049a09075a06371813df6": [{
+				"candidateType_attribute1": "02.01 King Stephen"
+			},
+			{
+				"candidateType_attribute2": "1947-09-21"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"4bdf902fd73140bba8f7b50b0e6c40cc": [{
+				"listType_attribute1": "Liste 5: Mathematiker/innen"
+			},
+			{
+				"listType_attribute2": "L5"
+			},
+			{
+				"listType_apparentment": "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Unterlistenverbindung Mathematiker, Wissenschafter"
+			}],
+			"7fc0971144134181ace9fe8201e66603": [{
+				"candidateType_attribute1": "05.01 Galilei Galileo"
+			},
+			{
+				"candidateType_attribute2": "1564-02-15"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"1c109a73c38343f78125b95c229aa053": [{
+				"candidateType_attribute1": "02.04 Lee Harper"
+			},
+			{
+				"candidateType_attribute2": "1926-04-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"b03639b750f34dd2bf226940e8a36c61": [{
+				"listType_attribute1": "CVP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "CVP"
+			}],
+			"69903e2206ff4c1b98f38e9d023d772f": [{
+				"candidateType_attribute1": "02.05 Orwell George"
+			},
+			{
+				"candidateType_attribute2": "1903-06-25"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"37794686d90e4379b9a7c0d055ec7394": [{
+				"candidateType_attribute1": "04.03 Curie Marie"
+			},
+			{
+				"candidateType_attribute2": "1867-11-07"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"8ca424216cf24f9eac7ab86e6a884c00": [{
+				"listType_attribute1": "Liste 2: Schriftsteller/innen"
+			},
+			{
+				"listType_attribute2": "L2"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"5f6df3cc0625478fbab890b28c9e4714": [{
+				"listType_attribute1": "Grüne"
+			},
+			{
+				"listType_attribute2": "Grüne"
+			}],
+			"748957e54e83411ab25070c2ccd2ed30": [{
+				"listType_attribute1": "Liste 1: Komponisten/innen"
+			},
+			{
+				"listType_attribute2": "L1"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"cba6a531f3a4499fa331eeb5fc6a618f": [{
+				"candidateType_attribute1": "04.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"857e7492db924c1db6e2f8072d0bc686": [{
+				"candidateType_attribute1": "03.04 Turner Tina"
+			},
+			{
+				"candidateType_attribute2": "1939-11-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3a06d664d6d34d3ba7287d5eae6766c1": [{
+				"candidateType_attribute1": "01.04 Strozzi Barbara"
+			},
+			{
+				"candidateType_attribute2": "1619-08-05"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"6c19294e46b240da87dae6ffe7a7a5f3": [{
+				"candidateType_attribute1": "02.01 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"425fa1ddda2f44d198c967a5cd72250a": [{
+				"candidateType_attribute1": "04.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"9a9436c8063542b3aae772a63cc61f19": [{
+				"candidateType_attribute1": "03.05 Wonder Stevie"
+			},
+			{
+				"candidateType_attribute2": "1950-05-13"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e79050198eb74e19ac418e24b9e1cfda": [{
+				"candidateType_attribute1": "04.04 Meitner Lise"
+			},
+			{
+				"candidateType_attribute2": "1968-10-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e4bf5e798b8943d299f82ffd322e37bb": [{
+				"candidateType_attribute1": "04.05 Hawking Stephen"
+			},
+			{
+				"candidateType_attribute2": "1942-01-08"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e010c5f3b855485f84bda7b6795ec668": [{
+				"text": "Leer"
+			}],
+			"d9b202cd2be6445fb715b16f3e7b6f10": [{
+				"candidateType_attribute1": "07.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}]
+		}
+	},
+	{
+		"ballot": {
+			"id": "49b71d7717bd4d9eb261c51cfe885a40"
+		},
+		"locale": "it-CH",
+		"status": "LOCKED",
+		"texts": {
+			"894461f4beb34fceaf672b8f1b57a4e6": [{
+				"candidateType_attribute1": "01.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"a0357f93087e422d96e8a17f940007a6": [{
+				"listType_attribute1": "Parti socialiste fribourgeois (PS)"
+			},
+			{
+				"listType_attribute2": "PS"
+			}],
+			"5871560958ea40638e6385268fa0038c": [{
+				"listType_attribute1": "Lista 3: Musicista"
+			},
+			{
+				"listType_attribute2": "L3"
+			},
+			{
+				"listType_apparentment": "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"8047e542c73c40eca8f96e3b4c0b06e4": [{
+				"candidateType_attribute1": "05.04 Germain Sophie"
+			},
+			{
+				"candidateType_attribute2": "1776-04-01"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"00fb9aeebb3a45f2a6f53e63881f156c": [{
+				"candidateType_attribute1": "01.01 Chopin Fréderic"
+			},
+			{
+				"candidateType_attribute2": "1810-03-01"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"57f7235528ae4f4eba5810799a9dc80f": [{
+				"candidateType_attribute1": "02.02 Steiert Jean-François"
+			},
+			{
+				"candidateType_attribute2": "1961-02-07+01:00"
+			}],
+			"9f17b015af724ca58242fd9fadd96e7d": {
+				"title": "Demo Elezione del Consiglio cantonale",
+				"description": "Demo Elezione del Consiglio cantonale",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"candidateType_initialAccumulation": "Cumulo iniziale",
+					"listType_apparentment": "Apparentamento di liste",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short",
+					"listType_sousApparentment": "Sottocongiunzione di liste"
+				}
+			},
+			"c02e6d49f4e847b99c49ba1bc667d879": [{
+				"text": "Vide"
+			}],
+			"8adc062e7cc54c58ba3a8fd9032921dc": [{
+				"candidateType_attribute1": "05.03 Descartes René"
+			},
+			{
+				"candidateType_attribute2": "1596-03-31"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"fdd545ee5068489b915543f71bf8fd73": [{
+				"candidateType_attribute1": "05.02 Keppler Johannes"
+			},
+			{
+				"candidateType_attribute2": "1571-12-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"d72fe0fb43a5441194385b6c7803e5d5": [{
+				"listType_attribute1": "UDC - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "UDC"
+			}],
+			"397704a9a34f451ca43ce212e97b5316": [{
+				"listType_attribute1": "Centre Gauche-PCS"
+			},
+			{
+				"listType_attribute2": "PCS"
+			}],
+			"c4352fb7f465423cbdce3e6dfd0cb12c": [{
+				"candidateType_attribute1": "03.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"f8367a089740485bb0f747c663b89ad2": [{
+				"candidateType_attribute1": "04.01 Newton Isaac"
+			},
+			{
+				"candidateType_attribute2": "1643-01-04"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"222998dd36f0445a910179431f94a5a8": [{
+				"candidateType_attribute1": "04.02 Einstein Albert"
+			},
+			{
+				"candidateType_attribute2": "1879-03-14"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"cdfc21ce4f8144e49ef62dee6f60a9d4": [{
+				"listType_attribute1": "Lista 4: Scienziato/Scienziata"
+			},
+			{
+				"listType_attribute2": "L4"
+			},
+			{
+				"listType_apparentment": "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Sottocongiunzione di liste Mathematiker, Wissenschafter"
+			}],
+			"2bb51d3eb93c44dcbd00a6fc2a74b1eb": [{
+				"candidateType_attribute1": "01.05 Liszt Franz"
+			},
+			{
+				"candidateType_attribute2": "1811-10-22"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3b95f7ab8210433489107dc18573232d": {
+				"title": "Election du Conseil d'Etat (2ème tour)",
+				"description": "Election du Conseil d'Etat (2ème tour)",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short"
+				}
+			},
+			"441bfd0b42064bf68adc1500a32f02b3": [{
+				"text": "Nessun nominativo selezionato"
+			}],
+			"ad36da35039045d6bba915304709095e": [{
+				"text": "Nessun nominativo selezionato"
+			}],
+			"ef68830481194639bc76174e31251495": [{
+				"candidateType_attribute1": "05.05 Kopernikus Nikolaus"
+			},
+			{
+				"candidateType_attribute2": "1543-02-19"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"300144e701fd40b7a6c534a5c3bc7664": [{
+				"candidateType_attribute1": "03.01 Jagger Mick"
+			},
+			{
+				"candidateType_attribute2": "1943-07-26"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"8421b9e04423492c8dfb6ac8dcdc66e2": [{
+				"listType_attribute1": "PLR - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "PLR"
+			}],
+			"16c3ad7ca3bf483cad4a506ce1bc41f3": [{
+				"candidateType_attribute1": "05.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"25a5bcfc0fb1473dbf17ebd7f8161f61": [{
+				"candidateType_attribute1": "07.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"49b71d7717bd4d9eb261c51cfe885a40": {
+				"title": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+				"description": "ballot_majorz_wahl_Eidgenoessische_Wahlen"
+			},
+			"db2ff3015dd049a09075a06371813df6": [{
+				"candidateType_attribute1": "02.01 King Stephen"
+			},
+			{
+				"candidateType_attribute2": "1947-09-21"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"4bdf902fd73140bba8f7b50b0e6c40cc": [{
+				"listType_attribute1": "Lista 5: Matematico/Matematica"
+			},
+			{
+				"listType_attribute2": "L5"
+			},
+			{
+				"listType_apparentment": "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Sottocongiunzione di liste Mathematiker, Wissenschafter"
+			}],
+			"7fc0971144134181ace9fe8201e66603": [{
+				"candidateType_attribute1": "05.01 Galilei Galileo"
+			},
+			{
+				"candidateType_attribute2": "1564-02-15"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"1c109a73c38343f78125b95c229aa053": [{
+				"candidateType_attribute1": "02.04 Lee Harper"
+			},
+			{
+				"candidateType_attribute2": "1926-04-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"b03639b750f34dd2bf226940e8a36c61": [{
+				"listType_attribute1": "PDC - L'Entente Fribourgeoise"
+			},
+			{
+				"listType_attribute2": "PDC"
+			}],
+			"69903e2206ff4c1b98f38e9d023d772f": [{
+				"candidateType_attribute1": "02.05 Orwell George"
+			},
+			{
+				"candidateType_attribute2": "1903-06-25"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"37794686d90e4379b9a7c0d055ec7394": [{
+				"candidateType_attribute1": "04.03 Curie Marie"
+			},
+			{
+				"candidateType_attribute2": "1867-11-07"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"8ca424216cf24f9eac7ab86e6a884c00": [{
+				"listType_attribute1": "Lista 2: Scrittore/Scrittrice"
+			},
+			{
+				"listType_attribute2": "L2"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"5f6df3cc0625478fbab890b28c9e4714": [{
+				"listType_attribute1": "Les Verts"
+			},
+			{
+				"listType_attribute2": "Verts"
+			}],
+			"748957e54e83411ab25070c2ccd2ed30": [{
+				"listType_attribute1": "Lista 1: Compositore/Compositrice"
+			},
+			{
+				"listType_attribute2": "L1"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"cba6a531f3a4499fa331eeb5fc6a618f": [{
+				"candidateType_attribute1": "04.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"857e7492db924c1db6e2f8072d0bc686": [{
+				"candidateType_attribute1": "03.04 Turner Tina"
+			},
+			{
+				"candidateType_attribute2": "1939-11-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3a06d664d6d34d3ba7287d5eae6766c1": [{
+				"candidateType_attribute1": "01.04 Strozzi Barbara"
+			},
+			{
+				"candidateType_attribute2": "1619-08-05"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"6c19294e46b240da87dae6ffe7a7a5f3": [{
+				"candidateType_attribute1": "02.01 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"425fa1ddda2f44d198c967a5cd72250a": [{
+				"candidateType_attribute1": "04.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"9a9436c8063542b3aae772a63cc61f19": [{
+				"candidateType_attribute1": "03.05 Wonder Stevie"
+			},
+			{
+				"candidateType_attribute2": "1950-05-13"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e79050198eb74e19ac418e24b9e1cfda": [{
+				"candidateType_attribute1": "04.04 Meitner Lise"
+			},
+			{
+				"candidateType_attribute2": "1968-10-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e4bf5e798b8943d299f82ffd322e37bb": [{
+				"candidateType_attribute1": "04.05 Hawking Stephen"
+			},
+			{
+				"candidateType_attribute2": "1942-01-08"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e010c5f3b855485f84bda7b6795ec668": [{
+				"text": "Bianco"
+			}],
+			"d9b202cd2be6445fb715b16f3e7b6f10": [{
+				"candidateType_attribute1": "07.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}]
+		}
+	},
+	{
+		"ballot": {
+			"id": "49b71d7717bd4d9eb261c51cfe885a40"
+		},
+		"locale": "rm-CH",
+		"status": "LOCKED",
+		"texts": {
+			"894461f4beb34fceaf672b8f1b57a4e6": [{
+				"candidateType_attribute1": "01.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"a0357f93087e422d96e8a17f940007a6": [{
+				"listType_attribute1": "Sozialdemokratische Partei des Kantons Freiburg (SP)"
+			},
+			{
+				"listType_attribute2": "SP"
+			}],
+			"5871560958ea40638e6385268fa0038c": [{
+				"listType_attribute1": "Glista 3: Musicists/Musicistas"
+			},
+			{
+				"listType_attribute2": "L3"
+			},
+			{
+				"listType_apparentment": "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"8047e542c73c40eca8f96e3b4c0b06e4": [{
+				"candidateType_attribute1": "05.04 Germain Sophie"
+			},
+			{
+				"candidateType_attribute2": "1776-04-01"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"00fb9aeebb3a45f2a6f53e63881f156c": [{
+				"candidateType_attribute1": "01.01 Chopin Fréderic"
+			},
+			{
+				"candidateType_attribute2": "1810-03-01"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"57f7235528ae4f4eba5810799a9dc80f": [{
+				"candidateType_attribute1": "02.02 Steiert Jean-François"
+			},
+			{
+				"candidateType_attribute2": "1961-02-07+01:00"
+			}],
+			"9f17b015af724ca58242fd9fadd96e7d": {
+				"title": "Demo Elecziun dal Cussegl kantunal",
+				"description": "Demo Elecziun dal Cussegl kantunal",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"candidateType_initialAccumulation": "Cumular inizial",
+					"listType_apparentment": "Colliaziun da glistas",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short",
+					"listType_sousApparentment": "Sutcolliaziun da glistas"
+				}
+			},
+			"c02e6d49f4e847b99c49ba1bc667d879": [{
+				"text": "Leer"
+			}],
+			"8adc062e7cc54c58ba3a8fd9032921dc": [{
+				"candidateType_attribute1": "05.03 Descartes René"
+			},
+			{
+				"candidateType_attribute2": "1596-03-31"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"fdd545ee5068489b915543f71bf8fd73": [{
+				"candidateType_attribute1": "05.02 Keppler Johannes"
+			},
+			{
+				"candidateType_attribute2": "1571-12-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"d72fe0fb43a5441194385b6c7803e5d5": [{
+				"listType_attribute1": "SVP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "SVP"
+			}],
+			"397704a9a34f451ca43ce212e97b5316": [{
+				"listType_attribute1": "Mitte Links-CSP"
+			},
+			{
+				"listType_attribute2": "CSP"
+			}],
+			"c4352fb7f465423cbdce3e6dfd0cb12c": [{
+				"candidateType_attribute1": "03.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"f8367a089740485bb0f747c663b89ad2": [{
+				"candidateType_attribute1": "04.01 Newton Isaac"
+			},
+			{
+				"candidateType_attribute2": "1643-01-04"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"222998dd36f0445a910179431f94a5a8": [{
+				"candidateType_attribute1": "04.02 Einstein Albert"
+			},
+			{
+				"candidateType_attribute2": "1879-03-14"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"cdfc21ce4f8144e49ef62dee6f60a9d4": [{
+				"listType_attribute1": "Glista 4: Scienziads/Scienziadas"
+			},
+			{
+				"listType_attribute2": "L4"
+			},
+			{
+				"listType_apparentment": "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Sutcolliaziun da glistas Mathematiker, Wissenschafter"
+			}],
+			"2bb51d3eb93c44dcbd00a6fc2a74b1eb": [{
+				"candidateType_attribute1": "01.05 Liszt Franz"
+			},
+			{
+				"candidateType_attribute2": "1811-10-22"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3b95f7ab8210433489107dc18573232d": {
+				"title": "Staatsratswahl (2. Wahlgang)",
+				"description": "Staatsratswahl (2. Wahlgang)",
+				"howToVote": null,
+				"attributeKeys": {
+					"candidateType_attribute1": "Candidate text",
+					"candidateType_attribute2": "Candidate Date Of Birth",
+					"listType_attribute1": "Party Name",
+					"listType_attribute2": "Party name short"
+				}
+			},
+			"441bfd0b42064bf68adc1500a32f02b3": [{
+				"text": "Nagin num selecziunà"
+			}],
+			"ad36da35039045d6bba915304709095e": [{
+				"text": "Nagin num selecziunà"
+			}],
+			"ef68830481194639bc76174e31251495": [{
+				"candidateType_attribute1": "05.05 Kopernikus Nikolaus"
+			},
+			{
+				"candidateType_attribute2": "1543-02-19"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"300144e701fd40b7a6c534a5c3bc7664": [{
+				"candidateType_attribute1": "03.01 Jagger Mick"
+			},
+			{
+				"candidateType_attribute2": "1943-07-26"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"8421b9e04423492c8dfb6ac8dcdc66e2": [{
+				"listType_attribute1": "FDP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "FDP"
+			}],
+			"16c3ad7ca3bf483cad4a506ce1bc41f3": [{
+				"candidateType_attribute1": "05.01 Peiry Stéphane"
+			},
+			{
+				"candidateType_attribute2": "1970-03-05+01:00"
+			}],
+			"25a5bcfc0fb1473dbf17ebd7f8161f61": [{
+				"candidateType_attribute1": "07.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"49b71d7717bd4d9eb261c51cfe885a40": {
+				"title": "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+				"description": "ballot_majorz_wahl_Eidgenoessische_Wahlen"
+			},
+			"db2ff3015dd049a09075a06371813df6": [{
+				"candidateType_attribute1": "02.01 King Stephen"
+			},
+			{
+				"candidateType_attribute2": "1947-09-21"
+			},
+			{
+				"candidateType_initialAccumulation": "3"
+			}],
+			"4bdf902fd73140bba8f7b50b0e6c40cc": [{
+				"listType_attribute1": "Glista 5: Matematichers/Matematicras"
+			},
+			{
+				"listType_attribute2": "L5"
+			},
+			{
+				"listType_apparentment": "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+			},
+			{
+				"listType_sousApparentment": "Sutcolliaziun da glistas Mathematiker, Wissenschafter"
+			}],
+			"7fc0971144134181ace9fe8201e66603": [{
+				"candidateType_attribute1": "05.01 Galilei Galileo"
+			},
+			{
+				"candidateType_attribute2": "1564-02-15"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"1c109a73c38343f78125b95c229aa053": [{
+				"candidateType_attribute1": "02.04 Lee Harper"
+			},
+			{
+				"candidateType_attribute2": "1926-04-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"b03639b750f34dd2bf226940e8a36c61": [{
+				"listType_attribute1": "CVP - Das Freiburger Bündnis"
+			},
+			{
+				"listType_attribute2": "CVP"
+			}],
+			"69903e2206ff4c1b98f38e9d023d772f": [{
+				"candidateType_attribute1": "02.05 Orwell George"
+			},
+			{
+				"candidateType_attribute2": "1903-06-25"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"37794686d90e4379b9a7c0d055ec7394": [{
+				"candidateType_attribute1": "04.03 Curie Marie"
+			},
+			{
+				"candidateType_attribute2": "1867-11-07"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"8ca424216cf24f9eac7ab86e6a884c00": [{
+				"listType_attribute1": "Glista 2: Scripturs/Scripturas"
+			},
+			{
+				"listType_attribute2": "L2"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"5f6df3cc0625478fbab890b28c9e4714": [{
+				"listType_attribute1": "Grüne"
+			},
+			{
+				"listType_attribute2": "Grüne"
+			}],
+			"748957e54e83411ab25070c2ccd2ed30": [{
+				"listType_attribute1": "Glista 1: Cumponists/Cumponistas"
+			},
+			{
+				"listType_attribute2": "L1"
+			},
+			{
+				"listType_apparentment": null
+			},
+			{
+				"listType_sousApparentment": null
+			}],
+			"cba6a531f3a4499fa331eeb5fc6a618f": [{
+				"candidateType_attribute1": "04.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"857e7492db924c1db6e2f8072d0bc686": [{
+				"candidateType_attribute1": "03.04 Turner Tina"
+			},
+			{
+				"candidateType_attribute2": "1939-11-26"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"3a06d664d6d34d3ba7287d5eae6766c1": [{
+				"candidateType_attribute1": "01.04 Strozzi Barbara"
+			},
+			{
+				"candidateType_attribute2": "1619-08-05"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"6c19294e46b240da87dae6ffe7a7a5f3": [{
+				"candidateType_attribute1": "02.01 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}],
+			"425fa1ddda2f44d198c967a5cd72250a": [{
+				"candidateType_attribute1": "04.01 Garnier Marie"
+			},
+			{
+				"candidateType_attribute2": "1962-04-10+01:00"
+			}],
+			"9a9436c8063542b3aae772a63cc61f19": [{
+				"candidateType_attribute1": "03.05 Wonder Stevie"
+			},
+			{
+				"candidateType_attribute2": "1950-05-13"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e79050198eb74e19ac418e24b9e1cfda": [{
+				"candidateType_attribute1": "04.04 Meitner Lise"
+			},
+			{
+				"candidateType_attribute2": "1968-10-27"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e4bf5e798b8943d299f82ffd322e37bb": [{
+				"candidateType_attribute1": "04.05 Hawking Stephen"
+			},
+			{
+				"candidateType_attribute2": "1942-01-08"
+			},
+			{
+				"candidateType_initialAccumulation": "1"
+			}],
+			"e010c5f3b855485f84bda7b6795ec668": [{
+				"text": "Vid"
+			}],
+			"d9b202cd2be6445fb715b16f3e7b6f10": [{
+				"candidateType_attribute1": "07.02 Demierre Anne-Claude"
+			},
+			{
+				"candidateType_attribute2": "1961-08-16+01:00"
+			}]
+		}
+	}
+	]
+}

@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<eCH-0110:delivery xmlns:eCH-0110="http://www.ech.ch/xmlns/eCH-0110/3" xmlns:eCH-0008="http://www.ech.ch/xmlns/eCH-0008/3" xmlns:eCH-0010="http://www.ech.ch/xmlns/eCH-0010/6" xmlns:eCH-0044="http://www.ech.ch/xmlns/eCH-0044/4" xmlns:eCH-0058="http://www.ech.ch/xmlns/eCH-0058/5" xmlns:eCH-0155="http://www.ech.ch/xmlns/eCH-0155/3">
+    <eCH-0110:deliveryHeader>
+        <eCH-0058:senderId>http://www.post.ch</eCH-0058:senderId>
+        <eCH-0058:messageId>1579033740380</eCH-0058:messageId>
+        <eCH-0058:messageType>http://www.post.ch</eCH-0058:messageType>
+        <eCH-0058:sendingApplication>
+            <eCH-0058:manufacturer>SwissPost</eCH-0058:manufacturer>
+            <eCH-0058:product>OV</eCH-0058:product>
+            <eCH-0058:productVersion>1</eCH-0058:productVersion>
+        </eCH-0058:sendingApplication>
+        <eCH-0058:messageDate>2020-01-14T20:29:00.380Z</eCH-0058:messageDate>
+        <eCH-0058:action>1</eCH-0058:action>
+        <eCH-0058:testDeliveryFlag>false</eCH-0058:testDeliveryFlag>
+    </eCH-0110:deliveryHeader>
+    <eCH-0110:resultDelivery>
+        <eCH-0110:reportingBody>
+            <eCH-0110:reportingBodyIdentification>SwissPost-OV</eCH-0110:reportingBodyIdentification>
+            <eCH-0110:creationDateTime>2020-01-14T20:29:00.378Z</eCH-0110:creationDateTime>
+        </eCH-0110:reportingBody>
+        <eCH-0110:contestInformation>
+            <eCH-0155:contestIdentification>SESAM-GL08-2_2018.10.15_EA4.dvd.1</eCH-0155:contestIdentification>
+            <eCH-0155:contestDate>2015-10-18</eCH-0155:contestDate>
+            <eCH-0155:contestDescription>
+                <eCH-0155:contestDescriptionInfo>
+                    <eCH-0155:language>de</eCH-0155:language>
+                    <eCH-0155:contestDescription>Urnengang 18.10.2015</eCH-0155:contestDescription>
+                </eCH-0155:contestDescriptionInfo>
+                <eCH-0155:contestDescriptionInfo>
+                    <eCH-0155:language>fr</eCH-0155:language>
+                    <eCH-0155:contestDescription>Votation 18.10.2015</eCH-0155:contestDescription>
+                </eCH-0155:contestDescriptionInfo>
+                <eCH-0155:contestDescriptionInfo>
+                    <eCH-0155:language>it</eCH-0155:language>
+                    <eCH-0155:contestDescription>Votazione 18.10.2015</eCH-0155:contestDescription>
+                </eCH-0155:contestDescriptionInfo>
+                <eCH-0155:contestDescriptionInfo>
+                    <eCH-0155:language>rm</eCH-0155:language>
+                    <eCH-0155:contestDescription>Votazione 18.10.2015</eCH-0155:contestDescription>
+                </eCH-0155:contestDescriptionInfo>
+            </eCH-0155:contestDescription>
+        </eCH-0110:contestInformation>
+        <eCH-0110:countingCircleResults>
+            <eCH-0110:countingCircle>
+                <eCH-0155:countingCircleId>GL-MU-1631</eCH-0155:countingCircleId>
+                <eCH-0155:countingCircleName>Glarus Süd</eCH-0155:countingCircleName>
+            </eCH-0110:countingCircle>
+            <eCH-0110:votingCardsInformation>
+                <eCH-0110:countOfReceivedValidVotingCardsTotal>2</eCH-0110:countOfReceivedValidVotingCardsTotal>
+                <eCH-0110:countOfReceivedInvalidVotingCardsTotal>0</eCH-0110:countOfReceivedInvalidVotingCardsTotal>
+            </eCH-0110:votingCardsInformation>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1006</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ch1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Nationalratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election au Conseil national 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio nazionale 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl naziunal 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>1</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>2</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>171</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Marti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Jacques</eCH-0110:firstName>
+                            <eCH-0110:callName>Jacques</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>2</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>122</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Landolt</eCH-0110:familyName>
+                            <eCH-0110:firstName>Martin</eCH-0110:firstName>
+                            <eCH-0110:callName>Martin</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1007</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ct1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Ständeratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election du Conseil des Etats 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio degli Stati 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl dals chantuns 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>2</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>2</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>178</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hefti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Thomas</eCH-0110:firstName>
+                            <eCH-0110:callName>Thomas</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>353</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hösli</eCH-0110:familyName>
+                            <eCH-0110:firstName>Werner</eCH-0110:firstName>
+                            <eCH-0110:callName>Werner</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>354</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>03</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Legler</eCH-0110:familyName>
+                            <eCH-0110:firstName>Hans-Peter</eCH-0110:firstName>
+                            <eCH-0110:callName>Hans-Peter</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>SP-EV-00000001</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>N/A</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Test</eCH-0110:familyName>
+                            <eCH-0110:callName>Persontwo</eCH-0110:callName>
+                            <eCH-0110:officialCandidateYesNo>false</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>SP-EV-00000002</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>N/A</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Test</eCH-0110:familyName>
+                            <eCH-0110:callName>Personthree</eCH-0110:callName>
+                            <eCH-0110:officialCandidateYesNo>false</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+        </eCH-0110:countingCircleResults>
+        <eCH-0110:countingCircleResults>
+            <eCH-0110:countingCircle>
+                <eCH-0155:countingCircleId>GL-MU-1630</eCH-0155:countingCircleId>
+                <eCH-0155:countingCircleName>Glarus Nord</eCH-0155:countingCircleName>
+            </eCH-0110:countingCircle>
+            <eCH-0110:votingCardsInformation>
+                <eCH-0110:countOfReceivedValidVotingCardsTotal>2</eCH-0110:countOfReceivedValidVotingCardsTotal>
+                <eCH-0110:countOfReceivedInvalidVotingCardsTotal>0</eCH-0110:countOfReceivedInvalidVotingCardsTotal>
+            </eCH-0110:votingCardsInformation>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1006</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ch1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Nationalratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election au Conseil national 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio nazionale 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl naziunal 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>1</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>2</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>171</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Marti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Jacques</eCH-0110:firstName>
+                            <eCH-0110:callName>Jacques</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>122</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Landolt</eCH-0110:familyName>
+                            <eCH-0110:firstName>Martin</eCH-0110:firstName>
+                            <eCH-0110:callName>Martin</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>2</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1007</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ct1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Ständeratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election du Conseil des Etats 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio degli Stati 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl dals chantuns 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>2</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>2</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>178</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hefti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Thomas</eCH-0110:firstName>
+                            <eCH-0110:callName>Thomas</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>353</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hösli</eCH-0110:familyName>
+                            <eCH-0110:firstName>Werner</eCH-0110:firstName>
+                            <eCH-0110:callName>Werner</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>354</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>03</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Legler</eCH-0110:familyName>
+                            <eCH-0110:firstName>Hans-Peter</eCH-0110:firstName>
+                            <eCH-0110:callName>Hans-Peter</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>2</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>SP-EV-00000001</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>N/A</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Test</eCH-0110:familyName>
+                            <eCH-0110:callName>Personfour</eCH-0110:callName>
+                            <eCH-0110:officialCandidateYesNo>false</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+        </eCH-0110:countingCircleResults>
+        <eCH-0110:countingCircleResults>
+            <eCH-0110:countingCircle>
+                <eCH-0155:countingCircleId>GL-MU-1632</eCH-0155:countingCircleId>
+                <eCH-0155:countingCircleName>Glarus</eCH-0155:countingCircleName>
+            </eCH-0110:countingCircle>
+            <eCH-0110:votingCardsInformation>
+                <eCH-0110:countOfReceivedValidVotingCardsTotal>2</eCH-0110:countOfReceivedValidVotingCardsTotal>
+                <eCH-0110:countOfReceivedInvalidVotingCardsTotal>0</eCH-0110:countOfReceivedInvalidVotingCardsTotal>
+            </eCH-0110:votingCardsInformation>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1006</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ch1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Nationalratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election au Conseil national 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio nazionale 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl naziunal 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>1</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>26</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>171</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Marti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Jacques</eCH-0110:firstName>
+                            <eCH-0110:callName>Jacques</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Marti Jacques, 1983, Schwanden GL, Glarus Süd, SP, Rechtsanwalt und Notar</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>122</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Landolt</eCH-0110:familyName>
+                            <eCH-0110:firstName>Martin</eCH-0110:firstName>
+                            <eCH-0110:callName>Martin</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Landolt Martin</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>SP-EV-00000001</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>N/A</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Test</eCH-0110:familyName>
+                            <eCH-0110:callName>Personfive</eCH-0110:callName>
+                            <eCH-0110:officialCandidateYesNo>false</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+            <eCH-0110:electionResults>
+                <eCH-0110:election>
+                    <eCH-0155:electionIdentification>1007</eCH-0155:electionIdentification>
+                    <eCH-0155:domainOfInfluence>doid-ct1-mu</eCH-0155:domainOfInfluence>
+                    <eCH-0155:typeOfElection>2</eCH-0155:typeOfElection>
+                    <eCH-0155:electionDescription>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>de</eCH-0155:language>
+                            <eCH-0155:electionDescription>Ständeratswahlen 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>fr</eCH-0155:language>
+                            <eCH-0155:electionDescription>Election du Conseil des Etats 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>it</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elezioni del Consiglio degli Stati 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                        <eCH-0155:electionDescriptionInfo>
+                            <eCH-0155:language>rm</eCH-0155:language>
+                            <eCH-0155:electionDescription>Elecziuns dal Cussegl dals chantuns 2015</eCH-0155:electionDescription>
+                        </eCH-0155:electionDescriptionInfo>
+                    </eCH-0155:electionDescription>
+                    <eCH-0155:numberOfMandates>2</eCH-0155:numberOfMandates>
+                </eCH-0110:election>
+                <eCH-0110:countOfVotersInformation>
+                    <eCH-0110:countOfVotersTotal>26</eCH-0110:countOfVotersTotal>
+                </eCH-0110:countOfVotersInformation>
+                <eCH-0110:countOfReceivedBallotsTotal>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfReceivedBallotsTotal>
+                <eCH-0110:countOfAccountedBallots>
+                    <eCH-0110:total>2</eCH-0110:total>
+                </eCH-0110:countOfAccountedBallots>
+                <eCH-0110:countOfUnaccountedBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBallots>
+                <eCH-0110:countOfUnaccountedBlankBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedBlankBallots>
+                <eCH-0110:countOfUnaccountedInvalidBallots>
+                    <eCH-0110:total>0</eCH-0110:total>
+                </eCH-0110:countOfUnaccountedInvalidBallots>
+                <eCH-0110:majoralElection>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>178</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>01</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hefti</eCH-0110:familyName>
+                            <eCH-0110:firstName>Thomas</eCH-0110:firstName>
+                            <eCH-0110:callName>Thomas</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hefti Thomas, 1959, Schwanden GL, Glarus Süd, FDP, Rechtsanwalt und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>2</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>353</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>02</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Hösli</eCH-0110:familyName>
+                            <eCH-0110:firstName>Werner</eCH-0110:firstName>
+                            <eCH-0110:callName>Werner</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Hösli Werner, 1961, Haslen GL, Glarus Süd, SVP, Leiter Alterszentrum und Ständerat</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>354</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>03</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Legler</eCH-0110:familyName>
+                            <eCH-0110:firstName>Hans-Peter</eCH-0110:firstName>
+                            <eCH-0110:callName>Hans-Peter</eCH-0110:callName>
+                            <eCH-0110:candidateText>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>de</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>fr</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>it</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                                <eCH-0155:candidateTextInfo>
+                                    <eCH-0155:language>rm</eCH-0155:language>
+                                    <eCH-0155:candidateText>Legler Hans-Peter, 1964, Niederurnen, Glarus Süd, parteilos, Geschäftsführer</eCH-0155:candidateText>
+                                </eCH-0155:candidateTextInfo>
+                            </eCH-0110:candidateText>
+                            <eCH-0110:officialCandidateYesNo>true</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>0</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                    <eCH-0110:candidate>
+                        <eCH-0110:candidateInformation>
+                            <eCH-0110:candidateIdentification>SP-EV-00000001</eCH-0110:candidateIdentification>
+                            <eCH-0110:candidateReference>N/A</eCH-0110:candidateReference>
+                            <eCH-0110:familyName>Test</eCH-0110:familyName>
+                            <eCH-0110:callName>Personsix</eCH-0110:callName>
+                            <eCH-0110:officialCandidateYesNo>false</eCH-0110:officialCandidateYesNo>
+                        </eCH-0110:candidateInformation>
+                        <eCH-0110:countOfVotesTotal>1</eCH-0110:countOfVotesTotal>
+                    </eCH-0110:candidate>
+                </eCH-0110:majoralElection>
+            </eCH-0110:electionResults>
+        </eCH-0110:countingCircleResults>
+    </eCH-0110:resultDelivery>
+</eCH-0110:delivery>

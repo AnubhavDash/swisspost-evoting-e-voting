@@ -1,0 +1,273 @@
+{
+  "electionEvent" : {
+    "alias" : "demo_02",
+    "ballotBoxes" : [ {
+      "alias" : "FR-BZ-1006|FR-MU-2309",
+      "authId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da",
+      "vcsAlias" : "vcs_FR-BZ-1006|FR-MU-2309",
+      "votingCardsGenerated" : 100,
+      "countingCircles" : [ {
+        "id" : "FR-MU-2309",
+        "domainOfInfluence" : [ {
+          "id" : "1B76E565-4DA8-11E6-89C7-00155D28151E",
+          "votes" : [ {
+            "alias" : "vote-01",
+            "questions" : [ {
+              "alias" : "Q1",
+              "options" : [ {
+                "alias" : "fde61cea-14e3-3ff7-a81b-d644514f21f2"
+              }, {
+                "alias" : "e79d30f1-cb60-3cad-9b6e-5646eff10590"
+              }, {
+                "alias" : "ab638852-b787-3878-849a-3e6ca1c02ac0"
+              } ]
+            }, {
+              "alias" : "Q2",
+              "options" : [ {
+                "alias" : "9b24eab7-d8fc-3321-975c-8c234f54bf90"
+              }, {
+                "alias" : "e2a1ed15-f6c0-3964-ab31-c3be7bb3d21c"
+              }, {
+                "alias" : "2311429a-9da8-3b12-9f58-6e15a4853569"
+              } ]
+            }, {
+              "alias" : "Q3",
+              "options" : [ {
+                "alias" : "6139f531-56c0-32a1-b581-302846c14037"
+              }, {
+                "alias" : "9dd807e1-50e9-3ca2-92bb-3a68ea328817"
+              }, {
+                "alias" : "8f46229f-53be-3b3b-8b3d-72e7cb88f92a"
+              } ]
+            }, {
+              "alias" : "Q4",
+              "options" : [ {
+                "alias" : "32d86e85-2e64-3b56-89e9-df7b3cff0f8f"
+              }, {
+                "alias" : "7e175ad0-bb70-3f87-9719-32b4c69fb527"
+              }, {
+                "alias" : "00b9daa3-32fa-3cb4-8d02-38d8527d09c4"
+              } ]
+            } ]
+          } ],
+          "elections" : [ {
+            "alias" : "Eidgenoessische_Wahlen",
+            "numberOfSeats" : 5,
+            "lists" : [ {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7101",
+                "candidateListId" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7102",
+                "candidateListId" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7103",
+                "candidateListId" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7105",
+                "candidateListId" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L1"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7106",
+                "candidateListId" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7107",
+                "candidateListId" : "7d94ff9d-3bce-3f76-8d4b-bc5be794be1d",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7108",
+                "candidateListId" : "642c5e1c-0dd9-3e74-a517-d9d5bb367494",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7109",
+                "candidateListId" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7110",
+                "candidateListId" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L2"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7111",
+                "candidateListId" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7112",
+                "candidateListId" : "54f0ccd7-d631-36f7-90c7-b479a82d4ac4",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7113",
+                "candidateListId" : "ebfe2bd2-755e-3183-ac47-be88aa6f7ca5",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7114",
+                "candidateListId" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7115",
+                "candidateListId" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L3"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7116",
+                "candidateListId" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7117",
+                "candidateListId" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7118",
+                "candidateListId" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7120",
+                "candidateListId" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L4"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7121",
+                "candidateListId" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7122",
+                "candidateListId" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7123",
+                "candidateListId" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7124",
+                "candidateListId" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7125",
+                "candidateListId" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L5"
+            }, {
+              "isBlank" : true,
+              "candidatePositions" : [ {
+                "alias" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "candidateListId" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "isBlank" : true
+              }, {
+                "alias" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "candidateListId" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "isBlank" : true
+              }, {
+                "alias" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "candidateListId" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "isBlank" : true
+              }, {
+                "alias" : "106d69cf-21e5-39f8-b05f-812ba614253b",
+                "candidateListId" : "106d69cf-21e5-39f8-b05f-812ba614253b",
+                "isBlank" : true
+              }, {
+                "alias" : "fe9b17e6-94db-3f42-8f39-dd7dca35ef19",
+                "candidateListId" : "fe9b17e6-94db-3f42-8f39-dd7dca35ef19",
+                "isBlank" : true
+              } ],
+              "alias" : "List99"
+            } ]
+          }, {
+            "alias" : "Kantonale_Wahlen",
+            "numberOfSeats" : 2,
+            "lists" : [ {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7126",
+                "candidateListId" : "5d7bc43b-d36f-38c9-baae-cf902d21f033",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L6"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7127",
+                "candidateListId" : "dc034770-a736-3aee-9a22-710553737a72",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L7"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7128",
+                "candidateListId" : "e1da5f4a-639e-32b7-ab7e-9b3f9db8bd9a",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L8"
+            }, {
+              "isBlank" : false,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7129",
+                "candidateListId" : "47086ece-43fd-3539-9655-7d74c99f3ad0",
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L9"
+            }, {
+              "isBlank" : true,
+              "candidatePositions" : [ {
+                "alias" : "927ef4ef-1be1-300c-83cd-e9687f5329f7",
+                "candidateListId" : "927ef4ef-1be1-300c-83cd-e9687f5329f7",
+                "isBlank" : true
+              }, {
+                "alias" : "ad73786c-481c-3e4e-9215-640f9181ab65",
+                "candidateListId" : "ad73786c-481c-3e4e-9215-640f9181ab65",
+                "isBlank" : true
+              } ],
+              "alias" : "Blank_List_Prefet_Election"
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}

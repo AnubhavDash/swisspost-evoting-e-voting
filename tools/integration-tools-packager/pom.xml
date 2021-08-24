@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+				 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>ch.post.it.evoting</groupId>
+		<artifactId>evoting-dependencies</artifactId>
+		<version>0.11.3.0</version>
+		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
+	</parent>
+
+	<artifactId>integration-tools-packager</artifactId>
+	<packaging>pom</packaging>
+	<version>0.11.3.0</version>
+
+	<name>Integration Tools</name>
+
+	<properties>
+		<sonar.skip>true</sonar.skip>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-resources</id>
+						<!-- here the phase you need -->
+						<phase>package</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${basedir}/target/</outputDirectory>
+							<resources>
+								<resource>
+									<directory>src/main/resources</directory>
+									<filtering>true</filtering>
+									<includes>
+										<include>version.txt</include>
+									</includes>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy</id>
+						<phase>package</phase>
+						<goals>
+							<goal>copy</goal>
+						</goals>
+						<configuration>
+							<artifactItems>
+								<artifactItem>
+									<groupId>ch.post.it.evoting.ech</groupId>
+									<artifactId>ech-file-converter</artifactId>
+									<version>${ech-file-converter.version}</version>
+									<type>jar</type>
+									<outputDirectory>${project.build.directory}/integration/file_converter_tool/
+									</outputDirectory>
+									<destFileName>file-converter.jar</destFileName>
+								</artifactItem>
+								<artifactItem>
+									<groupId>ch.post.it.evoting</groupId>
+									<artifactId>spf-generator</artifactId>
+									<version>${spf-generator.version}</version>
+									<type>jar</type>
+									<outputDirectory>${project.build.directory}/integration/spf_generator_tool/
+									</outputDirectory>
+									<destFileName>spf-generator.jar</destFileName>
+								</artifactItem>
+								<artifactItem>
+									<groupId>ch.post.it.evoting.ech</groupId>
+									<artifactId>ech-counter</artifactId>
+									<version>${ech-counter.version}</version>
+									<type>jar</type>
+									<outputDirectory>${project.build.directory}/integration/eCH_counter_tool/</outputDirectory>
+									<destFileName>ech-counter.jar</destFileName>
+								</artifactItem>
+							</artifactItems>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<artifactId>maven-antrun-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>run</goal>
+						</goals>
+						<configuration>
+							<target>
+								<copy todir="${project.build.directory}/integration" overwrite="true">
+									<fileset dir="src/main/resources" includes="**/*.*" excludes="version.txt"/>
+								</copy>
+								<copy file="src/main/resources/sampleFiles/challenge/plugin.xml"
+											tofile="${project.build.directory}/plugin.xml" overwrite="true"/>
+								<zip destfile="${project.build.directory}/swisspost-${project.artifactId}-${project.version}.zip">
+									<fileset dir="${project.build.directory}" includes="integration/**/*.*"/>
+									<fileset dir="${project.build.directory}" includes="plugin.xml"/>
+									<fileset dir="${project.build.directory}" includes="version.txt"/>
+								</zip>
+							</target>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>attach-distribution</id>
+						<phase>package</phase>
+						<goals>
+							<goal>attach-artifact</goal>
+						</goals>
+						<configuration>
+							<artifacts>
+								<artifact>
+									<file>target/swisspost-${project.artifactId}-${project.version}.zip</file>
+									<type>zip</type>
+								</artifact>
+							</artifacts>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

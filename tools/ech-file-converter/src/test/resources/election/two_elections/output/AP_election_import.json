@@ -1,0 +1,2759 @@
+{
+  "electionEvents" : [ {
+    "alias" : "josevi_duplicated_writeIns",
+    "title" : "Elections cantonales (2e tour)",
+    "description" : "Elections cantonales (2e tour)",
+    "dateFrom" : "2017-12-20 00:00",
+    "dateTo" : "2018-12-31 23:59",
+    "gracePeriod" : 900,
+    "timeZone" : "+01:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+      "description" : "ballot_majorz_wahl_Eidgenoessische_Wahlen",
+      "contests" : [ {
+        "entityId" : "contest_majorz_wahl"
+      }, {
+        "entityId" : "contest_Eidgenoessische_Wahlen"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_majorz_wahl",
+      "title" : "Election du Conseil d'Etat (2ème tour)",
+      "alias" : "majorz_wahl",
+      "description" : "Election du Conseil d'Etat (2ème tour)",
+      "explanationText" : "",
+      "template" : "listsAndCandidates",
+      "fullBlank" : "true",
+      "extraDataTypes" : {
+        "listType" : [ {
+          "name" : "Party Name",
+          "key" : "attribute1"
+        }, {
+          "name" : "Party name short",
+          "key" : "attribute2"
+        } ],
+        "candidateType" : [ {
+          "name" : "Candidate text",
+          "key" : "attribute1"
+        }, {
+          "name" : "Candidate Date Of Birth",
+          "key" : "attribute2"
+        }, {
+          "name" : "Position on List FR",
+          "key" : "positionOnList"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "PDC - L'Entente Fribourgeoise"
+        }, {
+          "text" : "PDC"
+        } ],
+        "children" : [ {
+          "alias" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          }, {
+            "text" : "1970-03-05+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        } ]
+      }, {
+        "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Parti socialiste fribourgeois (PS)"
+        }, {
+          "text" : "PS"
+        } ],
+        "children" : [ {
+          "alias" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          }, {
+            "text" : "1961-08-16+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          }, {
+            "text" : "1961-02-07+01:00"
+          }, {
+            "text" : "3"
+          } ]
+        } ]
+      }, {
+        "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "PLR - L'Entente Fribourgeoise"
+        }, {
+          "text" : "PLR"
+        } ],
+        "children" : [ {
+          "alias" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          }, {
+            "text" : "1970-03-05+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        } ]
+      }, {
+        "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Centre Gauche-PCS"
+        }, {
+          "text" : "PCS"
+        } ],
+        "children" : [ {
+          "alias" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          }, {
+            "text" : "1962-04-10+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          }, {
+            "text" : "1961-08-16+01:00"
+          }, {
+            "text" : "3"
+          } ]
+        } ]
+      }, {
+        "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "UDC - L'Entente Fribourgeoise"
+        }, {
+          "text" : "UDC"
+        } ],
+        "children" : [ {
+          "alias" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          }, {
+            "text" : "1970-03-05+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        } ]
+      }, {
+        "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Les Verts"
+        }, {
+          "text" : "Verts"
+        } ],
+        "children" : [ {
+          "alias" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          }, {
+            "text" : "1962-04-10+01:00"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          }, {
+            "text" : "1961-08-16+01:00"
+          }, {
+            "text" : "3"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "lists",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "71275251-A5B3-11E6-ACC2-00155D28151E", "1430301D-A5B3-11E6-ACC2-00155D28151E", "00A49147-A5B4-11E6-ACC2-00155D28151E", "5F712CDA-A5A8-11E6-ACC2-00155D28151E", "9BCC071B-A5B2-11E6-ACC2-00155D28151E", "16123755-A5A8-11E6-ACC2-00155D28151E" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      }, {
+        "alias" : "candidates",
+        "max" : "2",
+        "min" : "1",
+        "writeIn" : "true",
+        "choices" : [ "ff6822d2-8d46-3ac3-871e-ae2048a7807f", "a76e0f7f-716d-3804-9b42-3fa303eb3033", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f", "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "209dff7d-1f36-3f14-a2c4-98e941fd1d8d", "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94" ],
+        "fusions" : [ [ "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94", "ff6822d2-8d46-3ac3-871e-ae2048a7807f" ], [ "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "a76e0f7f-716d-3804-9b42-3fa303eb3033" ], [ "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f" ] ],
+        "accumulation" : "1",
+        "blankText" : "Aucun nom sélectionné"
+      } ]
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "title" : "Démo Election du Conseil cantonal",
+      "alias" : "Eidgenoessische_Wahlen",
+      "description" : "Démo Election du Conseil cantonal",
+      "explanationText" : "",
+      "template" : "listsAndCandidates",
+      "fullBlank" : "true",
+      "extraDataTypes" : {
+        "listType" : [ {
+          "name" : "Party Name",
+          "key" : "attribute1"
+        }, {
+          "name" : "Party name short",
+          "key" : "attribute2"
+        }, {
+          "name" : "Apparentment",
+          "key" : "apparentment"
+        }, {
+          "name" : "Sous-apparentement",
+          "key" : "sousApparentment"
+        } ],
+        "candidateType" : [ {
+          "name" : "Candidate text",
+          "key" : "attribute1"
+        }, {
+          "name" : "Candidate Date Of Birth",
+          "key" : "attribute2"
+        }, {
+          "name" : "Cumul initial",
+          "key" : "initialAccumulation"
+        }, {
+          "name" : "Position on List FR",
+          "key" : "positionOnList"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "L1",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste 1: Compositeurs/Compositrices"
+        }, {
+          "text" : "L1"
+        }, {
+          "text" : ""
+        }, {
+          "text" : ""
+        } ],
+        "children" : [ {
+          "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Chopin Fréderic"
+          }, {
+            "text" : "1810-03-01"
+          }, {
+            "text" : "3"
+          }, {
+            "text" : "1,2,3"
+          } ]
+        }, {
+          "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Strozzi Barbara"
+          }, {
+            "text" : "1619-08-05"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Liszt Franz"
+          }, {
+            "text" : "1811-10-22"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "5"
+          } ]
+        } ]
+      }, {
+        "alias" : "L2",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste 2: Écrivains/Écrivaines"
+        }, {
+          "text" : "L2"
+        }, {
+          "text" : ""
+        }, {
+          "text" : ""
+        } ],
+        "children" : [ {
+          "alias" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "King Stephen"
+          }, {
+            "text" : "1947-09-21"
+          }, {
+            "text" : "3"
+          }, {
+            "text" : "1,2,3"
+          } ]
+        }, {
+          "alias" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Lee Harper"
+          }, {
+            "text" : "1926-04-26"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Orwell George"
+          }, {
+            "text" : "1903-06-25"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "5"
+          } ]
+        } ]
+      }, {
+        "alias" : "L3",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste 3: Musiciens/Musiciennes"
+        }, {
+          "text" : "L3"
+        }, {
+          "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+        }, {
+          "text" : ""
+        } ],
+        "children" : [ {
+          "alias" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Jagger Mick"
+          }, {
+            "text" : "1943-07-26"
+          }, {
+            "text" : "3"
+          }, {
+            "text" : "1,2,3"
+          } ]
+        }, {
+          "alias" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Turner Tina"
+          }, {
+            "text" : "1939-11-26"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Wonder Stevie"
+          }, {
+            "text" : "1950-05-13"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "5"
+          } ]
+        } ]
+      }, {
+        "alias" : "L4",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste 4: Scientifiques"
+        }, {
+          "text" : "L4"
+        }, {
+          "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+        }, {
+          "text" : "Listes sous-apparentées Mathematiker, Wissenschafter"
+        } ],
+        "children" : [ {
+          "alias" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Newton Isaac"
+          }, {
+            "text" : "1643-01-04"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "1"
+          } ]
+        }, {
+          "alias" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Einstein Albert"
+          }, {
+            "text" : "1879-03-14"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Curie Marie"
+          }, {
+            "text" : "1867-11-07"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "3"
+          } ]
+        }, {
+          "alias" : "a7792448-091c-34dd-9dce-1a194a706f82",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Meitner Lise"
+          }, {
+            "text" : "1968-10-27"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Hawking Stephen"
+          }, {
+            "text" : "1942-01-08"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "5"
+          } ]
+        } ]
+      }, {
+        "alias" : "L5",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste 5: Mathématiciens/Mathématiciennes"
+        }, {
+          "text" : "L5"
+        }, {
+          "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+        }, {
+          "text" : "Listes sous-apparentées Mathematiker, Wissenschafter"
+        } ],
+        "children" : [ {
+          "alias" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Galilei Galileo"
+          }, {
+            "text" : "1564-02-15"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "1"
+          } ]
+        }, {
+          "alias" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Keppler Johannes"
+          }, {
+            "text" : "1571-12-27"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Descartes René"
+          }, {
+            "text" : "1596-03-31"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "3"
+          } ]
+        }, {
+          "alias" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Germain Sophie"
+          }, {
+            "text" : "1776-04-01"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Kopernikus Nikolaus"
+          }, {
+            "text" : "1543-02-19"
+          }, {
+            "text" : "1"
+          }, {
+            "text" : "5"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "lists",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "L1", "L2", "L3", "L4", "L5" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Blanc"
+      }, {
+        "alias" : "candidates",
+        "max" : "5",
+        "min" : "1",
+        "writeIn" : "false",
+        "choices" : [ "a1594175-ddaa-3dd2-9eb6-c4727faa338c", "a1594175-ddaa-3dd2-9eb6-c4727faa338c", "a1594175-ddaa-3dd2-9eb6-c4727faa338c", "8463349b-681a-3840-883a-3c6b9d76b859", "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc", "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd", "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd", "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd", "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3", "0cfb211b-0f83-3dae-8651-db6b1d600782", "8e93d23e-1791-3a9f-8b6b-4b120f681ac3", "8e93d23e-1791-3a9f-8b6b-4b120f681ac3", "8e93d23e-1791-3a9f-8b6b-4b120f681ac3", "8e7f887a-b478-309c-87be-9ca34330bcdf", "d200acdc-84fb-32bf-8cef-fb7131505619", "cf878505-fa4a-359b-9030-582d7c43c98e", "0e83280f-68c6-3961-89b7-19dc889fba53", "650934ef-2602-3691-9e86-30eb8fcf3bc3", "a7792448-091c-34dd-9dce-1a194a706f82", "6afde4ce-ea6c-310a-af3e-506e265d94a0", "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca", "78044b2a-1a5c-387d-9a06-78687bc962e7", "9a1d536d-ea52-30d6-9cba-87a714c5fb02", "6d82cd23-63af-3690-836c-86191d0f9d2a", "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d" ],
+        "fusions" : [ ],
+        "accumulation" : "3",
+        "blankText" : "Aucun nom sélectionné"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da",
+      "alias" : "FR-BZ-1006|FR-MU-2309",
+      "title" : "Wünnewil-Flamatt",
+      "description" : "Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+      "dateFrom" : "2017-12-20 00:00",
+      "dateTo" : "2018-12-31 23:59",
+      "gracePeriod" : 900,
+      "timeZone" : "+01:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_Wünnewil-Flamatt",
+      "alias" : "vcs_FR-BZ-1006|FR-MU-2309",
+      "title" : "vcs_Wünnewil-Flamatt",
+      "description" : "vcs_Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+      "numberOfVotingCardsToGenerate" : 100,
+      "ballotBox" : {
+        "entityId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_majorz_wahl",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Election du Conseil d'Etat (2ème tour)",
+        "description" : "Election du Conseil d'Etat (2ème tour)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Position on List FR",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "PDC - L'Entente Fribourgeoise"
+          }, {
+            "text" : "PDC"
+          } ],
+          "children" : [ {
+            "alias" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Parti socialiste fribourgeois (PS)"
+          }, {
+            "text" : "PS"
+          } ],
+          "children" : [ {
+            "alias" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            }, {
+              "text" : "1961-02-07+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "PLR - L'Entente Fribourgeoise"
+          }, {
+            "text" : "PLR"
+          } ],
+          "children" : [ {
+            "alias" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Centre Gauche-PCS"
+          }, {
+            "text" : "PCS"
+          } ],
+          "children" : [ {
+            "alias" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "UDC - L'Entente Fribourgeoise"
+          }, {
+            "text" : "UDC"
+          } ],
+          "children" : [ {
+            "alias" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Les Verts"
+          }, {
+            "text" : "Verts"
+          } ],
+          "children" : [ {
+            "alias" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        }, {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "true",
+          "choices" : [ ],
+          "fusions" : [ [ "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94", "ff6822d2-8d46-3ac3-871e-ae2048a7807f" ], [ "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "a76e0f7f-716d-3804-9b42-3fa303eb3033" ], [ "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f" ] ],
+          "accumulation" : "1",
+          "blankText" : "Aucun nom sélectionné"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Démo Election du Conseil cantonal",
+        "description" : "Démo Election du Conseil cantonal",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          }, {
+            "name" : "Apparentment",
+            "key" : "apparentment"
+          }, {
+            "name" : "Sous-apparentement",
+            "key" : "sousApparentment"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Cumul initial",
+            "key" : "initialAccumulation"
+          }, {
+            "name" : "Position on List FR",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 1: Compositeurs/Compositrices"
+          }, {
+            "text" : "L1"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Chopin Fréderic"
+            }, {
+              "text" : "1810-03-01"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Strozzi Barbara"
+            }, {
+              "text" : "1619-08-05"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Liszt Franz"
+            }, {
+              "text" : "1811-10-22"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 2: Écrivains/Écrivaines"
+          }, {
+            "text" : "L2"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "King Stephen"
+            }, {
+              "text" : "1947-09-21"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Lee Harper"
+            }, {
+              "text" : "1926-04-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Orwell George"
+            }, {
+              "text" : "1903-06-25"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L3",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 3: Musiciens/Musiciennes"
+          }, {
+            "text" : "L3"
+          }, {
+            "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Jagger Mick"
+            }, {
+              "text" : "1943-07-26"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Turner Tina"
+            }, {
+              "text" : "1939-11-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Wonder Stevie"
+            }, {
+              "text" : "1950-05-13"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L4",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 4: Scientifiques"
+          }, {
+            "text" : "L4"
+          }, {
+            "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Listes sous-apparentées Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Newton Isaac"
+            }, {
+              "text" : "1643-01-04"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Einstein Albert"
+            }, {
+              "text" : "1879-03-14"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Curie Marie"
+            }, {
+              "text" : "1867-11-07"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "a7792448-091c-34dd-9dce-1a194a706f82",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Meitner Lise"
+            }, {
+              "text" : "1968-10-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Hawking Stephen"
+            }, {
+              "text" : "1942-01-08"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L5",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 5: Mathématiciens/Mathématiciennes"
+          }, {
+            "text" : "L5"
+          }, {
+            "text" : "Listes apparentées Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Listes sous-apparentées Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Galilei Galileo"
+            }, {
+              "text" : "1564-02-15"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Keppler Johannes"
+            }, {
+              "text" : "1571-12-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Descartes René"
+            }, {
+              "text" : "1596-03-31"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Germain Sophie"
+            }, {
+              "text" : "1776-04-01"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Kopernikus Nikolaus"
+            }, {
+              "text" : "1543-02-19"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blanc"
+        }, {
+          "alias" : "candidates",
+          "max" : "5",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "3",
+          "blankText" : "Aucun nom sélectionné"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_majorz_wahl",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Staatsratswahl (2. Wahlgang)",
+        "description" : "Staatsratswahl (2. Wahlgang)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Position on List DE",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "CVP - Das Freiburger Bündnis"
+          }, {
+            "text" : "CVP"
+          } ],
+          "children" : [ {
+            "alias" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Sozialdemokratische Partei des Kantons Freiburg (SP)"
+          }, {
+            "text" : "SP"
+          } ],
+          "children" : [ {
+            "alias" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            }, {
+              "text" : "1961-02-07+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "FDP - Das Freiburger Bündnis"
+          }, {
+            "text" : "FDP"
+          } ],
+          "children" : [ {
+            "alias" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Mitte Links-CSP"
+          }, {
+            "text" : "CSP"
+          } ],
+          "children" : [ {
+            "alias" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "SVP - Das Freiburger Bündnis"
+          }, {
+            "text" : "SVP"
+          } ],
+          "children" : [ {
+            "alias" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Grüne"
+          }, {
+            "text" : "Grüne"
+          } ],
+          "children" : [ {
+            "alias" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "true",
+          "choices" : [ ],
+          "fusions" : [ [ "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94", "ff6822d2-8d46-3ac3-871e-ae2048a7807f" ], [ "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "a76e0f7f-716d-3804-9b42-3fa303eb3033" ], [ "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f" ] ],
+          "accumulation" : "1",
+          "blankText" : "Kein Name ausgewählt"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Demo Kantonasratswahl BS",
+        "description" : "Demo Kantonasratswahl BS",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          }, {
+            "name" : "Listenverbindung",
+            "key" : "apparentment"
+          }, {
+            "name" : "Unterlistenverbindung",
+            "key" : "sousApparentment"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Initiales Kumulieren",
+            "key" : "initialAccumulation"
+          }, {
+            "name" : "Position on List DE",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 1: Komponisten/innen"
+          }, {
+            "text" : "L1"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Chopin Fréderic"
+            }, {
+              "text" : "1810-03-01"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Strozzi Barbara"
+            }, {
+              "text" : "1619-08-05"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Liszt Franz"
+            }, {
+              "text" : "1811-10-22"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 2: Schriftsteller/innen"
+          }, {
+            "text" : "L2"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "King Stephen"
+            }, {
+              "text" : "1947-09-21"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Lee Harper"
+            }, {
+              "text" : "1926-04-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Orwell George"
+            }, {
+              "text" : "1903-06-25"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L3",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 3: Musiker/innen"
+          }, {
+            "text" : "L3"
+          }, {
+            "text" : "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Jagger Mick"
+            }, {
+              "text" : "1943-07-26"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Turner Tina"
+            }, {
+              "text" : "1939-11-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Wonder Stevie"
+            }, {
+              "text" : "1950-05-13"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L4",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 4: Wissenschaftler/innen"
+          }, {
+            "text" : "L4"
+          }, {
+            "text" : "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Unterlistenverbindung Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Newton Isaac"
+            }, {
+              "text" : "1643-01-04"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Einstein Albert"
+            }, {
+              "text" : "1879-03-14"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Curie Marie"
+            }, {
+              "text" : "1867-11-07"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "a7792448-091c-34dd-9dce-1a194a706f82",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Meitner Lise"
+            }, {
+              "text" : "1968-10-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Hawking Stephen"
+            }, {
+              "text" : "1942-01-08"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L5",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste 5: Mathematiker/innen"
+          }, {
+            "text" : "L5"
+          }, {
+            "text" : "Listenverbindung Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Unterlistenverbindung Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Galilei Galileo"
+            }, {
+              "text" : "1564-02-15"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Keppler Johannes"
+            }, {
+              "text" : "1571-12-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Descartes René"
+            }, {
+              "text" : "1596-03-31"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Germain Sophie"
+            }, {
+              "text" : "1776-04-01"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Kopernikus Nikolaus"
+            }, {
+              "text" : "1543-02-19"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "candidates",
+          "max" : "5",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "3",
+          "blankText" : "Kein Name ausgewählt"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_majorz_wahl",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Staatsratswahl (2. Wahlgang)",
+        "description" : "Staatsratswahl (2. Wahlgang)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Position on List RM",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "CVP - Das Freiburger Bündnis"
+          }, {
+            "text" : "CVP"
+          } ],
+          "children" : [ {
+            "alias" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Sozialdemokratische Partei des Kantons Freiburg (SP)"
+          }, {
+            "text" : "SP"
+          } ],
+          "children" : [ {
+            "alias" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            }, {
+              "text" : "1961-02-07+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "FDP - Das Freiburger Bündnis"
+          }, {
+            "text" : "FDP"
+          } ],
+          "children" : [ {
+            "alias" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Mitte Links-CSP"
+          }, {
+            "text" : "CSP"
+          } ],
+          "children" : [ {
+            "alias" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "SVP - Das Freiburger Bündnis"
+          }, {
+            "text" : "SVP"
+          } ],
+          "children" : [ {
+            "alias" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Grüne"
+          }, {
+            "text" : "Grüne"
+          } ],
+          "children" : [ {
+            "alias" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "true",
+          "choices" : [ ],
+          "fusions" : [ [ "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94", "ff6822d2-8d46-3ac3-871e-ae2048a7807f" ], [ "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "a76e0f7f-716d-3804-9b42-3fa303eb3033" ], [ "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f" ] ],
+          "accumulation" : "1",
+          "blankText" : "Nagin num selecziunà"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Demo Elecziun dal Cussegl kantunal",
+        "description" : "Demo Elecziun dal Cussegl kantunal",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          }, {
+            "name" : "Colliaziun da glistas",
+            "key" : "apparentment"
+          }, {
+            "name" : "Sutcolliaziun da glistas",
+            "key" : "sousApparentment"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Cumular inizial",
+            "key" : "initialAccumulation"
+          }, {
+            "name" : "Position on List RM",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Glista 1: Cumponists/Cumponistas"
+          }, {
+            "text" : "L1"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Chopin Fréderic"
+            }, {
+              "text" : "1810-03-01"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Strozzi Barbara"
+            }, {
+              "text" : "1619-08-05"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Liszt Franz"
+            }, {
+              "text" : "1811-10-22"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Glista 2: Scripturs/Scripturas"
+          }, {
+            "text" : "L2"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "King Stephen"
+            }, {
+              "text" : "1947-09-21"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Lee Harper"
+            }, {
+              "text" : "1926-04-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Orwell George"
+            }, {
+              "text" : "1903-06-25"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L3",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Glista 3: Musicists/Musicistas"
+          }, {
+            "text" : "L3"
+          }, {
+            "text" : "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Jagger Mick"
+            }, {
+              "text" : "1943-07-26"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Turner Tina"
+            }, {
+              "text" : "1939-11-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Wonder Stevie"
+            }, {
+              "text" : "1950-05-13"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L4",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Glista 4: Scienziads/Scienziadas"
+          }, {
+            "text" : "L4"
+          }, {
+            "text" : "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Sutcolliaziun da glistas Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Newton Isaac"
+            }, {
+              "text" : "1643-01-04"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Einstein Albert"
+            }, {
+              "text" : "1879-03-14"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Curie Marie"
+            }, {
+              "text" : "1867-11-07"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "a7792448-091c-34dd-9dce-1a194a706f82",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Meitner Lise"
+            }, {
+              "text" : "1968-10-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Hawking Stephen"
+            }, {
+              "text" : "1942-01-08"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L5",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Glista 5: Matematichers/Matematicras"
+          }, {
+            "text" : "L5"
+          }, {
+            "text" : "Colliaziun da glistas Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Sutcolliaziun da glistas Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Galilei Galileo"
+            }, {
+              "text" : "1564-02-15"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Keppler Johannes"
+            }, {
+              "text" : "1571-12-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Descartes René"
+            }, {
+              "text" : "1596-03-31"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Germain Sophie"
+            }, {
+              "text" : "1776-04-01"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Kopernikus Nikolaus"
+            }, {
+              "text" : "1543-02-19"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        }, {
+          "alias" : "candidates",
+          "max" : "5",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "3",
+          "blankText" : "Nagin num selecziunà"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_majorz_wahl",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Election du Conseil d'Etat (2ème tour)",
+        "description" : "Election du Conseil d'Etat (2ème tour)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Position on List IT",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "PDC - L'Entente Fribourgeoise"
+          }, {
+            "text" : "PDC"
+          } ],
+          "children" : [ {
+            "alias" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Parti socialiste fribourgeois (PS)"
+          }, {
+            "text" : "PS"
+          } ],
+          "children" : [ {
+            "alias" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            }, {
+              "text" : "1961-02-07+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "PLR - L'Entente Fribourgeoise"
+          }, {
+            "text" : "PLR"
+          } ],
+          "children" : [ {
+            "alias" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Centre Gauche-PCS"
+          }, {
+            "text" : "PCS"
+          } ],
+          "children" : [ {
+            "alias" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        }, {
+          "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "UDC - L'Entente Fribourgeoise"
+          }, {
+            "text" : "UDC"
+          } ],
+          "children" : [ {
+            "alias" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            }, {
+              "text" : "1970-03-05+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          } ]
+        }, {
+          "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Les Verts"
+          }, {
+            "text" : "Verts"
+          } ],
+          "children" : [ {
+            "alias" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            }, {
+              "text" : "1962-04-10+01:00"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            }, {
+              "text" : "1961-08-16+01:00"
+            }, {
+              "text" : "3"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        }, {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "true",
+          "choices" : [ ],
+          "fusions" : [ [ "8d3228e6-cd86-3e97-a0a1-e41a7240c97f", "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94", "ff6822d2-8d46-3ac3-871e-ae2048a7807f" ], [ "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8", "a76e0f7f-716d-3804-9b42-3fa303eb3033" ], [ "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b", "3c150624-8567-36e6-9429-409c7d8d1a13", "e80ae267-637b-3a90-ac8f-99a2b0fbd59f" ] ],
+          "accumulation" : "1",
+          "blankText" : "Nessun nominativo selezionato"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Demo Elezione del Consiglio cantonale",
+        "description" : "Demo Elezione del Consiglio cantonale",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "Party name short",
+            "key" : "attribute2"
+          }, {
+            "name" : "Apparentamento di liste",
+            "key" : "apparentment"
+          }, {
+            "name" : "Sottocongiunzione di liste",
+            "key" : "sousApparentment"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Date Of Birth",
+            "key" : "attribute2"
+          }, {
+            "name" : "Cumulo iniziale",
+            "key" : "initialAccumulation"
+          }, {
+            "name" : "Position on List IT",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Lista 1: Compositore/Compositrice"
+          }, {
+            "text" : "L1"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Chopin Fréderic"
+            }, {
+              "text" : "1810-03-01"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Strozzi Barbara"
+            }, {
+              "text" : "1619-08-05"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Liszt Franz"
+            }, {
+              "text" : "1811-10-22"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Lista 2: Scrittore/Scrittrice"
+          }, {
+            "text" : "L2"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "King Stephen"
+            }, {
+              "text" : "1947-09-21"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Lee Harper"
+            }, {
+              "text" : "1926-04-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Orwell George"
+            }, {
+              "text" : "1903-06-25"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L3",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Lista 3: Musicista"
+          }, {
+            "text" : "L3"
+          }, {
+            "text" : "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Jagger Mick"
+            }, {
+              "text" : "1943-07-26"
+            }, {
+              "text" : "3"
+            }, {
+              "text" : "1,2,3"
+            } ]
+          }, {
+            "alias" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Turner Tina"
+            }, {
+              "text" : "1939-11-26"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Wonder Stevie"
+            }, {
+              "text" : "1950-05-13"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L4",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Lista 4: Scienziato/Scienziata"
+          }, {
+            "text" : "L4"
+          }, {
+            "text" : "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Sottocongiunzione di liste Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Newton Isaac"
+            }, {
+              "text" : "1643-01-04"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Einstein Albert"
+            }, {
+              "text" : "1879-03-14"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Curie Marie"
+            }, {
+              "text" : "1867-11-07"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "a7792448-091c-34dd-9dce-1a194a706f82",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Meitner Lise"
+            }, {
+              "text" : "1968-10-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Hawking Stephen"
+            }, {
+              "text" : "1942-01-08"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        }, {
+          "alias" : "L5",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Lista 5: Matematico/Matematica"
+          }, {
+            "text" : "L5"
+          }, {
+            "text" : "Lista apparentmento Musiker, Mathematiker, Wissenschafter"
+          }, {
+            "text" : "Sottocongiunzione di liste Mathematiker, Wissenschafter"
+          } ],
+          "children" : [ {
+            "alias" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Galilei Galileo"
+            }, {
+              "text" : "1564-02-15"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Keppler Johannes"
+            }, {
+              "text" : "1571-12-27"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Descartes René"
+            }, {
+              "text" : "1596-03-31"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Germain Sophie"
+            }, {
+              "text" : "1776-04-01"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Kopernikus Nikolaus"
+            }, {
+              "text" : "1543-02-19"
+            }, {
+              "text" : "1"
+            }, {
+              "text" : "5"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Bianco"
+        }, {
+          "alias" : "candidates",
+          "max" : "5",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "3",
+          "blankText" : "Nessun nominativo selezionato"
+        } ]
+      }
+    } ]
+  } ]
+}

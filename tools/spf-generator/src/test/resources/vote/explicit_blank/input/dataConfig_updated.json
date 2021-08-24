@@ -1,0 +1,41 @@
+{
+  "electionEvent" : {
+    "id" : "11ac2e93dc774d3cbdae7a2770a2282d",
+    "alias" : "Test_std_explicitBlank",
+    "ballotBoxes" : [ {
+      "id" : "c2843bce6a4f423a8d9b50cfe3c1f16c",
+      "alias" : "FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "authId" : "e6e0a0bf-bc69-3465-bf3b-f60aaa326cda",
+      "vcsId" : "7e6cca6e204c42deba3cc6cfec9fbbb7",
+      "vcsAlias" : "vcs_FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "votingCardsGenerated" : 12,
+      "countingCircles" : [ {
+        "id" : "FR-MU-2309",
+        "domainOfInfluence" : [ {
+          "id" : "1AFF92E9-4DA8-11E6-89C7-00155D28151E",
+          "votes" : [ {
+            "id" : "3b70825240334d3f9efdccff988488ee",
+            "alias" : "vote-2",
+            "questions" : [ {
+              "alias" : "q1b2",
+              "options" : [ {
+                "id" : "c5dd6941f89546c8a0f0dc875acc7c39",
+                "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+                "primeNumber" : 187069
+              }, {
+                "id" : "7729545ac12a4c7789dfb6e1c7f88300",
+                "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+                "primeNumber" : 187009
+              }, {
+                "id" : "8bcbe3a038cf40058c538d66a3518953",
+                "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+                "primeNumber" : 18701
+              } ]
+            } ]
+          } ],
+          "elections" : [ ]
+        } ]
+      } ]
+    } ]
+  }
+}

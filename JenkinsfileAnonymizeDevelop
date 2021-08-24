@@ -1,0 +1,75 @@
+#!groovy
+/*
+ * Copyright 2021 by Swiss Post, Information Technology Services
+*
+*/
+
+@Library(['pipeline-library@master', 'evoting-pipeline@master']) _
+
+def PROJECT_NAME = 'evoting'
+def SCM_URL = "https://gitit.post.ch/scm/evotingecosystem/evoting.git"
+def SCM_URL_ANON = "https://gitit.post.ch/scm/evoting-anonymized/evoting.git"
+
+pipeline {
+
+	agent {
+		label 'apps-slaves-evoting'
+	}
+
+	options {
+		disableConcurrentBuilds()
+		buildDiscarder(logRotator(numToKeepStr: '10'))
+		ansiColor('xterm')
+		timestamps()
+	}
+
+	stages {
+
+		stage('Prepare') {
+			steps {
+				step([$class: 'StashNotifier'])
+				cleanWs()
+				clone(
+						branch: "develop",
+						url: SCM_URL,
+						credentialsId: "s-cicd-evoting")
+			}
+		}
+
+		stage('ReworkPom') {
+			steps {
+				removeSubModules(
+						modules: ['online-voting-admin','tools\\/ech-counter','tools\\/spf-generator','tools\\/integration-tools-packager','tools\\/ech-file-converter','tools\\/tools-commons','tools\\/config-tenant','tools\\/config-platformroot','packaging','database'],
+						masterBranchName: 'develop')
+			}
+		}
+
+		stage('Anonymize') {
+			steps {
+				anonymization(
+						gitAnonymousUserName: "SwissPost-Bot",
+						gitAnonymousUserEmail: "evotingspoc@poste.ch",
+						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,online-voting-admin/,packaging/,ide/,database/");
+			}
+		}
+
+		stage('push target branch') {
+			steps {
+				forcePush(
+						branch: 'pre-publication-develop',
+						url: SCM_URL_ANON,
+						credentialsId: "s-cicd-evoting");
+			}
+		}
+
+	}
+
+	post {
+		always {
+			step([$class: 'StashNotifier'])
+		}
+		failure {
+			sendBuildMail(projectName: PROJECT_NAME, message: 'Hi, e-Voting develop anonymisation build has failed', onError: true, toCommitters: true)
+		}
+	}
+}

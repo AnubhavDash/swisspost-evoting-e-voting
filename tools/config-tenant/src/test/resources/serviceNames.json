@@ -1,0 +1,9 @@
+{
+  "serviceNames": [
+    "AP",
+    "AC",
+    "EIC",
+    "VVC",
+    "WC"
+  ]
+}

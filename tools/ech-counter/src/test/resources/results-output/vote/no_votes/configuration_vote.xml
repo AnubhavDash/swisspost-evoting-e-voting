@@ -1,0 +1,1995 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config:configuration xmlns:config="http://www.evoting.ch/xmlns/config/4">
+    <config:header>
+        <config:fileDate>2017-07-03T12:12:12</config:fileDate>
+        <config:voterTotal>33</config:voterTotal>
+        <config:partialDelivery>
+            <config:voterFrom>33</config:voterFrom>
+            <config:voterTo>33</config:voterTo>
+        </config:partialDelivery>
+    </config:header>
+    <config:contest>
+        <config:contestIdentification>test_vote_mixed</config:contestIdentification>
+        <config:contestDefaultLanguage>fr</config:contestDefaultLanguage>
+        <config:contestDate>2017-08-08</config:contestDate>
+        <config:contestDescription>
+            <config:contestDescriptionInfo>
+                <config:language>fr</config:language>
+                <config:contestDescription>Vote MIXED FR</config:contestDescription>
+            </config:contestDescriptionInfo>
+            <config:contestDescriptionInfo>
+                <config:language>de</config:language>
+                <config:contestDescription>Vote MIXED DE</config:contestDescription>
+            </config:contestDescriptionInfo>
+            <config:contestDescriptionInfo>
+                <config:language>rm</config:language>
+                <config:contestDescription>Vote MIXED RM</config:contestDescription>
+            </config:contestDescriptionInfo>
+            <config:contestDescriptionInfo>
+                <config:language>it</config:language>
+                <config:contestDescription>Vote MIXED IT</config:contestDescription>
+            </config:contestDescriptionInfo>
+        </config:contestDescription>
+        <config:evotingFromDate>2017-07-03T08:00:00+02:00</config:evotingFromDate>
+        <config:evotingToDate>2017-10-04T17:00:00+02:00</config:evotingToDate>
+        <config:voteInformation>
+            <config:vote>
+                <config:voteIdentification>vote_test_variant</config:voteIdentification>
+                <config:domainOfInfluence>doi1</config:domainOfInfluence>
+                <config:voteDescription>
+                    <config:voteDescriptionInfo>
+                        <config:language>fr</config:language>
+                        <config:voteDescription>Vote Description FR</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>de</config:language>
+                        <config:voteDescription>Vote Description DE</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>rm</config:language>
+                        <config:voteDescription>Vote Description RM</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>it</config:language>
+                        <config:voteDescription>Vote Description IT</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                </config:voteDescription>
+                <config:ballot>
+                    <config:ballotIdentification>ballot_test_1</config:ballotIdentification>
+                    <config:ballotPosition>1</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 1 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 1 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 1 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 1 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 1 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 1 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 1 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 1 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:variantBallot>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_1_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_1_1_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 1_1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 1_1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 1_1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 1_1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_1_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 1_1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 1_1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 1_1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 1_1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_1_3</config:answerIdentification>
+                                <config:answerPosition>3</config:answerPosition>
+                                <config:standardAnswerType>EMPTY</config:standardAnswerType>
+                                <config:hiddenAnswer>false</config:hiddenAnswer>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>BLANK 1_1_3 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>BLANK 1_1_3 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>BLANK 1_1_3 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>BLANK 1_1_3 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_1_2</config:questionIdentification>
+                            <config:questionPosition>2</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_2 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_2 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_2 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_2 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_2 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_2 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_2 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_2 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_1_2_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 1_2_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 1_2_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 1_2_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 1_2_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_2_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 1_2_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 1_2_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 1_2_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 1_2_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_2_3</config:answerIdentification>
+                                <config:answerPosition>3</config:answerPosition>
+                                <config:standardAnswerType>EMPTY</config:standardAnswerType>
+                                <config:hiddenAnswer>true</config:hiddenAnswer>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>BLANK 1_2_3 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>BLANK 1_2_3 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>BLANK 1_2_3 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>BLANK 1_2_3 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:tieBreakQuestion>
+                            <config:questionIdentification>tb_1_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+							<config:answerType>4</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_TB1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_TB1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_TB1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_TB1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_TB1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_TB1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 1_TB1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 1_TB1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_1_tb1_1</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardQuestionReference>q_1_1</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES a_1_tb1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES a_1_tb1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES a_1_tb1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES a_1_tb1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_tb1_2</config:answerIdentification>
+                                <config:answerPosition>3</config:answerPosition>
+                                <config:standardQuestionReference>q_1_2</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO a_1_tb1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO a_1_tb1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO a_1_tb1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO a_1_tb1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_1_tb1_3</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:hiddenAnswer>true</config:hiddenAnswer>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>BLANK 1_tb1_3 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>BLANK 1_tb1_3 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>BLANK 1_tb1_3 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>BLANK 1_tb1_3 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:tieBreakQuestion>
+                    </config:variantBallot>
+                </config:ballot>
+                <config:ballot>
+                    <config:ballotIdentification>ballot_test_2</config:ballotIdentification>
+                    <config:ballotPosition>2</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:variantBallot>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_2_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 2_1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 2_1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 2_1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 2_1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+							<config:answer>
+                                <config:answerIdentification>a_2_1_3</config:answerIdentification>
+                                <config:answerPosition>3</config:answerPosition>
+                                <config:standardAnswerType>EMPTY</config:standardAnswerType>
+                                <config:hiddenAnswer>false</config:hiddenAnswer>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>BLANK 2_1_3 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>BLANK 2_1_3 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>BLANK 2_1_3 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>BLANK 2_1_3 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_2_2</config:questionIdentification>
+                            <config:questionPosition>2</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_2 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_2 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_2 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_2 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_2 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_2 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_2 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_2 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_2_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_2_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_2_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_2_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_2_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_2_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 2_2_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 2_2_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 2_2_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 2_2_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:tieBreakQuestion>
+                            <config:questionIdentification>tb_2_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+							<config:answerType>4</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_TB1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_TB1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_TB1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_TB1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_TB1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_TB1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_TB1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_TB1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_tb1_1</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardQuestionReference>q_2_1</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_tb1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_tb1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_tb1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_tb1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_tb1_2</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardQuestionReference>q_2_2</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_tb1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_tb1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_tb1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_tb1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+							<config:answer>
+                                <config:answerIdentification>a_2_tb1_3</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+								<config:hiddenAnswer>false</config:hiddenAnswer>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>BLANK 2_tb1_3 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>BLANK 2_tb1_3 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>BLANK 2_tb1_3 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>BLANK 2_tb1_3 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:tieBreakQuestion>
+                    </config:variantBallot>
+                </config:ballot>
+            </config:vote>
+        </config:voteInformation>
+        <config:voteInformation>
+            <config:vote>
+                <config:voteIdentification>vote_test_mix</config:voteIdentification>
+                <config:domainOfInfluence>doi2</config:domainOfInfluence>
+                <config:voteDescription>
+                    <config:voteDescriptionInfo>
+                        <config:language>fr</config:language>
+                        <config:voteDescription>Vote Description 2 FR</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>de</config:language>
+                        <config:voteDescription>Vote Description 2 DE</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>rm</config:language>
+                        <config:voteDescription>Vote Description 2 RM</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>it</config:language>
+                        <config:voteDescription>Vote Description 2 IT</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                </config:voteDescription>
+                <config:ballot>
+                    <config:ballotIdentification>ballot_test_2_1</config:ballotIdentification>
+                    <config:ballotPosition>1</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_1 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_1 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_1 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_1 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_1 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_1 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_1 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_1 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:variantBallot>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_2_1_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_1_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_1_1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_1_1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_1_1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_1_1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_1_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 2_1_1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 2_1_1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 2_1_1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 2_1_1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_2_1_2</config:questionIdentification>
+                            <config:questionPosition>2</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_2 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_2 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_2 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_2 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_2 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_2 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_2 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_2 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_2_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_1_2_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_1_2_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_1_2_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_1_2_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_2_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 2_1_2_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 2_1_2_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 2_1_2_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 2_1_2_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:tieBreakQuestion>
+                            <config:questionIdentification>tb_2_1_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+							<config:answerType>4</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_TB1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_TB1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_TB1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_TB1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_TB1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_TB1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 2_1_TB1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 2_1_TB1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_tb1_1</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardQuestionReference>q_2_1_1</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_1_tb1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_1_tb1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_1_tb1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_1_tb1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_2_1_tb1_2</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardQuestionReference>q_2_1_2</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 2_1_tb1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 2_1_tb1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 2_1_tb1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 2_1_tb1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:tieBreakQuestion>
+                    </config:variantBallot>
+                </config:ballot>
+                <config:ballot>
+                    <config:ballotIdentification>ballot_test 2_2</config:ballotIdentification>
+                    <config:ballotPosition>2</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_2 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_2 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_2 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_2 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_2 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_2 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 2_2 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 2_2 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:standardBallot>
+                        <config:questionIdentification>q_2_2_1</config:questionIdentification>
+                        <config:answerType>1</config:answerType>
+                        <config:ballotQuestion>
+                            <config:ballotQuestionInfo>
+                                <config:language>fr</config:language>
+                                <config:ballotQuestionTitle>TITLE 2_2_1 FR</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 2_2_1 FR</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>de</config:language>
+                                <config:ballotQuestionTitle>TITLE 2_2_1 DE</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 2_2_1 DE</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>rm</config:language>
+                                <config:ballotQuestionTitle>TITLE 2_2_1 RM</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 2_2_1 RM</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>it</config:language>
+                                <config:ballotQuestionTitle>TITLE 2_2_1 IT</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 2_2_1 IT</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                        </config:ballotQuestion>
+                        <config:answer>
+                            <config:answerIdentification>a_2_2_1_1</config:answerIdentification>
+                            <config:answerPosition>1</config:answerPosition>
+                            <config:standardAnswerType>YES</config:standardAnswerType>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>YES 2_2_1_1 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>YES 2_2_1_1 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>YES 2_2_1_1 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>YES 2_2_1_1 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                        <config:answer>
+                            <config:answerIdentification>a_2_2_1_2</config:answerIdentification>
+                            <config:answerPosition>2</config:answerPosition>
+                            <config:standardAnswerType>NO</config:standardAnswerType>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>NO 2_2_1_2 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>NO 2_2_1_2 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>NO 2_2_1_2 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>NO 2_2_1_2 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                        <config:answer>
+                            <config:answerIdentification>a_2_2_1_3</config:answerIdentification>
+                            <config:answerPosition>2</config:answerPosition>
+                            <config:standardAnswerType>EMPTY</config:standardAnswerType>
+                            <config:hiddenAnswer>false</config:hiddenAnswer>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>BK 2_2_1_3 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>BK 2_2_1_3 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>BK 2_2_1_3 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>BK 2_2_1_3 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                    </config:standardBallot>
+                </config:ballot>
+            </config:vote>
+        </config:voteInformation>
+        <config:voteInformation>
+            <config:vote>
+                <config:voteIdentification>vote_test_variant_3</config:voteIdentification>
+                <config:domainOfInfluence>doi3</config:domainOfInfluence>
+                <config:voteDescription>
+                    <config:voteDescriptionInfo>
+                        <config:language>fr</config:language>
+                        <config:voteDescription>Vote Description 3 FR</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>de</config:language>
+                        <config:voteDescription>Vote Description 3 DE</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>rm</config:language>
+                        <config:voteDescription>Vote Description 3 RM</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>it</config:language>
+                        <config:voteDescription>Vote Description 3 IT</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                </config:voteDescription>
+                <config:ballot>
+                    <config:ballotIdentification>ballot_test_3_1</config:ballotIdentification>
+                    <config:ballotPosition>1</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 3_1 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 3_1 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 3_1 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 3_1 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 3_1 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 3_1 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 3_1 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 3_1 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:variantBallot>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_3_1_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 3_1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 3_1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 3_1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 3_1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 3_1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 3_1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 3_1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 3_1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:standardQuestion>
+                            <config:questionIdentification>q_3_1_2</config:questionIdentification>
+                            <config:questionPosition>2</config:questionPosition>
+                            <config:answerType>1</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_2 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_2 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_2 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_2 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_2 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_2 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_2 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_2 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_2_1</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardAnswerType>YES</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 3_1_2_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 3_1_2_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 3_1_2_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 3_1_2_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_2_2</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardAnswerType>NO</config:standardAnswerType>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>NO 3_1_2_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>NO 3_1_2_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>NO 3_1_2_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>NO 3_1_2_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:standardQuestion>
+                        <config:tieBreakQuestion>
+                            <config:questionIdentification>3_1_tb_1</config:questionIdentification>
+                            <config:questionPosition>1</config:questionPosition>
+							<config:answerType>4</config:answerType>
+                            <config:ballotQuestion>
+                                <config:ballotQuestionInfo>
+                                    <config:language>fr</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_TB1 FR</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_TB1 FR</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>de</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_TB1 DE</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_TB1 DE</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>rm</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_TB1 RM</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_TB1 RM</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                                <config:ballotQuestionInfo>
+                                    <config:language>it</config:language>
+                                    <config:ballotQuestionTitle>TITLE 3_1_TB1 IT</config:ballotQuestionTitle>
+                                    <config:ballotQuestion>QUESTION 3_1_TB1 IT</config:ballotQuestion>
+                                </config:ballotQuestionInfo>
+                            </config:ballotQuestion>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_tb1_1</config:answerIdentification>
+                                <config:answerPosition>2</config:answerPosition>
+                                <config:standardQuestionReference>q_3_1_1</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 3_1_tb1_1 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 3_1_tb1_1 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 3_1_tb1_1 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 3_1_tb1_1 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                            <config:answer>
+                                <config:answerIdentification>a_3_1_tb1_2</config:answerIdentification>
+                                <config:answerPosition>1</config:answerPosition>
+                                <config:standardQuestionReference>q_3_1_2</config:standardQuestionReference>
+                                <config:answerInfo>
+                                    <config:language>fr</config:language>
+                                    <config:answer>YES 3_1_tb1_2 FR</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>de</config:language>
+                                    <config:answer>YES 3_1_tb1_2 DE</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>rm</config:language>
+                                    <config:answer>YES 3_1_tb1_2 RM</config:answer>
+                                </config:answerInfo>
+                                <config:answerInfo>
+                                    <config:language>it</config:language>
+                                    <config:answer>YES 3_1_tb1_2 IT</config:answer>
+                                </config:answerInfo>
+                            </config:answer>
+                        </config:tieBreakQuestion>
+                    </config:variantBallot>
+                </config:ballot>
+            </config:vote>
+        </config:voteInformation>
+		<config:voteInformation>
+            <config:vote>
+                <config:voteIdentification>vote_test_standard_4</config:voteIdentification>
+                <config:domainOfInfluence>doi4</config:domainOfInfluence>
+                <config:voteDescription>
+                    <config:voteDescriptionInfo>
+                        <config:language>fr</config:language>
+                        <config:voteDescription>Vote Description 4 FR</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>de</config:language>
+                        <config:voteDescription>Vote Description 4 DE</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>rm</config:language>
+                        <config:voteDescription>Vote Description 4 RM</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                    <config:voteDescriptionInfo>
+                        <config:language>it</config:language>
+                        <config:voteDescription>Vote Description 4 IT</config:voteDescription>
+                    </config:voteDescriptionInfo>
+                </config:voteDescription>
+				<config:ballot>
+                    <config:ballotIdentification>ballot_test 4_1</config:ballotIdentification>
+                    <config:ballotPosition>1</config:ballotPosition>
+                    <config:ballotDescription>
+                        <config:ballotDescriptionInfo>
+                            <config:language>fr</config:language>
+                            <config:ballotDescriptionLong>ballot Description 4_1 LONG FR</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 4_1 short FR</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>de</config:language>
+                            <config:ballotDescriptionLong>ballot Description 4_1 LONG DE</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 4_1 short DE</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>rm</config:language>
+                            <config:ballotDescriptionLong>ballot Description 4_1 LONG RM</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 4_1 short RM</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                        <config:ballotDescriptionInfo>
+                            <config:language>it</config:language>
+                            <config:ballotDescriptionLong>ballot Description 4_1 LONG IT</config:ballotDescriptionLong>
+                            <config:ballotDescriptionShort>ballot Description 4_1 short IT</config:ballotDescriptionShort>
+                        </config:ballotDescriptionInfo>
+                    </config:ballotDescription>
+                    <config:standardBallot>
+                        <config:questionIdentification>q_4_1_1</config:questionIdentification>
+                        <config:answerType>1</config:answerType>
+                        <config:ballotQuestion>
+                            <config:ballotQuestionInfo>
+                                <config:language>fr</config:language>
+                                <config:ballotQuestionTitle>TITLE 4_1_1 FR</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 4_1_1 FR</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>de</config:language>
+                                <config:ballotQuestionTitle>TITLE 4_1_1 DE</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 4_1_1 DE</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>rm</config:language>
+                                <config:ballotQuestionTitle>TITLE 4_1_1 RM</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 4_1_1 RM</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                            <config:ballotQuestionInfo>
+                                <config:language>it</config:language>
+                                <config:ballotQuestionTitle>TITLE 4_1_1 IT</config:ballotQuestionTitle>
+                                <config:ballotQuestion>QUESTION 4_1_1 IT</config:ballotQuestion>
+                            </config:ballotQuestionInfo>
+                        </config:ballotQuestion>
+                        <config:answer>
+                            <config:answerIdentification>a_4_1_1_1</config:answerIdentification>
+                            <config:answerPosition>1</config:answerPosition>
+                            <config:standardAnswerType>YES</config:standardAnswerType>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>YES 4_1_1_1 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>YES 4_1_1_1 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>YES 4_1_1_1 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>YES 4_1_1_1 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                        <config:answer>
+                            <config:answerIdentification>a_4_1_1_2</config:answerIdentification>
+                            <config:answerPosition>2</config:answerPosition>
+                            <config:standardAnswerType>NO</config:standardAnswerType>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>NO 4_1_1_2 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>NO 4_1_1_2 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>NO 4_1_1_2 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>NO 4_1_1_2 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                        <config:answer>
+                            <config:answerIdentification>a_4_1_1_3</config:answerIdentification>
+                            <config:answerPosition>2</config:answerPosition>
+                            <config:standardAnswerType>EMPTY</config:standardAnswerType>
+                            <config:hiddenAnswer>true</config:hiddenAnswer>
+                            <config:answerInfo>
+                                <config:language>fr</config:language>
+                                <config:answer>BK 4_1_1_3 FR</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>de</config:language>
+                                <config:answer>BK 4_1_1_3 DE</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>rm</config:language>
+                                <config:answer>BK 4_1_1_3 RM</config:answer>
+                            </config:answerInfo>
+                            <config:answerInfo>
+                                <config:language>it</config:language>
+                                <config:answer>BK 4_1_1_3 IT</config:answer>
+                            </config:answerInfo>
+                        </config:answer>
+                    </config:standardBallot>
+                </config:ballot>
+			</config:vote>
+		</config:voteInformation>
+    </config:contest>
+    <config:authorizations>
+        <config:authorization>
+            <config:authorizationIdentification>auth_id_1</config:authorizationIdentification>
+            <config:authorizationName>auth_name_1</config:authorizationName>
+            <config:authorizationAlias>auth_alias_1</config:authorizationAlias>
+            <config:authorizationTest>false</config:authorizationTest>
+            <config:authorizationFromDate>2017-07-03T08:00:00+02:00</config:authorizationFromDate>
+            <config:authorizationToDate>2017-10-04T17:00:00+02:00</config:authorizationToDate>
+            <config:authorizationGracePeriod>60</config:authorizationGracePeriod>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi1</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc1</config:id>
+				  <config:name>cc1</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi2</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc2</config:id>
+				  <config:name>cc2</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+        </config:authorization>
+        <config:authorization>
+            <config:authorizationIdentification>auth_id_2</config:authorizationIdentification>
+            <config:authorizationName>auth_name_2</config:authorizationName>
+            <config:authorizationAlias>auth_alias_2</config:authorizationAlias>
+            <config:authorizationTest>false</config:authorizationTest>
+            <config:authorizationFromDate>2017-07-03T08:00:00+02:00</config:authorizationFromDate>
+            <config:authorizationToDate>2017-10-04T17:00:00+02:00</config:authorizationToDate>
+            <config:authorizationGracePeriod>70</config:authorizationGracePeriod>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi1</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc1</config:id>
+				  <config:name>cc1</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi3</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc3</config:id>
+				  <config:name>cc3</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+        </config:authorization>
+		<config:authorization>
+            <config:authorizationIdentification>auth_id_3</config:authorizationIdentification>
+            <config:authorizationName>auth_name_3</config:authorizationName>
+            <config:authorizationAlias>auth_alias_3</config:authorizationAlias>
+            <config:authorizationTest>false</config:authorizationTest>
+            <config:authorizationFromDate>2017-07-03T08:00:00+02:00</config:authorizationFromDate>
+            <config:authorizationToDate>2017-10-04T17:00:00+02:00</config:authorizationToDate>
+            <config:authorizationGracePeriod>80</config:authorizationGracePeriod>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi1</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc1</config:id>
+				  <config:name>cc1</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+            <config:authorizationObject>
+				<config:domainOfInfluence>
+				  <config:id>doi4</config:id>
+				  <config:cantonCode>FR</config:cantonCode>
+				  <config:type>CH</config:type>
+				  <config:localId>1</config:localId>
+				</config:domainOfInfluence>
+				<config:countingCircle>
+				  <config:id>cc4</config:id>
+				  <config:name>cc4</config:name>
+				</config:countingCircle>
+            </config:authorizationObject>
+        </config:authorization>
+    </config:authorizations>
+    <config:register>
+        <config:voter>
+            <config:voterIdentification>voter_1</config:voterIdentification>
+            <config:authorization>auth_id_1</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1991</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>FEMALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName1</config:officialName>
+                <config:firstName>FirstName1</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-13</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>33</config:municipalityId>
+                    <config:municipalityName>MunName</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title</config:title>
+                    <config:firstName>firstName</config:firstName>
+                    <config:lastName>lastName</config:lastName>
+                    <config:street>street</config:street>
+                    <config:houseNumber>houseNumber</config:houseNumber>
+                    <config:dwellingNumber>dwellingNu</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxTe</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>123</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode</config:zipCode>
+                    <config:town>town</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+        <config:voter>
+            <config:voterIdentification>voter_2</config:voterIdentification>
+            <config:authorization>auth_id_2</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1992</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>MALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName2</config:officialName>
+                <config:firstName>FirstName2</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-13</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>33</config:municipalityId>
+                    <config:municipalityName>MunName2</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title2</config:title>
+                    <config:firstName>firstName2</config:firstName>
+                    <config:lastName>lastName2</config:lastName>
+                    <config:street>street2</config:street>
+                    <config:houseNumber>houseNumber2</config:houseNumber>
+                    <config:dwellingNumber>dwellingN2</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT2</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>123</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode2</config:zipCode>
+                    <config:town>town2</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine2</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine2</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine2</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine2</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine2</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine2</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue2</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+        <config:voter>
+            <config:voterIdentification>voter_3</config:voterIdentification>
+            <config:authorization>auth_id_2</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1989</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>MALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName3</config:officialName>
+                <config:firstName>FirstName3</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-13</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>33</config:municipalityId>
+                    <config:municipalityName>MunName3</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title3</config:title>
+                    <config:firstName>firstName3</config:firstName>
+                    <config:lastName>lastName3</config:lastName>
+                    <config:street>street3</config:street>
+                    <config:houseNumber>houseNumber3</config:houseNumber>
+                    <config:dwellingNumber>dwellingN3</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT3</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>123</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode3</config:zipCode>
+                    <config:town>town3</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine3</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine3</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine3</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine3</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine3</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine3</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue3</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_4</config:voterIdentification>
+            <config:authorization>auth_id_1</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1988</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>MALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName4</config:officialName>
+                <config:firstName>FirstName4</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-13</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>44</config:municipalityId>
+                    <config:municipalityName>MunName4</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title4</config:title>
+                    <config:firstName>firstName4</config:firstName>
+                    <config:lastName>lastName4</config:lastName>
+                    <config:street>street4</config:street>
+                    <config:houseNumber>houseNumber4</config:houseNumber>
+                    <config:dwellingNumber>dwellingN4</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT4</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>124</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode4</config:zipCode>
+                    <config:town>town4</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine4</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine4</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine4</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine4</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine4</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine4</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue4</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_5</config:voterIdentification>
+            <config:authorization>auth_id_2</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1988</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>FEMALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName5</config:officialName>
+                <config:firstName>FirstName5</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-13</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>55</config:municipalityId>
+                    <config:municipalityName>MunName5</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title5</config:title>
+                    <config:firstName>firstName5</config:firstName>
+                    <config:lastName>lastName5</config:lastName>
+                    <config:street>street5</config:street>
+                    <config:houseNumber>houseNumber5</config:houseNumber>
+                    <config:dwellingNumber>dwellingN5</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT5</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>125</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode5</config:zipCode>
+                    <config:town>town5</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine5</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine5</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine5</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine5</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine5</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine5</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue5</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_6</config:voterIdentification>
+            <config:authorization>auth_id_3</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1987</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>FEMALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName6</config:officialName>
+                <config:firstName>FirstName6</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-12-02</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>66</config:municipalityId>
+                    <config:municipalityName>MunName6</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title6</config:title>
+                    <config:firstName>firstName6</config:firstName>
+                    <config:lastName>lastName6</config:lastName>
+                    <config:street>street6</config:street>
+                    <config:houseNumber>houseNumber6</config:houseNumber>
+                    <config:dwellingNumber>dwellingN6</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT6</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>126</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode6</config:zipCode>
+                    <config:town>town6</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine6</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine6</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine6</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine6</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine6</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine6</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue6</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_7</config:voterIdentification>
+            <config:authorization>auth_id_3</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1986</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>MALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName7</config:officialName>
+                <config:firstName>FirstName7</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-11-02</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>77</config:municipalityId>
+                    <config:municipalityName>MunName7</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title7</config:title>
+                    <config:firstName>firstName7</config:firstName>
+                    <config:lastName>lastName7</config:lastName>
+                    <config:street>street7</config:street>
+                    <config:houseNumber>houseNumber7</config:houseNumber>
+                    <config:dwellingNumber>dwellingN7</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT7</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>127</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode7</config:zipCode>
+                    <config:town>town7</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine7</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine7</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine7</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine7</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine7</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine7</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue7</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_8</config:voterIdentification>
+            <config:authorization>auth_id_2</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1986</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>FEMALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName8</config:officialName>
+                <config:firstName>FirstName8</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-10-02</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>88</config:municipalityId>
+                    <config:municipalityName>MunName8</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title8</config:title>
+                    <config:firstName>firstName8</config:firstName>
+                    <config:lastName>lastName8</config:lastName>
+                    <config:street>street8</config:street>
+                    <config:houseNumber>houseNumber8</config:houseNumber>
+                    <config:dwellingNumber>dwellingN8</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT8</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>128</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode8</config:zipCode>
+                    <config:town>town8</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine8</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine8</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine8</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine8</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine8</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine8</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue8</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_9</config:voterIdentification>
+            <config:authorization>auth_id_1</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1985</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>FEMALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName9</config:officialName>
+                <config:firstName>FirstName9</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-09-02</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>99</config:municipalityId>
+                    <config:municipalityName>MunName9</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title9</config:title>
+                    <config:firstName>firstName9</config:firstName>
+                    <config:lastName>lastName9</config:lastName>
+                    <config:street>street9</config:street>
+                    <config:houseNumber>houseNumber9</config:houseNumber>
+                    <config:dwellingNumber>dwellingN9</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBoxT9</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>129</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode9</config:zipCode>
+                    <config:town>town9</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLine9</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLine9</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine9</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLine9</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLine9</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLine9</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressValue9</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+		<config:voter>
+            <config:voterIdentification>voter_10</config:voterIdentification>
+            <config:authorization>auth_id_3</config:authorization>
+            <config:extendedAuthenticationKeys>
+                <config:extendedAuthenticationKey>
+                    <config:name>birthYear</config:name>
+                    <config:value>1984</config:value>
+                </config:extendedAuthenticationKey>
+            </config:extendedAuthenticationKeys>
+			<config:sex>MALE</config:sex>
+			<config:voterType>SWISSRESIDENT</config:voterType>
+            <config:person>
+                <config:officialName>OfficialName10</config:officialName>
+                <config:firstName>FirstName10</config:firstName>
+                <config:sex>1</config:sex>
+                <config:dateOfBirth>2012-08-02</config:dateOfBirth>
+                <config:languageOfCorrespondance>de</config:languageOfCorrespondance>
+                <config:residenceCountryId>1</config:residenceCountryId>
+                <config:municipality>
+                    <config:municipalityId>11</config:municipalityId>
+                    <config:municipalityName>MunName10</config:municipalityName>
+                </config:municipality>
+                <config:physicalAddress>
+                    <config:title>title10</config:title>
+                    <config:firstName>firstName10</config:firstName>
+                    <config:lastName>lastName10</config:lastName>
+                    <config:street>street10</config:street>
+                    <config:houseNumber>houseNumb10</config:houseNumber>
+                    <config:dwellingNumber>dwellin10</config:dwellingNumber>
+                    <config:postOfficeBoxText>postOfficeBo10</config:postOfficeBoxText>
+                    <config:postOfficeBoxNumber>110</config:postOfficeBoxNumber>
+                    <config:zipCode>zipCode10</config:zipCode>
+                    <config:town>town10</config:town>
+                    <config:country>sz</config:country>
+                    <config:belowTitleLine>belowTitleLi10</config:belowTitleLine>
+                    <config:belowNameLine>belowNameLi10</config:belowNameLine>
+                    <config:belowStreetLine>belowStreetLine10</config:belowStreetLine>
+                    <config:belowPostOfficeBoxLine>belowPostOfficeBoxLi10</config:belowPostOfficeBoxLine>
+                    <config:belowTownLine>belowTownLi10</config:belowTownLine>
+                    <config:belowCountryLine>belowCountryLi10</config:belowCountryLine>
+                    <config:frankingArea>SWITZERLAND</config:frankingArea>
+                </config:physicalAddress>
+                <config:electronicAddress>
+                    <config:electronicAddressType>1</config:electronicAddressType>
+                    <config:electronicAddressValue>electronicAddressVal10</config:electronicAddressValue>
+                </config:electronicAddress>
+            </config:person>
+        </config:voter>
+    </config:register>
+</config:configuration>

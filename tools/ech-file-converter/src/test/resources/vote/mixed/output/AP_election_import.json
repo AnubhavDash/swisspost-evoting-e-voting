@@ -1,0 +1,717 @@
+{
+  "electionEvents" : [ {
+    "alias" : "Test_Vote_Single_Mix_Stand_Variant_EA",
+    "title" : "Test_Vote_Single_Mix_Stand_Variant_EA (FR)",
+    "description" : "Test_Vote_Single_Mix_Stand_Variant_EA (FR)",
+    "dateFrom" : "2017-09-30 00:00",
+    "dateTo" : "2018-12-31 23:59",
+    "gracePeriod" : 900,
+    "timeZone" : "+02:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_vote-89",
+      "description" : "ballot_vote-89",
+      "contests" : [ {
+        "entityId" : "contest_vote-89"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_vote-89",
+      "title" : "Andere Mix 1 (2513 Biberist) (FR)",
+      "alias" : "vote-89",
+      "description" : "Andere Mix 1 (2513 Biberist) (FR)",
+      "explanationText" : "",
+      "template" : "options",
+      "fullBlank" : "false",
+      "extraDataTypes" : {
+        "questionType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ],
+        "answerType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Wollen sie die Frage Andere Mix 1 (2513 Biberist) beantworten? (FR)"
+        } ],
+        "children" : [ {
+          "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      }, {
+        "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Acceptez-vous l’initiative populaire 1 ?"
+        } ],
+        "children" : [ {
+          "alias" : "d9540aa6-c36d-34d9-9cb3-5756d6693fcc",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      }, {
+        "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Acceptez-vous le contre-projet 1 de l’Assemblée fédérale ?"
+        } ],
+        "children" : [ {
+          "alias" : "d3fa6ff1-2104-3916-b364-478e16cd2948",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "03a43947-ee5d-3d5c-93db-b99a2d94f5bd",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      }, {
+        "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Question subsidiaire 1: Si le peuple et les cantons acceptaient à la fois l'initiative populaire 1 et le contre-projet 1 : Est-ce l'initiative populaire 1 ou le contre-projet 1 qui doit entrer en vigueur?"
+        } ],
+        "children" : [ {
+          "alias" : "5ab25f11-f872-3929-9eac-bb9e56153765",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Initiative"
+          } ]
+        }, {
+          "alias" : "3afa7402-cc42-3e4f-af61-19f6e73f63f4",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Contre-projet"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "d36028da-f07d-31d2-aa92-7569822e8e98", "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      }, {
+        "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "d9540aa6-c36d-34d9-9cb3-5756d6693fcc", "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      }, {
+        "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "d3fa6ff1-2104-3916-b364-478e16cd2948", "03a43947-ee5d-3d5c-93db-b99a2d94f5bd" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      }, {
+        "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "5ab25f11-f872-3929-9eac-bb9e56153765", "3afa7402-cc42-3e4f-af61-19f6e73f63f4" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "aaa3621c-7ca4-3398-afed-41153e17b5ec",
+      "alias" : "FR-CH-1|FR-MU-9999",
+      "title" : "CH de l'étranger",
+      "description" : "CH de l'étrangerFR-CH-1|FR-MU-9999",
+      "dateFrom" : "2017-09-30 00:00",
+      "dateTo" : "2018-12-31 23:59",
+      "gracePeriod" : 900,
+      "timeZone" : "+02:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_CH de l'étranger",
+      "alias" : "vcs_FR-CH-1|FR-MU-9999",
+      "title" : "vcs_CH de l'étranger",
+      "description" : "vcs_CH de l'étrangerFR-CH-1|FR-MU-9999",
+      "numberOfVotingCardsToGenerate" : 19,
+      "ballotBox" : {
+        "entityId" : "aaa3621c-7ca4-3398-afed-41153e17b5ec"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_vote-89",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Andere Mix 1 (2513 Biberist) (FR)",
+        "description" : "Andere Mix 1 (2513 Biberist) (FR)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Mix 1 (2513 Biberist) beantworten? (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Acceptez-vous l’initiative populaire 1 ?"
+          } ],
+          "children" : [ {
+            "alias" : "d9540aa6-c36d-34d9-9cb3-5756d6693fcc",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Acceptez-vous le contre-projet 1 de l’Assemblée fédérale ?"
+          } ],
+          "children" : [ {
+            "alias" : "d3fa6ff1-2104-3916-b364-478e16cd2948",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "03a43947-ee5d-3d5c-93db-b99a2d94f5bd",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Question subsidiaire 1: Si le peuple et les cantons acceptaient à la fois l'initiative populaire 1 et le contre-projet 1 : Est-ce l'initiative populaire 1 ou le contre-projet 1 qui doit entrer en vigueur?"
+          } ],
+          "children" : [ {
+            "alias" : "5ab25f11-f872-3929-9eac-bb9e56153765",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Initiative"
+            } ]
+          }, {
+            "alias" : "3afa7402-cc42-3e4f-af61-19f6e73f63f4",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Contre-projet"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Andere Mix 1 (2513 Biberist) (DE)",
+        "description" : "Andere Mix 1 (2513 Biberist) (DE)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Mix 1 (2513 Biberist) beantworten? (DE)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen Sie die Volksinitiative 1 ?"
+          } ],
+          "children" : [ {
+            "alias" : "d9540aa6-c36d-34d9-9cb3-5756d6693fcc",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen Sie den Gegenentwurf 1 der Bundesversammlung annehmen ?"
+          } ],
+          "children" : [ {
+            "alias" : "d3fa6ff1-2104-3916-b364-478e16cd2948",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "03a43947-ee5d-3d5c-93db-b99a2d94f5bd",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Stichfrage 1: Falls sowohl die Volksinitiative 1 als auch der Gegenentwurf 1 von Volk und Ständen angenommen werden: Soll die Volksinitiative 1 oder der Gegenentwurf 1 in Kraft treten?"
+          } ],
+          "children" : [ {
+            "alias" : "5ab25f11-f872-3929-9eac-bb9e56153765",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Initiative"
+            } ]
+          }, {
+            "alias" : "3afa7402-cc42-3e4f-af61-19f6e73f63f4",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gegenentwurf"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Andere Mix 1 (2513 Biberist) (RM)",
+        "description" : "Andere Mix 1 (2513 Biberist) (RM)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Mix 1 (2513 Biberist) beantworten? (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Vulais Vus acceptar l’iniziativa dal pievel 1 ?"
+          } ],
+          "children" : [ {
+            "alias" : "d9540aa6-c36d-34d9-9cb3-5756d6693fcc",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Vulais Vus acceptar il cuntraproject 1 da l’assamblea federala ?"
+          } ],
+          "children" : [ {
+            "alias" : "d3fa6ff1-2104-3916-b364-478e16cd2948",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "03a43947-ee5d-3d5c-93db-b99a2d94f5bd",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Dumonda decisiva 1: En il cas ch’uschebain l’iniziativa dal pievel 1 sco er il cuntraproject 1 vegnan acceptads dal pievel e dals chantuns: duai l’iniziativa dal pievel 1 u il cuntraproject 1 entrar en vigur?"
+          } ],
+          "children" : [ {
+            "alias" : "5ab25f11-f872-3929-9eac-bb9e56153765",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Iniziativa"
+            } ]
+          }, {
+            "alias" : "3afa7402-cc42-3e4f-af61-19f6e73f63f4",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Cuntraproposta"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Andere Mix 1 (2513 Biberist) (IT)",
+        "description" : "Andere Mix 1 (2513 Biberist) (IT)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Mix 1 (2513 Biberist) beantworten? (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Volete accettare l’iniziativa popolare 1 ?"
+          } ],
+          "children" : [ {
+            "alias" : "d9540aa6-c36d-34d9-9cb3-5756d6693fcc",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "759c58f8-8d8f-34ac-b1ec-4987d1a0a79b",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Volete accettare il controprogetto 1 dell’Assemblea federale ?"
+          } ],
+          "children" : [ {
+            "alias" : "d3fa6ff1-2104-3916-b364-478e16cd2948",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "03a43947-ee5d-3d5c-93db-b99a2d94f5bd",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Domanda risolutiva 1: Nel caso in cui popolo e Cantoni accettino sia l’iniziativa popolare 1 sia il controprogetto 1, deve entrare in vigore l’iniziativa popolare 1 oppure il controprogetto 1?"
+          } ],
+          "children" : [ {
+            "alias" : "5ab25f11-f872-3929-9eac-bb9e56153765",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Iniziativa"
+            } ]
+          }, {
+            "alias" : "3afa7402-cc42-3e4f-af61-19f6e73f63f4",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Controprogetto"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        }, {
+          "alias" : "D089C72E-2653-11E6-AADC-00155D1E6503A",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        }, {
+          "alias" : "D089C72F-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        }, {
+          "alias" : "D089C730-2653-11E6-AADC-00155D1E6503",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        } ]
+      }
+    } ]
+  } ]
+}

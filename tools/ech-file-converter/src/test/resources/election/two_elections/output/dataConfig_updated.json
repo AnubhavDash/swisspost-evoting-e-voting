@@ -1,0 +1,301 @@
+{
+  "electionEvent" : {
+    "id" : "f2795c9c1812402783ccd08d2050f221",
+    "alias" : "josevi_duplicated_writeIns",
+    "ballotBoxes" : [ {
+      "id" : "fe49007f29174bfa8f750e242814d36a",
+      "alias" : "FR-BZ-1006|FR-MU-2309",
+      "authId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da",
+      "vcsId" : "813571e236fb4d6090dc8fe4c32a55d9",
+      "vcsAlias" : "vcs_FR-BZ-1006|FR-MU-2309",
+      "votingCardsGenerated" : 100,
+      "countingCircles" : [ {
+        "id" : "FR-MU-2309",
+        "domainOfInfluence" : [ {
+          "id" : "1B76E565-4DA8-11E6-89C7-00155D28151E",
+          "votes" : [ ],
+          "elections" : [ {
+            "id" : "3b95f7ab8210433489107dc18573232d",
+            "alias" : "majorz_wahl",
+            "numberOfSeats" : 2,
+            "lists" : [ {
+              "isBlank" : false,
+              "primeNumber" : 143387,
+              "candidatePositions" : [ {
+                "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+                "candidateListId" : "8b9bbf78-524e-31f9-9f8e-5f33fa6d2b94",
+                "primeNumber" : [ 14321 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "16123755-A5A8-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 143257,
+              "candidatePositions" : [ {
+                "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+                "candidateListId" : "3c150624-8567-36e6-9429-409c7d8d1a13",
+                "primeNumber" : [ 143249 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+                "candidateListId" : "209dff7d-1f36-3f14-a2c4-98e941fd1d8d",
+                "primeNumber" : [ 14303 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "5F712CDA-A5A8-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 143413,
+              "candidatePositions" : [ {
+                "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+                "candidateListId" : "8d3228e6-cd86-3e97-a0a1-e41a7240c97f",
+                "primeNumber" : [ 143483 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "9BCC071B-A5B2-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 143419,
+              "candidatePositions" : [ {
+                "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+                "candidateListId" : "a76e0f7f-716d-3804-9b42-3fa303eb3033",
+                "primeNumber" : [ 143141 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+                "candidateListId" : "e80ae267-637b-3a90-ac8f-99a2b0fbd59f",
+                "primeNumber" : [ 143503 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "1430301D-A5B3-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 143177,
+              "candidatePositions" : [ {
+                "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+                "candidateListId" : "ff6822d2-8d46-3ac3-871e-ae2048a7807f",
+                "primeNumber" : [ 143137 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "71275251-A5B3-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 14327,
+              "candidatePositions" : [ {
+                "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+                "candidateListId" : "3c9b89a0-cd2d-3c17-96af-cfc2b3ca0fd8",
+                "primeNumber" : [ 143063 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+                "candidateListId" : "e454c0aa-d74a-3df5-86f1-ca23b8d80e6b",
+                "primeNumber" : [ 143401 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "00A49147-A5B4-11E6-ACC2-00155D28151E"
+            }, {
+              "isBlank" : true,
+              "primeNumber" : 143159,
+              "candidatePositions" : [ {
+                "alias" : "9cdff8b8-09f5-3109-ae1e-d92282c72d34",
+                "candidateListId" : "9cdff8b8-09f5-3109-ae1e-d92282c72d34",
+                "primeNumber" : [ 143263 ],
+                "isBlank" : true
+              }, {
+                "alias" : "981c02a3-3348-39c6-90f9-3e9f40b6641d",
+                "candidateListId" : "981c02a3-3348-39c6-90f9-3e9f40b6641d",
+                "primeNumber" : [ 143501 ],
+                "isBlank" : true
+              } ],
+              "alias" : "76892ECC-A4D5-11E6-ACC2-00155D28151E"
+            } ],
+            "writeIns" : [ "143093", "143467" ]
+          }, {
+            "id" : "9f17b015af724ca58242fd9fadd96e7d",
+            "alias" : "Eidgenoessische_Wahlen",
+            "numberOfSeats" : 5,
+            "lists" : [ {
+              "isBlank" : false,
+              "primeNumber" : 14437,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7101",
+                "candidateListId" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+                "primeNumber" : [ 143699, 143729, 144589 ],
+                "initialAccumulation" : 3,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7104",
+                "candidateListId" : "8463349b-681a-3840-883a-3c6b9d76b859",
+                "primeNumber" : [ 14389, 143947, 144479 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7105",
+                "candidateListId" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+                "primeNumber" : [ 143711, 144037, 144289 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L1"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 143629,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7106",
+                "candidateListId" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+                "primeNumber" : [ 143677, 144031, 144701 ],
+                "initialAccumulation" : 3,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7109",
+                "candidateListId" : "e6a06a3c-bb27-3cd0-8f0a-56b8c00cb9f3",
+                "primeNumber" : [ 143953, 144071, 144383 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7110",
+                "candidateListId" : "0cfb211b-0f83-3dae-8651-db6b1d600782",
+                "primeNumber" : [ 143519, 14387, 144241 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L2"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 144223,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7111",
+                "candidateListId" : "8e93d23e-1791-3a9f-8b6b-4b120f681ac3",
+                "primeNumber" : [ 143827, 143999, 144541 ],
+                "initialAccumulation" : 3,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7114",
+                "candidateListId" : "8e7f887a-b478-309c-87be-9ca34330bcdf",
+                "primeNumber" : [ 143509, 143791, 143981 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7115",
+                "candidateListId" : "d200acdc-84fb-32bf-8cef-fb7131505619",
+                "primeNumber" : [ 143527, 144139, 14449 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L3"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 144709,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7116",
+                "candidateListId" : "cf878505-fa4a-359b-9030-582d7c43c98e",
+                "primeNumber" : [ 143743, 144173, 144563 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7117",
+                "candidateListId" : "0e83280f-68c6-3961-89b7-19dc889fba53",
+                "primeNumber" : [ 143651, 144539, 144671 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7118",
+                "candidateListId" : "650934ef-2602-3691-9e86-30eb8fcf3bc3",
+                "primeNumber" : [ 14423, 144731, 144751 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7119",
+                "candidateListId" : "a7792448-091c-34dd-9dce-1a194a706f82",
+                "primeNumber" : [ 143593, 143831, 143971 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7120",
+                "candidateListId" : "6afde4ce-ea6c-310a-af3e-506e265d94a0",
+                "primeNumber" : [ 143821, 144307, 144763 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L4"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 144161,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7121",
+                "candidateListId" : "60afb6a8-b4b1-32e9-bec3-2a01a6d6eaca",
+                "primeNumber" : [ 143797, 144349, 144497 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7122",
+                "candidateListId" : "78044b2a-1a5c-387d-9a06-78687bc962e7",
+                "primeNumber" : [ 143513, 143719, 144259 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7123",
+                "candidateListId" : "9a1d536d-ea52-30d6-9cba-87a714c5fb02",
+                "primeNumber" : [ 143807, 144409, 144719 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7124",
+                "candidateListId" : "6d82cd23-63af-3690-836c-86191d0f9d2a",
+                "primeNumber" : [ 143537, 143617, 14411 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7125",
+                "candidateListId" : "0ca509bc-5ddc-39c6-aaa9-b5b103c12b0d",
+                "primeNumber" : [ 14401, 144013, 144247 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L5"
+            }, {
+              "isBlank" : true,
+              "primeNumber" : 144341,
+              "candidatePositions" : [ {
+                "alias" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "candidateListId" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "primeNumber" : [ 143669 ],
+                "isBlank" : true
+              }, {
+                "alias" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "candidateListId" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "primeNumber" : [ 143813 ],
+                "isBlank" : true
+              }, {
+                "alias" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "candidateListId" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "primeNumber" : [ 14431 ],
+                "isBlank" : true
+              }, {
+                "alias" : "106d69cf-21e5-39f8-b05f-812ba614253b",
+                "candidateListId" : "106d69cf-21e5-39f8-b05f-812ba614253b",
+                "primeNumber" : [ 144407 ],
+                "isBlank" : true
+              }, {
+                "alias" : "fe9b17e6-94db-3f42-8f39-dd7dca35ef19",
+                "candidateListId" : "fe9b17e6-94db-3f42-8f39-dd7dca35ef19",
+                "primeNumber" : [ 144583 ],
+                "isBlank" : true
+              } ],
+              "alias" : "List99"
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "electionEvent" : {
+    "alias" : "Test_answerType1-7_explicitBlank_true_false",
+    "ballotBoxes" : [ {
+      "alias" : "FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "authId" : "e6e0a0bf-bc69-3465-bf3b-f60aaa326cda",
+      "vcsAlias" : "vcs_FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "votingCardsGenerated" : 19,
+      "countingCircles" : [ {
+        "id" : "FR-MU-2309",
+        "domainOfInfluence" : [ {
+          "id" : "1AFF92E9-4DA8-11E6-89C7-00155D28151E",
+          "votes" : [ {
+            "alias" : "vote-1",
+            "questions" : [ {
+              "alias" : "q1b1",
+              "options" : [ {
+                "alias" : "31a2396f-f5ca-308b-a217-fc6b540e7e2e"
+              }, {
+                "alias" : "172dcfec-76f4-3940-b246-c8b3d4dcd30a"
+              } ]
+            } ]
+          }, {
+            "alias" : "vote-2",
+            "questions" : [ {
+              "alias" : "q1b2",
+              "options" : [ {
+                "alias" : "32877a52-5f29-3d75-b069-f55f49870728"
+              }, {
+                "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f"
+              }, {
+                "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618"
+              } ]
+            } ]
+          } ],
+          "elections" : [ ]
+        }, {
+          "id" : "21611090-4DB4-11E6-89C7-00155D28151E",
+          "votes" : [ {
+            "alias" : "vote-3",
+            "questions" : [ {
+              "alias" : "q1b4",
+              "options" : [ {
+                "alias" : "33b3b13c-28a6-3383-9824-a6de82b80697"
+              }, {
+                "alias" : "a99f1245-1dc1-3dd8-a6ad-6515352b5572"
+              } ]
+            } ]
+          }, {
+            "alias" : "vote-4",
+            "questions" : [ {
+              "alias" : "q1b6",
+              "options" : [ {
+                "alias" : "ecd30f0c-1dc0-3048-9f65-d6641bf2a75c"
+              }, {
+                "alias" : "9556d05f-8220-31f8-b7c1-0755817aab0c"
+              }, {
+                "alias" : "61595bb9-5bab-3b2d-a4b9-b5723e6353e7"
+              } ]
+            }, {
+              "alias" : "q2b6",
+              "options" : [ {
+                "alias" : "75e5479a-d79c-385e-af99-3f809fe62948"
+              }, {
+                "alias" : "cc247100-f081-3be1-b2a9-94ab2a7d8f2a"
+              }, {
+                "alias" : "28ab3eae-6c41-3353-8a74-43e33b20b956"
+              } ]
+            }, {
+              "alias" : "q3b6",
+              "options" : [ {
+                "alias" : "e6b79d10-556d-36e4-8d82-65650918bd42"
+              }, {
+                "alias" : "c9815e9f-a23d-362b-8b49-f258cb23474d"
+              }, {
+                "alias" : "eb257bf7-dcb3-3a7b-be4f-008cba4c6ae8"
+              } ]
+            } ]
+          }, {
+            "alias" : "vote-5",
+            "questions" : [ {
+              "alias" : "q1b8",
+              "options" : [ {
+                "alias" : "c84900ea-92f2-3347-ba8a-e278cd8493ec"
+              }, {
+                "alias" : "54f3c012-749f-39c9-aed2-e927ae1c6382"
+              }, {
+                "alias" : "f4044803-cc58-341b-bbfe-3d625e356bf6"
+              } ]
+            }, {
+              "alias" : "q2b8",
+              "options" : [ {
+                "alias" : "85dfe9fc-ecc7-3a8e-b1f8-7b5e28ac6cea"
+              }, {
+                "alias" : "cb714928-b117-3725-8c60-ab8b67506cd9"
+              }, {
+                "alias" : "d7a7edbf-6876-3194-b3eb-a2b35bd7bc2f"
+              } ]
+            }, {
+              "alias" : "q3b8",
+              "options" : [ {
+                "alias" : "ba6779a5-1a14-3544-acbb-204650b6201c"
+              }, {
+                "alias" : "fe80cd4a-a914-3d76-af1a-f8bcdd021a32"
+              }, {
+                "alias" : "ad8fa22b-3fe7-3669-a5ac-37a7b6ec1aff"
+              } ]
+            } ]
+          }, {
+            "alias" : "vote-6",
+            "questions" : [ {
+              "alias" : "q1b10",
+              "options" : [ {
+                "alias" : "a5f64452-18e7-33cc-9858-9244018020d6"
+              }, {
+                "alias" : "bb9eada7-79ac-3564-a010-af958241b278"
+              }, {
+                "alias" : "c213e256-a207-3c29-a5cf-16cea7f23473"
+              } ]
+            }, {
+              "alias" : "q2b10",
+              "options" : [ {
+                "alias" : "d4f27b7e-0be2-3dfe-85a1-c065e303bf9f"
+              }, {
+                "alias" : "fbccb084-edf8-3ef9-a855-0a6a09949a24"
+              }, {
+                "alias" : "c63068e5-accc-3de4-9362-30babcf39ec7"
+              } ]
+            }, {
+              "alias" : "q3b10",
+              "options" : [ {
+                "alias" : "9e0e5ccc-30ab-3828-8b5c-a25cc4155a70"
+              }, {
+                "alias" : "2f35233f-5abd-35ab-84bf-e0f52fb7aa61"
+              }, {
+                "alias" : "70480245-a891-351a-a7f5-7dbf6bf0a1b1"
+              } ]
+            } ]
+          }, {
+            "alias" : "vote-7",
+            "questions" : [ {
+              "alias" : "q1b12",
+              "options" : [ {
+                "alias" : "2b5d2fed-2eaf-38ee-b68c-69563767149a"
+              }, {
+                "alias" : "7d00ec6d-b379-3704-8979-c1d9e54c8a86"
+              }, {
+                "alias" : "de9f71e0-5eb9-356d-92ea-2f7013cab697"
+              } ]
+            }, {
+              "alias" : "q2b12",
+              "options" : [ {
+                "alias" : "6cdc61fe-eb9a-3ee7-b95b-cf9054db1bfb"
+              }, {
+                "alias" : "1b57e702-a3fc-3a06-8360-bd9e63b08903"
+              }, {
+                "alias" : "f1a6192a-898e-361c-bc51-7614e5a5235f"
+              } ]
+            }, {
+              "alias" : "q3b12",
+              "options" : [ {
+                "alias" : "39110d88-9e4c-30f0-9c2a-25745c74a208"
+              }, {
+                "alias" : "83ce7091-6f83-3c63-a9af-68504ae8e221"
+              }, {
+                "alias" : "22d0a065-ef9d-3916-ae07-2b28a368a538"
+              } ]
+            } ]
+          } ],
+          "elections" : [ ]
+        } ]
+      } ]
+    } ]
+  }
+}

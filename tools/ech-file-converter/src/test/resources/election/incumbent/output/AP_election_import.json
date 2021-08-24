@@ -1,0 +1,1272 @@
+{
+  "electionEvents" : [ {
+    "alias" : "test_config_v4",
+    "title" : "Demo BK Nationale Wahlen Freiburg",
+    "description" : "Demo BK Nationale Wahlen Freiburg",
+    "dateFrom" : "2018-08-23 00:00",
+    "dateTo" : "2018-09-23 00:00",
+    "gracePeriod" : 900,
+    "timeZone" : "+01:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_Eidgenoessische_Wahlen",
+      "description" : "ballot_Eidgenoessische_Wahlen",
+      "contests" : [ {
+        "entityId" : "contest_Eidgenoessische_Wahlen"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "title" : "Nationalratswahl",
+      "alias" : "Eidgenoessische_Wahlen",
+      "description" : "Nationalratswahl",
+      "explanationText" : "",
+      "template" : "listsAndCandidates",
+      "fullBlank" : "true",
+      "extraDataTypes" : {
+        "listType" : [ {
+          "name" : "Party Name",
+          "key" : "attribute1"
+        }, {
+          "name" : "ListUnion",
+          "key" : "attribute2"
+        }, {
+          "name" : "ListUnion",
+          "key" : "attribute3"
+        } ],
+        "candidateType" : [ {
+          "name" : "Candidate text",
+          "key" : "attribute1"
+        }, {
+          "name" : "Candidate Text",
+          "key" : "attribute2"
+        }, {
+          "name" : "Candidate Text",
+          "key" : "attribute3"
+        }, {
+          "name" : "Position on List DE",
+          "key" : "positionOnList"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "L1",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste Nr. 1 : Christlichdemokratische Volkspartei des Kantons Freiburg (CVP)"
+        }, {
+          "text" : "Diese Liste ist verbunden mit:"
+        }, {
+          "text" : "Diese Liste hat eine Unterlistenverbindung mit:"
+        } ],
+        "children" : [ {
+          "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.01 de Buman Dominique"
+          }, {
+            "text" : "Jurist, Nationalrat, Freiburg"
+          }, {
+            "text" : "Bisher"
+          }, {
+            "text" : "1"
+          } ]
+        }, {
+          "alias" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.02 Bulliard-Marbach Christine"
+          }, {
+            "text" : "Leiterin eines Landwirtschaftsbetriebs, Nationalrätin, Gemeindepräsidentin, Ueberstorf"
+          }, {
+            "text" : "Bisher"
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.03 Collomb Eric"
+          }, {
+            "text" : "Geschäftsführer, Grossrat, Lully"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "3"
+          } ]
+        }, {
+          "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.04 Aebischer Susanne"
+          }, {
+            "text" : "Organisationsberaterin, Coach BSO und Erwachsenenbildnerin, Grossrätin, Kerzers"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.05 Butty Dominique"
+          }, {
+            "text" : "Dr. med. der Veterinärmedizin, Grossrat, Romont"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "5"
+          } ]
+        }, {
+          "alias" : "95b18e04-696f-3bcb-ac52-592c99aab328",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.06 Doutaz Jean-Pierre"
+          }, {
+            "text" : "Unternehmer, Grossrat, Ammann von Gruyères, Epagny"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "6"
+          } ]
+        }, {
+          "alias" : "86c2bf6c-d997-324a-911a-89c1fcadeb40",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "01.07 Ducotterd Christian"
+          }, {
+            "text" : "Meisterlandwirt, Grossrat, Ammann, Grolley"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "7"
+          } ]
+        } ]
+      }, {
+        "alias" : "L2",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Liste Nr. 2 : Sozialdemokratische Partei"
+        }, {
+          "text" : ""
+        }, {
+          "text" : ""
+        } ],
+        "children" : [ {
+          "alias" : "1600de95-a406-38e2-8c14-94daaa401944",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.01 Steiert Jean-François"
+          }, {
+            "text" : "Nationalrat, Delegierter für interkantonale Angelegenheiten, Freiburg"
+          }, {
+            "text" : "Bisher"
+          }, {
+            "text" : "1"
+          } ]
+        }, {
+          "alias" : "6031acca-2d86-3a15-bfcf-b28aac455de6",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.02 Piller Carrard Valérie"
+          }, {
+            "text" : "Nationalrätin, Kaufmännische Angestellte, Cheyres"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "2"
+          } ]
+        }, {
+          "alias" : "734adcad-18fb-3e2d-989b-9fe866cc3626",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.03 Schneider Schüttel Ursula"
+          }, {
+            "text" : "Nationalrätin, Anwältin, Murten"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "3"
+          } ]
+        }, {
+          "alias" : "c914a7f3-3d7a-3309-ac84-26333b467ec1",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.04 Bonny David"
+          }, {
+            "text" : "Präsident des Grossen Rates, Stellvertreter der Direktion (GYB), Prez-vers-Noréaz"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "4"
+          } ]
+        }, {
+          "alias" : "3845e764-cd8a-30e5-b3b0-89b83f7c788f",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.05 Emonet Gaétan"
+          }, {
+            "text" : "Grossrat, Lehrer, Remaufens"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "5"
+          } ]
+        }, {
+          "alias" : "23beafc4-cae4-335c-8c1b-d1a5d881a4bb",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.06 Krattinger-Jutzet Ursula"
+          }, {
+            "text" : "Grossrätin, Lehrerin, Düdingen"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "6"
+          } ]
+        }, {
+          "alias" : "7fddcdc7-8d5f-310c-9dba-8ee811ba6733",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "02.07 Mauron Pierre"
+          }, {
+            "text" : "Grossrat, Anwalt, Riaz"
+          }, {
+            "text" : ""
+          }, {
+            "text" : "7"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "lists",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "L1", "L2" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Leer"
+      }, {
+        "alias" : "candidates",
+        "max" : "7",
+        "min" : "1",
+        "writeIn" : "false",
+        "choices" : [ "a1594175-ddaa-3dd2-9eb6-c4727faa338c", "536d35fd-af86-318e-a36a-c603f4827e0e", "1d6a1c2e-926b-32f5-9e85-46c231f9ba71", "8463349b-681a-3840-883a-3c6b9d76b859", "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc", "95b18e04-696f-3bcb-ac52-592c99aab328", "86c2bf6c-d997-324a-911a-89c1fcadeb40", "1600de95-a406-38e2-8c14-94daaa401944", "6031acca-2d86-3a15-bfcf-b28aac455de6", "734adcad-18fb-3e2d-989b-9fe866cc3626", "c914a7f3-3d7a-3309-ac84-26333b467ec1", "3845e764-cd8a-30e5-b3b0-89b83f7c788f", "23beafc4-cae4-335c-8c1b-d1a5d881a4bb", "7fddcdc7-8d5f-310c-9dba-8ee811ba6733" ],
+        "fusions" : [ ],
+        "accumulation" : "2",
+        "blankText" : "Kein Name ausgewählt"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da",
+      "alias" : "FR-BZ-1006|FR-MU-2309",
+      "title" : "Wünnewil-Flamatt",
+      "description" : "Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+      "dateFrom" : "2018-08-23 00:00",
+      "dateTo" : "2018-09-23 00:00",
+      "gracePeriod" : 900,
+      "timeZone" : "+01:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_Wünnewil-Flamatt",
+      "alias" : "vcs_FR-BZ-1006|FR-MU-2309",
+      "title" : "vcs_Wünnewil-Flamatt",
+      "description" : "vcs_Wünnewil-FlamattFR-BZ-1006|FR-MU-2309",
+      "numberOfVotingCardsToGenerate" : 99,
+      "ballotBox" : {
+        "entityId" : "fc52c745-f35b-3c20-8ba5-4120b3cc02da"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Nationalratswahl",
+        "description" : "Nationalratswahl",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute2"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute3"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute2"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute3"
+          }, {
+            "name" : "Position on List DE",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 1 : Christlichdemokratische Volkspartei des Kantons Freiburg (CVP)"
+          }, {
+            "text" : "Diese Liste ist verbunden mit:"
+          }, {
+            "text" : "Diese Liste hat eine Unterlistenverbindung mit:"
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.01 de Buman Dominique"
+            }, {
+              "text" : "Jurist, Nationalrat, Freiburg"
+            }, {
+              "text" : "Bisher"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.02 Bulliard-Marbach Christine"
+            }, {
+              "text" : "Leiterin eines Landwirtschaftsbetriebs, Nationalrätin, Gemeindepräsidentin, Ueberstorf"
+            }, {
+              "text" : "Bisher"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.03 Collomb Eric"
+            }, {
+              "text" : "Geschäftsführer, Grossrat, Lully"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.04 Aebischer Susanne"
+            }, {
+              "text" : "Organisationsberaterin, Coach BSO und Erwachsenenbildnerin, Grossrätin, Kerzers"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.05 Butty Dominique"
+            }, {
+              "text" : "Dr. med. der Veterinärmedizin, Grossrat, Romont"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "95b18e04-696f-3bcb-ac52-592c99aab328",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.06 Doutaz Jean-Pierre"
+            }, {
+              "text" : "Unternehmer, Grossrat, Ammann von Gruyères, Epagny"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "86c2bf6c-d997-324a-911a-89c1fcadeb40",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.07 Ducotterd Christian"
+            }, {
+              "text" : "Meisterlandwirt, Grossrat, Ammann, Grolley"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 2 : Sozialdemokratische Partei"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "1600de95-a406-38e2-8c14-94daaa401944",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.01 Steiert Jean-François"
+            }, {
+              "text" : "Nationalrat, Delegierter für interkantonale Angelegenheiten, Freiburg"
+            }, {
+              "text" : "Bisher"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "6031acca-2d86-3a15-bfcf-b28aac455de6",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.02 Piller Carrard Valérie"
+            }, {
+              "text" : "Nationalrätin, Kaufmännische Angestellte, Cheyres"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "734adcad-18fb-3e2d-989b-9fe866cc3626",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.03 Schneider Schüttel Ursula"
+            }, {
+              "text" : "Nationalrätin, Anwältin, Murten"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "c914a7f3-3d7a-3309-ac84-26333b467ec1",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.04 Bonny David"
+            }, {
+              "text" : "Präsident des Grossen Rates, Stellvertreter der Direktion (GYB), Prez-vers-Noréaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "3845e764-cd8a-30e5-b3b0-89b83f7c788f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.05 Emonet Gaétan"
+            }, {
+              "text" : "Grossrat, Lehrer, Remaufens"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "23beafc4-cae4-335c-8c1b-d1a5d881a4bb",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.06 Krattinger-Jutzet Ursula"
+            }, {
+              "text" : "Grossrätin, Lehrerin, Düdingen"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "7fddcdc7-8d5f-310c-9dba-8ee811ba6733",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.07 Mauron Pierre"
+            }, {
+              "text" : "Grossrat, Anwalt, Riaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        }, {
+          "alias" : "candidates",
+          "max" : "7",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "2",
+          "blankText" : "Kein Name ausgewählt"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Election du Conseil national",
+        "description" : "Election du Conseil national",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute2"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute3"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute2"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute3"
+          }, {
+            "name" : "Position on List FR",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 1 : Parti démocrate-chrétien fribourgeois (PDC)"
+          }, {
+            "text" : "Diese Liste ist verbunden mit: (FR)"
+          }, {
+            "text" : "Diese Liste hat eine Unterlistenverbindung mit: (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.01 de Buman Dominique"
+            }, {
+              "text" : "juriste, conseiller national, Fribourg"
+            }, {
+              "text" : "sortant"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.02 Bulliard-Marbach Christine"
+            }, {
+              "text" : "responsable d'une exploitation agricole, conseillère nationale, syndique, Ueberstorf"
+            }, {
+              "text" : "sortant"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.03 Collomb Eric"
+            }, {
+              "text" : "directeur d'entreprise, député, Lully"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.04 Aebischer Susanne"
+            }, {
+              "text" : "conseillère en organisation, coach BSO et formatrice d'adultes, députée, Kerzers"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.05 Butty Dominique"
+            }, {
+              "text" : "dr. med. vétérinaire, député, Romont"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "95b18e04-696f-3bcb-ac52-592c99aab328",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.06 Doutaz Jean-Pierre"
+            }, {
+              "text" : "chef d'entreprise, député, syndic de Gruyères, Epagny"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "86c2bf6c-d997-324a-911a-89c1fcadeb40",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.07 Ducotterd Christian"
+            }, {
+              "text" : "maître agriculteur, député, syndic, Grolley"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 2 : Parti socialiste fribourgeois"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "1600de95-a406-38e2-8c14-94daaa401944",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.01 Steiert Jean-François"
+            }, {
+              "text" : "conseiller national, délégué aux affaires intercantonales, Fribourg"
+            }, {
+              "text" : "sortant"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "6031acca-2d86-3a15-bfcf-b28aac455de6",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.02 Piller Carrard Valérie"
+            }, {
+              "text" : "conséillère nationale, employée de commerce, Cheyres"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "734adcad-18fb-3e2d-989b-9fe866cc3626",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.03 Schneider Schüttel Ursula"
+            }, {
+              "text" : "conseillère nationale, avocate, Morat"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "c914a7f3-3d7a-3309-ac84-26333b467ec1",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.04 Bonny David"
+            }, {
+              "text" : "président du Grand Conseil, adj. de direction (GYB), Prez-vers-Noréaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "3845e764-cd8a-30e5-b3b0-89b83f7c788f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.05 Emonet Gaétan"
+            }, {
+              "text" : "député, enseignant, Remaufens"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "23beafc4-cae4-335c-8c1b-d1a5d881a4bb",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.06 Krattinger-Jutzet Ursula"
+            }, {
+              "text" : "députée, enseignante, Guin"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "7fddcdc7-8d5f-310c-9dba-8ee811ba6733",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.07 Mauron Pierre"
+            }, {
+              "text" : "député, avocat, Riaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blanc"
+        }, {
+          "alias" : "candidates",
+          "max" : "7",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "2",
+          "blankText" : "Aucun nom sélectionné"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Nationalratswahl",
+        "description" : "Nationalratswahl",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute2"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute3"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute2"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute3"
+          }, {
+            "name" : "Position on List RM",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 1 : Christlichdemokratische Volkspartei des Kantons Freiburg (CVP)"
+          }, {
+            "text" : "Diese Liste ist verbunden mit: (RM)"
+          }, {
+            "text" : "Diese Liste hat eine Unterlistenverbindung mit: (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.01 de Buman Dominique"
+            }, {
+              "text" : "Jurist, Nationalrat, Freiburg"
+            }, {
+              "text" : "Bisher (RM)"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.02 Bulliard-Marbach Christine"
+            }, {
+              "text" : "Leiterin eines Landwirtschaftsbetriebs, Nationalrätin, Gemeindepräsidentin, Ueberstorf"
+            }, {
+              "text" : "Bisher (RM)"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.03 Collomb Eric"
+            }, {
+              "text" : "Geschäftsführer, Grossrat, Lully"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.04 Aebischer Susanne"
+            }, {
+              "text" : "Organisationsberaterin, Coach BSO und Erwachsenenbildnerin, Grossrätin, Kerzers"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.05 Butty Dominique"
+            }, {
+              "text" : "Dr. med. der Veterinärmedizin, Grossrat, Romont"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "95b18e04-696f-3bcb-ac52-592c99aab328",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.06 Doutaz Jean-Pierre"
+            }, {
+              "text" : "Unternehmer, Grossrat, Ammann von Gruyères, Epagny"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "86c2bf6c-d997-324a-911a-89c1fcadeb40",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.07 Ducotterd Christian"
+            }, {
+              "text" : "Meisterlandwirt, Grossrat, Ammann, Grolley"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 2 : Sozialdemokratische Partei"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "1600de95-a406-38e2-8c14-94daaa401944",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.01 Steiert Jean-François"
+            }, {
+              "text" : "Nationalrat, Delegierter für interkantonale Angelegenheiten, Freiburg"
+            }, {
+              "text" : "Bisher (RM)"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "6031acca-2d86-3a15-bfcf-b28aac455de6",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.02 Piller Carrard Valérie"
+            }, {
+              "text" : "Nationalrätin, Kaufmännische Angestellte, Cheyres"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "734adcad-18fb-3e2d-989b-9fe866cc3626",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.03 Schneider Schüttel Ursula"
+            }, {
+              "text" : "Nationalrätin, Anwältin, Murten"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "c914a7f3-3d7a-3309-ac84-26333b467ec1",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.04 Bonny David"
+            }, {
+              "text" : "Präsident des Grossen Rates, Stellvertreter der Direktion (GYB), Prez-vers-Noréaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "3845e764-cd8a-30e5-b3b0-89b83f7c788f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.05 Emonet Gaétan"
+            }, {
+              "text" : "Grossrat, Lehrer, Remaufens"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "23beafc4-cae4-335c-8c1b-d1a5d881a4bb",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.06 Krattinger-Jutzet Ursula"
+            }, {
+              "text" : "Grossrätin, Lehrerin, Düdingen"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "7fddcdc7-8d5f-310c-9dba-8ee811ba6733",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.07 Mauron Pierre"
+            }, {
+              "text" : "Grossrat, Anwalt, Riaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        }, {
+          "alias" : "candidates",
+          "max" : "7",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "2",
+          "blankText" : "Nagin num selecziunà"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_Eidgenoessische_Wahlen",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Election du Conseil national",
+        "description" : "Election du Conseil national",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Party Name",
+            "key" : "attribute1"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute2"
+          }, {
+            "name" : "ListUnion",
+            "key" : "attribute3"
+          } ],
+          "candidateType" : [ {
+            "name" : "Candidate text",
+            "key" : "attribute1"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute2"
+          }, {
+            "name" : "Candidate Text",
+            "key" : "attribute3"
+          }, {
+            "name" : "Position on List IT",
+            "key" : "positionOnList"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "L1",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 1 : Parti démocrate-chrétien fribourgeois (PDC)"
+          }, {
+            "text" : "Diese Liste ist verbunden mit: (IT)"
+          }, {
+            "text" : "Diese Liste hat eine Unterlistenverbindung mit: (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.01 de Buman Dominique"
+            }, {
+              "text" : "juriste, conseiller national, Fribourg"
+            }, {
+              "text" : "Bisher (IT)"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "536d35fd-af86-318e-a36a-c603f4827e0e",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.02 Bulliard-Marbach Christine"
+            }, {
+              "text" : "responsable d'une exploitation agricole, conseillère nationale, syndique, Ueberstorf"
+            }, {
+              "text" : "Bisher (IT)"
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.03 Collomb Eric"
+            }, {
+              "text" : "directeur d'entreprise, député, Lully"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "8463349b-681a-3840-883a-3c6b9d76b859",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.04 Aebischer Susanne"
+            }, {
+              "text" : "conseillère en organisation, coach BSO et formatrice d'adultes, députée, Kerzers"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "8036a112-d6ec-3afb-9a15-dc9f9d5aecbc",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.05 Butty Dominique"
+            }, {
+              "text" : "dr. med. vétérinaire, député, Romont"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "95b18e04-696f-3bcb-ac52-592c99aab328",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.06 Doutaz Jean-Pierre"
+            }, {
+              "text" : "chef d'entreprise, député, syndic de Gruyères, Epagny"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "86c2bf6c-d997-324a-911a-89c1fcadeb40",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "01.07 Ducotterd Christian"
+            }, {
+              "text" : "maître agriculteur, député, syndic, Grolley"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        }, {
+          "alias" : "L2",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Liste Nr. 2 : Parti socialiste fribourgeois"
+          }, {
+            "text" : ""
+          }, {
+            "text" : ""
+          } ],
+          "children" : [ {
+            "alias" : "1600de95-a406-38e2-8c14-94daaa401944",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.01 Steiert Jean-François"
+            }, {
+              "text" : "conseiller national, délégué aux affaires intercantonales, Fribourg"
+            }, {
+              "text" : "Bisher (IT)"
+            }, {
+              "text" : "1"
+            } ]
+          }, {
+            "alias" : "6031acca-2d86-3a15-bfcf-b28aac455de6",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.02 Piller Carrard Valérie"
+            }, {
+              "text" : "conséillère nationale, employée de commerce, Cheyres"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "2"
+            } ]
+          }, {
+            "alias" : "734adcad-18fb-3e2d-989b-9fe866cc3626",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.03 Schneider Schüttel Ursula"
+            }, {
+              "text" : "conseillère nationale, avocate, Morat"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "3"
+            } ]
+          }, {
+            "alias" : "c914a7f3-3d7a-3309-ac84-26333b467ec1",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.04 Bonny David"
+            }, {
+              "text" : "président du Grand Conseil, adj. de direction (GYB), Prez-vers-Noréaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "4"
+            } ]
+          }, {
+            "alias" : "3845e764-cd8a-30e5-b3b0-89b83f7c788f",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.05 Emonet Gaétan"
+            }, {
+              "text" : "député, enseignant, Remaufens"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "5"
+            } ]
+          }, {
+            "alias" : "23beafc4-cae4-335c-8c1b-d1a5d881a4bb",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.06 Krattinger-Jutzet Ursula"
+            }, {
+              "text" : "députée, enseignante, Guin"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "6"
+            } ]
+          }, {
+            "alias" : "7fddcdc7-8d5f-310c-9dba-8ee811ba6733",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "02.07 Mauron Pierre"
+            }, {
+              "text" : "député, avocat, Riaz"
+            }, {
+              "text" : ""
+            }, {
+              "text" : "7"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "lists",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Bianco"
+        }, {
+          "alias" : "candidates",
+          "max" : "7",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "2",
+          "blankText" : "Nessun nominativo selezionato"
+        } ]
+      }
+    } ]
+  } ]
+}

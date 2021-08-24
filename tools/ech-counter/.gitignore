@@ -1,0 +1,13 @@
+target/
+logs/
+java-sonar-way-56162.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.settings/
+.classpath
+.project
+bin/

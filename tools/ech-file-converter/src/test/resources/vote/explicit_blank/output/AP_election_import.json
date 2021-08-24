@@ -1,0 +1,327 @@
+{
+  "electionEvents" : [ {
+    "alias" : "Test_std_explicitBlank",
+    "title" : "Test_std_explicitBlank",
+    "description" : "Test_std_explicitBlank",
+    "dateFrom" : "2017-09-30 00:00",
+    "dateTo" : "2018-12-31 23:59",
+    "gracePeriod" : 900,
+    "timeZone" : "+02:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_vote-2",
+      "description" : "ballot_vote-2",
+      "contests" : [ {
+        "entityId" : "contest_vote-2"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_vote-2",
+      "title" : "Answer Type 2 (FR)",
+      "alias" : "vote-2",
+      "description" : "Answer Type 2 (FR)",
+      "explanationText" : "",
+      "template" : "options",
+      "fullBlank" : "false",
+      "extraDataTypes" : {
+        "questionType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ],
+        "answerType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "q1b2",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Wollen sie die Frage Answer Type 2 beantworten? (FR)"
+        } ],
+        "children" : [ {
+          "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        }, {
+          "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Vide"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "q1b2",
+        "max" : "1",
+        "min" : "1",
+        "writeIn" : "false",
+        "choices" : [ "32877a52-5f29-3d75-b069-f55f49870728", "1bb11a59-01ea-3fd5-9591-18794097243f", "f0638595-d6cf-385f-8bf1-099f23ee2618" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Blank text"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "e6e0a0bf-bc69-3465-bf3b-f60aaa326cda",
+      "alias" : "FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "title" : "Wünnewil-Flamatt",
+      "description" : "Wünnewil-FlamattFR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "dateFrom" : "2017-09-30 00:00",
+      "dateTo" : "2018-12-31 23:59",
+      "gracePeriod" : 900,
+      "timeZone" : "+02:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_Wünnewil-Flamatt",
+      "alias" : "vcs_FR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "title" : "vcs_Wünnewil-Flamatt",
+      "description" : "vcs_Wünnewil-FlamattFR-CT-1|FR-MU-2309 + FR-CH-1|FR-MU-2309",
+      "numberOfVotingCardsToGenerate" : 12,
+      "ballotBox" : {
+        "entityId" : "e6e0a0bf-bc69-3465-bf3b-f60aaa326cda"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_vote-2",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Answer Type 2 (FR)",
+        "description" : "Answer Type 2 (FR)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "q1b2",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Answer Type 2 beantworten? (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          }, {
+            "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Vide"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "q1b2",
+          "max" : "1",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blank text"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-2",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Answer Type 2 (DE)",
+        "description" : "Answer Type 2 (DE)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "q1b2",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Answer Type 2 beantworten? (DE)"
+          } ],
+          "children" : [ {
+            "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          }, {
+            "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Leer"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "q1b2",
+          "max" : "1",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blank text"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-2",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Answer Type 2 (RM)",
+        "description" : "Answer Type 2 (RM)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "q1b2",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Answer Type 2 beantworten? (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          }, {
+            "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Vid"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "q1b2",
+          "max" : "1",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blank text"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-2",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Answer Type 2 (IT)",
+        "description" : "Answer Type 2 (IT)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "q1b2",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Answer Type 2 beantworten? (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "32877a52-5f29-3d75-b069-f55f49870728",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "1bb11a59-01ea-3fd5-9591-18794097243f",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          }, {
+            "alias" : "f0638595-d6cf-385f-8bf1-099f23ee2618",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Vuoto"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "q1b2",
+          "max" : "1",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Blank text"
+        } ]
+      }
+    } ]
+  } ]
+}

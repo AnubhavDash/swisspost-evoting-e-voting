@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<results xmlns="http://www.evoting.ch/xmlns/decrypt/1">
+    <contestIdentification>Test_vote_variant_no-tiebreak_Fotis</contestIdentification>
+    <castBallots>7</castBallots>
+    <ballotsBox>
+        <ballotBoxIdentification>692cf97f-aabc-3e70-bd42-10204b3dc995</ballotBoxIdentification>
+        <countingCircle>
+            <countingCircleIdentification>FR-MU-2309</countingCircleIdentification>
+            <domainOfInfluence>
+                <domainOfInfluenceIdentification>21611090-4DB4-11E6-89C7-00155D28151E</domainOfInfluenceIdentification>
+                <vote>
+                    <voteIdentification>VOTE_5BDDAD6D-265C-11E6-87FD-00155D1E6509</voteIdentification>
+                </vote>
+            </domainOfInfluence>
+        </countingCircle>
+    </ballotsBox>
+</results>

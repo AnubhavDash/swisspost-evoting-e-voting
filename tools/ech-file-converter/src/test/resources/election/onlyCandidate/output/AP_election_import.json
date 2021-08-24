@@ -1,0 +1,462 @@
+{
+  "electionEvents" : [ {
+    "alias" : "Test_only_candidate_EA",
+    "title" : "Only Candidate Contest FR",
+    "description" : "Only Candidate Contest FR",
+    "dateFrom" : "2017-09-30 00:00",
+    "dateTo" : "2018-12-31 23:59",
+    "gracePeriod" : 900,
+    "timeZone" : "+02:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "description" : "ballot_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "contests" : [ {
+        "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "title" : "Only Candidate Election FR",
+      "alias" : "7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "description" : "Only Candidate Election FR",
+      "explanationText" : "",
+      "template" : "listsAndCandidates",
+      "fullBlank" : "true",
+      "extraDataTypes" : {
+        "listType" : [ {
+          "name" : "Liste description",
+          "key" : "attribute1"
+        } ],
+        "candidateType" : [ {
+          "name" : "Référence sur la position",
+          "key" : "attribute1"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "list_for_E973F450-A5B6-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Garnier Marie"
+        } ],
+        "children" : [ {
+          "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          } ]
+        } ]
+      }, {
+        "alias" : "list_for_896DA903-A5A9-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Demierre Anne-Claude"
+        } ],
+        "children" : [ {
+          "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          } ]
+        } ]
+      }, {
+        "alias" : "list_for_10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Steiert Jean-François"
+        } ],
+        "children" : [ {
+          "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          } ]
+        } ]
+      }, {
+        "alias" : "list_for_F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+        "extraDataType" : "listType",
+        "extraDataValues" : [ {
+          "text" : "Peiry Stéphane"
+        } ],
+        "children" : [ {
+          "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "candidateType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "candidates",
+        "max" : "2",
+        "min" : "1",
+        "writeIn" : "false",
+        "choices" : [ "10BDBE6B-A5B6-11E6-ACC2-00155D28151E", "896DA903-A5A9-11E6-ACC2-00155D28151E", "E973F450-A5B6-11E6-ACC2-00155D28151E", "F0713B3E-A5A8-11E6-ACC2-00155D28151E" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Aucun nom sélectionné"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "4e19a051-3d94-3d52-819d-539b7ea9db39",
+      "alias" : "FR-CT-1|FR-MU-9999",
+      "title" : "CH de l'étranger",
+      "description" : "CH de l'étrangerFR-CT-1|FR-MU-9999",
+      "dateFrom" : "2017-09-30 00:00",
+      "dateTo" : "2018-12-31 23:59",
+      "gracePeriod" : 900,
+      "timeZone" : "+02:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_CH de l'étranger",
+      "alias" : "vcs_FR-CT-1|FR-MU-9999",
+      "title" : "vcs_CH de l'étranger",
+      "description" : "vcs_CH de l'étrangerFR-CT-1|FR-MU-9999",
+      "numberOfVotingCardsToGenerate" : 10,
+      "ballotBox" : {
+        "entityId" : "4e19a051-3d94-3d52-819d-539b7ea9db39"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Only Candidate Election FR",
+        "description" : "Only Candidate Election FR",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Liste description",
+            "key" : "attribute1"
+          } ],
+          "candidateType" : [ {
+            "name" : "Référence sur la position",
+            "key" : "attribute1"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "list_for_E973F450-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          } ],
+          "children" : [ {
+            "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_896DA903-A5A9-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          } ],
+          "children" : [ {
+            "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          } ],
+          "children" : [ {
+            "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          } ],
+          "children" : [ {
+            "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Aucun nom sélectionné"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Only Candidate Election DE",
+        "description" : "Only Candidate Election DE",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Liste Beschreibung",
+            "key" : "attribute1"
+          } ],
+          "candidateType" : [ {
+            "name" : "Referenz auf Position",
+            "key" : "attribute1"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "list_for_E973F450-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          } ],
+          "children" : [ {
+            "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_896DA903-A5A9-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          } ],
+          "children" : [ {
+            "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          } ],
+          "children" : [ {
+            "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          } ],
+          "children" : [ {
+            "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Kein Name ausgewählt"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Only Candidate Election RM",
+        "description" : "Only Candidate Election RM",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Liste description",
+            "key" : "attribute1"
+          } ],
+          "candidateType" : [ {
+            "name" : "Référence sur la position",
+            "key" : "attribute1"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "list_for_E973F450-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          } ],
+          "children" : [ {
+            "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_896DA903-A5A9-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          } ],
+          "children" : [ {
+            "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          } ],
+          "children" : [ {
+            "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          } ],
+          "children" : [ {
+            "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Nagin num selecziunà"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_7673AAF9-A4D5-11E6-ACC2-00155D28151E",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Only Candidate Election IT",
+        "description" : "Only Candidate Election IT",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "listType" : [ {
+            "name" : "Descrizione di Lista",
+            "key" : "attribute1"
+          } ],
+          "candidateType" : [ {
+            "name" : "Riferimento sur la position",
+            "key" : "attribute1"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "list_for_E973F450-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Garnier Marie"
+          } ],
+          "children" : [ {
+            "alias" : "E973F450-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Garnier Marie"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_896DA903-A5A9-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Demierre Anne-Claude"
+          } ],
+          "children" : [ {
+            "alias" : "896DA903-A5A9-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Demierre Anne-Claude"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Steiert Jean-François"
+          } ],
+          "children" : [ {
+            "alias" : "10BDBE6B-A5B6-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Steiert Jean-François"
+            } ]
+          } ]
+        }, {
+          "alias" : "list_for_F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+          "extraDataType" : "listType",
+          "extraDataValues" : [ {
+            "text" : "Peiry Stéphane"
+          } ],
+          "children" : [ {
+            "alias" : "F0713B3E-A5A8-11E6-ACC2-00155D28151E",
+            "extraDataType" : "candidateType",
+            "extraDataValues" : [ {
+              "text" : "Peiry Stéphane"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "candidates",
+          "max" : "2",
+          "min" : "1",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Nessun nominativo selezionato"
+        } ]
+      }
+    } ]
+  } ]
+}

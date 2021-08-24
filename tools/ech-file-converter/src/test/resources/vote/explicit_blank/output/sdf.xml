@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<results xmlns="http://www.evoting.ch/xmlns/decrypt/1">
+    <contestIdentification>Test_std_explicitBlank</contestIdentification>
+    <castBallots>1</castBallots>
+    <ballotsBox>
+        <ballotBoxIdentification>e6e0a0bf-bc69-3465-bf3b-f60aaa326cda</ballotBoxIdentification>
+        <countingCircle>
+            <countingCircleIdentification>FR-MU-2309</countingCircleIdentification>
+            <domainOfInfluence>
+                <domainOfInfluenceIdentification>1AFF92E9-4DA8-11E6-89C7-00155D28151E</domainOfInfluenceIdentification>
+                <vote>
+                    <voteIdentification>vote-2</voteIdentification>
+                    <ballot>
+                        <chosenAnswerIdentification>f0638595-d6cf-385f-8bf1-099f23ee2618</chosenAnswerIdentification>
+                    </ballot>
+                </vote>
+            </domainOfInfluence>
+        </countingCircle>
+    </ballotsBox>
+</results>

@@ -1,0 +1,11 @@
+{
+  "tenantRootCA": {
+    "name": "tenantRootCA",
+    "alias": {
+      "privateKey": "privatekey"
+    },
+    "propertiesFile": "tenantCAX509Certificate.properties",
+    "parentName": null,
+    "credentialType": "INTERMEDIATE"
+  }
+}

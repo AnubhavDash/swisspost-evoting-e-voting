@@ -1,0 +1,781 @@
+{
+  "electionEvents" : [ {
+    "alias" : "test_several_votes",
+    "title" : "Autotest-SO-E2E-CD-2017-06-30-R03",
+    "description" : "Autotest-SO-E2E-CD-2017-06-30-R03",
+    "dateFrom" : "2017-09-30 00:00",
+    "dateTo" : "2017-12-31 23:59",
+    "gracePeriod" : 900,
+    "timeZone" : "+02:00",
+    "ballots" : [ {
+      "entityId" : "ballot_1",
+      "alias" : "ballot_1",
+      "title" : "ballot_vote-89_vote-81_vote-73",
+      "description" : "ballot_vote-89_vote-81_vote-73",
+      "contests" : [ {
+        "entityId" : "contest_vote-89"
+      }, {
+        "entityId" : "contest_vote-81"
+      }, {
+        "entityId" : "contest_vote-73"
+      } ]
+    } ],
+    "contests" : [ {
+      "entityId" : "contest_vote-89",
+      "title" : "Andere Typ 2 (2513 Biberist) (FR)",
+      "alias" : "vote-89",
+      "description" : "Andere Typ 2 (2513 Biberist) (FR)",
+      "explanationText" : "",
+      "template" : "options",
+      "fullBlank" : "false",
+      "extraDataTypes" : {
+        "questionType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ],
+        "answerType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Wollen sie die Frage Andere Typ 2 (2513 Biberist) beantworten? (FR)"
+        } ],
+        "children" : [ {
+          "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "d36028da-f07d-31d2-aa92-7569822e8e98", "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      } ]
+    }, {
+      "entityId" : "contest_vote-81",
+      "title" : "Andere Typ 2 (2581 Olten) (FR)",
+      "alias" : "vote-81",
+      "description" : "Andere Typ 2 (2581 Olten) (FR)",
+      "explanationText" : "",
+      "template" : "options",
+      "fullBlank" : "false",
+      "extraDataTypes" : {
+        "questionType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ],
+        "answerType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Wollen sie die Frage Andere Typ 2 (2581 Olten) beantworten? (FR)"
+        } ],
+        "children" : [ {
+          "alias" : "833f3933-475f-3650-8509-19cfbede29da",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "833f3933-475f-3650-8509-19cfbede29da", "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      } ]
+    }, {
+      "entityId" : "contest_vote-73",
+      "title" : "Andere Typ 2 (2601 Solothurn) (FR)",
+      "alias" : "vote-73",
+      "description" : "Andere Typ 2 (2601 Solothurn) (FR)",
+      "explanationText" : "",
+      "template" : "options",
+      "fullBlank" : "false",
+      "extraDataTypes" : {
+        "questionType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ],
+        "answerType" : [ {
+          "name" : "text",
+          "key" : "text"
+        } ]
+      },
+      "attributes" : [ {
+        "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+        "extraDataType" : "questionType",
+        "extraDataValues" : [ {
+          "text" : "Wollen sie die Frage Andere Typ 2 (2601 Solothurn) beantworten? (FR)"
+        } ],
+        "children" : [ {
+          "alias" : "55259f92-442d-3314-ac65-8f082ccc4915",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Oui"
+          } ]
+        }, {
+          "alias" : "bf696a17-c561-33dd-80e6-500879b74431",
+          "extraDataType" : "answerType",
+          "extraDataValues" : [ {
+            "text" : "Non"
+          } ]
+        } ]
+      } ],
+      "questions" : [ {
+        "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+        "max" : "1",
+        "min" : "0",
+        "writeIn" : "false",
+        "choices" : [ "55259f92-442d-3314-ac65-8f082ccc4915", "bf696a17-c561-33dd-80e6-500879b74431" ],
+        "fusions" : [ ],
+        "accumulation" : "1",
+        "blankText" : "Vide"
+      } ]
+    } ],
+    "ballotBoxes" : [ {
+      "entityId" : "692cf97f-aabc-3e70-bd42-10204b3dc995",
+      "alias" : "FR-CH-1|FR-MU-2309",
+      "title" : "Wünnewil-Flamatt",
+      "description" : "Wünnewil-FlamattFR-CH-1|FR-MU-2309",
+      "dateFrom" : "2017-09-30 00:00",
+      "dateTo" : "2017-12-31 23:59",
+      "gracePeriod" : 900,
+      "timeZone" : "+02:00",
+      "ballot" : {
+        "entityId" : "ballot_1"
+      },
+      "electoralAuthority" : {
+        "entityId" : "ea1"
+      },
+      "test" : false
+    } ],
+    "votingCardSets" : [ {
+      "entityId" : "vcs_Wünnewil-Flamatt",
+      "alias" : "vcs_FR-CH-1|FR-MU-2309",
+      "title" : "vcs_Wünnewil-Flamatt",
+      "description" : "vcs_Wünnewil-FlamattFR-CH-1|FR-MU-2309",
+      "numberOfVotingCardsToGenerate" : 19,
+      "ballotBox" : {
+        "entityId" : "692cf97f-aabc-3e70-bd42-10204b3dc995"
+      }
+    } ],
+    "electoralAuthorities" : [ {
+      "entityId" : "ea1",
+      "alias" : "ea1",
+      "title" : "ea1",
+      "description" : "ea1",
+      "minimumThreshold" : "1",
+      "electoralBoard" : [ "Member 1", "Member 2" ]
+    } ],
+    "translations" : [ {
+      "entityId" : "contest_vote-89",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2513 Biberist) (FR)",
+        "description" : "Andere Typ 2 (2513 Biberist) (FR)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2513 Biberist) beantworten? (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-81",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2581 Olten) (FR)",
+        "description" : "Andere Typ 2 (2581 Olten) (FR)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2581 Olten) beantworten? (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "833f3933-475f-3650-8509-19cfbede29da",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-73",
+      "locale" : "fr-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2601 Solothurn) (FR)",
+        "description" : "Andere Typ 2 (2601 Solothurn) (FR)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2601 Solothurn) beantworten? (FR)"
+          } ],
+          "children" : [ {
+            "alias" : "55259f92-442d-3314-ac65-8f082ccc4915",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Oui"
+            } ]
+          }, {
+            "alias" : "bf696a17-c561-33dd-80e6-500879b74431",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Non"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vide"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2513 Biberist) (DE)",
+        "description" : "Andere Typ 2 (2513 Biberist) (DE)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2513 Biberist) beantworten? (DE)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-81",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2581 Olten) (DE)",
+        "description" : "Andere Typ 2 (2581 Olten) (DE)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2581 Olten) beantworten? (DE)"
+          } ],
+          "children" : [ {
+            "alias" : "833f3933-475f-3650-8509-19cfbede29da",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-73",
+      "locale" : "de-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2601 Solothurn) (DE)",
+        "description" : "Andere Typ 2 (2601 Solothurn) (DE)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2601 Solothurn) beantworten? (DE)"
+          } ],
+          "children" : [ {
+            "alias" : "55259f92-442d-3314-ac65-8f082ccc4915",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Ja"
+            } ]
+          }, {
+            "alias" : "bf696a17-c561-33dd-80e6-500879b74431",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Nein"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Leer"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2513 Biberist) (RM)",
+        "description" : "Andere Typ 2 (2513 Biberist) (RM)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2513 Biberist) beantworten? (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-81",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2581 Olten) (RM)",
+        "description" : "Andere Typ 2 (2581 Olten) (RM)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2581 Olten) beantworten? (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "833f3933-475f-3650-8509-19cfbede29da",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-73",
+      "locale" : "rm-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2601 Solothurn) (RM)",
+        "description" : "Andere Typ 2 (2601 Solothurn) (RM)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2601 Solothurn) beantworten? (RM)"
+          } ],
+          "children" : [ {
+            "alias" : "55259f92-442d-3314-ac65-8f082ccc4915",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Gea"
+            } ]
+          }, {
+            "alias" : "bf696a17-c561-33dd-80e6-500879b74431",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Na"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vid"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-89",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2513 Biberist) (IT)",
+        "description" : "Andere Typ 2 (2513 Biberist) (IT)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2513 Biberist) beantworten? (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "d36028da-f07d-31d2-aa92-7569822e8e98",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "b4e24ae8-5a0b-3294-8ce4-f82f41b3f541",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6A4D-F468-713E-CEA4E3269BE8CECE",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-81",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2581 Olten) (IT)",
+        "description" : "Andere Typ 2 (2581 Olten) (IT)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2581 Olten) beantworten? (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "833f3933-475f-3650-8509-19cfbede29da",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "6eb22ad7-1407-3df0-a3da-2a9c617dbbc3",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB69EA-F128-D26F-BA0EEEFC7449AB99",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        } ]
+      }
+    }, {
+      "entityId" : "contest_vote-73",
+      "locale" : "it-CH",
+      "texts" : {
+        "title" : "Andere Typ 2 (2601 Solothurn) (IT)",
+        "description" : "Andere Typ 2 (2601 Solothurn) (IT)",
+        "explanationText" : "",
+        "extraDataTypes" : {
+          "questionType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ],
+          "answerType" : [ {
+            "name" : "text",
+            "key" : "text"
+          } ]
+        },
+        "attributes" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "extraDataType" : "questionType",
+          "extraDataValues" : [ {
+            "text" : "Wollen sie die Frage Andere Typ 2 (2601 Solothurn) beantworten? (IT)"
+          } ],
+          "children" : [ {
+            "alias" : "55259f92-442d-3314-ac65-8f082ccc4915",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "Si"
+            } ]
+          }, {
+            "alias" : "bf696a17-c561-33dd-80e6-500879b74431",
+            "extraDataType" : "answerType",
+            "extraDataValues" : [ {
+              "text" : "No"
+            } ]
+          } ]
+        } ],
+        "questions" : [ {
+          "alias" : "4EBB6996-054B-B950-4BC06D5DC3533145",
+          "max" : "1",
+          "min" : "0",
+          "writeIn" : "false",
+          "choices" : [ ],
+          "fusions" : [ ],
+          "accumulation" : "1",
+          "blankText" : "Vuoto"
+        } ]
+      }
+    } ]
+  } ]
+}

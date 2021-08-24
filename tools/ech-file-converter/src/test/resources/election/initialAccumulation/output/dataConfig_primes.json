@@ -1,0 +1,155 @@
+{
+  "electionEvent" : {
+    "id" : "241c6da707574190aed664a30d7357bd",
+    "alias" : "TC08_test_initial_accumulation_EA",
+    "ballotBoxes" : [ {
+      "id" : "2368841c76cd4086a10d201db3708261",
+      "alias" : "FR-CH-1|FR-MU-9999",
+      "authId" : "aaa3621c-7ca4-3398-afed-41153e17b5ec",
+      "vcsId" : "881523c250ac426091cd9392d1b2715d",
+      "vcsAlias" : "vcs_FR-CH-1|FR-MU-9999",
+      "votingCardsGenerated" : 6,
+      "countingCircles" : [ {
+        "id" : "FR-MU-9999",
+        "domainOfInfluence" : [ {
+          "id" : "21611090-4DB4-11E6-89C7-00155D28151E",
+          "votes" : [ ],
+          "elections" : [ {
+            "id" : "cbaaf08434544bd49ca43ea6d41233e6",
+            "alias" : "TC08_test_initial_accumulation_EA",
+            "numberOfSeats" : 3,
+            "lists" : [ {
+              "isBlank" : false,
+              "primeNumber" : 187177,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7101",
+                "candidateListId" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+                "primeNumber" : [ 187081, 18713 ],
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7103",
+                "candidateListId" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+                "primeNumber" : [ 187069, 187303 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L1"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 187129,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7106",
+                "candidateListId" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+                "primeNumber" : [ 187163, 187133 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7107",
+                "candidateListId" : "7d94ff9d-3bce-3f76-8d4b-bc5be794be1d",
+                "primeNumber" : [ 187219, 187111 ],
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              } ],
+              "alias" : "L2"
+            }, {
+              "isBlank" : true,
+              "primeNumber" : 18701,
+              "candidatePositions" : [ {
+                "alias" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "candidateListId" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "primeNumber" : [ 187009 ],
+                "isBlank" : true
+              }, {
+                "alias" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "candidateListId" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "primeNumber" : [ 187223 ],
+                "isBlank" : true
+              }, {
+                "alias" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "candidateListId" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "primeNumber" : [ 1873 ],
+                "isBlank" : true
+              } ],
+              "alias" : "List99"
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "id" : "8bf4697fb8db493f965738ddbc62bcd9",
+      "alias" : "FR-CH-1|FR-MU-2309",
+      "authId" : "692cf97f-aabc-3e70-bd42-10204b3dc995",
+      "vcsId" : "b6f1128ce58549f0be15b8cf457f3c98",
+      "vcsAlias" : "vcs_FR-CH-1|FR-MU-2309",
+      "votingCardsGenerated" : 5,
+      "countingCircles" : [ {
+        "id" : "FR-MU-2309",
+        "domainOfInfluence" : [ {
+          "id" : "21611090-4DB4-11E6-89C7-00155D28151E",
+          "votes" : [ ],
+          "elections" : [ {
+            "id" : "cbaaf08434544bd49ca43ea6d41233e6",
+            "alias" : "TC08_test_initial_accumulation_EA",
+            "numberOfSeats" : 3,
+            "lists" : [ {
+              "isBlank" : false,
+              "primeNumber" : 187177,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7101",
+                "candidateListId" : "a1594175-ddaa-3dd2-9eb6-c4727faa338c",
+                "primeNumber" : [ 187081, 18713 ],
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7103",
+                "candidateListId" : "1d6a1c2e-926b-32f5-9e85-46c231f9ba71",
+                "primeNumber" : [ 187069, 187303 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              } ],
+              "alias" : "L1"
+            }, {
+              "isBlank" : false,
+              "primeNumber" : 187129,
+              "candidatePositions" : [ {
+                "alias" : "CAND-7106",
+                "candidateListId" : "2dd2c771-00f7-364f-9f1d-8b4c0319cbcd",
+                "primeNumber" : [ 187163, 187133 ],
+                "initialAccumulation" : 1,
+                "isBlank" : false
+              }, {
+                "alias" : "CAND-7107",
+                "candidateListId" : "7d94ff9d-3bce-3f76-8d4b-bc5be794be1d",
+                "primeNumber" : [ 187219, 187111 ],
+                "initialAccumulation" : 2,
+                "isBlank" : false
+              } ],
+              "alias" : "L2"
+            }, {
+              "isBlank" : true,
+              "primeNumber" : 18701,
+              "candidatePositions" : [ {
+                "alias" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "candidateListId" : "0638675e-7fdf-34e3-acc2-ed8445f046d4",
+                "primeNumber" : [ 187009 ],
+                "isBlank" : true
+              }, {
+                "alias" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "candidateListId" : "91193e64-885e-3001-af2a-f249d39ad835",
+                "primeNumber" : [ 187223 ],
+                "isBlank" : true
+              }, {
+                "alias" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "candidateListId" : "4cd36e37-80a6-32e6-b52a-3460b70b7d76",
+                "primeNumber" : [ 1873 ],
+                "isBlank" : true
+              } ],
+              "alias" : "List99"
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}
