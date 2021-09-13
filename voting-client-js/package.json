@@ -7,6 +7,7 @@
 		"dev": "gulp dev --dev --skip-unit-tests --skip-linting",
 		"compile": "gulp compile",
 		"debug": "gulp build",
+		"prebuild": "shx sed -i \"s/elliptic.version = .*/elliptic.version = '6.5.4';/g\" node_modules/elliptic/lib/elliptic.js",
 		"build": "gulp build --prod",
 		"test": "gulp unit-tests",
 		"test:coverage": "karma start karma.conf.js",
