@@ -38,12 +38,12 @@ To improve code quality, we focus on the following tools:
 
 ### SonarQube Analysis
 
-We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the evoting code reveals 0 bugs and 0
-vulnerabilities. Moreover, we manually reviewed the security hotspots and identified no security issues. While we significantly reduced the number
-from the source code of 2019, we still have >1'300 code smells in the code. [Code smells](https://docs.sonarqube.org/latest/user-guide/concepts/) are
+We parametrize SonarQube with the built-in Sonar way quality profile. The SonarQube analysis of the evoting code reveals 0 bugs and 0 vulnerabilities.
+Moreover, we manually reviewed the security hotspots and identified no security issues. While we significantly reduced the number from the source code
+of 2019, we still have >1'300 code smells in the code. [Code smells](https://docs.sonarqube.org/latest/user-guide/concepts/) are
 maintainability-related issues that might increase the likelihood of errors in future code changes but do not directly impact the code's security and
-robustness. An example would be a method that contains too many if/else statements, therefore has a high cognitive complexity, hence is difficult to maintain.
-We plan to fix code smells continuously in future versions of the e-voting solution.
+robustness. An example would be a method that contains too many if/else statements, therefore has a high cognitive complexity, hence is difficult to
+maintain. We plan to fix code smells continuously in future versions of the e-voting solution.
 
 ![SonarQube](SonarQube.jpg)
 
@@ -60,8 +60,9 @@ The current version of the source code has the following known issues:
       to [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7)
     * The control components do not check the list of ballot boxes that they already partially decrypted. This refers
       to [Gitlab issue #11](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11)
-    * The control component's zero-knowledge proofs and hash function slightly differ in the implementation from the specification. For instance, 
-      the auxiliary string contains different information and the specification uses the *RecursiveHash* function while the implementation uses a different one.
+    * The control component's zero-knowledge proofs and hash function slightly differ in the implementation from the specification. For instance, the
+      auxiliary string contains different information and the specification uses the *RecursiveHash* function while the implementation uses a
+      different one.
     * The DecryptPCC_j algorithm is not implemented. Currently, the voting server decrypts the PCC and sends them to the control components.
     * The control components do not receive the CCR_j Choice Return Codes Encryption public keys during the configuration phase. They only received
       the combined Choice Return Codes Encryption public key during voting (signed by the administration board key)
@@ -84,7 +85,8 @@ We plan the following work for future releases.
 
 * Explicitly implement the DecodePlaintexts algorithm. Currently, the output of the system consists of the encoded voting options (prime numbers).
   Please note that the verifier checks the decoding of the prime numbers.
-* Reduce the number of code smells and increase test coverage. We will prioritize code that implements important elements of the cryptographic protocol.
+* Reduce the number of code smells and increase test coverage. We will prioritize code that implements important elements of the cryptographic
+  protocol.
 * The voting server is *untrusted*: we distributed many functionalities to the mutually independent control components in the current protocol.
   However, for historical reasons, the voting server still performs additional validations not strictly necessary from the protocol point of view.
   Moreover, the voting server uses the JavaEE framework, while the other parts of the solution use SpringBoot. To improve maintainability, we want to
@@ -213,11 +215,11 @@ Before your first build, you should check your environment using the provided sc
 
 If you want to avoid preparing your own environment for the build, we provide a Docker image, based on a Linux distribution, with the main elements
 already installed. The Docker image is located in the `scripts` directory, in a file
-named [evoting-build.Dockerfile](./scripts/evoting-build.Dockerfile). All the steps that will then remain are:
+named [evoting-build.Dockerfile](./scripts/evoting-build-linux.Dockerfile). All the steps that will then remain are:
 
 * Build the Docker image
   ```sh
-  docker build -f evoting-build.Dockerfile -t evoting-build .
+  docker build -f evoting-build-linux.Dockerfile -t evoting-build .
   ```
 * Run a container based on the previous image. Give at least 4Go of memory to the Docker daemon
   ```sh
@@ -235,8 +237,7 @@ named [evoting-build.Dockerfile](./scripts/evoting-build.Dockerfile). All the st
 
 ### Full Build
 
-Clone the crypto-primitives into the 'evoting' directory, build the crypto-primitives,
-then build the e-voting solution:
+Clone the crypto-primitives into the 'evoting' directory, build the crypto-primitives, then build the e-voting solution:
 
 ```sh
  git clone https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives.git
