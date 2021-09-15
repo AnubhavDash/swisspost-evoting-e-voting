@@ -17,11 +17,14 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.KeyStore.PasswordProtection;
 import java.security.PrivateKey;
+import java.security.Security;
 import java.security.cert.Certificate;
 import java.util.stream.Stream;
 
 import javax.crypto.SecretKey;
 
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -61,6 +64,7 @@ class ExtendedKeyStoreServiceExceptionsTest {
 
 	@BeforeAll
 	static void setUp() throws Exception {
+		Security.addProvider(new BouncyCastleProvider());
 
 		alias = SksTestDataGenerator.getAlias();
 		password = SksTestDataGenerator.getPassword();
@@ -88,6 +92,11 @@ class ExtendedKeyStoreServiceExceptionsTest {
 		nullPasswordProtection = new PasswordProtection(null);
 		emptyPasswordProtection = new PasswordProtection(emptyCharArray);
 		whiteSpacePasswordProtection = new PasswordProtection(whiteSpacePassword);
+	}
+
+	@AfterAll
+	static void tearDown() {
+		Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME);
 	}
 
 	static Stream<Arguments> loadExtendedKeyStore() {

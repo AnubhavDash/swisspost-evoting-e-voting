@@ -46,11 +46,6 @@
 				<artifactId>commons-lib</artifactId>
 				<version>${project.version}</version>
 			</dependency>
-			<dependency>
-				<groupId>ch.post.it.evoting.votingserver.commons.lib</groupId>
-				<artifactId>commons-lib-persistence</artifactId>
-				<version>${project.version}</version>
-			</dependency>
 
 			<dependency>
 				<groupId>ch.post.it.evoting.cryptolib</groupId>

@@ -242,6 +242,7 @@
 								<description>Secure Data Manager REST API</description>
 							</info>
 							<swaggerDirectory>${basedir}/target/generated/swagger-ui</swaggerDirectory>
+							<outputFormats>json</outputFormats>
 						</apiSource>
 					</apiSources>
 				</configuration>

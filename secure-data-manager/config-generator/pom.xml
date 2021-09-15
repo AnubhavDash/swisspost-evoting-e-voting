@@ -47,11 +47,6 @@
 	</dependencyManagement>
 
 	<dependencies>
-		<dependency>
-			<groupId>ch.post.it.evoting.securedatamanager</groupId>
-			<artifactId>secure-data-manager-commons</artifactId>
-		</dependency>
-
 		<!-- Test dependencies -->
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
