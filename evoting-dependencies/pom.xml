@@ -76,7 +76,7 @@
 		<awaitility.version>4.1.0</awaitility.version>
 		<bouncycastle.version>1.69</bouncycastle.version>
 		<build.version>${project.version}</build.version>
-		<crypto-primitives.version>0.11.3.0</crypto-primitives.version>
+		<crypto-primitives.version>0.11.3.1</crypto-primitives.version>
 		<commons-beanutils.version>1.9.4</commons-beanutils.version>
 		<commons-cli.version>1.4</commons-cli.version>
 		<commons-codec.version>1.15</commons-codec.version>
