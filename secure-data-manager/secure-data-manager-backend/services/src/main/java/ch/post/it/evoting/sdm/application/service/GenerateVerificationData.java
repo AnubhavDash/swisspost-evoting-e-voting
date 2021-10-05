@@ -399,13 +399,14 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final ElGamalMultiRecipientKeyPair keyPair = genVerDatOutput.getVerificationCardKeyPairs().get(i);
 			final ElGamalMultiRecipientPublicKey publicKey = keyPair.getPublicKey();
 			final ElGamalMultiRecipientPrivateKey privateKey = keyPair.getPrivateKey();
+			final GqGroup gqGroup = keyPair.getGroup();
 
 			final String verificationCardSecretKey;
 			final String verificationCardPublicKey;
 
 			// Convert keys to cryptolib.
 			final ElGamalPublicKey elGamalPublicKey = CryptoAdapters.convert(publicKey);
-			final ElGamalPrivateKey elGamalPrivateKey = CryptoAdapters.convert(privateKey);
+			final ElGamalPrivateKey elGamalPrivateKey = CryptoAdapters.convert(privateKey, gqGroup);
 			try {
 				verificationCardSecretKey = elGamalPrivateKey.toJson();
 				verificationCardPublicKey = elGamalPublicKey.toJson();
