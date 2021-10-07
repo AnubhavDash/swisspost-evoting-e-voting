@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>ch.post.it.evoting.votingserver.electioninformation</groupId>
 		<artifactId>election-information</artifactId>
-		<version>0.11.4.0-SNAPSHOT</version>
+		<version>0.11.5.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>election-information-main</artifactId>
