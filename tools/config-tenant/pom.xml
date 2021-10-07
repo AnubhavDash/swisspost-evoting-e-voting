@@ -6,12 +6,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.11.3.0</version>
+		<version>0.11.4.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-tenant</artifactId>
-	<version>0.11.3.0</version>
+	<version>0.11.4.0</version>
 	<name>Configuration - Tenant</name>
 
 	<properties>
