@@ -57,6 +57,7 @@ public class MixDecResource {
 	static final String PATH_BALLOT_BOXES = BASE_PATH + "/ballotboxes";
 	static final String PATH_BALLOT_BOX = BASE_PATH + "/ballotbox/{ballotBoxId}";
 	static final String PATH_STATUS = PATH_BALLOT_BOX + "/status";
+	static final String PATH_MIXNET_INITIAL_PAYLOADS = PATH_BALLOT_BOX + "/mixnetInitialPayloads";
 	static final String PATH_MIXNET_SHUFFLE_PAYLOADS = PATH_BALLOT_BOX + "/mixnetShufflePayloads";
 	static final String PATH_PARAMETER_TENANT_ID = "tenantId";
 	static final String PATH_PARAMETER_ELECTION_EVENT_ID = "electionEventId";
@@ -167,6 +168,50 @@ public class MixDecResource {
 			return Response.ok().entity(response.toString()).build();
 		} catch (RetrofitException rfE) {
 			LOGGER.error("Error trying to get ballot box status.", rfE);
+			return Response.status(rfE.getHttpCode()).build();
+		}
+	}
+
+	/**
+	 * Gets the payloads of the mixing control component nodes for a particular ballot box.
+	 *
+	 * @param tenantId        the tenant that owns the ballot box
+	 * @param electionEventId the election event the ballot box belongs to
+	 * @param ballotBoxId     the identifier of the ballot box
+	 * @param originator
+	 * @param signature
+	 * @param request
+	 * @return a JSON with the payloads
+	 * @throws IOException
+	 */
+	@GET
+	@Produces(MediaType.APPLICATION_JSON)
+	@Path(PATH_MIXNET_INITIAL_PAYLOADS)
+	public Response getMixnetInitialPayloads(
+			@PathParam(PATH_PARAMETER_TENANT_ID)
+			final String tenantId,
+			@PathParam(PATH_PARAMETER_ELECTION_EVENT_ID)
+			final String electionEventId,
+			@PathParam(PATH_PARAMETER_BALLOT_BOX_ID)
+			final String ballotBoxId,
+			@HeaderParam(RestClientInterceptor.HEADER_ORIGINATOR)
+			final String originator,
+			@HeaderParam(RestClientInterceptor.HEADER_SIGNATURE)
+			final String signature,
+			@Context
+			final HttpServletRequest request){
+
+		String xForwardedFor = xForwardedForFactory.newXForwardedFor(request);
+		String trackingId = trackIdGenerator.generate();
+
+		try {
+			ResponseBody response = RetrofitConsumer.processResponse(orchestratorClient
+					.getMixnetInitialPayloads(MIX_DEC_PATH, tenantId, electionEventId, ballotBoxId, originator, signature, xForwardedFor, trackingId));
+
+			return Response.ok().entity(response.byteStream()).build();
+
+		} catch (RetrofitException rfE) {
+			LOGGER.error("Error trying to get mixnet inputs.", rfE);
 			return Response.status(rfE.getHttpCode()).build();
 		}
 	}

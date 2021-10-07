@@ -14,7 +14,7 @@ import javax.validation.constraints.Size;
 import ch.post.it.evoting.votingserver.commons.domain.model.Constants;
 
 @Embeddable
-public class MixDecNodeOutputId implements Serializable {
+public class MixDecId implements Serializable {
 
 	private static final long serialVersionUID = -1627650493332590139L;
 
@@ -37,10 +37,10 @@ public class MixDecNodeOutputId implements Serializable {
 	private String nodeId;
 
 	@SuppressWarnings("unused") // No-argument constructor to keep JPA happy.
-	private MixDecNodeOutputId() {
+	private MixDecId() {
 	}
 
-	public MixDecNodeOutputId(final String electionEventId, final String ballotBoxId, final String nodeId) {
+	public MixDecId(final String electionEventId, final String ballotBoxId, final String nodeId) {
 		this.electionEventId = electionEventId;
 		this.ballotBoxId = ballotBoxId;
 		this.nodeId = nodeId;
@@ -54,9 +54,9 @@ public class MixDecNodeOutputId implements Serializable {
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		final MixDecNodeOutputId that = (MixDecNodeOutputId) o;
-		return Objects.equals(electionEventId, that.electionEventId) && Objects.equals(ballotBoxId, that.ballotBoxId) && Objects
-				.equals(nodeId, that.nodeId);
+		final MixDecId that = (MixDecId) o;
+		return Objects.equals(electionEventId, that.electionEventId) && Objects.equals(ballotBoxId, that.ballotBoxId)
+				&& Objects.equals(nodeId, that.nodeId);
 	}
 
 	@Override

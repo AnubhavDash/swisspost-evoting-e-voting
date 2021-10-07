@@ -132,6 +132,31 @@ public interface OrchestratorClient {
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackingId);
 
+	@GET("{pathMixDecrypt}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/mixnetInitialPayloads")
+	@Headers("Accept:" + MediaType.APPLICATION_JSON)
+	@Streaming
+	Call<ResponseBody> getMixnetInitialPayloads(
+			@Path(Constants.PARAMETER_PATH_MIX_DECRYPT)
+					String pathMixDecrypt,
+			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
+					String tenantId,
+			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
+					String electionEventId,
+			@Path(Constants.PARAMETER_VALUE_BALLOT_BOX_ID)
+					String ballotBoxId,
+			@NotNull
+			@Header(RestClientInterceptor.HEADER_ORIGINATOR)
+					String originator,
+			@NotNull
+			@Header(RestClientInterceptor.HEADER_SIGNATURE)
+					String signature,
+			@NotNull
+			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
+					String xForwardedFor,
+			@NotNull
+			@Header(Constants.PARAMETER_X_REQUEST_ID)
+					String trackingId);
+
 	@GET("{pathMixDecrypt}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/mixnetShufflePayloads")
 	@Headers("Accept:" + MediaType.APPLICATION_JSON)
 	@Streaming

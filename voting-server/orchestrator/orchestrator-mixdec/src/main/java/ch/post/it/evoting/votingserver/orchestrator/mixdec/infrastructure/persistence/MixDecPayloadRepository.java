@@ -28,27 +28,28 @@ import ch.post.it.evoting.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.domain.mixnet.MixnetState;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.persistence.BaseRepositoryImpl;
-import ch.post.it.evoting.votingserver.orchestrator.mixdec.domain.model.MixDecNodeOutput;
-import ch.post.it.evoting.votingserver.orchestrator.mixdec.domain.model.MixDecNodeOutputId;
+import ch.post.it.evoting.votingserver.orchestrator.mixdec.domain.model.MixDecId;
+import ch.post.it.evoting.votingserver.orchestrator.mixdec.domain.model.MixDecPayload;
 
 /**
  * Implementation of the mix-dec node output repository based on BaseRepositoryImpl.
  */
 @Stateless
-public class MixDecNodeOutputRepositoryImpl extends BaseRepositoryImpl<MixDecNodeOutput, MixDecNodeOutputId> implements MixDecNodeOutputRepository {
+public class MixDecPayloadRepository extends BaseRepositoryImpl<MixDecPayload, MixDecId> {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(MixDecNodeOutputRepositoryImpl.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(MixDecPayloadRepository.class);
 	private static final String PARAMETER_ELECTION_EVENT_ID = "electionEventId";
 	private static final String PARAMETER_BALLOT_BOX_ID = "ballotBoxId";
+	private static final String PARAMETER_IS_INITIAL = "getInitial";
 
 	@Inject
 	private ObjectMapper mapper;
 
-	@Override
-	public MixDecNodeOutput save(final MixnetState mixnetState) throws DuplicateEntryException, MixDecNodeOutputRepositoryException {
+	public MixDecPayload save(final MixnetState mixnetState, final boolean isInitial)
+			throws DuplicateEntryException, MixDecPayloadRepositoryException {
 		// Create a partial results object from the mixing DTO and store it.
 		final BallotBoxDetails ballotBoxDetails = mixnetState.getBallotBoxDetails();
-		MixDecNodeOutputId id = new MixDecNodeOutputId(ballotBoxDetails.getElectionEventId(), ballotBoxDetails.getBallotBoxId(),
+		MixDecId id = new MixDecId(ballotBoxDetails.getElectionEventId(), ballotBoxDetails.getBallotBoxId(),
 				String.valueOf(mixnetState.getNodeToVisit()));
 
 		LOGGER.info("Starting to serialize mixnetState payload...");
@@ -58,21 +59,21 @@ public class MixDecNodeOutputRepositoryImpl extends BaseRepositoryImpl<MixDecNod
 		try {
 			serializedPayload = mapper.writeValueAsBytes(payload);
 		} catch (IOException e) {
-			throw new MixDecNodeOutputRepositoryException("Error serializing the mixnet payload.", e);
+			throw new MixDecPayloadRepositoryException("Error serializing the mixnet payload.", e);
 		}
 
 		LOGGER.debug("Storing node output ({} bytes)...", serializedPayload.length);
 
-		final MixDecNodeOutput entity = new MixDecNodeOutput();
+		final MixDecPayload entity = new MixDecPayload();
 		entity.setId(id);
 		entity.setPayload(serializedPayload);
+		entity.setInitial(isInitial);
 
 		return save(entity);
 	}
 
 	@SuppressWarnings("unchecked")
-	@Override
-	public List<MixnetPayload> getBallotBoxPayloadList(final String electionEventId, final String ballotBoxId) {
+	public List<MixnetPayload> getBallotBoxPayloadList(final String electionEventId, final String ballotBoxId, final boolean getInitial) {
 		checkNotNull(electionEventId);
 		checkNotNull(ballotBoxId);
 		validateUUID(electionEventId);
@@ -81,14 +82,15 @@ public class MixDecNodeOutputRepositoryImpl extends BaseRepositoryImpl<MixDecNod
 		LOGGER.info("Query database for payloads of electionEvent:{}, ballotBox:{}", electionEventId, ballotBoxId);
 
 		final Query query = entityManager.createNativeQuery(
-				"SELECT " + " election_event_id, ballot_box_id, node_id, payload " + " FROM mixdec_node_output "
-						+ " WHERE election_event_id = :electionEventId " + " AND ballot_box_id = :ballotBoxId ");
+				"SELECT " + " election_event_id, ballot_box_id, node_id, payload, is_initial " + " FROM mixdec_payload "
+						+ " WHERE election_event_id = :electionEventId " + " AND ballot_box_id = :ballotBoxId " + " AND is_initial = :getInitial ");
 
 		query.setParameter(PARAMETER_ELECTION_EVENT_ID, electionEventId);
 		query.setParameter(PARAMETER_BALLOT_BOX_ID, ballotBoxId);
+		query.setParameter(PARAMETER_IS_INITIAL, getInitial);
 
-		return (List<MixnetPayload>) query.getResultList().stream().map(record -> {
-			final Object[] fields = (Object[]) record;
+		return (List<MixnetPayload>) query.getResultList().stream().map(rec -> {
+			final Object[] fields = (Object[]) rec;
 			final Blob payloadBlob = (Blob) fields[3];
 			LOGGER.info("Deserialize payload of electionEvent:{}, ballotBox:{}", electionEventId, ballotBoxId);
 			try {

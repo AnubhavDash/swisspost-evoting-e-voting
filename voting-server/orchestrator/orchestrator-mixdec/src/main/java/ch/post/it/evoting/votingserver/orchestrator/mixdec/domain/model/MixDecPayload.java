@@ -13,15 +13,18 @@ import javax.persistence.Table;
  * The results of mixing and decrypting a ballot box in one node.
  */
 @Entity
-@Table(name = "MIXDEC_NODE_OUTPUT")
-public class MixDecNodeOutput {
+@Table(name = "MIXDEC_PAYLOAD")
+public class MixDecPayload {
 
 	@EmbeddedId
-	private MixDecNodeOutputId id;
+	private MixDecId id;
 
 	@Column(name = "PAYLOAD")
 	@Lob
 	private byte[] payload;
+
+	@Column(name = "IS_INITIAL")
+	private boolean initial;
 
 	public String getNodeId() {
 		return id.getNodeId();
@@ -39,11 +42,19 @@ public class MixDecNodeOutput {
 		return payload;
 	}
 
+	public boolean isInitial() {
+		return initial;
+	}
+
+	public void setInitial(final boolean initial) {
+		this.initial = initial;
+	}
+
 	public void setPayload(byte[] payload) {
 		this.payload = payload;
 	}
 
-	public void setId(MixDecNodeOutputId id) {
+	public void setId(MixDecId id) {
 		this.id = id;
 	}
 
