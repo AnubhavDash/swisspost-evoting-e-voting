@@ -57,11 +57,6 @@ class SecureLogAppenderTest {
 		encryptionPublicKey = encryptionKeyStore.getCertificate("testEncryptKeyPair").getPublicKey();
 	}
 
-	@AfterAll
-	static void tearDown() {
-		Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME);
-	}
-
 	@Test
 	void testConcurrentLoggingLogsTheRightNumberOfLines() throws InterruptedException {
 

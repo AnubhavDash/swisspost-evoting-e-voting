@@ -65,7 +65,6 @@ class ExtendedKeyStoreServiceExceptionsTest {
 	@BeforeAll
 	static void setUp() throws Exception {
 		Security.addProvider(new BouncyCastleProvider());
-
 		alias = SksTestDataGenerator.getAlias();
 		password = SksTestDataGenerator.getPassword();
 		passwordProtection = new PasswordProtection(password);
@@ -92,11 +91,6 @@ class ExtendedKeyStoreServiceExceptionsTest {
 		nullPasswordProtection = new PasswordProtection(null);
 		emptyPasswordProtection = new PasswordProtection(emptyCharArray);
 		whiteSpacePasswordProtection = new PasswordProtection(whiteSpacePassword);
-	}
-
-	@AfterAll
-	static void tearDown() {
-		Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME);
 	}
 
 	static Stream<Arguments> loadExtendedKeyStore() {

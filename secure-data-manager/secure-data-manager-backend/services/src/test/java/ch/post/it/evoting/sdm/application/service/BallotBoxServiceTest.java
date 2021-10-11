@@ -75,16 +75,6 @@ class BallotBoxServiceTest {
 
 	private ConfigObjectMapper configObjectMapper;
 
-	@BeforeAll
-	static void setup() {
-		Security.addProvider(new BouncyCastleProvider());
-	}
-
-	@AfterAll
-	static void tearDown() {
-		Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME);
-	}
-
 	@BeforeEach
 	void init() {
 		configObjectMapper = new ConfigObjectMapper();

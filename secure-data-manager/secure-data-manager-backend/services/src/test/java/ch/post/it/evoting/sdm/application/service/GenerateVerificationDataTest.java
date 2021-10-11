@@ -168,11 +168,6 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		administrationBoardPrivateKeyPEM = PemUtils.privateKeyToPem(signingKeyPair.getPrivate());
 	}
 
-	@AfterAll
-	static void tearDown() {
-		Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME);
-	}
-
 	@BeforeEach
 	void beforeEachTest() {
 		ReflectionTestUtils.setField(generateVerificationData, "chunkSize", CHUNK_SIZE);
