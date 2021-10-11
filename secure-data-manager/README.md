@@ -24,12 +24,12 @@ do *not* share confidential data and that the information they write in their in
 During the configuration phase, the Secure Data Manager provides the following functionalities.
 
 - Implements the GenVerCardSetKeys algorithm
-- Implements the GenEncryptionKeysPO algorithm
+- Implements the GenSetupEncryptionKeys algorithm
 - Implements the GenVerDat algorithm
 - Implements the CombineEncLongCodesShares algorithm
 - Implements the GenCMTable algorithm
 - Implements the GenCredDat algorithm
-- Implements the SetupTallyPO algorithm
+- Implements the SetupTallyEB algorithm
 - Splits the electoral board secret key and administration board key and distributes it to the
   board members.
 - Signs the generated data with the administration board secret key.
