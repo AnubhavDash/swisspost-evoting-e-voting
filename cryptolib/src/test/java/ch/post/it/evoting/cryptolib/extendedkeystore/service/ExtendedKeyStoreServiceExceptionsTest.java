@@ -24,7 +24,6 @@ import java.util.stream.Stream;
 import javax.crypto.SecretKey;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -161,12 +160,12 @@ class ExtendedKeyStoreServiceExceptionsTest {
 
 	static Stream<Arguments> getElGamalPrivateKeyFromExtendedKeyStore() {
 
-		return Stream
-				.of(arguments(null, password, "ElGamal private key alias is null."), arguments("", password, "ElGamal private key alias is blank."),
-						arguments(whiteSpaceAlias, password, "ElGamal private key alias is blank."),
-						arguments(alias, null, "ElGamal private key password is null."),
-						arguments(alias, emptyCharArray, "ElGamal private key password is blank."),
-						arguments(alias, whiteSpacePassword, "ElGamal private key password is blank."));
+		return Stream.of(arguments(null, password, "ElGamal private key alias is null."),
+				arguments("", password, "ElGamal private key alias is blank."),
+				arguments(whiteSpaceAlias, password, "ElGamal private key alias is blank."),
+				arguments(alias, null, "ElGamal private key password is null."),
+				arguments(alias, emptyCharArray, "ElGamal private key password is blank."),
+				arguments(alias, whiteSpacePassword, "ElGamal private key password is blank."));
 	}
 
 	static Stream<Arguments> setPrivateKeyEntryInExtendedKeyStore() {
