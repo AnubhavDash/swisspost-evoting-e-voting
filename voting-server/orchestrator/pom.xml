@@ -60,7 +60,6 @@
 		<module>orchestrator-choice-codes</module>
 		<module>orchestrator-mixdec</module>
 		<module>orchestrator-main</module>
-		<module>orchestrator-assembly</module>
 	</modules>
 
 </project>

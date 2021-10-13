@@ -10,13 +10,14 @@
 
 	<groupId>ch.post.it.evoting.votingserver.apigateway</groupId>
 	<artifactId>api-gateway</artifactId>
-	<packaging>pom</packaging>
+	<packaging>war</packaging>
 	<name>Voting Server API Gateway</name>
 
 	<properties>
 		<esapi.version>2.2.0.0</esapi.version>
 		<org.apache.xmlgraphics.version>1.14</org.apache.xmlgraphics.version>
 		<owasp-json-sanitizer.version>1.2.3</owasp-json-sanitizer.version>
+		<war.filename>ag-ws-rest-${version}</war.filename>
 	</properties>
 
 	<dependencyManagement>
@@ -40,6 +41,76 @@
 	</dependencyManagement>
 
 	<dependencies>
+		<dependency>
+			<groupId>ch.post.it.evoting.votingserver.commons</groupId>
+			<artifactId>commons-infrastructure</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>ch.post.it.evoting.votingserver.commons.lib</groupId>
+			<artifactId>commons-lib</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>ch.post.it.evoting.votingserver.commons.lib</groupId>
+					<artifactId>commons-lib-persistence</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>ch.post.it.evoting.votingserver.commons</groupId>
+			<artifactId>commons-beans</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+		</dependency>
+
+		<!-- com.fasterxml.jackson -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.jmockit</groupId>
+			<artifactId>jmockit</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.hamcrest</groupId>
+			<artifactId>hamcrest</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jersey.test-framework</groupId>
+			<artifactId>jersey-test-framework-core</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jersey.test-framework.providers</groupId>
+			<artifactId>jersey-test-framework-provider-grizzly2</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jersey.media</groupId>
+			<artifactId>jersey-media-json-jackson</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jersey.inject</groupId>
+			<artifactId>jersey-hk2</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.ws.rs</groupId>
+			<artifactId>javax.ws.rs-api</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.github.stefanbirkner</groupId>
+			<artifactId>system-rules</artifactId>
+			<scope>test</scope>
+		</dependency>
+
 		<!-- JavaEE  -->
 		<dependency>
 			<groupId>org.apache.openejb</groupId>
@@ -116,8 +187,8 @@
 		</dependency>
 	</dependencies>
 
-	<modules>
-		<module>api-gateway-main</module>
-		<module>api-gateway-assembly</module>
-	</modules>
+	<build>
+		<finalName>${war.filename}</finalName>
+	</build>
+
 </project>

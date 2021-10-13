@@ -15,7 +15,7 @@
 	<name>Extended Authentication - Main</name>
 
 	<properties>
-		<war.filename>ea-ws-rest</war.filename>
+		<war.filename>ea-ws-rest-${project.version}</war.filename>
 	</properties>
 
 	<dependencyManagement>

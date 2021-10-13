@@ -15,7 +15,7 @@
 	<name>Voter Material - Main</name>
 
 	<properties>
-		<war.filename>vm-ws-rest</war.filename>
+		<war.filename>vm-ws-rest-${project.version}</war.filename>
 	</properties>
 
 	<dependencyManagement>
