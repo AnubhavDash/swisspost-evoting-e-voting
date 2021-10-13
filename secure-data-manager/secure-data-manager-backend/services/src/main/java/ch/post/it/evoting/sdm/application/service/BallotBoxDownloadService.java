@@ -20,7 +20,6 @@ import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -55,53 +54,55 @@ public class BallotBoxDownloadService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxDownloadService.class);
 
-	@Autowired
-	private BallotBoxRepository ballotBoxRepository;
-
-	@Autowired
-	private ConfigurationEntityStatusService configurationEntityStatusService;
-
-	@Autowired
-	private PathResolver pathResolver;
-
-	@Value("${OR_URL}")
-	private String orchestratorUrl;
-
-	@Value("${EI_URL}")
-	private String electionInformationUrl;
-
-	@Value("${tenantID}")
-	private String tenantId;
-
-	@Autowired
-	private KeyStoreService keystoreService;
+	private final BallotBoxRepository ballotBoxRepository;
+	private final ConfigurationEntityStatusService configurationEntityStatusService;
+	private final PathResolver pathResolver;
+	private final KeyStoreService keystoreService;
+	private final MixnetInitialPayloadFileRepository mixnetInitialPayloadFileRepository;
+	private final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository;
+	private final ObjectMapper objectMapper;
+	private final String orchestratorUrl;
+	private final String electionInformationUrl;
+	private final String tenantId;
 
 	private Retrofit orchestratorRestAdapter;
 	private Retrofit electionInformationRestAdapter;
 
-	@Autowired
-	private MixnetInitialPayloadFileRepository mixnetInitialPayloadFileRepository;
-
-	@Autowired
-	private MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository;
-
-	@Autowired
-	private ObjectMapper objectMapper;
+	public BallotBoxDownloadService(final BallotBoxRepository ballotBoxRepository,
+			final ConfigurationEntityStatusService configurationEntityStatusService, final PathResolver pathResolver,
+			final KeyStoreService keystoreService, final MixnetInitialPayloadFileRepository mixnetInitialPayloadFileRepository,
+			final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository, final ObjectMapper objectMapper,
+			@Value("${OR_URL}")
+			final String orchestratorUrl,
+			@Value("${EI_URL}")
+			final String electionInformationUrl,
+			@Value("${tenantID}")
+			final String tenantId) {
+		this.ballotBoxRepository = ballotBoxRepository;
+		this.configurationEntityStatusService = configurationEntityStatusService;
+		this.pathResolver = pathResolver;
+		this.keystoreService = keystoreService;
+		this.mixnetInitialPayloadFileRepository = mixnetInitialPayloadFileRepository;
+		this.mixnetShufflePayloadFileRepository = mixnetShufflePayloadFileRepository;
+		this.objectMapper = objectMapper;
+		this.orchestratorUrl = orchestratorUrl;
+		this.electionInformationUrl = electionInformationUrl;
+		this.tenantId = tenantId;
+	}
 
 	@PostConstruct
 	void configure() {
-		PrivateKey requestSigningKey = keystoreService.getPrivateKey();
+		final PrivateKey requestSigningKey = keystoreService.getPrivateKey();
 
 		orchestratorRestAdapter = RestClientService.getInstance()
 				.getRestClientWithInterceptorAndJacksonConverter(orchestratorUrl, requestSigningKey, "SECURE_DATA_MANAGER");
 
 		electionInformationRestAdapter = RestClientService.getInstance()
 				.getRestClientWithInterceptorAndJacksonConverter(electionInformationUrl, requestSigningKey, "SECURE_DATA_MANAGER");
-
 	}
 
 	/**
-	 * Download a ballot box based on election event id and its id.
+	 * Downloads a ballot box based on the election event id and the ballot box id.
 	 *
 	 * @param electionEventId the election event id.
 	 * @param ballotBoxId     the ballot box id.
@@ -318,34 +319,27 @@ public class BallotBoxDownloadService {
 	}
 
 	/**
-	 * Check if the ballot box has the proper status to be downloaded.
+	 * Checks if the ballot box has the appropriate status to be downloaded. A ballot box can be downloaded only if it has the status {@link
+	 * Status#MIXED}.
 	 *
-	 * @param ballotBox   the ballotBox json object obtained from DB.
-	 * @param ballotBoxId the ballotBox identifier.
-	 * @throws BallotBoxDownloadException if the ballot box status is not appropiate for downloading.
+	 * @param ballotBoxJsonNode the JSON representation of the ballot box.
+	 * @param ballotBoxId       the ballot box identifier.
+	 * @throws BallotBoxDownloadException if the ballot box has not the status {@link Status#MIXED}.
 	 */
-	private void checkBallotBoxStatusForDownload(JsonNode ballotBox, String ballotBoxId) throws BallotBoxDownloadException {
-		LOGGER.info("Checking whether ballot box {} can be downloaded...", ballotBoxId);
-		Status status = Status.valueOf(ballotBox.get(JsonConstants.STATUS).textValue());
-		boolean isSynchronized = Boolean.parseBoolean(ballotBox.get(JsonConstants.SYNCHRONIZED).textValue());
-		boolean test = Boolean.parseBoolean(ballotBox.get(JsonConstants.TEST).textValue());
+	private static void checkBallotBoxStatusForDownload(final JsonNode ballotBoxJsonNode, final String ballotBoxId)
+			throws BallotBoxDownloadException {
+		LOGGER.info("Checking whether the ballot box {} can be downloaded...", ballotBoxId);
 
-		boolean result = Status.MIXED.equals(status) || (Status.SIGNED.equals(status) && isSynchronized && test);
-
-		if (!result) {
-			String errorMessage;
-			if (!Status.SIGNED.equals(status)) {
-				errorMessage = "Ballot box can not be downloaded because its status is " + status;
-			} else {
-				errorMessage = "Ballot box can not be downloaded because is not synchronized or it is not test";
-			}
-
-			LOGGER.warn(errorMessage);
-
-			throw new BallotBoxDownloadException(errorMessage);
+		final Status appropriateStatus = Status.MIXED;
+		final String ballotBoxStatusName = ballotBoxJsonNode.get(JsonConstants.STATUS).textValue();
+		final Status ballotBoxStatus = Status.valueOf(ballotBoxStatusName);
+		if (!appropriateStatus.equals(ballotBoxStatus)) {
+			throw new BallotBoxDownloadException(
+					String.format("The ballot box %s cannot be downloaded because it has not the appropriate status %s (current status is %s).",
+							ballotBoxId, appropriateStatus.name(), ballotBoxStatusName));
 		}
 
-		LOGGER.info("Ballot box {} can be downloaded.", ballotBoxId);
+		LOGGER.info("The ballot box {} can be downloaded.", ballotBoxId);
 	}
 
 	/**
