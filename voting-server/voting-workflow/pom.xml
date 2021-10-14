@@ -16,7 +16,7 @@
 	<name>Voting Server - Voting Workflow</name>
 
 	<properties>
-		<war.filename>vw-ws-rest-${project.version}</war.filename>
+		<war.filename>vw-ws-rest</war.filename>
 	</properties>
 
 	<dependencyManagement>

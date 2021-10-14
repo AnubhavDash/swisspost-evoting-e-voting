@@ -16,7 +16,7 @@
 	<name>Voting Server - Certificate Registry</name>
 
 	<properties>
-		<war.filename>cr-ws-rest-${version}</war.filename>
+		<war.filename>cr-ws-rest</war.filename>
 	</properties>
 
 	<dependencyManagement>

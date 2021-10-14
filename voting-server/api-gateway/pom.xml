@@ -17,7 +17,7 @@
 		<esapi.version>2.2.0.0</esapi.version>
 		<org.apache.xmlgraphics.version>1.14</org.apache.xmlgraphics.version>
 		<owasp-json-sanitizer.version>1.2.3</owasp-json-sanitizer.version>
-		<war.filename>ag-ws-rest-${version}</war.filename>
+		<war.filename>ag-ws-rest</war.filename>
 	</properties>
 
 	<dependencyManagement>

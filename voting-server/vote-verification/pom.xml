@@ -16,7 +16,7 @@
 	<name>Voting Server - Vote Verification</name>
 
 	<properties>
-		<war.filename>vv-ws-rest-${project.version}</war.filename>
+		<war.filename>vv-ws-rest</war.filename>
 	</properties>
 
 	<dependencyManagement>

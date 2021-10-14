@@ -16,7 +16,7 @@
 	<name>Voting Server - Election Information</name>
 
 	<properties>
-		<war.filename>ei-ws-rest-${version}</war.filename>
+		<war.filename>ei-ws-rest</war.filename>
 	</properties>
 
 
