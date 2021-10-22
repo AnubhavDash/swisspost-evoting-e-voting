@@ -26,7 +26,9 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.ExtendedAuthenticationUpdateRequest;
 import ch.post.it.evoting.votingserver.apigateway.model.EncryptedSVK;
 import ch.post.it.evoting.votingserver.apigateway.model.ExtendedAuthResponse;
@@ -62,6 +64,7 @@ public class ExtendedAuthenticationResource {
 	private final XForwardedForFactory xForwardedForFactory = XForwardedForFactoryImpl.getInstance();
 	private final ExtendedAuthenticationVotingClient extendedAuthClient;
 	private final TrackIdGenerator trackIdGenerator;
+	private final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	@Inject
 	ExtendedAuthenticationResource(ExtendedAuthenticationVotingClient extendedAuthenticationVotingClient, TrackIdGenerator trackIdGenerator) {
@@ -90,7 +93,7 @@ public class ExtendedAuthenticationResource {
 		ExtendedAuthResponse extendedAuthResponse;
 		Response.ResponseBuilder builder;
 		try {
-			final ExtendedAuthentication extendedAuthentication = ObjectMappers.fromJson(extendedAuthReader, ExtendedAuthentication.class);
+			final ExtendedAuthentication extendedAuthentication = objectMapper.readValue(extendedAuthReader, ExtendedAuthentication.class);
 			extendedAuthResponse = RetrofitConsumer.processResponse(extendedAuthClient
 					.getEncryptedStartVotingKey(EXT_AUTH_PATH, tenantId, electionEventId, xForwardedFor, trackingId, extendedAuthentication));
 
@@ -140,8 +143,8 @@ public class ExtendedAuthenticationResource {
 		ExtendedAuthResponse extendedAuthResponse;
 
 		try {
-			final ExtendedAuthenticationUpdateRequest extendedAuthenticationUpdate = ObjectMappers
-					.fromJson(extendedAuthUpdateReader, ExtendedAuthenticationUpdateRequest.class);
+			final ExtendedAuthenticationUpdateRequest extendedAuthenticationUpdate = objectMapper
+					.readValue(extendedAuthUpdateReader, ExtendedAuthenticationUpdateRequest.class);
 			extendedAuthResponse = RetrofitConsumer.processResponse(extendedAuthClient
 					.updateExtendedAuthData(EXT_AUTH_PATH, tenantId, electionEventId, authenticationToken, xForwardedFor, trackingId,
 							extendedAuthenticationUpdate));

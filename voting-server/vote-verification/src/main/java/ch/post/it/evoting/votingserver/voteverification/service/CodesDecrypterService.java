@@ -33,7 +33,7 @@ import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.proofs.cryptoapi.ProofVerifierAPI;
 import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
@@ -270,7 +270,7 @@ public class CodesDecrypterService {
 
 		VoteVerificationContextData voteVerificationContextData;
 		try {
-			voteVerificationContextData = ObjectMappers.fromJson(verificationContent.getJson(), VoteVerificationContextData.class);
+			voteVerificationContextData = DomainObjectMapper.getNewInstance().readValue(verificationContent.getJson(), VoteVerificationContextData.class);
 		} catch (IOException e) {
 			throw new IllegalStateException(
 					"Verification context data was not valid for tenantId " + tenantId + " eeId " + eeId + " verificationCardSetId "

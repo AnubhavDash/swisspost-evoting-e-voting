@@ -37,7 +37,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.mixnet.ObjectMapperMixnetConfig;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.sdm.commons.PathResolver;
 import ch.post.it.evoting.sdm.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.sdm.domain.model.status.Status;
@@ -109,7 +109,7 @@ class BallotBoxDownloadServiceTest {
 	private ElectionInformationClient electionInformationClientMock;
 
 	@Spy
-	private ObjectMapper objectMapperMock = ObjectMapperMixnetConfig.getNewInstance();
+	private ObjectMapper objectMapperMock = DomainObjectMapper.getNewInstance();
 
 	@BeforeEach
 	void injectValueAnnotatedFields() {

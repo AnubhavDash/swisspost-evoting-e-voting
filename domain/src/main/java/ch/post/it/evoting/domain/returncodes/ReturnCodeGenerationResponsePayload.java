@@ -15,12 +15,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 
 @JsonPropertyOrder({ "tenantId", "electionEventId", "verificationCardSetId", "chunkId", "encryptionGroup", "returnCodeGenerationOutputs", "nodeId",
 		"signature" })
@@ -49,7 +49,7 @@ public class ReturnCodeGenerationResponsePayload implements HashableList {
 	private final int nodeId;
 
 	@JsonProperty
-	private CryptolibPayloadSignature signature;
+	private CryptoPrimitivesPayloadSignature signature;
 
 	@JsonCreator
 	public ReturnCodeGenerationResponsePayload(
@@ -68,7 +68,7 @@ public class ReturnCodeGenerationResponsePayload implements HashableList {
 			@JsonProperty("nodeId")
 			final int nodeId,
 			@JsonProperty("signature")
-			final CryptolibPayloadSignature signature) {
+			final CryptoPrimitivesPayloadSignature signature) {
 
 		this.tenantId = checkNotNull(tenantId);
 		this.electionEventId = checkNotNull(electionEventId);
@@ -120,11 +120,11 @@ public class ReturnCodeGenerationResponsePayload implements HashableList {
 		return nodeId;
 	}
 
-	public CryptolibPayloadSignature getSignature() {
+	public CryptoPrimitivesPayloadSignature getSignature() {
 		return signature;
 	}
 
-	public void setSignature(final CryptolibPayloadSignature signature) {
+	public void setSignature(final CryptoPrimitivesPayloadSignature signature) {
 		this.signature = signature;
 	}
 

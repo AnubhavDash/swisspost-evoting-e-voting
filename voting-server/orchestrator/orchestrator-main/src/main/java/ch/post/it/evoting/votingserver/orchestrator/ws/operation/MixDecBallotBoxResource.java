@@ -22,9 +22,9 @@ import javax.ws.rs.core.Response.Status;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxIdImpl;
-import ch.post.it.evoting.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;

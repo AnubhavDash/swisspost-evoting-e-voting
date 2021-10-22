@@ -47,14 +47,13 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
 import ch.post.it.evoting.cryptolib.elgamal.cryptoapi.Ciphertext;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.Ballot;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxIdImpl;
 import ch.post.it.evoting.domain.election.model.vote.CiphertextEncryptedVote;
 import ch.post.it.evoting.domain.election.model.vote.EncryptedVote;
-import ch.post.it.evoting.domain.election.payload.sign.CryptolibPayloadSigner;
 import ch.post.it.evoting.domain.election.payload.sign.PayloadSigner;
-import ch.post.it.evoting.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxServiceException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.sign.CryptoTestData;
@@ -82,23 +81,21 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 
 	private static Field maxSizeField;
 	private static TestCertificateGenerator testCertificateGenerator;
-	private static AsymmetricServiceAPI asymmetricService;
 
+	@Spy
+	private static AsymmetricServiceAPI asymmetricService;
 	@Spy
 	private static PayloadSigner payloadSigner;
 	@InjectMocks
 	private final CleansedBallotBoxServiceImpl cleansedBallotBoxService = new CleansedBallotBoxServiceImpl();
 	@Mock
 	private HashService hashService;
-	@Spy
-	private AsymmetricServiceAPI ballotBoxAsymmetricService;
 
 	@BeforeClass
 	public static void setUpAll() throws GeneralCryptoLibException, IOException, InvalidNameException, ResourceNotFoundException {
 
 		// Initialise actual services.
 		asymmetricService = new AsymmetricService();
-		payloadSigner = new CryptolibPayloadSigner(asymmetricService);
 		testCertificateGenerator = TestCertificateGenerator.createDefault();
 
 		// Initialise mocks.
@@ -189,6 +186,9 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 		List<Ciphertext> votes = votingDataService.generateVotes(TESTING_VOTE_SET_MAX_SIZE);
 		Stream<EncryptedVote> voteStream = votes.stream().map(CiphertextEncryptedVote::new);
 		when(cleansedBallotBoxRepository.getVoteSet(any(), anyInt(), anyInt())).thenReturn(voteStream);
+
+		byte[] bytes = new byte[]{1,2,3};
+		when(hashService.recursiveHash(any())).thenReturn(bytes);
 
 		final MixnetInitialPayload mixnetInitialPayload = cleansedBallotBoxService.getMixnetInitialPayload(ballotBoxId);
 

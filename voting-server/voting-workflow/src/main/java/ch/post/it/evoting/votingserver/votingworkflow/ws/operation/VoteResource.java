@@ -29,7 +29,9 @@ import javax.ws.rs.core.StreamingOutput;
 
 import org.slf4j.Logger;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
@@ -69,6 +71,8 @@ public class VoteResource {
 	private static final String PARAMETER_VALUE_ELECTION_EVENT_ID = "electionEventId";
 
 	private static final String PARAMETER_AUTHENTICATION_TOKEN = "authenticationToken";
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	@Inject
 	private AuthenticationTokenService authenticationTokenService;
@@ -133,7 +137,7 @@ public class VoteResource {
 		ValidationResult authTokenValidationResult;
 		try {
 			// convert from json to object
-			authenticationToken = ObjectMappers.fromJson(authenticationTokenJsonString, AuthenticationToken.class);
+			authenticationToken = objectMapper.readValue(authenticationTokenJsonString, AuthenticationToken.class);
 
 			// validate auth token
 			ValidationUtils.validate(authenticationToken);
@@ -182,7 +186,7 @@ public class VoteResource {
 				.validateVoteAndStore(tenantId, electionEventId, votingCardId, authenticationToken.getVoterInformation().getVerificationCardId(),
 						vote, authenticationTokenJsonString);
 
-		return Response.ok().entity(ObjectMappers.toJson(validationVoteResult)).build();
+		return Response.ok().entity(objectMapper.writeValueAsString(validationVoteResult)).build();
 
 	}
 
@@ -305,7 +309,7 @@ public class VoteResource {
 	 * @throws IOException Signals that an I/O exception has occurred.
 	 */
 	private Vote obtainVote(String authenticationTokenJsonString, String voteJsonString) throws IOException {
-		Vote vote = ObjectMappers.fromJson(voteJsonString, Vote.class);
+		Vote vote = objectMapper.readValue(voteJsonString, Vote.class);
 		vote.setAuthenticationToken(authenticationTokenJsonString);
 		return vote;
 	}
@@ -464,7 +468,7 @@ public class VoteResource {
 	 */
 	private Response getResponseInvalidToken(ValidationResult validationResult) throws ApplicationException {
 		try {
-			String json = ObjectMappers.toJson(validationResult);
+			String json = objectMapper.writeValueAsString(validationResult);
 			return Response.status(Response.Status.UNAUTHORIZED).entity(json).build();
 		} catch (IOException e) {
 			throw new ApplicationException("Failed to convert object to json format.", e);

@@ -19,8 +19,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
@@ -89,18 +90,18 @@ public class AuthenticationTokenServiceTest {
 		ValidationResult validationResultMock = new ValidationResult();
 		validationResultMock.setResult(true);
 
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, ObjectMappers.toJson(authenticationToken)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, objectMapper.writeValueAsString(authenticationToken)))
 				.thenReturn(validationResultMock);
-		sut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, ObjectMappers.toJson(authenticationToken));
+		sut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, objectMapper.writeValueAsString(authenticationToken));
 
 		assertTrue(validationResultMock.isResult());
 	}
 
 	@Test
 	public void testGetAuthenticationTokenSuccessful()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -144,8 +145,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_AuthTokenNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -178,8 +178,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ApplicationException.class)
 	public void testGetAuthenticationToken_VoteCardStateNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -214,8 +213,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_BallotNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -251,8 +249,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_BallotTextNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -289,8 +286,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_BallotBoxInfoNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -329,8 +325,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_VerificationNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();
@@ -371,8 +366,7 @@ public class AuthenticationTokenServiceTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testGetAuthenticationToken_VerificationSetNotFound()
-			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, GeneralCryptoLibException,
-			EntryPersistenceException {
+			throws ApplicationException, ResourceNotFoundException, IOException, DuplicateEntryException, EntryPersistenceException {
 		ChallengeInformation challengeInformation = new ChallengeInformation();
 
 		VoterInformation voterInformationMock = new VoterInformation();

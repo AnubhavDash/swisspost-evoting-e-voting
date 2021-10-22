@@ -20,13 +20,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.Mockito;
 
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.SerializationUtils;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
-import ch.post.it.evoting.domain.mixnet.MixnetInitialPayload;
-import ch.post.it.evoting.domain.mixnet.ObjectMapperMixnetConfig;
-import ch.post.it.evoting.domain.mixnet.SerializationUtils;
 import ch.post.it.evoting.sdm.commons.Constants;
 import ch.post.it.evoting.sdm.infrastructure.PathResolver;
 
@@ -58,12 +58,12 @@ class MixnetInitialPayloadFileRepositoryTest {
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
 		final X509Certificate certificate = SerializationUtils.generateTestCertificate();
-		final CryptolibPayloadSignature signature = new CryptolibPayloadSignature(randomBytes, new X509Certificate[] { certificate });
+		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
 
 		mixnetInitialPayload = new MixnetInitialPayload(gqGroup, ciphertexts, electionPublicKey, signature);
 
 		payloadResolver = Mockito.mock(PathResolver.class);
-		mixnetInitialPayloadFileRepository = new MixnetInitialPayloadFileRepository(FILE_NAME, ObjectMapperMixnetConfig.getNewInstance(),
+		mixnetInitialPayloadFileRepository = new MixnetInitialPayloadFileRepository(FILE_NAME, DomainObjectMapper.getNewInstance(),
 				payloadResolver);
 	}
 

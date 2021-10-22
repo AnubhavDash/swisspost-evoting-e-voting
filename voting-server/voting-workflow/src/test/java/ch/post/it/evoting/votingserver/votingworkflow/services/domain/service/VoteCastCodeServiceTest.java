@@ -14,7 +14,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationToken;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
@@ -55,7 +55,7 @@ public class VoteCastCodeServiceTest {
 
 		VoteAndComputeResults voteAndResults = new VoteAndComputeResults();
 		Vote vote = new Vote();
-		vote.setAuthenticationToken(ObjectMappers.toJson(new AuthenticationToken()));
+		vote.setAuthenticationToken(DomainObjectMapper.getNewInstance().writeValueAsString(new AuthenticationToken()));
 		voteAndResults.setVote(vote);
 		voteAndResults.setComputeResults(new ComputeResults());
 

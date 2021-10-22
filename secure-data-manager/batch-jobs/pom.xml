@@ -96,6 +96,11 @@
 			<artifactId>crypto-primitives</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>ch.post.it.evoting.cryptoprimitives.domain</groupId>
+			<artifactId>crypto-primitives-domain</artifactId>
+		</dependency>
+
 		<!-- test dependencies -->
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>

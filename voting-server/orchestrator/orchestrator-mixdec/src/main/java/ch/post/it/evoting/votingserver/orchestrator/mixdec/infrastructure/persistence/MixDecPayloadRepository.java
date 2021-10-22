@@ -22,10 +22,10 @@ import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.BallotBoxDetails;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
 import ch.post.it.evoting.domain.election.exceptions.LambdaException;
-import ch.post.it.evoting.domain.mixnet.BallotBoxDetails;
-import ch.post.it.evoting.domain.mixnet.MixnetPayload;
-import ch.post.it.evoting.domain.mixnet.MixnetState;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.persistence.BaseRepositoryImpl;
 import ch.post.it.evoting.votingserver.orchestrator.mixdec.domain.model.MixDecId;

@@ -20,13 +20,14 @@ import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
@@ -56,6 +57,8 @@ import ch.post.it.evoting.votingserver.voteverification.domain.model.verificatio
 public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ChoiceCodesServiceImpl.class);
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	@Inject
 	private VerificationSetRepository verificationSetRepository;
@@ -124,8 +127,8 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 
 		} else {
 			String decyptionResultsString = computeAndDecryptResults.getDecryptionResults();
-			List<ChoiceCodesVerificationDecryptResPayload> ccnContributions = ObjectMappers
-					.fromJson(decyptionResultsString, new TypeReference<List<ChoiceCodesVerificationDecryptResPayload>>() {
+			List<ChoiceCodesVerificationDecryptResPayload> ccnContributions = objectMapper
+					.readValue(decyptionResultsString, new TypeReference<List<ChoiceCodesVerificationDecryptResPayload>>() {
 					});
 			decryptionResult = codesDecrypterService.decryptPartialCodesFromDecryptResult(encryptedPartialCodesAsElements, ccnContributions);
 		}
@@ -146,8 +149,8 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 
 		} else {
 			String computationResultsString = computeAndDecryptResults.getComputationResults();
-			List<ReturnCodesExponentiationResponsePayload> ccnContributions = ObjectMappers
-					.fromJson(computationResultsString, new TypeReference<List<ReturnCodesExponentiationResponsePayload>>() {
+			List<ReturnCodesExponentiationResponsePayload> ccnContributions = objectMapper
+					.readValue(computationResultsString, new TypeReference<List<ReturnCodesExponentiationResponsePayload>>() {
 					});
 			computationResults = codesComputeService.computePartialCodesFromComputeResult(zpSubgroup, toComputePartialCodesList, ccnContributions);
 		}
@@ -173,8 +176,8 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 		ChoiceCodeAndComputeResults choiceCodes = new ChoiceCodeAndComputeResults();
 		choiceCodes.setChoiceCodes(serializedShortCodes);
 		try {
-			choiceCodes.setComputationResults(ObjectMappers.toJson(computationResults.getComputationResults()));
-			choiceCodes.setDecryptionResults(ObjectMappers.toJson(decryptionResult.getDecryptResult()));
+			choiceCodes.setComputationResults(objectMapper.writeValueAsString(computationResults.getComputationResults()));
+			choiceCodes.setDecryptionResults(objectMapper.writeValueAsString(decryptionResult.getDecryptResult()));
 		} catch (JsonProcessingException e) {
 			throw new IllegalStateException("Could not serialize choice codes computation results", e);
 		}
@@ -199,8 +202,8 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 
 		ZpSubgroup mathematicalGroup;
 		try {
-			VoteVerificationContextData voteVerificationContextData = ObjectMappers
-					.fromJson(verificationContent.getJson(), VoteVerificationContextData.class);
+			VoteVerificationContextData voteVerificationContextData = objectMapper
+					.readValue(verificationContent.getJson(), VoteVerificationContextData.class);
 			EncryptionParameters encryptionParameters = voteVerificationContextData.getEncryptionParameters();
 			String generatorEncryptParam = encryptionParameters.getG();
 			String pEncryptParam = encryptionParameters.getP();
@@ -232,8 +235,8 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 					.findByTenantIdElectionEventIdVerificationCardSetId(vote.getTenantId(), vote.getElectionEventId(),
 							verification.getVerificationCardSetId());
 
-			VoteVerificationContextData voteVerificationContextData = ObjectMappers
-					.fromJson(verificationContent.getJson(), VoteVerificationContextData.class);
+			VoteVerificationContextData voteVerificationContextData = objectMapper
+					.readValue(verificationContent.getJson(), VoteVerificationContextData.class);
 
 			String electoralAuthorityId = voteVerificationContextData.getElectoralAuthorityId();
 
@@ -241,7 +244,7 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 					.findByTenantIdElectionEventIdElectoralAuthorityId(vote.getTenantId(), vote.getElectionEventId(), electoralAuthorityId);
 
 			PartialChoiceReturnCodesVerificationInput partialChoiceReturnCodesVerificationInput = new PartialChoiceReturnCodesVerificationInput();
-			partialChoiceReturnCodesVerificationInput.setVote(ObjectMappers.toJson(vote));
+			partialChoiceReturnCodesVerificationInput.setVote(objectMapper.writeValueAsString(vote));
 			partialChoiceReturnCodesVerificationInput.setElectionPublicKeyJwt(electionPublicKey.getJwt());
 			partialChoiceReturnCodesVerificationInput.setVerificationCardSetDataJwt(verificationSetEntity.getSignature());
 			ReturnCodesInput returnCodesInput = new ReturnCodesInput();

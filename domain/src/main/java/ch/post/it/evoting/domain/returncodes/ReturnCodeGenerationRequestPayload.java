@@ -15,13 +15,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 
 @JsonPropertyOrder({ "tenantId", "electionEventId", "verificationCardSetId", "chunkId", "encryptionGroup", "returnCodeGenerationInputs",
 		"combinedCorrectnessInformation", "signature" })
@@ -50,7 +50,7 @@ public class ReturnCodeGenerationRequestPayload implements HashableList {
 	private final CombinedCorrectnessInformation combinedCorrectnessInformation;
 
 	@JsonProperty
-	private CryptolibPayloadSignature signature;
+	private CryptoPrimitivesPayloadSignature signature;
 
 	@JsonCreator
 	public ReturnCodeGenerationRequestPayload(
@@ -69,7 +69,7 @@ public class ReturnCodeGenerationRequestPayload implements HashableList {
 			@JsonProperty("combinedCorrectnessInformation")
 			final CombinedCorrectnessInformation combinedCorrectnessInformation,
 			@JsonProperty("signature")
-			final CryptolibPayloadSignature signature) {
+			final CryptoPrimitivesPayloadSignature signature) {
 
 		this.tenantId = checkNotNull(tenantId);
 		this.electionEventId = checkNotNull(electionEventId);
@@ -125,11 +125,11 @@ public class ReturnCodeGenerationRequestPayload implements HashableList {
 		return combinedCorrectnessInformation;
 	}
 
-	public CryptolibPayloadSignature getSignature() {
+	public CryptoPrimitivesPayloadSignature getSignature() {
 		return signature;
 	}
 
-	public void setSignature(final CryptolibPayloadSignature signature) {
+	public void setSignature(final CryptoPrimitivesPayloadSignature signature) {
 		this.signature = signature;
 	}
 

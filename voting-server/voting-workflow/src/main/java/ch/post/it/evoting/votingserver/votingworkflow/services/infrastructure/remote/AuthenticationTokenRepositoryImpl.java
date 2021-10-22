@@ -11,7 +11,9 @@ import javax.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.votingserver.commons.beans.challenge.ChallengeInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -40,6 +42,9 @@ public class AuthenticationTokenRepositoryImpl implements AuthenticationTokenRep
 	private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationTokenRepositoryImpl.class);
 	private static final I18nLoggerMessages I18N = I18nLoggerMessages.getInstance();
 	private final AuthenticationClient authenticationClient;
+
+	private final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	// Instance of the track Id which will be written in the logs
 	@Inject
 	private TrackIdInstance trackId;
@@ -90,7 +95,7 @@ public class AuthenticationTokenRepositoryImpl implements AuthenticationTokenRep
 		} catch (RetrofitException e) {
 			LOGGER.info(I18N.getMessage("AuthenticationTokenRepoImpl.validatingAuthenticationToken.error"), tenantId, electionEventId, votingCardId,
 					authenticationToken, e);
-			return ObjectMappers.fromJson(e.getErrorBody().byteStream(), ValidationResult.class);
+			return objectMapper.readValue(e.getErrorBody().byteStream(), ValidationResult.class);
 		}
 	}
 }

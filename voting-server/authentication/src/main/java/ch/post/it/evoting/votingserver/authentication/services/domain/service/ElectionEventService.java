@@ -13,10 +13,12 @@ import javax.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.AuthenticationContextData;
 import ch.post.it.evoting.domain.election.AuthenticationVoterData;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
@@ -56,6 +58,9 @@ public class ElectionEventService {
 	// The name of the query parameter electionEventId
 	private static final String QUERY_PARAMETER_ELECTION_EVENT_ID = "electionEventId";
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectionEventService.class);
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	// An instance of the authentication content repository
 	@Inject
 	private AuthenticationContentRepository authenticationContentRepository;
@@ -120,7 +125,7 @@ public class ElectionEventService {
 		authenticationCerts.setElectionEventId(electionEventId);
 
 		String signedAuthenticationVoterData = electionEventData.getAuthenticationVoterData();
-		SignedObject signedAuthenticationVoterDataObject = ObjectMappers.fromJson(signedAuthenticationVoterData, SignedObject.class);
+		SignedObject signedAuthenticationVoterDataObject = objectMapper.readValue(signedAuthenticationVoterData, SignedObject.class);
 
 		String signatureAuthenticationVoterData = signedAuthenticationVoterDataObject.getSignature();
 		AuthenticationVoterData authenticationVoterData;
@@ -133,7 +138,7 @@ public class ElectionEventService {
 			LOGGER.error("Authentication voter data configuration signature could not be verified", e);
 			throw new ElectionEventException(e);
 		}
-		String authenticationVoterDataJSON = ObjectMappers.toJson(authenticationVoterData);
+		String authenticationVoterDataJSON = objectMapper.writeValueAsString(authenticationVoterData);
 		authenticationCerts.setJson(authenticationVoterDataJSON);
 		authenticationCerts.setSignature(signatureAuthenticationVoterData);
 		authenticationCertsRepository.save(authenticationCerts);
@@ -147,7 +152,7 @@ public class ElectionEventService {
 
 		String signedAuthenticationContextData = electionEventData.getAuthenticationContextData();
 
-		SignedObject signedAuthenticationContextDataObject = ObjectMappers.fromJson(signedAuthenticationContextData, SignedObject.class);
+		SignedObject signedAuthenticationContextDataObject = objectMapper.readValue(signedAuthenticationContextData, SignedObject.class);
 		String signatureAuthenticationContextData = signedAuthenticationContextDataObject.getSignature();
 
 		AuthenticationContextData authenticationContextData;
@@ -161,7 +166,7 @@ public class ElectionEventService {
 			throw new ElectionEventException(e);
 		}
 
-		String authenticationContextDataJSON = ObjectMappers.toJson(authenticationContextData);
+		String authenticationContextDataJSON = objectMapper.writeValueAsString(authenticationContextData);
 		authenticationContent.setJson(authenticationContextDataJSON);
 		authenticationContentRepository.save(authenticationContent);
 	}

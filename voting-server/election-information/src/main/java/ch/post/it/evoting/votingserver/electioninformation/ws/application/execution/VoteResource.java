@@ -25,9 +25,10 @@ import javax.ws.rs.core.Response.Status;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -100,7 +101,8 @@ public class VoteResource {
 		trackIdInstance.setTrackId(trackingId);
 
 		// transform the json to object
-		VoteAndComputeResults vote = ObjectMappers.fromJson(voteInput, VoteAndComputeResults.class);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final VoteAndComputeResults vote = objectMapper.readValue(voteInput, VoteAndComputeResults.class);
 
 		try {
 

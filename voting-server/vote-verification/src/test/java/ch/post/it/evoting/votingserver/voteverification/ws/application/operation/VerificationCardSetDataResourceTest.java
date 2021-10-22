@@ -24,7 +24,7 @@ import org.junit.runner.RunWith;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.votingserver.voteverification.domain.common.SignedObject;
@@ -119,7 +119,7 @@ public class VerificationCardSetDataResourceTest extends VoteVerificationArquill
 		SignedObject result = new SignedObject();
 		result.setSignature(signedVerificationCardSetDataJson);
 
-		return ObjectMappers.toJson(result);
+		return DomainObjectMapper.getNewInstance().writeValueAsString(result);
 	}
 
 	private String generateVoteVerificationContextJsonMockSignature() throws JsonProcessingException {
@@ -131,7 +131,7 @@ public class VerificationCardSetDataResourceTest extends VoteVerificationArquill
 		SignedObject result = new SignedObject();
 		result.setSignature(signedVerificationContextDataJson);
 
-		return ObjectMappers.toJson(result);
+		return DomainObjectMapper.getNewInstance().writeValueAsString(result);
 	}
 
 }

@@ -12,7 +12,9 @@ import javax.json.JsonObject;
 import javax.json.JsonObjectBuilder;
 import javax.json.JsonValue;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.votingserver.commons.beans.challenge.ChallengeInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -54,6 +56,8 @@ public class AuthenticationTokenService {
 	private static final String VOTING_CARD_STATE = "votingCardState";
 
 	private static final String VALIDATION_ERROR = "validationError";
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	// The EJB instance for retrieving authentication tokens
 	@EJB
@@ -106,7 +110,7 @@ public class AuthenticationTokenService {
 		// assuming the authToken is always present even if it fails 'validation'
 		// auth token
 		AuthenticationToken authToken = authTokenMessage.getAuthenticationToken();
-		JsonObject authTokenJsonObject = JsonUtils.getJsonObject(ObjectMappers.toJson(authToken));
+		JsonObject authTokenJsonObject = JsonUtils.getJsonObject(objectMapper.writeValueAsString(authToken));
 
 		// get the voting card id from the voter information
 		String votingCardId = authToken.getVoterInformation().getVotingCardId();
@@ -118,7 +122,7 @@ public class AuthenticationTokenService {
 		votingCardStateService.initializeVotingCardState(votingCardState);
 		VotingCardStates votingCardStateValue = votingCardState.getState();
 		// always include the validation result
-		JsonValue validationJson = JsonUtils.getJsonObject(ObjectMappers.toJson(authTokenMessage.getValidationError()));
+		JsonValue validationJson = JsonUtils.getJsonObject(objectMapper.writeValueAsString(authTokenMessage.getValidationError()));
 
 		// create object response
 		JsonObjectBuilder authTokenObjectBuilder = Json.createObjectBuilder();
@@ -150,14 +154,14 @@ public class AuthenticationTokenService {
 			throws IOException, ResourceNotFoundException {
 		VerificationSet verificationCardSet = verificationSetRepository
 				.findByTenantElectionEventVerificationCardSetId(tenantId, electionEventId, verificationCardSetId);
-		return JsonUtils.getJsonObject(ObjectMappers.toJson(verificationCardSet));
+		return JsonUtils.getJsonObject(objectMapper.writeValueAsString(verificationCardSet));
 	}
 
 	// Gets the verification card data json.
 	private JsonObject getVerificationCardDataJson(String tenantId, String electionEventId, String verificationCardId)
 			throws IOException, ResourceNotFoundException {
 		Verification verificationCard = verificationRepository.findByTenantElectionEventVotingCard(tenantId, electionEventId, verificationCardId);
-		return JsonUtils.getJsonObject(ObjectMappers.toJson(verificationCard));
+		return JsonUtils.getJsonObject(objectMapper.writeValueAsString(verificationCard));
 	}
 
 	// Gets the ballot box json.

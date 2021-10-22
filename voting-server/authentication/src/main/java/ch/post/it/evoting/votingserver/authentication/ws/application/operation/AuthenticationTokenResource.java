@@ -25,12 +25,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.factory.CryptoX509Certificate;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.votingserver.authentication.services.domain.model.authentication.AuthenticationTokenFactory;
 import ch.post.it.evoting.votingserver.authentication.services.domain.model.authentication.AuthenticationTokenMessage;
@@ -64,6 +65,8 @@ public class AuthenticationTokenResource {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(AuthenticationTokenResource.class);
 
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	@Inject
 	private TrackIdInstance trackIdInstance;
 
@@ -83,11 +86,9 @@ public class AuthenticationTokenResource {
 	 * @param tenantId             - the tenant identifier.
 	 * @param electionEventId      - the election event identifier.
 	 * @param credentialId         - the credential identifier.
-	 * @param challengeInformation - the challenge information including client and server challenge
-	 *                             messages.
+	 * @param challengeInformation - the challenge information including client and server challenge messages.
 	 * @param request              - the HTTP servlet request.
-	 * @return If the operation is successfully performed, returns a response with HTTP status code
-	 * 200 and the authentication token in json format.
+	 * @return If the operation is successfully performed, returns a response with HTTP status code 200 and the authentication token in json format.
 	 * @throws AuthenticationTokenGenerationException
 	 * @throws AuthenticationTokenSigningException
 	 * @throws ApplicationException
@@ -158,7 +159,7 @@ public class AuthenticationTokenResource {
 				AuthenticationTokenMessage authenticationTokenMessage = authenticationTokenFactory
 						.buildAuthenticationToken(tenantId, electionEventId, credentialId);
 				// returns the result of operation
-				String json = ObjectMappers.toJson(authenticationTokenMessage);
+				String json = objectMapper.writeValueAsString(authenticationTokenMessage);
 				return Response.ok(json).build();
 			} else {
 				LOGGER.error("Validation of credential ID authorization challenge failed.");
@@ -198,7 +199,7 @@ public class AuthenticationTokenResource {
 		ValidationResult certChainValidationResult = certificateChainValidationSerivce
 				.validate(tenantId, electionEventId, certificateChainValidationRequest.getCertificateContent());
 
-		String json = ObjectMappers.toJson(certChainValidationResult);
+		String json = objectMapper.writeValueAsString(certChainValidationResult);
 
 		if (certChainValidationResult.isResult()) {
 			LOGGER.info("Requested certificate chain verification has passed: VALID CHAIN.");

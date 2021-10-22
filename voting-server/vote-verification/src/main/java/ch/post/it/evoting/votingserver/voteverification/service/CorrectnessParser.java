@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 
 /**
  * Utility class that parses a string (that may contain an array of arrays of strings, represented
@@ -42,7 +42,7 @@ public class CorrectnessParser {
 	public List<List<String>> parse(final String correctnessIds) {
 
 		try {
-			final String[][] mappedIds = ObjectMappers.fromJson(correctnessIds, String[][].class);
+			final String[][] mappedIds = DomainObjectMapper.getNewInstance().readValue(correctnessIds, String[][].class);
 			return Arrays.stream(mappedIds).map(Arrays::asList).collect(Collectors.toList());
 		} catch (IOException e) {
 			throw new RuntimeException(e);

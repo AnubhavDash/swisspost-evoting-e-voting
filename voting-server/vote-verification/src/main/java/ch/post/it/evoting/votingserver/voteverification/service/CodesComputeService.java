@@ -4,9 +4,9 @@
 package ch.post.it.evoting.votingserver.voteverification.service;
 
 import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.math.BigInteger;
 import java.security.cert.X509Certificate;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,11 +18,14 @@ import javax.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.domain.election.payload.verify.PayloadVerifier;
 import ch.post.it.evoting.domain.returncodes.ReturnCodesExponentiationResponsePayload;
@@ -114,7 +117,7 @@ public class CodesComputeService {
 		} catch (GeneralCryptoLibException e) {
 			// Partial Choice Codes consolidation -- Partial Choice Codes cannot be consolidated
 			throw new CryptographicOperationException("Error computing partial choice codes:", e);
-		} catch (IOException | ClassNotFoundException e) {
+		} catch (IOException e) {
 			throw new IllegalStateException("Error computing partial choice codes:", e);
 		} catch (PayloadVerificationException e) {
 			throw new IllegalStateException("Error verifying partial choice codes signatures:", e);
@@ -136,16 +139,15 @@ public class CodesComputeService {
 
 	private List<ReturnCodesExponentiationResponsePayload> collectChoiceCodeNodesComputeContributions(String tenantId, String eeId,
 			String verificationCardSetId, String verificationCardId, ReturnCodesInput returnCodesInput)
-			throws GeneralCryptoLibException, ResourceNotFoundException, ClassNotFoundException, IOException, PayloadVerificationException {
+			throws GeneralCryptoLibException, ResourceNotFoundException, IOException, PayloadVerificationException {
 
 		try (ResponseBody response = RetrofitConsumer.processResponse(ccOrchestratorClient
 				.getChoiceCodeNodesComputeContributions(trackId.getTrackId(), CC_ORCHESTRATOR_PATH, tenantId, eeId, verificationCardSetId,
 						verificationCardId, returnCodesInput))) {
 			// Partial Choice Codes computation request -- Partial Choice Code computation correctly received
-
-			@SuppressWarnings("unchecked")
-			List<ReturnCodesExponentiationResponsePayload> choiceCodesVerificationResults = (List<ReturnCodesExponentiationResponsePayload>) new ObjectInputStream(
-					response.byteStream()).readObject();
+			final byte[] responseBytes = response.bytes();
+			final List<ReturnCodesExponentiationResponsePayload> choiceCodesVerificationResults = Arrays
+					.asList(DomainObjectMapper.getNewInstance().readValue(responseBytes, ReturnCodesExponentiationResponsePayload[].class));
 
 			verifySignatures(tenantId, eeId, verificationCardId, choiceCodesVerificationResults);
 

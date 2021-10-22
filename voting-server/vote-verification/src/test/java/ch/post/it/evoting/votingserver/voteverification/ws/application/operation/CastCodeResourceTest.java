@@ -25,7 +25,7 @@ import org.junit.runner.RunWith;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 
@@ -65,7 +65,7 @@ public class CastCodeResourceTest extends VoteVerificationArquillianTest {
 		Response response = webTarget.path(RETRIEVE_CAST_CODES_PATH).resolveTemplate(CastCodeResource.PARAMETER_VALUE_TENANT_ID, TENANT_ID)
 				.resolveTemplate(CastCodeResource.PARAMETER_VALUE_ELECTION_EVENT_ID, ELECTION_EVENT_ID)
 				.resolveTemplate(CastCodeResource.PARAMETER_VALUE_VERIFICATION_CARD_ID, VERIFICATION_CARD_ID).request(MediaType.APPLICATION_JSON_TYPE)
-				.post(Entity.entity(ObjectMappers.toJson(confirmationMessage), MediaType.APPLICATION_JSON_TYPE));
+				.post(Entity.entity(DomainObjectMapper.getNewInstance().writeValueAsString(confirmationMessage), MediaType.APPLICATION_JSON_TYPE));
 
 		assertThat(response.getStatus(), is(STATUS_OK));
 	}

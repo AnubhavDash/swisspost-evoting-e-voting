@@ -28,6 +28,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.proofs.ProofsServiceAPI;
@@ -41,7 +43,7 @@ import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.proofs.cryptoapi.ProofVerifierAPI;
 import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
@@ -114,13 +116,15 @@ public class CodesDecrypterServiceTest {
 		ElGamalKeyPair testKeyPair = elgamalService.generateKeyPair(encryptionParameters, 1);
 		String publicKeyString = testKeyPair.getPublicKeys().toJson();
 
+		ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 		ChoiceCodesVerificationDecryptResPayload payloadMock = new ChoiceCodesVerificationDecryptResPayload();
 		payloadMock.setDecryptContributionResult(Arrays.asList(exponentiatedGamma, exponentiatedGamma, exponentiatedGamma));
 		payloadMock.setPublicKeyJson(publicKeyString);
 		payloadMock.setExponentiationProofJson(
 				new Proof(new Exponent(BigInteger.ONE, BigInteger.ONE), Collections.singletonList(new Exponent(BigInteger.ONE, BigInteger.ONE)))
 						.toJson());
-		String serializedPayload = ObjectMappers.toJson(Collections.singletonList(payloadMock));
+		String serializedPayload = objectMapper.writeValueAsString(Collections.singletonList(payloadMock));
 		ResponseBody responseBody = ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), serializedPayload);
 
 		Call<ResponseBody> callMock = Mockito.mock(Call.class);
@@ -133,7 +137,7 @@ public class CodesDecrypterServiceTest {
 				.setNonCombinedChoiceCodesEncryptionPublicKeys(Base64.getEncoder().encodeToString(publicKeyString.getBytes(StandardCharsets.UTF_8)));
 		voteVerificationContextData.setEncryptionParameters(new EncryptionParameters(pString, qString, gString));
 		VerificationContent verificationContent = new VerificationContent();
-		verificationContent.setJson(ObjectMappers.toJson(voteVerificationContextData));
+		verificationContent.setJson(objectMapper.writeValueAsString(voteVerificationContextData));
 		when(verificationContentRepository.findByTenantIdElectionEventIdVerificationCardSetId(any(), any(), any())).thenReturn(verificationContent);
 		Verification verification = new Verification();
 		verification.setVerificationCardSetId("1");

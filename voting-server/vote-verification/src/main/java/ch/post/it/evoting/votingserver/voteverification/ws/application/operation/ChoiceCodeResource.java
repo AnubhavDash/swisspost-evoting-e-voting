@@ -20,9 +20,11 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -111,7 +113,8 @@ public class ChoiceCodeResource {
 		validateInput(tenantId, electionEventId, verificationCardId);
 
 		// convert json to object
-		VoteAndComputeResults voteAndComputeResults = ObjectMappers.fromJson(voteReader, VoteAndComputeResults.class);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		VoteAndComputeResults voteAndComputeResults = objectMapper.readValue(voteReader, VoteAndComputeResults.class);
 
 		// validate voter verification
 		ValidationUtils.validate(voteAndComputeResults.getVote());

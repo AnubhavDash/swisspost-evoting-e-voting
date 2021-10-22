@@ -12,8 +12,9 @@ import javax.json.JsonObject;
 import javax.json.JsonObjectBuilder;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
@@ -30,13 +31,15 @@ public class BallotBoxFactory {
 
 	private static final String ADDITIONAL_DATA = "additionalData";
 
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	public BallotBox from(Vote vote, ComputeResults computationResults, String authenticationToken, List<AdditionalData> additionalData) {
 		BallotBox ballotBox = informationFrom(vote);
 		final String voteAsJSON = obtainVote(vote, authenticationToken, additionalData);
 		ballotBox.setVote(voteAsJSON);
 
 		try {
-			ballotBox.setComputationResults(ZipUtils.zipText(ObjectMappers.toJson(computationResults)));
+			ballotBox.setComputationResults(ZipUtils.zipText(objectMapper.writeValueAsString(computationResults)));
 		} catch (JsonProcessingException e) {
 			throw new IllegalArgumentException(e);
 		}
@@ -57,11 +60,11 @@ public class BallotBoxFactory {
 	private String obtainVote(Vote vote, String authenticationToken, List<AdditionalData> additionalData) {
 		JsonObjectBuilder jsonVoteBuilder = Json.createObjectBuilder();
 		try {
-			JsonObject voteJson = JsonUtils.getJsonObject(ObjectMappers.toJson(vote));
+			JsonObject voteJson = JsonUtils.getJsonObject(objectMapper.writeValueAsString(vote));
 			JsonObject authenticationTokenJson = JsonUtils.getJsonObject(authenticationToken);
 			jsonVoteBuilder.add(VOTE, voteJson).add(AUTHENTICATION_TOKEN, authenticationTokenJson);
 			if (null != additionalData && !additionalData.isEmpty()) {
-				JsonArray additionalDataJson = JsonUtils.getJsonArray(ObjectMappers.toJson(additionalData));
+				JsonArray additionalDataJson = JsonUtils.getJsonArray(objectMapper.writeValueAsString(additionalData));
 				jsonVoteBuilder.add(ADDITIONAL_DATA, additionalDataJson);
 			}
 			return jsonVoteBuilder.build().toString();
@@ -72,7 +75,7 @@ public class BallotBoxFactory {
 
 	public VoteAndComputeResults to(BallotBox ballotBox) throws IOException {
 		VoteAndComputeResults voteAndComputeResults = new VoteAndComputeResults();
-		ComputeResults computeResults = ObjectMappers.fromJson(ZipUtils.unzip(ballotBox.getComputationResults()), ComputeResults.class);
+		ComputeResults computeResults = objectMapper.readValue(ZipUtils.unzip(ballotBox.getComputationResults()), ComputeResults.class);
 		voteAndComputeResults.setComputeResults(computeResults);
 
 		final String voteAsJSON = ballotBox.getVote();
@@ -86,6 +89,6 @@ public class BallotBoxFactory {
 
 		JsonObject jsonObjectWithVote = JsonUtils.getJsonObject(jsonWithVote);
 		JsonObject voteJson = jsonObjectWithVote.getJsonObject(VOTE);
-		return ObjectMappers.fromJson(voteJson.toString(), Vote.class);
+		return objectMapper.readValue(voteJson.toString(), Vote.class);
 	}
 }

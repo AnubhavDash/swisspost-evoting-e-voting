@@ -13,8 +13,8 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 
 public class ReturnCodeGenerationResponsePayloadDeserializer extends JsonDeserializer<ReturnCodeGenerationResponsePayload> {
 
@@ -36,7 +36,7 @@ public class ReturnCodeGenerationResponsePayloadDeserializer extends JsonDeseria
 
 		final int nodeId = mapper.readValue(node.get("nodeId").toString(), Integer.class);
 
-		final CryptolibPayloadSignature signature = mapper.reader().readValue(node.get("signature").toString(), CryptolibPayloadSignature.class);
+		final CryptoPrimitivesPayloadSignature signature = mapper.reader().readValue(node.get("signature").toString(), CryptoPrimitivesPayloadSignature.class);
 
 		return new ReturnCodeGenerationResponsePayload(tenantId, electionEventId, verificationCardSetId, chunkId, gqGroup, returnCodeGenerationInputs,
 				nodeId, signature);

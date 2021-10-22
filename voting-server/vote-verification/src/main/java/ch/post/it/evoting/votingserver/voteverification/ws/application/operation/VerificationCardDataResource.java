@@ -44,7 +44,7 @@ import com.fasterxml.jackson.databind.MappingIterator;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.domain.csv.CsvObjectReader;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -201,7 +201,7 @@ public class VerificationCardDataResource {
 		String[] columnNames = { "id", "verificationCardKeystore", "signedVerificationPublicKey", QUERY_PARAMETER_ELECTION_EVENT_ID,
 				QUERY_PARAMETER_VERIFICATION_CARD_SET_ID };
 		try (Reader reader = newBufferedReader(file, StandardCharsets.UTF_8);
-				MappingIterator<Verification> iterator = ObjectMappers.readCsv(reader, Verification.class, columnNames)) {
+				MappingIterator<Verification> iterator = CsvObjectReader.readCsv(reader, Verification.class, columnNames)) {
 			TransactionalAction<Void> action = context -> saveVerificationCardDataBatch(tenantId, iterator);
 			while (iterator.hasNext()) {
 				controller.doInNewTransaction(action);

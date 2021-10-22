@@ -23,14 +23,14 @@ import org.mockito.Mockito;
 
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetFinalPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.SerializationUtils;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
-import ch.post.it.evoting.domain.mixnet.MixnetFinalPayload;
-import ch.post.it.evoting.domain.mixnet.ObjectMapperMixnetConfig;
-import ch.post.it.evoting.domain.mixnet.SerializationUtils;
-import ch.post.it.evoting.domain.mixnet.VerifiablePlaintextDecryption;
 import ch.post.it.evoting.sdm.commons.Constants;
 import ch.post.it.evoting.sdm.infrastructure.PathResolver;
 
@@ -63,13 +63,13 @@ class MixnetFinalPayloadFileRepositoryTest {
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
 		final X509Certificate certificate = SerializationUtils.generateTestCertificate();
-		final CryptolibPayloadSignature signature = new CryptolibPayloadSignature(randomBytes, new X509Certificate[] { certificate });
+		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
 
 		expectedMixnetPayload = new MixnetFinalPayload(gqGroup, verifiableShuffle, verifiablePlaintextDecryption, previousRemainingPublicKey,
 				signature);
 
 		payloadResolver = Mockito.mock(PathResolver.class);
-		mixnetFinalPayloadFileRepository = new MixnetFinalPayloadFileRepository(FILE_NAME, ObjectMapperMixnetConfig.getNewInstance(),
+		mixnetFinalPayloadFileRepository = new MixnetFinalPayloadFileRepository(FILE_NAME, DomainObjectMapper.getNewInstance(),
 				payloadResolver);
 	}
 

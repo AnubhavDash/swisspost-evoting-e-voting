@@ -37,6 +37,8 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -44,9 +46,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxRepositoryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxServiceException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
@@ -193,7 +193,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		} catch (GeneralCryptoLibException e) {
 			throw new CleansedBallotBoxServiceException("Failed to sign the initial payload.", e);
 		}
-		final CryptolibPayloadSignature payloadSignature = new CryptolibPayloadSignature(signature, certificateChain);
+		final CryptoPrimitivesPayloadSignature payloadSignature = new CryptoPrimitivesPayloadSignature(signature, certificateChain);
 		mixnetInitialPayload.setSignature(payloadSignature);
 		LOGGER.info("Initial payload signed successfully.");
 
@@ -211,47 +211,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		return JsonUtils.getJsonObject(ballotBoxInformationRepository
 				.findByTenantIdElectionEventIdBallotBoxId(ballotBoxId.getTenantId(), ballotBoxId.getElectionEventId(), ballotBoxId.getId())
 				.getJson());
-	}
-
-	private Signature getSignature(final String tenantId, final String electionEventId, final String ballotBoxId) throws IOException {
-		Signature signature = signatureFactory.newSignature();
-		try {
-			PrivateKey privateKey = privateKeyRepository.findByTenantEEIDObjectIdAlias(tenantId, electionEventId, ballotBoxId, KEYSTORE_ALIAS);
-			signature.initSign(privateKey);
-		} catch (InvalidKeyException | ResourceNotFoundException | CryptographicOperationException e) {
-			throw new IOException("Failed to get signature.", e);
-		}
-		return signature;
-	}
-
-	private void writeCleansedBallotBoxItems(final OutputStream stream, final String tenantId, final String electionEventId, final String ballotBoxId)
-			throws IOException {
-		try (CleansedExportedBallotBoxItemWriter writer = new CleansedExportedBallotBoxItemWriter(new CloseShieldOutputStream(stream))) {
-			int first = 1;
-			int last = PAGE_SIZE;
-			List<CleansedExportedBallotBoxItem> page = cleansedBallotBoxRepository
-					.getEncryptedVotesByTenantIdElectionEventIdBallotBoxId(tenantId, electionEventId, ballotBoxId, first, last);
-			while (!page.isEmpty()) {
-				for (final CleansedExportedBallotBoxItem item : page) {
-					writer.write(item);
-				}
-				first += PAGE_SIZE;
-				last += PAGE_SIZE;
-				page = cleansedBallotBoxRepository
-						.getEncryptedVotesByTenantIdElectionEventIdBallotBoxId(tenantId, electionEventId, ballotBoxId, first, last);
-			}
-		}
-	}
-
-	private void writeSignature(final OutputStream stream, final Signature signature) throws IOException {
-		byte[] base64Signature;
-		try {
-			base64Signature = Base64.getEncoder().encode(signature.sign());
-		} catch (SignatureException e) {
-			throw new IOException("Failed to sign encrypted ballot box.", e);
-		}
-		stream.write(LINE_SEPARATOR);
-		stream.write(base64Signature);
 	}
 
 	@Override

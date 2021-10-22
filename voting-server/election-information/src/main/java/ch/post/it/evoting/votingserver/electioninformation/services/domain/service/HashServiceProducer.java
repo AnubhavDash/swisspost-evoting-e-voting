@@ -14,7 +14,7 @@ public class HashServiceProducer {
 
 	@Produces
 	public HashService getInstance() {
-		return new HashService();
+		return HashService.getInstance();
 	}
 
 }

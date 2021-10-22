@@ -18,7 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
@@ -122,7 +122,7 @@ public class VoteValidationServiceImpl implements VoteValidationService {
 		// recover validation result from db
 		try {
 			JsonObject voteJsonObject = JsonUtils.getJsonObject(ballotBox.getVote());
-			Vote vote = ObjectMappers.fromJson(voteJsonObject.getJsonObject(VOTE).toString(), Vote.class);
+			Vote vote = DomainObjectMapper.getNewInstance().readValue(voteJsonObject.getJsonObject(VOTE).toString(), Vote.class);
 			String voteHash = voteHashService.hash(vote);
 			voteValidationRepository
 					.findByTenantIdElectionEventIdVotingCardId(ballotBox.getTenantId(), ballotBox.getElectionEventId(), ballotBox.getVotingCardId(),

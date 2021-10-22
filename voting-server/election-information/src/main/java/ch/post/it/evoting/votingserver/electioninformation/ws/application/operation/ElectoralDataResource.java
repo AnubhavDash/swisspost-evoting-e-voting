@@ -26,10 +26,12 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -144,9 +146,11 @@ public class ElectoralDataResource {
 		electionPublicKey.setTenantId(tenantId);
 		electionPublicKey.setElectoralAuthorityId(electoralAuthorityId);
 
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 		JsonObject inputJsonObject = JsonUtils.getJsonObject(inputJson);
 		String electionPublicKeyJSON = inputJsonObject.getJsonObject(CONSTANT_ELECTION_PUBLIC_KEY).toString();
-		SignedObject signedObject = ObjectMappers.fromJson(electionPublicKeyJSON, SignedObject.class);
+		SignedObject signedObject = objectMapper.readValue(electionPublicKeyJSON, SignedObject.class);
 		String signature = signedObject.getSignature();
 
 		ch.post.it.evoting.domain.election.ElectionPublicKey electionPublicKeyObj;
@@ -163,7 +167,7 @@ public class ElectoralDataResource {
 		try {
 
 			JsonObjectBuilder electionPublicKeyJSONBuilder = JsonUtils
-					.jsonObjectToBuilder(JsonUtils.getJsonObject(ObjectMappers.toJson(electionPublicKeyObj)));
+					.jsonObjectToBuilder(JsonUtils.getJsonObject(objectMapper.writeValueAsString(electionPublicKeyObj)));
 			electionPublicKeyJSONBuilder.add(CONSTANT_SIGNATURE, signature);
 			String electionPKJSON = electionPublicKeyJSONBuilder.build().toString();
 			electionPublicKey.setJson(electionPKJSON);

@@ -19,7 +19,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.MapperSetUp;
-import ch.post.it.evoting.domain.mixnet.SerializationUtils;
+import ch.post.it.evoting.domain.SerializationUtils;
 
 @DisplayName("A ReturnCodeGenerationInput")
 class ReturnCodeGenerationInputTest extends MapperSetUp {

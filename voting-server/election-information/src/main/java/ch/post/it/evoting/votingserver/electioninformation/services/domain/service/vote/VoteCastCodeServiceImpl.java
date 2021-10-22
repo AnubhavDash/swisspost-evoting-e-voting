@@ -14,7 +14,7 @@ import javax.json.JsonObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -70,7 +70,7 @@ public class VoteCastCodeServiceImpl implements VoteCastCodeService {
 			BallotBox ballotBox = ballotBoxRepository.findByTenantIdElectionEventIdVotingCardId(tenantId, electionEventId, votingCardId);
 			String voteString = ballotBox.getVote();
 			JsonObject voteJsonObject = JsonUtils.getJsonObject(voteString);
-			Vote vote = ObjectMappers.fromJson(voteJsonObject.get(VOTE).toString(), Vote.class);
+			Vote vote = DomainObjectMapper.getNewInstance().readValue(voteJsonObject.get(VOTE).toString(), Vote.class);
 			cleansedBallotBoxService.storeCleansedVote(vote);
 			cleansedBallotBoxService.storeSuccessfulVote(tenantId, electionEventId, ballotBox.getBallotBoxId(), votingCardId);
 		} catch (ResourceNotFoundException e) {

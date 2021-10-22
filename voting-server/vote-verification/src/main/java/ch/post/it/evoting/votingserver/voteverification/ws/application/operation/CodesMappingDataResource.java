@@ -44,7 +44,7 @@ import com.fasterxml.jackson.databind.MappingIterator;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.domain.csv.CsvObjectReader;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -199,7 +199,7 @@ public class CodesMappingDataResource {
 
 	private void saveCodesMappingData(final String tenantId, final String electionEventId, final Path file) throws IOException {
 		try (Reader reader = newBufferedReader(file, StandardCharsets.UTF_8);
-				MappingIterator<CodesMapping> iterator = ObjectMappers.readCsv(reader, CodesMapping.class, "verificationCardId", "json")) {
+				MappingIterator<CodesMapping> iterator = CsvObjectReader.readCsv(reader, CodesMapping.class, "verificationCardId", "json")) {
 			TransactionalAction<Void> action = context -> saveCodesMappingDataBatch(tenantId, electionEventId, iterator, BATCH_SIZE);
 			while (iterator.hasNext()) {
 				controller.doInNewTransaction(action);

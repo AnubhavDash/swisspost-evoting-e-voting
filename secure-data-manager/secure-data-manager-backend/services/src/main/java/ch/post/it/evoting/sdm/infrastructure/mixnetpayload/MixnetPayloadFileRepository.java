@@ -13,7 +13,7 @@ import java.nio.file.Path;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.mixnet.MixnetPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.sdm.commons.Constants;
 import ch.post.it.evoting.sdm.infrastructure.PathResolver;
 

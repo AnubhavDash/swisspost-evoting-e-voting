@@ -26,7 +26,7 @@ import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
@@ -119,7 +119,8 @@ public class CastVoteServiceImplTest {
 			state.incrementAttempts();
 			return null;
 		}).when(stateService).incrementVotingCardAttempts(voter.getTenantId(), voter.getElectionEventId(), voter.getVotingCardId());
-		AuthenticationToken authenticationTokenObject = ObjectMappers.fromJson(AUTHENTICATION_TOKEN, AuthenticationToken.class);
+		AuthenticationToken authenticationTokenObject = DomainObjectMapper.getNewInstance()
+				.readValue(AUTHENTICATION_TOKEN, AuthenticationToken.class);
 		when(codeRepository.generateCastCode(state.getTenantId(), state.getElectionEventId(), voter.getVerificationCardId(), voter.getVotingCardId(),
 				authenticationTokenObject.getSignature(), confirmationMessage)).thenReturn(codeComputationResult);
 		when(codeRepository.storesCastCode(state.getTenantId(), state.getElectionEventId(), state.getVotingCardId(), codeComputationResult))
@@ -222,7 +223,8 @@ public class CastVoteServiceImplTest {
 	public void testCastVoteFailedToGenerateVoteCastMessage()
 			throws CryptographicOperationException, ResourceNotFoundException, ApplicationException, DuplicateEntryException, IOException {
 		state.setAttempts(2L);
-		AuthenticationToken authenticationTokenObject = ObjectMappers.fromJson(AUTHENTICATION_TOKEN, AuthenticationToken.class);
+		AuthenticationToken authenticationTokenObject = DomainObjectMapper.getNewInstance()
+				.readValue(AUTHENTICATION_TOKEN, AuthenticationToken.class);
 		when(codeRepository.generateCastCode(state.getTenantId(), state.getElectionEventId(), voter.getVerificationCardId(), voter.getVotingCardId(),
 				authenticationTokenObject.getSignature(), confirmation.getConfirmationMessage()))
 				.thenThrow(new CryptographicOperationException("test"));

@@ -17,8 +17,10 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationContent;
 import ch.post.it.evoting.votingserver.authentication.services.domain.model.authentication.CredentialInformationFactory;
 import ch.post.it.evoting.votingserver.authentication.services.domain.service.authenticationcontent.AuthenticationContentService;
@@ -89,7 +91,8 @@ public class CredentialInformationResource {
 		CredentialInformation credentialInformation = credentialInformationFactory
 				.buildCredentialInformation(tenantId, electionEventId, credentialId, authenticationContent.getChallengeLength());
 
-		return Response.ok(ObjectMappers.toJson(credentialInformation)).build();
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		return Response.ok(objectMapper.writeValueAsString(credentialInformation)).build();
 	}
 
 	private void validateInput(String tenantId, String electionEventId, String credentialId) throws ApplicationException {

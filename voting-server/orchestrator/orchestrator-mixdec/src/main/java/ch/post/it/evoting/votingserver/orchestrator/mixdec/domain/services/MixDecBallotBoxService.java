@@ -18,13 +18,13 @@ import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.Validations;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.BallotBoxDetails;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
+import ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxIdImpl;
-import ch.post.it.evoting.domain.mixnet.BallotBoxDetails;
-import ch.post.it.evoting.domain.mixnet.MixnetInitialPayload;
-import ch.post.it.evoting.domain.mixnet.MixnetPayload;
-import ch.post.it.evoting.domain.mixnet.MixnetState;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.EntryPersistenceException;
@@ -107,7 +107,7 @@ public class MixDecBallotBoxService {
 	public List<BallotBoxStatus> processBallotBoxes(final String electionEventId, final List<String> ballotBoxIds, final String trackingId) {
 		checkNotNull(electionEventId);
 		checkNotNull(ballotBoxIds);
-		ballotBoxIds.forEach(Validations::validateUUID);
+		ballotBoxIds.forEach(UUIDValidations::validateUUID);
 		checkNotNull(trackingId);
 
 		List<BallotBoxStatus> ballotBoxStatuses = new ArrayList<>();

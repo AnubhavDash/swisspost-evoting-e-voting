@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
@@ -97,7 +97,8 @@ public class CastVoteServiceImpl implements CastVoteService {
 			throws WrongBallotCastingKeyException, NumberOfAttemptsExceededException {
 		CastCodeAndComputeResults message = null;
 		try {
-			AuthenticationToken authenticationTokenObject = ObjectMappers.fromJson(authenticationToken, AuthenticationToken.class);
+			AuthenticationToken authenticationTokenObject = DomainObjectMapper.getNewInstance()
+					.readValue(authenticationToken, AuthenticationToken.class);
 			message = codeRepository
 					.generateCastCode(state.getTenantId(), state.getElectionEventId(), voter.getVerificationCardId(), voter.getVotingCardId(),
 							authenticationTokenObject.getSignature(), confirmation.getConfirmationMessage());

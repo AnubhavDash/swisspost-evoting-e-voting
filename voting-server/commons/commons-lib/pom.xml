@@ -67,6 +67,11 @@
 			<artifactId>crypto-primitives</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>ch.post.it.evoting.cryptoprimitives.domain</groupId>
+			<artifactId>crypto-primitives-domain</artifactId>
+		</dependency>
+
 		<!-- com.fasterxml.jackson -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.dataformat</groupId>

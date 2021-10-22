@@ -21,7 +21,7 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
@@ -66,7 +66,7 @@ public class ExponentiationProofRule implements AbstractRule<Vote> {
 			VerificationContent verificationContent = verificationContentRepository
 					.findByTenantIdElectionEventIdVerificationCardSetId(vote.getTenantId(), vote.getElectionEventId(),
 							verification.getVerificationCardSetId());
-			voteVerificationContextData = ObjectMappers.fromJson(verificationContent.getJson(), VoteVerificationContextData.class);
+			voteVerificationContextData = DomainObjectMapper.getNewInstance().readValue(verificationContent.getJson(), VoteVerificationContextData.class);
 		} catch (ResourceNotFoundException | IOException e) {
 			LOGGER.error("The validation of the exponentation proof failed, verification data not found", e);
 			return result;

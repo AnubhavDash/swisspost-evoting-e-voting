@@ -6,9 +6,7 @@ package ch.post.it.evoting.votingserver.voteverification.service;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -36,6 +34,7 @@ import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.proofs.cryptoapi.ProofVerifierAPI;
 import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.domain.election.payload.verify.PayloadVerifier;
 import ch.post.it.evoting.domain.returncodes.ReturnCodesExponentiationResponsePayload;
@@ -87,14 +86,9 @@ public class CodesComputeServiceTest {
 
 		List<ReturnCodesExponentiationResponsePayload> payloadList = Arrays.asList(payload, payload);
 
-		byte[] serializedPayload;
+		byte[] serializedPayload = DomainObjectMapper.getNewInstance().writeValueAsBytes(payloadList);
 
-		try (ByteArrayOutputStream bos = new ByteArrayOutputStream(); ObjectOutputStream oos = new ObjectOutputStream(bos)) {
-			oos.writeObject(payloadList);
-			serializedPayload = bos.toByteArray();
-		}
-
-		ResponseBody responseBody = ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), serializedPayload);
+		ResponseBody responseBody = ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), serializedPayload);
 
 		Call<ResponseBody> callMock = Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(retrofit2.Response.success(responseBody));

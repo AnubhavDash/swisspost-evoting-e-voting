@@ -1,9 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.domain.mixnet;
-
-import static ch.post.it.evoting.domain.mixnet.ConversionUtils.bigIntegerToHex;
+package ch.post.it.evoting.domain;
 
 import java.io.ByteArrayInputStream;
 import java.math.BigInteger;
@@ -37,6 +35,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.ConversionUtils;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
@@ -54,10 +55,8 @@ import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
 import ch.post.it.evoting.cryptoprimitives.mixnet.ZeroArgument;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.DecryptionProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import ch.post.it.evoting.domain.MapperSetUp;
 import ch.post.it.evoting.domain.election.Ballot;
 import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationInput;
 import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationOutput;
 import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationRequestPayload;
@@ -190,7 +189,7 @@ public class SerializationUtils extends MapperSetUp {
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
 		final X509Certificate certificate = generateTestCertificate();
-		final CryptolibPayloadSignature signature = new CryptolibPayloadSignature(randomBytes, new X509Certificate[] { certificate });
+		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
 		requestPayload.setSignature(signature);
 
 		return requestPayload;
@@ -209,7 +208,7 @@ public class SerializationUtils extends MapperSetUp {
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
 		final X509Certificate certificate = generateTestCertificate();
-		final CryptolibPayloadSignature signature = new CryptolibPayloadSignature(randomBytes, new X509Certificate[] { certificate });
+		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
 		responsePayload.setSignature(signature);
 
 		return responsePayload;
@@ -248,7 +247,7 @@ public class SerializationUtils extends MapperSetUp {
 		final ObjectNode rootNode = mapper.createObjectNode();
 
 		final ArrayNode messageArrayNode = rootNode.putArray("message");
-		elGamalMultiRecipientMessage.stream().forEach(element -> messageArrayNode.add(bigIntegerToHex(element.getValue())));
+		elGamalMultiRecipientMessage.stream().forEach(element -> messageArrayNode.add(ConversionUtils.bigIntegerToHex(element.getValue())));
 
 		return rootNode;
 	}
@@ -263,10 +262,10 @@ public class SerializationUtils extends MapperSetUp {
 	public static ObjectNode createCiphertextNode(final ElGamalMultiRecipientCiphertext ciphertext) {
 		final GqElement gamma = ciphertext.getGamma();
 		final List<GqElement> phis = ciphertext.stream().skip(1).collect(Collectors.toList());
-		final ObjectNode ciphertextNode = mapper.createObjectNode().put("gamma", bigIntegerToHex(gamma.getValue()));
+		final ObjectNode ciphertextNode = mapper.createObjectNode().put("gamma", ConversionUtils.bigIntegerToHex(gamma.getValue()));
 		final ArrayNode phisArrayNode = ciphertextNode.putArray("phis");
 		for (GqElement phi : phis) {
-			phisArrayNode.add(bigIntegerToHex(phi.getValue()));
+			phisArrayNode.add(ConversionUtils.bigIntegerToHex(phi.getValue()));
 		}
 
 		return ciphertextNode;
@@ -302,7 +301,7 @@ public class SerializationUtils extends MapperSetUp {
 	public static ArrayNode createPublicKeyNode(final ElGamalMultiRecipientPublicKey publicKey) {
 		final ArrayNode keyArrayNode = mapper.createArrayNode();
 		for (int i = 0; i < publicKey.size(); i++) {
-			keyArrayNode.add(bigIntegerToHex(publicKey.get(i).getValue()));
+			keyArrayNode.add(ConversionUtils.bigIntegerToHex(publicKey.get(i).getValue()));
 		}
 
 		return keyArrayNode;
@@ -311,7 +310,7 @@ public class SerializationUtils extends MapperSetUp {
 	static ArrayNode createPrivateKeyNode(final ElGamalMultiRecipientPrivateKey privateKey) {
 		final ArrayNode keyArrayNode = mapper.createArrayNode();
 		for (int i = 0; i < privateKey.size(); i++) {
-			keyArrayNode.add(bigIntegerToHex(privateKey.get(i).getValue()));
+			keyArrayNode.add(ConversionUtils.bigIntegerToHex(privateKey.get(i).getValue()));
 		}
 
 		return keyArrayNode;
@@ -343,8 +342,8 @@ public class SerializationUtils extends MapperSetUp {
 
 	public static ObjectNode createExponentiationProofNode(final ExponentiationProof exponentiationProof) {
 		final ObjectNode rootNode = mapper.createObjectNode();
-		rootNode.put("e", bigIntegerToHex(exponentiationProof.get_e().getValue()));
-		rootNode.put("z", bigIntegerToHex(exponentiationProof.get_z().getValue()));
+		rootNode.put("e", ConversionUtils.bigIntegerToHex(exponentiationProof.get_e().getValue()));
+		rootNode.put("z", ConversionUtils.bigIntegerToHex(exponentiationProof.get_z().getValue()));
 
 		return rootNode;
 	}
@@ -470,7 +469,7 @@ public class SerializationUtils extends MapperSetUp {
 		return "{\"c_A\":[\"0x9\",\"0x5\"],\"c_B\":[\"0x9\",\"0x5\"],\"productArgument\":{\"c_b\":\"0x4\",\"hadamardArgument\":{\"c_b\":[\"0x9\",\"0x5\"],\"zeroArgument\":{\"c_A_0\":\"0x9\",\"c_B_m\":\"0x5\",\"c_d\":[\"0x5\",\"0x9\",\"0x4\",\"0x1\",\"0x4\"],\"a_prime\":[\"0x3\",\"0x2\"],\"b_prime\":[\"0x4\",\"0x3\"],\"r_prime\":\"0x1\",\"s_prime\":\"0x3\",\"t_prime\":\"0x1\"}},\"singleValueProductArgument\":{\"c_d\":\"0x4\",\"c_delta\":\"0x4\",\"c_Delta\":\"0x5\",\"a_tilde\":[\"0x2\",\"0x1\"],\"b_tilde\":[\"0x2\",\"0x3\"],\"r_tilde\":\"0x1\",\"s_tilde\":\"0x0\"}},\"multiExponentiationArgument\":{\"c_A_0\":\"0x3\",\"c_B\":[\"0x1\",\"0x9\",\"0x1\",\"0x1\"],\"E\":[{\"gamma\":\"0x5\",\"phis\":[\"0x5\",\"0x1\"]},{\"gamma\":\"0x4\",\"phis\":[\"0x1\",\"0x5\"]},{\"gamma\":\"0x5\",\"phis\":[\"0x5\",\"0x5\"]},{\"gamma\":\"0x5\",\"phis\":[\"0x3\",\"0x9\"]}],\"a\":[\"0x4\",\"0x4\"],\"r\":\"0x0\",\"b\":\"0x4\",\"s\":\"0x4\",\"tau\":\"0x0\"}}";
 	}
 
-	public static JsonNode createSignatureNode(final CryptolibPayloadSignature signature) {
+	public static JsonNode createSignatureNode(final CryptoPrimitivesPayloadSignature signature) {
 		try {
 			return mapper.readTree(mapper.writeValueAsString(signature));
 		} catch (JsonProcessingException e) {

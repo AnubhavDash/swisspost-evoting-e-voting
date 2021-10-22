@@ -20,7 +20,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKe
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.domain.MapperSetUp;
-import ch.post.it.evoting.domain.mixnet.SerializationUtils;
+import ch.post.it.evoting.domain.SerializationUtils;
 
 @DisplayName("A ReturnCodeGenerationOutput")
 class ReturnCodeGenerationOutputTest extends MapperSetUp {

@@ -32,7 +32,9 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.ExtendedAuthenticationUpdateRequest;
 import ch.post.it.evoting.votingserver.apigateway.model.ExtendedAuthResponse;
 import ch.post.it.evoting.votingserver.apigateway.model.ExtendedAuthentication;
@@ -145,7 +147,8 @@ public class ExtendedAuthenticationResourceTest extends JerseyTest {
 		@SuppressWarnings("unchecked")
 		Call<ExtendedAuthResponse> callMock = (Call<ExtendedAuthResponse>) Mockito.mock(Call.class);
 		StringWriter writer = new StringWriter();
-		ObjectMappers.toJson(writer, reply);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		objectMapper.writeValue(writer, reply);
 		when(callMock.execute()).thenReturn(retrofit2.Response.error(mockedInvocationStatus,
 				ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), writer.toString().getBytes(StandardCharsets.UTF_8))));
 

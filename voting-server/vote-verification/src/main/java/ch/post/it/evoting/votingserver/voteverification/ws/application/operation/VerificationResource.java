@@ -5,6 +5,7 @@ package ch.post.it.evoting.votingserver.voteverification.ws.application.operatio
 
 import java.io.IOException;
 import java.net.URI;
+import java.security.DomainCombiner;
 
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
@@ -27,7 +28,7 @@ import javax.ws.rs.core.UriBuilderException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -159,7 +160,7 @@ public class VerificationResource {
 		Verification verification = voterVerificationRepository
 				.findByTenantIdElectionEventIdVerificationCardId(tenantId, electionEventId, verificationCardId);
 
-		String jsonVoterVerification = ObjectMappers.toJson(verification);
+		String jsonVoterVerification = DomainObjectMapper.getNewInstance().writeValueAsString(verification);
 		return Response.ok().entity(jsonVoterVerification).build();
 	}
 

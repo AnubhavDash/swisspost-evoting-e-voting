@@ -21,7 +21,9 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.CredentialInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -98,9 +100,11 @@ public class CredentialInformationResource {
 		// convert from json to object response
 		JsonObjectBuilder credentialInfoJson = Json.createObjectBuilder();
 
+		ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 		JsonObject certificatesJson = JsonUtils.getJsonObject(credentialInformation.getCertificates());
-		JsonObject credentialDataJson = JsonUtils.getJsonObject(ObjectMappers.toJson(credentialInformation.getCredentialData()));
-		JsonObject serverChallengeMessageJson = JsonUtils.getJsonObject(ObjectMappers.toJson(credentialInformation.getServerChallengeMessage()));
+		JsonObject credentialDataJson = JsonUtils.getJsonObject(objectMapper.writeValueAsString(credentialInformation.getCredentialData()));
+		JsonObject serverChallengeMessageJson = JsonUtils
+				.getJsonObject(objectMapper.writeValueAsString(credentialInformation.getServerChallengeMessage()));
 		credentialInfoJson.add(CERTIFICATES, certificatesJson).add(CREDENTIAL_DATA, credentialDataJson)
 				.add(SERVER_CHALLANGE_MESSAGE, serverChallengeMessageJson);
 		credentialInfoJson.add(CERTS_SIGNATURE, credentialInformation.getCertificatesSignature());

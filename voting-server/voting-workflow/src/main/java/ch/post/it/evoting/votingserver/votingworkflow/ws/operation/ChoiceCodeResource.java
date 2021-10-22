@@ -25,7 +25,7 @@ import org.slf4j.Logger;
 
 import com.google.gson.Gson;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
@@ -131,7 +131,7 @@ public class ChoiceCodeResource {
 		ValidationResult authTokenValidationResult;
 		try {
 			// convert from json to object
-			authenticationToken = ObjectMappers.fromJson(authenticationTokenJsonString, AuthenticationToken.class);
+			authenticationToken = DomainObjectMapper.getNewInstance().readValue(authenticationTokenJsonString, AuthenticationToken.class);
 
 			// validate auth token
 			ValidationUtils.validate(authenticationToken);

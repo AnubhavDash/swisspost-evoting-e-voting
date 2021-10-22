@@ -61,6 +61,8 @@ import ch.post.it.evoting.cryptolib.elgamal.cryptoapi.CryptoAPIElGamalEncrypter;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -68,10 +70,8 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.domain.election.Ballot;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.election.payload.sign.PayloadSigner;
-import ch.post.it.evoting.domain.mixnet.ObjectMapperMixnetConfig;
 import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationRequestPayload;
 import ch.post.it.evoting.sdm.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.sdm.commons.Constants;
@@ -110,7 +110,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 
 	private static GqGroup gqGroup;
 	@Spy
-	private final ObjectMapper objectMapper = ObjectMapperMixnetConfig.getNewInstance();
+	private final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 	@InjectMocks
 	private GenerateVerificationData generateVerificationData;
 	@Mock
@@ -183,7 +183,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 
 		when(idleStatusServiceMock.getIdLock(anyString())).thenReturn(true);
 		when(hashService.recursiveHash(any())).thenReturn((new BigInteger("4").toByteArray()));
-		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(new CryptolibPayloadSignature(new byte[] {}, new X509Certificate[] {}));
+		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {}));
 
 		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
 		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);

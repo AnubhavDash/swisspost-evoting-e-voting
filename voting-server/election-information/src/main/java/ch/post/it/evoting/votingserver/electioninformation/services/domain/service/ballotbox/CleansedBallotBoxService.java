@@ -3,9 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox;
 
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxServiceException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;

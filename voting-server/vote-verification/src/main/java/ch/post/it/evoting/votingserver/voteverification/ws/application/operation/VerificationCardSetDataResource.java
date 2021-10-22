@@ -24,10 +24,12 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -74,6 +76,8 @@ public class VerificationCardSetDataResource {
 	private static final String RESOURCE_NAME = "verificationcardsetdata";
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VerificationCardSetDataResource.class);
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	// An instance of the verification card set repository
 	@EJB
@@ -148,7 +152,7 @@ public class VerificationCardSetDataResource {
 		verificationcardSet.setVerificationCardSetId(verificationCardSetId);
 
 		final String signedVerificationCardSetData = verificationCardSetData.getVerificationCardSetData();
-		final SignedObject signedVerificationCardSetDataObject = ObjectMappers.fromJson(signedVerificationCardSetData, SignedObject.class);
+		final SignedObject signedVerificationCardSetDataObject = objectMapper.readValue(signedVerificationCardSetData, SignedObject.class);
 		final String signatureVerificationCardSetData = signedVerificationCardSetDataObject.getSignature();
 
 		ch.post.it.evoting.domain.election.VerificationCardSetData verifiedVerificationCardSetData;
@@ -162,7 +166,7 @@ public class VerificationCardSetDataResource {
 			LOGGER.error("Verification card set data signature could not be verified", e);
 			return Response.status(Response.Status.PRECONDITION_FAILED).build();
 		}
-		final String verificationCardSetDataJSON = ObjectMappers.toJson(verifiedVerificationCardSetData);
+		final String verificationCardSetDataJSON = objectMapper.writeValueAsString(verifiedVerificationCardSetData);
 		verificationcardSet.setJson(verificationCardSetDataJSON);
 		verificationcardSet.setSignature(signatureVerificationCardSetData);
 
@@ -177,8 +181,8 @@ public class VerificationCardSetDataResource {
 			verificationContent.setVerificationCardSetId(verificationCardSetId);
 
 			final String signedVoteVerificationContextData = verificationCardSetData.getVoteVerificationContextData();
-			final SignedObject signedVoteVerificationContextDataObject = ObjectMappers
-					.fromJson(signedVoteVerificationContextData, SignedObject.class);
+			final SignedObject signedVoteVerificationContextDataObject = objectMapper
+					.readValue(signedVoteVerificationContextData, SignedObject.class);
 			final String signatureVoteVerificationContextData = signedVoteVerificationContextDataObject.getSignature();
 			VoteVerificationContextData voteVerificationContextData;
 			try {
@@ -190,7 +194,7 @@ public class VerificationCardSetDataResource {
 				LOGGER.error("Vote verification context data signature could not be verified", e);
 				return Response.status(Response.Status.PRECONDITION_FAILED).build();
 			}
-			final String voteVerificationContextDataJSON = ObjectMappers.toJson(voteVerificationContextData);
+			final String voteVerificationContextDataJSON = objectMapper.writeValueAsString(voteVerificationContextData);
 			verificationContent.setJson(voteVerificationContextDataJSON);
 
 			// Save verification content

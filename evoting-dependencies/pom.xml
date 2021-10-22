@@ -76,7 +76,8 @@
 		<awaitility.version>4.1.0</awaitility.version>
 		<bouncycastle.version>1.69</bouncycastle.version>
 		<build.version>${project.version}</build.version>
-		<crypto-primitives.version>0.11.3.1</crypto-primitives.version>
+		<crypto-primitives.version>0.11.4.2</crypto-primitives.version>
+		<crypto-primitives-domain.version>0.11.4.2</crypto-primitives-domain.version>
 		<commons-beanutils.version>1.9.4</commons-beanutils.version>
 		<commons-cli.version>1.4</commons-cli.version>
 		<commons-codec.version>1.15</commons-codec.version>
@@ -220,6 +221,21 @@
 				<groupId>ch.post.it.evoting.cryptoprimitives</groupId>
 				<artifactId>crypto-primitives</artifactId>
 				<version>${crypto-primitives.version}</version>
+				<classifier>tests</classifier>
+				<type>test-jar</type>
+				<scope>test</scope>
+			</dependency>
+
+			<!-- crypto-primitives-domain -->
+			<dependency>
+				<groupId>ch.post.it.evoting.cryptoprimitives.domain</groupId>
+				<artifactId>crypto-primitives-domain</artifactId>
+				<version>${crypto-primitives-domain.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.cryptoprimitives.domain</groupId>
+				<artifactId>crypto-primitives-domain</artifactId>
+				<version>${crypto-primitives-domain.version}</version>
 				<classifier>tests</classifier>
 				<type>test-jar</type>
 				<scope>test</scope>

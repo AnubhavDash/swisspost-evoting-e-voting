@@ -23,10 +23,12 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.configuration.X509CertificateValidationResult;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.certificateregistry.services.domain.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.certificateregistry.services.domain.model.service.CertificateService;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
@@ -46,6 +48,8 @@ public class PrivateCertificateRegistryResource {
 	private static final String QUERY_PARAMETER_TENANT_ID = "tenantId";
 
 	private static final String QUERY_PARAMETER_ELECTION_EVENT_ID = "electionEventId";
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	@Inject
 	private CertificateService certificateService;
@@ -74,7 +78,7 @@ public class PrivateCertificateRegistryResource {
 
 		Response response;
 		try {
-			CertificateEntity certificateEntity = ObjectMappers.fromJson(certificateReader, CertificateEntity.class);
+			CertificateEntity certificateEntity = objectMapper.readValue(certificateReader, CertificateEntity.class);
 			certificateEntity.setElectionEventId(electionEventId);
 			certificateEntity.setTenantId(tenantId);
 
@@ -107,7 +111,7 @@ public class PrivateCertificateRegistryResource {
 
 		Response response;
 		try {
-			CertificateEntity certificateEntity = ObjectMappers.fromJson(certificateReader, CertificateEntity.class);
+			CertificateEntity certificateEntity = objectMapper.readValue(certificateReader, CertificateEntity.class);
 
 			X509CertificateValidationResult validationResult = certificateService.saveCertificateInDB(certificateEntity);
 			if (!validationResult.isValidated()) {

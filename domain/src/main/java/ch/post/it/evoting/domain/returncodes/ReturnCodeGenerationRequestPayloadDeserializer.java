@@ -13,9 +13,9 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
-import ch.post.it.evoting.domain.election.model.messaging.CryptolibPayloadSignature;
 
 public class ReturnCodeGenerationRequestPayloadDeserializer extends JsonDeserializer<ReturnCodeGenerationRequestPayload> {
 
@@ -38,7 +38,8 @@ public class ReturnCodeGenerationRequestPayloadDeserializer extends JsonDeserial
 		final CombinedCorrectnessInformation combinedCorrectnessInformation = mapper.reader().withAttribute("group", gqGroup)
 				.readValue(node.get("combinedCorrectnessInformation").toString(), CombinedCorrectnessInformation.class);
 
-		final CryptolibPayloadSignature signature = mapper.reader().readValue(node.get("signature").toString(), CryptolibPayloadSignature.class);
+		final CryptoPrimitivesPayloadSignature signature = mapper.reader()
+				.readValue(node.get("signature").toString(), CryptoPrimitivesPayloadSignature.class);
 
 		return new ReturnCodeGenerationRequestPayload(tenantId, electionEventId, verificationCardSetId, chunkId, gqGroup, returnCodeGenerationInputs,
 				combinedCorrectnessInformation, signature);

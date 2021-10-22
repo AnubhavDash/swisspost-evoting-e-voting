@@ -32,12 +32,13 @@ import javax.ws.rs.core.StreamingOutput;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.ElectionInformationContents;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
@@ -151,7 +152,8 @@ public class ElectionEventDataResource {
 		electionInformationContent.setTenantId(tenantId);
 		electionInformationContent.setElectionEventId(electionEventId);
 
-		final SignedObject signedElectionInformationContentObject = ObjectMappers.fromJson(data, SignedObject.class);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final SignedObject signedElectionInformationContentObject = objectMapper.readValue(data, SignedObject.class);
 		final String signatureElectionInformationContent = signedElectionInformationContentObject.getSignature();
 
 		ElectionInformationContents electionInformationContents;
@@ -164,7 +166,7 @@ public class ElectionEventDataResource {
 			LOGGER.error("Election information configuration signature could not be verified", e);
 			return Response.status(Response.Status.PRECONDITION_FAILED).build();
 		}
-		final String electionInformationContentsJSON = ObjectMappers.toJson(electionInformationContents);
+		final String electionInformationContentsJSON = objectMapper.writeValueAsString(electionInformationContents);
 		electionInformationContent.setJson(electionInformationContentsJSON);
 		try {
 			electionInformationContentRepository.save(electionInformationContent);

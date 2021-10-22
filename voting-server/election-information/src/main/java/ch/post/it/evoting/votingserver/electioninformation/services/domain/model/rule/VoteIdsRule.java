@@ -14,7 +14,7 @@ import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationToken;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
@@ -57,7 +57,7 @@ public class VoteIdsRule implements AbstractRule<Vote> {
 		ValidationError result = new ValidationError();
 		AuthenticationToken authToken;
 		try {
-			authToken = ObjectMappers.fromJson(vote.getAuthenticationToken(), AuthenticationToken.class);
+			authToken = DomainObjectMapper.getNewInstance().readValue(vote.getAuthenticationToken(), AuthenticationToken.class);
 			validateAuthToken(authToken);
 		} catch (JsonException | IOException | SyntaxErrorException | SemanticErrorException | IllegalArgumentException | NullPointerException e) {
 			LOGGER.error(ERROR_CONVERTING_AUTH_TOKEN_JSON_TO_OBJECT, e);

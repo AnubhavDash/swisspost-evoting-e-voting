@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 import com.google.gson.Gson;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.votingserver.commons.beans.confirmation.ConfirmationInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -108,7 +108,7 @@ public class ConfirmationMessageResource {
 		ValidationResult authTokenValidationResult;
 		try {
 			// convert from json to object
-			authenticationToken = ObjectMappers.fromJson(authenticationTokenJsonString, AuthenticationToken.class);
+			authenticationToken = DomainObjectMapper.getNewInstance().readValue(authenticationTokenJsonString, AuthenticationToken.class);
 
 			// validate auth token
 			ValidationUtils.validate(authenticationToken);

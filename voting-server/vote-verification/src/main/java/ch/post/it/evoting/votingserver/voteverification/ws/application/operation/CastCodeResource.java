@@ -20,8 +20,10 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -117,8 +119,8 @@ public class CastCodeResource {
 		validateInput(tenantId, electionEventId, verificationCardId);
 
 		// convert json to object
-		TraceableConfirmationMessage traceableConfirmationMessage = ObjectMappers
-				.fromJson(confirmationMessageReader, TraceableConfirmationMessage.class);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final TraceableConfirmationMessage traceableConfirmationMessage = objectMapper.readValue(confirmationMessageReader, TraceableConfirmationMessage.class);
 
 		// validate voter verification
 		ValidationUtils.validate(traceableConfirmationMessage);

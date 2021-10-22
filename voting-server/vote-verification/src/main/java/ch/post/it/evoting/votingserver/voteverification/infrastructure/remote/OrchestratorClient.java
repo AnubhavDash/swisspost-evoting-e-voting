@@ -65,8 +65,7 @@ public interface OrchestratorClient {
 	 * @return the choice code nodes contributions necessary for computation
 	 */
 	@POST("{pathOrchestrator}/tenant/{tenantId}/electionevent/{electionEventId}/verificationCardSetId/{verificationCardSetId}/verificationCardId/{verificationCardId}/computeVotingContributions")
-	@Headers("Accept:" + MediaType.APPLICATION_OCTET_STREAM)
-	@Streaming
+	@Headers("Accept:" + MediaType.APPLICATION_JSON)
 	Call<ResponseBody> getChoiceCodeNodesComputeContributions(
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackId,

@@ -25,7 +25,9 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
@@ -104,7 +106,8 @@ public class ValidationAuthenticationTokenResource {
 
 		validateInput(tenantId, electionEventId, votingCardId, tokenString);
 
-		AuthenticationToken authenticationToken = ObjectMappers.fromJson(tokenString, AuthenticationToken.class);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		AuthenticationToken authenticationToken = objectMapper.readValue(tokenString, AuthenticationToken.class);
 
 		Response response;
 		ValidationResult validationResult;
@@ -145,9 +148,9 @@ public class ValidationAuthenticationTokenResource {
 		if (votingCardId == null || votingCardId.isEmpty()) {
 			throw new ApplicationException(ApplicationExceptionMessages.EXCEPTION_MESSAGE_VOTING_CARD_ID_IS_NULL);
 		}
-
-		AuthenticationToken authenticationToken = ObjectMappers.fromJson(tokenString, AuthenticationToken.class);
-		String serialized = ObjectMappers.toJson(authenticationToken);
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		AuthenticationToken authenticationToken = objectMapper.readValue(tokenString, AuthenticationToken.class);
+		String serialized = objectMapper.writeValueAsString(authenticationToken);
 		String strippedOriginalToken = tokenString.replaceAll(WHITESPACE_REGEXP, "");
 		String strippedSerializedToken = serialized.replaceAll(WHITESPACE_REGEXP, "");
 

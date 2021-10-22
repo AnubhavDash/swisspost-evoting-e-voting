@@ -25,10 +25,12 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.BallotBox;
 import ch.post.it.evoting.domain.election.BallotBoxContextData;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
@@ -68,6 +70,9 @@ public class BallotBoxDataResource {
 
 	private static final String QUERY_PARAMETER_ADMIN_BOARD_ID = "adminBoardId";
 	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxDataResource.class);
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	@EJB
 	private BallotBoxContentRepository ballotBoxContentRepository;
 	@EJB
@@ -142,7 +147,7 @@ public class BallotBoxDataResource {
 		ballotBoxInformation.setElectionEventId(electionEventId);
 
 		final String signedBallotBox = jsonContent.getBallotBox();
-		final SignedObject signedBallotBoxObject = ObjectMappers.fromJson(signedBallotBox, SignedObject.class);
+		final SignedObject signedBallotBoxObject = objectMapper.readValue(signedBallotBox, SignedObject.class);
 		final String signatureBallotBox = signedBallotBoxObject.getSignature();
 
 		BallotBox ballotBox;
@@ -156,7 +161,7 @@ public class BallotBoxDataResource {
 		}
 
 		try {
-			final String ballotBoxJSON = ObjectMappers.toJson(ballotBox);
+			final String ballotBoxJSON = objectMapper.writeValueAsString(ballotBox);
 			ballotBoxInformation.setJson(ballotBoxJSON);
 			ballotBoxInformation.setSignature(signatureBallotBox);
 			ballotBoxInformationRepository.save(ballotBoxInformation);
@@ -167,7 +172,7 @@ public class BallotBoxDataResource {
 			ballotBoxContent.setBallotBoxId(ballotBoxId);
 
 			final String signedBallotBoxContents = jsonContent.getBallotBoxContextData();
-			final SignedObject signedBallotBoxContentsObject = ObjectMappers.fromJson(signedBallotBoxContents, SignedObject.class);
+			final SignedObject signedBallotBoxContentsObject = objectMapper.readValue(signedBallotBoxContents, SignedObject.class);
 			final String signatureBallotBoxContents = signedBallotBoxContentsObject.getSignature();
 
 			BallotBoxContextData ballotBoxContents;
@@ -179,7 +184,7 @@ public class BallotBoxDataResource {
 				LOGGER.error("Ballot context data signature could not be verified", e);
 				return Response.status(Response.Status.PRECONDITION_FAILED).build();
 			}
-			final String ballotBoxContentsJSON = ObjectMappers.toJson(ballotBoxContents);
+			final String ballotBoxContentsJSON = objectMapper.writeValueAsString(ballotBoxContents);
 			ballotBoxContent.setJson(ballotBoxContentsJSON);
 			ballotBoxContentRepository.save(ballotBoxContent);
 

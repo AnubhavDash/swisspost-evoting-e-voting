@@ -17,6 +17,12 @@
 
 	<properties>
 		<org.apache.geronimo.specs.version>1.1</org.apache.geronimo.specs.version>
+		<surefire.extra.args>
+			@{argLine}
+			-Xmx2048m
+			-XX:CompileCommand="dontinline,java/lang/System.currentTimeMillis"
+			-javaagent:"${settings.localRepository}/org/jmockit/jmockit/${jmockit.version}/jmockit-${jmockit.version}.jar"
+		</surefire.extra.args>
 		<war.filename>au-ws-rest</war.filename>
 	</properties>
 
@@ -217,5 +223,15 @@
 
 	<build>
 		<finalName>${war.filename}</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>${surefire.version}</version>
+				<configuration>
+					<argLine>${surefire.extra.args}</argLine>
+				</configuration>
+			</plugin>
+		</plugins>
 	</build>
 </project>

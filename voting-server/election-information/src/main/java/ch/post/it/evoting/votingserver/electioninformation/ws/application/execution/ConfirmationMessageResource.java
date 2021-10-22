@@ -22,7 +22,7 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationToken;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.votingserver.commons.beans.confirmation.ConfirmationInformation;
@@ -93,7 +93,7 @@ public class ConfirmationMessageResource {
 		AuthenticationToken authenticationToken;
 		try {
 			// convert from json to object
-			authenticationToken = ObjectMappers.fromJson(authenticationTokenJsonString, AuthenticationToken.class);
+			authenticationToken = DomainObjectMapper.getNewInstance().readValue(authenticationTokenJsonString, AuthenticationToken.class);
 
 			// validate auth token
 			ValidationUtils.validate(authenticationToken);

@@ -130,7 +130,7 @@ public class ChoiceCodesResource {
 	@POST
 	@Path(PATH_COMPUTE_VOTING_CONTRIBUTIONS)
 	@Consumes(MediaType.APPLICATION_JSON)
-	@Produces(MediaType.APPLICATION_OCTET_STREAM)
+	@Produces(MediaType.APPLICATION_JSON)
 	public Response getChoiceCodeNodesComputeForVotingContributions(
 			@HeaderParam(Constants.PARAMETER_X_REQUEST_ID)
 					String trackingId,
@@ -154,12 +154,10 @@ public class ChoiceCodesResource {
 		logger.info("Requesting collection of the choice codes voting phase compute contributions for tenant {} electionEventId {} "
 				+ "verificationCardSetId {} and verificationCardId {}", tenantId, electionEventId, verificationCardSetId, verificationCardId);
 
-		List<ReturnCodesExponentiationResponsePayload> result = choiceCodesVerificationContributionsService
+		final List<ReturnCodesExponentiationResponsePayload> result = choiceCodesVerificationContributionsService
 				.request(trackingId, electionEventId, verificationCardSetId, verificationCardId, partialCodes);
 
-		StreamingOutput entity = stream -> toOutputStream(result, stream);
-
-		return Response.ok().entity(entity).build();
+		return Response.ok().entity(result).build();
 	}
 
 	@POST

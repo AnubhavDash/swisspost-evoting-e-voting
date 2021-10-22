@@ -24,10 +24,12 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.configuration.X509CertificateValidationResult;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.tenant.TenantInstallationData;
 import ch.post.it.evoting.votingserver.certificateregistry.services.domain.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.certificateregistry.services.domain.model.certificate.CertificateRepository;
@@ -96,7 +98,8 @@ public class CrTenantDataResource {
 		LOGGER.info("CR - received install tenant request");
 
 		try {
-			TenantInstallationData tenantInstallationData = ObjectMappers.fromJson(data, TenantInstallationData.class);
+			ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+			TenantInstallationData tenantInstallationData = objectMapper.readValue(data, TenantInstallationData.class);
 			CertificateEntity certificateEntity = new CertificateEntity();
 			certificateEntity.setCertificateContent(tenantInstallationData.getEncodedData());
 			certificateEntity.setTenantId(tenantId);

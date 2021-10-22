@@ -28,7 +28,7 @@ import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
@@ -110,7 +110,7 @@ public class PlainTextEqualityProofRule implements AbstractRule<Vote> {
 					.findByTenantIdElectionEventIdVerificationCardSetId(vote.getTenantId(), vote.getElectionEventId(),
 							verification.getVerificationCardSetId());
 
-			voteVerificationContextData = ObjectMappers.fromJson(verificationContent.getJson(), VoteVerificationContextData.class);
+			voteVerificationContextData = DomainObjectMapper.getNewInstance().readValue(verificationContent.getJson(), VoteVerificationContextData.class);
 
 			verificationSetJSON = JsonUtils.getJsonObject(verificationSetEntity.getJson());
 

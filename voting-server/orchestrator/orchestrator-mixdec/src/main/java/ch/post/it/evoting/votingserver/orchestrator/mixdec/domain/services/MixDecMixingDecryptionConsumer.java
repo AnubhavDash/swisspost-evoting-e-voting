@@ -11,8 +11,8 @@ import org.slf4j.Logger;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.mixnet.BallotBoxDetails;
-import ch.post.it.evoting.domain.mixnet.MixnetState;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.BallotBoxDetails;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.messaging.MessageListener;

@@ -26,11 +26,13 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
@@ -72,6 +74,8 @@ public class CertificateRegistryResource {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(CertificateRegistryResource.class);
 
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	@Inject
 	private CertificateRepository certificateRepository;
 
@@ -108,7 +112,7 @@ public class CertificateRegistryResource {
 
 		Response response;
 		try {
-			CertificateEntity certificateEntity = ObjectMappers.fromJson(certificateReader, CertificateEntity.class);
+			CertificateEntity certificateEntity = objectMapper.readValue(certificateReader, CertificateEntity.class);
 			certificateEntity.setElectionEventId(electionEventId);
 			certificateEntity.setTenantId(tenantId);
 			Certificate certificateToValidate = PemUtils.certificateFromPem(certificateEntity.getCertificateContent());
@@ -159,7 +163,7 @@ public class CertificateRegistryResource {
 
 		Response response;
 		try {
-			CertificateEntity certificateEntity = ObjectMappers.fromJson(certificateReader, CertificateEntity.class);
+			CertificateEntity certificateEntity = objectMapper.readValue(certificateReader, CertificateEntity.class);
 			certificateEntity.setTenantId(tenantId);
 
 			Certificate certificateToValidate = PemUtils.certificateFromPem(certificateEntity.getCertificateContent());
@@ -208,7 +212,7 @@ public class CertificateRegistryResource {
 
 		Response response;
 		try {
-			CertificateEntity certificateEntity = ObjectMappers.fromJson(certificateReader, CertificateEntity.class);
+			CertificateEntity certificateEntity = objectMapper.readValue(certificateReader, CertificateEntity.class);
 			Certificate certificateToValidate = PemUtils.certificateFromPem(certificateEntity.getCertificateContent());
 			CryptoAPIX509Certificate cryptoAPIX509Certificate = CertificateTools.getCryptoX509Certificate(certificateToValidate);
 			String signerCommonName = cryptoAPIX509Certificate.getIssuerDn().getCommonName();

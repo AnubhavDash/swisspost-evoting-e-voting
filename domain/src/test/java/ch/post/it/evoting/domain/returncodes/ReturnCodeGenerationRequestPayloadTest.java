@@ -15,8 +15,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.domain.MapperSetUp;
+import ch.post.it.evoting.domain.SerializationUtils;
 import ch.post.it.evoting.domain.election.Ballot;
-import ch.post.it.evoting.domain.mixnet.SerializationUtils;
 
 @DisplayName("A ReturnCodeGenerationRequestPayload")
 class ReturnCodeGenerationRequestPayloadTest extends MapperSetUp {

@@ -28,6 +28,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.messaging.MessagingException;
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.controlcomponents.commons.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCard;
@@ -48,10 +50,10 @@ import ch.post.it.evoting.cryptolib.elgamal.exponentiation.ExponentiationService
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.ObjectMappers;
 import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
@@ -340,8 +342,9 @@ public class ReturnCodesExponentiationConsumer {
 				LOGGER.error("Unexpected scenario: more than one confirmation key: {}", confirmationKey);
 				return false;
 			}
-			final TraceableConfirmationMessage votingClientConfirmationMessage = ObjectMappers
-					.fromJson(data.getPayload().getConfirmationKeyVerificationInput().getConfirmationMessage(), TraceableConfirmationMessage.class);
+			final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+			final TraceableConfirmationMessage votingClientConfirmationMessage = objectMapper
+					.readValue(data.getPayload().getConfirmationKeyVerificationInput().getConfirmationMessage(), TraceableConfirmationMessage.class);
 			final String votingClientConfirmationKeyString = new String(
 					Base64.getDecoder().decode(votingClientConfirmationMessage.getConfirmationKey()), StandardCharsets.UTF_8);
 

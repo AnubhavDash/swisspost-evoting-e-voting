@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
@@ -89,7 +89,7 @@ public class MaxNumberOfAllowedVotes implements AbstractRule<Vote> {
 		for (BallotBox ballotBox : storedVotesInBallotBox) {
 			try {
 				// check if the auth token is in any of the stored votes
-				Vote storedVote = ObjectMappers.fromJson(ballotBox.getVote(), Vote.class);
+				Vote storedVote = DomainObjectMapper.getNewInstance().readValue(ballotBox.getVote(), Vote.class);
 				// compare both auth tokens
 				boolean result = compareAuthToken(vote.getAuthenticationToken(), storedVote.getAuthenticationToken().replaceAll("\\\\", ""));
 				if (result) {

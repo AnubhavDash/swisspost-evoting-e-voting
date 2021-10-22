@@ -17,7 +17,7 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.verificationset.VerificationSet;
@@ -93,7 +93,7 @@ public class VerificationSetResource {
 				.findByTenantIdElectionEventIdVerificationCardSetId(tenantId, electionEventId, verificationCardSetId);
 
 		// convert from string
-		VerificationSetData verificationSetData = ObjectMappers.fromJson(verification.getJson(), VerificationSetData.class);
+		VerificationSetData verificationSetData = DomainObjectMapper.getNewInstance().readValue(verification.getJson(), VerificationSetData.class);
 
 		// build the result
 		VerificationSet verificationSet = new VerificationSet();

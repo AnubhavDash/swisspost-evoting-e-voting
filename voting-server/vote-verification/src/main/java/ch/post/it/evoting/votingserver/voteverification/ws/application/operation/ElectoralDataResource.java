@@ -28,7 +28,7 @@ import org.slf4j.LoggerFactory;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.certificate.CertificateEntity;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -151,7 +151,7 @@ public class ElectoralDataResource {
 		try {
 			JsonObject inputJsonObject = JsonUtils.getJsonObject(inputJson);
 			String signedElectionPublicKeyJSON = inputJsonObject.getJsonObject(CONSTANT_ELECTION_PUBLIC_KEY).toString();
-			SignedObject signedObject = ObjectMappers.fromJson(signedElectionPublicKeyJSON, SignedObject.class);
+			SignedObject signedObject = DomainObjectMapper.getNewInstance().readValue(signedElectionPublicKeyJSON, SignedObject.class);
 			signature = signedObject.getSignature();
 		} catch (IOException e) {
 			LOGGER.error("Error reading election public key information", e);

@@ -16,7 +16,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
@@ -38,6 +40,8 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 	private final String ELECTION_EVENT_ID = "1";
 
 	private final String CREDENTIAL_ID = "1";
+
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
 	@InjectMocks
 	AuthenticationTokenRepositoryDecorator rut;
@@ -105,10 +109,10 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 		validationResultMock.setValidationError(new ValidationError(ValidationErrorType.SUCCESS));
 
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock)))
 				.thenReturn(validationResultMock);
 		ValidationResult validationResult = rut
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock));
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock));
 
 		assertEquals(validationResultMock.isResult(), validationResult.isResult());
 	}
@@ -122,10 +126,10 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 		validationResultMock.setValidationError(new ValidationError(ValidationErrorType.SUCCESS));
 
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock)))
 				.thenReturn(validationResultMock);
 		ValidationResult validationResult = rut
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock));
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock));
 
 		assertEquals(validationResultMock.isResult(), validationResult.isResult());
 	}
@@ -137,9 +141,9 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 		RetrofitException retrofitErrorMock = new RetrofitException(404, ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0]));
 
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock)))
 				.thenThrow(retrofitErrorMock);
-		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock));
+		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock));
 	}
 
 	@Test(expected = ResourceNotFoundException.class)
@@ -147,9 +151,9 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 		AuthenticationToken authTokenMock = new AuthenticationToken();
 
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock)))
 				.thenThrow(new ResourceNotFoundException("exception"));
-		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock));
+		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock));
 	}
 
 	@Test(expected = ApplicationException.class)
@@ -159,8 +163,8 @@ public class AuthenticationTokenRepositoryDecoratorTest {
 		RetrofitException retrofitErrorMock = new RetrofitException(500, ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0]));
 
 		when(authenticationTokenRepository
-				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock)))
+				.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock)))
 				.thenThrow(retrofitErrorMock);
-		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, ObjectMappers.toJson(authTokenMock));
+		rut.validateAuthenticationToken(TENANT_ID, ELECTION_EVENT_ID, CREDENTIAL_ID, objectMapper.writeValueAsString(authTokenMock));
 	}
 }

@@ -16,7 +16,9 @@ import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationContent;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationData;
 import ch.post.it.evoting.votingserver.authentication.services.domain.model.authentication.AuthenticationCerts;
@@ -88,7 +90,8 @@ public class AuthenticationDataResource {
 		result.setAuthenticationContent(authenticationContent);
 		result.setCertificates(authenticationCerts.getJson());
 
-		return Response.ok(ObjectMappers.toJson(result)).build();
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		return Response.ok(objectMapper.writeValueAsString(result)).build();
 	}
 
 	private void validateInput(String tenantId, String electionEventId) throws ApplicationException {

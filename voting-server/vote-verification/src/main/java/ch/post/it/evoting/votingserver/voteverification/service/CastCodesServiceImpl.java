@@ -17,6 +17,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
@@ -25,7 +26,7 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.ConfirmationKeyVerificationInput;
@@ -71,6 +72,8 @@ public class CastCodesServiceImpl implements CastCodeService {
 	@Inject
 	private VoterCodesService voterCodesService;
 
+	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+
 	/**
 	 * @see CastCodeService#retrieveCastCode(String, String, String, TraceableConfirmationMessage)
 	 */
@@ -115,7 +118,7 @@ public class CastCodesServiceImpl implements CastCodeService {
 
 			CastCodeAndComputeResults castCodeMessage = new CastCodeAndComputeResults();
 			castCodeMessage.setVoteCastCode(voteCastReturnCode[0]);
-			castCodeMessage.setComputationResults(ObjectMappers.toJson(computedPartialCodes.getComputationResults()));
+			castCodeMessage.setComputationResults(objectMapper.writeValueAsString(computedPartialCodes.getComputationResults()));
 
 			return castCodeMessage;
 
@@ -128,7 +131,7 @@ public class CastCodesServiceImpl implements CastCodeService {
 	private ReturnCodesInput createVerificationPayload(List<BigInteger> confirmationCodeToCompute, TraceableConfirmationMessage confirmationMessage)
 			throws JsonProcessingException {
 		ConfirmationKeyVerificationInput confirmationKeyVerificationInput = new ConfirmationKeyVerificationInput();
-		confirmationKeyVerificationInput.setConfirmationMessage(ObjectMappers.toJson(confirmationMessage));
+		confirmationKeyVerificationInput.setConfirmationMessage(objectMapper.writeValueAsString(confirmationMessage));
 		confirmationKeyVerificationInput.setVotingCardId(confirmationMessage.getVotingCardId());
 		ReturnCodesInput returnCodesInput = new ReturnCodesInput();
 		returnCodesInput.setReturnCodesInputElements(confirmationCodeToCompute);

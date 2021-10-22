@@ -24,7 +24,9 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote.monitoring.HealthMonitoringClient;
 import ch.post.it.evoting.votingserver.apigateway.ws.RestApplication;
 import ch.post.it.evoting.votingserver.commons.infrastructure.health.HealthCheck;
@@ -115,8 +117,9 @@ public class PlatformHealthResource {
 
 	private HealthCheckStatus tryHandleAsHealthCheck(final RetrofitException rfE, final String contextName) {
 		if (rfE.getHttpCode() == 503 && rfE.getErrorBody() != null && rfE.getErrorBody().contentLength() != 0) {
+			final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 			try (InputStream errorStream = rfE.getErrorBody().byteStream()) {
-				return ObjectMappers.fromJson(errorStream, HealthCheckStatus.class);
+				return objectMapper.readValue(errorStream, HealthCheckStatus.class);
 			} catch (IOException ioE) {
 				LOGGER.error(ioE.getMessage(), ioE);
 				LOGGER.error(String.format("Error trying to consume error message for checking the health of context %s.", contextName));

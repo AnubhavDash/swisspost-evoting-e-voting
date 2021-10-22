@@ -16,8 +16,9 @@ import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.ObjectMappers;
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.authentication.services.domain.service.certificate.AdminBoardCertificateService;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.AdminBoardCertificates;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -74,7 +75,8 @@ public class AdminCertificatesResource {
 
 		AdminBoardCertificates certs = adminBoardCertificateService.getAdminBoardAndTenantCA(tenantId, electionEventId);
 
-		return Response.ok(ObjectMappers.toJson(certs)).build();
+		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		return Response.ok(objectMapper.writeValueAsString(certs)).build();
 	}
 
 	private void validateInput(String tenantId, String electionEventId) throws ApplicationException {
