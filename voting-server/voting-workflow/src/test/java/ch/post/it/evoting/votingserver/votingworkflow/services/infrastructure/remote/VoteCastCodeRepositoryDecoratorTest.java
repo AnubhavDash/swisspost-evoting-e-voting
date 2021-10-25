@@ -16,7 +16,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.VoteCastCodeRepositoryException;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.confirmation.VoteCastCodeRepository;
@@ -48,13 +48,13 @@ public class VoteCastCodeRepositoryDecoratorTest {
 	@Test
 	public void testGenerateCastCodeSuccessful() throws CryptographicOperationException {
 		ConfirmationMessage confirmationMessage = new ConfirmationMessage();
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		when(voteCastCodeRepository
 				.generateCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID, VOTING_CARD_ID, AUTHENTICATION_TOKEN_SIGNATURE,
 						confirmationMessage)).thenReturn(voteCastMessageMock);
 
-		CastCodeAndComputeResults voteCastMessage = rut
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessage = rut
 				.generateCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID, VOTING_CARD_ID, AUTHENTICATION_TOKEN_SIGNATURE,
 						confirmationMessage);
 
@@ -74,11 +74,11 @@ public class VoteCastCodeRepositoryDecoratorTest {
 
 	@Test
 	public void testGetCastCodeSuccessful() throws ResourceNotFoundException {
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		when(voteCastCodeRepository.getCastCode(TENANT_ID, ELECTION_EVENT_ID, ELECTION_EVENT_ID)).thenReturn(voteCastMessageMock);
 
-		CastCodeAndComputeResults voteCastMessage = rut.getCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID);
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessage = rut.getCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID);
 
 		assertEquals(voteCastMessageMock, voteCastMessage);
 	}
@@ -92,7 +92,7 @@ public class VoteCastCodeRepositoryDecoratorTest {
 
 	@Test
 	public void testStoreCastCodeSuccessful() throws ResourceNotFoundException {
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		when(voteCastCodeRepository.storesCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID, voteCastMessageMock)).thenReturn(true);
 
@@ -103,7 +103,7 @@ public class VoteCastCodeRepositoryDecoratorTest {
 
 	@Test(expected = ResourceNotFoundException.class)
 	public void testStoreCastCodeResourceNotFoundException() throws ResourceNotFoundException {
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		when(voteCastCodeRepository.storesCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID, voteCastMessageMock))
 				.thenThrow(new ResourceNotFoundException("exception"));

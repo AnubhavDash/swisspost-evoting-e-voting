@@ -7,7 +7,7 @@ import java.io.IOException;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 
 /**
@@ -30,7 +30,7 @@ public interface CastCodeService {
 	 * @throws IOException
 	 * @throws ClassNotFoundException
 	 */
-	CastCodeAndComputeResults retrieveCastCode(String tenantId, String eeid, String verificationCardId,
+	ShortVoteCastReturnCodeAndComputeResults retrieveCastCode(String tenantId, String eeid, String verificationCardId,
 			TraceableConfirmationMessage confirmationMessage)
 			throws ResourceNotFoundException, CryptographicOperationException, ClassNotFoundException, IOException;
 

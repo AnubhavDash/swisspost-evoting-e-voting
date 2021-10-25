@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
 import com.google.gson.Gson;
 
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;
@@ -89,7 +89,7 @@ public class CastCodeResource {
 			@PathParam(PARAMETER_VALUE_VOTING_CARD_ID)
 					String votingCardId,
 			@NotNull
-					CastCodeAndComputeResults voteCastCode,
+					ShortVoteCastReturnCodeAndComputeResults voteCastCode,
 			@Context
 					HttpServletRequest request) {
 		// set the track id to be logged

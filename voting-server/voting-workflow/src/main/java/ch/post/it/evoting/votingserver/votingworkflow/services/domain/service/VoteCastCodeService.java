@@ -8,10 +8,7 @@ import java.io.IOException;
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.confirmation.VoteCastMessage;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.confirmation.VoteCastResult;
@@ -22,8 +19,6 @@ import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.vote
  */
 @Stateless
 public class VoteCastCodeService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(VoteCastCodeService.class);
 
 	@EJB
 	private VoteRepository voteRepository;
@@ -40,14 +35,14 @@ public class VoteCastCodeService {
 	 * @throws IOException               if there are problems converting json string to object.
 	 */
 	public VoteCastResult generateVoteCastResult(String electionEventId, String votingCardId, String verificationCardId,
-			CastCodeAndComputeResults castCodeComputeResults) throws ResourceNotFoundException, IOException {
+			ShortVoteCastReturnCodeAndComputeResults castCodeComputeResults) throws ResourceNotFoundException, IOException {
 		VoteCastResult voteCastResult = new VoteCastResult();
 
 		// values
 		voteCastResult.setElectionEventId(electionEventId);
 		voteCastResult.setVotingCardId(votingCardId);
 		voteCastResult.setValid(true);
-		voteCastResult.setVoteCastMessage(new VoteCastMessage(castCodeComputeResults.getVoteCastCode()));
+		voteCastResult.setVoteCastMessage(new VoteCastMessage(castCodeComputeResults.getShortVoteCastReturnCode()));
 		voteCastResult.setVerificationCardId(verificationCardId);
 
 		// result

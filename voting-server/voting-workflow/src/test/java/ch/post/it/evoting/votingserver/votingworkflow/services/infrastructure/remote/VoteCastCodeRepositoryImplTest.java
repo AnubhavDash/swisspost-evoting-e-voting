@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.VoteCastCodeRepositoryException;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;
@@ -71,17 +71,17 @@ public class VoteCastCodeRepositoryImplTest {
 		TraceableConfirmationMessage confirmationMessage = new TraceableConfirmationMessage();
 		confirmationMessage.setConfirmationKey("1");
 
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		@SuppressWarnings("unchecked")
-		Call<CastCodeAndComputeResults> callMock = Mockito.mock(Call.class);
+		Call<ShortVoteCastReturnCodeAndComputeResults> callMock = Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(Response.success(voteCastMessageMock));
 
 		when(verificationClient
 				.generateCastCode(eq(TRACK_ID), eq(PATH_CAST_CODE_VALUE), eq(TENANT_ID), eq(ELECTION_EVENT_ID), eq(VERIFICATION_CARD_ID), any()))
 				.thenReturn(callMock);
 
-		CastCodeAndComputeResults voteCastMessage = rut
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessage = rut
 				.generateCastCode(TENANT_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_ID, VOTING_CARD_ID, AUTHENTICATION_TOKEN_SIGNATURE,
 						confirmationMessage);
 
@@ -94,7 +94,7 @@ public class VoteCastCodeRepositoryImplTest {
 		confirmationMessage.setConfirmationKey("1");
 
 		@SuppressWarnings("unchecked")
-		Call<CastCodeAndComputeResults> callMock = Mockito.mock(Call.class);
+		Call<ShortVoteCastReturnCodeAndComputeResults> callMock = Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(Response.error(404, ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0])));
 
 		when(verificationClient
@@ -106,23 +106,23 @@ public class VoteCastCodeRepositoryImplTest {
 
 	@Test
 	public void testGetCastcodeSuccessful() throws ResourceNotFoundException, IOException {
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		@SuppressWarnings("unchecked")
-		Call<CastCodeAndComputeResults> callMock = Mockito.mock(Call.class);
+		Call<ShortVoteCastReturnCodeAndComputeResults> callMock = Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(Response.success(voteCastMessageMock));
 
 		when(electionInformationClient.getVoteCastCode(TRACK_ID, PATH_CAST_CODE_VALUE, TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID))
 				.thenReturn(callMock);
 
-		CastCodeAndComputeResults voteCastMessage = rut.getCastCode(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID);
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessage = rut.getCastCode(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID);
 
 		assertEquals(voteCastMessageMock, voteCastMessage);
 	}
 
 	@Test
 	public void testStoresCastCodeSuccessful() throws ResourceNotFoundException, IOException {
-		CastCodeAndComputeResults voteCastMessageMock = new CastCodeAndComputeResults();
+		ShortVoteCastReturnCodeAndComputeResults voteCastMessageMock = new ShortVoteCastReturnCodeAndComputeResults();
 
 		ValidationResult validationResultMock = new ValidationResult();
 		validationResultMock.setResult(true);

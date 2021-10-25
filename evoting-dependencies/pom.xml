@@ -77,7 +77,7 @@
 		<bouncycastle.version>1.69</bouncycastle.version>
 		<build.version>${project.version}</build.version>
 		<crypto-primitives.version>0.11.4.2</crypto-primitives.version>
-		<crypto-primitives-domain.version>0.11.4.2</crypto-primitives-domain.version>
+		<crypto-primitives-domain.version>0.11.4.3</crypto-primitives-domain.version>
 		<commons-beanutils.version>1.9.4</commons-beanutils.version>
 		<commons-cli.version>1.4</commons-cli.version>
 		<commons-codec.version>1.15</commons-codec.version>

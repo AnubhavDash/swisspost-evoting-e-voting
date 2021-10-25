@@ -7,8 +7,8 @@ import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationExc
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.verificationset.VerificationSet;
@@ -40,7 +40,7 @@ public interface VerificationClient {
 	 * @throws ResourceNotFoundException when the webservice fails
 	 */
 	@POST("{choiceCodePath}/tenant/{tenantId}/electionevent/{electionEventId}/verificationcard/{verificationCardId}")
-	Call<ChoiceCodeAndComputeResults> generateChoiceCodes(
+	Call<ShortChoiceReturnCodeAndComputeResults> generateChoiceCodes(
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackId,
 			@Path(Constants.PARAMETER_CHOICE_CODE_PATH)
@@ -114,7 +114,7 @@ public interface VerificationClient {
 	 * @return the vote cast message
 	 */
 	@POST("{castCodePath}/tenant/{tenantId}/electionevent/{electionEventId}/verificationcard/{verificationCardId}")
-	Call<CastCodeAndComputeResults> generateCastCode(
+	Call<ShortVoteCastReturnCodeAndComputeResults> generateCastCode(
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackId,
 			@Path(Constants.PARAMETER_CAST_CODE_PATH)

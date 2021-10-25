@@ -172,4 +172,17 @@ public final class CryptoAdapters {
 			throw new IllegalArgumentException("Failed to convert GqElement.", e);
 		}
 	}
+
+	public static Exponent convert(final ZqElement zqElement) {
+		checkNotNull(zqElement);
+
+		final BigInteger q = zqElement.getGroup().getQ();
+		final BigInteger value = zqElement.getValue();
+
+		try {
+			return new Exponent(q, value);
+		} catch (GeneralCryptoLibException e) {
+			throw new IllegalArgumentException("Fauled to convert to ZqElement.", e);
+		}
+	}
 }

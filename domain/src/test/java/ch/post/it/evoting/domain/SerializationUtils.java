@@ -3,7 +3,10 @@
  */
 package ch.post.it.evoting.domain;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.mixnet.ConversionUtils.bigIntegerToHex;
+
 import java.io.ByteArrayInputStream;
+import java.io.UncheckedIOException;
 import java.math.BigInteger;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -35,7 +38,6 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
-import ch.post.it.evoting.cryptoprimitives.domain.mixnet.ConversionUtils;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -136,6 +138,10 @@ public class SerializationUtils extends MapperSetUp {
 		final DecryptionProof decryptionProof = new DecryptionProof(e, z);
 
 		return Collections.nCopies(nbr, decryptionProof).stream().collect(GroupVector.toGroupVector());
+	}
+
+	public static GroupVector<GqElement, GqGroup> getLongChoiceCodes(final int nbr) {
+		return Collections.nCopies(nbr, gFive).stream().collect(GroupVector.toGroupVector());
 	}
 
 	public static ElGamalMultiRecipientPublicKey getPublicKey() {
@@ -247,7 +253,7 @@ public class SerializationUtils extends MapperSetUp {
 		final ObjectNode rootNode = mapper.createObjectNode();
 
 		final ArrayNode messageArrayNode = rootNode.putArray("message");
-		elGamalMultiRecipientMessage.stream().forEach(element -> messageArrayNode.add(ConversionUtils.bigIntegerToHex(element.getValue())));
+		elGamalMultiRecipientMessage.stream().forEach(element -> messageArrayNode.add(bigIntegerToHex(element.getValue())));
 
 		return rootNode;
 	}
@@ -262,10 +268,10 @@ public class SerializationUtils extends MapperSetUp {
 	public static ObjectNode createCiphertextNode(final ElGamalMultiRecipientCiphertext ciphertext) {
 		final GqElement gamma = ciphertext.getGamma();
 		final List<GqElement> phis = ciphertext.stream().skip(1).collect(Collectors.toList());
-		final ObjectNode ciphertextNode = mapper.createObjectNode().put("gamma", ConversionUtils.bigIntegerToHex(gamma.getValue()));
+		final ObjectNode ciphertextNode = mapper.createObjectNode().put("gamma", bigIntegerToHex(gamma.getValue()));
 		final ArrayNode phisArrayNode = ciphertextNode.putArray("phis");
 		for (GqElement phi : phis) {
-			phisArrayNode.add(ConversionUtils.bigIntegerToHex(phi.getValue()));
+			phisArrayNode.add(bigIntegerToHex(phi.getValue()));
 		}
 
 		return ciphertextNode;
@@ -301,7 +307,7 @@ public class SerializationUtils extends MapperSetUp {
 	public static ArrayNode createPublicKeyNode(final ElGamalMultiRecipientPublicKey publicKey) {
 		final ArrayNode keyArrayNode = mapper.createArrayNode();
 		for (int i = 0; i < publicKey.size(); i++) {
-			keyArrayNode.add(ConversionUtils.bigIntegerToHex(publicKey.get(i).getValue()));
+			keyArrayNode.add(bigIntegerToHex(publicKey.get(i).getValue()));
 		}
 
 		return keyArrayNode;
@@ -310,7 +316,7 @@ public class SerializationUtils extends MapperSetUp {
 	static ArrayNode createPrivateKeyNode(final ElGamalMultiRecipientPrivateKey privateKey) {
 		final ArrayNode keyArrayNode = mapper.createArrayNode();
 		for (int i = 0; i < privateKey.size(); i++) {
-			keyArrayNode.add(ConversionUtils.bigIntegerToHex(privateKey.get(i).getValue()));
+			keyArrayNode.add(bigIntegerToHex(privateKey.get(i).getValue()));
 		}
 
 		return keyArrayNode;
@@ -340,10 +346,25 @@ public class SerializationUtils extends MapperSetUp {
 		return rootNode;
 	}
 
+	public static ArrayNode createLCCNode(final GroupVector<GqElement, GqGroup> longChoiceCodes) {
+		final ArrayNode lccArrayNode = mapper.createArrayNode();
+		longChoiceCodes.forEach(lcc -> lccArrayNode.add(bigIntegerToHex(lcc.getValue())));
+
+		return lccArrayNode;
+	}
+
+	public static JsonNode createLVCCNode(final GqElement longVoteCastCode) {
+		try {
+			return mapper.readTree(mapper.writeValueAsString(longVoteCastCode));
+		} catch (JsonProcessingException e) {
+			throw new UncheckedIOException("Failed to construct long vote cast code node.", e);
+		}
+	}
+
 	public static ObjectNode createExponentiationProofNode(final ExponentiationProof exponentiationProof) {
 		final ObjectNode rootNode = mapper.createObjectNode();
-		rootNode.put("e", ConversionUtils.bigIntegerToHex(exponentiationProof.get_e().getValue()));
-		rootNode.put("z", ConversionUtils.bigIntegerToHex(exponentiationProof.get_z().getValue()));
+		rootNode.put("e", bigIntegerToHex(exponentiationProof.get_e().getValue()));
+		rootNode.put("z", bigIntegerToHex(exponentiationProof.get_z().getValue()));
 
 		return rootNode;
 	}

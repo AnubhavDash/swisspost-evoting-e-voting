@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.domain.returncodes;
 
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -34,5 +35,22 @@ public class CorrelatedSupport implements Correlated {
 	@Override
 	public void setCorrelationId(UUID correlationId) {
 		this.correlationId = correlationId;
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		final CorrelatedSupport that = (CorrelatedSupport) o;
+		return Objects.equals(correlationId, that.correlationId);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(correlationId);
 	}
 }

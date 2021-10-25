@@ -13,7 +13,7 @@ import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationExc
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.VoteCastCodeRepositoryException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
@@ -64,7 +64,8 @@ public class VoteCastCodeRepositoryImpl implements VoteCastCodeRepository {
 	 * @return The vote cast codes generated.
 	 */
 	@Override
-	public CastCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId, String votingCardId,
+	public ShortVoteCastReturnCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId,
+			String votingCardId,
 			String authenticationTokenSignature, ConfirmationMessage confirmationMessage) throws CryptographicOperationException {
 		try {
 			TraceableConfirmationMessage traceableConfirmationMessage = new TraceableConfirmationMessage();
@@ -81,14 +82,14 @@ public class VoteCastCodeRepositoryImpl implements VoteCastCodeRepository {
 	}
 
 	/**
-	 * Stores the vote cast codes taking into account a tenant, election event and verification card
-	 * for a given confirmationMessage. This implementation is based on a rest client which call to a
-	 * web service rest operation.
+	 * Stores the vote cast codes taking into account a tenant, election event and verification card for a given confirmationMessage. This
+	 * implementation is based on a rest client which call to a web service rest operation.
 	 *
 	 * @return Ok if the cast code is successfully stored.
 	 */
 	@Override
-	public boolean storesCastCode(String tenantId, String electionEventId, String votingCardId, CastCodeAndComputeResults voteCastMessage)
+	public boolean storesCastCode(String tenantId, String electionEventId, String votingCardId,
+			ShortVoteCastReturnCodeAndComputeResults voteCastMessage)
 			throws ResourceNotFoundException {
 
 		ValidationResult result = RetrofitConsumer.processResponse(electionInformationClient
@@ -98,8 +99,8 @@ public class VoteCastCodeRepositoryImpl implements VoteCastCodeRepository {
 	}
 
 	/**
-	 * Returns the vote cast codes taking into account a tenant, election event and voting card. This
-	 * implementation is based on a rest client which call to a web service rest operation.
+	 * Returns the vote cast codes taking into account a tenant, election event and voting card. This implementation is based on a rest client which
+	 * call to a web service rest operation.
 	 *
 	 * @param tenantId        - the identifier of the tenant.
 	 * @param electionEventId - the identifier of the election event.
@@ -108,7 +109,8 @@ public class VoteCastCodeRepositoryImpl implements VoteCastCodeRepository {
 	 * @throws ResourceNotFoundException if the cast codes can not be recovered.
 	 */
 	@Override
-	public CastCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId) throws ResourceNotFoundException {
+	public ShortVoteCastReturnCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId)
+			throws ResourceNotFoundException {
 		return RetrofitConsumer.processResponse(
 				electionInformationClient.getVoteCastCode(trackId.getTrackId(), VOTE_CAST_CODE_PATH, tenantId, electionEventId, votingCardId));
 	}

@@ -29,7 +29,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -177,7 +177,7 @@ public class CastCodeResource {
 				}
 			}
 
-			CastCodeAndComputeResults voteCastMessage = voteCastCodeRepository.getCastCode(tenantId, electionEventId, votingCardId);
+			ShortVoteCastReturnCodeAndComputeResults voteCastMessage = voteCastCodeRepository.getCastCode(tenantId, electionEventId, votingCardId);
 
 			VoteCastResult voteCastResult = voteCastCodeService
 					.generateVoteCastResult(electionEventId, votingCardId, authenticationToken.getVoterInformation().getVerificationCardId(),

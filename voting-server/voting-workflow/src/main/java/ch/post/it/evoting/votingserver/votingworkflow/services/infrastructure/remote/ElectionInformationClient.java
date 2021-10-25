@@ -5,7 +5,7 @@ package ch.post.it.evoting.votingserver.votingworkflow.services.infrastructure.r
 
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.confirmation.ConfirmationInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -250,7 +250,7 @@ public interface ElectionInformationClient {
 			@Path(Constants.PARAMETER_VALUE_VOTING_CARD_ID)
 					String votingCardId,
 			@Body
-					CastCodeAndComputeResults voteCastMessage);
+					ShortVoteCastReturnCodeAndComputeResults voteCastMessage);
 
 	/**
 	 * Get the cast code.
@@ -263,7 +263,7 @@ public interface ElectionInformationClient {
 	 * @return the cast code
 	 */
 	@GET("{pathCastCode}/tenant/{tenantId}/electionevent/{electionEventId}/votingcard/{votingCardId}")
-	Call<CastCodeAndComputeResults> getVoteCastCode(
+	Call<ShortVoteCastReturnCodeAndComputeResults> getVoteCastCode(
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackId,
 			@Path(Constants.PARAMETER_PATH_CAST_CODE)

@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.choicecode;
 
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 
@@ -23,7 +23,8 @@ public interface ChoiceCodeRepository {
 	 * @return choice codes generated and computation results
 	 * @throws ResourceNotFoundException if the choice codes can not be generated.
 	 */
-	ChoiceCodeAndComputeResults generateChoiceCodes(String tenantId, String electionEventId, String verificationCardId, VoteAndComputeResults vote)
+	ShortChoiceReturnCodeAndComputeResults generateChoiceCodes(String tenantId, String electionEventId, String verificationCardId,
+			VoteAndComputeResults vote)
 			throws ResourceNotFoundException;
 
 }

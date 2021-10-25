@@ -5,7 +5,7 @@ package ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.con
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.VoteCastCodeRepositoryException;
 
@@ -25,7 +25,7 @@ public interface VoteCastCodeRepository {
 	 * @param confirmationMessage          the confirmation message
 	 * @return the vote cast message
 	 */
-	CastCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId, String votingCardId,
+	ShortVoteCastReturnCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId, String votingCardId,
 			String authenticationTokenSignature, ConfirmationMessage confirmationMessage) throws CryptographicOperationException;
 
 	/**
@@ -38,7 +38,7 @@ public interface VoteCastCodeRepository {
 	 * @return true if the cast code is successfully stored. Otherwise, false.
 	 * @throws ResourceNotFoundException if the cast codes can not be stored.
 	 */
-	boolean storesCastCode(String tenantId, String electionEventId, String votingCardId, CastCodeAndComputeResults voteCastMessage)
+	boolean storesCastCode(String tenantId, String electionEventId, String votingCardId, ShortVoteCastReturnCodeAndComputeResults voteCastMessage)
 			throws ResourceNotFoundException;
 
 	/**
@@ -50,7 +50,8 @@ public interface VoteCastCodeRepository {
 	 * @return The vote cast codes generated.
 	 * @throws ResourceNotFoundException if the cast codes can not be recovered.
 	 */
-	CastCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId) throws ResourceNotFoundException;
+	ShortVoteCastReturnCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId)
+			throws ResourceNotFoundException;
 
 	boolean voteCastCodeExists(String tenantId, String electionEventId, String votingCardId) throws VoteCastCodeRepositoryException;
 }

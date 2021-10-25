@@ -17,8 +17,8 @@ import org.mockito.junit.MockitoJUnitRunner;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.authentication.AuthenticationToken;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.confirmation.VoteCastResult;
@@ -50,8 +50,8 @@ public class VoteCastCodeServiceTest {
 
 	@Test
 	public void testGenerateVoteCastResultSuccess() throws ResourceNotFoundException, IOException {
-		CastCodeAndComputeResults vcMsg = new CastCodeAndComputeResults();
-		vcMsg.setVoteCastCode(VOTE_CAST_CODE);
+		ShortVoteCastReturnCodeAndComputeResults vcMsg = new ShortVoteCastReturnCodeAndComputeResults();
+		vcMsg.setShortVoteCastReturnCode(VOTE_CAST_CODE);
 
 		VoteAndComputeResults voteAndResults = new VoteAndComputeResults();
 		Vote vote = new Vote();
@@ -68,8 +68,8 @@ public class VoteCastCodeServiceTest {
 
 	@Test
 	public void testGenerateVoteCastNotFoundException() throws ResourceNotFoundException, IOException {
-		CastCodeAndComputeResults vcMsg = new CastCodeAndComputeResults();
-		vcMsg.setVoteCastCode(VOTE_CAST_CODE);
+		ShortVoteCastReturnCodeAndComputeResults vcMsg = new ShortVoteCastReturnCodeAndComputeResults();
+		vcMsg.setShortVoteCastReturnCode(VOTE_CAST_CODE);
 
 		VoteCastResult voteCast = sut.generateVoteCastResult(ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vcMsg);
 

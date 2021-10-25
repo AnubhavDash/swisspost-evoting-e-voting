@@ -17,8 +17,8 @@ import org.slf4j.LoggerFactory;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.AdminBoardCertificates;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -107,10 +107,10 @@ public class VoteServiceImpl implements VoteService {
 					voteAndComputeResults.setCredentialInfoCertificates(certificatesInformation.getCertificates());
 
 					// generate choice codes
-					ChoiceCodeAndComputeResults generatedChoiceCodes = choiceCodeRepository
+					ShortChoiceReturnCodeAndComputeResults generatedChoiceCodes = choiceCodeRepository
 							.generateChoiceCodes(tenantId, electionEventId, verificationCardId, voteAndComputeResults);
 
-					validationVoteResult.setChoiceCodes(generatedChoiceCodes.getChoiceCodes());
+					validationVoteResult.setChoiceCodes(generatedChoiceCodes.getShortChoiceReturnCodes());
 
 					voteAndComputeResults.setComputeResults(new ComputeResults());
 					voteAndComputeResults.getComputeResults().setComputationResults(generatedChoiceCodes.getComputationResults());

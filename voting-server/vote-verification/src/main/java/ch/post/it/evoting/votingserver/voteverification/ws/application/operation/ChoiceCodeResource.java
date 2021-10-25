@@ -25,7 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -119,8 +119,8 @@ public class ChoiceCodeResource {
 		// validate voter verification
 		ValidationUtils.validate(voteAndComputeResults.getVote());
 
-		ChoiceCodeAndComputeResults choiceCodes = choiceCodeService
-				.generateChoiceCodes(tenantId, electionEventId, verificationCardId, voteAndComputeResults);
+		ShortChoiceReturnCodeAndComputeResults choiceCodes = choiceCodeService
+				.generateShortChoiceReturnCodes(tenantId, electionEventId, verificationCardId, voteAndComputeResults);
 
 		return Response.ok(choiceCodes).build();
 	}

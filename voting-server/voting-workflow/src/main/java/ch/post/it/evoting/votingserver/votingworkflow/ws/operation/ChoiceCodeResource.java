@@ -30,7 +30,7 @@ import ch.post.it.evoting.domain.election.payload.verify.ValidationException;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -175,10 +175,10 @@ public class ChoiceCodeResource {
 
 			// generate choice codes
 			try {
-				ChoiceCodeAndComputeResults generateChoiceCodes = choiceCodeRepository
+				ShortChoiceReturnCodeAndComputeResults generateChoiceCodes = choiceCodeRepository
 						.generateChoiceCodes(tenantId, electionEventId, authenticationToken.getVoterInformation().getVerificationCardId(),
 								voteAndComputeResults);
-				result.setChoiceCodes(generateChoiceCodes.getChoiceCodes());
+				result.setChoiceCodes(generateChoiceCodes.getShortChoiceReturnCodes());
 				result.setValid(true);
 
 			} catch (EJBException | ResourceNotFoundException e) {

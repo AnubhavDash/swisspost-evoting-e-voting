@@ -25,7 +25,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 
@@ -51,10 +51,10 @@ public class ChoiceCodesResourceTest extends VoteVerificationArquillianTest {
 		Response response = webTarget.path(url).request(MediaType.APPLICATION_JSON_TYPE)
 				.post(Entity.entity(voteAndComputeResults, MediaType.APPLICATION_JSON_TYPE));
 
-		ChoiceCodeAndComputeResults choiceCodeResult = response.readEntity(ChoiceCodeAndComputeResults.class);
+		ShortChoiceReturnCodeAndComputeResults choiceCodeResult = response.readEntity(ShortChoiceReturnCodeAndComputeResults.class);
 
 		Assert.assertThat(response.getStatus(), is(STATUS_OK));
-		Assert.assertThat(choiceCodeResult.getChoiceCodes(), is(CHOICE_CODE_VALUE));
+		Assert.assertThat(choiceCodeResult.getShortChoiceReturnCodes(), is(CHOICE_CODE_VALUE));
 	}
 
 	private VoteAndComputeResults prepareBodyEntity() {

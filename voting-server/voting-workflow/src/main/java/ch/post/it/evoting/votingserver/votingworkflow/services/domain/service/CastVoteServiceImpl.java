@@ -18,7 +18,7 @@ import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationExc
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.confirmation.ConfirmationInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
@@ -73,10 +73,10 @@ public class CastVoteServiceImpl implements CastVoteService {
 		return result;
 	}
 
-	private CastCodeAndComputeResults createVoteCastMessage(final String token, final VoterInformation voter,
+	private ShortVoteCastReturnCodeAndComputeResults createVoteCastMessage(final String token, final VoterInformation voter,
 			final ConfirmationInformation confirmation, final VotingCardState state)
 			throws WrongBallotCastingKeyException, NumberOfAttemptsExceededException {
-		CastCodeAndComputeResults message = generateVoteCastMessage(token, voter, confirmation, state);
+		ShortVoteCastReturnCodeAndComputeResults message = generateVoteCastMessage(token, voter, confirmation, state);
 		storeVoteCastMessage(state, message);
 		return message;
 	}
@@ -87,15 +87,15 @@ public class CastVoteServiceImpl implements CastVoteService {
 		validateVotingCardState(state);
 		validateConfirmation(token, confirmation, state);
 		incrementNumberOfAttempts(state);
-		CastCodeAndComputeResults message = createVoteCastMessage(token, voter, confirmation, state);
+		ShortVoteCastReturnCodeAndComputeResults message = createVoteCastMessage(token, voter, confirmation, state);
 		setVotingCardState(state, VotingCardStates.CAST);
 		return generateVoteCastResult(voter, state, message);
 	}
 
-	private CastCodeAndComputeResults generateVoteCastMessage(String authenticationToken, final VoterInformation voter,
+	private ShortVoteCastReturnCodeAndComputeResults generateVoteCastMessage(String authenticationToken, final VoterInformation voter,
 			final ConfirmationInformation confirmation, final VotingCardState state)
 			throws WrongBallotCastingKeyException, NumberOfAttemptsExceededException {
-		CastCodeAndComputeResults message = null;
+		ShortVoteCastReturnCodeAndComputeResults message = null;
 		try {
 			AuthenticationToken authenticationTokenObject = DomainObjectMapper.getNewInstance()
 					.readValue(authenticationToken, AuthenticationToken.class);
@@ -109,7 +109,7 @@ public class CastVoteServiceImpl implements CastVoteService {
 	}
 
 	private VoteCastResult generateVoteCastResult(final VoterInformation voter, final VotingCardState state,
-			final CastCodeAndComputeResults message) {
+			final ShortVoteCastReturnCodeAndComputeResults message) {
 		VoteCastResult result;
 		try {
 			result = codeService.generateVoteCastResult(state.getElectionEventId(), state.getVotingCardId(), voter.getVerificationCardId(), message);
@@ -191,7 +191,7 @@ public class CastVoteServiceImpl implements CastVoteService {
 		state.setState(value);
 	}
 
-	private void storeVoteCastMessage(final VotingCardState state, final CastCodeAndComputeResults message) {
+	private void storeVoteCastMessage(final VotingCardState state, final ShortVoteCastReturnCodeAndComputeResults message) {
 		String electionEventId = state.getElectionEventId();
 		String votingCardId = state.getVotingCardId();
 		boolean stored;

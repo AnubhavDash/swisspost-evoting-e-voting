@@ -21,7 +21,7 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.AdminBoardCertificates;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.CredentialInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -71,8 +71,8 @@ public class VoteServiceTest {
 		VotingCardState votingCardState = new VotingCardState();
 		votingCardState.setState(VotingCardStates.NOT_SENT);
 
-		ChoiceCodeAndComputeResults choiceCode = new ChoiceCodeAndComputeResults();
-		choiceCode.setChoiceCodes(CHOICE_CODES);
+		ShortChoiceReturnCodeAndComputeResults choiceCode = new ShortChoiceReturnCodeAndComputeResults();
+		choiceCode.setShortChoiceReturnCodes(CHOICE_CODES);
 		choiceCode.setComputationResults(CHOICE_CODES_COMPUTATION_RESULTS);
 		choiceCode.setDecryptionResults(CHOICE_CODES_DECRYPTION_RESULTS);
 
@@ -132,8 +132,8 @@ public class VoteServiceTest {
 
 		CredentialInformation credentialInformation = mock(CredentialInformation.class);
 
-		ChoiceCodeAndComputeResults choiceCode = new ChoiceCodeAndComputeResults();
-		choiceCode.setChoiceCodes(CHOICE_CODES);
+		ShortChoiceReturnCodeAndComputeResults choiceCode = new ShortChoiceReturnCodeAndComputeResults();
+		choiceCode.setShortChoiceReturnCodes(CHOICE_CODES);
 		choiceCode.setComputationResults(CHOICE_CODES_COMPUTATION_RESULTS);
 		choiceCode.setDecryptionResults(CHOICE_CODES_DECRYPTION_RESULTS);
 
@@ -164,8 +164,8 @@ public class VoteServiceTest {
 
 		Vote vote = mock(Vote.class);
 
-		ChoiceCodeAndComputeResults choiceCode = new ChoiceCodeAndComputeResults();
-		choiceCode.setChoiceCodes(CHOICE_CODES);
+		ShortChoiceReturnCodeAndComputeResults choiceCode = new ShortChoiceReturnCodeAndComputeResults();
+		choiceCode.setShortChoiceReturnCodes(CHOICE_CODES);
 
 		ValidationVoteResult successValidationVoteResult = new ValidationVoteResult();
 		successValidationVoteResult.setValid(false);

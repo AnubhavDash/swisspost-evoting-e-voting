@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -45,7 +45,7 @@ public class VoteCastCodeServiceImpl implements VoteCastCodeService {
 
 	@Override
 	@TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-	public void save(String tenantId, String electionEventId, String votingCardId, CastCodeAndComputeResults voteCastCode)
+	public void save(String tenantId, String electionEventId, String votingCardId, ShortVoteCastReturnCodeAndComputeResults voteCastCode)
 			throws ApplicationException, IOException {
 
 		try {
@@ -57,7 +57,7 @@ public class VoteCastCodeServiceImpl implements VoteCastCodeService {
 
 		try {
 			VoteCastCode voteCastCodeEntity = new VoteCastCode();
-			voteCastCodeEntity.setVoteCastCode(voteCastCode.getVoteCastCode());
+			voteCastCodeEntity.setVoteCastCode(voteCastCode.getShortVoteCastReturnCode());
 			voteCastCodeEntity.setComputationResults(ZipUtils.zipText(voteCastCode.getComputationResults()));
 
 			voteCastCodeRepository.save(tenantId, electionEventId, votingCardId, voteCastCodeEntity);

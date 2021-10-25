@@ -9,7 +9,7 @@ import javax.inject.Inject;
 
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.VoteCastCodeRepositoryException;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.confirmation.VoteCastCodeRepository;
@@ -25,20 +25,23 @@ public class VoteCastCodeRepositoryDecorator implements VoteCastCodeRepository {
 	private VoteCastCodeRepository voteCastCodeRepository;
 
 	@Override
-	public CastCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId, String votingCardId,
+	public ShortVoteCastReturnCodeAndComputeResults generateCastCode(String tenantId, String electionEventId, String verificationCardId,
+			String votingCardId,
 			String authenticationTokenSignature, ConfirmationMessage confirmationMessage) throws CryptographicOperationException {
 		return voteCastCodeRepository
 				.generateCastCode(tenantId, electionEventId, verificationCardId, votingCardId, authenticationTokenSignature, confirmationMessage);
 	}
 
 	@Override
-	public boolean storesCastCode(String tenantId, String electionEventId, String votingCardId, CastCodeAndComputeResults voteCastMessage)
+	public boolean storesCastCode(String tenantId, String electionEventId, String votingCardId,
+			ShortVoteCastReturnCodeAndComputeResults voteCastMessage)
 			throws ResourceNotFoundException {
 		return voteCastCodeRepository.storesCastCode(tenantId, electionEventId, votingCardId, voteCastMessage);
 	}
 
 	@Override
-	public CastCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId) throws ResourceNotFoundException {
+	public ShortVoteCastReturnCodeAndComputeResults getCastCode(String tenantId, String electionEventId, String votingCardId)
+			throws ResourceNotFoundException {
 		return voteCastCodeRepository.getCastCode(tenantId, electionEventId, votingCardId);
 	}
 

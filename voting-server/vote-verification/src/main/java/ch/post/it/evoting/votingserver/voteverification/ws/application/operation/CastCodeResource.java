@@ -25,7 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.SemanticErrorException;
@@ -125,7 +125,7 @@ public class CastCodeResource {
 		// validate voter verification
 		ValidationUtils.validate(traceableConfirmationMessage);
 
-		CastCodeAndComputeResults castCodeMessage;
+		ShortVoteCastReturnCodeAndComputeResults castCodeMessage;
 		castCodeMessage = castCodeService.retrieveCastCode(tenantId, electionEventId, verificationCardId, traceableConfirmationMessage);
 
 		return Response.ok().entity(castCodeMessage).build();

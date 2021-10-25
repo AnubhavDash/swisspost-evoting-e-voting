@@ -7,7 +7,7 @@ import java.io.IOException;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 
@@ -29,7 +29,7 @@ public interface ChoiceCodesService {
 	 * @throws ResourceNotFoundException
 	 * @throws CryptographicOperationException
 	 */
-	ChoiceCodeAndComputeResults generateChoiceCodes(String tenantId, String electionEventId, String verificationCardId,
+	ShortChoiceReturnCodeAndComputeResults generateShortChoiceReturnCodes(String tenantId, String electionEventId, String verificationCardId,
 			VoteAndComputeResults voteAndComputeResults)
 			throws ResourceNotFoundException, GeneralCryptoLibException, IOException, CryptographicOperationException;
 

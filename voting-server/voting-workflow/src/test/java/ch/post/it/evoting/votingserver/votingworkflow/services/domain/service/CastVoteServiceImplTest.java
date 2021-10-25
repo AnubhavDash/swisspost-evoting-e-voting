@@ -30,7 +30,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.ConfirmationMessage;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
-import ch.post.it.evoting.domain.returncodes.CastCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.confirmation.ConfirmationInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
@@ -57,7 +57,7 @@ public class CastVoteServiceImplTest {
 	private ConfirmationInformation confirmation;
 	private VotingCardState state;
 	private ConfirmationInformationResult confirmationResult;
-	private CastCodeAndComputeResults codeComputationResult;
+	private ShortVoteCastReturnCodeAndComputeResults codeComputationResult;
 	private VoteCastResult result;
 	@Mock
 	private VotingCardStateService stateService;
@@ -103,14 +103,14 @@ public class CastVoteServiceImplTest {
 		confirmationResult.setValid(true);
 		confirmationResult.setVotingCardId(voter.getVotingCardId());
 
-		codeComputationResult = new CastCodeAndComputeResults();
-		codeComputationResult.setVoteCastCode("voteCastCode");
+		codeComputationResult = new ShortVoteCastReturnCodeAndComputeResults();
+		codeComputationResult.setShortVoteCastReturnCode("voteCastCode");
 
 		result = new VoteCastResult();
 		result.setElectionEventId(state.getElectionEventId());
 		result.setValid(true);
 		result.setVerificationCardId(voter.getVerificationCardId());
-		result.setVoteCastMessage(new VoteCastMessage(codeComputationResult.getVoteCastCode()));
+		result.setVoteCastMessage(new VoteCastMessage(codeComputationResult.getShortVoteCastReturnCode()));
 		result.setVotingCardId(state.getVotingCardId());
 
 		when(stateService.getVotingCardState(voter.getTenantId(), voter.getElectionEventId(), voter.getVotingCardId())).thenReturn(state);

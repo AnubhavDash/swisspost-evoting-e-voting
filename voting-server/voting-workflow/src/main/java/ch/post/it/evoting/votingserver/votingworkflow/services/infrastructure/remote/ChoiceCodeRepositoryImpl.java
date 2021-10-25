@@ -6,7 +6,7 @@ package ch.post.it.evoting.votingserver.votingworkflow.services.infrastructure.r
 import javax.ejb.Stateless;
 import javax.inject.Inject;
 
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeAndComputeResults;
+import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
@@ -51,7 +51,7 @@ public class ChoiceCodeRepositoryImpl implements ChoiceCodeRepository {
 	 * @throws ResourceNotFoundException if the choice codes can not be generated.
 	 */
 	@Override
-	public ChoiceCodeAndComputeResults generateChoiceCodes(String tenantId, String electionEventId, String verificationCardId,
+	public ShortChoiceReturnCodeAndComputeResults generateChoiceCodes(String tenantId, String electionEventId, String verificationCardId,
 			VoteAndComputeResults vote) throws ResourceNotFoundException {
 		return RetrofitConsumer.processResponse(
 				verificationClient.generateChoiceCodes(trackId.getTrackId(), CHOICE_CODE_PATH, tenantId, electionEventId, verificationCardId, vote));

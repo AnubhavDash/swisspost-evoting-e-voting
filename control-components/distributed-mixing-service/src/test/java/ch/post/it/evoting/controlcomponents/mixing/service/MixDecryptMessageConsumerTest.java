@@ -180,7 +180,7 @@ class MixDecryptMessageConsumerTest {
 	}
 
 	@Test
-	void onMessageWithPayloadContainingNullObjects() throws IOException, KeyManagementException, PayloadSignatureException, NoSuchAlgorithmException {
+	void onMessageWithPayloadContainingNullObjects() throws IOException, KeyManagementException, PayloadSignatureException {
 		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(elGamalGenerator.genRandomCiphertextVector(2, 1));
 		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(gqGroup, otherEncryptedVotes, null, null);
 		final byte[] payloadHash = HashService.getInstance()
