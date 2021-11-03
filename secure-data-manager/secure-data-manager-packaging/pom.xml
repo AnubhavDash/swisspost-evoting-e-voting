@@ -89,16 +89,16 @@
 						</configuration>
 					</execution>
 					<execution>
-						<id>download-adopt-open-jdk-win64</id>
+						<id>download-openjdk-jre-win64</id>
 						<phase>initialize</phase>
 						<goals>
 							<goal>wget</goal>
 						</goals>
 						<configuration>
-							<url>${adopt-jre.win64.url}</url>
-							<outputDirectory>${project.build.directory}/install/AdoptOpenJDK-win64</outputDirectory>
+							<url>${openjdk-jre.win64.url}</url>
+							<outputDirectory>${project.build.directory}/install/OpenJDK-win64</outputDirectory>
 							<unpack>true</unpack>
-							<sha256>${adopt-jre.win64.sha256}</sha256>
+							<sha256>${openjdk-jre.win64.sha256}</sha256>
 						</configuration>
 					</execution>
 				</executions>

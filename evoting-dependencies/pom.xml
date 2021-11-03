@@ -24,6 +24,7 @@
 				</property>
 			</activation>
 			<properties>
+
 				<!-- nwjs -->
 				<nwjs.win64.name>nwjs-sdk-v0.51.2-win-x64</nwjs.win64.name>
 				<nwjs.win64.sha256>9875397da371e0f9cb68d9d71fdb53cc6937ef064d97d845fdd1ffa47d76bb73</nwjs.win64.sha256>
@@ -38,14 +39,13 @@
 					4daf793105f28e80f8565f9596bd911afb93ae03e2936e7eb094f6e9020b8bfb6385d32ebe0c7025a40692ca73fb23bccd75a19410df6cc9e9b8f214efb8116c
 				</apache-tomcat.win64.sha512>
 
-				<!-- com.oracle.java.jre AdoptOpenJDK -->
-				<adopt-jre.version>jdk8u282-b08-jre</adopt-jre.version>
-				<adopt-jre.win64.url>
-					https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jre_x64_windows_hotspot_8u282b08.zip
-				</adopt-jre.win64.url>
-				<adopt-jre.win64.sha256>
-					58f2bbf0e5abc6dee7ee65431fd2fc95cdb2c3d10126045c5882f739dda79c3b
-				</adopt-jre.win64.sha256>
+				<!-- OpenJDK -->
+				<openjdk-jre.version>jdk8u302-b08-jre</openjdk-jre.version>
+				<openjdk-jre.win64.url>
+					https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u302-b08/OpenJDK8U-jre_x64_windows_hotspot_8u302b08.zip
+				</openjdk-jre.win64.url>
+				<openjdk-jre.win64.sha256>4a9943a2c2e929728e3c31a213c80d36b186b085b401a8c6313101bd7a28c046</openjdk-jre.win64.sha256>
+
 			</properties>
 		</profile>
 	</profiles>

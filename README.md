@@ -106,7 +106,7 @@ highlights limitations regarding quantum-resistance, attacks against vote privac
 
 We tested the build with the following operating systems and configurations:
 
-* Windows (Microsoft Windows 10 Enterprise, 10.0.18363, Java 1.8.0_302 (AdoptOpenJDK), Apache Maven 3.8.2)
+* Windows (Microsoft Windows 10 Enterprise, 10.0.18363, Java 1.8.0_302 (Temurin OpenJDK), Apache Maven 3.8.2)
 * macOS (Mojave 10.14.6, Java 1.8.0_252 (AdoptOpenJDK), Apache Maven 3.6.3)
 * Linux (debian 4.19.0-17-amd64, OpenJDK Runtime Environment 1.8.0_282-b08, Apache Maven 3.6.0)
 
@@ -140,7 +140,7 @@ under Linux fails with version 292.
 
 | Name     | Version    | Source    | Install Location (if installed under C:\work\jrepo-local\tools)    |
 | --------|---------|---------|---------|
-| **Java**  | Adopt OpenJDK 1.8.0_302b08    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_302b08 |
+| **Java**  | Temurin OpenJDK 1.8.0_302b08    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_302b08 |
 | **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default |
 | **Node** | 14.17.0  | [https://nodejs.org/dist/v14.17.0/](https://nodejs.org/dist/v14.17.0/) | C:\work\jrepo-local\tools\node\node-v14.17.0-x64 |
 | **Maven** | 3.8.2  | [https://downloads.apache.org/maven/maven-3/3.8.2/binaries/](https://downloads.apache.org/maven/maven-3/3.8.2/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.2 |
