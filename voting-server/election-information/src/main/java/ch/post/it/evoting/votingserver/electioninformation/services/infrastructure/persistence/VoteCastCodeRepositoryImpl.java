@@ -9,10 +9,10 @@ import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 
 import org.hibernate.LockMode;
-import org.hibernate.Query;
 import org.hibernate.ScrollMode;
 import org.hibernate.ScrollableResults;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
@@ -97,10 +97,10 @@ public class VoteCastCodeRepositoryImpl extends BaseRepositoryImpl<VoteCastCode,
 	public void findAndWriteCastVotingCards(String tenantId, String electionEventId, VotingCardWriter writer) {
 
 		final Session session = entityManager.unwrap(Session.class);
-		final Query query = session.createQuery("SELECT vcc.votingCardId FROM VoteCastCode vcc " + "WHERE vcc.tenantId = ? "
-				+ "AND vcc.electionEventId = ? ORDER BY vcc.votingCardId");
-		query.setParameter(0, tenantId);
-		query.setParameter(1, electionEventId);
+		final Query query = session.createQuery("SELECT vcc.votingCardId FROM VoteCastCode vcc " + "WHERE vcc.tenantId = ?1 "
+				+ "AND vcc.electionEventId = ?2 ORDER BY vcc.votingCardId");
+		query.setParameter(1, tenantId);
+		query.setParameter(2, electionEventId);
 		query.setFetchSize(1000);
 		query.setReadOnly(true);
 		query.setLockMode("vcc", LockMode.NONE);

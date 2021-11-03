@@ -12,10 +12,10 @@ import javax.persistence.PersistenceException;
 import javax.persistence.PessimisticLockException;
 
 import org.hibernate.LockMode;
-import org.hibernate.Query;
 import org.hibernate.ScrollMode;
 import org.hibernate.ScrollableResults;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -81,10 +81,10 @@ public class VotingCardStateRepositoryImpl extends BaseRepositoryImpl<VotingCard
 
 		final Session session = entityManager.unwrap(Session.class);
 
-		final Query query = session.createQuery("SELECT v FROM VotingCardState v " + "WHERE v.tenantId = ? " + "AND v.electionEventId = ? "
+		final  Query  query = session.createQuery("SELECT v FROM VotingCardState v " + "WHERE v.tenantId = ?1 " + "AND v.electionEventId = ?2 "
 				+ "AND v.state IN ('BLOCKED','CAST','CHOICE_CODES_FAILED','WRONG_BALLOT_CASTING_KEY') " + "ORDER BY v.state, v.votingCardId");
-		query.setParameter(0, tenantId);
-		query.setParameter(1, electionEventId);
+		query.setParameter(1, tenantId);
+		query.setParameter(2, electionEventId);
 		query.setFetchSize(1000);
 		query.setReadOnly(true);
 		query.setLockMode("v", LockMode.NONE);

@@ -17,11 +17,11 @@ import javax.persistence.TypedQuery;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.HibernateException;
 import org.hibernate.LockMode;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.ScrollMode;
 import org.hibernate.ScrollableResults;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -209,9 +209,9 @@ public class BallotBoxRepositoryImpl extends BaseRepositoryImpl<BallotBox, Integ
 	@Override
 	public void findAndWriteUsedVotingCards(final String tenantId, final String electionEventId, final VotingCardWriter writer) {
 		final Session session = entityManager.unwrap(Session.class);
-		final Query query = session.createQuery("SELECT bb.votingCardId FROM BallotBox bb WHERE bb.tenantId = ? AND bb.electionEventId = ?");
-		query.setParameter(0, tenantId);
-		query.setParameter(1, electionEventId);
+		final Query query = session.createQuery("SELECT bb.votingCardId FROM BallotBox bb WHERE bb.tenantId = ?1 AND bb.electionEventId = ?2");
+		query.setParameter(1, tenantId);
+		query.setParameter(2, electionEventId);
 		query.setFetchSize(FETCH_SIZE);
 		query.setReadOnly(true);
 		query.setLockMode("bb", LockMode.NONE);
