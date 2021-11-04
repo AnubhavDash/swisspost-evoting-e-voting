@@ -5,7 +5,6 @@ package ch.post.it.evoting.votingserver.voteverification.ws.application.operatio
 
 import java.io.IOException;
 import java.net.URI;
-import java.security.DomainCombiner;
 
 import javax.ejb.EJB;
 import javax.ejb.Stateless;

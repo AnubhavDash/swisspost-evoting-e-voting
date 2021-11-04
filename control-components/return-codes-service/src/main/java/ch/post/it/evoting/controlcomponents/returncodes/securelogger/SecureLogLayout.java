@@ -3,7 +3,6 @@
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger;
 
-import java.io.FileNotFoundException;
 import java.io.UncheckedIOException;
 import java.nio.charset.Charset;
 import java.util.SortedMap;

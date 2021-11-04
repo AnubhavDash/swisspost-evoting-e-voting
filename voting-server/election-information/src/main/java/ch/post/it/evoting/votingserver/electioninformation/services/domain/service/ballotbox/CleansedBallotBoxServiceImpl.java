@@ -6,13 +6,9 @@ package ch.post.it.evoting.votingserver.electioninformation.services.domain.serv
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
-import java.security.InvalidKeyException;
 import java.security.PrivateKey;
-import java.security.Signature;
-import java.security.SignatureException;
 import java.security.cert.X509Certificate;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -26,7 +22,6 @@ import javax.ejb.TransactionAttributeType;
 import javax.inject.Inject;
 import javax.json.JsonObject;
 
-import org.apache.commons.io.output.CloseShieldOutputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,7 +29,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
@@ -54,11 +48,9 @@ import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFound
 import ch.post.it.evoting.votingserver.commons.crypto.PrivateKeyForObjectRepository;
 import ch.post.it.evoting.votingserver.commons.signature.SignatureFactory;
 import ch.post.it.evoting.votingserver.commons.util.JsonUtils;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.common.csv.CleansedExportedBallotBoxItemWriter;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformationRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBox;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBoxRepository;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedExportedBallotBoxItem;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKeyRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.tenant.EiTenantSystemKeys;
@@ -70,9 +62,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(CleansedBallotBoxServiceImpl.class);
 
-	private static final int PAGE_SIZE = 500;
-	private static final String KEYSTORE_ALIAS = "privatekey";
-	private static final byte[] LINE_SEPARATOR = "\n".getBytes(StandardCharsets.UTF_8);
 	private static final String TENANT_ID = "100";
 	private static final String ENCRYPTION_PARAMETERS_JSON_FIELD = "encryptionParameters";
 	private static final String ELECTORAL_AUTHORITY_ID_JSON_FIELD = "electoralAuthorityId";

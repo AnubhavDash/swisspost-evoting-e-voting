@@ -7,12 +7,6 @@ import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
-
-import java.math.BigInteger;
-import java.util.List;
-
-import ch.post.it.evoting.cryptolib.proofs.proof.Proof;
 
 /**
  * Encapsulates an exponentiation proof for the exponentiation of the hashed and squared partial choice return codes with the voter choice return code
