@@ -33,7 +33,7 @@
 	<properties>
 		<com.github.cukespace.version>1.6.7</com.github.cukespace.version>
 		<easymock.version>4.3</easymock.version>
-		<hibernate.version>5.5.6.Final</hibernate.version>
+		<hibernate.version>5.5.8.Final</hibernate.version>
 		<hsqldb.version>2.3.6</hsqldb.version>
 		<info.cukes.version>1.2.5</info.cukes.version>
 		<javac.version>1.8</javac.version>

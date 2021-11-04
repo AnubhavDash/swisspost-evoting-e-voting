@@ -31,12 +31,12 @@
 				<nwjs.win64.url>https://dl.nwjs.io/v0.51.2/nwjs-sdk-v0.51.2-win-x64.zip</nwjs.win64.url>
 
 				<!-- org.apache.tomcat -->
-				<apache-tomcat.version>8.5.69</apache-tomcat.version>
+				<apache-tomcat.version>8.5.72</apache-tomcat.version>
 				<apache-tomcat.win64.url>
-					https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.69/bin/apache-tomcat-8.5.69-windows-x64.zip
+					https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.72/bin/apache-tomcat-8.5.72-windows-x64.zip
 				</apache-tomcat.win64.url>
 				<apache-tomcat.win64.sha512>
-					4daf793105f28e80f8565f9596bd911afb93ae03e2936e7eb094f6e9020b8bfb6385d32ebe0c7025a40692ca73fb23bccd75a19410df6cc9e9b8f214efb8116c
+					05a732b0787bd1a63fa718ec2f137f1899f1a1630ca65aa2cd4e1afdf0133cc4d3403070888ea6d0172e4f7d61ac132be109f22f78686b0df01d7ffa50e2a984
 				</apache-tomcat.win64.sha512>
 
 				<!-- OpenJDK -->
@@ -86,6 +86,7 @@
 		<commons-pool2.version>2.10.0</commons-pool2.version>
 		<download-maven-plugin.version>1.6.7</download-maven-plugin.version>
 		<exec-maven-plugin.version>3.0.0</exec-maven-plugin.version>
+		<gson.version>2.8.9</gson.version>
 		<guava.version>31.0.1-jre</guava.version>
 		<h2.version>1.4.200</h2.version>
 		<hamcrest.version>2.2</hamcrest.version>
@@ -102,7 +103,7 @@
 		<jersey.version>2.34</jersey.version>
 		<jjwt.version>0.9.1</jjwt.version>
 		<jmockit.version>1.49</jmockit.version>
-		<jsoup.version>1.14.1</jsoup.version>
+		<jsoup.version>1.14.3</jsoup.version>
 		<junit.version>4.13.2</junit.version>
 		<junit-jupiter.version>5.8.1</junit-jupiter.version>
 		<log4j.version>2.14.1</log4j.version>
@@ -268,6 +269,11 @@
 				<groupId>com.google.guava</groupId>
 				<artifactId>guava</artifactId>
 				<version>${guava.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.google.code.gson</groupId>
+				<artifactId>gson</artifactId>
+				<version>${gson.version}</version>
 			</dependency>
 
 			<!-- com.fasterxml.jackson -->
