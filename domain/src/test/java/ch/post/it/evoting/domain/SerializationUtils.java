@@ -38,7 +38,13 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
+import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationOutput;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationRequestPayload;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationResponsePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
@@ -57,12 +63,6 @@ import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
 import ch.post.it.evoting.cryptoprimitives.mixnet.ZeroArgument;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.DecryptionProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import ch.post.it.evoting.domain.election.Ballot;
-import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationInput;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationOutput;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationRequestPayload;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationResponsePayload;
 
 public class SerializationUtils extends MapperSetUp {
 

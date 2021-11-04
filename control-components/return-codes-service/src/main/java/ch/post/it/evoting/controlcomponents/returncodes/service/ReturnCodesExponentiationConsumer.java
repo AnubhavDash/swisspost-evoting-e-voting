@@ -41,6 +41,7 @@ import ch.post.it.evoting.controlcomponents.returncodes.domain.exception.Compute
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -48,7 +49,6 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
-import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.SafeStreamDeserializationException;

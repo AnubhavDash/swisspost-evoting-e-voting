@@ -23,9 +23,9 @@ import org.mockito.Mockito;
 
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.domain.SerializationTestData;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetFinalPayload;
-import ch.post.it.evoting.cryptoprimitives.domain.mixnet.SerializationUtils;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
@@ -52,17 +52,17 @@ class MixnetFinalPayloadFileRepositoryTest {
 	@BeforeAll
 	static void setUpAll() {
 		// Create ciphertexts list.
-		final GqGroup gqGroup = SerializationUtils.getGqGroup();
+		final GqGroup gqGroup = SerializationTestData.getGqGroup();
 		final int nbrMessage = 4;
 
-		final VerifiableShuffle verifiableShuffle = SerializationUtils.getVerifiableShuffle(nbrMessage);
-		final ElGamalMultiRecipientPublicKey previousRemainingPublicKey = SerializationUtils.getPublicKey();
-		final VerifiablePlaintextDecryption verifiablePlaintextDecryption = SerializationUtils.getVerifiablePlaintextDecryption(nbrMessage);
+		final VerifiableShuffle verifiableShuffle = SerializationTestData.getVerifiableShuffle(nbrMessage);
+		final ElGamalMultiRecipientPublicKey previousRemainingPublicKey = SerializationTestData.getPublicKey();
+		final VerifiablePlaintextDecryption verifiablePlaintextDecryption = SerializationTestData.getVerifiablePlaintextDecryption(nbrMessage);
 
 		// Generate random bytes for signature content and create payload signature.
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
-		final X509Certificate certificate = SerializationUtils.generateTestCertificate();
+		final X509Certificate certificate = SerializationTestData.generateTestCertificate();
 		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
 
 		expectedMixnetPayload = new MixnetFinalPayload(gqGroup, verifiableShuffle, verifiablePlaintextDecryption, previousRemainingPublicKey,

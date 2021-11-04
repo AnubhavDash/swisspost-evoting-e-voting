@@ -20,10 +20,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.Mockito;
 
+import ch.post.it.evoting.cryptoprimitives.domain.SerializationTestData;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
-import ch.post.it.evoting.cryptoprimitives.domain.mixnet.SerializationUtils;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -48,19 +47,18 @@ class MixnetInitialPayloadFileRepositoryTest {
 	@BeforeAll
 	static void setUpAll() {
 		// Create ciphertexts list.
-		final GqGroup gqGroup = SerializationUtils.getGqGroup();
+		final GqGroup gqGroup = SerializationTestData.getGqGroup();
 		final int nbrMessage = 4;
 
-		final List<ElGamalMultiRecipientCiphertext> ciphertexts = SerializationUtils.getCiphertexts(nbrMessage);
-		final ElGamalMultiRecipientPublicKey electionPublicKey = SerializationUtils.getPublicKey();
+		final List<ElGamalMultiRecipientCiphertext> ciphertexts = SerializationTestData.getCiphertexts(nbrMessage);
+		final ElGamalMultiRecipientPublicKey electionPublicKey = SerializationTestData.getPublicKey();
 
 		// Generate random bytes for signature content and create payload signature.
 		final byte[] randomBytes = new byte[10];
 		new SecureRandom().nextBytes(randomBytes);
-		final X509Certificate certificate = SerializationUtils.generateTestCertificate();
-		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(randomBytes, new X509Certificate[] { certificate });
+		final X509Certificate certificate = SerializationTestData.generateTestCertificate();
 
-		mixnetInitialPayload = new MixnetInitialPayload(gqGroup, ciphertexts, electionPublicKey, signature);
+		mixnetInitialPayload = new MixnetInitialPayload(gqGroup, ciphertexts, electionPublicKey);
 
 		payloadResolver = Mockito.mock(PathResolver.class);
 		mixnetInitialPayloadFileRepository = new MixnetInitialPayloadFileRepository(FILE_NAME, DomainObjectMapper.getNewInstance(),

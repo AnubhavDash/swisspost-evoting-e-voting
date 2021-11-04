@@ -32,9 +32,9 @@ import org.slf4j.Logger;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationRequestPayload;
 import ch.post.it.evoting.domain.returncodes.ChoiceCodesVerificationDecryptResPayload;
 import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationRequestPayload;
 import ch.post.it.evoting.domain.returncodes.ReturnCodesInput;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;

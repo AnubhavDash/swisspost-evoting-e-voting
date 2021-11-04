@@ -19,6 +19,9 @@ import org.springframework.stereotype.Service;
 import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ChoiceCodeGenerationDTO;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationOutput;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationResponsePayload;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -26,9 +29,6 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.election.model.messaging.InvalidSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
-import ch.post.it.evoting.domain.returncodes.ChoiceCodeGenerationDTO;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationOutput;
-import ch.post.it.evoting.domain.returncodes.ReturnCodeGenerationResponsePayload;
 import ch.post.it.evoting.sdm.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.sdm.commons.domain.VcIdCombinedReturnCodesGenerationValues;
 

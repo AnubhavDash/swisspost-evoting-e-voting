@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.CorrelatedSupport;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 
 @JsonDeserialize(using = LongReturnCodesShareDeserializer.class)

@@ -20,7 +20,7 @@ import org.slf4j.LoggerFactory;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.domain.election.CombinedCorrectnessInformation;
+import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.election.validation.ValidationError;
 import ch.post.it.evoting.domain.election.validation.ValidationErrorType;
@@ -125,8 +125,8 @@ public class VoteCorrectnessRule implements AbstractRule<Vote> {
 				.map(value -> ((JsonString) value).getString()).collect(Collectors.toList());
 	}
 
-	public ch.post.it.evoting.domain.election.Ballot getBallot(final String ballotAsJson) throws JsonProcessingException {
-		return OBJECT_MAPPER.readValue(ballotAsJson, ch.post.it.evoting.domain.election.Ballot.class);
+	public ch.post.it.evoting.cryptoprimitives.domain.election.Ballot getBallot(final String ballotAsJson) throws JsonProcessingException {
+		return OBJECT_MAPPER.readValue(ballotAsJson, ch.post.it.evoting.cryptoprimitives.domain.election.Ballot.class);
 	}
 
 	@Override

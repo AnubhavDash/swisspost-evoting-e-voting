@@ -34,15 +34,17 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.generators.MixnetShufflePayloadGenerator;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
-import ch.post.it.evoting.domain.election.Ballot;
+import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.sdm.application.exception.CheckedIllegalStateException;
 import ch.post.it.evoting.sdm.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.sdm.application.service.writers.VotePrimeFactorsFileRepository;
@@ -143,7 +145,7 @@ class MixOfflineFacadeTest {
 	}
 
 	@Test
-	void mixDecryptMixesFactorizesAndPersists() throws ResourceNotFoundException {
+	void mixDecryptMixesFactorizesAndPersists() throws ResourceNotFoundException, PayloadSignatureException {
 		when(ballotBoxService.getBallotId(ballotBoxId)).thenReturn(ballotId);
 		when(ballotBoxService.isDownloaded(ballotBoxId)).thenReturn(true);
 		when(ballotBoxService.hasDownloadedBallotBoxConfirmedVotes(electionEventId, ballotId, ballotBoxId)).thenReturn(true);
@@ -152,6 +154,8 @@ class MixOfflineFacadeTest {
 		when(mixDecryptService.mixDecryptOffline(any(), any(), any(), any(), any())).thenReturn(result);
 		when(ballotService.getBallot(electionEventId, ballotId)).thenReturn(ballot);
 		when(mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(any(), any(), any())).thenReturn(true);
+		CryptoPrimitivesPayloadSignature signature = mock(CryptoPrimitivesPayloadSignature.class);
+		when(signatureService.sign(any(), any(), any())).thenReturn(signature);
 
 		assertDoesNotThrow(() -> mixFacade.mixOffline(electionEventId, ballotBoxId, mixingKeys));
 
