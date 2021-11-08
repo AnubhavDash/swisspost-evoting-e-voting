@@ -14,8 +14,8 @@ for the Swiss Post Voting System containing the following documents:
 
 * [Detailed system specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System)
 * [Cryptographic proofs of verifiability and vote secrecy](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol)
-* [System architecture](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/SwissPost_Voting_System_architecture_document.pdf)
-* [Infrastructure whitepaper](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+* [System architecture](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System)
+* [Infrastructure whitepaper](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Operations)
 
 ## Changes since 2019
 
@@ -49,27 +49,56 @@ maintain. We plan to fix code smells continuously in future versions of the e-vo
 
 ### JFrog X-Ray Analysis
 
-When writing (August 2021), the published source code does not contain any directly dependent component with known vulnerabilities.
+At the time of writing (November 2021), the published source code does not contain any directly dependent component with known vulnerabilities.
+
+## Change Log Release 0.12
+
+Release 0.12 fixes the following known issues, contains changes related to the development of the verifier of the Swiss Post Voting System, or incorporates feedback
+from the Federal Chancellery's mandated experts. We want to thank the experts for their high-quality, constructive remarks:
+
+* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+The release contains the following changes:
+
+* Updated references and component names to align with the latest draft version of the Ordinance on Electronic Voting (OEV).
+* Aligned the control components' zero-knowledge proofs to the system specification using the crypto-primitives implementation. Previously, we indicated this point as a known issue.
+  Specifically, we improved the alignment of the algorithms:
+  * CreateLCCShare
+  * CreateLVCCShare
+  * ExtractCRC
+  * ExtractVCC
+* Implemented the generation of prime numbers for encoding voting options using the crypto-primitives GetSmallPrimeGroupMembers method (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Moved shared domain objects to the crypto-primitives-domain library.
+* Persisted the MixnetInitialPayload in the Secure Data Manager to allow its subsequent verification in the verifier.
+
+Moreover, release 0.12 contains the following bug fixes and improvements. These points do not impact the implementation of the cryptographic protocol.
+
+* Fixed a minor bug by using ordinal-style query parameters in Hibernate.
+* Fixed a bug affecting the high-availability environment by changing the database integration in the control components.
+* Removed the requirement to have an activated administration board in the SDM for downloading the ballot boxes.
+* Simplified the build by refactoring the voting server POM files.
+* Moved the findGroupGenerator method to the crypto-primitives library.
+* Updated outdated and vulnerable dependencies.
+* Various minor improvements.
 
 ## Known Issues
 
 The current version of the source code has the following known issues:
 
 * The source code is not fully aligned to the specification version 0.9.7:
-    * The GenVerDat and CreateLCCShare algorithms do not implement the partial Choice Return Codes allow list. This point refers
-      to [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7)
-    * The control components do not check the list of ballot boxes that they already partially decrypted. This refers
+  * The GenVerDat and CreateLCCShare algorithms do not implement the partial Choice Return Codes allow list. This point refers
+    to [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7)
+  * The control components do not check the list of ballot boxes that they already partially decrypted. This refers
       to [Gitlab issue #11](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11)
-    * The control component's zero-knowledge proofs and hash function slightly differ in the implementation from the specification. For instance, the
-      auxiliary string contains different information and the specification uses the *RecursiveHash* function while the implementation uses a
-      different one.
-    * The DecryptPCC_j algorithm is not implemented. Currently, the voting server decrypts the PCC and sends them to the control components.
-    * The control components do not receive the CCR_j Choice Return Codes Encryption public keys during the configuration phase. They only received
+  * The DecryptPCC_j algorithm is not implemented. Currently, the voting server decrypts the PCC and sends them to the control components.
+  * The control components do not receive the CCR_j Choice Return Codes Encryption public keys during the configuration phase. They only received
       the combined Choice Return Codes Encryption public key during voting (signed by the administration board key)
 * We plan for a typescript implementation of the crypto-primitives implementation (open-source) that follows the crypto-primitives specification and
   implements the voting client's zero-knowledge proofs. The typescript implementation is going to address the following points:
-    * The EncodeVotingOptions method is currently implemented outside the *CreateVote* algorithm
-    * The implementation's zero-knowledge proof currently do not include the complete statement of the specification and use a different hash function
+  * The EncodeVotingOptions method is currently implemented outside the *CreateVote* algorithm
+  * The implementation's zero-knowledge proof currently do not include the complete statement of the specification and use a different hash function
 * Write-ins are currently not supported
 * Some cryptographic primitives are implemented both in the crypto-primitives and the cryptolib (for instance the ElGamal encryption scheme). The
   implementations are functionally equivalent. We are continously replacing the cryptolib implementation with the more robust crypto-primitives one.
@@ -143,7 +172,7 @@ under Linux fails with version 292.
 | **Java**  | Temurin OpenJDK 1.8.0_302b08    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u302-b08) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_302b08 |
 | **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default |
 | **Node** | 14.17.0  | [https://nodejs.org/dist/v14.17.0/](https://nodejs.org/dist/v14.17.0/) | C:\work\jrepo-local\tools\node\node-v14.17.0-x64 |
-| **Maven** | 3.8.2  | [https://downloads.apache.org/maven/maven-3/3.8.2/binaries/](https://downloads.apache.org/maven/maven-3/3.8.2/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.2 |
+| **Maven** | 3.8.2  | [https://archive.apache.org/dist/maven/maven-3/3.8.2/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.2/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.2 |
 | **PhantomJS** | 2.1.1 | [https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip](https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip) | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
 
 #### Prepare Environment Variables
@@ -218,18 +247,24 @@ already installed. The Docker image is located in the `scripts` directory, in a 
 named [evoting-build.Dockerfile](./scripts/evoting-build-linux.Dockerfile). All the steps that will then remain are:
 
 * Build the Docker image
+
   ```sh
   docker build -f evoting-build-linux.Dockerfile -t evoting-build .
   ```
+
 * Run a container based on the previous image. Give at least 4Go of memory to the Docker daemon
+
   ```sh
   docker run -v <static-path-directory-to-exchange-data>:/home/baseuser/data -it -t evoting-build
   ```
+
 * Clone the project
+
   ```sh
   git clone https://gitlab.com/swisspost-evoting/e-voting/e-voting.git
   cd e-voting
   ```
+
 * [Install the third-party dependencies](#install-manual-third-party-dependencies) as described above
 * [Launch the full build](#full-build) as described below
 
@@ -237,12 +272,16 @@ named [evoting-build.Dockerfile](./scripts/evoting-build-linux.Dockerfile). All 
 
 ### Full Build
 
-Clone the crypto-primitives into the 'evoting' directory, build the crypto-primitives, then build the e-voting solution:
+1. Clone the crypto-primitives and crypto-primitives-domain
+2. Build the crypto-primitives and crypto-primitives-domain
+3. Build the e-voting solution:
 
 ```sh
  git clone https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives.git
  cd crypto-primitives && mvn clean install && cd ..
- mvn clean install
+ git clone https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain.git
+ cd crypto-primitives-domain && mvn clean install && cd ..
+ cd evoting && mvn clean install
 ```
 
 ### Partial Build
@@ -264,6 +303,8 @@ build reproducible (see [future work](#Future-Work)).
 
 See the repository [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) for instructions on how to simulate an election
 event.
+
+Certain operations run significantly faster using native optimizations. You can check the [crypto-primitives readme](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) for configuring native library support.
 
 In contrast to the productive infrastructure, the development environment omits specific security elements such
 as [HTTP security headers](https://owasp.org/www-project-secure-headers/), [DNSSEC](https://www.nic.ch/security/dnssec/)

@@ -57,6 +57,10 @@ For development purposes, you can launch the Secure Data Manager Frontend with t
 * _--expireEA_ {minutes} : Expiration in minutes of the electoral board
 * _--frontend-only_ : Avoid the automatic launch of the local backend service.
 
+## Run
+
+Certain operations run significantly faster using native optimizations. You can check the [crypto-primitives readme](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) for configuring native library support.
+
 ## Attribution
 
 - This product includes software developed by IAIK of Graz University of Technology
