@@ -9,7 +9,7 @@
 def BUILD_INFO = Artifactory.newBuildInfo()
 def PROJECT_NAME = 'evoting'
 def SCM_URL = "https://gitit.post.ch/scm/evotingecosystem/evoting.git"
-def SCM_URL_ANON = "https://gitit.post.ch/scm/evoting-anonymized/evoting.git"
+def SCM_URL_ANON = "https://gitit.post.ch/scm/evotinganonymized/evoting.git"
 
 ARTIFACTORY_SERVER = Artifactory.server 'artifactory'
 RTMAVEN = Artifactory.newMavenBuild()
@@ -41,6 +41,7 @@ pipeline {
 
         stage('Prepare') {
             steps {
+                step([$class: 'StashNotifier'])
                 script {
                     currentBuild.displayName = "#${BUILD_INFO.number} : ${RELEASE_VERSION} - ${NEW_SNAPSHOT_VERSION}"
                     currentBuild.description = "Jenkins job to release the e-Voting"
@@ -79,7 +80,7 @@ pipeline {
                 anonymization(
                         gitAnonymousUserName: "SwissPost-Bot",
                         gitAnonymousUserEmail: "evotingspoc@poste.ch",
-                        fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,online-voting-admin/,packaging/,ide/,database/");
+                        fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,online-voting-admin/,packaging/,ide/,database/");
             }
         }
 
@@ -94,6 +95,12 @@ pipeline {
     }
 
     post {
+        cleanup {
+            step([$class: 'StashNotifier'])
+        }
+        always {
+            step([$class: 'StashNotifier'])
+        }
         failure {
             sendBuildMail(projectName: PROJECT_NAME, message: 'Hi, You broke the e-Voting RELEASE build! Please check the problem.', onError: true, toCommitters: true)
         }

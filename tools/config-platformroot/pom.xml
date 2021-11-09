@@ -5,16 +5,18 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.11.4.0</version>
+		<version>0.12.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-platformroot</artifactId>
-	<version>0.11.4.0</version>
+	<version>0.12.0.0</version>
 
 	<name>Configuration - Platformroot</name>
 
 	<properties>
+		<appassembler-maven-plugin.version>2.1.0</appassembler-maven-plugin.version>
+		<build-helper-maven-plugin.version>3.2.0</build-helper-maven-plugin.version>
 		<jmockit.version>1.17</jmockit.version>
 		<maven-surefire-plugin.version>2.19.1</maven-surefire-plugin.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -155,6 +157,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>appassembler-maven-plugin</artifactId>
+				<version>${appassembler-maven-plugin.version}</version>
 				<executions>
 					<execution>
 						<id>assemble-standalone</id>
@@ -183,6 +186,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin.version}</version>
 				<executions>
 					<execution>
 						<id>attach-distribution</id>

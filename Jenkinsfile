@@ -95,6 +95,21 @@ pipeline {
 			}
 		}
 
+		stage('Build and push docker services on artifactory [ evoting_docker-service-images : job ]') {
+            when {
+				anyOf {
+					branch 'develop'
+					branch 'master'
+				}
+			}
+            steps {
+                build job: "evoting/evoting_docker-service-images/develop",
+                    parameters: [
+                        [$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest" ]
+                    ]
+            }
+        }
+
 		stage('Sonar') {
 			steps {
 				withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
@@ -134,6 +149,9 @@ pipeline {
 	}
 
 	post {
+        cleanup {
+            step([$class: 'StashNotifier'])
+        }
 		always {
 			step([$class: 'StashNotifier'])
 		}

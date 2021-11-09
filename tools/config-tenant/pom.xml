@@ -6,15 +6,16 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.11.4.0</version>
+		<version>0.12.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-tenant</artifactId>
-	<version>0.11.4.0</version>
+	<version>0.12.0.0</version>
 	<name>Configuration - Tenant</name>
 
 	<properties>
+		<appassembler-maven-plugin.version>2.1.0</appassembler-maven-plugin.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
 		<maven-surefire-plugin.version>2.19.1</maven-surefire-plugin.version>
@@ -121,6 +122,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>appassembler-maven-plugin</artifactId>
+				<version>${appassembler-maven-plugin.version}</version>
 				<executions>
 					<execution>
 						<id>assemble-standalone</id>
