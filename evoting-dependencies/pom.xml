@@ -127,6 +127,7 @@
 		<opencsv.version>5.5.1</opencsv.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<reproducible-build-maven-plugin.version>0.14</reproducible-build-maven-plugin.version>
 		<retrofit.version>2.9.0</retrofit.version>
 		<slf4j.version>1.7.32</slf4j.version>
 		<sonar-maven-plugin.version>3.9.0.2155</sonar-maven-plugin.version>
@@ -733,6 +734,23 @@
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
 					<version>${spring-boot.version}</version>
+					<configuration>
+						<layers>
+							<enabled>false</enabled>
+						</layers>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>io.github.zlika</groupId>
+					<artifactId>reproducible-build-maven-plugin</artifactId>
+					<version>${reproducible-build-maven-plugin.version}</version>
+					<executions>
+						<execution>
+							<goals>
+								<goal>strip-jar</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 			</plugins>
 		</pluginManagement>
