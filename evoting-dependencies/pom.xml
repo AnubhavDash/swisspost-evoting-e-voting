@@ -6,11 +6,11 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting</artifactId>
-		<version>0.12.0.1-SNAPSHOT</version>
+		<version>0.12.0.2-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>evoting-dependencies</artifactId>
-	<version>0.12.0.1-SNAPSHOT</version>
+	<version>0.12.0.2-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>evoting-dependencies</name>
@@ -53,24 +53,24 @@
 	<properties>
 		<!-- Internal properties -->
 		<!-- versions -->
-		<config-encryption-parameters-tool.version>0.12.0.1-SNAPSHOT</config-encryption-parameters-tool.version>
-		<config-platformroot.version>0.12.0.1-SNAPSHOT</config-platformroot.version>
-		<config-tenant.version>0.12.0.1-SNAPSHOT</config-tenant.version>
-		<control-components.version>0.12.0.1-SNAPSHOT</control-components.version>
-		<cryptolib.version>0.12.0.1-SNAPSHOT</cryptolib.version>
-		<cryptolib-js.version>0.12.0.1-SNAPSHOT</cryptolib-js.version>
-		<domain.version>0.12.0.1-SNAPSHOT</domain.version>
-		<ech-counter.version>0.12.0.1-SNAPSHOT</ech-counter.version>
-		<ech-file-converter.version>0.12.0.1-SNAPSHOT</ech-file-converter.version>
-		<integration-tools-packager.version>0.12.0.1-SNAPSHOT</integration-tools-packager.version>
-		<logger.version>0.12.0.1-SNAPSHOT</logger.version>
-		<online-voting-admin.version>0.12.0.1-SNAPSHOT</online-voting-admin.version>
-		<secure-data-manager.version>0.12.0.1-SNAPSHOT</secure-data-manager.version>
-		<spf-generator.version>0.12.0.1-SNAPSHOT</spf-generator.version>
-		<tools-commons.version>0.12.0.1-SNAPSHOT</tools-commons.version>
-		<voter-portal.version>0.12.0.1-SNAPSHOT</voter-portal.version>
-		<voting-client-js.version>0.12.0.1-SNAPSHOT</voting-client-js.version>
-		<voting-server.version>0.12.0.1-SNAPSHOT</voting-server.version>
+		<config-encryption-parameters-tool.version>0.12.0.2-SNAPSHOT</config-encryption-parameters-tool.version>
+		<config-platformroot.version>0.12.0.2-SNAPSHOT</config-platformroot.version>
+		<config-tenant.version>0.12.0.2-SNAPSHOT</config-tenant.version>
+		<control-components.version>0.12.0.2-SNAPSHOT</control-components.version>
+		<cryptolib.version>0.12.0.2-SNAPSHOT</cryptolib.version>
+		<cryptolib-js.version>0.12.0.2-SNAPSHOT</cryptolib-js.version>
+		<domain.version>0.12.0.2-SNAPSHOT</domain.version>
+		<ech-counter.version>0.12.0.2-SNAPSHOT</ech-counter.version>
+		<ech-file-converter.version>0.12.0.2-SNAPSHOT</ech-file-converter.version>
+		<integration-tools-packager.version>0.12.0.2-SNAPSHOT</integration-tools-packager.version>
+		<logger.version>0.12.0.2-SNAPSHOT</logger.version>
+		<online-voting-admin.version>0.12.0.2-SNAPSHOT</online-voting-admin.version>
+		<secure-data-manager.version>0.12.0.2-SNAPSHOT</secure-data-manager.version>
+		<spf-generator.version>0.12.0.2-SNAPSHOT</spf-generator.version>
+		<tools-commons.version>0.12.0.2-SNAPSHOT</tools-commons.version>
+		<voter-portal.version>0.12.0.2-SNAPSHOT</voter-portal.version>
+		<voting-client-js.version>0.12.0.2-SNAPSHOT</voting-client-js.version>
+		<voting-server.version>0.12.0.2-SNAPSHOT</voting-server.version>
 
 		<!-- Other properties -->
 		<awaitility.version>4.1.0</awaitility.version>
