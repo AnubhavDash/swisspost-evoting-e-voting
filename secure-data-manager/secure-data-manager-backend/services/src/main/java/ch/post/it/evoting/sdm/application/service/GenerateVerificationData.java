@@ -4,6 +4,7 @@
 package ch.post.it.evoting.sdm.application.service;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
+import static ch.post.it.evoting.cryptoprimitives.ConversionService.stringToInteger;
 import static ch.post.it.evoting.cryptoprimitives.math.BigIntegerOperationsService.modExponentiate;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -364,7 +365,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final String BCK_id = voterCodesService.generateBallotCastingKey();
 
 			// Compute c_ck_id.
-			final GqElement CK_id = GqElement.create(modExponentiate(new BigInteger(BCK_id, 10), BigInteger.valueOf(2), p), gqGroup)
+			final GqElement CK_id = GqElement.create(modExponentiate(stringToInteger(BCK_id), BigInteger.valueOf(2), p), gqGroup)
 					.exponentiate(k_id);
 			final ElGamalMultiRecipientMessage hCK_id = new ElGamalMultiRecipientMessage(Collections.singletonList(CK_id.hashAndSquare(hashService)));
 
