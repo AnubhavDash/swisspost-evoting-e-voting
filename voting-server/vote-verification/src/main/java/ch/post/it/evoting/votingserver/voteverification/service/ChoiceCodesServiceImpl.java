@@ -34,6 +34,7 @@ import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.ChoiceCodesVerificationDecryptResPayload;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
 import ch.post.it.evoting.domain.returncodes.LongChoiceReturnCodesShare;
+import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.returncodes.PartialChoiceReturnCodesVerificationInput;
 import ch.post.it.evoting.domain.returncodes.ReturnCodesInput;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
@@ -136,7 +137,7 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 		toComputeReturnCodesInput.setReturnCodesInputElements(toComputePartialCodesList);
 
 		// Determine if the long choice return codes have been previously computed. This happens in the case of a re-login.
-		final List<LongChoiceReturnCodesShare> computationResults;
+		final List<LongReturnCodesSharePayload> computationResults;
 		if (computeAndDecryptResults == null || computeAndDecryptResults.getComputationResults() == null || computeAndDecryptResults
 				.getComputationResults().isEmpty()) {
 
@@ -149,12 +150,14 @@ public class ChoiceCodesServiceImpl implements ChoiceCodesService {
 		} else {
 			// The long return choice codes have been previously computed.
 			final String computationResultsString = computeAndDecryptResults.getComputationResults();
-			computationResults = mapper.readValue(computationResultsString, new TypeReference<List<LongChoiceReturnCodesShare>>() {
+			computationResults = mapper.readValue(computationResultsString, new TypeReference<List<LongReturnCodesSharePayload>>() {
 			});
 		}
 
 		// Retrieve short codes by combining CCR shares and looking up the CMTable.
 		final List<GroupVector<GqElement, GqGroup>> lCCShares = computationResults.stream()
+				.map(LongReturnCodesSharePayload::getLongReturnCodesShare)
+				.map(LongChoiceReturnCodesShare.class::cast)
 				.map(LongChoiceReturnCodesShare::getLongChoiceReturnCodeShare)
 				.collect(Collectors.toList());
 		final List<String> shortCodes = extractCRCService.extractCRC(lCCShares, verificationCardId, vote);

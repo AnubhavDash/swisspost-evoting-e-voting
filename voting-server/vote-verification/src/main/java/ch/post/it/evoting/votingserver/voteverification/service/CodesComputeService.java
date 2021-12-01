@@ -22,7 +22,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
-import ch.post.it.evoting.domain.returncodes.LongChoiceReturnCodesShare;
 import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.returncodes.LongVoteCastReturnCodesShare;
 import ch.post.it.evoting.domain.returncodes.ReturnCodesInput;
@@ -75,13 +74,13 @@ public class CodesComputeService {
 	 *                              (for calculating the pre-Vote Cast Return Code)
 	 * @return a map with the pre-Choice Return Codes or the pre-Vote Cast Return Code
 	 */
-	public List<LongChoiceReturnCodesShare> computeLongChoiceReturnCodeShares(final String tenantId, final String eeId,
+	public List<LongReturnCodesSharePayload> computeLongChoiceReturnCodeShares(final String tenantId, final String eeId,
 			final String verificationCardSetId, final String verificationCardId, final ReturnCodesInput returnCodesInput)
 			throws ResourceNotFoundException {
 
 		try {
 			LOGGER.info("Requesting the long Choice Return Code shares...");
-			return collectLongChoiceReturnCodeShares(tenantId, eeId, verificationCardSetId, verificationCardId, returnCodesInput);
+			return collectLongChoiceReturnCodeSharePayloads(tenantId, eeId, verificationCardSetId, verificationCardId, returnCodesInput);
 		} catch (IOException e) {
 			throw new UncheckedIOException("Failed to collect long Choice Return Code shares.", e);
 		}
@@ -99,7 +98,7 @@ public class CodesComputeService {
 		}
 	}
 
-	private List<LongChoiceReturnCodesShare> collectLongChoiceReturnCodeShares(final String tenantId, final String eeId,
+	private List<LongReturnCodesSharePayload> collectLongChoiceReturnCodeSharePayloads(final String tenantId, final String eeId,
 			final String verificationCardSetId, final String verificationCardId, final ReturnCodesInput returnCodesInput)
 			throws ResourceNotFoundException, IOException {
 
@@ -114,10 +113,7 @@ public class CodesComputeService {
 
 			verifyPayloadSignatures(tenantId, eeId, verificationCardId, longChoiceReturnCodeShares);
 
-			return longChoiceReturnCodeShares.stream()
-					.map(LongReturnCodesSharePayload::getLongReturnCodesShare)
-					.map(LongChoiceReturnCodesShare.class::cast)
-					.collect(Collectors.toList());
+			return longChoiceReturnCodeShares;
 		}
 	}
 
