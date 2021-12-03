@@ -323,7 +323,10 @@ public class PreconfigurationRepositoryImpl implements PreconfigurationRepositor
 					repository.save(entityObject.toString());
 					resultId = Optional.of(id);
 				} else {
-					LOGGER.warn("Entity {} can`t be updated", id);
+					// Entity status is before or equal to current status.
+					LOGGER.debug(
+							"Entity status is before or equal to current status, must not be updated. Entity {}, Entity status {}, Current status {}",
+							id, entityStatusEnumValue, foundEntityStatusEnumValue);
 				}
 			} catch (IllegalArgumentException e) {
 				LOGGER.error("Not supported entity status found. You might need a new version of this tool that supports such type.", e);
