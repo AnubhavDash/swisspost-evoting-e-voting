@@ -87,8 +87,8 @@ class VotingCardSetComputationServiceTest extends VotingCardSetServiceTestBase {
 		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			final ReturnCodeGenerationRequestPayload payload = new ReturnCodeGenerationRequestPayload("tenantId", ELECTION_EVENT_ID,
-					VERIFICATION_CARD_SET_ID, 0, new GqGroup(BigInteger.valueOf(11), BigInteger.valueOf(5), BigInteger.valueOf(3)), emptyList(),
-					new CombinedCorrectnessInformation(Collections.emptyList()));
+					VERIFICATION_CARD_SET_ID, emptyList(), 0, new GqGroup(BigInteger.valueOf(11), BigInteger.valueOf(5), BigInteger.valueOf(3)),
+					emptyList(), new CombinedCorrectnessInformation(Collections.emptyList()));
 
 			when(votingCardSetRepositoryMock.getVerificationCardSetId(VOTING_CARD_SET_ID)).thenReturn(VERIFICATION_CARD_SET_ID);
 			when(configurationEntityStatusServiceMock.update(anyString(), anyString(), any())).thenReturn("");

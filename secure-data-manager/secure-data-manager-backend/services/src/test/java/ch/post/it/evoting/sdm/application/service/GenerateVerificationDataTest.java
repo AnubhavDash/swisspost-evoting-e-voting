@@ -29,6 +29,7 @@ import java.security.NoSuchProviderException;
 import java.security.Security;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -181,8 +182,11 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		setUpService();
 
 		when(idleStatusServiceMock.getIdLock(anyString())).thenReturn(true);
-		when(hashService.recursiveHash(any())).thenReturn((new BigInteger("4").toByteArray()));
-		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {}));
+		// Put strings of size 44 in the allowList to make the GenVerDatOutput checks pass.
+		final byte[] decodedPcc = Base64.getDecoder().decode("+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=");
+		when(hashService.recursiveHash(any())).thenReturn(decodedPcc);
+		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(
+				new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {}));
 
 		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
 		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
@@ -196,8 +200,8 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		assertDoesNotThrow(
 				() -> generateVerificationData.precompute(VOTING_CARD_SET_ID, ELECTION_EVENT_ID, administrationBoardPrivateKeyPEM, ADMIN_BOARD_ID));
 
-		final Path path = ReturnCodeGenerationRequestPayloadFileSystemRepository
-				.getStoragePath(pathResolverMock, ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID, 0);
+		final Path path = ReturnCodeGenerationRequestPayloadFileSystemRepository.getStoragePath(pathResolverMock, ELECTION_EVENT_ID,
+				VERIFICATION_CARD_SET_ID, 0);
 
 		final ReturnCodeGenerationRequestPayload payload = objectMapper.readValue(path.toFile(), ReturnCodeGenerationRequestPayload.class);
 
@@ -227,7 +231,9 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		setUpService();
 
 		when(idleStatusServiceMock.getIdLock(anyString())).thenReturn(true);
-		when(hashService.recursiveHash(any())).thenReturn((new BigInteger("4").toByteArray()));
+		// Put strings of size 44 in the allowList to make the GenVerDatOutput checks pass.
+		final byte[] decodedPcc = Base64.getDecoder().decode("+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=");
+		when(hashService.recursiveHash(any())).thenReturn(decodedPcc);
 
 		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
 		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
@@ -258,12 +264,23 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		final List<String> ballotCastingKeys = asList("ballotCastingKey1", "ballotCastingKey2", "ballotCastingKey3");
 		final ElGamalMultiRecipientKeyPair keyPair = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, 3, new RandomService());
 		final List<ElGamalMultiRecipientKeyPair> keyPairs = Collections.nCopies(3, keyPair);
-		final ElGamalMultiRecipientCiphertext ciphertext = ElGamalMultiRecipientCiphertext.neutralElement(3, gqGroup);
+		final List<String> allowList = asList(
+				"+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=",
+				"+oICJQGqd+n1qyxRmfgfZZkw4+HpR7wxMXlzeXu5yXY=",
+				"/G9WM/QYtDypeTX145qZBSvu3d6n9xE6nqFzh1hCq80=",
+				"/HJU7k/zhGihPP6izDvl3Xtax0Uhh9vNwH8JbCg9gWU=",
+				"/TJeRo+zUgxTYDkRuTAzUQ43OYS92ze/aCHfst8vmiA=",
+				"/dzRBCJL3nmsjMtRmjlVRm0IS+bUSJEV3gJGOziZvtw=",
+				"/gjPZIPxnPFpZh/UrfK3mLs6RyMNq5WL9jVYCaRnW/M=",
+				"/jLd+Zs5hJw7HXe3r8qCSVW/UTA1cSYr2krm+Bua1dU=",
+				"/mFIunEisguqvYDgzFkVsbFhX2/jooRmWv/C/4d+vDw=");
 
+		final ElGamalMultiRecipientCiphertext ciphertext = ElGamalMultiRecipientCiphertext.neutralElement(3, gqGroup);
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> returnCodes = GroupVector.of(ciphertext, ciphertext, ciphertext);
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> confirmationKey = GroupVector.of(ciphertext, ciphertext, ciphertext);
 
-		final GenVerDatOutput genVerDatOutput = new GenVerDatOutput(verificationCardIds, keyPairs, ballotCastingKeys, returnCodes, confirmationKey);
+		final GenVerDatOutput genVerDatOutput = new GenVerDatOutput(verificationCardIds, keyPairs, allowList, ballotCastingKeys, returnCodes,
+				confirmationKey);
 
 		VerificationCardSet precomputeContext = new VerificationCardSet(ELECTION_EVENT_ID, "", VOTING_CARD_SET_ID, "verificationCardSetId",
 				ADMIN_BOARD_ID);
@@ -279,6 +296,16 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 			assertEquals(ballotCastingKeyPairs.get(file.getFileName().toString().split("\\.")[0]), BCK);
 		}
 
+	}
+
+	@Test
+	void orderAllowList() {
+		final List<String> allowList = asList("fm9i32f", "9sdfjl==", "as2sdf", "77sdfk");
+
+		generateVerificationData.order(allowList);
+
+		final List<String> expectedOrder = asList("77sdfk", "9sdfjl==", "as2sdf", "fm9i32f");
+		assertEquals(expectedOrder, allowList);
 	}
 
 	private void setUpService() throws URISyntaxException, ResourceNotFoundException, JsonProcessingException {

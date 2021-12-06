@@ -180,6 +180,8 @@ public class SerializationUtils extends MapperSetUp {
 	public static ReturnCodeGenerationRequestPayload getRequestPayload(final Ballot ballot, final String tenantId, final String electionEventId,
 			final String verificationCardSetId, final int chunkId) {
 
+		final List<String> allowList = Arrays.asList("a", "b", "c", "d");
+
 		final List<ElGamalMultiRecipientCiphertext> ciphertexts = getCiphertexts(2);
 		final ElGamalMultiRecipientPublicKey verificationCardPublicKey = getPublicKey();
 		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = Arrays
@@ -189,7 +191,7 @@ public class SerializationUtils extends MapperSetUp {
 		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(ballot);
 
 		final ReturnCodeGenerationRequestPayload requestPayload = new ReturnCodeGenerationRequestPayload(tenantId, electionEventId,
-				verificationCardSetId, chunkId, gqGroup, returnCodeGenerationInputs, combinedCorrectnessInformation);
+				verificationCardSetId, allowList, chunkId, gqGroup, returnCodeGenerationInputs, combinedCorrectnessInformation);
 
 		// Generate random bytes for signature content and create payload signature.
 		final byte[] randomBytes = new byte[10];

@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
@@ -33,6 +34,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.commons.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.commons.payloadsignature.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.returncodes.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ControlComponentContext;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ReturnCodesMessage;
@@ -74,6 +76,9 @@ public class ReturnCodesGenerationConsumer {
 	private static final org.apache.logging.log4j.Logger SECURE_LOGGER = LogManager.getLogger("SecureLog");
 	private static final String CONFIRM_STRING_PADDING = "confirm";
 
+	@SuppressWarnings("java:S115")
+	private static final int l_HB64 = 44;
+
 	private final RabbitTemplate rabbitTemplate;
 	private final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService;
 	private final ReturnCodesKeyRepository returnCodesKeyRepository;
@@ -84,6 +89,7 @@ public class ReturnCodesGenerationConsumer {
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final ObjectMapper objectMapper;
 	private final VerificationCardPublicKeyRepository verificationCardPublicKeyRepository;
+	private final AllowListRepository allowListRepository;
 
 	private final String computationOutputQueue;
 	private final String controlComponentId;
@@ -101,6 +107,7 @@ public class ReturnCodesGenerationConsumer {
 			final CryptolibPayloadSignatureService payloadSignatureService, final HashService hashService, final ObjectMapper objectMapper,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final VerificationCardPublicKeyRepository verificationCardPublicKeyRepository,
+			final AllowListRepository allowListRepository,
 			@Value("${generation.computation.response.queue}")
 			final String computationOutputQueue,
 			@Value("${keys.nodeId:defCcxId}")
@@ -118,6 +125,7 @@ public class ReturnCodesGenerationConsumer {
 		this.objectMapper = objectMapper;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.verificationCardPublicKeyRepository = verificationCardPublicKeyRepository;
+		this.allowListRepository = allowListRepository;
 
 		this.computationOutputQueue = computationOutputQueue;
 		this.controlComponentId = controlComponentId;
@@ -154,6 +162,22 @@ public class ReturnCodesGenerationConsumer {
 			if (!combinedCorrectnessInformationRepository.existsByElectionEventIdAndVerificationCardSetId(electionEventId, verificationCardSetId)) {
 				combinedCorrectnessInformationRepository
 						.saveCombinedCorrectnessInformation(electionEventId, verificationCardSetId, payload.getCombinedCorrectnessInformation());
+			}
+
+			// Sanity check the partial Choice Return Codes allow list before saving.
+			final List<String> payloadAllowList = validateAllowList(payload);
+
+			// When chunking occurs, we merge the partial Choice Return Codes allow list of the chunks for the same (eeid, vcsid) into the existing one.
+			final Optional<List<String>> existingAllowList = allowListRepository.findByElectionEventIdAndVerificationCardSetId(electionEventId,
+					verificationCardSetId);
+			if (existingAllowList.isPresent()) {
+				final List<String> savedAllowList = existingAllowList.get();
+				savedAllowList.addAll(payloadAllowList);
+				allowListRepository.updateAllowList(electionEventId, verificationCardSetId, savedAllowList);
+				LOGGER.debug("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
+			} else {
+				allowListRepository.saveAllowList(electionEventId, verificationCardSetId, payloadAllowList);
+				LOGGER.debug("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			}
 
 			sendResponse(choiceCodeGenerationDTO, returnCodeGenerationOutputs);
@@ -267,6 +291,23 @@ public class ReturnCodesGenerationConsumer {
 		}
 
 		LOGGER.info("Signature of payload {} accepted for generation.", payloadId);
+	}
+
+	private List<String> validateAllowList(final ReturnCodeGenerationRequestPayload payload) {
+		final List<String> payloadAllowList = payload.getPartialChoiceReturnCodesAllowList();
+		final int totalNumberOfVotingOptions = payload.getCombinedCorrectnessInformation().getTotalNumberOfVotingOptions();
+		final int numberOfVotingCards = payload.getReturnCodeGenerationInputs().size();
+		checkArgument(totalNumberOfVotingOptions * numberOfVotingCards == payloadAllowList.size(), String.format(
+				"The total number of voting options times the number of voting cards must be equal to the size of the partial Choice Return Codes allow list. [voting options: %s, voting cards: %s, allow list: %s]",
+				totalNumberOfVotingOptions, numberOfVotingCards, payloadAllowList.size()));
+		payloadAllowList.forEach(element -> checkArgument(element.length() == l_HB64, String.format(
+				"At least one element in the partial Choice Return Codes allow list has incorrect length. [element: %s, allowed length: %s]", element,
+				l_HB64)));
+		final ArrayList<String> payloadAllowListCopy = new ArrayList<>(payloadAllowList);
+		Collections.sort(payloadAllowListCopy);
+		checkArgument(payloadAllowList.equals(payloadAllowListCopy), "The allow list is not lexicographically sorted.");
+
+		return payloadAllowList;
 	}
 
 	private ElGamalPrivateKey getCcrjReturnCodesGenerationSecretKey(final String electionEventId, final String verificationCardSetId)

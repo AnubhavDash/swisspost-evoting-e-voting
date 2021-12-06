@@ -9,6 +9,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -18,6 +19,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import ch.post.it.evoting.controlcomponents.returncodes.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCard;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCardsRepository;
@@ -29,6 +31,7 @@ import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
@@ -46,6 +49,7 @@ public class CreateLCCShareService {
 
 	private final int nodeID;
 	private final HashService hashService;
+	private final AllowListRepository allowListRepository;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final ComputedVerificationCardsRepository computedVerificationCardsRepository;
 	private final CombinedCorrectnessInformationRepository combinedCorrectnessInformationRepository;
@@ -53,13 +57,14 @@ public class CreateLCCShareService {
 
 	public CreateLCCShareService(
 			@Value("${nodeID}")
-			final Integer nodeID, final HashService hashService, final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final ComputedVerificationCardsRepository computedVerificationCardsRepository,
+			final Integer nodeID, final HashService hashService, final AllowListRepository allowListRepository,
+			final ZeroKnowledgeProof zeroKnowledgeProofService, final ComputedVerificationCardsRepository computedVerificationCardsRepository,
 			final CombinedCorrectnessInformationRepository combinedCorrectnessInformationRepository,
 			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService) {
 
 		this.nodeID = nodeID;
 		this.hashService = hashService;
+		this.allowListRepository = allowListRepository;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.computedVerificationCardsRepository = computedVerificationCardsRepository;
 		this.combinedCorrectnessInformationRepository = combinedCorrectnessInformationRepository;
@@ -129,6 +134,13 @@ public class CreateLCCShareService {
 		final ZqElement k_j_prime = ccrjReturnCodesGenerationSecretKey;
 		final GqElement g = partialChoiceReturnCodes.getGroup().getGenerator();
 		final String ee = context.getElectionEventId();
+		final String vcs_id = context.getVerificationCardSetId();
+
+		// Retrieve the partial Choice Return Codes allow list for the current election event id and verification card set id.
+		final Optional<List<String>> allowList = allowListRepository.findByElectionEventIdAndVerificationCardSetId(ee, vcs_id);
+		checkArgument(allowList.isPresent(), String.format(
+				"The partial Choice Return Codes allow list must exist for electionEventId and verificationCardSetId. [electionEventId: %s, verificationCardSetId: %s]",
+				ee, vcs_id));
 
 		// Operation.
 		final ZqElement k_j_id = deriveKey(vc_id, k_j_prime);
@@ -140,10 +152,15 @@ public class CreateLCCShareService {
 			final GqElement pCC_id_i = partialChoiceReturnCodes.get(i);
 			final GqElement hpCC_id_i = pCC_id_i.hashAndSquare(hashService);
 
-			final GqElement lCC_j_id_i = hpCC_id_i.exponentiate(k_j_id);
+			final byte[] lpCC_id_id = hashService.recursiveHash(hpCC_id_i, HashableString.from(vc_id), HashableString.from(ee));
+			if (!allowList.get().contains(Base64.getEncoder().encodeToString(lpCC_id_id))) {
+				throw new IllegalArgumentException("The partial Choice Return Codes allow list does not contain the partial Choice Return Code.");
+			} else {
+				final GqElement lCC_j_id_i = hpCC_id_i.exponentiate(k_j_id);
+				lCC_j_id_elements.add(lCC_j_id_i);
+			}
 
 			hpCC_id_elements.add(hpCC_id_i);
-			lCC_j_id_elements.add(lCC_j_id_i);
 		}
 		final GroupVector<GqElement, GqGroup> hpCC_id = GroupVector.from(hpCC_id_elements);
 		final GroupVector<GqElement, GqGroup> lCC_j_id = GroupVector.from(lCC_j_id_elements);

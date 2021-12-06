@@ -20,6 +20,7 @@ import java.security.PrivateKey;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -56,6 +57,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
@@ -220,7 +222,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		// but rather with the chunk size as input of the algorithm.
 		LOGGER.debug("Generating verification data for verificationCardSet {} and chunk {}...", precomputeContext.getVerificationCardSetId(),
 				chunkId);
-		final GenVerDatOutput genVerDatOutput = genVerDat(chunkSize, encodedVotingOptions);
+		final GenVerDatOutput genVerDatOutput = genVerDat(chunkSize, encodedVotingOptions, precomputeContext.getElectionEventId());
 
 		// Persist casting keys and verification card key pairs.
 		persistBallotCastingKeys(precomputeContext, genVerDatOutput);
@@ -246,17 +248,18 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		for (int j = 0; j < genVerDatOutput.size(); j++) {
 			final String verificationCardId = genVerDatOutput.getVerificationCardIds().get(j);
 			final ElGamalMultiRecipientCiphertext encryptedHashedConfirmationKey = genVerDatOutput.getEncryptedHashedConfirmationKeys().get(j);
-			final ElGamalMultiRecipientCiphertext encryptedHashedPartialChoiceReturnCodes = genVerDatOutput.getEncryptedHashedPartialChoiceReturnCodes().get(j);
+			final ElGamalMultiRecipientCiphertext encryptedHashedPartialChoiceReturnCodes = genVerDatOutput.getEncryptedHashedPartialChoiceReturnCodes()
+					.get(j);
 			final ElGamalMultiRecipientPublicKey verificationCardPublicKey = genVerDatOutput.getVerificationCardKeyPairs().get(j).getPublicKey();
 
 			returnCodeGenerationInputList
-					.add(new ReturnCodeGenerationInput(verificationCardId, encryptedHashedConfirmationKey, encryptedHashedPartialChoiceReturnCodes, verificationCardPublicKey));
+					.add(new ReturnCodeGenerationInput(verificationCardId, encryptedHashedConfirmationKey, encryptedHashedPartialChoiceReturnCodes,
+							verificationCardPublicKey));
 		}
-		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
-				getBallot(precomputeContext));
+		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(getBallot(precomputeContext));
 		final ReturnCodeGenerationRequestPayload payload = new ReturnCodeGenerationRequestPayload(tenantId, precomputeContext.getElectionEventId(),
-				precomputeContext.getVerificationCardSetId(), chunkId, genVerDatOutput.getGroup(), returnCodeGenerationInputList,
-				combinedCorrectnessInformation);
+				precomputeContext.getVerificationCardSetId(), genVerDatOutput.getPartialChoiceReturnCodesAllowList(), chunkId,
+				genVerDatOutput.getGroup(), returnCodeGenerationInputList, combinedCorrectnessInformation);
 
 		// Sign the payload.
 		LOGGER.debug("Signing payload for verificationCardSet {} and chunkId {}...", precomputeContext.getVerificationCardSetId(), chunkId);
@@ -305,6 +308,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 *
 	 * @param eligibleVoters       N<sub>E</sub>, the number of eligible voters. Must be strictly greater than 0.
 	 * @param encodedVotingOptions p&#771;, the encoded voting options as prime numbers. Must no contain any null.
+	 * @param electionEventId      the corresponding election event id.
 	 * @return the generated verification data as a {@link GenVerDatOutput}.
 	 * @throws NullPointerException     if {@code encodedVotingOptions} is null.
 	 * @throws IllegalArgumentException if
@@ -315,12 +319,14 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 *                                  </ul>
 	 */
 	@SuppressWarnings("java:S117")
-	private GenVerDatOutput genVerDat(final int eligibleVoters, final List<GqElement> encodedVotingOptions) {
+	private GenVerDatOutput genVerDat(final int eligibleVoters, final List<GqElement> encodedVotingOptions, final String electionEventId) {
 		checkNotNull(encodedVotingOptions);
+		checkNotNull(electionEventId);
 		checkArgument(eligibleVoters > 0, "The number of eligible voters must be strictly greater than 0.");
 		checkArgument(encodedVotingOptions.stream().allMatch(Objects::nonNull), "The encoded voting options must not contain any null elements.");
 
 		final int N_E = eligibleVoters;
+		final String ee = electionEventId;
 		final int l_ID = Constants.BASE16_ID_LENGTH;
 		final ImmutableList<GqElement> p_tilde = ImmutableList.copyOf(encodedVotingOptions);
 		final ElGamalMultiRecipientPublicKey pk_setup = setupPublicKey;
@@ -341,6 +347,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		final List<ElGamalMultiRecipientCiphertext> c_ck = new ArrayList<>();
 
 		// Algorithm.
+		List<String> L_pCC = new ArrayList<>();
 		final ElGamalMultiRecipientPublicKey pk_setup_hat = pk_setup.compress(n);
 		for (int i = 0; i < N_E; i++) {
 			final String vc_id = cryptoPrimitives.genRandomBase16String(l_ID).toLowerCase();
@@ -353,6 +360,9 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 				final GqElement p_k = p_tilde.get(k);
 				final GqElement pCC_id_k = p_k.exponentiate(k_id);
 				final GqElement hpCC_id_k = pCC_id_k.hashAndSquare(hashService);
+				final byte[] lpCC_id_k = hashService.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee));
+				L_pCC.add(Base64.getEncoder().encodeToString(lpCC_id_k));
+
 				hpCC_id_elements.add(hpCC_id_k);
 			}
 			final ElGamalMultiRecipientMessage hpCC_id = new ElGamalMultiRecipientMessage(hpCC_id_elements);
@@ -379,8 +389,22 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			c_pCC.add(c_pCC_id);
 			c_ck.add(c_ck_id);
 		}
+		L_pCC = order(L_pCC);
 
-		return new GenVerDatOutput(vc, verificationCardKeyPairs, BCK, GroupVector.from(c_pCC), GroupVector.from(c_ck));
+		return new GenVerDatOutput(vc, verificationCardKeyPairs, L_pCC, BCK, GroupVector.from(c_pCC), GroupVector.from(c_ck));
+	}
+
+	/**
+	 * Orders a list of strings lexicographically.
+	 *
+	 * @param toOrder the list to order.
+	 * @return the lexicographically ordered list of strings.
+	 */
+	@VisibleForTesting
+	protected List<String> order(final List<String> toOrder) {
+		Collections.sort(toOrder);
+
+		return toOrder;
 	}
 
 	private void persistVerificationCardKeyPairs(final VerificationCardSet precomputeContext, final GenVerDatOutput genVerDatOutput) {
@@ -510,47 +534,63 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	/**
 	 * Holds the output of the genVerData algorithm.
 	 */
+	@SuppressWarnings("java:S115")
 	static class GenVerDatOutput {
+
+		private static final int l_HB64 = 44;
 
 		private final int size;
 		private final GqGroup gqGroup;
 
 		private final List<String> verificationCardIds;
 		private final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs;
+		private final List<String> partialChoiceReturnCodesAllowList;
 		private final List<String> ballotCastingKeys;
 		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedPartialChoiceReturnCodes;
 		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys;
 
 		GenVerDatOutput(final List<String> verificationCardIds, final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs,
-				final List<String> ballotCastingKeys,
+				final List<String> partialChoiceReturnCodesAllowList, final List<String> ballotCastingKeys,
 				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedPartialChoiceReturnCodes,
 				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys) {
 
 			checkNotNull(verificationCardIds);
 			checkNotNull(verificationCardKeyPairs);
+			checkNotNull(partialChoiceReturnCodesAllowList);
 			checkNotNull(ballotCastingKeys);
-			checkNotNull(encryptedHashedPartialChoiceReturnCodes);
 			checkNotNull(encryptedHashedConfirmationKeys);
+			final List<String> verificationCardIdsCopy = ImmutableList.copyOf(verificationCardIds);
+			final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairsCopy = ImmutableList.copyOf(verificationCardKeyPairs);
+			final List<String> partialChoiceReturnCodesAllowListCopy = ImmutableList.copyOf(partialChoiceReturnCodesAllowList);
+			final List<String> ballotCastingKeysCopy = ImmutableList.copyOf(ballotCastingKeys);
 
-			checkArgument(!verificationCardIds.isEmpty(), "The output must not be empty.");
+			checkArgument(!verificationCardIdsCopy.isEmpty(), "The output must not be empty.");
 
-			this.size = verificationCardIds.size();
-			checkArgument(size() == verificationCardKeyPairs.size() && this.size == ballotCastingKeys.size()
+			this.size = verificationCardIdsCopy.size();
+			checkArgument(size() == verificationCardKeyPairsCopy.size() && this.size == ballotCastingKeysCopy.size()
 							&& this.size == encryptedHashedPartialChoiceReturnCodes.size() && this.size == encryptedHashedConfirmationKeys.size(),
 					"All vectors must have the same size.");
 
-			final GqGroup group = verificationCardKeyPairs.get(0).getGroup();
+			final int n = encryptedHashedPartialChoiceReturnCodes.getElementSize();
+			checkArgument(partialChoiceReturnCodesAllowListCopy.size() == n * this.size,
+					String.format("There must be %d elements in the allow list.", n * this.size));
+
+			partialChoiceReturnCodesAllowListCopy.forEach(element -> checkArgument(element.length() == l_HB64,
+					String.format("Elements in allowList must be of length %s.", l_HB64)));
+
+			final GqGroup group = verificationCardKeyPairsCopy.get(0).getGroup();
 			checkArgument(group.equals(encryptedHashedPartialChoiceReturnCodes.get(0).getGroup()) && group
 					.equals(encryptedHashedConfirmationKeys.get(0).getGroup()), "All vectors must belong to the same group.");
 
-			if (new HashSet<>(verificationCardIds).size() != this.size) {
+			if (new HashSet<>(verificationCardIdsCopy).size() != this.size) {
 				throw new IllegalStateException("The verificationCardId is duplicated.");
 			}
 
 			this.gqGroup = group;
-			this.verificationCardIds = verificationCardIds;
-			this.verificationCardKeyPairs = verificationCardKeyPairs;
-			this.ballotCastingKeys = ballotCastingKeys;
+			this.verificationCardIds = verificationCardIdsCopy;
+			this.verificationCardKeyPairs = verificationCardKeyPairsCopy;
+			this.partialChoiceReturnCodesAllowList = partialChoiceReturnCodesAllowListCopy;
+			this.ballotCastingKeys = ballotCastingKeysCopy;
 			this.encryptedHashedPartialChoiceReturnCodes = encryptedHashedPartialChoiceReturnCodes;
 			this.encryptedHashedConfirmationKeys = encryptedHashedConfirmationKeys;
 		}
@@ -561,6 +601,10 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		public List<ElGamalMultiRecipientKeyPair> getVerificationCardKeyPairs() {
 			return verificationCardKeyPairs;
+		}
+
+		public List<String> getPartialChoiceReturnCodesAllowList() {
+			return partialChoiceReturnCodesAllowList;
 		}
 
 		public List<String> getBallotCastingKeys() {
