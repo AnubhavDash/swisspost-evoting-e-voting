@@ -95,9 +95,6 @@ public class ReturnCodesGenerationConsumer {
 	private final String controlComponentId;
 	private final int nodeID;
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
-	private String electionEventId;
-	private String verificationCardSetId;
-	private GqGroup gqGroup;
 
 	@Autowired
 	public ReturnCodesGenerationConsumer(final RabbitTemplate rabbitTemplate,
@@ -135,6 +132,8 @@ public class ReturnCodesGenerationConsumer {
 
 	@RabbitListener(queues = "${generation.computation.request.queue}", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException {
+		checkNotNull(message);
+
 		final byte[] messageBody = message.getBody();
 		final byte[] dtoBytes = new byte[messageBody.length - 1];
 		System.arraycopy(messageBody, 1, dtoBytes, 0, messageBody.length - 1);
@@ -151,12 +150,12 @@ public class ReturnCodesGenerationConsumer {
 			final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey = getCcrjReturnCodesGenerationSecretKey(payload.getElectionEventId(),
 					payload.getVerificationCardSetId());
 			final ZpSubgroup group = ccrjReturnCodesGenerationSecretKey.getGroup();
-			gqGroup = new GqGroup(group.getP(), group.getQ(), group.getG());
-			electionEventId = payload.getElectionEventId();
-			verificationCardSetId = payload.getVerificationCardSetId();
+			final GqGroup gqGroup = new GqGroup(group.getP(), group.getQ(), group.getG());
+			final String electionEventId = payload.getElectionEventId();
+			final String verificationCardSetId = payload.getVerificationCardSetId();
 
-			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputs = genEncLongCodeShares(ccrjReturnCodesGenerationSecretKey,
-					payload.getReturnCodeGenerationInputs());
+			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputs = genEncLongCodeShares(electionEventId, verificationCardSetId, gqGroup,
+					ccrjReturnCodesGenerationSecretKey, payload.getReturnCodeGenerationInputs());
 
 			// When chunking occurs, we save the combined correctness information only once, since it is identical for all chunks of a given (eeid, vcsid) tuple.
 			if (!combinedCorrectnessInformationRepository.existsByElectionEventIdAndVerificationCardSetId(electionEventId, verificationCardSetId)) {
@@ -180,7 +179,7 @@ public class ReturnCodesGenerationConsumer {
 				LOGGER.debug("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			}
 
-			sendResponse(choiceCodeGenerationDTO, returnCodeGenerationOutputs);
+			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
 		} catch (GeneralCryptoLibException | KeyManagementException | MessagingException e) {
 			LOGGER.error("Failed to handle the return code generation request.", e);
 		} catch (PayloadSignatureException e) {
@@ -197,19 +196,26 @@ public class ReturnCodesGenerationConsumer {
 	/**
 	 * Generates the encrypted CCR_j long return code shares.
 	 *
-	 * @param ccrjReturnCodesGenerationSecretKey k'<sub>j</sub>, the return codes generation secret key. Must be non null.
+	 * @param electionEventId                    the election event id. Must be non-null.
+	 * @param verificationCardSetId              the verification card set id. Must be non-null.
+	 * @param gqGroup                            the Gq group. Must be non-null.
+	 * @param ccrjReturnCodesGenerationSecretKey k'<sub>j</sub>, the return codes generation secret key. Must be non-null.
 	 * @param returnCodeGenerationInputs         the list of inputs. Each input contains the verification card id, the encrypted hashed partial choice
 	 *                                           return codes and the encrypted hashed confirmation key of a specific voter. The list is of size
-	 *                                           N<sub>E</sub>. Must be non null and non empty.
+	 *                                           N<sub>E</sub>. Must be non-null and non-empty.
 	 * @return A list of outputs, where each output corresponds to one verification card.
 	 * @throws GeneralCryptoLibException if a problem occurred while deriving the private keys.
 	 * @throws NullPointerException      if any of the inputs is null.
 	 * @throws IllegalArgumentException  if {@code returnCodeGenerationInputs} is empty.
 	 */
 	@SuppressWarnings("java:S117")
-	private List<ReturnCodeGenerationOutput> genEncLongCodeShares(final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey,
+	private List<ReturnCodeGenerationOutput> genEncLongCodeShares(final String electionEventId, final String verificationCardSetId,
+			final GqGroup gqGroup, final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey,
 			final List<ReturnCodeGenerationInput> returnCodeGenerationInputs) throws GeneralCryptoLibException {
 
+		checkNotNull(electionEventId);
+		checkNotNull(verificationCardSetId);
+		checkNotNull(gqGroup);
 		checkNotNull(ccrjReturnCodesGenerationSecretKey);
 		checkNotNull(returnCodeGenerationInputs);
 		checkArgument(!returnCodeGenerationInputs.isEmpty(), "The list of inputs must not be empty.");
@@ -257,8 +263,8 @@ public class ReturnCodesGenerationConsumer {
 			returnCodeGenerationOutputs.add(returnCodeGenerationOutput);
 
 			// Secure log.
-			logEncryptedConfirmationKeySuccessfullyExponentiated(verificationCardSetId, vc_id);
-			logEncryptedPartialChoiceCodesSuccessfullyExponentiated(verificationCardSetId, vc_id);
+			logEncryptedConfirmationKeySuccessfullyExponentiated(ee, verificationCardSetId, vc_id);
+			logEncryptedPartialChoiceCodesSuccessfullyExponentiated(ee, verificationCardSetId, vc_id);
 
 			VerificationCardPublicKey verificationCardPublicKey = new VerificationCardPublicKey(ee, vc_id,
 					verificationCardSetId, returnCodeGenerationInput.getVerificationCardPublicKey());
@@ -370,14 +376,16 @@ public class ReturnCodesGenerationConsumer {
 		return CryptoAdapters.convert(voterVoteCastReturnCodeGenerationSecretKey);
 	}
 
-	private void logEncryptedConfirmationKeySuccessfullyExponentiated(final String verificationCardSetId, final String verificationCardId) {
+	private void logEncryptedConfirmationKeySuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
+			final String verificationCardId) {
 		ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
 		ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context, verificationCardId);
 
 		SECURE_LOGGER.info(message);
 	}
 
-	private void logEncryptedPartialChoiceCodesSuccessfullyExponentiated(final String verificationCardSetId, final String verificationCardId) {
+	private void logEncryptedPartialChoiceCodesSuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
+			final String verificationCardId) {
 		ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
 		ReturnCodesMessage message = returnCodesMessageFactory
 				.buildEncryptedPartialChoiceReturnCodeExponentiationLogMessage(context, verificationCardId);
@@ -385,7 +393,8 @@ public class ReturnCodesGenerationConsumer {
 		SECURE_LOGGER.info(message);
 	}
 
-	private void sendResponse(final ChoiceCodeGenerationDTO<ReturnCodeGenerationRequestPayload> choiceCodeGenerationDTO,
+	private void sendResponse(final String electionEventId, final String verificationCardSetId, final GqGroup gqGroup,
+			final ChoiceCodeGenerationDTO<ReturnCodeGenerationRequestPayload> choiceCodeGenerationDTO,
 			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputList) throws KeyManagementException, PayloadSignatureException {
 
 		final int chunkId = choiceCodeGenerationDTO.getPayload().getChunkId();
