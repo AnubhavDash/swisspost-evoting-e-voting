@@ -34,7 +34,7 @@ import ch.post.it.evoting.sdm.infrastructure.JsonConstants;
 import ch.post.it.evoting.sdm.utils.JsonUtils;
 
 /**
- * Implementation of operations with voting card set.
+ * Implementation of operations on voting card sets.
  */
 @Repository
 public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implements VotingCardSetRepository {
@@ -139,9 +139,7 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return votingCardSet.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
 	}
 
-	// get voting card set in json object format. This method assumes that there
-	// is just one element as result of the
-	// search.
+	// Gets a voting card set in JSON format.
 	@Override
 	public JsonObject getVotingCardSetJson(final String electionEventId, final String votingCardSetId) throws ResourceNotFoundException {
 		JsonObject votingCardSet;
@@ -154,7 +152,7 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		} else {
 			JsonArray votingCardSetResultList = JsonUtils.getJsonObject(votingCardSetResultListAsJson).getJsonArray(JsonConstants.RESULT);
 
-			// Assume that there is just one element as result of the search.
+			// Searching for a specific electionEventId and votingCardSetId returns just one element in the JsonArray
 			if (votingCardSetResultList != null && !votingCardSetResultList.isEmpty()) {
 				votingCardSet = votingCardSetResultList.getJsonObject(0);
 			} else {

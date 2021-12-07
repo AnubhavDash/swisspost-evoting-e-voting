@@ -12,7 +12,7 @@ import ch.post.it.evoting.sdm.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.sdm.domain.model.EntityRepository;
 
 /**
- * Interface providing operations with voting card set.
+ * Interface providing operations with voting card sets.
  */
 public interface VotingCardSetRepository extends EntityRepository {
 
@@ -40,11 +40,11 @@ public interface VotingCardSetRepository extends EntityRepository {
 	void updateRelatedVerificationCardSet(String votingCardIds, String verificationCardSetId);
 
 	/**
-	 * Lists authorities matching which belong to the specified election event.
+	 * Lists the voting cards sets corresponding to a specific election event ID.
 	 *
 	 * @param electionEventId the election event identifier
-	 * @return the authorities in JSON format
-	 * @throws DatabaseException failed to list the authorities
+	 * @return the voting card sets in JSON format
+	 * @throws DatabaseException if the operation failed to list the voting card sets
 	 */
 	String listByElectionEvent(String electionEventId);
 

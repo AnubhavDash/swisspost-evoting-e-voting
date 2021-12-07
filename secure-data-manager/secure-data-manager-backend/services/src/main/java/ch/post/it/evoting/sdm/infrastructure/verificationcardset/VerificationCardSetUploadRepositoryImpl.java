@@ -111,11 +111,11 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 	}
 
 	/**
-	 * Handles response in case it is not successful.
+	 * Handles response if the request failed.
 	 *
-	 * @param response     the response to handle.
-	 * @param errorMessage an error message in case the response is not successful.
-	 * @throws VerificationCardSetUploadRepositoryException with {@code errorMessage} if the response is not successful.
+	 * @param response     the response of the failed request to handle.
+	 * @param errorMessage an error message if the request failed.
+	 * @throws VotingCardSetUploadRepositoryException with {@code errorMessage} if the failure response could not be converted to a String.
 	 */
 	private void handleErrorResponse(final Response<ResponseBody> response, final String errorMessage) {
 		if (!response.isSuccessful()) {

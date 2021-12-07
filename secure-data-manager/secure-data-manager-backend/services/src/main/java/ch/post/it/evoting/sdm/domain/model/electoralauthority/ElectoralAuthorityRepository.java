@@ -22,11 +22,11 @@ public interface ElectoralAuthorityRepository extends EntityRepository {
 	void updateRelatedBallotBox(List<String> list);
 
 	/**
-	 * Lists authorities matching which belong to the specified election event.
+	 * Lists the electoral authorities matching a specific election event ID.
 	 *
 	 * @param electionEventId the election event identifier
-	 * @return the authorities in JSON format
-	 * @throws DatabaseException failed to list the authorities
+	 * @return the electoral authorities in JSON format
+	 * @throws DatabaseException failed to list the electoral authorities
 	 */
 	String listByElectionEvent(String electionEventId);
 }

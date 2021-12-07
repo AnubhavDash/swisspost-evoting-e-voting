@@ -54,17 +54,17 @@ public interface ElectoralAuthorityUploadRepository {
 			JsonObject json);
 
 	/**
-	 * Checks if there is information for the election Event in the EI context
+	 * Checks if there is information for the specific election event ID in the election information (EI) context.
 	 *
-	 * @param electionEvent - identifier of the electionevent
+	 * @param electionEvent - identifier of the election event
 	 * @return
 	 */
 	boolean checkEmptyElectionEventDataInEI(String electionEvent);
 
 	/**
-	 * Checks if there is information for the election Event in the EI context
+	 * Checks if there is information for the specific election event ID in the authentication (AU) context.
 	 *
-	 * @param electionEvent - identifier of the electionevent
+	 * @param electionEvent - identifier of the election event
 	 * @return
 	 */
 	boolean checkEmptyElectionEventDataInAU(String electionEvent);

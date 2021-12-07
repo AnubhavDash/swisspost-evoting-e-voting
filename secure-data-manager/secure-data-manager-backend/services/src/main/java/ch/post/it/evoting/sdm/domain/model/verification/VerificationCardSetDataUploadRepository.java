@@ -9,12 +9,13 @@ import java.io.InputStream;
 import javax.json.JsonObject;
 
 /**
- * Interface providing upload operations with verificationCardSets card set.
+ * Interface providing upload operations to verification card sets.
  */
 public interface VerificationCardSetDataUploadRepository {
 
 	/**
-	 * Uploads codes mapping from a given stream. Client is responsible for closing stream.
+	 * Uploads the Return Codes mapping table from a given stream.
+     * The client is responsible for closing the stream.
 	 *
 	 * @param electionEventId       the election event identifier
 	 * @param verificationCardSetId the verification card set identifier
@@ -25,8 +26,8 @@ public interface VerificationCardSetDataUploadRepository {
 	void uploadCodesMapping(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream) throws IOException;
 
 	/**
-	 * Uploads the verification card data from a given stream. Client is responsible for closing the
-	 * stream.
+	 * Uploads the verification card data from a given stream. 
+	 * The client is responsible for closing the stream.
 	 *
 	 * @param electionEventId       the election event identifier
 	 * @param verificationCardSetId the verification card set identifier
@@ -37,13 +38,13 @@ public interface VerificationCardSetDataUploadRepository {
 	void uploadVerificationCardData(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream) throws IOException;
 
 	/**
-	 * Uploads the verification card set data from a given stream. Client is responsible for closing
-	 * the stream.
+	 * Uploads the verification card set data given a voter information JSON object
+	 * The client is responsible for closing the stream.
 	 *
-	 * @param electionEventId       the election event identifier
-	 * @param verificationCardSetId the verification card set identifier
-	 * @param adminBoardId          the administrative board identifier
-	 * @param stream                the stream
+	 * @param electionEventId         the election event identifier
+	 * @param verificationCardSetId   the verification card set identifier
+	 * @param adminBoardId            the administrative board identifier
+	 * @param voterInformationString  the voter information as a JSON object
 	 * @throws IOException failed to upload the data.
 	 */
 	void uploadVerificationCardSetData(String electionEventId, String verificationCardSetId, String adminBoardId, JsonObject voterInformationString)

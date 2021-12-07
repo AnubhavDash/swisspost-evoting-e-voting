@@ -30,7 +30,7 @@ import ch.post.it.evoting.sdm.infrastructure.JsonConstants;
 import ch.post.it.evoting.sdm.utils.JsonUtils;
 
 /**
- * Implementation of operations with ballot box.
+ * Implementation of operations on ballot boxes.
  */
 @Repository
 public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements BallotBoxRepository {

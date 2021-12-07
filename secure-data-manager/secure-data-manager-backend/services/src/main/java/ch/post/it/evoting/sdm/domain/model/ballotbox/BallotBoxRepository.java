@@ -9,12 +9,12 @@ import ch.post.it.evoting.sdm.application.exception.DatabaseException;
 import ch.post.it.evoting.sdm.domain.model.EntityRepository;
 
 /**
- * Interface providing operations with ballot box.
+ * Interface providing operations on ballot boxes.
  */
 public interface BallotBoxRepository extends EntityRepository {
 
 	/**
-	 * Returns the ballot id from the ballot box identified by the given id.
+	 * Returns the ballot id from the ballot box identified by the given ballotBoxId.
 	 *
 	 * @param ballotBoxId identifies the ballot box where to search.
 	 * @return the ballot identifier.
@@ -38,19 +38,19 @@ public interface BallotBoxRepository extends EntityRepository {
 	void updateRelatedBallotAlias(List<String> id);
 
 	/**
-	 * Returns entities based on an electoral authority
+	 * Returns the ballot boxes corresponding to a specific electoral authority ID
 	 *
-	 * @param id - identifier of
-	 * @return
+	 * @param id the electoralAuthorityId
+	 * @return the ballot boxes in JSON format
 	 */
 	String findByElectoralAuthority(String id);
 
 	/**
-	 * Lists authorities matching which belong to the specified election event.
+	 * Lists the ballot boxes corresponding to a specific election event ID
 	 *
 	 * @param electionEventId the election event identifier
-	 * @return the authorities in JSON format
-	 * @throws DatabaseException failed to list the authorities
+	 * @return the ballot boxes in JSON format
+	 * @throws DatabaseException failed to list the ballot boxes
 	 */
 	String listByElectionEvent(String electionEventId);
 }
