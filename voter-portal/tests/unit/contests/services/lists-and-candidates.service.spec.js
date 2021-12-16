@@ -32,14 +32,6 @@ describe('Lists And Candidates Service', () => {
 			ListService = _ListService_;
 			CandidateService = _CandidateService_;
 
-			window.ovWorker = {
-				precomputePartialChoiceCode: () => {
-					// Empty function
-				},
-			};
-
-			spyOn(window.ovWorker, 'precomputePartialChoiceCode');
-
 			contest = angular.copy(contestInitialState);
 			addParentsReferences(contest);
 
@@ -148,7 +140,6 @@ describe('Lists And Candidates Service', () => {
 			blueList = contest.lists.filter(list => list.name === 'Blue List')[0];
 			greenList = contest.lists.filter(list => list.name === 'Green List')[0];
 
-			spyOn(ContestService, 'precomputePartialChoiceCode');
 			getMaxAvailableSeatsSpy = spyOn(ListService, 'getMaxAvailableSeats');
 			clearListSpy = spyOn(ListsAndCandidatesService, 'clearList');
 
@@ -163,9 +154,6 @@ describe('Lists And Candidates Service', () => {
 			ListsAndCandidatesService.addSelectedListToContest(blueList);
 
 			expect(clearListSpy).toHaveBeenCalledWith(greenList.parent);
-
-			expect(ContestService.precomputePartialChoiceCode)
-				.toHaveBeenCalledWith(blueList);
 
 			expect(contest.selectedLists).toContain(blueList);
 			expect(contest.selectedCandidates).toEqual(blueList.candidates);

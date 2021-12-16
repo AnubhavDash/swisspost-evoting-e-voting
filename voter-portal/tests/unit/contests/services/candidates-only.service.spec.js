@@ -32,14 +32,6 @@ describe('Candidates Only Service', () => {
 			ListService = _ListService_;
 			CandidateService = _CandidateService_;
 
-			window.ovWorker = {
-				precomputePartialChoiceCode: () => {
-					// Empty function
-				},
-			};
-
-			spyOn(window.ovWorker, 'precomputePartialChoiceCode');
-
 			contest = angular.copy(contestInitialState);
 			addParentsReferences(contest);
 
@@ -164,13 +156,6 @@ describe('Candidates Only Service', () => {
 
 			expect(contest.selectedCandidates
 				.filter(candidate => candidate.isBlank === true).length).toBe(0);
-
-			expect(window.ovWorker.precomputePartialChoiceCode)
-				.toHaveBeenCalled();
-
-			expect(window.ovWorker.precomputePartialChoiceCode.calls.count())
-				.toBe(blueList.candidates.length);
-
 		});
 
 		it('marks the candidates of the selected list as chosen', () => {

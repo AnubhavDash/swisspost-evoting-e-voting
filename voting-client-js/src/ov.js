@@ -80,25 +80,6 @@ const OV = {
 		'use strict';
 		return OV.session('verificationCardSecret').toString();
 	},
-	getSessionData: function (key) {
-		'use strict';
-		return OV.session(key);
-	},
-	getRandomInt: function (length) {
-		'use strict';
-		return secureRandomService
-			.newRandomGenerator()
-			.nextBigIntegerByDigits(length)
-			.toString();
-	},
-	getRandomBytes: function (length) {
-		'use strict';
-		return codec.base64Encode(
-			codec.binaryEncode(
-				secureRandomService.newRandomGenerator().nextBytes(length),
-			),
-		);
-	},
 
 	// message processing API / vote cycle
 	processInformationsResponse: require('./client/request-ballot.js')
@@ -132,17 +113,6 @@ const OV = {
 	parseCastResponse: require('./parsers/cast-response.js'),
 	parseVerificationCard: require('./parsers/verification-card.js'),
 	parseCredentials: require('./parsers/credential-extractor.js'),
-
-	// pre-computations
-	precomputeEncrypterValues: require('./protocol/precompute/encrypter-values.js')
-		.precomputeEncryptionValues,
-	deserializeEncrypterValues: require('./protocol/precompute/encrypter-values.js')
-		.deserializeEncryptionValues,
-	precomputePartialChoiceCode: require('./protocol/precompute/partial-choice-codes.js')
-		.precomputePartialChoiceCode,
-	getPrecomputedPartialChoiceCodes: require('./protocol/precompute/partial-choice-codes.js')
-		.getPrecomputedPartialChoiceCodes,
-	precomputeProofs: require('./protocol/precompute/proofs.js').precomputeProofs,
 
 	// encryption
 	encryptRho: require('./protocol/cipher.js').encryptRho,

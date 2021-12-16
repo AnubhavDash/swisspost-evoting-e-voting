@@ -35,9 +35,6 @@ module.exports = (function () {
 
 	const createVoteRequest = function (
 		encodedVotingOptionsInt,
-		serializedEncrypterValues,
-		precomputedPCC,
-		precomputeProofValues,
 		correctness
 	) {
 
@@ -56,27 +53,17 @@ module.exports = (function () {
 		});
 
 		// get correctnessIds
-
 		const correctnessIds = encodedVotingOptionsInt.map(function (o) {
 			return correctness[o] || [];
 		});
 
-		let encrypterValues = null;
-		if (serializedEncrypterValues) {
-			encrypterValues = OV.deserializeEncrypterValues(
-				serializedEncrypterValues,
-			);
-		}
-
 		// encrypt rho
-
 		const rho = arrayCompressor.compressZpGroupElements(encodedVotingOptions);
 
 		// encryptedOptions represent E1 from the protocol
 		const encryptedOptions = OV.encryptRho(
 			rho,
-			session('encParams'),
-			encrypterValues,
+			session('encParams')
 		);
 
 		// generate partial choice codes
@@ -84,16 +71,14 @@ module.exports = (function () {
 		const partialChoiceCodes = OV.generatePartialChoiceCodes(
 			encodedVotingOptions,
 			session('encParams'),
-			session('verificationCardSecret'),
-			precomputedPCC,
+			session('verificationCardSecret')
 		);
 
 		// encrypt partial choice codes
 
 		const encryptedPCC = OV.encryptPartialChoiceCodes(
 			partialChoiceCodes,
-			session('encParams'),
-			encrypterValues,
+			session('encParams')
 		);
 
 		// generate cipher text exponentiations
@@ -109,8 +94,7 @@ module.exports = (function () {
 		const exponentiationProof = OV.generateExponentiationProof(
 			session('encParams'),
 			cipherTextExponentiations,
-			session('verificationCardPublicKey').publicKey,
-			precomputeProofValues,
+			session('verificationCardPublicKey').publicKey
 		);
 
 		// generate plaintextEquality proof
@@ -120,8 +104,7 @@ module.exports = (function () {
 			encryptedOptions,
 			encryptedPCC,
 			session('verificationCardSecret'),
-			cipherTextExponentiations,
-			precomputeProofValues,
+			cipherTextExponentiations
 		);
 
 		// sign vote
@@ -192,18 +175,12 @@ module.exports = (function () {
 
 	const sendVote = function (
 		options,
-		encrypterValues,
-		precomputedPCC,
-		precomputeProofValues,
 		correctness
 	) {
 		const deferred = Q.defer();
 
 		const voteRequestData = createVoteRequest(
 			options,
-			encrypterValues,
-			precomputedPCC,
-			precomputeProofValues,
 			correctness
 		);
 

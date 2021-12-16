@@ -92,10 +92,7 @@ module.exports = function (
 		contest.displayedLists.length = 0;
 		contest.displayedLists.push(list);
 
-		ListService.addListCandidatesToContest(
-			list,
-			ContestService.precomputePartialChoiceCode,
-		);
+		ListService.addListCandidatesToContest(list);
 
 		return {
 			contestId: contest.id,

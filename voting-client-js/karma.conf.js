@@ -26,7 +26,7 @@ module.exports = function (config) {
 		files: [
 			paths.js.entryFile,
 			`${paths.unitTests.baseDir}/mocks/testdata.js`,
-			`${paths.unitTests.baseDir}/**/!(precompute|proofs).spec.js`,
+			`${paths.unitTests.baseDir}/**/!(proofs).spec.js`,
 		],
 
 		preprocessors: {

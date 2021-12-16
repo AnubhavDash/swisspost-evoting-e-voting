@@ -36,7 +36,7 @@ module.exports = (function () {
 	const generateExponentiationProof = function (
 		encryptionParms,
 		cipherTextExponentiations,
-		verificationCardPublicKey,
+		verificationCardPublicKey
 	) {
 
 		const publicKey = elgamalService.newPublicKey(
@@ -62,16 +62,9 @@ module.exports = (function () {
 		voteEncryption,
 		prcEncryption,
 		verificationCardSecret,
-		cipherTextExponentiations,
-		precomputeProofValues,
+		cipherTextExponentiations
 	) {
 		const generatorOptions = {};
-		if (precomputeProofValues && precomputeProofValues.plaintextEquality) {
-			generatorOptions.preComputation = proofService.newPreComputation(
-				precomputeProofValues.plaintextEquality,
-			);
-		}
-
 		const ebPubKey = encryptionParms.optionsEncryptionKey;
 		const prcPubKey = encryptionParms.choiceCodesEncryptionKey;
 

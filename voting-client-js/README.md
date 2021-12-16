@@ -75,7 +75,6 @@ The tests can be run, using one of the following three browsers:
 The browser used for the tests can be changed in the following three files, which reside in the top level directory of this package,
 
 - `karma.conf.js`
-- `karma.precompute.conf.js`
 - `karma.proofs.conf.js`
 
 by replacing the default browser with the browser of your choice in the following line:

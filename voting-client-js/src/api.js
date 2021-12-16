@@ -357,25 +357,16 @@ if (isWorker) {
              to show to the user.
              @memberof! OvApi
              @param {string[]} voteOptions The vote options: BigIntegers as strings
-             @param {?ElGamalEncrypterValues} encrypterValues precomputed values, can be null
-             @param {?String[]} precomputedPCC precomputed partial choice codes, can be null
-             @param {?Object} precomputedProofValues precomputed proof values, can be null
              @param {Object} correctness correctness id map as found in ballot
              @returns {promise|string[]} The choice codes
 			 */
 			sendVote: function (
 				voteOptions,
-				encrypterValues,
-				precomputedPCC,
-				precomputedProofValues,
 				correctness
 			) {
 				return workers.main.invoke(
 					'sendVote',
 					voteOptions,
-					encrypterValues,
-					precomputedPCC,
-					precomputedProofValues,
 					correctness
 				);
 			},
@@ -440,186 +431,7 @@ if (isWorker) {
 			 */
 			getSerializedVerificationCardSecret: function () {
 				return workers.main.invoke('getSerializedVerificationCardSecret');
-			},
-
-			/**
-             Returns session data
-             @memberof! OvApi
-             @param {string} key session data element key to return
-             @returns {String} the session data element
-			 */
-			getSessionData: function (key) {
-				return workers.main.invoke('getSessionData', key);
-			},
-
-			/**
-             Returns a (pseudo) random integer of given bitlength
-             @memberof! OvApi
-             @param {int} length bitlength
-             @returns {String} String representation of the integer
-			 */
-			getRandomInt: function (length) {
-				return workers.main.invoke('getRandomInt', length);
-			},
-			/**
-             Returns (pseudo) random bytes
-             @memberof! OvApi
-             @param {int} length length in bytes
-             @returns {String} base 64 encoded random bytes
-			 */
-			getRandomBytes: function (length) {
-				return workers.main.invoke('getRandomBytes', length);
-			},
-		};
-	};
-
-	// ----------------------------------------------------------------
-	// OvWorker: Online Voting web worker
-
-	/**
-     @global
-     @class OvWorker
-     @classdesc Generic online voting helper worker
-     @constructor
-     @param {configuration_options} [options] Configuration options
-     @param {String} [name] A name for this worker
-     @example
-     window.ovWorker = new OvWorker({
- lib: 'my/custom/path/ov-api.js',
-});
-     ovWorker.init().then(function() {
- console.log('Worker ready!');
-});
-	 */
-
-	self.OvWorker = function (options, name) {
-		let workers = {};
-		const workerName = name || 'helper';
-
-		if (options) {
-			OV.config(_.assign(OV.config(), options));
-		}
-
-		return {
-			/**
-             OvWorker initialization
-             @memberof! OvWorker
-             @returns {promise|void}
-             @example
-             OvWorker.init().then(function() {
-   console.log('Worker ready!');
-});
-			 */
-			init: function () {
-				const deferred = Q.defer();
-				workers.precompute = new CryptoWorker(OV.config('lib'));
-
-				Q.allSettled([
-					workers.precompute.invoke(
-						'initWorker',
-						workerName,
-						JSON.stringify(OV.config()),
-					),
-				]).done(function () {
-					deferred.resolve('ok');
-				});
-
-				return deferred.promise;
-			},
-
-			/**
-             OvWorker termination
-             @memberof! OvWorker
-             @returns {void}
-			 */
-			terminate: function () {
-				if (workers) {
-					_.each(workers, function (worker) {
-						try {
-							worker.worker.terminate();
-						} catch (e) {
-							//This block is intentionality left blank
-						}
-					});
-				}
-				workers = {};
-			},
-
-			/**
-             Sets/overrides configuration parameters supplied in the options object.
-             @memberof! OvWorker
-             @param {configuration_options} [options] Configuration options
-             @returns {promise|void}
-			 */
-			configure: function (options) {
-				OV.config(_.assign(OV.config(), options));
-				return workers.precompute.invoke(
-					'updateConfig',
-					JSON.stringify(OV.config()),
-				);
-			},
-
-			/**
-             Starts precomputation of encryption values
-             @memberof! OvWorker
-             @param {EncryptionParameters} serializedEncParams The encryption parameters, as provided by OvApi.getSerializedEncryptionParams
-             @returns {promise|EncrypterValues}
-			 */
-			precomputeEncrypterValues: function (serializedEncParams) {
-				return workers.precompute.invoke(
-					'precomputeEncrypterValues',
-					serializedEncParams,
-				);
-			},
-
-			/**
-             Starts precomputation of proof values
-             @memberof! OvWorker
-             @param {EncryptionParameters} serializedEncParams The encryption parameters, as provided by OvApi.getSerializedEncryptionParams
-             @param {EncrypterValues} serializedEncrypterValues Encrypter values as returned by precoputeEncrypterValues
-             @returns {promise|ProofValues}
-			 */
-			precomputeProofValues: function (
-				serializedEncParams,
-				serializedEncrypterValues,
-			) {
-
-				return workers.precompute.invoke(
-					'precomputeProofs',
-					serializedEncParams,
-					serializedEncrypterValues,
-				);
-			},
-
-			/**
-             Submits a partial choice code for generation
-             @memberof! OvWorker
-             @param {EncryptionParameters} serializedEncParams The encryption parameters, as provided by OvApi.getSerializedEncryptionParams
-             @param {String} serializedOption The voting option (BigInteger as String)
-             @param {String} serializedExponent  The verification card secret key)  (BigInteger as String)
-             @returns {void}
-			 */
-			precomputePartialChoiceCode: function (
-				serializedEncParams,
-				serializedOption,
-				serializedExponent,
-			) {
-				return workers.precompute.invokeAndForget(
-					'precomputePartialChoiceCode',
-					serializedEncParams,
-					serializedOption,
-					serializedExponent,
-				);
-			},
-
-			/**
-             Retrieves the list of precomputed partial choice codes.
-             @memberof! OvWorker
-             @returns {promise|String[]}
-			 */
-			getPrecomputedPartialChoiceCodes: function () {
-				return workers.precompute.invoke('getPrecomputedPartialChoiceCodes');
-			},
+			}
 		};
 	};
 }

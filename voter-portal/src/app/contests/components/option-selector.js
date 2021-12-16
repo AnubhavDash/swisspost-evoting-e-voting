@@ -15,10 +15,6 @@ module.exports = function (ContestService) {
 			scope.resetRadio = function () {
 				scope.question.chosen = '';
 			};
-
-			scope.precompute = function (option) {
-				ContestService.precomputePartialChoiceCode(option);
-			};
 		},
 	};
 };

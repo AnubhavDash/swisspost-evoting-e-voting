@@ -163,13 +163,9 @@ module.exports = function (
 		_this.clearList(contest);
 
 		list.chosen = true;
-		ContestService.precomputePartialChoiceCode(list);
 		contest.selectedLists.push(list);
 
-		ListService.addListCandidatesToContest(
-			list,
-			ContestService.precomputePartialChoiceCode,
-		);
+		ListService.addListCandidatesToContest(list);
 
 		return {
 			contestId: contest.id,

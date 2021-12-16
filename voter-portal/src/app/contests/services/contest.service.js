@@ -15,18 +15,6 @@ module.exports = function (
 	let _this = {};
 
 	/**
-	 * submit the precomputation of the partial choice code
-	 * whenever an option is selected
-	 */
-	const precomputePartialChoiceCode = option => {
-		ovWorker.precomputePartialChoiceCode(
-			sessionService.getEncParams(),
-			option.prime,
-			sessionService.getVerificationKey(),
-		);
-	};
-
-	/**
 	 * Get the contest's template type
 	 */
 	const isType = function (type) {
@@ -85,8 +73,6 @@ module.exports = function (
 
 		// add new one
 		candidate.chosen++;
-
-		precomputePartialChoiceCode(candidate);
 
 		contest.selectedCandidates[position] = candidate;
 	};
@@ -446,7 +432,6 @@ module.exports = function (
 	};
 
 	_this = {
-		precomputePartialChoiceCode,
 		isType,
 		canCumulate,
 		mapContestDetails,

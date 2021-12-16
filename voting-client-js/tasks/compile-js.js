@@ -102,20 +102,6 @@ gulp.task('unit-tests:all', function (done) {
 
 });
 
-gulp.task('unit-tests:precompute', function (done) {
-	if (argv['skip-unit-tests']) {
-		console.log('[!] unit-tests skipped [!]');
-		done();
-		return;
-	}
-
-	new KarmaServer({
-		configFile: __dirname + '/../karma-precompute.conf.js',
-		singleRun: true,
-	}, done).start();
-
-});
-
 
 gulp.task('unit-tests:proofs', function (done) {
 	if (argv['skip-unit-tests']) {
@@ -131,7 +117,7 @@ gulp.task('unit-tests:proofs', function (done) {
 
 });
 
-gulp.task('unit-tests', gulp.series('unit-tests:all'/*, 'unit-tests:precompute', 'unit-tests:proofs'*/));
+gulp.task('unit-tests', gulp.series('unit-tests:all'/*, 'unit-tests:proofs'*/));
 
 /**
  * Bundles, minifies (if production flag is true), generates the

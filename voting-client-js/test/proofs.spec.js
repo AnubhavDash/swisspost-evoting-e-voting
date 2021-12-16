@@ -28,10 +28,6 @@ describe('Proofs api', function () {
 		);
 
 		// encrypt vote
-		const serializedEncrypterValues = OV.precomputeEncrypterValues(encParms);
-		const encrypterValues = OV.deserializeEncrypterValues(
-			serializedEncrypterValues,
-		);
 		const keyValue = forge.jsbn.BigInteger.ONE;
 		const element = mathematicalService.newZpGroupElement(
 			encParms.p,
@@ -41,8 +37,7 @@ describe('Proofs api', function () {
 		const messages = [element];
 		const encryptedOptions = OV.encryptRho(
 			messages,
-			encParms,
-			encrypterValues,
+			encParms
 		);
 
 		const verificationCardPublicKey = JSON.parse(
@@ -109,11 +104,6 @@ describe('Proofs api', function () {
 		);
 
 		// encrypt vote
-
-		const serializedEncrypterValues = OV.precomputeEncrypterValues(encParms);
-		const encrypterValues = OV.deserializeEncrypterValues(
-			serializedEncrypterValues,
-		);
 		const keyValue = forge.jsbn.BigInteger.ONE;
 		const element = mathematicalService.newZpGroupElement(
 			encParms.p,
@@ -123,8 +113,7 @@ describe('Proofs api', function () {
 		const messages = [element];
 		const encryptedOptions = OV.encryptRho(
 			messages,
-			encParms,
-			encrypterValues,
+			encParms
 		);
 
 		// generate and encrypt partial choice return codes

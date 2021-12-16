@@ -14,10 +14,6 @@ describe('Cipher api', function () {
 
 	it('should cipher an array of elements', function () {
 		const encParms = OV.parseEncryptionParams(TD.authResponse);
-		const serializedEncrypterValues = OV.precomputeEncrypterValues(encParms);
-		const encrypterValues = OV.deserializeEncrypterValues(
-			serializedEncrypterValues,
-		);
 
 		const keyValue = forge.jsbn.BigInteger.ONE;
 		const rho = mathematicalService.newZpGroupElement(
@@ -25,10 +21,10 @@ describe('Cipher api', function () {
 			encParms.q,
 			keyValue,
 		);
+
 		const ciphered = OV.encryptRho(
 			rho,
-			encParms,
-			encrypterValues,
+			encParms
 		);
 
 		expect(ciphered).toBeDefined();

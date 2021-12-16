@@ -23,14 +23,6 @@ describe('Candidate Service', () => {
 
 		CandidateService = _CandidateService_;
 
-		window.ovWorker = {
-			precomputePartialChoiceCode: () => {
-				// Empty function
-			},
-		};
-
-		spyOn(window.ovWorker, 'precomputePartialChoiceCode');
-
 		contest = angular.copy(contestInitialState);
 
 		addParentsReferences(contest);
