@@ -22,8 +22,6 @@ import org.springframework.batch.core.job.builder.FlowBuilder;
 import org.springframework.batch.core.job.flow.Flow;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
 import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.item.ItemProcessor;
-import org.springframework.batch.item.ItemReader;
 import org.springframework.batch.item.ItemWriter;
 import org.springframework.batch.item.support.CompositeItemWriter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -228,7 +226,7 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	ItemProcessor<NodeContributions, List<VcIdCombinedReturnCodesGenerationValues>> encryptedLongReturnCodesCombiner(
+	EncryptedLongReturnCodesCombiner encryptedLongReturnCodesCombiner(
 			@Value("#{jobExecutionContext['" + Constants.PLATFORM_ROOT_CA_CERTIFICATE + "']}")
 			final String platformRootCACertificate) {
 
@@ -244,7 +242,7 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	ItemReader<NodeContributions> nodeContributionsReader(
+	NodeContributionsReader nodeContributionsReader(
 			@Value("#{jobExecutionContext['" + Constants.BASE_PATH + "']}")
 			final String basePath,
 			@Value("#{jobExecution}")
@@ -333,7 +331,7 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	ItemReader<VcIdCombinedReturnCodesGenerationValues> computedValuesReader() {
+	ComputedValuesReader computedValuesReader() {
 		return new ComputedValuesReader(computedValuesQueue());
 	}
 
