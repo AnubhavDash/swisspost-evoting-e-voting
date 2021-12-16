@@ -10,14 +10,11 @@
 	<appender name="LOGGER"
 						class="ch.qos.logback.core.rolling.RollingFileAppender">
 		<file>${user.home}/sdm/logs/sdm.log</file>
-		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
 			<!-- rollover daily -->
 			<fileNamePattern>sdm-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
-			<timeBasedFileNamingAndTriggeringPolicy
-					class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-				<!-- or whenever the file size reaches 100MB -->
-				<maxFileSize>100MB</maxFileSize>
-			</timeBasedFileNamingAndTriggeringPolicy>
+			<!-- each file should be at most 100MB -->
+			<maxFileSize>100MB</maxFileSize>
 		</rollingPolicy>
 		<append>true</append>
 		<encoder>
