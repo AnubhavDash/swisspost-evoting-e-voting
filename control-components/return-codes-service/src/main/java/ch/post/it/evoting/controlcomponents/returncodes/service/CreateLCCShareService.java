@@ -107,8 +107,11 @@ public class CreateLCCShareService {
 		checkArgument(partialChoiceReturnCodes.getGroup().hasSameOrderAs(ccrjReturnCodesGenerationSecretKey.getGroup()),
 				"The partial choice return codes and return codes generation secret key must have the same group order.");
 
+		final CombinedCorrectnessInformation combinedCorrectnessInformation = combinedCorrectnessInformationRepository.findByElectionEventIdAndVerificationCardSetId(
+				context.getElectionEventId(), context.getVerificationCardSetId());
+
 		// Check correct number of partial choice return codes.
-		final int psi = getPsi(context.getElectionEventId(), context.getVerificationCardSetId());
+		final int psi = combinedCorrectnessInformation.getTotalNumberOfSelections();
 		checkArgument(partialChoiceReturnCodes.size() == psi,
 				String.format("The number of partial choice return codes (%s) must be equal to psi (%s).", partialChoiceReturnCodes.size(), psi));
 
@@ -151,8 +154,9 @@ public class CreateLCCShareService {
 		for (int i = 0; i < psi; i++) {
 			final GqElement pCC_id_i = partialChoiceReturnCodes.get(i);
 			final GqElement hpCC_id_i = pCC_id_i.hashAndSquare(hashService);
-
-			final byte[] lpCC_id_id = hashService.recursiveHash(hpCC_id_i, HashableString.from(vc_id), HashableString.from(ee));
+			final String ci = combinedCorrectnessInformation.getCorrectnessIdForSelectionIndex(i);
+			final byte[] lpCC_id_id = hashService.recursiveHash(hpCC_id_i, HashableString.from(vc_id), HashableString.from(ee),
+					HashableString.from(ci));
 			if (!allowList.get().contains(Base64.getEncoder().encodeToString(lpCC_id_id))) {
 				throw new IllegalArgumentException("The partial Choice Return Codes allow list does not contain the partial Choice Return Code.");
 			} else {
@@ -175,13 +179,6 @@ public class CreateLCCShareService {
 		computedVerificationCardsRepository.updateComputedVerificationCard(computedVerificationCard);
 
 		return new CreateLCCShareOutput(hpCC_id, lCC_j_id, K_j_id, pi_expLCC_j_id);
-	}
-
-	private int getPsi(final String electionEventId, final String verificationCardSetId) {
-		final CombinedCorrectnessInformation combinedCorrectnessInformation = combinedCorrectnessInformationRepository.findByElectionEventIdAndVerificationCardSetId(
-				electionEventId, verificationCardSetId);
-
-		return combinedCorrectnessInformation.getTotalNumberOfSelections();
 	}
 
 	private ZqElement deriveKey(final String verificationCardId, final ZqElement ccrjReturnCodesGenerationSecretKey) {

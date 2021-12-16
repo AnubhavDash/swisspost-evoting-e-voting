@@ -10,6 +10,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -35,7 +36,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.sdm.application.service.ControlComponentKeysAccessorService;
 import ch.post.it.evoting.sdm.application.service.ElectionEventService;
 import ch.post.it.evoting.sdm.application.service.PlatformRootCAService;
@@ -50,13 +50,11 @@ import ch.post.it.evoting.sdm.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.sdm.infrastructure.JsonConstants;
 import ch.post.it.evoting.sdm.utils.JsonUtils;
 
-/**
- * JUnit tests for class {@link VotingCardSetDataGeneratorServiceImpl}.
- */
 @ExtendWith(MockitoExtension.class)
 @ActiveProfiles("test")
 class VotingCardSetDataGeneratorServiceImplTest {
 
+	private static final String RESOURCES_FOLDER_NAME = "VotingCardSetDataGeneratorServiceImplTest";
 	private static final String resourcesDir = "src/test/resources/";
 	private static final String targetDir = "target/votingCardSetDataGeneratorServiceTest/";
 	private static final String electionEventId = "0b149cfdaad04b04b990c3b1d4ca7639";
@@ -65,8 +63,7 @@ class VotingCardSetDataGeneratorServiceImplTest {
 	private static final String votingCardSetRepositoryPath = "/votingCardSetRepository.json";
 	private static final String ballotBoxRepositoryPath = "/ballotBoxRepository.json";
 	private static final String electionEventRepositoryPath = "/electionEventRepository.json";
-	private static final String platformRootCAPath = "/mixing/platformRootCA.pem";
-	private static final String secureDataManagerPrivateKeyPath = "/secureDataManagerPrivateKey.json";
+	private static final String PLATFORM_ROOT_CA_PEM = "platformRootCA.pem";
 	private static final String certificatePropertiesDirname = "certificateProperties";
 	private static final String credentialSignCertificatePropertiesFilename = "credentialSignX509Certificate.properties";
 	private static final String credentialAuthCertificatePropertiessFilename = "credentialAuthX509Certificate.properties";
@@ -78,7 +75,6 @@ class VotingCardSetDataGeneratorServiceImplTest {
 	private static JsonObject ballotBoxRepositoryJson;
 	private static JsonObject electionEventRepositoryJson;
 	private static X509Certificate platformRootCA;
-	private static ElGamalPrivateKey secureDataManagerPrivateKey;
 	private static JsonArray choiceCodeKeysJsonArray;
 	@Spy
 	@InjectMocks
@@ -127,14 +123,10 @@ class VotingCardSetDataGeneratorServiceImplTest {
 		repoPath = Paths.get(repoUrl.toURI());
 		electionEventRepositoryJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
 
-		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getResource(platformRootCAPath);
+		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getClassLoader()
+				.getResource(RESOURCES_FOLDER_NAME + File.separator + PLATFORM_ROOT_CA_PEM);
 		repoPath = Paths.get(repoUrl.toURI());
 		platformRootCA = (X509Certificate) PemUtils.certificateFromPem(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
-
-		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getResource(secureDataManagerPrivateKeyPath);
-		repoPath = Paths.get(repoUrl.toURI());
-		String secureDataManagerPrivateKeyJsonStr = new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8);
-		secureDataManagerPrivateKey = ElGamalPrivateKey.fromJson(secureDataManagerPrivateKeyJsonStr);
 
 		choiceCodeKeysJsonArray = JsonUtils.getJsonArray(votingCardSetRepositoryJson.getString(JsonConstants.CHOICE_CODES_ENCRYPTION_KEY));
 	}

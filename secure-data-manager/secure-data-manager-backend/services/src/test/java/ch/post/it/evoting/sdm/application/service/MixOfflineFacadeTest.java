@@ -14,7 +14,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -57,6 +59,8 @@ import ch.post.it.evoting.sdm.infrastructure.service.ConfigurationEntityStatusSe
 
 class MixOfflineFacadeTest {
 
+	private static final String RESOURCES_FOLDER_NAME = "MixOfflineFacadeTest";
+
 	private static final int NUM_VOTES = 10;
 	private static final int UUID_LENGTH = 32;
 
@@ -83,20 +87,24 @@ class MixOfflineFacadeTest {
 	private MixnetShufflePayloadService mixnetShufflePayloadService;
 
 	@BeforeAll
-	static void setUpSuite() throws IOException {
+	static void setUpSuite() throws IOException, URISyntaxException {
 		electionEventId = genValidUUID();
 		ballotId = genValidUUID();
 		ballotBoxId = genValidUUID();
-
-		//Ballot options representation must be valid group elements
-		String ballotJson = readFileContent("src/test/resources/mixing/ballotForMixing.json");
-		ballot = new ObjectMapper().readValue(ballotJson, Ballot.class);
-
-		administrationBoardPrivateKey = readFileContent("src/test/resources/mixing/adminBoardPrivateKey.pem");
+		ballot = getBallotFromResourceFolder();
+		administrationBoardPrivateKey = readAdminBoardPrivateKey();
 	}
 
-	private static String readFileContent(String pathToFile) throws IOException {
-		return new String(Files.readAllBytes(Paths.get(pathToFile)), StandardCharsets.UTF_8);
+	private static Ballot getBallotFromResourceFolder() throws IOException {
+		return new ObjectMapper().readValue(
+				GenerateVerificationDataTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "ballotForMixing.json"),
+				Ballot.class);
+	}
+
+	private static String readAdminBoardPrivateKey() throws IOException, URISyntaxException {
+		return new String(Files.readAllBytes(Paths.get(
+				GenerateVerificationDataTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "adminBoardPrivateKey.pem")
+						.toURI())), StandardCharsets.UTF_8);
 	}
 
 	@BeforeEach

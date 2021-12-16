@@ -222,7 +222,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		// but rather with the chunk size as input of the algorithm.
 		LOGGER.debug("Generating verification data for verificationCardSet {} and chunk {}...", precomputeContext.getVerificationCardSetId(),
 				chunkId);
-		final GenVerDatOutput genVerDatOutput = genVerDat(chunkSize, encodedVotingOptions, precomputeContext.getElectionEventId());
+		final GenVerDatOutput genVerDatOutput = genVerDat(chunkSize, encodedVotingOptions, precomputeContext);
 
 		// Persist casting keys and verification card key pairs.
 		persistBallotCastingKeys(precomputeContext, genVerDatOutput);
@@ -308,7 +308,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 *
 	 * @param eligibleVoters       N<sub>E</sub>, the number of eligible voters. Must be strictly greater than 0.
 	 * @param encodedVotingOptions p&#771;, the encoded voting options as prime numbers. Must no contain any null.
-	 * @param electionEventId      the corresponding election event id.
+	 * @param verificationCardSet  the corresponding verification card set.
 	 * @return the generated verification data as a {@link GenVerDatOutput}.
 	 * @throws NullPointerException     if {@code encodedVotingOptions} is null.
 	 * @throws IllegalArgumentException if
@@ -319,14 +319,15 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 *                                  </ul>
 	 */
 	@SuppressWarnings("java:S117")
-	private GenVerDatOutput genVerDat(final int eligibleVoters, final List<GqElement> encodedVotingOptions, final String electionEventId) {
+	private GenVerDatOutput genVerDat(final int eligibleVoters, final List<GqElement> encodedVotingOptions,
+			final VerificationCardSet verificationCardSet) {
 		checkNotNull(encodedVotingOptions);
-		checkNotNull(electionEventId);
+		checkNotNull(verificationCardSet);
 		checkArgument(eligibleVoters > 0, "The number of eligible voters must be strictly greater than 0.");
 		checkArgument(encodedVotingOptions.stream().allMatch(Objects::nonNull), "The encoded voting options must not contain any null elements.");
 
 		final int N_E = eligibleVoters;
-		final String ee = electionEventId;
+		final String ee = verificationCardSet.getElectionEventId();
 		final int l_ID = Constants.BASE16_ID_LENGTH;
 		final ImmutableList<GqElement> p_tilde = ImmutableList.copyOf(encodedVotingOptions);
 		final ElGamalMultiRecipientPublicKey pk_setup = setupPublicKey;
@@ -338,6 +339,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
 		final BigInteger p = gqGroup.getP();
 		final RandomService randomService = new RandomService();
+		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(getBallot(verificationCardSet));
 
 		// Output variables.
 		final List<String> vc = new ArrayList<>();
@@ -360,7 +362,9 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 				final GqElement p_k = p_tilde.get(k);
 				final GqElement pCC_id_k = p_k.exponentiate(k_id);
 				final GqElement hpCC_id_k = pCC_id_k.hashAndSquare(hashService);
-				final byte[] lpCC_id_k = hashService.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee));
+				final String ci = combinedCorrectnessInformation.getCorrectnessIdForVotingOptionIndex(k);
+				final byte[] lpCC_id_k = hashService.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee),
+						HashableString.from(ci));
 				L_pCC.add(Base64.getEncoder().encodeToString(lpCC_id_k));
 
 				hpCC_id_elements.add(hpCC_id_k);
