@@ -60,7 +60,6 @@ import ch.post.it.evoting.sdm.config.actions.ExtendedAuthenticationService;
 import ch.post.it.evoting.sdm.config.commands.progress.ProgressManager;
 import ch.post.it.evoting.sdm.config.commands.voters.JobExecutionObjectContext;
 import ch.post.it.evoting.sdm.config.commands.voters.NodeContributionsPath;
-import ch.post.it.evoting.sdm.config.commands.voters.VotersGenerationTaskStaticContentProvider;
 import ch.post.it.evoting.sdm.config.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.sdm.config.commands.voters.VotersSerializationDestProvider;
 import ch.post.it.evoting.sdm.config.commands.voters.datapacks.generators.VerificationCardCredentialDataPackGenerator;
@@ -392,10 +391,8 @@ public class ConfigJobConfig {
 		final VotingCardGenerationJobExecutionContext jobExecutionContext = new VotingCardGenerationJobExecutionContext(
 				jobExecution.getExecutionContext());
 		final VotersParametersHolder holder = objectContext.get(jobExecutionContext.getJobInstanceId(), VotersParametersHolder.class);
-		final VotersGenerationTaskStaticContentProvider staticContentProvider = new VotersGenerationTaskStaticContentProvider(
-				holder.getEncryptionParameters(), holder);
 
-		return new VotingCardGenerator(holder, jobExecutionContext, pbkdfDeriver, staticContentProvider);
+		return new VotingCardGenerator(holder, jobExecutionContext, pbkdfDeriver);
 	}
 
 	@Bean

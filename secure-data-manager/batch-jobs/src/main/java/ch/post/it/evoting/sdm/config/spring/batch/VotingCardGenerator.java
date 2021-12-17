@@ -49,6 +49,7 @@ import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
+import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
@@ -66,7 +67,6 @@ import ch.post.it.evoting.sdm.commons.PathResolver;
 import ch.post.it.evoting.sdm.commons.domain.VcIdCombinedReturnCodesGenerationValues;
 import ch.post.it.evoting.sdm.config.actions.ExtendedAuthenticationService;
 import ch.post.it.evoting.sdm.config.commands.voters.JobExecutionObjectContext;
-import ch.post.it.evoting.sdm.config.commands.voters.VotersGenerationTaskStaticContentProvider;
 import ch.post.it.evoting.sdm.config.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.sdm.config.commands.voters.datapacks.beans.VerificationCardCodesDataPack;
 import ch.post.it.evoting.sdm.config.commands.voters.datapacks.beans.VerificationCardCredentialDataPack;
@@ -102,7 +102,6 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 	private final int numberOfVotingCards;
 	private final CryptoAPIPBKDFDeriver pbkdfDeriver;
 	private final VotersParametersHolder holder;
-	private final VotersGenerationTaskStaticContentProvider staticContentProvider;
 
 	@Autowired
 	LoggingFactory loggerFactory;
@@ -125,14 +124,13 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 	private PathResolver pathResolver;
 
 	public VotingCardGenerator(final VotersParametersHolder holder, final VotingCardGenerationJobExecutionContext jobExecutionContext,
-			final CryptoAPIPBKDFDeriver pbkdfDeriver, final VotersGenerationTaskStaticContentProvider staticContentProvider) {
+			final CryptoAPIPBKDFDeriver pbkdfDeriver) {
 		this.holder = holder;
 		this.jobExecutionContext = jobExecutionContext;
 		this.verificationCardSetId = jobExecutionContext.getVerificationCardSetId();
 		this.votingCardSetId = jobExecutionContext.getVotingCardSetId();
 		this.numberOfVotingCards = jobExecutionContext.getNumberOfVotingCards();
 		this.pbkdfDeriver = pbkdfDeriver;
-		this.staticContentProvider = staticContentProvider;
 	}
 
 	@VisibleForTesting
@@ -278,9 +276,9 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 		// Create the Vote Cast Return Code
 		final String voteCastReturnCode = voterCodesService.generateShortVoteCastReturnCode();
 
-		// Extract the list of encoded voting options
-		final List<ZpGroupElement> optionRepresentations = staticContentProvider.getOptionRepresentations();
-		final Map<BigInteger, List<String>> representationsWithCorrectness = staticContentProvider.getRepresentationsWithCorrectness();
+		// Extract the list of encoded voting options and create the combinedCorrectnessInformation
+		final List<BigInteger> encodedVotingOptions = enrichedBallot.getEncodedVotingOptions();
+		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(enrichedBallot);
 
 		final Map<String, BigInteger> choiceCodes2BallotVotingOptionOrderedBasedOnInsertion = new LinkedHashMap<>();
 
@@ -288,19 +286,20 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 		// Vote Cast Return Code.
 		final Map<String, String> shuffledCodesMappingTable = new TreeMap<>();
 
-		for (final Map.Entry<BigInteger, ZpGroupElement> entry : ballotVotingOptionToPreChoiceReturnCodes.entrySet()) {
+		final int n = encodedVotingOptions.size();
+		for(int k = 0 ; k < n; k++) {
 			final String shortChoiceCode = generateShortChoiceReturnCodeForVO(choiceCodes2BallotVotingOptionOrderedBasedOnInsertion);
+			final BigInteger encodedVotingOption = encodedVotingOptions.get(k);
 
 			// add to the map [short Choice Return Codes - encoded voting options]
-			choiceCodes2BallotVotingOptionOrderedBasedOnInsertion.put(shortChoiceCode, entry.getKey());
+			choiceCodes2BallotVotingOptionOrderedBasedOnInsertion.put(shortChoiceCode, encodedVotingOption);
 
 			final byte[] shortChoiceCodeAsBytes = shortChoiceCode.getBytes(StandardCharsets.UTF_8);
-			final ZpGroupElement preChoiceReturnCode = ballotVotingOptionToPreChoiceReturnCodes.get(entry.getKey());
+			final ZpGroupElement preChoiceReturnCode = ballotVotingOptionToPreChoiceReturnCodes.get(encodedVotingOption);
 
 			// create a long Choice Return Code
-			final List<String> attributesWithCorrectness = representationsWithCorrectness.get(entry.getKey());
-			final byte[] longChoiceCode = generateLongChoiceReturnCodeForVO(holder.getEeid(), verificationCardId, preChoiceReturnCode,
-					attributesWithCorrectness);
+			final List<String> correctnessId = Collections.singletonList(combinedCorrectnessInformation.getCorrectnessIdForVotingOptionIndex(k));
+			final byte[] longChoiceCode = generateLongChoiceReturnCodeForVO(holder.getEeid(), verificationCardId, preChoiceReturnCode, correctnessId);
 
 			// encrypt the Short Choice Return Code with the long Choice Return Code and add the generated entry to the map
 			final CodesMappingTableEntry codesMappingTableEntry;
@@ -320,13 +319,13 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 		// success - pre-Choice Return Codes successfully generated
 		logWriter.log(Level.DEBUG, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENVCC_SUCCESS_PRE_CHOICECODES_GENERATED)
 				.electionEvent(enrichedBallot.getElectionEvent().getId()).user(Constants.ADMIN_ID).objectId(verificationCardSetId)
-				.additionalInfo(Constants.VERIFC_ID, verificationCardId).additionalInfo("num_cc", Integer.toString(optionRepresentations.size()))
+				.additionalInfo(Constants.VERIFC_ID, verificationCardId).additionalInfo("num_cc", Integer.toString(n))
 				.createLogInfo());
 
 		// success - long Choice Return Code successfully generated
 		logWriter.log(Level.DEBUG, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENVCC_SUCCESS_LONGCHOICECODES_GENERATED)
 				.electionEvent(enrichedBallot.getElectionEvent().getId()).objectId(verificationCardSetId).user(Constants.ADMIN_ID)
-				.additionalInfo(Constants.VERIFC_ID, verificationCardId).additionalInfo("num_cc", Integer.toString(optionRepresentations.size()))
+				.additionalInfo(Constants.VERIFC_ID, verificationCardId).additionalInfo("num_cc", Integer.toString(n))
 				.createLogInfo());
 
 		final byte[] longVoteCastReturnCode = generateLongVoteCastReturnCode(enrichedBallot, holder.getEeid(), verificationCardId,
