@@ -19,7 +19,7 @@ module.exports = angular
 		$scope.data = {
 			voteCastCode: sessionService.voteCastCode
 		};
-		$scope.voteCastCodeFormated = [
+		$scope.voteCastReturnCodeFormatted = [
 			$scope.data.voteCastCode.toString().slice(0, 4),
 			' ',
 			$scope.data.voteCastCode.toString().slice(4),
