@@ -7,7 +7,7 @@
 	<parent>
 		<artifactId>commons</artifactId>
 		<groupId>ch.post.it.evoting.votingserver.commons</groupId>
-		<version>0.12.0.4-SNAPSHOT</version>
+		<version>0.12.2.1-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>arquillian-dependencies</artifactId>
