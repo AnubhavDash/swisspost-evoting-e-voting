@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.sdm.application.service.writers;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static ch.post.it.evoting.sdm.application.service.writers.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_FILENAME;
 import static ch.post.it.evoting.sdm.application.service.writers.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_SIGNATURE_FILENAME;
 import static ch.post.it.evoting.sdm.application.service.writers.VotePrimeFactorsFileRepository.DECOMPRESSED_VOTES_FILENAME;
@@ -80,11 +81,11 @@ class VotePrimeFactorsFileRepositoryTest {
 	private final String electionEventId = "3a2434c5a1004d71ac53b55d3ccdbfb8";
 
 	private final List<PrimeFactors> selectedEncodedVotingOptions = Arrays.asList(new PrimeFactors(ImmutableList
-			.of(GqElement.create(BigInteger.valueOf(35), group), GqElement.create(BigInteger.ONE, group),
-					GqElement.create(BigInteger.valueOf(21), group), GqElement.create(BigInteger.valueOf(7), group),
-					GqElement.create(BigInteger.valueOf(45), group))), new PrimeFactors(ImmutableList
-			.of(GqElement.create(BigInteger.valueOf(48), group), GqElement.create(BigInteger.valueOf(28), group),
-					GqElement.create(BigInteger.valueOf(25), group), GqElement.create(BigInteger.valueOf(53), group))));
+			.of(GqElementFactory.fromValue(BigInteger.valueOf(35), group), GqElementFactory.fromValue(BigInteger.ONE, group),
+					GqElementFactory.fromValue(BigInteger.valueOf(21), group), GqElementFactory.fromValue(BigInteger.valueOf(7), group),
+					GqElementFactory.fromValue(BigInteger.valueOf(45), group))), new PrimeFactors(ImmutableList
+			.of(GqElementFactory.fromValue(BigInteger.valueOf(48), group), GqElementFactory.fromValue(BigInteger.valueOf(28), group),
+					GqElementFactory.fromValue(BigInteger.valueOf(25), group), GqElementFactory.fromValue(BigInteger.valueOf(53), group))));
 
 	private final List<List<String>> errorsList = Arrays
 			.asList(Arrays.asList(DateTimeFormatter.ISO_INSTANT.format(Instant.now()), "First error.", electionEventId, "ballotBoxId1"),
@@ -139,7 +140,7 @@ class VotePrimeFactorsFileRepositoryTest {
 		// decompressed votes must contain exactly the given input selectedEncodedVotingOptions.
 		assertEquals(selectedEncodedVotingOptions, Files.lines(tempDir.resolve(DECOMPRESSED_VOTES_FILENAME))
 				.map(line -> Arrays.stream(line.split(SEMICOLON_SEPARATOR + ""))
-						.map(encodedVotingOption -> GqElement.create(BigInteger.valueOf(Long.parseLong(encodedVotingOption)), group))
+						.map(encodedVotingOption -> GqElementFactory.fromValue(BigInteger.valueOf(Long.parseLong(encodedVotingOption)), group))
 						.collect(Collectors.collectingAndThen(toImmutableList(), PrimeFactors::new))).collect(Collectors.toList()));
 
 		// decompressed votes metadata must contain one single line.
@@ -216,7 +217,7 @@ class VotePrimeFactorsFileRepositoryTest {
 				// decompressed votes must contain exactly the given input selectedEncodedVotingOptions.
 				() -> assertEquals(selectedEncodedVotingOptions, Files.lines(tempDir.resolve(DECOMPRESSED_VOTES_FILENAME))
 						.map(line -> Arrays.stream(line.split(SEMICOLON_SEPARATOR + ""))
-								.map(encodedVotingOption -> GqElement.create(BigInteger.valueOf(Long.parseLong(encodedVotingOption)), group))
+								.map(encodedVotingOption -> GqElementFactory.fromValue(BigInteger.valueOf(Long.parseLong(encodedVotingOption)), group))
 								.collect(Collectors.collectingAndThen(toImmutableList(), PrimeFactors::new))).collect(Collectors.toList())),
 
 				// decompressed votes metadata must contain one single line.

@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.sdm.config.spring.batch.writers;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mockStatic;
 
@@ -100,7 +101,7 @@ class DerivedKeyCommitmentWriterTest {
 			List<String> list = new ArrayList<>();
 			list.add("5");
 			final GqGroup gqGroup = new GqGroup(BigInteger.valueOf(11), BigInteger.valueOf(5), BigInteger.valueOf(3));
-			final GqElement gqElement = GqElement.create(BigInteger.valueOf(4), gqGroup);
+			final GqElement gqElement = GqElementFactory.fromValue(BigInteger.valueOf(4), gqGroup);
 			final ElGamalMultiRecipientCiphertext encryptedPreChoiceReturnCodes = ElGamalMultiRecipientCiphertext
 					.create(gqElement, Collections.singletonList(gqElement));
 			final ElGamalMultiRecipientCiphertext encryptedPreVoteCastReturnCode = ElGamalMultiRecipientCiphertext

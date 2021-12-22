@@ -5,6 +5,7 @@ package ch.post.it.evoting.sdm.application.service;
 
 import static ch.post.it.evoting.cryptoprimitives.GroupVector.toGroupVector;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -194,7 +195,7 @@ public class MixOfflineFacade {
 
 	private ImmutableList<GqElement> getVoteOptions(final GqGroup encryptionGroup, final Ballot ballot) {
 		final List<BigInteger> encodedVotingOptions = ballot.getEncodedVotingOptions();
-		return encodedVotingOptions.stream().map(bigInteger -> GqElement.create(bigInteger, encryptionGroup)).collect(toImmutableList());
+		return encodedVotingOptions.stream().map(bigInteger -> GqElementFactory.fromValue(bigInteger, encryptionGroup)).collect(toImmutableList());
 	}
 
 	/**

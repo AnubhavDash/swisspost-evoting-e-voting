@@ -164,7 +164,7 @@ public class CreateLCCShareService {
 		final List<GqElement> lCC_j_id_elements = new ArrayList<>();
 		for (int i = 0; i < psi; i++) {
 			final GqElement pCC_id_i = partialChoiceReturnCodes.get(i);
-			final GqElement hpCC_id_i = pCC_id_i.hashAndSquare(hashService);
+			final GqElement hpCC_id_i = hashService.hashAndSquare(pCC_id_i.getValue(), pCC_id_i.getGroup());
 			final String ci = combinedCorrectnessInformation.getCorrectnessIdForSelectionIndex(i);
 			final byte[] lpCC_id_id = hashService.recursiveHash(hpCC_id_i, HashableString.from(vc_id), HashableString.from(ee),
 					HashableString.from(ci));

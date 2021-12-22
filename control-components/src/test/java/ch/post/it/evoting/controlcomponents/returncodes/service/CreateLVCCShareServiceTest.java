@@ -16,6 +16,7 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,7 +33,12 @@ import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
+import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
@@ -77,6 +83,14 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 		@Test
 		@DisplayName("valid parameters does not throw")
 		void validParameters() throws GeneralCryptoLibException {
+			final GqGroup gqGroup = GroupTestData.getLargeGqGroup();
+			final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
+			final GqGroupGenerator gqGroupGenerator = new GqGroupGenerator(gqGroup);
+			final ZqGroupGenerator zqGroupGenerator = new ZqGroupGenerator(zqGroup);
+
+			confirmationKey = gqGroupGenerator.genMember();
+			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
+
 			final ComputedVerificationCard computedVerificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
 			computedVerificationCard.setExponentiationComputed(true);
 			computedVerificationCard.setConfirmationAttempts(0);
@@ -91,7 +105,6 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			when(voterReturnCodeGenerationKeyDerivationServiceMock
 					.deriveVoterReturnCodeGenerationPrivateKey(exponent, verificationCardId + "confirm", gqGroup.getQ())).thenReturn(derivedKey);
 
-			doReturn(0).when(hashService).getHashLength();
 			doReturn(new byte[] { 0x4 }).when(hashService).recursiveHash(any());
 
 			final ExponentiationProof exponentiationProof = new ExponentiationProof(zqGroupGenerator.genRandomZqElementMember(),

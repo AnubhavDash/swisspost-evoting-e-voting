@@ -72,7 +72,7 @@ public class ExtractCRCService {
 
 		final int psi = longChoiceReturnCodeShares.get(0).size();
 		final GqGroup gqGroup = longChoiceReturnCodeShares.get(0).getGroup();
-		final GqElement identity = GqElement.create(BigInteger.ONE, gqGroup);
+		final GqElement identity = GqElement.GqElementFactory.fromValue(BigInteger.ONE, gqGroup);
 		final String ee = vote.getElectionEventId();
 		final String vc_id = verificationCardId;
 

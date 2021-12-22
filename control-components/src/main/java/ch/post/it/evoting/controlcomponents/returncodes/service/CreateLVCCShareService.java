@@ -111,7 +111,7 @@ public class CreateLVCCShareService {
 
 		final ZqElement kc_j_id = deriveKey(vc_id, ccrjReturnCodesGenerationSecretKey);
 		final GqElement Kc_j_id = g.exponentiate(kc_j_id);
-		final GqElement hCK_id = CK_id.hashAndSquare(hashService);
+		final GqElement hCK_id = hashService.hashAndSquare(CK_id.getValue(), CK_id.getGroup());
 		final GqElement lVCC_id = hCK_id.exponentiate(kc_j_id);
 
 		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLVCCShare", String.valueOf(nodeID), String.valueOf(attempts_id));

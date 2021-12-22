@@ -6,6 +6,7 @@ package ch.post.it.evoting.sdm.application.service;
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 import static ch.post.it.evoting.cryptoprimitives.ConversionService.stringToInteger;
 import static ch.post.it.evoting.cryptoprimitives.math.BigIntegerOperationsService.modExponentiate;
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -361,7 +362,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			for (int k = 0; k < n; k++) {
 				final GqElement p_k = p_tilde.get(k);
 				final GqElement pCC_id_k = p_k.exponentiate(k_id);
-				final GqElement hpCC_id_k = pCC_id_k.hashAndSquare(hashService);
+				final GqElement hpCC_id_k = hashService.hashAndSquare(pCC_id_k.getValue(), gqGroup);
 				final String ci = combinedCorrectnessInformation.getCorrectnessIdForVotingOptionIndex(k);
 				final byte[] lpCC_id_k = hashService.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee),
 						HashableString.from(ci));
@@ -379,9 +380,10 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final String BCK_id = voterCodesService.generateBallotCastingKey();
 
 			// Compute c_ck_id.
-			final GqElement CK_id = GqElement.create(modExponentiate(stringToInteger(BCK_id), BigInteger.valueOf(2), p), gqGroup)
+			final GqElement CK_id = GqElementFactory.fromValue(modExponentiate(stringToInteger(BCK_id), BigInteger.valueOf(2), p), gqGroup)
 					.exponentiate(k_id);
-			final ElGamalMultiRecipientMessage hCK_id = new ElGamalMultiRecipientMessage(Collections.singletonList(CK_id.hashAndSquare(hashService)));
+			final ElGamalMultiRecipientMessage hCK_id = new ElGamalMultiRecipientMessage(
+					Collections.singletonList(hashService.hashAndSquare(CK_id.getValue(), gqGroup)));
 
 			final ZqElement hCKExponent = ZqElement.create(cryptoPrimitives.genRandomInteger(gqGroup.getQ()), zqGroup);
 			final ElGamalMultiRecipientCiphertext c_ck_id = ElGamalMultiRecipientCiphertext.getCiphertext(hCK_id, hCKExponent, pk_setup_hat);
@@ -498,7 +500,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 * @return a stream of encrypted representations
 	 */
 	private List<GqElement> getEncodedVotingOptionsForBallotBox(final VerificationCardSet precomputeContext, final GqGroup group) {
-		return getBallot(precomputeContext).getEncodedVotingOptions().stream().map(value -> GqElement.create(value, group))
+		return getBallot(precomputeContext).getEncodedVotingOptions().stream().map(value -> GqElementFactory.fromValue(value, group))
 				.collect(Collectors.toList());
 	}
 

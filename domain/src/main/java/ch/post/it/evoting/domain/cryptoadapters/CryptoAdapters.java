@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.domain.cryptoadapters;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -76,7 +77,7 @@ public final class CryptoAdapters {
 		checkNotNull(cryptolibElement);
 		checkNotNull(cryptolibGenerator);
 		GqGroup group = new GqGroup(cryptolibGenerator.getP(), cryptolibGenerator.getQ(), cryptolibGenerator.getValue());
-		return GqElement.create(cryptolibElement.getValue(), group);
+		return GqElementFactory.fromValue(cryptolibElement.getValue(), group);
 	}
 
 	/*

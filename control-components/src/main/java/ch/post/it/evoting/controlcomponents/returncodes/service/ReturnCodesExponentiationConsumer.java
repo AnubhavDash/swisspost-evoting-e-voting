@@ -6,6 +6,7 @@ package ch.post.it.evoting.controlcomponents.returncodes.service;
 import static ch.post.it.evoting.controlcomponents.returncodes.service.CreateLCCShareService.CreateLCCShareOutput;
 import static ch.post.it.evoting.controlcomponents.returncodes.service.CreateLVCCShareService.CreateLVCCShareOutput;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -148,7 +149,7 @@ public class ReturnCodesExponentiationConsumer {
 
 			final List<BigInteger> partialChoiceReturnCodesValues = data.getPayload().getReturnCodesInputElements();
 			final GroupVector<GqElement, GqGroup> partialChoiceReturnCodes = partialChoiceReturnCodesValues.stream()
-					.map(bi -> GqElement.create(bi, gqGroup))
+					.map(bi -> GqElementFactory.fromValue(bi, gqGroup))
 					.collect(GroupVector.toGroupVector());
 
 			final CreateLCCShareOutput createLCCShareOutput = createLCCShareService
@@ -172,7 +173,7 @@ public class ReturnCodesExponentiationConsumer {
 			checkArgument(validateLVCCShareInput(data));
 
 			final BigInteger confirmationKeyValue = data.getPayload().getReturnCodesInputElements().get(0);
-			final GqElement confirmationKey = GqElement.create(confirmationKeyValue, gqGroup);
+			final GqElement confirmationKey = GqElementFactory.fromValue(confirmationKeyValue, gqGroup);
 
 			final CreateLVCCShareOutput createLVCCShareOutput = createLVCCShareService
 					.createLVCCShare(confirmationKey, secretKey, data.getVerificationCardId(), data.getElectionEventId());

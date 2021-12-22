@@ -65,6 +65,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
@@ -169,6 +170,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		// Put strings of size 44 in the allowList to make the GenVerDatOutput checks pass.
 		final byte[] decodedPcc = Base64.getDecoder().decode("+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=");
 		when(hashService.recursiveHash(any())).thenReturn(decodedPcc);
+		when(hashService.hashAndSquare(any(), any())).thenReturn(GqElement.GqElementFactory.fromSquareRoot(new BigInteger(1, decodedPcc), gqGroup));
 		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(
 				new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {}));
 
@@ -218,6 +220,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		// Put strings of size 44 in the allowList to make the GenVerDatOutput checks pass.
 		final byte[] decodedPcc = Base64.getDecoder().decode("+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=");
 		when(hashService.recursiveHash(any())).thenReturn(decodedPcc);
+		when(hashService.hashAndSquare(any(), any())).thenReturn(GqElement.GqElementFactory.fromSquareRoot(new BigInteger(1, decodedPcc), gqGroup));
 
 		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
 		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);

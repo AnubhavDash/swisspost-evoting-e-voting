@@ -15,6 +15,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
+import java.io.IOException;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
@@ -50,6 +51,11 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
+import ch.post.it.evoting.cryptoprimitives.test.tools.data.GqGroupLoader;
+import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
@@ -114,11 +120,16 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 		@Test
 		@DisplayName("valid parameters does not throw")
 		void validParameters() throws GeneralCryptoLibException {
+			final GqGroup gqGroup = GroupTestData.getLargeGqGroup();
+			final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
+			final GqGroupGenerator gqGroupGenerator = new GqGroupGenerator(gqGroup);
+			final ZqGroupGenerator zqGroupGenerator = new ZqGroupGenerator(zqGroup);
+
+			final String eeid = context.getElectionEventId();
+			final String vcsid = context.getVerificationCardSetId();
+
 			final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
-
-			String eeid = context.getElectionEventId();
-			String vcsid = context.getVerificationCardSetId();
 
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
 					 new CombinedCorrectnessInformationExtended(eeid, vcsid, combinedCorrectnessInformation);
@@ -136,11 +147,20 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					Optional.of(computedVerificationCard));
 
 
-			doReturn(0).when(hashService).getHashLength();
+			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
+
+			boolean allDistinct;
+			do {
+				partialChoiceReturnCodes = gqGroupGenerator.genRandomGqElementVector(PSI);
+				allDistinct = partialChoiceReturnCodes.stream()
+						.allMatch(ConcurrentHashMap.newKeySet()::add);
+			}
+			while (!allDistinct);
+
 			doReturn(new byte[] { 0x4 }).when(hashService).recursiveHash(any());
 
 			final List<String> allowList = partialChoiceReturnCodes.stream()
-					.map(pCC_id_i -> pCC_id_i.hashAndSquare(hashService))
+					.map(pCC_id_i -> hashService.hashAndSquare(pCC_id_i.getValue(), gqGroup))
 					.map(hpCC_id_i -> hashService.recursiveHash(hpCC_id_i, HashableString.from(vcsid), HashableString.from(eeid)))
 					.map(lpCC_id_id -> Base64.getEncoder().encodeToString(lpCC_id_id))
 					.collect(Collectors.toList());
@@ -267,6 +287,11 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 		@Test
 		@DisplayName("partial choice return code not in allow list throws IllegalArgumentException")
 		void pccNotInAllowList() throws GeneralCryptoLibException {
+			final GqGroup gqGroup = GroupTestData.getLargeGqGroup();
+			final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
+			final GqGroupGenerator gqGroupGenerator = new GqGroupGenerator(gqGroup);
+			final ZqGroupGenerator zqGroupGenerator = new ZqGroupGenerator(zqGroup);
+
 			final String eeid = context.getElectionEventId();
 			final String vcsid = context.getVerificationCardSetId();
 
@@ -284,14 +309,21 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(eeid, verificationCardId);
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(Optional.of(verificationCard));
 
-			doReturn(0).when(hashService).getHashLength();
-			doReturn(new byte[] { 0x4 }).when(hashService).recursiveHash(any());
-
 			final List<String> allowList = Collections.singletonList("asdasd");
 
 			AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(eeid, vcsid);
 			AllowListEntity allowListEntity = new AllowListEntity(eeid,vcsid, allowList );
 			when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
+
+			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
+
+			boolean allDistinct;
+			do {
+				partialChoiceReturnCodes = gqGroupGenerator.genRandomGqElementVector(PSI);
+				allDistinct = partialChoiceReturnCodes.stream()
+						.allMatch(ConcurrentHashMap.newKeySet()::add);
+			}
+			while (!allDistinct);
 
 			final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
 			final Exponent derivedKey = CryptoAdapters.convert(zqGroupGenerator.genRandomZqElementMember());

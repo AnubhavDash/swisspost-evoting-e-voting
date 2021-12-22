@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
@@ -37,7 +38,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
-import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
@@ -132,8 +132,8 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 
 		// Convert the EncryptedVotes to ElGamalMultiRecipientCiphertext.
 		final List<ElGamalMultiRecipientCiphertext> encryptedVotes = cleansedBallotBoxRepository.getVoteSet(ballotBoxId, 0, voteCount)
-				.map(vote -> ElGamalMultiRecipientCiphertext.create(GqElement.create(vote.getGamma(), encryptionParameters),
-						vote.getPhis().stream().map(bi -> GqElement.create(bi, encryptionParameters)).collect(Collectors.toList())))
+				.map(vote -> ElGamalMultiRecipientCiphertext.create(GqElementFactory.fromValue(vote.getGamma(), encryptionParameters),
+						vote.getPhis().stream().map(bi -> GqElementFactory.fromValue(bi, encryptionParameters)).collect(Collectors.toList())))
 				.collect(Collectors.toList());
 
 		// Get the election public key.
@@ -147,7 +147,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 			final List<ZpGroupElement> keys = voteEncryptionKey.getKeys();
 
 			// Convert cryptolib public key to crypto-primitives public key.
-			electionPublicKey = keys.stream().map(k -> GqElement.create(k.getValue(), encryptionParameters))
+			electionPublicKey = keys.stream().map(k -> GqElementFactory.fromValue(k.getValue(), encryptionParameters))
 					.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
 		} catch (GeneralCryptoLibException | IOException e) {
 			throw new CleansedBallotBoxServiceException("Failed to retrieve election public key.");

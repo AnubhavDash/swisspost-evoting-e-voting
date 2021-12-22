@@ -4,6 +4,7 @@
 
 package ch.post.it.evoting.sdm.application.service;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,10 +46,10 @@ class FactorizeServiceTest {
 			// Set up a GqGroup and valid primes encoding the voting options.
 			gqGroup = new GqGroup(BigInteger.valueOf(47), BigInteger.valueOf(23), BigInteger.valueOf(2));
 			encodingPrimes = Stream.of(BigInteger.valueOf(3), BigInteger.valueOf(7), BigInteger.valueOf(17), BigInteger.valueOf(37))
-					.map(value -> GqElement.create(value, gqGroup)).collect(Collectors.toList());
+					.map(value -> GqElementFactory.fromValue(value, gqGroup)).collect(Collectors.toList());
 
 			// Create a message x to be factorized.
-			x = GqElement.create(BigInteger.valueOf(21), gqGroup);
+			x = GqElementFactory.fromValue(BigInteger.valueOf(21), gqGroup);
 
 			// Expected number of factors for message x (3 * 7 = 21).
 			psi = 2;
@@ -61,7 +62,7 @@ class FactorizeServiceTest {
 		final PrimeFactors factors = factorizeService.factorize(x, encodingPrimes, psi);
 		assertEquals(psi, factors.size());
 
-		final PrimeFactors expectedFactors = Stream.of(BigInteger.valueOf(3), BigInteger.valueOf(7)).map(value -> GqElement.create(value, gqGroup))
+		final PrimeFactors expectedFactors = Stream.of(BigInteger.valueOf(3), BigInteger.valueOf(7)).map(value -> GqElementFactory.fromValue(value, gqGroup))
 				.collect(Collectors.collectingAndThen(toImmutableList(), PrimeFactors::new));
 		assertEquals(expectedFactors, factors);
 	}
@@ -100,7 +101,7 @@ class FactorizeServiceTest {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			final GqGroup otherGqGroup = new GqGroup(BigInteger.valueOf(23), BigInteger.valueOf(11), BigInteger.valueOf(2));
 			final ArrayList<GqElement> invalidEncodingPrimes = new ArrayList<>(encodingPrimes);
-			invalidEncodingPrimes.add(GqElement.create(BigInteger.valueOf(4), otherGqGroup));
+			invalidEncodingPrimes.add(GqElementFactory.fromValue(BigInteger.valueOf(4), otherGqGroup));
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> factorizeService.factorize(x, invalidEncodingPrimes, psi));
@@ -134,7 +135,7 @@ class FactorizeServiceTest {
 	@DisplayName("encoding primes containing non prime throws IllegalArgumentException")
 	void factorizeEncodingPrimesWithNonPrime() {
 		final List<GqElement> invalidEncodingPrimes = new ArrayList<>(encodingPrimes);
-		final GqElement nonPrime = GqElement.create(BigInteger.valueOf(4), gqGroup);
+		final GqElement nonPrime = GqElementFactory.fromValue(BigInteger.valueOf(4), gqGroup);
 		invalidEncodingPrimes.add(nonPrime);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
@@ -148,7 +149,7 @@ class FactorizeServiceTest {
 		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			final GqGroup otherGqGroup = new GqGroup(BigInteger.valueOf(23), BigInteger.valueOf(11), BigInteger.valueOf(2));
-			final GqElement otherX = GqElement.create(BigInteger.valueOf(4), otherGqGroup);
+			final GqElement otherX = GqElementFactory.fromValue(BigInteger.valueOf(4), otherGqGroup);
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> factorizeService.factorize(otherX, encodingPrimes, psi));
@@ -159,7 +160,7 @@ class FactorizeServiceTest {
 	@Test
 	@DisplayName("factorization not possible with given encoding primes throws IllegalArgumentException")
 	void factorizeImpossibleFactorization() {
-		final GqElement invalidX = GqElement.create(BigInteger.valueOf(9), gqGroup);
+		final GqElement invalidX = GqElementFactory.fromValue(BigInteger.valueOf(9), gqGroup);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> factorizeService.factorize(invalidX, encodingPrimes, psi));
