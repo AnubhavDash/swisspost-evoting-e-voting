@@ -1,0 +1,50 @@
+/*
+ * (c) Copyright 2021 Swiss Post Ltd.
+ */
+package ch.post.it.evoting.controlcomponents.returncodes.domain;
+
+import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.Convert;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.IdClass;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "CC_ALLOW_LIST")
+@IdClass(AllowListEntityPrimaryKey.class)
+public class AllowListEntity {
+
+
+	@Id
+	@Column(name="ELECTION_EVENT_ID")
+	String electionEventID;
+
+	@Id
+	@Column(name="VERIFICATION_CARD_SET_ID")
+	String verificationCardSetID;
+
+	@Convert(converter = AllowListConverter.class)
+	@Column(name="ALLOW_LIST_JSON")
+	private List<String> allowList;
+
+	public AllowListEntity() {
+
+	}
+
+	public List<String> getAllowList() {
+		return allowList;
+	}
+
+	public void setAllowList(List<String> allowList) {
+		this.allowList = allowList;
+	}
+
+	public AllowListEntity(String electionEventID, String verificationCardSetID, List<String> allowList) {
+		this.electionEventID = electionEventID;
+		this.verificationCardSetID = verificationCardSetID;
+		this.allowList = allowList;
+	}
+}
