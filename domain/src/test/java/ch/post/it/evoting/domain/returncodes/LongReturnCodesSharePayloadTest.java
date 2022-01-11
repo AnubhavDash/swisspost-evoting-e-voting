@@ -35,6 +35,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 	private static final String electionEventId = "1";
 	private static final String verificationCardSetId = "2";
 	private static final String verificationCardId = "3";
+	private static final int NODE_ID = 1;
 	private static final SecureRandom secureRandom = new SecureRandom();
 	private static final byte[] randomBytes = new byte[10];
 
@@ -63,7 +64,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 
 			// Create payload.
 			final LongChoiceReturnCodesShare payload = new LongChoiceReturnCodesShare(correlationId, electionEventId, verificationCardSetId,
-					verificationCardId, requestId, longChoiceCodes, publicKey, exponentiationProof);
+					verificationCardId, requestId, NODE_ID, longChoiceCodes, publicKey, exponentiationProof);
 
 			longReturnCodesSharePayload = new LongReturnCodesSharePayload(gqGroup, payload, signature);
 
@@ -80,6 +81,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 			payloadNode.put("verificationCardId", verificationCardId);
 			payloadNode.put("requestId", requestId);
 			payloadNode.put("isCastCode", false);
+			payloadNode.put("nodeId", NODE_ID);
 
 			final ArrayNode electionPublicKeyNode = SerializationUtils.createLCCNode(longChoiceCodes);
 			payloadNode.set("longChoiceReturnCodeShare", electionPublicKeyNode);
@@ -146,7 +148,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 
 			// Create payload.
 			final LongVoteCastReturnCodesShare payload = new LongVoteCastReturnCodesShare(correlationId, electionEventId, verificationCardSetId,
-					verificationCardId, requestId, longVoteCastCode, publicKey, exponentiationProof);
+					verificationCardId, requestId, NODE_ID, longVoteCastCode, publicKey, exponentiationProof);
 
 			longReturnCodesSharePayload = new LongReturnCodesSharePayload(gqGroup, payload, signature);
 
@@ -163,6 +165,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 			payloadNode.put("verificationCardId", verificationCardId);
 			payloadNode.put("requestId", requestId);
 			payloadNode.put("isCastCode", true);
+			payloadNode.put("nodeId", NODE_ID);
 
 			final JsonNode lvccNode = SerializationUtils.createLVCCNode(longVoteCastCode);
 			payloadNode.set("longVoteCastReturnCodeShare", lvccNode);

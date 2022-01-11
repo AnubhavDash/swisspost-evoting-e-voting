@@ -83,6 +83,7 @@ public class ReturnCodesExponentiationConsumer {
 	private final ObjectMapper mapper;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final String controlComponentId;
+	private final int nodeId;
 	private final String computationOutputQueue;
 
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
@@ -97,6 +98,8 @@ public class ReturnCodesExponentiationConsumer {
 			final ReturnCodesMessageFactory returnCodesMessageFactory,
 			@Value("${keys.nodeId:defCcxId}")
 			final String controlComponentId,
+			@Value("${nodeID}")
+			final int nodeId,
 			@Value("${verification.computation.response.queue}")
 			final String computationOutputQueue) {
 
@@ -110,6 +113,7 @@ public class ReturnCodesExponentiationConsumer {
 		this.mapper = mapper;
 		this.payloadSignatureService = payloadSignatureService;
 		this.controlComponentId = controlComponentId;
+		this.nodeId = nodeId;
 		this.computationOutputQueue = computationOutputQueue;
 		this.returnCodesMessageFactory = returnCodesMessageFactory;
 	}
@@ -166,7 +170,7 @@ public class ReturnCodesExponentiationConsumer {
 
 			// Create the lCC share.
 			longReturnCodesShare = new LongChoiceReturnCodesShare(data.getCorrelationId(), data.getElectionEventId(), data.getVerificationCardSetId(),
-					data.getVerificationCardId(), data.getRequestId(), createLCCShareOutput.getLongChoiceReturnCodeShare(),
+					data.getVerificationCardId(), data.getRequestId(), nodeId, createLCCShareOutput.getLongChoiceReturnCodeShare(),
 					createLCCShareOutput.getVoterChoiceReturnCodeGenerationPublicKey(), createLCCShareOutput.getExponentiationProof());
 		} else {
 			// Long Vote Cast Return Code share computation.
@@ -190,7 +194,7 @@ public class ReturnCodesExponentiationConsumer {
 
 			// Create the lVCC share.
 			longReturnCodesShare = new LongVoteCastReturnCodesShare(data.getCorrelationId(), data.getElectionEventId(),
-					data.getVerificationCardSetId(), data.getVerificationCardId(), data.getRequestId(),
+					data.getVerificationCardSetId(), data.getVerificationCardId(), data.getRequestId(), nodeId,
 					createLVCCShareOutput.getLongVoteCastReturnCodeShare(), createLVCCShareOutput.getVoterVoteCastReturnCodeGenerationPublicKey(),
 					createLVCCShareOutput.getExponentiationProof());
 		}
