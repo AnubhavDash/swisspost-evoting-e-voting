@@ -33,6 +33,7 @@ import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.Comput
 import ch.post.it.evoting.controlcomponents.returncodes.service.exception.KeyDerivationException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
+import ch.post.it.evoting.cryptoprimitives.ConversionService;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -180,7 +181,7 @@ public class CreateLCCShareService {
 		final GroupVector<GqElement, GqGroup> hpCC_id = GroupVector.from(hpCC_id_elements);
 		final GroupVector<GqElement, GqGroup> lCC_j_id = GroupVector.from(lCC_j_id_elements);
 
-		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLCCShare", String.valueOf(nodeID));
+		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLCCShare", ConversionService.integerToString(nodeID));
 		final GroupVector<GqElement, GqGroup> bases = hpCC_id.prepend(g);
 		final GroupVector<GqElement, GqGroup> exponentiations = lCC_j_id.prepend(K_j_id);
 		final ExponentiationProof pi_expLCC_j_id = zeroKnowledgeProofService.genExponentiationProof(bases, k_j_id, exponentiations, i_aux);

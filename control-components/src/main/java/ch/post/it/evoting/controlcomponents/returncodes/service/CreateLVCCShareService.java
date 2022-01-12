@@ -25,6 +25,7 @@ import ch.post.it.evoting.controlcomponents.returncodes.service.exception.KeyDer
 import ch.post.it.evoting.controlcomponents.returncodes.service.exception.MissingComputeVerificationCardException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
+import ch.post.it.evoting.cryptoprimitives.ConversionService;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
@@ -114,7 +115,7 @@ public class CreateLVCCShareService {
 		final GqElement hCK_id = hashService.hashAndSquare(CK_id.getValue(), CK_id.getGroup());
 		final GqElement lVCC_id = hCK_id.exponentiate(kc_j_id);
 
-		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLVCCShare", String.valueOf(nodeID), String.valueOf(attempts_id));
+		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLVCCShare", ConversionService.integerToString(nodeID), ConversionService.integerToString(attempts_id));
 		final GroupVector<GqElement, GqGroup> bases = GroupVector.of(g, hCK_id);
 		final GroupVector<GqElement, GqGroup> exponentiations = GroupVector.of(Kc_j_id, lVCC_id);
 		final ExponentiationProof pi_expLVCC_j_id = zeroKnowledgeProofService.genExponentiationProof(bases, kc_j_id, exponentiations, i_aux);

@@ -14,6 +14,7 @@ import java.util.stream.IntStream;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import ch.post.it.evoting.cryptoprimitives.ConversionService;
 import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
@@ -71,7 +72,7 @@ public class MixDecryptOnlineService {
 				"The remaining election public key and the ccm election key must have the same group.");
 
 		// Algorithm.
-		final List<String> iAux = Arrays.asList(electionEventID, balloBoxID, "MixDecOnline", nodeID.toString());
+		final List<String> iAux = Arrays.asList(electionEventID, balloBoxID, "MixDecOnline", ConversionService.integerToString(nodeID));
 		VerifiableShuffle shuffle = null;
 		final VerifiableDecryptions decryptions;
 		if (Nc > 1) {
