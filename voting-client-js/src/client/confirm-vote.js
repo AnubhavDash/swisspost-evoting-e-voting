@@ -4,6 +4,12 @@
 /* global require */
 /* global OV */
 
+const {ImmutableBigInteger} = require('crypto-primitives-ts/lib/cjs/immutable_big_integer');
+const {GqGroup} = require('crypto-primitives-ts/lib/cjs/math/gq_group');
+const {ZqGroup} = require('crypto-primitives-ts/lib/cjs/math/zq_group');
+const {ZqElement} = require('crypto-primitives-ts/lib/cjs/math/zq_element');
+const {checkNotNull} = require("crypto-primitives-ts/lib/cjs/validation/preconditions");
+
 module.exports = (function () {
 	'use strict';
 
@@ -11,22 +17,39 @@ module.exports = (function () {
 	const Q = require('q');
 	const config = require('./config.js');
 	const session = require('./session.js');
+	const codec = require('cryptolib-js/src/codec');
 
 	const createConfirmRequest = function (ballotCastingKey) {
-		// create confirmation message
 
-		let confirmationKey;
+		// generate confirmation key
 
-		confirmationKey = OV.generateConfirmationKey(
-			ballotCastingKey,
-			session('encParams'),
-			session('verificationCardSecret'),
+		// prepare the context
+		const serialized_p = checkNotNull(session('encParams').serializedP);
+		const serialized_q = checkNotNull(session('encParams').serializedQ);
+		const serialized_g = checkNotNull(session('encParams').serializedG);
+		const p = ImmutableBigInteger.fromString(serialized_p);
+		const q = ImmutableBigInteger.fromString(serialized_q);
+		const g = ImmutableBigInteger.fromString(serialized_g);
+		const encryptionParameters = new GqGroup(p, q, g);
+
+		const verificationCardSecretKey = ZqElement.create(
+			ImmutableBigInteger.fromString(session('verificationCardSecret').toString()),
+			ZqGroup.sameOrderAs(encryptionParameters)
 		);
 
-		// sign confirmation message
+		const confirmationKey = OV.createConfirmMessage(
+			ballotCastingKey,
+			verificationCardSecretKey,
+			encryptionParameters
+		);
+
+		// encode the confirmation key in base 64
+		const encodedConfirmationKey = codec.base64Encode(confirmationKey.value.toString());
+
+		// sign the confirmation key with the credential ID signing secret key
 
 		const dataToSign = [
-			confirmationKey,
+			encodedConfirmationKey,
 			session('authenticationToken').signature,
 			session('votingCardId'),
 			config('electionEventId'),
@@ -36,12 +59,12 @@ module.exports = (function () {
 			session('credentials').voterPrivateKey,
 		);
 
-		// send confirmation
+		// prepare and return request
 
 		return {
 			credentialId: session('credentials').credentialId,
 			confirmationMessage: {
-				confirmationKey: confirmationKey,
+				confirmationKey: encodedConfirmationKey,
 				signature: confirmationKeySignature,
 			},
 			certificate: session('credentials').certificate,
@@ -72,9 +95,9 @@ module.exports = (function () {
 		);
 	};
 
-	// generate and send confirmationmessage
+	// generate the confirmation request and send it to the voting server
 
-	const castVote = function (ballotCastingKey) {
+	const confirmVote = function (ballotCastingKey) {
 		const deferred = Q.defer();
 
 		const reqData = createConfirmRequest(ballotCastingKey);
@@ -138,7 +161,7 @@ module.exports = (function () {
 	};
 
 	return {
-		castVote: castVote,
+		confirmVote: confirmVote,
 		createConfirmRequest: createConfirmRequest,
 		processConfirmResponse: processConfirmResponse,
 	};

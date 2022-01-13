@@ -380,8 +380,9 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final String BCK_id = voterCodesService.generateBallotCastingKey();
 
 			// Compute c_ck_id.
-			final GqElement CK_id = GqElementFactory.fromValue(modExponentiate(stringToInteger(BCK_id), BigInteger.valueOf(2), p), gqGroup)
-					.exponentiate(k_id);
+			final GqElement hBCK_id = hashService.hashAndSquare(stringToInteger(BCK_id), gqGroup);
+			final GqElement CK_id = hBCK_id.exponentiate(k_id);
+
 			final ElGamalMultiRecipientMessage hCK_id = new ElGamalMultiRecipientMessage(
 					Collections.singletonList(hashService.hashAndSquare(CK_id.getValue(), gqGroup)));
 

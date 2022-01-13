@@ -372,15 +372,15 @@ if (isWorker) {
 			},
 
 			/**
-             Sends the 'cast vote' message to the voting platform. If
+             Sends the 'confirm vote' message to the voting platform. If
              successful, the promise will resolve to the voteCastCode
              to show to the user.
              @memberof! OvApi
              @param {string} castingKey The 'vote casting key'
              @returns {promise|Object} An object containing voteCastCode
 			 */
-			castVote: function (castingKey) {
-				return workers.main.invoke('castVote', castingKey);
+			confirmVote: function (castingKey) {
+				return workers.main.invoke('confirmVote', castingKey);
 			},
 
 			/**

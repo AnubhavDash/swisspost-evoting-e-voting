@@ -38,7 +38,7 @@ const OV = {
 	authenticate: require('./client/authenticate.js').authenticate,
 	requestBallot: require('./client/request-ballot.js').requestBallot,
 	sendVote: require('./client/send-vote.js').sendVote,
-	castVote: require('./client/cast-vote.js').castVote,
+	confirmVote: require('./client/confirm-vote.js').confirmVote,
 
 	// cycle completions
 	requestChoiceCodes: require('./client/request-choicecodes.js'),
@@ -88,12 +88,12 @@ const OV = {
 		.processTokensResponse,
 	createVoteRequest: require('./client/send-vote.js').createVoteRequest,
 	processVoteResponse: require('./client/send-vote.js').processVoteResponse,
-	createConfirmRequest: require('./client/cast-vote.js').createConfirmRequest,
-	processConfirmResponse: require('./client/cast-vote.js')
+	createConfirmRequest: require('./client/confirm-vote.js').createConfirmRequest,
+	processConfirmResponse: require('./client/confirm-vote.js')
 		.processConfirmResponse,
 
 	// message processing API / cycle completions
-	processCastCodeResponse: require('./client/cast-vote.js')
+	processCastCodeResponse: require('./client/confirm-vote.js')
 		.processConfirmResponse,
 	processChoiceCodesResponse: require('./client/send-vote.js')
 		.processVoteResponse,
@@ -129,7 +129,7 @@ const OV = {
 
 	// return codes
 	generatePartialChoiceCodes: require('./protocol/partial-choice-codes.js'),
-	generateConfirmationKey: require('./protocol/confirmation-key.js'),
+	createConfirmMessage: require('./protocol/create-confirm-message.js'),
 
 	// signature
 	signData: require('./signature/signature.js').signData,
