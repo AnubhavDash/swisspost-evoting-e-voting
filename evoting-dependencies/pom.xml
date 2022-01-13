@@ -53,24 +53,24 @@
 	<properties>
 		<!-- Internal properties -->
 		<!-- versions -->
-		<config-encryption-parameters-tool.version>0.12.2.1-SNAPSHOT</config-encryption-parameters-tool.version>
-		<config-platformroot.version>0.12.2.1-SNAPSHOT</config-platformroot.version>
-		<config-tenant.version>0.12.2.1-SNAPSHOT</config-tenant.version>
-		<control-components.version>0.12.2.1-SNAPSHOT</control-components.version>
-		<cryptolib.version>0.12.2.1-SNAPSHOT</cryptolib.version>
-		<cryptolib-js.version>0.12.2.1-SNAPSHOT</cryptolib-js.version>
-		<domain.version>0.12.2.1-SNAPSHOT</domain.version>
-		<ech-counter.version>0.12.2.1-SNAPSHOT</ech-counter.version>
-		<ech-file-converter.version>0.12.2.1-SNAPSHOT</ech-file-converter.version>
-		<integration-tools-packager.version>0.12.2.1-SNAPSHOT</integration-tools-packager.version>
-		<logger.version>0.12.2.1-SNAPSHOT</logger.version>
-		<online-voting-admin.version>0.12.2.1-SNAPSHOT</online-voting-admin.version>
-		<secure-data-manager.version>0.12.2.1-SNAPSHOT</secure-data-manager.version>
-		<spf-generator.version>0.12.2.1-SNAPSHOT</spf-generator.version>
-		<tools-commons.version>0.12.2.1-SNAPSHOT</tools-commons.version>
-		<voter-portal.version>0.12.2.1-SNAPSHOT</voter-portal.version>
-		<voting-client-js.version>0.12.2.1-SNAPSHOT</voting-client-js.version>
-		<voting-server.version>0.12.2.1-SNAPSHOT</voting-server.version>
+		<config-encryption-parameters-tool.version>${project.version}</config-encryption-parameters-tool.version>
+		<config-platformroot.version>${project.version}</config-platformroot.version>
+		<config-tenant.version>${project.version}</config-tenant.version>
+		<control-components.version>${project.version}</control-components.version>
+		<cryptolib.version>${project.version}</cryptolib.version>
+		<cryptolib-js.version>${project.version}</cryptolib-js.version>
+		<domain.version>${project.version}</domain.version>
+		<ech-counter.version>${project.version}</ech-counter.version>
+		<ech-file-converter.version>${project.version}</ech-file-converter.version>
+		<integration-tools-packager.version>${project.version}</integration-tools-packager.version>
+		<logger.version>${project.version}</logger.version>
+		<online-voting-admin.version>${project.version}</online-voting-admin.version>
+		<secure-data-manager.version>${project.version}</secure-data-manager.version>
+		<spf-generator.version>${project.version}</spf-generator.version>
+		<tools-commons.version>${project.version}</tools-commons.version>
+		<voter-portal.version>${project.version}</voter-portal.version>
+		<voting-client-js.version>${project.version}</voting-client-js.version>
+		<voting-server.version>${project.version}</voting-server.version>
 
 		<!-- Other properties -->
 		<awaitility.version>4.1.0</awaitility.version>
