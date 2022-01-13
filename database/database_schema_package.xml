@@ -14,14 +14,9 @@
 			<outputDirectory>.</outputDirectory>
 		</fileSet>
 
-		<!-- Control Components - Distributed mixing -->
+		<!-- Control Components -->
 		<fileSet>
-			<directory>${project.basedir}/../control-components/distributed-mixing-service/src/main/resources/db/migration</directory>
-			<outputDirectory>.</outputDirectory>
-		</fileSet>
-		<!-- Control Components - Return codes -->
-		<fileSet>
-			<directory>${project.basedir}/../control-components/return-codes-service/src/main/resources/db/migration</directory>
+			<directory>${project.basedir}/../control-components/src/main/resources/db/migration</directory>
 			<outputDirectory>.</outputDirectory>
 		</fileSet>
 
