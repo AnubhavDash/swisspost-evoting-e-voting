@@ -68,6 +68,13 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 				LOGGER.info(ConfigGeneratorLogEvents.GENBB_SUCCESS_KEYPAIR_GENERATED_STORED.getInfo(), electionInputDataPack.getEeid(),
 						Constants.ADMIN_ID);
 				break;
+			case Constants.CONFIGURATION_SERVICES_CA_JSON_TAG:
+			case Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG:
+			case Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG:
+			case Constants.CONFIGURATION_AUTH_TOKEN_SIGNER_JSON_TAG:
+				final String successMessage = "success - key pair successfully generated and stored. [{}, {}]";
+				LOGGER.info(successMessage, electionInputDataPack.getEeid(), Constants.ADMIN_ID);
+				break;
 			default:
 				LOGGER.warn("Unknown Json tag when generating key pair: {}.", name);
 				break;
@@ -115,8 +122,17 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 						Constants.ADMIN_ID, Constants.CERT_CN, dataPack.getCertificate().getSubjectDn().getCommonName(), Constants.CERT_SN,
 						dataPack.getCertificate().getSerialNumber());
 				break;
+			case Constants.CONFIGURATION_ELECTION_CA_JSON_TAG:
+			case Constants.CONFIGURATION_SERVICES_CA_JSON_TAG:
+			case Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG:
+			case Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG:
+			case Constants.CONFIGURATION_AUTH_TOKEN_SIGNER_JSON_TAG:
+				final String successMessage = "success - certificate correctly generated. [{}, {}, {}, {}, {}, {}]";
+				LOGGER.info(successMessage, electionInputDataPack.getEeid(), Constants.ADMIN_ID, Constants.CERT_CN,
+						dataPack.getCertificate().getSubjectDn().getCommonName(), Constants.CERT_SN, dataPack.getCertificate().getSerialNumber());
+				break;
 			default:
-				LOGGER.warn("Unknown Json tag when generating AB certificate: {}.", name);
+				LOGGER.warn("Unknown Json tag when generating certificate: {}.", name);
 				break;
 			}
 		} catch (Exception e) {
