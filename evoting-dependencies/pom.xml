@@ -30,15 +30,6 @@
 				<nwjs.win64.sha256>9875397da371e0f9cb68d9d71fdb53cc6937ef064d97d845fdd1ffa47d76bb73</nwjs.win64.sha256>
 				<nwjs.win64.url>https://dl.nwjs.io/v0.51.2/nwjs-sdk-v0.51.2-win-x64.zip</nwjs.win64.url>
 
-				<!-- org.apache.tomcat -->
-				<apache-tomcat.version>8.5.72</apache-tomcat.version>
-				<apache-tomcat.win64.url>
-					https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.72/bin/apache-tomcat-8.5.72-windows-x64.zip
-				</apache-tomcat.win64.url>
-				<apache-tomcat.win64.sha512>
-					05a732b0787bd1a63fa718ec2f137f1899f1a1630ca65aa2cd4e1afdf0133cc4d3403070888ea6d0172e4f7d61ac132be109f22f78686b0df01d7ffa50e2a984
-				</apache-tomcat.win64.sha512>
-
 				<!-- OpenJDK -->
 				<openjdk-jre.version>jdk8u312-b07-jre</openjdk-jre.version>
 				<openjdk-jre.win64.url>
@@ -165,17 +156,7 @@
 			</dependency>
 			<dependency>
 				<groupId>ch.post.it.evoting.securedatamanager</groupId>
-				<artifactId>secure-data-manager-commons</artifactId>
-				<version>${secure-data-manager.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>ch.post.it.evoting.securedatamanager</groupId>
-				<artifactId>config-commons</artifactId>
-				<version>${secure-data-manager.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>ch.post.it.evoting.securedatamanager</groupId>
-				<artifactId>config-shares</artifactId>
+				<artifactId>backend</artifactId>
 				<version>${secure-data-manager.version}</version>
 			</dependency>
 			<dependency>

@@ -1,0 +1,23 @@
+/*
+ * (c) Copyright 2021 Swiss Post Ltd.
+ */
+package ch.post.it.evoting.securedatamanager.config.commons.readers;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+import ch.post.it.evoting.securedatamanager.config.commons.domain.common.ConfigurationInput;
+import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
+
+/**
+ * A ConfigObjectMapper wrapper to get from a file ConfigurationInput objects.
+ */
+public class ConfigurationInputReader {
+
+	private final ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
+
+	public ConfigurationInput fromStreamToJava(final InputStream src) throws IOException {
+		return configObjectMapper.fromJSONStreamToJava(src, ConfigurationInput.class);
+	}
+
+}
