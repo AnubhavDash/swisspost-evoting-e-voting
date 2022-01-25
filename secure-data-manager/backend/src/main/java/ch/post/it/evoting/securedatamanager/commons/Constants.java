@@ -268,8 +268,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_CREDENTIAL_DATA = "credentialData";
 
-	public static final String CONFIG_FILE_NAME_DERIVED_KEYS = "derivedKeys";
-
 	public static final String CONFIG_FILE_NAME_NODE_CONTRIBUTIONS = "nodeContributions";
 
 	public static final String CONFIG_FILE_NAME_VOTER_INFORMATION = "voterInformation";

@@ -114,10 +114,6 @@ public class VotersSerializationDestProvider {
 		return Constants.CHOICE_CODES_GENERATION_REQUEST_FILENAME + Constants.SEPARATOR_BEFORE_CHUNK_ID + chunkId + Constants.JSON;
 	}
 
-	public Path getTempDerivedKeys(final String version) {
-		return Paths.get(voteVerificationOnlinePath.toString(), Constants.CONFIG_FILE_NAME_DERIVED_KEYS + version + Constants.CSV);
-	}
-
 	public Path getTempPrintingData(final String version) {
 		return Paths.get(printingOnlinePath.toString(), Constants.PRINTING_DATA + version + Constants.CSV);
 	}
@@ -152,10 +148,6 @@ public class VotersSerializationDestProvider {
 
 	public Path getCodesMappingTablesContextData() {
 		return getTempCodesMappingTablesContextData(Constants.EMPTY);
-	}
-
-	public Path getDerivedKeys() {
-		return getTempDerivedKeys(Constants.EMPTY);
 	}
 
 	public Path getProvidedChallenge() {

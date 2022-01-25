@@ -81,8 +81,6 @@ public final class Constants {
 
 	public static final String PARAMETER_PATH_VERIFICATIONCARDSETDATA = "pathVerificationcardsetdata";
 
-	public static final String PARAMETER_PATH_VERIFICATIONCARDDERIVEDKEYS = "pathVerificationcardderivedkeys";
-
 	public static final String PARAMETER_PATH_EXT_AUTH = "extAuthPath";
 
 	public static final String PARAMETER_PATH_TOKENS = "pathTokens";

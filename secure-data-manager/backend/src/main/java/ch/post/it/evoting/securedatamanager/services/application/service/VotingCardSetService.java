@@ -371,8 +371,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 					try {
 						String name = csvPath.getFileName().toString();
 						if ((name.startsWith(Constants.CONFIG_FILE_NAME_CODES_MAPPING) && name.endsWith(Constants.CSV)) || (
-								name.startsWith(Constants.CONFIG_FILE_VERIFICATION_CARD_DATA) && name.endsWith(Constants.CSV)) || (
-								name.startsWith(Constants.CONFIG_FILE_NAME_DERIVED_KEYS) && name.endsWith(Constants.CSV))) {
+								name.startsWith(Constants.CONFIG_FILE_VERIFICATION_CARD_DATA) && name.endsWith(Constants.CSV))) {
 
 							LOGGER.info(TWO_PARAMETERS_LOGGER_STRING, Constants.SIGNING_FILE, name);
 							String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());

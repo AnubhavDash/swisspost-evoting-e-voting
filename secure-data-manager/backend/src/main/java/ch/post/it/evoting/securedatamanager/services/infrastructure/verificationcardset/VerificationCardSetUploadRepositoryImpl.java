@@ -87,18 +87,6 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 		handleErrorResponse(response, "Failed to upload verification card set data: ");
 	}
 
-	@Override
-	public void uploadVerificationCardDerivedKeys(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream)
-			throws IOException {
-
-		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
-
-		final Response<ResponseBody> response = voteVerificationClient
-				.saveVerificationCardDerivedKeys(tenantId, electionEventId, verificationCardSetId, adminBoardId, body).execute();
-
-		handleErrorResponse(response, "Failed to upload verification card derived keys: ");
-	}
-
 	private VoteVerificationClient getVoteVerificationClient(final String voteVerificationURL) {
 		Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(voteVerificationURL);
 		return restAdapter.create(VoteVerificationClient.class);
@@ -115,7 +103,7 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 	 *
 	 * @param response     the response of the failed request to handle.
 	 * @param errorMessage an error message if the request failed.
-	 * @throws VotingCardSetUploadRepositoryException with {@code errorMessage} if the failure response could not be converted to a String.
+	 * @throws VerificationCardSetUploadRepositoryException with {@code errorMessage} if the failure response could not be converted to a String.
 	 */
 	private void handleErrorResponse(final Response<ResponseBody> response, final String errorMessage) {
 		if (!response.isSuccessful()) {

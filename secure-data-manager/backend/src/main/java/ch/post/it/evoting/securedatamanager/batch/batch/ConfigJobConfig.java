@@ -4,7 +4,7 @@
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
 import java.nio.file.Path;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
@@ -47,7 +47,6 @@ import ch.post.it.evoting.securedatamanager.batch.batch.writers.CodesMappingTabl
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.CompositeOutputWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.ComputedValuesOutputWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.CredentialDataWriter;
-import ch.post.it.evoting.securedatamanager.batch.batch.writers.DerivedKeyCommitmentsWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.ExtendedAuthenticationWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.GeneratedVotingCardOutputWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.writers.VerificationCardDataWriter;
@@ -116,24 +115,6 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	ItemWriter<List<VcIdCombinedReturnCodesGenerationValues>> derivedKeyCommitmentsWriter(final CommonBatchInfrastructure commonBatchInfrastructure,
-			@Value("#{jobExecutionContext['" + Constants.BASE_PATH + "']}")
-			final String basePath,
-			@Value("#{jobExecution}")
-			final JobExecution jobExecution,
-			@Value("${maximum.number.credentials.per.file:1000}")
-			final int maxNumCredentialsPerFile) {
-		final VotingCardGenerationJobExecutionContext jobExecutionContext = new VotingCardGenerationJobExecutionContext(
-				jobExecution.getExecutionContext());
-		final Path derivedKeysPath = commonBatchInfrastructure
-				.getDataSerializationProvider(basePath, jobExecutionContext.getVotingCardSetId(), jobExecutionContext.getVerificationCardSetId())
-				.getDerivedKeys();
-
-		return new DerivedKeyCommitmentsWriter(derivedKeysPath.getParent(), maxNumCredentialsPerFile);
-	}
-
-	@Bean
-	@JobScope
 	NodeContributionsReader nodeContributionsReader(final CommonBatchInfrastructure commonBatchInfrastructure,
 			@Value("#{jobExecutionContext['" + Constants.BASE_PATH + "']}")
 			final String basePath,
@@ -191,11 +172,10 @@ public class ConfigJobConfig {
 
 	@Bean
 	public Step verificationAndCombinationStep(final ItemWriter<List<VcIdCombinedReturnCodesGenerationValues>> computedValuesWriter,
-			final ItemWriter<List<VcIdCombinedReturnCodesGenerationValues>> derivedKeyCommitmentsWriter,
 			final CommonBatchInfrastructure commonBatchInfrastructure, final NodeContributionsReader nodeContributionsReader,
 			final EncryptedLongReturnCodesCombiner encryptedLongReturnCodesCombiner, final StepExecutionListener nodeContributionsStepListener) {
 		final CompositeItemWriter<List<VcIdCombinedReturnCodesGenerationValues>> compositeComptuedValuesWriter = new CompositeItemWriter<>();
-		compositeComptuedValuesWriter.setDelegates(Arrays.asList(computedValuesWriter, derivedKeyCommitmentsWriter));
+		compositeComptuedValuesWriter.setDelegates(Collections.singletonList(computedValuesWriter));
 
 		return commonBatchInfrastructure.getStepBuilder("verificationAndCombinationStep")
 				.<NodeContributions, List<VcIdCombinedReturnCodesGenerationValues>>chunk(1)

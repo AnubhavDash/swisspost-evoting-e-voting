@@ -171,22 +171,10 @@ public class VotingCardSetUploadService {
 				} else if (name.startsWith(Constants.CONFIG_FILE_VERIFICATION_CARD_DATA)) {
 					LOGGER.info("Uploading verification card data file {} and its signature", name);
 					uploadVerificationCardDataFromCSV(electionEventId, verificationCardSetId, adminBoardId, file);
-				} else if (name.startsWith(Constants.CONFIG_FILE_NAME_DERIVED_KEYS)) {
-					LOGGER.info("Uploading verification card derived keys {} and its signature", name);
-					uploadVerificationCardDerivedKeysFromCSV(electionEventId, verificationCardSetId, adminBoardId, file);
 				}
 			}
 		}
 		uploadVerificationCardSetDataFromJSON(electionEventId, verificationCardSetId, adminBoardId, voteVerificationPath);
-	}
-
-	private void uploadVerificationCardDerivedKeysFromCSV(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
-			final Path filePath) throws IOException {
-
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
-			verificationCardSetUploadRepository.uploadVerificationCardDerivedKeys(electionEventId, verificationCardSetId, adminBoardId, stream);
-
-		}
 	}
 
 	private void uploadVoterInformationFromCSV(final String electionEventId, final String votingCardSetId, final String adminBoardId,

@@ -50,16 +50,4 @@ public interface VerificationCardSetDataUploadRepository {
 	void uploadVerificationCardSetData(String electionEventId, String verificationCardSetId, String adminBoardId, JsonObject voterInformationString)
 			throws IOException;
 
-	/**
-	 * Uploads the verification card derived keys from a given stream.
-	 *
-	 * @param electionEventId       the election event identifier
-	 * @param verificationCardSetId the verification card set identifier
-	 * @param adminBoardId          the administrative board identifier
-	 * @param stream                the stream
-	 * @throws IOException failed to upload the data.
-	 */
-	void uploadVerificationCardDerivedKeys(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream)
-			throws IOException;
-
 }

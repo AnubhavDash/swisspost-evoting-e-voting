@@ -89,28 +89,6 @@ public interface VoteVerificationAdminClient {
 			@Body
 					RequestBody verificationCardSetData);
 
-	@POST("{pathVerificationcardderivedkeys}/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
-	Call<ResponseBody> saveVerificationCardDerivedKeys(
-			@Path(Constants.PARAMETER_PATH_VERIFICATIONCARDDERIVEDKEYS)
-					String pathVerificationcardsetderivedkeys,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.PARAMETER_VALUE_VERIFICATION_CARD_SET_ID)
-					String verificationCardSetId,
-			@Path(Constants.PARAMETER_VALUE_ADMIN_BOARD_ID)
-					String adminBoardId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
-			@NotNull
-			@Body
-					RequestBody verificationCardDerivedKeys);
-
 	@POST("{pathElectoraldata}/tenant/{tenantId}/electionevent/{electionEventId}/electoralauthority/{electoralAuthorityId}/adminboard/{adminBoardId}")
 	Call<ResponseBody> saveElectoralData(
 			@Path(Constants.PARAMETER_PATH_ELECTORALDATA)

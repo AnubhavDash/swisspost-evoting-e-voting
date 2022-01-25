@@ -54,17 +54,4 @@ public interface VoteVerificationClient {
 					String adminBoardId, @NotNull
 	@Body
 			RequestBody body);
-
-	@POST("derivedkeys/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
-	Call<ResponseBody> saveVerificationCardDerivedKeys(
-			@Path(Constants.TENANT_ID)
-					String tenantId,
-			@Path(Constants.ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
-					String verificationCardSetId,
-			@Path(Constants.ADMIN_BOARD_ID)
-					String adminBoardId, @NotNull
-	@Body
-			RequestBody body);
 }
