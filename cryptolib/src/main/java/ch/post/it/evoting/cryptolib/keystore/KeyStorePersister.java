@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.config.commons.utils;
+package ch.post.it.evoting.cryptolib.keystore;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -12,9 +12,9 @@ import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.cert.CertificateException;
 
+import ch.post.it.evoting.cryptolib.api.exceptions.CryptoLibException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
-import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.ConfigurationEngineException;
 
 public class KeyStorePersister {
 
@@ -26,7 +26,7 @@ public class KeyStorePersister {
 		try (final OutputStream out = Files.newOutputStream(path)) {
 			keyStore.store(out, keyStorePassword);
 		} catch (IOException | GeneralCryptoLibException e) {
-			throw new ConfigurationEngineException("An error occurred while persisting the keystore to " + path.toString(), e);
+			throw new CryptoLibException("An error occurred while persisting the keystore to " + path.toString(), e);
 		}
 	}
 
@@ -35,7 +35,7 @@ public class KeyStorePersister {
 		try (final OutputStream out = Files.newOutputStream(path)) {
 			keyStore.store(out, keyStorePassword);
 		} catch (IOException | CertificateException | NoSuchAlgorithmException | KeyStoreException e) {
-			throw new ConfigurationEngineException("An error occurred while persisting the keystore to " + path.toString(), e);
+			throw new CryptoLibException("An error occurred while persisting the keystore to " + path.toString(), e);
 		}
 	}
 }

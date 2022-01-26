@@ -22,13 +22,13 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
+import ch.post.it.evoting.cryptolib.keystore.KeyStoreReader;
 import ch.post.it.evoting.domain.election.AuthenticationContextData;
 import ch.post.it.evoting.domain.election.AuthenticationVoterData;
 import ch.post.it.evoting.domain.election.ElectionInformationContents;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.KeyStoreReader;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.datapacks.beans.ElectionCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.exceptions.GenerateElectionEventCAException;
 

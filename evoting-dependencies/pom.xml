@@ -155,11 +155,6 @@
 				<version>${domain.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>ch.post.it.evoting.securedatamanager</groupId>
-				<artifactId>backend</artifactId>
-				<version>${secure-data-manager.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>
 				<artifactId>commons-infrastructure</artifactId>
 				<version>${voting-server.version}</version>

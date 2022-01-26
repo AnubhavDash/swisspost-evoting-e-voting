@@ -45,6 +45,7 @@ import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.factory.CryptoExtendedKeyStoreWithPBKDF;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.domain.election.model.platform.PlatformInstallationData;
 import ch.post.it.evoting.domain.election.model.tenant.TenantInstallationData;
 import ch.post.it.evoting.votingserver.commons.beans.utils.PasswordEncrypter;

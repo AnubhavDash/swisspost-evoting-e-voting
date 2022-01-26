@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.config.commons.utils;
+package ch.post.it.evoting.cryptolib.keystore;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -14,11 +14,11 @@ import java.security.PrivateKey;
 import java.util.Base64;
 import java.util.List;
 
+import ch.post.it.evoting.cryptolib.api.exceptions.CryptoLibException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.extendedkeystore.KeyStoreService;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
-import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.ConfigurationEngineException;
 
 /**
  * A utility class for keystores management
@@ -42,7 +42,7 @@ public class KeyStoreReader {
 			return Base64.getEncoder().encodeToString(keyStoreJSONBytes);
 
 		} catch (GeneralCryptoLibException e) {
-			throw new ConfigurationEngineException("Exception while obtaining string representation of keystore: " + e.getMessage(), e);
+			throw new CryptoLibException("Exception while obtaining string representation of keystore: " + e.getMessage(), e);
 		}
 	}
 
@@ -55,7 +55,7 @@ public class KeyStoreReader {
 	 * @param passwordTag                   the tag that is associated with the password within the file {@code pathAndFilenameOfPasswordFile}.
 	 * @param alias                         the alias that is associated with the private key in the keystore.
 	 * @return The extracted private key.
-	 * @throws ConfigurationEngineException
+	 * @throws CryptoLibException
 	 */
 	public PrivateKey getPrivateKey(final Path pathAndFilenameOfKeystore, final Path pathAndFilenameOfPasswordFile, final String passwordTag,
 			final String alias) {
@@ -65,7 +65,7 @@ public class KeyStoreReader {
 			final CryptoAPIExtendedKeyStore ks = keyStoresService.loadKeyStore(in, new PasswordProtection(password));
 			return ks.getPrivateKeyEntry(alias, password);
 		} catch (IOException | GeneralCryptoLibException e) {
-			throw new ConfigurationEngineException(e);
+			throw new CryptoLibException(e);
 		}
 
 	}
@@ -84,7 +84,7 @@ public class KeyStoreReader {
 		}
 
 		if (password == null) {
-			throw new ConfigurationEngineException("The passwords file does not contain a password for " + name);
+			throw new CryptoLibException("The passwords file does not contain a password for " + name);
 		}
 
 		return password.toCharArray();

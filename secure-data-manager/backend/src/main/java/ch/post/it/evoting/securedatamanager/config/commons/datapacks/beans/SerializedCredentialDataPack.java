@@ -9,7 +9,7 @@ import static java.util.Arrays.fill;
 import java.security.PrivateKey;
 
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.KeyStoreReader;
+import ch.post.it.evoting.cryptolib.keystore.KeyStoreReader;
 
 /**
  * A base class to represent the basic information of a datapack: a keystore, a password and a parentPrivateKey representing the certificate parent on

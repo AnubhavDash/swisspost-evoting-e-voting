@@ -25,12 +25,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
+import ch.post.it.evoting.cryptolib.keystore.KeyStoreReader;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.ConfigurationInput;
 import ch.post.it.evoting.securedatamanager.config.commons.readers.ConfigurationInputReader;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.KeyStoreReader;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.X509CertificateLoader;
 
 @ExtendWith(MockitoExtension.class)

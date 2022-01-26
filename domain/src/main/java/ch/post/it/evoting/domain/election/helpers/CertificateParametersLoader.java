@@ -3,6 +3,15 @@
  */
 package ch.post.it.evoting.domain.election.helpers;
 
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.ISSUER_COMMON_NAME_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.ISSUER_COUNTRY_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.ISSUER_ORGANIZATIONAL_UNIT_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.ISSUER_ORGANIZATION_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.SUBJECT_COMMON_NAME_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.SUBJECT_COUNTRY_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.SUBJECT_ORGANIZATIONAL_UNIT_PROPERTY_NAME;
+import static ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants.SUBJECT_ORGANIZATION_PROPERTY_NAME;
+
 import java.util.Properties;
 
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
@@ -11,22 +20,6 @@ import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
  * Retrieves certificate properties from a given properties input.
  */
 public class CertificateParametersLoader {
-
-	private static final String ISSUER_COMMON_NAME_PROPERTY_NAME = "issuer.common.name";
-
-	private static final String ISSUER_ORGANIZATIONAL_UNIT_PROPERTY_NAME = "issuer.organizational.unit";
-
-	private static final String ISSUER_ORGANIZATION_PROPERTY_NAME = "issuer.organization";
-
-	private static final String ISSUER_COUNTRY_PROPERTY_NAME = "issuer.country";
-
-	private static final String SUBJECT_COMMON_NAME_PROPERTY_NAME = "subject.common.name";
-
-	private static final String SUBJECT_ORGANIZATIONAL_UNIT_PROPERTY_NAME = "subject.organizational.unit";
-
-	private static final String SUBJECT_ORGANIZATION_PROPERTY_NAME = "subject.organization";
-
-	private static final String SUBJECT_COUNTRY_PROPERTY_NAME = "subject.country";
 
 	private final ReplacementsHolder replacements;
 

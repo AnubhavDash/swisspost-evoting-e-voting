@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.votingserver.certificateregistry.ws.operation.certificate;
+package ch.post.it.evoting.domain.election.helpers;
 
 public class CertificatePropertiesConstants {
 
@@ -21,16 +21,13 @@ public class CertificatePropertiesConstants {
 
 	public static final String SUBJECT_COUNTRY_PROPERTY_NAME = "subject.country";
 
-	public static final String VALIDITY_PERIOD = "validity.period";
-
 	public static final String PRIVATE_KEY_ALIAS = "privateKey";
-
-	public static final String SIGNING_CERTIFICATE_ALIAS = "signerKey";
-
-	public static final String ENCRYPTION_CERTIFICATE_ALIAS = "encryptionKey";
 
 	public static final String START_DATE = "start";
 
 	public static final String END_DATE = "end";
+
+	private CertificatePropertiesConstants() {
+	}
 
 }
