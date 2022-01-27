@@ -8,7 +8,6 @@ import static java.text.MessageFormat.format;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigInteger;
 import java.security.KeyManagementException;
 import java.security.KeyStore;
 import java.security.KeyStore.PasswordProtection;
@@ -22,13 +21,10 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.time.ZonedDateTime;
 import java.util.Date;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.regex.Pattern;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import javax.security.auth.x500.X500Principal;
 import javax.sql.DataSource;
 
 import org.slf4j.Logger;
@@ -40,19 +36,13 @@ import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidKeySt
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidNodeCAException;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidPasswordException;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.KeyNotFoundException;
-import ch.post.it.evoting.controlcomponents.keymanagement.log.ControlComponentsCommonsLogConstants;
-import ch.post.it.evoting.controlcomponents.keymanagement.log.ControlComponentsCommonsLogEvents;
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.stores.StoresServiceAPI;
 import ch.post.it.evoting.cryptolib.api.stores.bean.KeyStoreType;
-import ch.post.it.evoting.cryptolib.certificates.constants.X509CertificateConstants;
-import ch.post.it.evoting.cryptolib.certificates.utils.LdapHelper;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
-import ch.post.it.evoting.logging.api.domain.LogContent;
-import ch.post.it.evoting.logging.api.domain.LogEvent;
 
 /**
  * <p>
@@ -72,14 +62,6 @@ import ch.post.it.evoting.logging.api.domain.LogEvent;
 @Service
 public class KeysManager {
 	private static final Logger LOGGER = LoggerFactory.getLogger(KeysManager.class);
-
-	private static final char SEPARATOR = '|';
-	private static final String PIPE_REPLACEMENT = "(p)";
-	private static final char ADDITIONAL_VALUES = '"';
-	private static final char BLANK = ' ';
-	private static final char EQUAL = '=';
-	private static final char DEFAULT_VALUE = '-';
-	private static final Pattern PIPE_ESCAPED_PATTERN = Pattern.compile("\\|");
 
 	private final AsymmetricServiceAPI asymmetricService;
 	private final StoresServiceAPI storesService;
@@ -102,27 +84,7 @@ public class KeysManager {
 		this.controlComponentId = controlComponentId;
 	}
 
-	private static String getSubjectCommonName(final X509Certificate certificate) {
-		return getPrincipalCommonName(certificate.getSubjectX500Principal());
-	}
-
-	private static String getIssuerCommonName(final X509Certificate certificate) {
-		return getPrincipalCommonName(certificate.getIssuerX500Principal());
-	}
-
-	private static String getPrincipalCommonName(final X500Principal principal) {
-		return new LdapHelper().getAttributeFromDistinguishedName(principal.getName(), X509CertificateConstants.COMMON_NAME_ATTRIBUTE_NAME);
-	}
-
-	private static String escapePipe(final String info) {
-		if (info != null) {
-			return PIPE_ESCAPED_PATTERN.matcher(info).replaceAll(PIPE_REPLACEMENT);
-		}
-		return null;
-	}
-
-
-	 KeyStore loadKeyStore(InputStream stream, PasswordProtection password) throws IOException, KeyManagementException {
+	KeyStore loadKeyStore(InputStream stream, PasswordProtection password) throws IOException, KeyManagementException {
 		final KeyStore keyStore;
 		try {
 			keyStore = storesService.loadKeyStore(KeyStoreType.PKCS12, stream, password.getPassword());
@@ -145,7 +107,7 @@ public class KeysManager {
 				throw new InvalidNodeCAException("Certificate chain contains non-X509 certificates.");
 			}
 		}
-		return (X509Certificate[])certificateChain;
+		return (X509Certificate[]) certificateChain;
 	}
 
 	PrivateKeyEntry getPrivateKeyEntry(KeyStore keyStore, String alias, PasswordProtection password) throws KeyManagementException {
@@ -169,27 +131,30 @@ public class KeysManager {
 
 		checkNodeKeysActivated();
 
-		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(ccrjReturnCodesKeysSpec.getElectionEventId());
+		final String electionEventId = ccrjReturnCodesKeysSpec.getElectionEventId();
+		final String verificationCardSetId = ccrjReturnCodesKeysSpec.getVerificationCardSetId();
+		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(electionEventId);
 
 		final CcrjReturnCodesKeys ccrjReturnCodesKeys;
 		try {
 			ccrjReturnCodesKeys = generator.generateCcrjReturnCodesKeys(ccrjReturnCodesKeysSpec, electionSigningKeys);
 		} catch (KeyManagementException e) {
-			logErrorGeneratingKeyPairCEK(ccrjReturnCodesKeysSpec);
+			final String errorGenerationKeyPairs = String.format(
+					"Error generating the CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
+					electionEventId, verificationCardSetId, controlComponentId);
+
+			LOGGER.error(errorGenerationKeyPairs);
 			throw e;
 		}
 
-		final String keyPairsGeneratedMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCR_J_RETURN_CODES_KEY_PAIRS_GENERATED)
-						.electionEvent(ccrjReturnCodesKeysSpec.getElectionEventId()).objectId(ccrjReturnCodesKeysSpec.getVerificationCardSetId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
+		final String keyPairsGeneratedMessage = String.format(
+				"CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair successfully generated. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
+				electionEventId, verificationCardSetId, controlComponentId);
 		LOGGER.info(keyPairsGeneratedMessage);
 
-		final String keyPairsSignedMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCR_J_RETURN_CODES_KEY_PAIRS_SIGNED)
-						.electionEvent(ccrjReturnCodesKeysSpec.getElectionEventId())
-						.objectId(ccrjReturnCodesKeysSpec.getVerificationCardSetId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
+		final String keyPairsSignedMessage = String.format(
+				"CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair successfully signed. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
+				electionEventId, verificationCardSetId, controlComponentId);
 		LOGGER.info(keyPairsSignedMessage);
 
 		try {
@@ -197,39 +162,19 @@ public class KeysManager {
 			keysRepository.saveCcrjReturnCodesKeys(ccrjReturnCodesKeysSpec.getElectionEventId(), ccrjReturnCodesKeysSpec.getVerificationCardSetId(),
 					ccrjReturnCodesKeys);
 
-			final String keyPairsStoredMessage = buildMessage(
-					new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCR_J_RETURN_CODES_KEY_PAIRS_STORED)
-							.electionEvent(ccrjReturnCodesKeysSpec.getElectionEventId())
-							.objectId(ccrjReturnCodesKeysSpec.getVerificationCardSetId())
-							.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
+			final String keyPairsStoredMessage = String.format(
+					"CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair successfully stored. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
+					electionEventId, verificationCardSetId, controlComponentId);
 			LOGGER.info(keyPairsStoredMessage);
 
 		} catch (KeyManagementException e) {
-			logErrorStoringKeyPairCEK(ccrjReturnCodesKeysSpec);
+			final String errorStoringKeyPairsMessage = String.format(
+					"Error storing the CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
+					electionEventId, verificationCardSetId, controlComponentId);
+
+			LOGGER.error(errorStoringKeyPairsMessage);
 			throw e;
 		}
-	}
-
-	private void logErrorStoringKeyPairCEK(final CcrjReturnCodesKeysSpec spec) {
-		final String errorStoringKeyPairsMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.ERROR_STORING_CCR_J_RETURN_CODES_KEY_PAIRS)
-						.objectId(spec.getVerificationCardSetId())
-						.electionEvent(spec.getElectionEventId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.ERR_DESC,
-								ControlComponentsCommonsLogEvents.ERROR_STORING_CCR_J_RETURN_CODES_KEY_PAIRS.getInfo()).createLogInfo());
-		LOGGER.error(errorStoringKeyPairsMessage);
-	}
-
-	private void logErrorGeneratingKeyPairCEK(final CcrjReturnCodesKeysSpec spec) {
-		final String errorGenerationKeyPairs = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.ERROR_GENERATION_CCR_J_RETURN_CODES_KEY_PAIRS)
-						.electionEvent(spec.getElectionEventId())
-						.objectId(spec.getVerificationCardSetId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.ERR_DESC,
-								ControlComponentsCommonsLogEvents.ERROR_GENERATION_CCR_J_RETURN_CODES_KEY_PAIRS.getInfo()).createLogInfo());
-		LOGGER.error(errorGenerationKeyPairs);
 	}
 
 	public void createElectionSigningKeys(final String electionEventId, final Date validFrom, final Date validTo) throws KeyManagementException {
@@ -243,51 +188,24 @@ public class KeysManager {
 		try {
 			electionSigningkeys = generator.generateElectionSigningKeys(electionEventId, validFrom, validTo, nodeKeys.get());
 		} catch (KeyManagementException e) {
-			logErrorSigningCertificateGenerated(electionEventId);
+			final String errorGeneratingSigningCertificate = String.format(
+					"Error generating the Control Component Signing Certificate. [electionEventId=%s, controlComponentId=%s]", electionEventId,
+					controlComponentId);
+
+			LOGGER.error(errorGeneratingSigningCertificate);
 			throw e;
 		}
 
-		logSigningCertificateGenerated(electionEventId, electionSigningkeys);
+		final String signingCertificateGenerated = String.format(
+				"Control Component Signing Certificate successfully generated. [electionEventId=%s, controlComponentId=%s]", electionEventId,
+				controlComponentId);
+		LOGGER.info(signingCertificateGenerated);
 
 		keysRepository.saveElectionSigningKeys(electionEventId, electionSigningkeys);
 
-		logStoredGeneratedSigningKeyPair(electionEventId);
-	}
-
-	private void logStoredGeneratedSigningKeyPair(final String electionEventId) {
-		final String keyPairsGeneratedStored = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.KEY_PAIR_GENERATED_STORED)
-						.electionEvent(electionEventId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
+		final String keyPairsGeneratedStored = String.format(
+				"Key pair successfully generated and stored. [electionEventId=%s, controlComponentId=%s]", electionEventId, controlComponentId);
 		LOGGER.info(keyPairsGeneratedStored);
-	}
-
-	private void logSigningCertificateGenerated(final String electionEventId, final ElectionSigningKeys electionSigningkeys) {
-		// Generate Control Component Nodes signing key pair -- Control Component Signing Certificate successfully generated
-
-		final X509Certificate certificate = electionSigningkeys.certificate();
-		final String certCommonName = getSubjectCommonName(certificate);
-		final String issuerCommonName = getIssuerCommonName(certificate);
-		final BigInteger certSerialNumber = certificate.getSerialNumber();
-
-		final String signingCertificateGenerated = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CONTROL_COMPONENT_SIGNING_CERTIFICATED_GENERATED)
-						.electionEvent(electionEventId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.CERT_COMMON_NAME, certCommonName)
-						.additionalInfo(ControlComponentsCommonsLogConstants.CERT_SERIAL_NUMBER, certSerialNumber.toString())
-						.additionalInfo(ControlComponentsCommonsLogConstants.ISSUER_COMMON_NAME, issuerCommonName)
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
-		LOGGER.info(signingCertificateGenerated);
-	}
-
-	private void logErrorSigningCertificateGenerated(final String electionEventId) {
-		final String errorGeneratingSigningCertificate = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.ERROR_CONTROL_COMPONENT_SIGNING_CERTIFICATED)
-						.electionEvent(electionEventId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.ERR_DESC,
-								ControlComponentsCommonsLogEvents.ERROR_CONTROL_COMPONENT_SIGNING_CERTIFICATED.getInfo()).createLogInfo());
-		LOGGER.error(errorGeneratingSigningCertificate);
 	}
 
 	public void createElectionSigningKeys(final String electionEventId, final ZonedDateTime validFrom, final ZonedDateTime validTo)
@@ -304,65 +222,40 @@ public class KeysManager {
 
 		checkNodeKeysActivated();
 
-		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(ccmjElectionKeysSpec.getElectionEventId());
+		final String electionEventId = ccmjElectionKeysSpec.getElectionEventId();
+		final String electoralAuthorityId = ccmjElectionKeysSpec.getElectoralAuthorityId();
+		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(electionEventId);
 
 		final CcmjElectionKeys ccmjElectionKeys;
 		try {
 			ccmjElectionKeys = generator.generateCcmjElectionKeys(ccmjElectionKeysSpec, electionSigningKeys);
 		} catch (KeyManagementException e) {
-			logErrorGeneratingKpELK(ccmjElectionKeysSpec);
+			final String errorKeyPairGenerationMessage = String.format(
+					"Error generating the CCM_j election key pair. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
+					electionEventId, electoralAuthorityId, controlComponentId);
+			LOGGER.error(errorKeyPairGenerationMessage);
 			throw e;
 		}
 
-		final String keyPairGeneratedMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCM_J_ELECTION_KEY_PAIR_GENERATED)
-						.electionEvent(ccmjElectionKeysSpec.getElectionEventId())
-						.objectId(ccmjElectionKeysSpec.getElectoralAuthorityId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
-		LOGGER.info(keyPairGeneratedMessage);
-
-		final String keyPairSignedMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCM_J_ELECTION_KEY_PAIR_SIGNED)
-						.electionEvent(ccmjElectionKeysSpec.getElectionEventId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
-		LOGGER.info(keyPairSignedMessage);
+		final String keyPairGeneratedAndSignedMessage = String.format(
+				"CCM_j election key pair successfully generated and signed. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
+				electionEventId, electoralAuthorityId, controlComponentId);
+		LOGGER.info(keyPairGeneratedAndSignedMessage);
 
 		try {
 			keysRepository.saveCcmjElectionKeys(ccmjElectionKeysSpec.getElectionEventId(), ccmjElectionKeys);
 		} catch (KeyManagementException e) {
-			logErrorStoringKpELK(ccmjElectionKeysSpec);
+			final String errorKeyPairStoringMessage = String.format(
+					"Error storing the CCM_j election key pair. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
+					electionEventId, electoralAuthorityId, controlComponentId);
+			LOGGER.error(errorKeyPairStoringMessage);
 			throw e;
 		}
 
-		// Generate Control Component Nodes election key -- Key pair successfully stored
-		final String keyPairStoredMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.CCM_J_ELECTION_KEY_PAIR_STORED)
-						.electionEvent(ccmjElectionKeysSpec.getElectionEventId())
-						.objectId(ccmjElectionKeysSpec.getElectoralAuthorityId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId).createLogInfo());
+		final String keyPairStoredMessage = String.format(
+				"CCM_j election key pair successfully stored. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
+				electionEventId, electoralAuthorityId, controlComponentId);
 		LOGGER.info(keyPairStoredMessage);
-	}
-
-	private void logErrorStoringKpELK(final CcmjElectionKeysSpec ccmjElectionKeysSpec) {
-		final String errorKeyPairStoringMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.ERROR_STORING_CCM_J_ELECTION_KEY_PAIR)
-						.electionEvent(ccmjElectionKeysSpec.getElectionEventId())
-						.objectId(ccmjElectionKeysSpec.getElectoralAuthorityId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.ERR_DESC,
-								ControlComponentsCommonsLogEvents.ERROR_STORING_CCM_J_ELECTION_KEY_PAIR.getInfo()).createLogInfo());
-		LOGGER.error(errorKeyPairStoringMessage);
-	}
-
-	private void logErrorGeneratingKpELK(final CcmjElectionKeysSpec ccmjElectionKeysSpec) {
-		final String errorKeyPairGenerationMessage = buildMessage(
-				new LogContent.LogContentBuilder().logEvent(ControlComponentsCommonsLogEvents.ERROR_GENERATION_CCM_J_ELECTION_KEY_PAIR)
-						.electionEvent(ccmjElectionKeysSpec.getElectionEventId())
-						.objectId(ccmjElectionKeysSpec.getElectoralAuthorityId())
-						.additionalInfo(ControlComponentsCommonsLogConstants.CONTROL_COMPONENT_ID, controlComponentId)
-						.additionalInfo(ControlComponentsCommonsLogConstants.ERR_DESC,
-								ControlComponentsCommonsLogEvents.ERROR_GENERATION_CCM_J_ELECTION_KEY_PAIR.getInfo()).createLogInfo());
-		LOGGER.error(errorKeyPairGenerationMessage);
 	}
 
 	public ElGamalPrivateKey getCcrjChoiceReturnCodesEncryptionSecretKey(final String electionEventId, final String verificationCardSetId)
@@ -562,55 +455,4 @@ public class KeysManager {
 		return ccmjElectionKeys;
 	}
 
-	private String buildMessage(final LogContent logContent) {
-
-		final StringBuilder message = new StringBuilder();
-
-		final LogEvent logEvent = logContent.getLogEvent();
-
-		message.append(SEPARATOR);
-		message.append(escapePipe(logEvent.getLayer()));
-		message.append(SEPARATOR);
-		message.append(escapePipe(logEvent.getAction()));
-		message.append(SEPARATOR);
-		appendOptionalField(escapePipe(logContent.getObjectType()), message);
-		message.append(SEPARATOR);
-
-		appendOptionalField(escapePipe(logContent.getObjectId()), message);
-		message.append(SEPARATOR);
-
-		message.append(escapePipe(logEvent.getOutcome()));
-		message.append(SEPARATOR);
-
-		appendOptionalField(escapePipe(logContent.getUser()), message);
-		message.append(SEPARATOR);
-
-		appendOptionalField(escapePipe(logContent.getElectionEvent()), message);
-		message.append(SEPARATOR);
-
-		message.append(escapePipe(logEvent.getInfo()));
-		message.append(SEPARATOR);
-
-		final Map<String, String> additionalInfoMap = logContent.getAdditionalInfo();
-
-		if (additionalInfoMap != null) {
-
-			for (Map.Entry<String, String> pair : additionalInfoMap.entrySet()) {
-
-				message.append(escapePipe(pair.getKey())).append(EQUAL);
-				message.append(ADDITIONAL_VALUES).append(escapePipe(pair.getValue())).append(ADDITIONAL_VALUES);
-				message.append(BLANK);
-			}
-		}
-
-		return message.toString();
-	}
-
-	private void appendOptionalField(final String fieldValue, final StringBuilder sb) {
-		if (fieldValue == null) {
-			sb.append(DEFAULT_VALUE);
-		} else {
-			sb.append(fieldValue);
-		}
-	}
 }
