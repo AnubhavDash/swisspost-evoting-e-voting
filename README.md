@@ -120,7 +120,7 @@ We plan the following work for future releases.
   However, for historical reasons, the voting server still performs additional validations not strictly necessary from the protocol point of view.
   Moreover, the voting server uses the JavaEE framework, while the other parts of the solution use SpringBoot. To improve maintainability, we want to
   reduce the voting server's responsibility to the strict minimum and align it to SpringBoot.
-* Ensure reproducible builds, see the [section on reproducible builds](#Reproducible-Builds).
+* Ensure reproducible builds, see the [section on reproducible builds](#reproducible-builds).
 
 ## Limitations
 
@@ -128,7 +128,7 @@ Regardless of how well-built a software system is, technical debt accrues over t
 debts.
 
 Moreover, no cryptographic protocol is unconditionally secure.
-The [cryptographic protocol's documentation](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol#Limitations)
+The [cryptographic protocol's documentation](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol#limitations)
 highlights limitations regarding quantum-resistance, attacks against vote privacy on a malicious voting client, and a trustworthy printing component.
 
 ## Build Prerequisites
@@ -297,7 +297,7 @@ If you want to build partially the solution (only a module) :
 
 We aim to provide [reproducible builds](https://reproducible-builds.org/), allowing researchers to verify the path from source code to binaries.
 Currently, the build pipeline for the frontend artifacts is not entirely deterministic; we are evaluating different solutions to make the frontend
-build reproducible (see [future work](#Future-Work)).
+build reproducible (see [future work](#future-work)).
 
 ## Run
 
