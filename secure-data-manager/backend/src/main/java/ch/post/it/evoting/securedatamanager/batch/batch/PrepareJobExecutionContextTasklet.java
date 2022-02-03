@@ -11,10 +11,12 @@ import org.springframework.batch.core.StepContribution;
 import org.springframework.batch.core.scope.context.ChunkContext;
 import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 
-class PrepareJobExecutionContextTasklet implements Tasklet {
+@Component
+public class PrepareJobExecutionContextTasklet implements Tasklet {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PrepareJobExecutionContextTasklet.class);
 

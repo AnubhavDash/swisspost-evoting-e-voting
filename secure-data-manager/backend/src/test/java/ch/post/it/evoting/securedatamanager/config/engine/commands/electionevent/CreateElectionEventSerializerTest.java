@@ -83,7 +83,7 @@ class CreateElectionEventSerializerTest {
 	void serializeTest() throws IOException, GeneralCryptoLibException, URISyntaxException {
 
 		final Properties inputProperties = new Properties();
-		inputProperties.load(this.getClass().getClassLoader().getResourceAsStream("properties/config.properties"));
+		inputProperties.load(this.getClass().getClassLoader().getResourceAsStream("CreateElectionEventSerializerTest/config.properties"));
 
 		final ElectionInputDataPack electionInputDataPack = new ElectionInputDataPack();
 		electionInputDataPack.setEeid(ELECTION_EVENT_ID);
@@ -170,11 +170,11 @@ class CreateElectionEventSerializerTest {
 
 	private CreateElectionEventCertificatePropertiesContainer getCertificateProperties() throws IOException {
 
-		final String servicesCaCertificateProperties = "properties/servicesCAX509Certificate.properties";
-		final String electionCaCertificateProperties = "properties/electionCAX509Certificate.properties";
-		final String credentialsCaCertificateProperties = "properties/credentialsCAX509Certificate.properties";
-		final String authoritiesCaCertificateProperties = "properties/authoritiesCAX509Certificate.properties";
-		final String authTokenSignerCertificateProperties = "properties/authTokenSignerX509Certificate.properties";
+		final String servicesCaCertificateProperties = "certificateProperties/servicesCAX509Certificate.properties";
+		final String electionCaCertificateProperties = "certificateProperties/electionCAX509Certificate.properties";
+		final String credentialsCaCertificateProperties = "certificateProperties/credentialsCAX509Certificate.properties";
+		final String authoritiesCaCertificateProperties = "certificateProperties/authoritiesCAX509Certificate.properties";
+		final String authTokenSignerCertificateProperties = "certificateProperties/authTokenSignerX509Certificate.properties";
 
 		final CreateElectionEventCertificatePropertiesContainer createElectionEventCertificatePropertiesContainer = new CreateElectionEventCertificatePropertiesContainer();
 

@@ -71,13 +71,13 @@ class PrepareVotingCardGenerationDataTaskletTest {
 
 		CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
 
-		String verificationCardSetCertificatePropertiesPath = "properties/verificationCardSetX509Certificate.properties";
+		String verificationCardSetCertificatePropertiesPath = "certificateProperties/verificationCardSetX509Certificate.properties";
 		Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificatePropertiesPath);
 
-		String credentailSignCertificatePropertiesPath = "properties/credentialSignX509Certificate.properties";
+		String credentailSignCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
 		Properties loadedcredentailSignCertificateProperties = getCertificateParameters(credentailSignCertificatePropertiesPath);
 
-		String credentailAuthCertificatePropertiesPath = "properties/credentialSignX509Certificate.properties";
+		String credentailAuthCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
 		Properties loadedCredentailAuthCertificateProperties = getCertificateParameters(credentailAuthCertificatePropertiesPath);
 
 		createVotingCardSetCertificateProperties.setVerificationCardSetCertificateProperties(loadedVerificationCardSetCertificateProperties);

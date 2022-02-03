@@ -8,9 +8,15 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
 /**
  * {@link PathResolver} implementation that prepends a suffix to the provided path
  */
+@Primary
+@Component
 public class PrefixPathResolver implements PathResolver {
 
 	private static final Path ROOT = Paths.get(File.separator);
@@ -22,7 +28,9 @@ public class PrefixPathResolver implements PathResolver {
 	/**
 	 * @param prefixPathString The prefix string should be absolute, if it doesn't start with '/', a '/' will be added
 	 */
-	public PrefixPathResolver(final String prefixPathString) {
+	public PrefixPathResolver(
+			@Value("${user.home}")
+			final String prefixPathString) {
 		super();
 		Path path = Paths.get(prefixPathString.trim());
 		if (path.isAbsolute() || path.startsWith(File.separator)) {

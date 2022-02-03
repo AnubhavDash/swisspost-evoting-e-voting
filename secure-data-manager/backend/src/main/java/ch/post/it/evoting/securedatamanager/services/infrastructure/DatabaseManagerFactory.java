@@ -15,6 +15,9 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.function.Predicate;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
 import com.google.common.annotations.VisibleForTesting;
 import com.orientechnologies.orient.core.db.ODatabaseType;
 import com.orientechnologies.orient.core.db.OrientDB;
@@ -32,6 +35,7 @@ import com.orientechnologies.orient.core.metadata.security.OUser;
  * This implementation is thread safe.
  * </p>
  */
+@Component
 public final class DatabaseManagerFactory implements AutoCloseable {
 
 	private static final int MIN_PASSWORD_LENGTH = 12;
@@ -48,7 +52,13 @@ public final class DatabaseManagerFactory implements AutoCloseable {
 	 * @param databasePath the non-null path to the directory where database instances are stored. Can be empty.
 	 * @param passwordFile the non-null location of the file containing the new password for the admin user.
 	 */
-	public DatabaseManagerFactory(final String databaseType, final String databasePath, final String passwordFile) {
+	public DatabaseManagerFactory(
+			@Value("${database.type}")
+			final String databaseType,
+			@Value("${database.path}")
+			final String databasePath,
+			@Value("${database.password.location}")
+			final String passwordFile) {
 		checkNotNull(databaseType);
 		checkNotNull(databasePath);
 		checkNotNull(passwordFile);

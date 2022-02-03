@@ -166,7 +166,7 @@ class BallotBoxDataGeneratorServiceImplTest {
 
 		ClassLoader classLoader = getClass().getClassLoader();
 		String pathAsString = URLDecoder
-				.decode(classLoader.getResource("properties/ballotBoxX509Certificate.properties").getPath(), StandardCharsets.UTF_8.toString());
+				.decode(classLoader.getResource("certificateProperties/ballotBoxX509Certificate.properties").getPath(), StandardCharsets.UTF_8.toString());
 		ReflectionTestUtils.setField(ballotBoxDataGeneratorService, "ballotBoxCertificateProperties", pathAsString);
 	}
 }

@@ -5,7 +5,7 @@
       "alias": {
         "privateKey": "privatekey"
       },
-      "propeHAHArtiesFile": "properties/electionCAX509Certificate.properties",
+      "propeHAHArtiesFile": "certificateProperties/electionCAX509Certificate.properties",
       "parentName": null,
       "credentialType": "ROOT"
     },
@@ -14,7 +14,7 @@
       "alias": {
         "privateKey": "privatekey"
       },
-      "propertiesFile": "properties/authoritiesCAX509Certificate.properties",
+      "propertiesFile": "certificateProperties/authoritiesCAX509Certificate.properties",
       "parentName": "electioneventca",
       "credentialType": "INTERMEDIATE"
     },
@@ -23,7 +23,7 @@
       "alias": {
         "privateKey": "privatekey"
       },
-      "propertiesFile": "properties/servicesCAX509Certificate.properties",
+      "propertiesFile": "certificateProperties/servicesCAX509Certificate.properties",
       "parentName": "electioneventca",
       "credentialType": "INTERMEDIATE"
     },
@@ -32,7 +32,7 @@
       "alias": {
         "privateKey": "privatekey"
       },
-      "propertiesFile": "properties/credentialsCAX509Certificate.properties",
+      "propertiesFile": "certificateProperties/credentialsCAX509Certificate.properties",
       "parentName": "electioneventca",
       "credentialType": "INTERMEDIATE"
     }
@@ -42,7 +42,7 @@
     "alias": {
       "privateKey": "privatekey"
     },
-    "propertiesFile": "properties/authTokenSignerX509Certificate.properties",
+    "propertiesFile": "certificateProperties/authTokenSignerX509Certificate.properties",
     "parentName": "servicesca",
     "credentialType": "SIGN"
   },
@@ -51,7 +51,7 @@
     "alias": {
       "privateKey": "privatekey"
     },
-    "propertiesFile": "properties/ballotBoxCertificate.properties",
+    "propertiesFile": "certificateProperties/ballotBoxCertificate.properties",
     "parentName": "servicesca",
     "credentialType": "SIGN"
   },
@@ -60,7 +60,7 @@
     "alias": {
       "privateKey": "sign"
     },
-    "propertiesFile": "properties/credentialSignX509Certificate.properties",
+    "propertiesFile": "certificateProperties/credentialSignX509Certificate.properties",
     "parentName": "credentialsca",
     "credentialType": "SIGN"
   },
@@ -69,7 +69,7 @@
     "alias": {
       "privateKey": "auth_sign"
     },
-    "propertiesFile": "properties/credentialAuthX509Certificate.properties",
+    "propertiesFile": "certificateProperties/credentialAuthX509Certificate.properties",
     "parentName": "credentialsca",
     "credentialType": "SIGN"
   },
@@ -78,7 +78,7 @@
     "alias": {
       "privateKey": "elgamalprivatekey"
     },
-    "propertiesFile": "properties/verificationCardSetX509Certificate.properties",
+    "propertiesFile": "certificateProperties/verificationCardSetX509Certificate.properties",
     "parentName": "servicesca",
     "credentialType": "SIGN"
   },
@@ -96,7 +96,7 @@
     "alias": {
       "secretKey": "codessk"
     },
-    "propertiesFile": "properties/votingCardSetX509Certificate.properties",
+    "propertiesFile": "certificateProperties/votingCardSetX509Certificate.properties",
     "parentName": "servicesca",
     "credentialType": "SIGN"
   }

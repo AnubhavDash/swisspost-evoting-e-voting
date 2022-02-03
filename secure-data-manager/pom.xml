@@ -35,7 +35,7 @@
 		<sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
 		<sonar.language>java</sonar.language>
 		<surefire.extra.args>@{argLine}</surefire.extra.args>
-		<surefire.version>2.22.2</surefire.version>
+		<surefire.version>3.0.0-M5</surefire.version>
 		<swagger.mavenplugin.version>3.1.8</swagger.mavenplugin.version>
 		<swagger.springfox.version>2.10.5</swagger.springfox.version>
 		<httpclient.version>4.5.13</httpclient.version>

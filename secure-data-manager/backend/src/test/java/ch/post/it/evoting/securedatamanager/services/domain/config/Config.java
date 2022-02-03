@@ -35,8 +35,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseMana
  */
 @Configuration
 @ComponentScan(basePackages = { "ch.post.it.evoting.securedatamanager.services.infrastructure" })
-@PropertySources({ @PropertySource("classpath:config/application.properties"), @PropertySource("${upload.config.source}"),
-		@PropertySource("${download.config.source}"), @PropertySource("${sdm.config.source}") })
+@PropertySource("classpath:config/application.properties")
 @Profile("test")
 public class Config {
 	@Value("${user.home}")
@@ -88,7 +87,6 @@ public class Config {
 	AsymmetricServiceAPI asymmetricServiceAPI() {
 		return new AsymmetricService();
 	}
-
 
 	@Bean(initMethod = "createDatabase")
 	DatabaseManager databaseManager() {

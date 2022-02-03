@@ -5,10 +5,14 @@ package ch.post.it.evoting.securedatamanager.batch.batch.readers;
 
 import java.util.concurrent.BlockingQueue;
 
+import org.springframework.batch.core.configuration.annotation.JobScope;
 import org.springframework.batch.item.ItemReader;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.commons.domain.VcIdCombinedReturnCodesGenerationValues;
 
+@Component
+@JobScope
 public class ComputedValuesReader implements ItemReader<VcIdCombinedReturnCodesGenerationValues> {
 
 	private final BlockingQueue<VcIdCombinedReturnCodesGenerationValues> computedValuesQueue;

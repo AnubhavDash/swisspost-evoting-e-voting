@@ -9,11 +9,22 @@
 	<includeBaseDirectory>false</includeBaseDirectory>
 	<fileSets>
 		<fileSet>
-			<directory>${project.build.directory}</directory>
-			<outputDirectory>/</outputDirectory>
-			<includes>
-				<include>sdmConfig/**</include>
-			</includes>
+			<directory>${project.basedir}/src/main/resources/certificateProperties</directory>
+			<outputDirectory>sdmConfig/certificateProperties</outputDirectory>
 		</fileSet>
 	</fileSets>
+	<files>
+		<file>
+			<source>${project.basedir}/src/main/resources/plugin.xml</source>
+			<outputDirectory>sdmConfig/</outputDirectory>
+		</file>
+		<file>
+			<source>${project.basedir}/src/test/resources/keystore.properties</source>
+			<outputDirectory>sdmConfig/</outputDirectory>
+		</file>
+		<file>
+			<source>${project.basedir}/src/main/resources/keys_config.json</source>
+			<outputDirectory>sdmConfig/</outputDirectory>
+		</file>
+	</files>
 </assembly>

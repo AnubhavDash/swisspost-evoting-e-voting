@@ -114,7 +114,7 @@ public class ExportImportService {
 	private PathResolver pathResolver;
 
 	@Autowired
-	@Qualifier(value = "absolutePath")
+	@Qualifier(value = "absolutePathResolver")
 	private PathResolver absolutePathResolver;
 
 	@Autowired

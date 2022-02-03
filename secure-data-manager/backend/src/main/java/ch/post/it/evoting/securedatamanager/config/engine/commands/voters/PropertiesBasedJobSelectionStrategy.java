@@ -3,18 +3,24 @@
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import ch.post.it.evoting.securedatamanager.commons.Constants;
+
+@Component
 public class PropertiesBasedJobSelectionStrategy implements JobSelectionStrategy {
 
-	private final String prefix;
+	private static final String PREFIX = Constants.VOTING_CARD_SET_GENERATION;
 	private final String qualifier;
 
-	public PropertiesBasedJobSelectionStrategy(final String prefix, final String qualifier) {
-		this.prefix = prefix;
+	public PropertiesBasedJobSelectionStrategy(@Value("${spring.batch.jobs.qualifier:}")
+			final String qualifier) {
 		this.qualifier = qualifier;
 	}
 
 	@Override
 	public String select() {
-		return String.format("%s-%s", prefix, qualifier);
+		return String.format("%s-%s", PREFIX, qualifier);
 	}
 }

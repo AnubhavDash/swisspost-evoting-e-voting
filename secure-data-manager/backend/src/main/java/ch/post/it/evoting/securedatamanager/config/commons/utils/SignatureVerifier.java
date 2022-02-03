@@ -24,6 +24,7 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.openssl.jcajce.JcaPEMWriter;
 import org.bouncycastle.util.io.pem.PemObject;
 import org.bouncycastle.util.io.pem.PemReader;
+import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.bean.X509CertificateType;
@@ -33,6 +34,7 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.VerifiableElGamalEncryptionPara
 import ch.post.it.evoting.securedatamanager.config.commons.config.commons.ChainValidator;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;
 
+@Service
 public class SignatureVerifier {
 
 	private static final ConfigObjectMapper mapper = new ConfigObjectMapper();

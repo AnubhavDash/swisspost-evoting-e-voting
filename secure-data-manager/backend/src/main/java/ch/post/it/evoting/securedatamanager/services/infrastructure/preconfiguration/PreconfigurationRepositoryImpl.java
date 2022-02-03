@@ -111,11 +111,8 @@ public class PreconfigurationRepositoryImpl implements PreconfigurationRepositor
 	@Value("${tenantID}")
 	private String tenantId;
 
-	@Value("${AP_URL}")
+	@Value("${admin.portal.url}")
 	private String adminPortalBaseURL;
-
-	@Value("${adminPortal.enabled:true}")
-	private boolean isAdminPortalEnabled;
 
 	@Autowired
 	private ObjectReader jsonReader;

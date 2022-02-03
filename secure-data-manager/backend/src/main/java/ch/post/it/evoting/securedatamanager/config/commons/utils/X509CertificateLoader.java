@@ -12,6 +12,8 @@ import java.security.GeneralSecurityException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 
+import org.springframework.stereotype.Component;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.certificates.factory.CryptoX509Certificate;
@@ -19,6 +21,7 @@ import ch.post.it.evoting.cryptolib.certificates.factory.CryptoX509Certificate;
 /**
  * Reads a X.509 certificate from a file in a pem format.
  */
+@Component
 public class X509CertificateLoader {
 
 	public CryptoAPIX509Certificate load(final String fileName) throws GeneralSecurityException, GeneralCryptoLibException, IOException {

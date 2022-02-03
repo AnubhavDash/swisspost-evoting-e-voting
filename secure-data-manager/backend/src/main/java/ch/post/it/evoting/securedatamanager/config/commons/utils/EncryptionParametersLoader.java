@@ -13,6 +13,7 @@ import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 
 import org.bouncycastle.cms.CMSException;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.VerifiableElGamalEncryptionParameters;
@@ -22,6 +23,7 @@ import ch.post.it.evoting.securedatamanager.commons.Constants;
 /**
  * An adapter of configObjectMapper class to load a set of Encryption parameters from a JSON file.
  */
+@Component
 public class EncryptionParametersLoader {
 
 	private final SignatureVerifier signatureVerifier;

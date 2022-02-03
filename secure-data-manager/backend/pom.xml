@@ -15,7 +15,7 @@
 	<packaging>jar</packaging>
 
 	<properties>
-		<build.finalName>sdm-${artifactId}</build.finalName>
+		<build.finalName>sdm-${project.artifactId}</build.finalName>
 		<java.version>1.8</java.version>
 		<jaxb2-maven-plugin.version>2.5.0</jaxb2-maven-plugin.version>
 		<maven.compiler.plugin.version>3.2</maven.compiler.plugin.version>
@@ -407,7 +407,7 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
 					<!-- The main class to start by executing java -jar -->
-					<mainClass>ch.post.it.evoting.securedatamanager.api.application.Application</mainClass>
+					<mainClass>ch.post.it.evoting.securedatamanager.SecureDataManagerApplication</mainClass>
 				</configuration>
 				<executions>
 					<execution>
@@ -495,7 +495,6 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.0.0-M5</version>
 				<configuration>
 					<argLine>${surefire.extra.args}</argLine>
 				</configuration>
@@ -506,24 +505,6 @@
 				<configuration>
 					<preparationGoals>clean replacer:replace verify</preparationGoals>
 				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>build-helper-maven-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>add-source</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>add-source</goal>
-						</goals>
-						<configuration>
-							<sources>
-								<source>${basedir}/target/generated-sources/java</source>
-							</sources>
-						</configuration>
-					</execution>
-				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -549,17 +530,6 @@
 					<outputDirectory>${basedir}/target/generated-sources/java</outputDirectory>
 					<clearOutputDir>false</clearOutputDir>
 				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-jar-plugin</artifactId>
-				<executions>
-					<execution>
-						<goals>
-							<goal>test-jar</goal>
-						</goals>
-					</execution>
-				</executions>
 			</plugin>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>

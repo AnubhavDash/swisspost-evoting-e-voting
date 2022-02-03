@@ -9,29 +9,17 @@ angular
 
 	.factory('endpoints', function () {
 
-		let serverPort = '8090';
-
 		function isNode() {
 			'use strict';
 			return typeof process === 'object' && process + '' === '[object process]';
 		}
 
-		function getServerPort() {
-			return serverPort;
-		}
-
-		function setServerPort(port) {
-			serverPort = port;
-		}
-
 		function host() {
 			'use strict';
-			return isNode() ? 'http://localhost:'.concat(this.getServerPort(), '/sdm-backend/') : '/sdm-backend/';
+			return isNode() ? 'http://localhost:8090/sdm-backend/' : '/sdm-backend/';
 		}
 
 		return {
-			setServerPort: setServerPort,
-			getServerPort: getServerPort,
 			host: host,
 			status: 'status',
 			close: 'close',

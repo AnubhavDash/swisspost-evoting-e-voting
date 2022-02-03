@@ -10,7 +10,7 @@ import org.springframework.core.task.TaskDecorator;
 /**
  * Implementation of {@link TaskDecorator} which allows to run the supplied step task in appropriate context.
  */
-class StepTaskDecorator implements TaskDecorator {
+public class StepTaskDecorator implements TaskDecorator {
 	private final String tenantId;
 
 	/**

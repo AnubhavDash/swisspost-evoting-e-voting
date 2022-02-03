@@ -9,7 +9,9 @@ import java.util.Base64;
 import javax.crypto.SecretKey;
 
 import org.apache.commons.codec.binary.Hex;
+import org.springframework.batch.core.configuration.annotation.JobScope;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.derivation.CryptoAPIDerivedKey;
 import ch.post.it.evoting.cryptolib.api.derivation.CryptoAPIPBKDFDeriver;
@@ -20,6 +22,8 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.spe
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.AuthenticationDerivedElement;
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.StartVotingKey;
 
+@Service
+@JobScope
 public class AuthenticationKeyCryptoService {
 
 	@Autowired

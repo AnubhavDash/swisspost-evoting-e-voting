@@ -7,9 +7,11 @@ import java.util.List;
 import java.util.concurrent.BlockingQueue;
 
 import org.springframework.batch.item.ItemWriter;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.commons.domain.VcIdCombinedReturnCodesGenerationValues;
 
+@Component
 public class ComputedValuesOutputWriter implements ItemWriter<List<VcIdCombinedReturnCodesGenerationValues>> {
 
 	private final BlockingQueue<VcIdCombinedReturnCodesGenerationValues> queue;

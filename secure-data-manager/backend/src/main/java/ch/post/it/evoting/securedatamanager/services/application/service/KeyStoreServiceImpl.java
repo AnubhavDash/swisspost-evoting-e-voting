@@ -15,19 +15,21 @@ import javax.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.stores.keystore.configuration.KeystoreReader;
 import ch.post.it.evoting.cryptolib.stores.keystore.configuration.KeystoreReaderFactory;
 import ch.post.it.evoting.cryptolib.stores.keystore.configuration.NodeIdentifier;
 import ch.post.it.evoting.securedatamanager.services.application.exception.KeyStoreServiceException;
 
+@Service
 public class KeyStoreServiceImpl implements KeyStoreService {
 
 	private static final String PRIVATE_KEYSTORE_PW = "private-keystore.password";
 	private static final Logger LOGGER = LoggerFactory.getLogger(KeyStoreServiceImpl.class);
 	private static final NodeIdentifier THIS_NODE = NodeIdentifier.SECURE_DATA_MANAGER;
 	private final KeystoreReader keystoreReader = new KeystoreReaderFactory().getInstance();
-	@Value("${SDM_KEYSTORE_PASSWORD_FILE}")
+	@Value("${keystore.password.file}")
 	private String passwordFile;
 
 	private PrivateKey key;

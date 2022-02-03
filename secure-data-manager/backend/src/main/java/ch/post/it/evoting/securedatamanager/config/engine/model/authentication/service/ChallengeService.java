@@ -7,6 +7,8 @@ import java.util.Optional;
 
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.batch.core.configuration.annotation.JobScope;
+import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.derivation.CryptoAPIDerivedKey;
 import ch.post.it.evoting.cryptolib.api.derivation.CryptoAPIPBKDFDeriver;
@@ -21,6 +23,8 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.model.authenti
 /**
  * Class that creates the challenge to be used in extended auth
  */
+@Service
+@JobScope
 public class ChallengeService implements ChallengeServiceAPI {
 
 	private final PrimitivesServiceAPI primitivesService;

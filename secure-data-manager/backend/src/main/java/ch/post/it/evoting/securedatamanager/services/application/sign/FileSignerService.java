@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
@@ -34,7 +35,9 @@ public class FileSignerService {
 	private final HashService hashService;
 
 	@Autowired
-	public FileSignerService(final AsymmetricServiceAPI signer, final HashService hashService) {
+	public FileSignerService(final AsymmetricServiceAPI signer,
+			@Qualifier("cryptoPrimitivesHashService")
+			final HashService hashService) {
 		this.signer = signer;
 		this.hashService = hashService;
 	}

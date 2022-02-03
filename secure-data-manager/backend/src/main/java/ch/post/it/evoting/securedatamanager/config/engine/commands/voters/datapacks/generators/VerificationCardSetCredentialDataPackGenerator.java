@@ -10,6 +10,8 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,13 +31,15 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.logevents.Conf
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialInputDataPack;
 
+@Component
 public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCredentialDataPackGenerator {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VerificationCardSetCredentialDataPackGenerator.class);
 
-	public VerificationCardSetCredentialDataPackGenerator(final AsymmetricServiceAPI asymmetricService,
-			final X509CertificateGenerator certificateGenerator, final KeyStoreService storesService, final CryptoAPIRandomString cryptoRandomString,
-			final ElGamalServiceAPI elGamalService) {
+	public VerificationCardSetCredentialDataPackGenerator(
+			@Qualifier("asymmetricServiceAPI")
+			final AsymmetricServiceAPI asymmetricService, final X509CertificateGenerator certificateGenerator, final KeyStoreService storesService,
+			final CryptoAPIRandomString cryptoRandomString, final ElGamalServiceAPI elGamalService) {
 		super(asymmetricService, cryptoRandomString, certificateGenerator, storesService, elGamalService);
 	}
 

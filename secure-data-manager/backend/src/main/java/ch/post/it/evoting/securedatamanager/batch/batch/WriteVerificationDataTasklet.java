@@ -28,7 +28,7 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.Voters
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersSerializationDestProvider;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialDataPack;
 
-class WriteVerificationDataTasklet implements Tasklet {
+public class WriteVerificationDataTasklet implements Tasklet {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(WriteVerificationDataTasklet.class);
 

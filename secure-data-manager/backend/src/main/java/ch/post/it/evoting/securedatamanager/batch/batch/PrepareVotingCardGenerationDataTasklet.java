@@ -17,6 +17,7 @@ import org.springframework.batch.core.scope.context.ChunkContext;
 import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
@@ -29,7 +30,8 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapa
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardSetCredentialDataPackGenerator;
 
-class PrepareVotingCardGenerationDataTasklet implements Tasklet {
+@Component
+public class PrepareVotingCardGenerationDataTasklet implements Tasklet {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PrepareVotingCardGenerationDataTasklet.class);
 

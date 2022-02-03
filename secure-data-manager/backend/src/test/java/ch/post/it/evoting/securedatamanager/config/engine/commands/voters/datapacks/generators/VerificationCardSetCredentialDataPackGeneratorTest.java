@@ -99,7 +99,7 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 		final Properties props = new Properties();
 
 		try (InputStream input = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream("properties/verificationCardSetX509Certificate.properties")) {
+				.getResourceAsStream("certificateProperties/verificationCardSetX509Certificate.properties")) {
 			props.load(input);
 		}
 
@@ -114,7 +114,7 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 		credentialProperties.setCredentialType(CertificateParameters.Type.SIGN);
 		credentialProperties.setName("verificationCardSet");
 		credentialProperties.setParentName("servicesca");
-		credentialProperties.setPropertiesFile("properties/verificationCardSetX509Certificate.properties");
+		credentialProperties.setPropertiesFile("certificateProperties/verificationCardSetX509Certificate.properties");
 
 		final VerificationCardSetCredentialInputDataPack inputDataPack = new VerificationCardSetCredentialInputDataPack(credentialProperties);
 		inputDataPack.setParentKeyPair(asymmetricService.getKeyPairForSigning());

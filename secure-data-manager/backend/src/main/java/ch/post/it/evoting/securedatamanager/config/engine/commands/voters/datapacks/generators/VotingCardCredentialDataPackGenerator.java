@@ -6,6 +6,9 @@ package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datap
 import java.security.KeyPair;
 import java.util.Properties;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.extendedkeystore.KeyStoreService;
@@ -30,12 +33,15 @@ import ch.post.it.evoting.securedatamanager.config.commons.logging.ExecutionTime
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialInputDataPack;
 
+@Component
 public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGenerator {
 
 	private final LoggingWriter loggingWriter;
 
-	public VotingCardCredentialDataPackGenerator(final AsymmetricServiceAPI asymmetricService, final X509CertificateGenerator certificateGenerator,
-			final KeyStoreService storesService, final CryptoAPIRandomString cryptoRandomString) {
+	public VotingCardCredentialDataPackGenerator(
+			@Qualifier("asymmetricServiceAPI")
+			final AsymmetricServiceAPI asymmetricService, final X509CertificateGenerator certificateGenerator, final KeyStoreService storesService,
+			final CryptoAPIRandomString cryptoRandomString) {
 		super(asymmetricService, cryptoRandomString, certificateGenerator, storesService);
 
 		final MessageFormatter formatter = new PipeSeparatedFormatter("OV", "CS");

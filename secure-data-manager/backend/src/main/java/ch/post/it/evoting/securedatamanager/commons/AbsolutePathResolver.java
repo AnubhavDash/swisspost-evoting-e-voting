@@ -7,9 +7,14 @@ import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
 /**
  * {@link PathResolver} implementation that resolves a path by treating it as absolute path
  */
+@Component
+@Qualifier("absolutePathResolver")
 public class AbsolutePathResolver implements PathResolver {
 
 	private static final Path ROOT = Paths.get(File.separator);

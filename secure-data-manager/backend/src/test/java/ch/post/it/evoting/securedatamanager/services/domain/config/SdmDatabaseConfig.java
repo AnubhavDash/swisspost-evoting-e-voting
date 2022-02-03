@@ -33,8 +33,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.service.utils.System
  */
 @Configuration
 @ComponentScan(basePackages = { "ch.post.it.evoting.securedatamanager.services.infrastructure" })
-@PropertySources({ @PropertySource("classpath:config/sdm_db_test_application.properties"), @PropertySource("${upload.config.source}"),
-		@PropertySource("${download.config.source}"), @PropertySource("${sdm.config.source}") })
+@PropertySource("classpath:config/application.properties")
 @Profile("test")
 public class SdmDatabaseConfig {
 

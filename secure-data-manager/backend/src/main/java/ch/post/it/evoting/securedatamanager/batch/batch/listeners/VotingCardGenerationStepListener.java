@@ -10,9 +10,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.ExitStatus;
 import org.springframework.batch.core.StepExecution;
 import org.springframework.batch.core.StepExecutionListener;
+import org.springframework.batch.core.configuration.annotation.JobScope;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.batch.batch.GeneratedVotingCardOutput;
 
+@Component
+@JobScope
 public class VotingCardGenerationStepListener implements StepExecutionListener {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardGenerationStepListener.class);

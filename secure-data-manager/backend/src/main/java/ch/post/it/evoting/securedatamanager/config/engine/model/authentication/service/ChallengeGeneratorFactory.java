@@ -3,7 +3,9 @@
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
+import org.springframework.batch.core.configuration.annotation.JobScope;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.ChallengeGenerator;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.ChallengeGeneratorStrategyType;
@@ -11,6 +13,8 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.C
 /**
  * Factory class to get the instance of the specific strategy to generate authentication challenge data of the voter
  */
+@Component
+@JobScope
 public class ChallengeGeneratorFactory {
 
 	@Autowired

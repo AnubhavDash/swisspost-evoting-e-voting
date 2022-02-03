@@ -76,7 +76,7 @@ class ExportImportServiceTest {
 	private PathResolver pathResolver;
 
 	@Mock
-	@Qualifier("absolutePath")
+	@Qualifier("absolutePathResolver")
 	private PathResolver absolutePathResolver;
 
 	@Mock

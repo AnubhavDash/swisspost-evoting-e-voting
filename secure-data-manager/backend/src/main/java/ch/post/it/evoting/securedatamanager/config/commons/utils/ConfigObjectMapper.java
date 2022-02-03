@@ -7,6 +7,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.springframework.stereotype.Component;
+
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +18,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.spe
 /**
  * Adapter of jackson mapper to execute common transformations (from java to json, from json to java, from java to file and from file to java)
  */
+@Component
 public class ConfigObjectMapper {
 
 	private final ObjectMapper mapper = new ObjectMapper();

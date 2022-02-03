@@ -269,29 +269,6 @@ angular
 			const sdmHomePath = getSdmHomePath();
 			console.info(`SDM home path : ${sdmHomePath}`);
 
-			// Read sdm.properties and extract server.port property
-			const readProperty = function (property) {
-				const propertyLines = require('fs').readFileSync(`${sdmHomePath}/sdm/sdmConfig/sdm.properties`, 'utf-8')
-					.split('\n')
-					.filter(line => {
-						const regExp = new RegExp(`^\\s*${property}\\s*=.+`, 'i');
-						return regExp.test(line);
-					});
-				if (propertyLines.length === 0) {
-					return null;
-				} else {
-					// Return last defined property
-					return propertyLines[propertyLines.length - 1].split("=")[1].trimStart();
-				}
-			}
-
-			const serverPort = readProperty('server.port');
-			if (serverPort === null) {
-				simpleApplicationClose();
-				throw new Error('The server.port property is not defined');
-			}
-			endpoints.setServerPort(serverPort);
-
 			if (!frontendOnly) {
 				const execFile = require('child_process').execFile;
 				const process = require('process');

@@ -11,10 +11,12 @@ import org.springframework.batch.core.ExitStatus;
 import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.JobExecutionListener;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.securedatamanager.batch.batch.VotingCardGenerationJobExecutionContext;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExecutionObjectContext;
 
+@Component
 public class VotingCardGenerationJobListener implements JobExecutionListener {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardGenerationJobListener.class);

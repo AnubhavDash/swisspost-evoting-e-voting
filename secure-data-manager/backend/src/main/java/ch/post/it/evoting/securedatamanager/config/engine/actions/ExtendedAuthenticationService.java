@@ -5,6 +5,9 @@ package ch.post.it.evoting.securedatamanager.config.engine.actions;
 
 import java.util.Optional;
 
+import org.springframework.batch.core.configuration.annotation.JobScope;
+import org.springframework.stereotype.Service;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.specific.GenerateAuthenticationValuesException;
@@ -20,6 +23,8 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.s
 /**
  * Action responsible of the creation and handling of an authentication key
  */
+@Service("extendedAuthenticationServiceWithJobScope")
+@JobScope
 public class ExtendedAuthenticationService {
 
 	private final ChallengeServiceAPI challengeService;

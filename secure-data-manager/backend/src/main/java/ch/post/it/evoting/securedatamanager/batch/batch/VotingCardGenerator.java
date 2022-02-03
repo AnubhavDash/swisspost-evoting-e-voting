@@ -92,7 +92,7 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.s
  */
 @Service
 @JobScope
-class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenerationValues, GeneratedVotingCardOutput> {
+public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenerationValues, GeneratedVotingCardOutput> {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardGenerator.class);
 	private static final String KEY_ALREADY_EXISTS = "Key %s already exists in codes mapping table";
@@ -119,6 +119,7 @@ class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCodesGenera
 	private final PathResolver pathResolver;
 
 	public VotingCardGenerator(final LoggingFactory loggerFactory, final LoggingWriter logWriter, final VoterCodesService voterCodesService,
+			@Qualifier("extendedAuthenticationServiceWithJobScope")
 			final ExtendedAuthenticationService extendedAuthenticationService, final StartVotingKeyService startVotingKeyService,
 			final VotingCardCredentialDataPackGenerator votingCardCredentialDataPackGenerator,
 			@Qualifier("verificationCardCredentialDataPackGeneratorWithJobScope")

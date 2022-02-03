@@ -9,11 +9,13 @@ import java.util.Objects;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Component;
 
 /**
  * This class is used to temporarily hold complex objects not supported in String Batch execution context, but that need to be passed around the
  * multiple steps of an execution. It is meant to be constructed as a Spring singleton bean
  */
+@Component
 public class JobExecutionObjectContext {
 
 	private final Map<String, Object> map;

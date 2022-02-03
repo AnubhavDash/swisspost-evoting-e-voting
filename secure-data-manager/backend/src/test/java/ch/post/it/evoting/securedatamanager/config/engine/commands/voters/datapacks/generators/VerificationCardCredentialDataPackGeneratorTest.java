@@ -174,7 +174,7 @@ class VerificationCardCredentialDataPackGeneratorTest {
 		credentialProperties.setCredentialType(CertificateParameters.Type.SIGN);
 		credentialProperties.setName("verificationCardSet");
 		credentialProperties.setParentName("servicesca");
-		credentialProperties.setPropertiesFile("properties/verificationCardSetX509Certificate.properties");
+		credentialProperties.setPropertiesFile("certificateProperties/verificationCardSetX509Certificate.properties");
 
 		final VerificationCardCredentialInputDataPack inputDataPack = new VerificationCardCredentialInputDataPack(credentialProperties);
 		inputDataPack.setParentKeyPair(asymmetricService.getKeyPairForSigning());

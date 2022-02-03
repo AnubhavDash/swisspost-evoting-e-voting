@@ -91,9 +91,9 @@ class VotingCardCredentialDataPackGeneratorTest {
 		when(storesServiceMock.createKeyStore()).thenReturn(cryptoExtendedKeyStoreWithPBKDFMock);
 
 		final Properties credentialsSignCertificatePropertiesAsString = getCertificateParameters(
-				"properties/credentialSignX509Certificate.properties");
+				"certificateProperties/credentialSignX509Certificate.properties");
 		final Properties credentialsAuthCertificatePropertiesAsString = getCertificateParameters(
-				"properties/credentialAuthX509Certificate.properties");
+				"certificateProperties/credentialAuthX509Certificate.properties");
 		final VotingCardCredentialInputDataPack votingCardCredentialInputDataPack = createInputDataPack();
 
 		assertDoesNotThrow(() -> votingCardCredentialDataPackGenerator
@@ -121,7 +121,7 @@ class VotingCardCredentialDataPackGeneratorTest {
 		credentialSignProperties.setCredentialType(CertificateParameters.Type.SIGN);
 		credentialSignProperties.setName("credentialSign");
 		credentialSignProperties.setParentName("credentialsca");
-		credentialSignProperties.setPropertiesFile("properties/credentialSignX509Certificate.properties");
+		credentialSignProperties.setPropertiesFile("certificateProperties/credentialSignX509Certificate.properties");
 
 		final CredentialProperties credentialAuthProperties = new CredentialProperties();
 		credentialAuthProperties.setAlias(new LinkedHashMap<>(1));
@@ -129,7 +129,7 @@ class VotingCardCredentialDataPackGeneratorTest {
 		credentialAuthProperties.setCredentialType(CertificateParameters.Type.SIGN);
 		credentialAuthProperties.setName("credentialAuth");
 		credentialAuthProperties.setParentName("credentialsca");
-		credentialAuthProperties.setPropertiesFile("properties/credentialAuthX509Certificate.properties");
+		credentialAuthProperties.setPropertiesFile("certificateProperties/credentialAuthX509Certificate.properties");
 
 		final VotingCardCredentialInputDataPack inputDataPack = new VotingCardCredentialInputDataPack(credentialSignProperties,
 				credentialAuthProperties);

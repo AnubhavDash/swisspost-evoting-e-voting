@@ -8,7 +8,7 @@ import org.springframework.core.task.TaskDecorator;
 /**
  * Implementation of {@link TaskDecorator} which allows to run the supplied job task in appropriate context.
  */
-class JobTaskDecorator implements TaskDecorator {
+public class JobTaskDecorator implements TaskDecorator {
 	private final String tenantId;
 
 	/**
