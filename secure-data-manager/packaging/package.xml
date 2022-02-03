@@ -43,6 +43,10 @@
 			<filtered>true</filtered>
 		</file>
 		<file>
+			<source>${project.basedir}/resources/application.properties</source>
+			<outputDirectory>win64</outputDirectory>
+		</file>
+		<file>
 			<source>${project.basedir}/resources/version.txt</source>
 			<outputDirectory/>
 			<filtered>true</filtered>
