@@ -171,7 +171,7 @@ under Linux fails with version 292.
 | --------|---------|---------|---------|
 | **Java**  | Temurin OpenJDK 1.8.0_312b07    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 |
 | **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default |
-| **Node** | 14.17.0  | [https://nodejs.org/dist/v14.17.0/](https://nodejs.org/dist/v14.17.0/) | C:\work\jrepo-local\tools\node\node-v14.17.0-x64 |
+| **Node** | 14.17.3  | [https://nodejs.org/dist/v14.17.3/](https://nodejs.org/dist/v14.17.3/) | C:\work\jrepo-local\tools\node\node-v14.17.3-x64 |
 | **Maven** | 3.8.4  | [https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.4 |
 | **PhantomJS** | 2.1.1 | [https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip](https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip) | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
 
@@ -185,7 +185,7 @@ Create the following system environment variables (adapt them to the location yo
 | **EVOTING_HOME**  | C:\work\projects\e-voting (it should point to the directory where this repository was cloned)    |
 | **JAVA_HOME** | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 |
 | **MAVEN_HOME** | C:\work\jrepo-local\tools\maven\maven-3.8.4  |
-| **NODE_HOME** | C:\work\jrepo-local\tools\node\node-v14.17.0-x64  |
+| **NODE_HOME** | C:\work\jrepo-local\tools\node\node-v14.17.3-x64  |
 | **NPM_ROAMING_HOME** | C:\Users\\${username}\AppData\Roaming\npm  |
 | **PHANTOMJS_HOME** | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
 
