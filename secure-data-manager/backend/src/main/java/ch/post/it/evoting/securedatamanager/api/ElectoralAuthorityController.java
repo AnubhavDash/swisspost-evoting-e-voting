@@ -31,9 +31,9 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.administration
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ReconstructInputData;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ReconstructOutputData;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.WriteShareInputData;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthoritySignInputData;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

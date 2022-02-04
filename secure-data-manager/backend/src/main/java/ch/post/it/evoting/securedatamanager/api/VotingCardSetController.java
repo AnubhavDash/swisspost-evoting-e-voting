@@ -1,6 +1,6 @@
 	/*
-	 * (c) Copyright 2021 Swiss Post Ltd.
-	 */
+ * Copyright 2022 by Swiss Post, Information Technology
+ */
 	package ch.post.it.evoting.securedatamanager.api;
 
 	import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
@@ -44,11 +44,11 @@
 	import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
-	import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetUpdateInputData;
 	import ch.post.it.evoting.securedatamanager.services.domain.service.ProgressManagerService;
 	import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 	import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
+	import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 	import io.swagger.annotations.Api;
 	import io.swagger.annotations.ApiOperation;

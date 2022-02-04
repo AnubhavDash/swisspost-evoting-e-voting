@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.ballot;
 
@@ -13,13 +13,11 @@ import javax.ws.rs.core.Response;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotUploadRepository;
-
 /**
  * implementation of the repository using a REST CLIENT
  */
 @Repository
-public class BallotUploadRepositoryImpl implements BallotUploadRepository {
+public class BallotUploadRepository {
 
 	public static final String ADMIN_BOARD_ID_PARAM = "adminBoardId";
 
@@ -40,7 +38,6 @@ public class BallotUploadRepositoryImpl implements BallotUploadRepository {
 	/**
 	 * Uploads the available ballots and ballot texts to the voter portal.
 	 */
-	@Override
 	public boolean uploadBallot(JsonObject jsonBallot, String electionEventId, String ballotId, final String adminBoardId) {
 
 		WebTarget target = ClientBuilder.newClient().target(electionInformationUrl);

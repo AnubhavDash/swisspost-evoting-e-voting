@@ -24,10 +24,10 @@ import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectionEventDataGeneratorService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 /**

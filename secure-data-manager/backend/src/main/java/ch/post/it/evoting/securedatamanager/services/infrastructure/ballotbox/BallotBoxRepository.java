@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox;
 
@@ -23,17 +23,16 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 import ch.post.it.evoting.domain.election.BallotBox;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 
 /**
  * Implementation of operations on ballot boxes.
  */
 @Repository
-public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements BallotBoxRepository {
+public class BallotBoxRepository extends AbstractEntityRepository {
 
 	// The name of the json parameter ballot.
 	private static final String JSON_NAME_PARAM_BALLOT = "ballot";
@@ -51,7 +50,7 @@ public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public BallotBoxRepositoryImpl(final DatabaseManager databaseManager) {
+	public BallotBoxRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -62,9 +61,11 @@ public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements
 	}
 
 	/**
-	 * @see BallotBoxRepository#getBallotId(java.lang.String)
+	 * Returns the ballot id from the ballot box identified by the given ballotBoxId.
+	 *
+	 * @param ballotBoxId identifies the ballot box where to search.
+	 * @return the ballot identifier.
 	 */
-	@Override
 	public String getBallotId(final String ballotBoxId) {
 		String ballotBoxAsJson = find(ballotBoxId);
 		// simple check if there is a voting card set data returned
@@ -76,7 +77,13 @@ public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements
 		return ballotBox.getJsonObject(JSON_NAME_PARAM_BALLOT).getString(JsonConstants.ID);
 	}
 
-	@Override
+	/**
+	 * Lists the aliases of the ballot boxes which belongs to the specified ballot.
+	 *
+	 * @param ballotId the ballot identifier
+	 * @return the aliases
+	 * @throws DatabaseException failed to list aliases.
+	 */
 	public List<String> listAliases(final String ballotId) {
 		String sql = "select alias from " + entityName() + " where ballot.id = :ballotId";
 		Map<String, Object> parameters = singletonMap("ballotId", ballotId);
@@ -94,9 +101,10 @@ public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements
 	}
 
 	/**
-	 * @see BallotBoxRepository#updateRelatedBallotAlias(java.util.List)
+	 * Updates the content of a ballotBox with the alias of its related ballot
+	 *
+	 * @param id - the id of the ballot box to update
 	 */
-	@Override
 	public void updateRelatedBallotAlias(final List<String> ballotBoxIds) {
 		try {
 			for (String id : ballotBoxIds) {
@@ -114,13 +122,24 @@ public class BallotBoxRepositoryImpl extends AbstractEntityRepository implements
 		}
 	}
 
-	@Override
+	/**
+	 * Returns the ballot boxes corresponding to a specific electoral authority ID
+	 *
+	 * @param id the electoralAuthorityId
+	 * @return the ballot boxes in JSON format
+	 */
 	public String findByElectoralAuthority(final String id) {
 		Map<String, Object> attributes = singletonMap(JsonConstants.ELECTORAL_AUTHORITY_DOT_ID, id);
 		return list(attributes);
 	}
 
-	@Override
+	/**
+	 * Lists the ballot boxes corresponding to a specific election event ID
+	 *
+	 * @param electionEventId the election event identifier
+	 * @return the ballot boxes in JSON format
+	 * @throws DatabaseException failed to list the ballot boxes
+	 */
 	public String listByElectionEvent(final String electionEventId) {
 		return list(singletonMap("electionEvent.id", electionEventId));
 	}

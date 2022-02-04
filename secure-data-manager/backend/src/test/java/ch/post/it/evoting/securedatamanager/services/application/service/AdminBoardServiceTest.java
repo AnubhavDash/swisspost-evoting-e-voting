@@ -50,8 +50,8 @@ import ch.post.it.evoting.securedatamanager.config.shares.shares.keys.rsa.RSAKey
 import ch.post.it.evoting.securedatamanager.config.shares.shares.service.SmartCardService;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ActivateOutputData;
-import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.AdministrationAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.administrationauthority.AdministrationAuthorityRepository;
 
 @ExtendWith(MockitoExtension.class)
 class AdminBoardServiceTest {

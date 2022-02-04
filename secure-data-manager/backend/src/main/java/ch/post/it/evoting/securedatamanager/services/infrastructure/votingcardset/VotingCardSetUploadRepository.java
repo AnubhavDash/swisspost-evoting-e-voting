@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset;
 
@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetUploadRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.InputStreamTypedOutput;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.ExtendedAuthenticationClient;
@@ -28,7 +27,7 @@ import retrofit2.Retrofit;
  * implementation of the repository using a REST CLIENT
  */
 @Repository
-public class VotingCardSetUploadRepositoryImpl implements VotingCardSetUploadRepository {
+public class VotingCardSetUploadRepository {
 
 	private static final MediaType TEXT_CSV_TYPE = new MediaType("text", "csv");
 
@@ -38,7 +37,7 @@ public class VotingCardSetUploadRepositoryImpl implements VotingCardSetUploadRep
 	private String tenantId;
 
 	@Autowired
-	public VotingCardSetUploadRepositoryImpl(
+	public VotingCardSetUploadRepository(
 			@Value("${VM_URL}")
 					String voterMaterialURL,
 			@Value("${EA_URL}")
@@ -55,7 +54,16 @@ public class VotingCardSetUploadRepositoryImpl implements VotingCardSetUploadRep
 		extendedAuthenticationClient = getExtendedAuthenticationClient(extendedAuthenticationURL);
 	}
 
-	@Override
+	/**
+	 * Uploads the voter information represented by a given stream. Client is responsible for closing
+	 * the stream.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @param votingCardSetId the voting card set identifier
+	 * @param adminBoardId    the administrative board identifier
+	 * @param stream          the information
+	 * @throws IOException failed to upload the information.
+	 */
 	public void uploadVoterInformation(final String electionEventId, final String votingCardSetId, final String adminBoardId,
 			final InputStream stream) throws IOException {
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
@@ -66,7 +74,15 @@ public class VotingCardSetUploadRepositoryImpl implements VotingCardSetUploadRep
 		handleErrorResponse(response, "Failed to upload voter information: ");
 	}
 
-	@Override
+	/**
+	 * Uploads the credential data represented by a given stream. Client is responsible for closing
+	 * the stream.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @param votingCardSetId the voting card set identifier
+	 * @param stream          the data
+	 * @throws IOException failed to upload the data.
+	 */
 	public void uploadCredentialData(final String electionEventId, final String votingCardSetId, final String adminBoardId, final InputStream stream)
 			throws IOException {
 
@@ -78,7 +94,15 @@ public class VotingCardSetUploadRepositoryImpl implements VotingCardSetUploadRep
 		handleErrorResponse(response, "Failed to upload credential data: ");
 	}
 
-	@Override
+	/**
+	 * Uploads the extended authentication represented by a given stream, Client is responsible for
+	 * closing the stream.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @param adminBoardId    the adminBoard id
+	 * @param stream          the data
+	 * @throws IOException failed to upload the data.
+	 */
 	public void uploadExtendedAuthData(final String electionEventId, final String adminBoardId, final InputStream stream) throws IOException {
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
 

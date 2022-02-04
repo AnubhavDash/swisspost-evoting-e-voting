@@ -27,13 +27,13 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
-import ch.post.it.evoting.securedatamanager.services.domain.model.verification.VerificationCardSetDataUploadRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetUploadRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.verificationcardset.VerificationCardSetUploadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetUploadRepository;
 
 /**
  * Service which will upload the information related to the voting card set
@@ -56,7 +56,7 @@ public class VotingCardSetUploadService {
 	private VotingCardSetUploadRepository votingCardSetUploadRepository;
 
 	@Autowired
-	private VerificationCardSetDataUploadRepository verificationCardSetUploadRepository;
+	private VerificationCardSetUploadRepository verificationCardSetUploadRepository;
 
 	@Autowired
 	private ElectionEventRepository electionEventRepository;

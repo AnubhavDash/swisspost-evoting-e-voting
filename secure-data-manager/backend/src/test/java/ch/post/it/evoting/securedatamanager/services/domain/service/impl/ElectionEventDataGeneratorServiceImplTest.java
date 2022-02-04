@@ -32,8 +32,8 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.CreateElectionEventOutput;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.CreateElectionEventParametersHolder;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.CreateElectionEventSerializer;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 
 @ExtendWith(MockitoExtension.class)
 class ElectionEventDataGeneratorServiceImplTest {

@@ -32,20 +32,20 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseFixture;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 
 /**
- * Tests of {@link BallotBoxRepositoryImpl}.
+ * Tests of {@link BallotBoxRepository}.
  */
-class BallotBoxRepositoryImplTest {
+class BallotBoxRepositoryTest {
 
 	private DatabaseFixture fixture;
 	private DatabaseManager manager;
 	private BallotRepository ballotRepository;
-	private BallotBoxRepositoryImpl repository;
+	private BallotBoxRepository repository;
 
 	@BeforeEach
 	void setUp() throws OException, IOException {
@@ -53,7 +53,7 @@ class BallotBoxRepositoryImplTest {
 		fixture.setUp();
 		manager = fixture.databaseManager();
 		ballotRepository = mock(BallotRepository.class);
-		repository = new BallotBoxRepositoryImpl(manager);
+		repository = new BallotBoxRepository(manager);
 		repository.ballotRepository = ballotRepository;
 		repository.initialize();
 		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");

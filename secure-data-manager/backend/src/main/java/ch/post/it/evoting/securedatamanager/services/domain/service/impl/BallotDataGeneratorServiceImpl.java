@@ -24,7 +24,7 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.services.application.service.ConsistencyCheckService;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.service.BallotDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;

@@ -21,19 +21,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityUploadRepository;
 
 /**
  * Implements the repository for electoral authority uploadDataInContext.
  */
 @Repository
-public class ElectoralAuthorityUploadRepositoryImpl implements ElectoralAuthorityUploadRepository {
+public class ElectoralAuthorityUploadRepository {
 
 	public static final String ADMIN_BOARD_ID_PARAM = "adminBoardId";
 
 	private static final String ENDPOINT_CHECK_IF_EMPTY = "/electioneventdata/tenant/{tenantId}/electionevent/{electionEventId}/status";
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(ElectoralAuthorityUploadRepositoryImpl.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(ElectoralAuthorityUploadRepository.class);
 
 	private static final String ELECTION_EVENT_ID_PARAM = "electionEventId";
 
@@ -59,14 +58,28 @@ public class ElectoralAuthorityUploadRepositoryImpl implements ElectoralAuthorit
 	@Value("${tenantID}")
 	private String tenantId;
 
-	@Override
+	/**
+	 * Uploads the authentication context data.
+	 *
+	 * @param electionEventId - the election event identifier.
+	 * @param adminBoardId
+	 * @param json            - the json object containing the authentication context data. @return True if the
+	 *                        information is successfully uploaded. Otherwise, false.
+	 */
 	public boolean uploadAuthenticationContextData(String electionEventId, final String adminBoardId, JsonObject json) {
 
 		return uploadContextData(electionEventId, adminBoardId, json, authenticationURL);
 
 	}
 
-	@Override
+	/**
+	 * Uploads the election information context data.
+	 *
+	 * @param electionEventId - the election event identifier.
+	 * @param adminBoardId
+	 * @param json            - the json object containing the election information context data. @return True if
+	 *                        the information is successfully uploaded. Otherwise, false.
+	 */
 	public boolean uploadElectionInformationContextData(String electionEventId, final String adminBoardId, JsonObject json) {
 
 		return uploadContextData(electionEventId, adminBoardId, json, electionInformationURL);
@@ -82,7 +95,15 @@ public class ElectoralAuthorityUploadRepositoryImpl implements ElectoralAuthorit
 		return response.getStatus() == Response.Status.OK.getStatusCode();
 	}
 
-	@Override
+	/**
+	 * Uploads the electoral data in verification context.
+	 *
+	 * @param electionEventId      - the election event identifier.
+	 * @param electoralAuthorityId - the electoral authority identifier.
+	 * @param adminBoardId
+	 * @param json                 - the json object containing the electoral authority. @return True if the
+	 *                             information is successfully uploaded. Otherwise, false.
+	 */
 	public boolean uploadElectoralDataInVerificationContext(String electionEventId, String electoralAuthorityId, final String adminBoardId,
 			JsonObject json) {
 
@@ -90,7 +111,15 @@ public class ElectoralAuthorityUploadRepositoryImpl implements ElectoralAuthorit
 				UPLOAD_ELECTORAL_DATA_VERIFICATION_CONTEXT_URL);
 	}
 
-	@Override
+	/**
+	 * Uploads the electoral data in verification context.
+	 *
+	 * @param electionEventId      - the election event identifier.
+	 * @param electoralAuthorityId - the electoral authority identifier.
+	 * @param adminBoardId
+	 * @param json                 - the json object containing the electoral authority. @return True if the
+	 *                             information is successfully uploaded. Otherwise, false.
+	 */
 	public boolean uploadElectoralDataInElectionInformationContext(String electionEventId, String electoralAuthorityId, String adminBoardId,
 			JsonObject json) {
 		return uploadDataInContext(electionEventId, electoralAuthorityId, adminBoardId, json, electionInformationURL,
@@ -113,12 +142,16 @@ public class ElectoralAuthorityUploadRepositoryImpl implements ElectoralAuthorit
 	 * @param electionEvent - identifier of the electionevent
 	 * @return
 	 */
-	@Override
 	public boolean checkEmptyElectionEventDataInEI(String electionEvent) {
 		return checkResult(electionEvent, electionInformationURL);
 	}
 
-	@Override
+	/**
+	 * Checks if there is information for the specific election event ID in the authentication (AU) context.
+	 *
+	 * @param electionEvent - identifier of the election event
+	 * @return
+	 */
 	public boolean checkEmptyElectionEventDataInAU(String electionEvent) {
 		return checkResult(electionEvent, authenticationURL);
 	}

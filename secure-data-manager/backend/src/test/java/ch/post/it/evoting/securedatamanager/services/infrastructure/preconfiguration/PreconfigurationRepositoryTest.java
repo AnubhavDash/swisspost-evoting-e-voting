@@ -33,7 +33,6 @@ import com.orientechnologies.orient.core.metadata.schema.OSchema;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.domain.config.Config;
-import ch.post.it.evoting.securedatamanager.services.domain.model.preconfiguration.PreconfigurationRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 
@@ -43,7 +42,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstant
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = Config.class, loader = AnnotationConfigContextLoader.class)
 @ActiveProfiles("test")
-class PreconfigurationRepositoryImplTest {
+class PreconfigurationRepositoryTest {
 	private static final Set<String> SYSTEM_CLASSES = new HashSet<>(
 			asList("OFunction", "OIdentity", "ORestricted", "ORIDs", "ORole", "OSchedule", "OTriggered", "OUser", "OSecurityPolicy"));
 

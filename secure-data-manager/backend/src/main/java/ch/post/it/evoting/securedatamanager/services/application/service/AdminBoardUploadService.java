@@ -40,14 +40,14 @@ import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
-import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.AdministrationAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.certificateRegistry.Certificate;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.administrationauthority.AdministrationAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.CertificateRegistryClient;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 
 import okhttp3.ResponseBody;
 import retrofit2.Retrofit;

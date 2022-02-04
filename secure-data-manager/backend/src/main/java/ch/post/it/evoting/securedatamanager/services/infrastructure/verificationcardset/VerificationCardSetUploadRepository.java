@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
-import ch.post.it.evoting.securedatamanager.services.domain.model.verification.VerificationCardSetDataUploadRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.InputStreamTypedOutput;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.VoteVerificationClient;
@@ -30,7 +29,7 @@ import retrofit2.Retrofit;
  * implementation of the repository using a REST CLIENT
  */
 @Repository
-public class VerificationCardSetUploadRepositoryImpl implements VerificationCardSetDataUploadRepository {
+public class VerificationCardSetUploadRepository {
 
 	private static final MediaType TEXT_CSV_TYPE = new MediaType("text", "csv");
 
@@ -39,7 +38,7 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 	private String tenantId;
 
 	@Autowired
-	public VerificationCardSetUploadRepositoryImpl(
+	public VerificationCardSetUploadRepository(
 			@Value("${VV_URL}")
 					String voteVerificationURL,
 			@Value("${connection.time.out}")
@@ -52,7 +51,16 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 		voteVerificationClient = getVoteVerificationClient(voteVerificationURL);
 	}
 
-	@Override
+	/**
+	 * Uploads the Return Codes mapping table from a given stream.
+	 * The client is responsible for closing the stream.
+	 *
+	 * @param electionEventId       the election event identifier
+	 * @param verificationCardSetId the verification card set identifier
+	 * @param adminBoardId          the administrative board identifier
+	 * @param stream                the stream
+	 * @throws IOException failed to upload the mapping.
+	 */
 	public void uploadCodesMapping(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream) throws IOException {
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
 
@@ -62,7 +70,16 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 		handleErrorResponse(response, "Failed to upload codes mapping: ");
 	}
 
-	@Override
+	/**
+	 * Uploads the verification card data from a given stream.
+	 * The client is responsible for closing the stream.
+	 *
+	 * @param electionEventId       the election event identifier
+	 * @param verificationCardSetId the verification card set identifier
+	 * @param adminBoardId          the administrative board identifier
+	 * @param stream                the stream
+	 * @throws IOException failed to upload the data.
+	 */
 	public void uploadVerificationCardData(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream)
 			throws IOException {
 
@@ -74,7 +91,16 @@ public class VerificationCardSetUploadRepositoryImpl implements VerificationCard
 		handleErrorResponse(response, "Failed to upload verification card data: ");
 	}
 
-	@Override
+	/**
+	 * Uploads the verification card set data given a voter information JSON object
+	 * The client is responsible for closing the stream.
+	 *
+	 * @param electionEventId         the election event identifier
+	 * @param verificationCardSetId   the verification card set identifier
+	 * @param adminBoardId            the administrative board identifier
+	 * @param voterInformationString  the voter information as a JSON object
+	 * @throws IOException failed to upload the data.
+	 */
 	public void uploadVerificationCardSetData(String electionEventId, String verificationCardSetId, String adminBoardId,
 			JsonObject verificationCardSetData) throws IOException {
 

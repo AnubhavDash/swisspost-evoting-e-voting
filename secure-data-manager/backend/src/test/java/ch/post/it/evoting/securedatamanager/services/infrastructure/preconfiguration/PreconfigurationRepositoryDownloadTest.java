@@ -32,13 +32,13 @@ import retrofit2.Call;
 import retrofit2.Response;
 
 @ExtendWith(MockitoExtension.class)
-class PreconfigurationRepositoryImplDownloadTest {
+class PreconfigurationRepositoryDownloadTest {
 
 	private final Integer statusCodeNotFound = Status.NOT_FOUND.getStatusCode();
 
 	@InjectMocks
 	@Spy
-	private final PreconfigurationRepositoryImpl preconfigurationRepository = new PreconfigurationRepositoryImpl();
+	private final PreconfigurationRepository preconfigurationRepository = new PreconfigurationRepository();
 
 	@Mock
 	private AdminPortalClient clientMock;

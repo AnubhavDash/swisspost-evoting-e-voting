@@ -36,9 +36,9 @@ import org.junit.jupiter.api.Test;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.services.application.service.ConsistencyCheckService;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 
 /**
  * Tests of {@link BallotBoxDataGeneratorServiceImpl}.

@@ -19,18 +19,17 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthority;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 /**
  * Implementation of the interface which offers operations on the repository of electoral repository.
  */
 @Repository
-public class ElectoralAuthorityRepositoryImpl extends AbstractEntityRepository implements ElectoralAuthorityRepository {
+public class ElectoralAuthorityRepository extends AbstractEntityRepository {
 
 	@Autowired
 	BallotBoxRepository ballotBoxRepository;
@@ -41,7 +40,7 @@ public class ElectoralAuthorityRepositoryImpl extends AbstractEntityRepository i
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public ElectoralAuthorityRepositoryImpl(final DatabaseManager databaseManager) {
+	public ElectoralAuthorityRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -52,9 +51,11 @@ public class ElectoralAuthorityRepositoryImpl extends AbstractEntityRepository i
 	}
 
 	/**
-	 * @see ElectoralAuthorityRepository#updateRelatedBallotBox(java.util.List)
+	 * Updates the related ballot box(es).
+	 *
+	 * @param list The list of identifiers of the electoral authorities where to update the
+	 *             identifiers of the related ballot boxes.
 	 */
-	@Override
 	public void updateRelatedBallotBox(final List<String> electoralAuthoritiesIds) {
 		try {
 			for (String id : electoralAuthoritiesIds) {
@@ -68,7 +69,13 @@ public class ElectoralAuthorityRepositoryImpl extends AbstractEntityRepository i
 		}
 	}
 
-	@Override
+	/**
+	 * Lists the electoral authorities matching a specific election event ID.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @return the electoral authorities in JSON format
+	 * @throws DatabaseException failed to list the electoral authorities
+	 */
 	public String listByElectionEvent(final String electionEventId) {
 		return list(singletonMap("electionEvent.id", electionEventId));
 	}

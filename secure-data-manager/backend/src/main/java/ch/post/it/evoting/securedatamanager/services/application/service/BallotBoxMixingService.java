@@ -25,10 +25,10 @@ import com.google.gson.JsonParser;
 
 import ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations;
 import ch.post.it.evoting.securedatamanager.services.application.exception.BallotBoxServiceException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.OrchestratorClient;
 
 import okhttp3.ResponseBody;

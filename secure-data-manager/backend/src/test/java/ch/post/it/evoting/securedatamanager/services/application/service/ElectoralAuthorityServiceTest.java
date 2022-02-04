@@ -45,7 +45,7 @@ import ch.post.it.evoting.securedatamanager.config.shares.shares.exception.Share
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.CreateSharesHandler;
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.StatelessReadSharesHandler;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 
 @ExtendWith(MockitoExtension.class)
 @SpringJUnitConfig(ElectoralAuthorityServiceTestSpringConfig.class)

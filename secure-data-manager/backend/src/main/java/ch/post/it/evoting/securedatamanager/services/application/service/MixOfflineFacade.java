@@ -50,10 +50,10 @@ import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureSer
 import ch.post.it.evoting.securedatamanager.services.application.exception.CheckedIllegalStateException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.MixingKeys;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.PrimeFactors;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetFinalPayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetShufflePayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;

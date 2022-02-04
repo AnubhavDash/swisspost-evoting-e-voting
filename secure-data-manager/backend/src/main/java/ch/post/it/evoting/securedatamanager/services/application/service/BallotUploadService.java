@@ -19,13 +19,13 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotUploadRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballottext.BallotTextRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotUploadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballottext.BallotTextRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 
 /**
  * Service responsible of uploading ballots and ballot texts

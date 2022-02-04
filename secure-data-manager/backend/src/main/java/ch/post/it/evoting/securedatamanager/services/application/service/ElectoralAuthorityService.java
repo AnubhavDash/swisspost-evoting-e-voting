@@ -100,7 +100,7 @@ import ch.post.it.evoting.securedatamanager.services.application.exception.Elect
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.patch.CreateEBKeysSerializer;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ActivateOutputData;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;

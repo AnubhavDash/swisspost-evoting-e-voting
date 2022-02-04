@@ -21,17 +21,16 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 /**
  * Implementation of the Ballot Repository
  */
 @Repository
-public class BallotRepositoryImpl extends AbstractEntityRepository implements BallotRepository {
+public class BallotRepository extends AbstractEntityRepository {
 
 	@Autowired
 	@Lazy
@@ -43,7 +42,7 @@ public class BallotRepositoryImpl extends AbstractEntityRepository implements Ba
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public BallotRepositoryImpl(final DatabaseManager databaseManager) {
+	public BallotRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -53,7 +52,13 @@ public class BallotRepositoryImpl extends AbstractEntityRepository implements Ba
 		super.initialize();
 	}
 
-	@Override
+	/**
+	 * Lists aliases of the specified ballot.
+	 *
+	 * @param id the ballot identifier
+	 * @return the aliases
+	 * @throws DatabaseException failed to list aliases.
+	 */
 	public List<String> listAliases(final String id) {
 		String sql = "select alias from " + entityName() + " where id=:id";
 		Map<String, Object> parameters = singletonMap(JsonConstants.ID, id);
@@ -70,7 +75,11 @@ public class BallotRepositoryImpl extends AbstractEntityRepository implements Ba
 		return aliases;
 	}
 
-	@Override
+	/**
+	 * Update the related ballot box to a given list of ballots
+	 *
+	 * @param ids - the list of ballots ids to be updated
+	 */
 	public void updateRelatedBallotBox(final List<String> ballotIds) {
 		try {
 			for (String id : ballotIds) {
@@ -86,7 +95,12 @@ public class BallotRepositoryImpl extends AbstractEntityRepository implements Ba
 		}
 	}
 
-	@Override
+	/**
+	 * Updates a ballot adding its signature
+	 *
+	 * @param ballotId     - identifier of the ballot to be updated
+	 * @param signedBallot - signature of the ballot
+	 */
 	public void updateSignedBallot(final String ballotId, final String signedBallot) {
 		try {
 			ODocument ballot = getDocument(ballotId);
@@ -97,7 +111,12 @@ public class BallotRepositoryImpl extends AbstractEntityRepository implements Ba
 		}
 	}
 
-	@Override
+	/**
+	 * Lists ballots which belong to a given election event in JSON format.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @return the ballots.
+	 */
 	public String listByElectionEvent(final String electionEventId) {
 		return list(singletonMap("electionEvent.id", electionEventId));
 	}

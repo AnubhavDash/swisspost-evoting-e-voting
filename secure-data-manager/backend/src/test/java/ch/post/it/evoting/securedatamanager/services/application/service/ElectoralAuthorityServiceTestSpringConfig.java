@@ -13,14 +13,14 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.CreateSharesHandler;
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.StatelessReadSharesHandler;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.ElectoralAuthorityDataGeneratorServiceImpl;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 @Configuration
 public class ElectoralAuthorityServiceTestSpringConfig {

@@ -21,12 +21,12 @@ import com.google.gson.JsonParser;
 
 import ch.post.it.evoting.securedatamanager.services.application.exception.ChoiceCodesComputationServiceException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.OrchestratorClient;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;

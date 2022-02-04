@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset;
 
@@ -25,19 +25,18 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSet;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 /**
  * Implementation of operations on voting card sets.
  */
 @Repository
-public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implements VotingCardSetRepository {
+public class VotingCardSetRepository extends AbstractEntityRepository {
 
 	@Autowired
 	BallotBoxRepository ballotBoxRepository;
@@ -51,7 +50,7 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public VotingCardSetRepositoryImpl(final DatabaseManager databaseManager) {
+	public VotingCardSetRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -62,9 +61,11 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 	}
 
 	/**
-	 * @see VotingCardSetRepository#getBallotBoxId(java.lang.String)
+	 * Returns the ballot box id from the voting card set identified by the given id.
+	 *
+	 * @param votingCardSetId identifies the voting card set where to search.
+	 * @return the ballot box identifier.
 	 */
-	@Override
 	public String getBallotBoxId(final String votingCardSetId) {
 		String votingCardSetAsJson = find(votingCardSetId);
 		// simple check if there is a voting card set data returned
@@ -79,7 +80,11 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return ballotBoxId;
 	}
 
-	@Override
+	/**
+	 * Update the related ballot for the given voting cards Ids
+	 *
+	 * @param votingCardIds for which to update the related ballot.
+	 */
 	public void updateRelatedBallot(final List<String> votingCardsIds) {
 		try {
 			for (String id : votingCardsIds) {
@@ -101,9 +106,11 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 	}
 
 	/**
-	 * @see VotingCardSetRepository#updateRelatedVerificationCardSet(java.lang.String, java.lang.String)
+	 * Update the related verification card set id for the given voting cards id.
+	 *
+	 * @param votingCardIds         for which to update the verification card set id.
+	 * @param verificationCardSetId for the corresponding verification card set to be updated.
 	 */
-	@Override
 	public void updateRelatedVerificationCardSet(final String votingCardSetId, final String verificationCardSetId) {
 		try {
 			ODocument set = getDocument(votingCardSetId);
@@ -114,7 +121,13 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		}
 	}
 
-	@Override
+	/**
+	 * Lists the voting cards sets corresponding to a specific election event ID.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @return the voting card sets in JSON format
+	 * @throws DatabaseException if the operation failed to list the voting card sets
+	 */
 	public String listByElectionEvent(final String electionEventId) {
 		return list(singletonMap("electionEvent.id", electionEventId));
 	}
@@ -127,7 +140,12 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return VotingCardSet.class.getSimpleName();
 	}
 
-	@Override
+	/**
+	 * Returns the verification card set id related to the given voting card set id
+	 *
+	 * @param votingCardSetId identifies the voting card set where to search.
+	 * @return the verification card set id
+	 */
 	public String getVerificationCardSetId(final String votingCardSetId) {
 		String votingCardSetAsJson = find(votingCardSetId);
 		if (JsonConstants.EMPTY_OBJECT.equals(votingCardSetAsJson)) {
@@ -139,8 +157,13 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return votingCardSet.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
 	}
 
-	// Gets a voting card set in JSON format.
-	@Override
+	/**
+	 * Returns the specified voting card set in JSON form
+	 *
+	 * @param electionEventId the election event identifier
+	 * @param votingCardSetId identifies the voting card set where to search.
+	 * @return the verification card set id
+	 */
 	public JsonObject getVotingCardSetJson(final String electionEventId, final String votingCardSetId) throws ResourceNotFoundException {
 		JsonObject votingCardSet;
 		Map<String, Object> attributeValueMap = new HashMap<>();
@@ -163,7 +186,12 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return votingCardSet;
 	}
 
-	@Override
+	/**
+	 * Returns the voting card set alias related to the given voting card set id.
+	 *
+	 * @param votingCardSetId identifies the voting card set where to search.
+	 * @return the voting card set alias
+	 */
 	public String getVotingCardSetAlias(final String votingCardSetId) {
 		checkNotNull(votingCardSetId);
 		validateUUID(votingCardSetId);
@@ -179,7 +207,13 @@ public class VotingCardSetRepositoryImpl extends AbstractEntityRepository implem
 		return documents.isEmpty() ? "" : documents.get(0).field("alias", String.class);
 	}
 
-	@Override
+	/**
+	 * Returns the number of voting cards in the specified voting card set for an election event id.
+	 *
+	 * @param electionEventId the election event identifier
+	 * @param votingCardSetId identifies the voting card set where to search.
+	 * @return the number of voting cards in the set
+	 */
 	public int getNumberOfVotingCards(final String electionEventId, final String votingCardSetId) throws ResourceNotFoundException {
 		final JsonObject votingCardSet = this.getVotingCardSetJson(electionEventId, votingCardSetId);
 		// Extract the number of voting cards in the set, which corresponds to the number of eligible voters for that voting card set.

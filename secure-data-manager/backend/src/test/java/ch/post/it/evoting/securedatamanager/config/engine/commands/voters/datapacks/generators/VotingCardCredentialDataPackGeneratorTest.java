@@ -16,7 +16,6 @@ import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
 import java.util.Properties;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

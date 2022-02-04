@@ -22,8 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotSignInputData;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

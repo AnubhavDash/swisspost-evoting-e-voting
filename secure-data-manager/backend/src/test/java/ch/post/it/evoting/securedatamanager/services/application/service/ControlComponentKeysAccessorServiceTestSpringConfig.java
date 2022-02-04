@@ -13,8 +13,10 @@ import org.springframework.context.annotation.Configuration;
 
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.commons.PrefixPathResolver;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electoralauthority.ElectoralAuthorityRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 @Configuration
 public class ControlComponentKeysAccessorServiceTestSpringConfig {
@@ -39,5 +41,15 @@ public class ControlComponentKeysAccessorServiceTestSpringConfig {
 	@Bean
 	public VotingCardSetRepository votingCardSetRepository() {
 		return mock(VotingCardSetRepository.class);
+	}
+
+	@Bean
+	public BallotRepository ballotRepository() {
+		return mock(BallotRepository.class);
+	}
+
+	@Bean
+	public BallotBoxRepository ballotBoxRepository() {
+		return mock(BallotBoxRepository.class);
 	}
 }

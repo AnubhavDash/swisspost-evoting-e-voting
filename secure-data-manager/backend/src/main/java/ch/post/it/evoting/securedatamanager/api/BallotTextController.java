@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballottext.BallotTextRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballottext.BallotTextRepository;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

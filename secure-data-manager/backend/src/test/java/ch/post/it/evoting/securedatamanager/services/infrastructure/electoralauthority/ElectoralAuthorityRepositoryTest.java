@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.infrastructure.ballot;
+package ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority;
 
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -17,6 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import javax.json.Json;
 import javax.json.JsonArray;
 import javax.json.JsonObject;
 import javax.json.JsonValue;
@@ -32,28 +33,25 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseFixture;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 /**
- * Tests of {@link BallotRepositoryImpl}.
+ * Tests of {@link ElectoralAuthorityRepository}.
  */
-class BallotRepositoryImplTest {
+class ElectoralAuthorityRepositoryTest {
 
 	private DatabaseFixture fixture;
-	private DatabaseManager manager;
 	private BallotBoxRepository ballotBoxRepository;
-	private BallotRepositoryImpl repository;
+	private ElectoralAuthorityRepository repository;
 
 	@BeforeEach
 	void setUp() throws OException, IOException {
 		fixture = new DatabaseFixture(getClass());
 		fixture.setUp();
-		manager = fixture.databaseManager();
 		ballotBoxRepository = mock(BallotBoxRepository.class);
-		repository = new BallotRepositoryImpl(manager);
+		repository = new ElectoralAuthorityRepository(fixture.databaseManager());
 		repository.ballotBoxRepository = ballotBoxRepository;
 		repository.initialize();
 		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
@@ -66,59 +64,46 @@ class BallotRepositoryImplTest {
 	}
 
 	@Test
-	void testListAliases() {
-		List<String> aliases = repository.listAliases("3d3da2b8ad05485c9a5daab870e8c1c5");
-		assertEquals(1, aliases.size());
-		assertEquals("343", aliases.get(0));
-	}
-
-	@Test
-	void testListAliasesNotFound() {
-		assertTrue(repository.listAliases("unknownBallot").isEmpty());
-	}
-
-	@Test
 	void testUpdateRelatedBallotBox() {
-		when(ballotBoxRepository.listAliases("3d3da2b8ad05485c9a5daab870e8c1c5")).thenReturn(asList("ballotBox1", "ballotBox2"));
-		when(ballotBoxRepository.listAliases("6770803ba4fa48d0afd1aeb9106af2dc")).thenReturn(asList("ballotBox3", "ballotBox4"));
-		repository.updateRelatedBallotBox(asList("3d3da2b8ad05485c9a5daab870e8c1c5", "6770803ba4fa48d0afd1aeb9106af2dc"));
-		try (ODatabaseDocument database = manager.openDatabase()) {
+		JsonObject ballotBoxes = Json.createObjectBuilder().add(JsonConstants.RESULT,
+				Json.createArrayBuilder().add(Json.createObjectBuilder().add(JsonConstants.ALIAS, "4"))
+						.add(Json.createObjectBuilder().add(JsonConstants.ALIAS, "5"))).build();
+		when(ballotBoxRepository.findByElectoralAuthority("331279febbb0423298d44ee58702d581")).thenReturn(ballotBoxes.toString());
+		ballotBoxes = Json.createObjectBuilder().add(JsonConstants.RESULT,
+				Json.createArrayBuilder().add(Json.createObjectBuilder().add(JsonConstants.ALIAS, "6"))
+						.add(Json.createObjectBuilder().add(JsonConstants.ALIAS, "7"))).build();
+		when(ballotBoxRepository.findByElectoralAuthority("331279febbb0423298d44ee58702d582")).thenReturn(ballotBoxes.toString());
+		repository.updateRelatedBallotBox(asList("331279febbb0423298d44ee58702d581", "331279febbb0423298d44ee58702d582"));
+		try (ODatabaseDocument database = fixture.databaseManager().openDatabase()) {
 			ORecordIteratorClass<ODocument> iterator = database.browseClass(repository.entityName());
 			while (iterator.hasNext()) {
 				ODocument document = iterator.next();
 				String id = document.field(JsonConstants.ID, String.class);
-				String ballotBoxes = document.field("ballotBoxes", String.class);
+				List<String> aliases = document.field(JsonConstants.BALLOT_BOX_ALIAS, List.class);
 				switch (id) {
-				case "3d3da2b8ad05485c9a5daab870e8c1c5":
-					assertEquals("ballotBox1,ballotBox2", ballotBoxes);
+				case "331279febbb0423298d44ee58702d581":
+					assertEquals(2, aliases.size());
+					assertEquals("4", aliases.get(0));
+					assertEquals("5", aliases.get(1));
 					break;
-				case "6770803ba4fa48d0afd1aeb9106af2dc":
-					assertEquals("ballotBox3,ballotBox4", ballotBoxes);
+				case "331279febbb0423298d44ee58702d582":
+					assertEquals(2, aliases.size());
+					assertEquals("6", aliases.get(0));
+					assertEquals("7", aliases.get(1));
 					break;
 				default:
-					assertEquals("56,70,72,85,119,152,176,177,198,203,222", ballotBoxes);
+					assertEquals(1, aliases.size());
+					assertEquals("3", aliases.get(0));
+					break;
 				}
 			}
 		}
 	}
 
 	@Test
-	void testUpdateRelatedBallotBoxNoyFound() {
-		final List<String> unknownBallot = singletonList("unknownBallot");
-		assertThrows(DatabaseException.class, () -> repository.updateRelatedBallotBox(unknownBallot));
-	}
-
-	@Test
-	void testUpdateSignedBallot() {
-		repository.updateSignedBallot("3d3da2b8ad05485c9a5daab870e8c1c5", "signedBallot");
-		String json = repository.find("3d3da2b8ad05485c9a5daab870e8c1c5");
-		JsonObject object = JsonUtils.getJsonObject(json);
-		assertEquals("signedBallot", object.getString(JsonConstants.SIGNED_OBJECT));
-	}
-
-	@Test
-	void testUpdateSignedBallotNotFound() {
-		assertThrows(DatabaseException.class, () -> repository.updateSignedBallot("unknownObject", "signedBallot"));
+	void testUpdateRelatedBallotBoxNotFound() {
+		final List<String> unknownElectoralAuthority = singletonList("unknownElectoralAuthority");
+		assertThrows(DatabaseException.class, () -> repository.updateRelatedBallotBox(unknownElectoralAuthority));
 	}
 
 	@Test
@@ -130,8 +115,8 @@ class BallotRepositoryImplTest {
 		for (JsonValue value : array) {
 			ids.add(((JsonObject) value).getString(JsonConstants.ID));
 		}
-
-		assertTrue(ids.containsAll(asList("3d3da2b8ad05485c9a5daab870e8c1c5", "6770803ba4fa48d0afd1aeb9106af2dc")));
+		assertTrue(ids.contains("331279febbb0423298d44ee58702d581"));
+		assertTrue(ids.contains("331279febbb0423298d44ee58702d582"));
 	}
 
 	@Test

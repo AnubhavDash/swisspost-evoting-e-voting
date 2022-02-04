@@ -18,7 +18,7 @@ import org.mockito.Mockito;
 import com.sun.net.httpserver.HttpServer;
 
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 class BallotBoxMixingServiceTest {
 

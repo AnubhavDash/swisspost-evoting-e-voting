@@ -26,16 +26,16 @@ import com.orientechnologies.common.exception.OException;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballot.BallotRepository;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseFixture;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 /**
- * Tests of {@link VotingCardSetRepositoryImpl}.
+ * Tests of {@link VotingCardSetRepository}.
  */
-class VotingCardSetRepositoryImplTest {
+class VotingCardSetRepositoryTest {
 
 	private static final String VOTING_CARD_SET_ID = "1d9bf23fecd24f899c30b11fe1a6cb5f";
 	private static final String BALLOT_BOX_ID = "268872255b9b44f39c5404f3ebd85c07";
@@ -46,7 +46,7 @@ class VotingCardSetRepositoryImplTest {
 	private DatabaseFixture fixture;
 	private BallotBoxRepository ballotBoxRepository;
 	private BallotRepository ballotRepository;
-	private VotingCardSetRepositoryImpl repository;
+	private VotingCardSetRepository repository;
 
 	@BeforeEach
 	void setUp() throws OException, IOException {
@@ -55,7 +55,7 @@ class VotingCardSetRepositoryImplTest {
 		DatabaseManager manager = fixture.databaseManager();
 		ballotBoxRepository = mock(BallotBoxRepository.class);
 		ballotRepository = mock(BallotRepository.class);
-		repository = new VotingCardSetRepositoryImpl(manager);
+		repository = new VotingCardSetRepository(manager);
 		repository.ballotBoxRepository = ballotBoxRepository;
 		repository.ballotRepository = ballotRepository;
 		repository.initialize();

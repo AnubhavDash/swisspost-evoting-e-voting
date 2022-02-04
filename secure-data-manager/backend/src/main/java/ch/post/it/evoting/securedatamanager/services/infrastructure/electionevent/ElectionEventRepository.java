@@ -20,7 +20,6 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.cryptoprimitives.domain.election.ElectionEvent;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
@@ -29,7 +28,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstant
  * Implementation of operations with election event.
  */
 @Repository
-public class ElectionEventRepositoryImpl extends AbstractEntityRepository implements ElectionEventRepository {
+public class ElectionEventRepository extends AbstractEntityRepository {
 
 	/**
 	 * Constructor
@@ -37,7 +36,7 @@ public class ElectionEventRepositoryImpl extends AbstractEntityRepository implem
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public ElectionEventRepositoryImpl(final DatabaseManager databaseManager) {
+	public ElectionEventRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -47,7 +46,12 @@ public class ElectionEventRepositoryImpl extends AbstractEntityRepository implem
 		super.initialize();
 	}
 
-	@Override
+	/**
+	 * Returns the election event alias from the election event identified by the given id.
+	 *
+	 * @param electionEventId identifies the election event where to search.
+	 * @return the election event alias.
+	 */
 	public String getElectionEventAlias(final String electionEventId) {
 		String sql = "select alias from " + entityName() + " where id = :id";
 		Map<String, Object> parameters = singletonMap(JsonConstants.ID, electionEventId);
@@ -60,7 +64,12 @@ public class ElectionEventRepositoryImpl extends AbstractEntityRepository implem
 		return documents.isEmpty() ? "" : documents.get(0).field("alias", String.class);
 	}
 
-	@Override
+	/**
+	 * Lists all the identifiers.
+	 *
+	 * @return the identifiers
+	 * @throws DatabaseException failed to list the identifier
+	 */
 	public List<String> listIds() {
 		String sql = "select id from " + entityName();
 		Map<String, Object> parameters = emptyMap();

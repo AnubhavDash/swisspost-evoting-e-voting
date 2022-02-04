@@ -28,18 +28,18 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseFixt
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 
 /**
- * Tests of {@link BallotTextRepositoryImpl}.
+ * Tests of {@link BallotTextRepository}.
  */
-class BallotTextRepositoryImplTest {
+class BallotTextRepositoryTest {
 
 	private DatabaseFixture fixture;
-	private BallotTextRepositoryImpl repository;
+	private BallotTextRepository repository;
 
 	@BeforeEach
 	void setUp() throws OException, IOException {
 		fixture = new DatabaseFixture(getClass());
 		fixture.setUp();
-		repository = new BallotTextRepositoryImpl(fixture.databaseManager());
+		repository = new BallotTextRepository(fixture.databaseManager());
 		repository.initialize();
 		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(repository.entityName(), resource);

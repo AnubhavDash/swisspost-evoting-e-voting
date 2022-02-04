@@ -40,9 +40,9 @@ import ch.post.it.evoting.securedatamanager.services.application.service.Cleansi
 import ch.post.it.evoting.securedatamanager.services.application.service.CleansingOutputsDownloadService;
 import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
 import ch.post.it.evoting.securedatamanager.services.domain.common.IdleState;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox.BallotBoxSignInputData;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

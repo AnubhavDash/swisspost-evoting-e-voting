@@ -19,18 +19,18 @@ import com.orientechnologies.common.exception.OException;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseFixture;
 
 /**
- * Tests of {@link ElectionEventRepositoryImpl}.
+ * Tests of {@link ElectionEventRepository}.
  */
-class ElectionEventRepositoryImplTest {
+class ElectionEventRepositoryTest {
 
 	private DatabaseFixture fixture;
-	private ElectionEventRepositoryImpl repository;
+	private ElectionEventRepository repository;
 
 	@BeforeEach
 	void setUp() throws OException, IOException {
 		fixture = new DatabaseFixture(getClass());
 		fixture.setUp();
-		repository = new ElectionEventRepositoryImpl(fixture.databaseManager());
+		repository = new ElectionEventRepository(fixture.databaseManager());
 		repository.initialize();
 		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(repository.entityName(), resource);

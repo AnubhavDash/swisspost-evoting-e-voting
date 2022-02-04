@@ -17,7 +17,6 @@ import com.orientechnologies.orient.core.record.impl.ODocument;
 
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.ballottext.BallotText;
-import ch.post.it.evoting.securedatamanager.services.domain.model.ballottext.BallotTextRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.AbstractEntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
@@ -27,7 +26,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstant
  * Implementation of the Ballot Repository
  */
 @Repository
-public class BallotTextRepositoryImpl extends AbstractEntityRepository implements BallotTextRepository {
+public class BallotTextRepository extends AbstractEntityRepository {
 
 	/**
 	 * Constructor
@@ -35,7 +34,7 @@ public class BallotTextRepositoryImpl extends AbstractEntityRepository implement
 	 * @param databaseManager the injected database manager
 	 */
 	@Autowired
-	public BallotTextRepositoryImpl(final DatabaseManager databaseManager) {
+	public BallotTextRepository(final DatabaseManager databaseManager) {
 		super(databaseManager);
 	}
 
@@ -45,7 +44,6 @@ public class BallotTextRepositoryImpl extends AbstractEntityRepository implement
 		super.initialize();
 	}
 
-	@Override
 	public void updateSignedBallotText(final String ballotTextId, final String signedBallotText) {
 		try {
 			ODocument text = getDocument(ballotTextId);
@@ -57,7 +55,13 @@ public class BallotTextRepositoryImpl extends AbstractEntityRepository implement
 		}
 	}
 
-	@Override
+	/**
+	 * Lists the signatures of the entities matching the criteria.
+	 *
+	 * @param criteria the criteria
+	 * @return the signatures
+	 * @throws DatabaseException failed to list signatures.
+	 */
 	public List<String> listSignatures(final Map<String, Object> criteria) {
 		List<ODocument> documents;
 		try {
