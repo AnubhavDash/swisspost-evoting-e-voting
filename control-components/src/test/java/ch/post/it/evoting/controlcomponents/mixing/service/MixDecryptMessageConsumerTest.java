@@ -39,7 +39,6 @@ import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
 import ch.post.it.evoting.controlcomponents.mixing.KeyManagerMock;
 import ch.post.it.evoting.controlcomponents.payloadsignature.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptoprimitives.domain.mixnet.BallotBoxDetails;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -54,8 +53,6 @@ class MixDecryptMessageConsumerTest {
 
 	private static final String BALLOT_BOX_ID = "f0dd956605bb47d589f1bd7b195d6f38";
 	private static final String ELECTION_EVENT_ID = "0b88257ec32142bb8ee0ed1bb70f362e";
-	private static final BallotBoxDetails ballotBoxDetails = new BallotBoxDetails(BALLOT_BOX_ID, ELECTION_EVENT_ID);
-
 	private static final GqGroup gqGroup = new GqGroup(new BigInteger(
 			"16370518994319586760319791526293535327576438646782139419846004180837103527129035954742043590609421369665944746587885814920851694546456891767644945459124422553763416586515339978014154452159687109161090635367600349264934924141746082060353483306855352192358732451955232000593777554431798981574529854314651092086488426390776811367125009551346089319315111509277347117467107914073639456805159094562593954195960531136052208019343392906816001017488051366518122404819967204601427304267380238263913892658950281593755894747339126531018026798982785331079065126375455293409065540731646939808640273393855256230820509217411510058759"),
 			new BigInteger(
@@ -95,7 +92,7 @@ class MixDecryptMessageConsumerTest {
 		final List<ElGamalMultiRecipientCiphertext> encryptedVotes = new ArrayList<>(elGamalGenerator.genRandomCiphertextVector(2, 1));
 		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalGenerator.genRandomPublicKey(2);
 
-		payload = new MixnetInitialPayload(gqGroup, encryptedVotes, electionPublicKey);
+		payload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, encryptedVotes, electionPublicKey);
 		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(payload);
 		X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
@@ -106,7 +103,7 @@ class MixDecryptMessageConsumerTest {
 
 	@Test
 	void onMessageWithMixnetStateForWrongNodeGivesError() throws IOException, KeyManagementException, PayloadSignatureException {
-		final MixnetState mixnetState = new MixnetState(ballotBoxDetails, 4, payload, 5, null);
+		final MixnetState mixnetState = new MixnetState(4, payload, 5, null);
 		final Message message = createMessage(mixnetState);
 
 		mixDecryptMessageConsumer.onMessage(message);
@@ -117,19 +114,8 @@ class MixDecryptMessageConsumerTest {
 	}
 
 	@Test
-	void onMessageWithNullBallotBoxDetails() throws IOException, KeyManagementException, PayloadSignatureException {
-		final MixnetState mixnetState = new MixnetState(null, 1, payload, 5, null);
-		final Message message = createMessage(mixnetState);
-
-		mixDecryptMessageConsumer.onMessage(message);
-
-		MixnetState outputMixnetState = getOutputMixnetState();
-		assertErrorMessage(mixnetState, outputMixnetState, "The following fields present validation errors: [No ballot box details provided]");
-	}
-
-	@Test
 	void onMessageWithNullPayload() throws IOException, KeyManagementException, PayloadSignatureException {
-		final MixnetState mixnetState = new MixnetState(ballotBoxDetails, 1, null, 5, null);
+		final MixnetState mixnetState = new MixnetState(1, null, 5, null);
 		final Message message = createMessage(mixnetState);
 
 		mixDecryptMessageConsumer.onMessage(message);
@@ -140,7 +126,7 @@ class MixDecryptMessageConsumerTest {
 
 	@Test
 	void onMessageWithValidInput() throws IOException, KeyManagementException, PayloadSignatureException {
-		final MixnetState mixnetState = new MixnetState(ballotBoxDetails, 1, payload, 5, null);
+		final MixnetState mixnetState = new MixnetState(1, payload, 5, null);
 		final Message message = createMessage(mixnetState);
 
 		mixDecryptMessageConsumer.onMessage(message);
@@ -148,7 +134,6 @@ class MixDecryptMessageConsumerTest {
 		MixnetState outputMixnetState = getOutputMixnetState();
 		assertNull(outputMixnetState.getMixnetError());
 		assertNotEquals(mixnetState, outputMixnetState);
-		assertEquals(mixnetState.getBallotBoxDetails(), outputMixnetState.getBallotBoxDetails());
 		assertNotNull(outputMixnetState.getPayload());
 		assertEquals(mixnetState.getNodeToVisit(), outputMixnetState.getNodeToVisit());
 		assertEquals(mixnetState.getRetryCount(), outputMixnetState.getRetryCount());
@@ -166,7 +151,7 @@ class MixDecryptMessageConsumerTest {
 		final ElGamalGenerator otherGenerator = new ElGamalGenerator(otherGqGroup);
 		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(otherGenerator.genRandomCiphertextVector(2, 1));
 		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(2);
-		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
+		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
 		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(otherPayload);
 		X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
@@ -174,7 +159,7 @@ class MixDecryptMessageConsumerTest {
 				.sign(payloadHash, keysManager.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
 		otherPayload.setSignature(signature);
 
-		final MixnetState mixnetState = new MixnetState(ballotBoxDetails, 1, otherPayload, 5, null);
+		final MixnetState mixnetState = new MixnetState(1, otherPayload, 5, null);
 		final Message message = createMessage(mixnetState);
 
 		mixDecryptMessageConsumer.onMessage(message);
@@ -196,7 +181,6 @@ class MixDecryptMessageConsumerTest {
 	private void assertErrorMessage(final MixnetState mixnetState, final MixnetState outputMixnetState, final String errorMessage) {
 		assertNotNull(outputMixnetState.getMixnetError());
 		assertNotEquals(mixnetState, outputMixnetState);
-		assertEquals(mixnetState.getBallotBoxDetails(), outputMixnetState.getBallotBoxDetails());
 		assertEquals(mixnetState.getPayload(), outputMixnetState.getPayload());
 		assertEquals(mixnetState.getNodeToVisit(), outputMixnetState.getNodeToVisit());
 		assertEquals(mixnetState.getRetryCount(), outputMixnetState.getRetryCount());

@@ -96,9 +96,9 @@ class MixnetShufflePayloadServiceTest {
 	@DisplayName("calling areOnlinePayloadSignaturesValid")
 	class AreOnlinePayloadSignaturesValid {
 
-		private final String electionEventId = "e9b5d2ece77c4732ba2b00feafac2fd2";
-		private final String ballotId = "6dff70421c3c4388bb6de76f9cd2e8df";
-		private final String ballotBoxId = "4e9e694a322545d793b2e51aca63778b";
+		private final String electionEventId = "426b2de832ac4cf384af0f68bb2b5d20";
+		private final String ballotId = "0fca7e83f8cf41acb2a48b67b2e37a71";
+		private final String ballotBoxId = "64ea41b3881e4bef81a2cddab7597ecb";
 
 		@Test
 		@DisplayName("with a null input throws a NullPointerException.")
@@ -143,7 +143,7 @@ class MixnetShufflePayloadServiceTest {
 
 		private Path loadMixnetShufflePayloadPath(final int controlComponentNodeId) throws URISyntaxException {
 			final String path = String
-					.format("/MixnetShufflePayloadServiceTest/e9b5d2ece77c4732ba2b00feafac2fd2/ONLINE/electionInformation/ballots/6dff70421c3c4388bb6de76f9cd2e8df/ballotBoxes/4e9e694a322545d793b2e51aca63778b/mixnetShufflePayload_%s.json",
+					.format("/MixnetShufflePayloadServiceTest/426b2de832ac4cf384af0f68bb2b5d20/ONLINE/electionInformation/ballots/0fca7e83f8cf41acb2a48b67b2e37a71/ballotBoxes/64ea41b3881e4bef81a2cddab7597ecb/mixnetShufflePayload_%s.json",
 							controlComponentNodeId);
 
 			return Paths.get(MixnetShufflePayloadServiceTest.class.getResource(path).toURI());

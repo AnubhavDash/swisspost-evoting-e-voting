@@ -37,7 +37,6 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxId;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
@@ -164,12 +163,11 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		LOGGER.info("Obtained the validation key certificate for tenant {} with {} elements", TENANT_ID, certificateChain.length);
 
 		// Create the initial payload to send.
-		final MixnetInitialPayload mixnetInitialPayload = new MixnetInitialPayload(encryptionParameters, encryptedVotes, electionPublicKey);
+		final MixnetInitialPayload mixnetInitialPayload = new MixnetInitialPayload(ballotBoxId.getElectionEventId(), ballotBoxId.getId(),
+				encryptionParameters, encryptedVotes, electionPublicKey);
 
 		// Hash the payload.
-		final byte[] payloadHash = hashService
-				.recursiveHash(mixnetInitialPayload.getEncryptionGroup(), HashableList.from(mixnetInitialPayload.getEncryptedVotes()),
-						mixnetInitialPayload.getElectionPublicKey());
+		final byte[] payloadHash = hashService.recursiveHash(mixnetInitialPayload);
 
 		// Get the election information system key to sign the payload.
 		final PrivateKey signingKey = eiTenantSystemKeys.getSigningPrivateKey(TENANT_ID);

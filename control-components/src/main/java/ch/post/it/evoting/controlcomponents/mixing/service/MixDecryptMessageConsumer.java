@@ -43,8 +43,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
@@ -109,18 +107,21 @@ public class MixDecryptMessageConsumer {
 	private static boolean containsNullFields(final MixnetPayload mixnetPayload) {
 		if (mixnetPayload instanceof MixnetInitialPayload) {
 			final MixnetInitialPayload mixnetInitialPayload = (MixnetInitialPayload) mixnetPayload;
-			return mixnetInitialPayload.getEncryptionGroup() == null || mixnetInitialPayload.getEncryptedVotes() == null
+			return mixnetInitialPayload.getElectionEventId() == null || mixnetInitialPayload.getBallotBoxId() == null
+					|| mixnetInitialPayload.getEncryptionGroup() == null || mixnetInitialPayload.getEncryptedVotes() == null
 					|| mixnetInitialPayload.getElectionPublicKey() == null;
 		} else {
 			final MixnetShufflePayload mixnetShufflePayload = (MixnetShufflePayload) mixnetPayload;
-			return mixnetShufflePayload.getEncryptionGroup() == null || mixnetShufflePayload.getVerifiableDecryptions() == null
+			return mixnetShufflePayload.getElectionEventId() == null || mixnetShufflePayload.getBallotBoxId() == null
+					|| mixnetShufflePayload.getEncryptionGroup() == null || mixnetShufflePayload.getVerifiableDecryptions() == null
 					|| mixnetShufflePayload.getEncryptedVotes() == null || mixnetShufflePayload.getNodeElectionPublicKey() == null
 					|| mixnetShufflePayload.getPreviousRemainingElectionPublicKey() == null
 					|| mixnetShufflePayload.getRemainingElectionPublicKey() == null;
 		}
 	}
 
-	@RabbitListener(id= ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX+".partialMixingDecryptionRequestQueue", queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false")
+	@RabbitListener(id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
+			+ ".partialMixingDecryptionRequestQueue", queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false")
 	public void onMessage(Message message) throws IOException, KeyManagementException, PayloadSignatureException {
 		byte[] messageBody = message.getBody();
 		byte[] mixnetStateBytes = new byte[messageBody.length - 1];
@@ -135,8 +136,8 @@ public class MixDecryptMessageConsumer {
 		}
 		final List<ElGamalMultiRecipientCiphertext> ciphertexts = mixnetState.getPayload().getEncryptedVotes();
 		final ElGamalMultiRecipientPublicKey remainingPublicKey = mixnetState.getPayload().getRemainingElectionPublicKey();
-		String ballotBoxId = mixnetState.getBallotBoxDetails().getBallotBoxId();
-		String electionEventId = mixnetState.getBallotBoxDetails().getElectionEventId();
+		final String ballotBoxId = mixnetState.getPayload().getBallotBoxId();
+		final String electionEventId = mixnetState.getPayload().getElectionEventId();
 		LOGGER.info("Received ballot box {} for election event {} from {} for mixing and decrypting", ballotBoxId, electionEventId, message);
 
 		ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
@@ -161,7 +162,7 @@ public class MixDecryptMessageConsumer {
 				mixnetState.getNodeToVisit());
 
 		// Pack result back into a MixnetState
-		MixnetShufflePayload payload = new MixnetShufflePayload(ccmElectionKeyPair.getGroup(),
+		MixnetShufflePayload payload = new MixnetShufflePayload(electionEventId, ballotBoxId, ccmElectionKeyPair.getGroup(),
 				mixDecryptOutput.getVerifiableDecryptions(),
 				mixDecryptOutput.getVerifiableShuffle(),
 				mixDecryptOutput.getRemainingElectionPublicKey(),
@@ -180,7 +181,7 @@ public class MixDecryptMessageConsumer {
 
 		LOGGER.info("Payload signed, sending mixnet state to queue {}", mixingOutputQueue);
 
-		mixnetState = new MixnetState(mixnetState.getBallotBoxDetails(), mixnetState.getNodeToVisit(), payload, mixnetState.getRetryCount(), null);
+		mixnetState = new MixnetState(mixnetState.getNodeToVisit(), payload, mixnetState.getRetryCount(), null);
 		send(mixnetState);
 	}
 
@@ -229,11 +230,6 @@ public class MixDecryptMessageConsumer {
 				LOGGER.error(errorMessage);
 			}
 		}
-		if (mixnetState.getBallotBoxDetails() == null) {
-			String errorMessage = "No ballot box details provided";
-			errors.add(errorMessage);
-			LOGGER.error(errorMessage);
-		}
 
 		return errors;
 	}
@@ -247,34 +243,7 @@ public class MixDecryptMessageConsumer {
 	@VisibleForTesting
 	byte[] hashPayload(final MixnetPayload payload) {
 		checkNotNull(payload);
-		if (payload instanceof MixnetInitialPayload) {
-			LOGGER.debug("Hashing MixnetInitialPayload");
-			final MixnetInitialPayload initialPayload = (MixnetInitialPayload) payload;
-			return hashService.recursiveHash(initialPayload.getEncryptionGroup(), HashableList.from(initialPayload.getEncryptedVotes()),
-					initialPayload.getElectionPublicKey());
-		} else {
-			LOGGER.debug("Hashing MixnetShufflePayload...");
-			final MixnetShufflePayload shufflePayload = (MixnetShufflePayload) payload;
-			final int numberOfVotes = shufflePayload.getEncryptedVotes().size();
-			if (numberOfVotes > 1) {
-				LOGGER.debug("with VerifiableShuffle: number of votes = {}", numberOfVotes);
-				return hashService.recursiveHash(shufflePayload.getEncryptionGroup(),
-						shufflePayload.getVerifiableDecryptions(),
-						shufflePayload.getVerifiableShuffle(),
-						shufflePayload.getRemainingElectionPublicKey(),
-						shufflePayload.getPreviousRemainingElectionPublicKey(),
-						shufflePayload.getNodeElectionPublicKey(),
-						HashableBigInteger.from(BigInteger.valueOf(shufflePayload.getNodeId())));
-			} else {
-				LOGGER.debug("without VerifiableShuffle: number of votes = {}", numberOfVotes);
-				return hashService.recursiveHash(shufflePayload.getEncryptionGroup(),
-						shufflePayload.getVerifiableDecryptions(),
-						shufflePayload.getRemainingElectionPublicKey(),
-						shufflePayload.getPreviousRemainingElectionPublicKey(),
-						shufflePayload.getNodeElectionPublicKey(),
-						HashableBigInteger.from(BigInteger.valueOf(shufflePayload.getNodeId())));
-			}
-		}
+		return hashService.recursiveHash(payload);
 	}
 
 	/**

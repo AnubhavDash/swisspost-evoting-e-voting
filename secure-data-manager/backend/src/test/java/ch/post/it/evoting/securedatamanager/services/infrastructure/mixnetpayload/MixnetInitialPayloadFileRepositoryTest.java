@@ -58,11 +58,10 @@ class MixnetInitialPayloadFileRepositoryTest {
 		new SecureRandom().nextBytes(randomBytes);
 		final X509Certificate certificate = SerializationTestData.generateTestCertificate();
 
-		mixnetInitialPayload = new MixnetInitialPayload(gqGroup, ciphertexts, electionPublicKey);
+		mixnetInitialPayload = new MixnetInitialPayload(electionEventId, ballotBoxId, gqGroup, ciphertexts, electionPublicKey);
 
 		payloadResolver = Mockito.mock(PathResolver.class);
-		mixnetInitialPayloadFileRepository = new MixnetInitialPayloadFileRepository(FILE_NAME, DomainObjectMapper.getNewInstance(),
-				payloadResolver);
+		mixnetInitialPayloadFileRepository = new MixnetInitialPayloadFileRepository(FILE_NAME, DomainObjectMapper.getNewInstance(), payloadResolver);
 	}
 
 	@Test
