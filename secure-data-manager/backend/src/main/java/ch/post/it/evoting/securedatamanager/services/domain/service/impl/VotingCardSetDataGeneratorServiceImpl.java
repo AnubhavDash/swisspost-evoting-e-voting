@@ -48,8 +48,8 @@ import ch.post.it.evoting.securedatamanager.services.application.service.Platfor
 import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
-import ch.post.it.evoting.securedatamanager.services.domain.service.ProgressManagerService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.VotingCardSetDataGeneratorService;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -93,7 +93,7 @@ public class VotingCardSetDataGeneratorServiceImpl implements VotingCardSetDataG
 	private String tenantId;
 
 	@Autowired
-	private ProgressManagerService<VotingCardGenerationJobStatus> progressManagerService;
+	private VotingCardSetProgressManagerService votingCardSetProgressManagerService;
 
 	@Autowired
 	private PlatformRootCAService platformRootCAService;
@@ -201,7 +201,7 @@ public class VotingCardSetDataGeneratorServiceImpl implements VotingCardSetDataG
 			}
 
 			final String jobId = startJobResponse.getJobId();
-			final Future<VotingCardGenerationJobStatus> future = progressManagerService.registerJob(jobId);
+			final Future<VotingCardGenerationJobStatus> future = votingCardSetProgressManagerService.registerJob(jobId);
 
 			// wait for job to complete to update the verification card set id and make it possible to sign the voting card set.
 			waitForJobCompletion(id, jobId, future);

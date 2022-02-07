@@ -1,6 +1,6 @@
 	/*
- * Copyright 2022 by Swiss Post, Information Technology
- */
+	 * Copyright 2022 by Swiss Post, Information Technology
+	 */
 	package ch.post.it.evoting.securedatamanager.api;
 
 	import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
@@ -8,16 +8,13 @@
 	import java.io.IOException;
 	import java.net.URI;
 	import java.util.HashMap;
-	import java.util.List;
 	import java.util.Map;
 
 	import javax.json.JsonObject;
 
-	import org.apache.commons.lang3.StringUtils;
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.beans.factory.annotation.Value;
 	import org.springframework.http.HttpStatus;
 	import org.springframework.http.ResponseEntity;
 	import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +23,6 @@
 	import org.springframework.web.bind.annotation.PutMapping;
 	import org.springframework.web.bind.annotation.RequestBody;
 	import org.springframework.web.bind.annotation.RequestMapping;
-	import org.springframework.web.bind.annotation.RequestParam;
 	import org.springframework.web.bind.annotation.ResponseBody;
 	import org.springframework.web.bind.annotation.RestController;
 	import org.springframework.web.util.UriComponentsBuilder;
@@ -41,11 +37,9 @@
 	import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetComputationService;
 	import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetPreparationService;
 	import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetService;
-	import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 	import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetUpdateInputData;
-	import ch.post.it.evoting.securedatamanager.services.domain.service.ProgressManagerService;
 	import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 	import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
 	import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
@@ -74,10 +68,6 @@
 		@Autowired
 		private VotingCardSetRepository votingCardSetRepository;
 
-		// The configuration of contests / elections
-		@Value("${elections.config.filename}")
-		private String configFile;
-
 		@Autowired
 		private VotingCardSetPreparationService votingCardSetPreparationService;
 
@@ -89,9 +79,6 @@
 
 		@Autowired
 		private VotingCardSetComputationService votingCardSetComputationService;
-
-		@Autowired
-		private ProgressManagerService<VotingCardGenerationJobStatus> progressManagerService;
 
 		/**
 		 * Changes the status of a list voting card sets by performing the appropriate operations. The HTTP call uses a PUT request to the voting card set
@@ -163,7 +150,7 @@
 		 * @throws InvalidStatusTransitionException
 		 */
 		@PostMapping(value = VOTING_CARD_SET_URL_PATH, produces = "application/json")
-		@ApiOperation(value = "Create voting card set", notes = "Service to create a voting card set.", response = Void.class)
+		@ApiOperation(value = "Create voting card set", notes = "Service to create a voting card set.")
 		@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found") })
 		public ResponseEntity<Object> createVotingCardSet(
 				@ApiParam(value = "String", required = true)
@@ -275,49 +262,6 @@
 			} finally {
 				idleStatusService.freeIdLock(votingCardSetId);
 			}
-		}
-
-		/**
-		 * Get the status/progress of the specified voting card generation job.
-		 *
-		 * @param electionEventId the election event id.
-		 * @param jobId           the job execution id.
-		 * @return HTTP status code 200 - If we got the voting card status. HTTP status code 404 - If the resource is not found.
-		 */
-		@GetMapping(value = "/electionevent/{electionEventId}/progress/{jobId}")
-		@ApiOperation(value = "Get voting card generation status", notes = "Service to get the status/progress of a specific voting card generation job", response = VotingCardGenerationJobStatus.class)
-		@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 412, message = "Precondition Failed") })
-		public ResponseEntity<VotingCardGenerationJobStatus> getJobProgress(
-				@ApiParam(value = "String", required = true)
-				@PathVariable
-						String electionEventId,
-				@ApiParam(value = "String", required = true)
-				@PathVariable
-						String jobId) {
-
-			validateUUID(electionEventId);
-			validateUUID(jobId);
-
-			final VotingCardGenerationJobStatus status = progressManagerService.getForJob(jobId);
-			return ResponseEntity.ok(status);
-		}
-
-		/**
-		 * Get the status/progress of all voting card generation jobs with a specific status (started by default) .
-		 *
-		 * @return HTTP status code 200 - If we got the voting card status. HTTP status code 404 - If the resource is not found.
-		 */
-		@GetMapping(value = "/progress/jobs")
-		@ApiOperation(value = "Get voting card generation status", notes = "Service to get the status/progress of all started voting card generation job", response = VotingCardGenerationJobStatus.class)
-		@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 412, message = "Precondition Failed") })
-		public ResponseEntity<List<VotingCardGenerationJobStatus>> getJobsProgress(
-				@RequestParam(value = "status", required = false)
-						String jobStatus) {
-
-			final List<VotingCardGenerationJobStatus> jobsProgressByStatus = StringUtils.isBlank(jobStatus) ?
-					progressManagerService.getAll() :
-					progressManagerService.getAllByStatus(jobStatus);
-			return ResponseEntity.ok(jobsProgressByStatus);
 		}
 
 	}
