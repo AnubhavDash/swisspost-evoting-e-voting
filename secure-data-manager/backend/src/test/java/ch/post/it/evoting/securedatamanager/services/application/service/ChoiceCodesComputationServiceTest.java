@@ -28,7 +28,7 @@ import com.sun.net.httpserver.HttpServer;
 
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 import okhttp3.MediaType;
@@ -52,7 +52,7 @@ class ChoiceCodesComputationServiceTest {
 	private VotingCardSetRepository votingCardSetRepository;
 
 	@Mock
-	private ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository;
+	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
 	private static void setUpHttpServer() {
 		try {

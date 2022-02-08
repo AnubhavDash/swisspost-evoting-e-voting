@@ -3,11 +3,34 @@
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
-public interface ExecutionListener {
+public class ExecutionListener {
 
-	void onProgress(String progress);
+	private int error;
+	private String progress;
+	private String message;
 
-	void onError(int result);
+	public void onError(int error) {
+		this.error = error;
+	}
 
-	void onMessage(String message);
+	public int getError() {
+		return error;
+	}
+
+	public void onProgress(String progress) {
+		this.progress = progress;
+
+	}
+
+	public String getProgress() {
+		return progress;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void onMessage(String message) {
+		this.message = message;
+	}
 }

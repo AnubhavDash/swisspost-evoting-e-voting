@@ -13,9 +13,9 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.model.authenti
 
 public class ProvidedChallengeGenerator implements ChallengeGenerator {
 
-	private final ProvidedChallengeSource providedChallengeSource;
+	private final SequentialProvidedChallengeSource providedChallengeSource;
 
-	public ProvidedChallengeGenerator(final ProvidedChallengeSource providedChallengeSource) {
+	public ProvidedChallengeGenerator(final SequentialProvidedChallengeSource providedChallengeSource) {
 		this.providedChallengeSource = providedChallengeSource;
 	}
 

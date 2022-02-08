@@ -19,6 +19,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
+import org.springframework.core.env.Environment;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -72,7 +73,6 @@ import ch.post.it.evoting.logging.api.writer.LoggingWriter;
 import ch.post.it.evoting.logging.core.factory.LoggingFactoryLog4j;
 import ch.post.it.evoting.logging.core.formatter.PipeSeparatedFormatter;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManager;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManagerImpl;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardCredentialDataPackGenerator;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.DatabaseManager;
@@ -141,15 +141,11 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public GenericObjectPoolConfig genericObjectPoolConfig(
-			@Value("${services.cryptolib.pool.size}")
-			final int poolSize,
-			@Value("${services.cryptolib.timeout}")
-			final int timeout) {
+	public GenericObjectPoolConfig genericObjectPoolConfig(Environment env) {
 
 		GenericObjectPoolConfig genericObjectPoolConfig = new GenericObjectPoolConfig();
-		genericObjectPoolConfig.setMaxTotal(poolSize);
-		genericObjectPoolConfig.setMaxIdle(timeout);
+		genericObjectPoolConfig.setMaxTotal(Integer.parseInt(env.getProperty("services.cryptolib.pool.size")));
+		genericObjectPoolConfig.setMaxIdle(Integer.parseInt(env.getProperty("services.cryptolib.timeout")));
 
 		return genericObjectPoolConfig;
 	}
@@ -268,12 +264,7 @@ public class SecureDataManagerConfig {
 
 	@Bean
 	public ProgressManager votersProgressManager() {
-		return new ProgressManagerImpl();
-	}
-
-	@Bean
-	public ProgressManager progressManager() {
-		return new ProgressManagerImpl();
+		return new ProgressManager();
 	}
 
 	@Bean

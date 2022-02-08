@@ -26,7 +26,7 @@ class SequentialProvidedChallengeSourceTest {
 	void returnCorrectNextValue() throws URISyntaxException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
 		Path aliasesPath = new File(url.toURI()).toPath();
-		ProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
+		SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
 		ProvidedChallenges challenges = source.next();
 		String alias = challenges.getAlias();
 		assertEquals("alias1", alias);
@@ -36,7 +36,7 @@ class SequentialProvidedChallengeSourceTest {
 	void returnCorrectNextValuesForThreads() throws URISyntaxException, InterruptedException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
 		Path aliasesPath = new File(url.toURI()).toPath();
-		ProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
+		SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
 
 		ExecutorService executor = Executors.newFixedThreadPool(10);
 		CountDownLatch latch = new CountDownLatch(10);

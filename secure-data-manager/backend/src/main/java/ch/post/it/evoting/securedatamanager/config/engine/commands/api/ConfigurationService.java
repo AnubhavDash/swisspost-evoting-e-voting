@@ -47,7 +47,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.commons.progre
 import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.ConfigurationEngineException;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManager;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExecutionObjectContext;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobSelectionStrategy;
+import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.PropertiesBasedJobSelectionStrategy;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 
@@ -60,11 +60,11 @@ public class ConfigurationService {
 	private final ProgressManager progressManager;
 	private final JobLauncher jobLauncher;
 	private final JobExplorer jobExplorer;
-	private final JobSelectionStrategy jobSelectionStrategy;
+	private final PropertiesBasedJobSelectionStrategy jobSelectionStrategy;
 	private final JobRegistry jobRegistry;
 
 	public ConfigurationService(final JobExecutionObjectContext jobExecutionObjectContext, final ProgressManager progressManager,
-			final JobLauncher jobLauncher, final JobExplorer jobExplorer, final JobSelectionStrategy jobSelectionStrategy,
+			final JobLauncher jobLauncher, final JobExplorer jobExplorer, final PropertiesBasedJobSelectionStrategy jobSelectionStrategy,
 			final JobRegistry jobRegistry) {
 		this.jobExecutionObjectContext = jobExecutionObjectContext;
 		this.progressManager = progressManager;

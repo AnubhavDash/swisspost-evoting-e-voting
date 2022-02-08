@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
 
@@ -30,9 +30,9 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
 
 /**
- * Tests of {@link CCPublicKeySignatureValidatorImpl}.
+ * Tests of {@link CCPublicKeySignatureValidator}.
  */
-class CCPublicKeySignatureValidatorImplTest {
+class CCPublicKeySignatureValidatorTest {
 
 	private static final String VERIFICATION_CARD_SET_ID = "verificationCardSetId";
 	private static final String ELECTORL_AUTHORITY_ID = "electoralAuthorityId";
@@ -45,7 +45,7 @@ class CCPublicKeySignatureValidatorImplTest {
 	private static PrivateKey signerPrivateKey;
 	private static X509Certificate signerCertificate;
 	private static ElGamalPublicKey key;
-	private CCPublicKeySignatureValidatorImpl validator;
+	private CCPublicKeySignatureValidator validator;
 
 	@BeforeAll
 	static void beforeClass() throws GeneralCryptoLibException {
@@ -88,7 +88,7 @@ class CCPublicKeySignatureValidatorImplTest {
 
 	@BeforeEach
 	void setUp() {
-		validator = new CCPublicKeySignatureValidatorImpl(asymmetricService);
+		validator = new CCPublicKeySignatureValidator(asymmetricService);
 	}
 
 	@Test

@@ -34,7 +34,7 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 class RootCAServiceTest {
 
 	private Path file;
-	private RootCAService service;
+	private FileRootCAService service;
 
 	@BeforeEach
 	void setUp() throws IOException {

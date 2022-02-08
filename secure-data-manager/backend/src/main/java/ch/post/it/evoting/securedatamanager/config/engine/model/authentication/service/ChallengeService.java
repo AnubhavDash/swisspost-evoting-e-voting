@@ -25,7 +25,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.model.authenti
  */
 @Service
 @JobScope
-public class ChallengeService implements ChallengeServiceAPI {
+public class ChallengeService {
 
 	private final PrimitivesServiceAPI primitivesService;
 
@@ -44,7 +44,6 @@ public class ChallengeService implements ChallengeServiceAPI {
 	 * @return
 	 * @throws GeneralCryptoLibException
 	 */
-	@Override
 	public Optional<ExtendedAuthChallenge> createExtendedAuthChallenge() throws GeneralCryptoLibException {
 
 		ExtraParams extraParams = challengeGenerator.generateExtraParams();

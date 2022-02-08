@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
+package ch.post.it.evoting.securedatamanager.services.domain.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -43,6 +43,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.service.ControlComponentKeysAccessorService;
 import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -51,7 +52,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardse
 
 @ExtendWith(MockitoExtension.class)
 @ActiveProfiles("test")
-class VotingCardSetDataGeneratorServiceImplTest {
+class VotingCardSetDataGeneratorServiceTest {
 
 	private static final String RESOURCES_FOLDER_NAME = "VotingCardSetDataGeneratorServiceImplTest";
 	private static final String resourcesDir = "src/test/resources/";
@@ -77,7 +78,7 @@ class VotingCardSetDataGeneratorServiceImplTest {
 	private static JsonArray choiceCodeKeysJsonArray;
 	@Spy
 	@InjectMocks
-	private final VotingCardSetDataGeneratorServiceImpl votingCardSetDataGeneratorService = new VotingCardSetDataGeneratorServiceImpl();
+	private final VotingCardSetDataGeneratorService votingCardSetDataGeneratorService = new VotingCardSetDataGeneratorService();
 	@InjectMocks
 	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService = new ControlComponentKeysAccessorService();
 	@Mock
@@ -108,19 +109,19 @@ class VotingCardSetDataGeneratorServiceImplTest {
 	}
 
 	private static void setDefaultMockedReturnValues() throws URISyntaxException, IOException, GeneralCryptoLibException {
-		URL repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getResource(votingCardSetRepositoryPath);
+		URL repoUrl = VotingCardSetDataGeneratorServiceTest.class.getResource(votingCardSetRepositoryPath);
 		Path repoPath = Paths.get(repoUrl.toURI());
 		votingCardSetRepositoryJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
 
-		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getResource(ballotBoxRepositoryPath);
+		repoUrl = VotingCardSetDataGeneratorServiceTest.class.getResource(ballotBoxRepositoryPath);
 		repoPath = Paths.get(repoUrl.toURI());
 		ballotBoxRepositoryJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
 
-		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getResource(electionEventRepositoryPath);
+		repoUrl = VotingCardSetDataGeneratorServiceTest.class.getResource(electionEventRepositoryPath);
 		repoPath = Paths.get(repoUrl.toURI());
 		electionEventRepositoryJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
 
-		repoUrl = VotingCardSetDataGeneratorServiceImplTest.class.getClassLoader()
+		repoUrl = VotingCardSetDataGeneratorServiceTest.class.getClassLoader()
 				.getResource(RESOURCES_FOLDER_NAME + File.separator + PLATFORM_ROOT_CA_PEM);
 		repoPath = Paths.get(repoUrl.toURI());
 		platformRootCA = (X509Certificate) PemUtils.certificateFromPem(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));

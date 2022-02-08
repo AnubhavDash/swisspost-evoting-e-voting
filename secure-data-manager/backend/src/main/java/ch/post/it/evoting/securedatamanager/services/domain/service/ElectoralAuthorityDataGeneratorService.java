@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
+package ch.post.it.evoting.securedatamanager.services.domain.service;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -29,14 +29,14 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.Ba
  * Implementation of a service which gives access to a generator of electoral board keys data.
  */
 @Service
-public class ElectoralAuthorityDataGeneratorServiceImpl {
+public class ElectoralAuthorityDataGeneratorService {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(ElectoralAuthorityDataGeneratorServiceImpl.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(ElectoralAuthorityDataGeneratorService.class);
 
 	private final BallotBoxRepository ballotBoxRepository;
 	private final PathResolver pathResolver;
 
-	public ElectoralAuthorityDataGeneratorServiceImpl(final BallotBoxRepository ballotBoxRepository, final PathResolver pathResolver) {
+	public ElectoralAuthorityDataGeneratorService(final BallotBoxRepository ballotBoxRepository, final PathResolver pathResolver) {
 		this.ballotBoxRepository = ballotBoxRepository;
 		this.pathResolver = pathResolver;
 	}

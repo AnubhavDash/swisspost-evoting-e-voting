@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
+package ch.post.it.evoting.securedatamanager.services.domain.service;
 
 import static java.nio.file.Files.createDirectories;
 import static java.nio.file.Files.createFile;
@@ -41,9 +41,9 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstant
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 
 /**
- * Tests of {@link BallotBoxDataGeneratorServiceImpl}.
+ * Tests of {@link BallotBoxDataGeneratorService}.
  */
-class BallotDataGeneratorServiceImplTest {
+class BallotDataGeneratorServiceTest {
 
 	private static final String JSON = "{\"ballot\": \"Test Ballot\"}";
 	private static final String ID = "id";
@@ -52,7 +52,7 @@ class BallotDataGeneratorServiceImplTest {
 	private BallotRepository repository;
 	private Path folder;
 	private Path file;
-	private BallotDataGeneratorServiceImpl service;
+	private BallotDataGeneratorService service;
 	private ConsistencyCheckService consistencyCheckService;
 
 	private static void deleteRecursively(final Path file) throws IOException {
@@ -79,7 +79,7 @@ class BallotDataGeneratorServiceImplTest {
 				Constants.CONFIG_DIR_NAME_OUTPUT, Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV))
 				.thenReturn(Paths.get("src", "test", "resources", "primes.csv"));
 		consistencyCheckService = mock(ConsistencyCheckService.class);
-		service = new BallotDataGeneratorServiceImpl(repository, resolver, consistencyCheckService);
+		service = new BallotDataGeneratorService(repository, resolver, consistencyCheckService);
 	}
 
 	@AfterEach

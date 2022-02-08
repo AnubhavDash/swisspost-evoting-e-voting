@@ -104,8 +104,8 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralaut
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
+import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAuthorityDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.ElectoralAuthorityDataGeneratorServiceImpl;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.ElGamalPublicKeyCombinerWithCompression;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
@@ -128,7 +128,7 @@ public class ElectoralAuthorityService {
 	private ElectoralAuthorityRepository electoralAuthorityRepository;
 
 	@Autowired
-	private ElectoralAuthorityDataGeneratorServiceImpl electoralAuthorityDataGeneratorServiceImpl;
+	private ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService;
 
 	@Autowired
 	private ConfigurationEntityStatusService statusService;
@@ -512,7 +512,7 @@ public class ElectoralAuthorityService {
 	private void serializePublicKeysAndVerifyThatTheyWereWritten(final String electionEventId, final String electoralAuthorityId,
 			final CreateSharesHandler createSharesHandler) throws SharesException, ResourceNotFoundException {
 
-		CreateElectoralBoardKeyPairInput createEbKeyPairInput = electoralAuthorityDataGeneratorServiceImpl
+		CreateElectoralBoardKeyPairInput createEbKeyPairInput = electoralAuthorityDataGeneratorService
 				.generate(electoralAuthorityId, electionEventId);
 		Path outputFolder = pathResolver.resolve(createEbKeyPairInput.getOutputFolder());
 

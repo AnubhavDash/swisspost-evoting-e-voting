@@ -48,11 +48,10 @@ import ch.post.it.evoting.securedatamanager.config.commons.readers.Configuration
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.datapacks.beans.ElectionInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.datapacks.generators.ElectionCredentialDataPackGenerator;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManager;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManagerImpl;
 
 class CreateElectionEventSerializerTest {
 
-	private static final ProgressManager votersProgressManager = new ProgressManagerImpl();
+	private static final ProgressManager votersProgressManager = new ProgressManager();
 	private static final String ELECTION_EVENT_ID = "1ac7f3a8951540c1a0f1ea4a5bc7c26f";
 	private static ConfigurationInputReader configurationInputReader;
 	private static CreateElectionEventSerializer createElectionEventSerializer;

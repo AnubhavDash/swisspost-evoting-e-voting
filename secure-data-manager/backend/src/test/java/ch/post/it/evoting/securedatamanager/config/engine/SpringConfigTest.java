@@ -27,8 +27,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.s
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.AuthenticationKeyCryptoService;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeGeneratorFactory;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeService;
-import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeServiceAPI;
-import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ProvidedChallengeSource;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.SequentialProvidedChallengeSource;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.StartVotingKeyService;
 
@@ -51,7 +49,7 @@ public class SpringConfigTest {
 	}
 
 	@Bean
-	public ProvidedChallengeSource providedChallengeSource() throws URISyntaxException {
+	public SequentialProvidedChallengeSource providedChallengeSource() throws URISyntaxException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
 		Path aliasesPath = new File(url.toURI()).toPath();
 		return new SequentialProvidedChallengeSource(aliasesPath);
@@ -68,7 +66,7 @@ public class SpringConfigTest {
 	}
 
 	@Bean
-	ChallengeServiceAPI challengeService(final PrimitivesServiceAPI primitivesService, final ChallengeGenerator challengeGenerator) {
+	ChallengeService challengeService(final PrimitivesServiceAPI primitivesService, final ChallengeGenerator challengeGenerator) {
 		return new ChallengeService(primitivesService, challengeGenerator);
 	}
 
@@ -98,7 +96,7 @@ public class SpringConfigTest {
 	@Bean
 	ExtendedAuthenticationService createAndHandleAuthKey(final AuthenticationKeyCryptoService authKeyService,
 			@Qualifier("SIMPLE")
-			final AuthenticationKeyGenerator authenticationKeyGenerator, final ChallengeServiceAPI challengeService) {
+			final AuthenticationKeyGenerator authenticationKeyGenerator, final ChallengeService challengeService) {
 		return new ExtendedAuthenticationService(authKeyService, authenticationKeyGenerator, challengeService);
 	}
 

@@ -12,12 +12,20 @@ import org.springframework.context.annotation.Configuration;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
+import ch.post.it.evoting.securedatamanager.config.engine.commands.api.ConfigurationService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.BallotBoxDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.BallotDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.VotingCardSetDataGeneratorService;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.VotersParametersHolderAdapter;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
+import ch.post.it.evoting.securedatamanager.services.domain.service.utils.PublicKeyLoader;
+import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
@@ -47,6 +55,11 @@ public class VotingCardSetServiceTestSpringConfig {
 	@Bean
 	public VotingCardSetRepository votingCardSetRepository() {
 		return mock(VotingCardSetRepository.class);
+	}
+
+	@Bean
+	public ElectionEventRepository electionEventRepository() {
+		return mock(ElectionEventRepository.class);
 	}
 
 	@Bean
@@ -95,8 +108,58 @@ public class VotingCardSetServiceTestSpringConfig {
 	}
 
 	@Bean
-	public ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository() {
-		return mock(ReturnCodeGenerationRequestPayloadRepository.class);
+	public ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository() {
+		return mock(ReturnCodeGenerationRequestPayloadFileSystemRepository.class);
+	}
+
+	@Bean
+	public SystemTenantPublicKeyLoader systemTenantPublicKeyLoader() {
+		return mock(SystemTenantPublicKeyLoader.class);
+	}
+
+	@Bean
+	public ControlComponentKeysAccessorService controlComponentKeysAccessorService() {
+		return mock(ControlComponentKeysAccessorService.class);
+	}
+
+	@Bean
+	public PublicKeyLoader publicKeyLoader() {
+		return mock(PublicKeyLoader.class);
+	}
+
+	@Bean
+	public KeyStoreService keyStoreService() {
+		return new KeyStoreServiceForTesting();
+	}
+
+	@Bean
+	public ElectoralAuthorityRepository electoralAuthorityRepository() {
+		return mock(ElectoralAuthorityRepository.class);
+	}
+
+	@Bean
+	public VotingCardSetProgressManagerService progressManagerService() {
+		return mock(VotingCardSetProgressManagerService.class);
+	}
+
+	@Bean
+	public PlatformRootCAService platformRootCAService() {
+		return mock(PlatformRootCAService.class);
+	}
+
+	@Bean
+	public CCPublicKeySignatureValidator ccPublicKeySignatureValidator() {
+		return mock(CCPublicKeySignatureValidator.class);
+	}
+
+	@Bean
+	public ConfigurationService configurationService() {
+		return mock(ConfigurationService.class);
+	}
+
+	@Bean
+	public VotersParametersHolderAdapter votersParametersHolderAdapter() {
+		return mock(VotersParametersHolderAdapter.class);
 	}
 
 }

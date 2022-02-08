@@ -6,15 +6,19 @@ package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import static org.mockito.Mockito.mock;
 
+import java.security.NoSuchProviderException;
+import java.security.cert.CertificateException;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
+import ch.post.it.evoting.securedatamanager.config.commons.utils.SignatureVerifier;
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.CreateSharesHandler;
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.StatelessReadSharesHandler;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
+import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAuthorityDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.ElectoralAuthorityDataGeneratorServiceImpl;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
@@ -76,8 +80,8 @@ public class ElectoralAuthorityServiceTestSpringConfig {
 	}
 
 	@Bean
-	public ElectoralAuthorityDataGeneratorServiceImpl electoralAuthorityDataGeneratorServiceImpl() {
-		return mock(ElectoralAuthorityDataGeneratorServiceImpl.class);
+	public ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService() {
+		return mock(ElectoralAuthorityDataGeneratorService.class);
 	}
 
 	@Bean
@@ -104,6 +108,9 @@ public class ElectoralAuthorityServiceTestSpringConfig {
 	public SignaturesVerifierService signaturesVerifierService() {
 		return mock(SignaturesVerifierService.class);
 	}
+
+	@Bean
+	public SignatureVerifier signatureVerifier() throws CertificateException, NoSuchProviderException { return new SignatureVerifier(); }
 
 	@Bean
 	public HashService hashService() {

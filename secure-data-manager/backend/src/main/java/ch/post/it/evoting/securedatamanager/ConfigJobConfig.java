@@ -64,7 +64,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapa
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.ChallengeGeneratorStrategyType;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.AuthenticationGeneratorFactory;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeGeneratorFactory;
-import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ProvidedChallengeSource;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.SequentialProvidedChallengeSource;
 
 /**
@@ -245,7 +244,7 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	public ProvidedChallengeSource providedChallengeSource(final CommonBatchInfrastructure commonBatchInfrastructure,
+	public SequentialProvidedChallengeSource providedChallengeSource(final CommonBatchInfrastructure commonBatchInfrastructure,
 			@Value("#{jobExecutionContext['" + Constants.BASE_PATH + "']}")
 			final String outputPath,
 			@Value("#{jobExecutionContext['" + Constants.VOTING_CARD_SET_ID + "']}")

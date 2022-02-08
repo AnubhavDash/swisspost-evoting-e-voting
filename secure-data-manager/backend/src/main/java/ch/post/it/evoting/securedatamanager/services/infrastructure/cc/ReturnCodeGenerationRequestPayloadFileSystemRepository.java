@@ -30,11 +30,11 @@ import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 
 /**
- * A return code generation request (for both choice return codes and vote cast return codes) payload repository which stores payloads in the file
- * system.
+ * Manages the storage and retrieval of return code generation (for both choice return codes and vote cast return codes) request payloads
+ * stored on the file system.
  */
 @Repository
-public class ReturnCodeGenerationRequestPayloadFileSystemRepository implements ReturnCodeGenerationRequestPayloadRepository {
+public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodeGenerationRequestPayloadFileSystemRepository.class);
 
@@ -73,10 +73,10 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository implements R
 	}
 
 	/**
-	 * Persists a choice code generation request payload.
+	 * Stores a return code generation request payload.
 	 *
-	 * @param payload the payload to store
-	 * @throws PayloadStorageException
+	 * @param payload the payload to store.
+	 * @throws PayloadStorageException if the storage did not succeed
 	 */
 	public void store(ReturnCodeGenerationRequestPayload payload) throws PayloadStorageException {
 		String electionEventId = payload.getElectionEventId();
@@ -102,12 +102,13 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository implements R
 	}
 
 	/**
-	 * Retrieves a persisted choice code generation request payload.
+	 * Retrieves a return code generation request payload.
 	 *
-	 * @param electionEventId       the election event identifier
-	 * @param verificationCardSetId the verification card set identifier
-	 * @return the requested payload
-	 * @throws PayloadStorageException
+	 * @param electionEventId       the identifier of the election event the verification card set belongs to
+	 * @param verificationCardSetId the identifier of the verification card set the payload is for
+	 * @param chunkId               the chunk identifier
+	 * @return the requested return code generation request payload
+	 * @throws PayloadStorageException if retrieving the payload did not succeed
 	 */
 	public ReturnCodeGenerationRequestPayload retrieve(String electionEventId, String verificationCardSetId, int chunkId)
 			throws PayloadStorageException {
@@ -128,7 +129,13 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository implements R
 		return payload;
 	}
 
-	@Override
+	/**
+	 * Removes all the payloads for given election event and verification card set.
+	 *
+	 * @param electionEventId       the election event identifier
+	 * @param verificationCardSetId the verification card set identifier
+	 * @throws PayloadStorageException failed to remove payloads
+	 */
 	public void remove(String electionEventId, String verificationCardSetId) throws PayloadStorageException {
 		try (DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {
 			for (Path file : files) {
@@ -142,7 +149,14 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository implements R
 		}
 	}
 
-	@Override
+	/**
+	 * Returns the number of payloads for given election event and verification card set.
+	 *
+	 * @param electionEventId       the election event identifier
+	 * @param verificationCardSetId the verification card set identifier
+	 * @return the number of payloads
+	 * @throws PayloadStorageException failed to get the number of payloads
+	 */
 	public int getCount(String electionEventId, String verificationCardSetId) throws PayloadStorageException {
 		int count = 0;
 		try (DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {

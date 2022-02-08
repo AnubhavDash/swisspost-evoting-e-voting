@@ -3,18 +3,39 @@
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.progress;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
+import org.springframework.stereotype.Component;
+
+import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.config.commons.progress.JobProgressDetails;
 
-public interface ProgressManager {
+@Component
+public class ProgressManager {
 
-	void registerJob(UUID jobId, JobProgressDetails job);
+	private final ConcurrentMap<UUID, JobProgressDetails> jobMap = new ConcurrentHashMap<>();
 
-	void unregisterJob(UUID jobId);
+	public void registerJob(final UUID jobId, final JobProgressDetails job) {
+		Objects.requireNonNull(jobId, Constants.JOB_ID_CANNOT_BE_NULL);
+		jobMap.put(jobId, job);
+	}
 
-	Optional<JobProgressDetails> getJobProgress(UUID jobId);
+	public void unregisterJob(final UUID jobId) {
+		Objects.requireNonNull(jobId, Constants.JOB_ID_CANNOT_BE_NULL);
+		jobMap.remove(jobId);
+	}
 
-	void updateProgress(UUID jobId, double deltaValue);
+	public Optional<JobProgressDetails> getJobProgress(final UUID jobId) {
+		Objects.requireNonNull(jobId, Constants.JOB_ID_CANNOT_BE_NULL);
+		return Optional.ofNullable(jobMap.get(jobId));
+	}
+
+	public void updateProgress(final UUID jobId, final double deltaValue) {
+		Objects.requireNonNull(jobId, Constants.JOB_ID_CANNOT_BE_NULL);
+		getJobProgress(jobId).ifPresent(jobProgress -> jobProgress.incrementWorkCompleted(deltaValue));
+	}
 }

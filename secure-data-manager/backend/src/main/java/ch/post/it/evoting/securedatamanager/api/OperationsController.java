@@ -34,7 +34,7 @@ import org.xml.sax.SAXException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
-import ch.post.it.evoting.securedatamanager.integration.plugin.ExecutionListenerImpl;
+import ch.post.it.evoting.securedatamanager.integration.plugin.ExecutionListener;
 import ch.post.it.evoting.securedatamanager.integration.plugin.KeyParameter;
 import ch.post.it.evoting.securedatamanager.integration.plugin.Parameters;
 import ch.post.it.evoting.securedatamanager.integration.plugin.PhaseName;
@@ -306,7 +306,7 @@ public class OperationsController {
 				return handleException(OperationsOutputCode.MISSING_COMMANDS_FOR_PHASE);
 			}
 
-			ExecutionListenerImpl listener = new ExecutionListenerImpl();
+			ExecutionListener listener = new ExecutionListener();
 			sequentialExecutor.execute(commandsForPhase, parameters, listener);
 
 			if (listener.getError() != 0) {
@@ -382,7 +382,7 @@ public class OperationsController {
 		return new ResponseEntity<>(output, HttpStatus.NOT_FOUND);
 	}
 
-	private ResponseEntity<OperationResult> handleException(ExecutionListenerImpl listener) {
+	private ResponseEntity<OperationResult> handleException(ExecutionListener listener) {
 		return handleException(listener.getError(), listener.getMessage());
 	}
 

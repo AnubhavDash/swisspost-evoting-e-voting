@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
+package ch.post.it.evoting.securedatamanager.services.domain.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -36,14 +36,14 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstant
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 
 @ExtendWith(MockitoExtension.class)
-class ElectionEventDataGeneratorServiceImplTest {
+class ElectionEventDataGeneratorServiceTest {
 
 	@TempDir
 	static Path temporaryFolder;
 
 	@InjectMocks
 	@Spy
-	private ElectionEventDataGeneratorServiceImpl electionEventDataGeneratorService;
+	private ElectionEventDataGeneratorService electionEventDataGeneratorService;
 
 	@Mock
 	private PathResolver pathResolverMock;

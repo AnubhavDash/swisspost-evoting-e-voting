@@ -17,7 +17,7 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 /**
  * Service responsible for the loading and storing root CA certificates, such as the platform CA or the tenant CA, in files.
  */
-public class FileRootCAService implements RootCAService {
+public class FileRootCAService {
 	private final PathResolver pathResolver;
 
 	private final String certificateFileName;
@@ -27,7 +27,11 @@ public class FileRootCAService implements RootCAService {
 		this.certificateFileName = certificateFileName;
 	}
 
-	@Override
+	/**
+	 * Stores a given certificate.
+	 *
+	 * @param certificate the certificate
+	 */
 	public void save(X509Certificate certificate) throws CertificateManagementException {
 		String pem;
 		try {
@@ -46,7 +50,11 @@ public class FileRootCAService implements RootCAService {
 		}
 	}
 
-	@Override
+	/**
+	 * Retrieves a certificate.
+	 *
+	 * @return the certificate
+	 */
 	public X509Certificate load() throws CertificateManagementException {
 		try {
 			byte[] pem = Files.readAllBytes(getCertificatePath());

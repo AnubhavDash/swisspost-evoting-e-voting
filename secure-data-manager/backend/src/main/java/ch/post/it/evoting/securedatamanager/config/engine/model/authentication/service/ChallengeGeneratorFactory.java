@@ -18,7 +18,7 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.C
 public class ChallengeGeneratorFactory {
 
 	@Autowired
-	private ProvidedChallengeSource providedChallengeSource;
+	private SequentialProvidedChallengeSource providedChallengeSource;
 
 	public ChallengeGenerator createStrategy(final ChallengeGeneratorStrategyType challengeGeneratorStrategy) {
 

@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
+package ch.post.it.evoting.securedatamanager.services.domain.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -35,6 +35,7 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox.Bal
 import ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox.BallotBoxHolderInitializer;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox.BallotBoxParametersHolder;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
+import ch.post.it.evoting.securedatamanager.services.domain.service.impl.BallotBoxParametersHolderAdapter;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -45,7 +46,7 @@ class BallotBoxDataGeneratorServiceImplTest {
 
 	@InjectMocks
 	@Spy
-	private BallotBoxDataGeneratorServiceImpl ballotBoxDataGeneratorService;
+	private BallotBoxDataGeneratorService ballotBoxDataGeneratorService;
 
 	@Mock
 	private BallotBoxRepository ballotBoxRepositoryMock;

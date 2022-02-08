@@ -17,7 +17,6 @@ import java.util.List;
 import javax.xml.bind.JAXBException;
 import javax.xml.stream.XMLStreamException;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
@@ -27,8 +26,8 @@ import org.xml.sax.SAXException;
  **/
 class SequentialExecutorTest {
 
-	private final ExecutionListenerImpl listener = new ExecutionListenerImpl();
-	private final SequentialExecutor sequentialExecutor = new SequentialExecutorImpl();
+	private final ExecutionListener listener = new ExecutionListener();
+	private final SequentialExecutor sequentialExecutor = new SequentialExecutor();
 
 	private PluginSequenceResolver commands;
 	private Parameters parameters;

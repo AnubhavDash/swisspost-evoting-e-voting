@@ -110,9 +110,9 @@ public class AdminBoardService {
 	@Autowired
 	private PathResolver pathResolver;
 	@Autowired
-	private RootCAService platformRootCAService;
+	private FileRootCAService platformRootCAService;
 	@Autowired
-	private RootCAService tenantCAService;
+	private FileRootCAService tenantCAService;
 	@Autowired
 	private HashService hashService;
 	@Value("${smartcards.puk:222222}")

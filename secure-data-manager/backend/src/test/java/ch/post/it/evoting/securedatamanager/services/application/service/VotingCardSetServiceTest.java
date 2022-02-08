@@ -64,7 +64,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.service.BallotDataGe
 import ch.post.it.evoting.securedatamanager.services.domain.service.VotingCardSetDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
@@ -113,7 +113,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	private VotingCardSetChoiceCodesService votingCardSetChoiceCodesServiceMock;
 
 	@Autowired
-	private ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository;
+	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
 	@Test
 	void sign() throws IOException, GeneralCryptoLibException, ResourceNotFoundException {

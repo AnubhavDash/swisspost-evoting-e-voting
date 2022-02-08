@@ -23,7 +23,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.Con
 import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.SequentialProvidedChallengeSourceException;
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.ProvidedChallenges;
 
-public class SequentialProvidedChallengeSource implements ProvidedChallengeSource {
+public class SequentialProvidedChallengeSource {
 
 	private static final int PROVIDED_CHALLENGE_FILE_ALIAS_INDEX = 0;
 
@@ -51,7 +51,6 @@ public class SequentialProvidedChallengeSource implements ProvidedChallengeSourc
 		}
 	}
 
-	@Override
 	public ProvidedChallenges next() {
 
 		String alias;

@@ -24,7 +24,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.OrchestratorClient;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
@@ -42,7 +42,7 @@ public class ChoiceCodesComputationService {
 	private VotingCardSetRepository votingCardSetRepository;
 
 	@Autowired
-	private ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository;
+	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
 	@Value("${OR_URL}")
 	private String orchestratorUrl;

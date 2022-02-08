@@ -48,7 +48,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.service.VotingCardSe
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 /**
@@ -88,7 +88,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	private VotingCardSetChoiceCodesService votingCardSetChoiceCodesService;
 
 	@Autowired
-	private ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository;
+	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
 	private static boolean isNodeContributions(Path file) {
 		String name = file.getFileName().toString();

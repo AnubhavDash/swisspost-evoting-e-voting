@@ -18,7 +18,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.model.authenti
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.ExtendedAuthInformation;
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.StartVotingKey;
 import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.AuthenticationKeyCryptoService;
-import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeServiceAPI;
+import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service.ChallengeService;
 
 /**
  * Action responsible of the creation and handling of an authentication key
@@ -27,14 +27,14 @@ import ch.post.it.evoting.securedatamanager.config.engine.model.authentication.s
 @JobScope
 public class ExtendedAuthenticationService {
 
-	private final ChallengeServiceAPI challengeService;
+	private final ChallengeService challengeService;
 
 	private final AuthenticationKeyCryptoService authKeyService;
 
 	private final AuthenticationKeyGenerator authenticationKeyGenerator;
 
 	public ExtendedAuthenticationService(final AuthenticationKeyCryptoService authKeyService,
-			final AuthenticationKeyGenerator authenticationKeyGenerator, final ChallengeServiceAPI challengeService) {
+			final AuthenticationKeyGenerator authenticationKeyGenerator, final ChallengeService challengeService) {
 
 		this.authenticationKeyGenerator = authenticationKeyGenerator;
 		this.authKeyService = authKeyService;

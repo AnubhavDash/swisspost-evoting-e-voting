@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.infrastructure.service.impl;
+package ch.post.it.evoting.securedatamanager.services.infrastructure.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Matchers.anyString;
@@ -15,18 +15,17 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.securedatamanager.services.domain.model.EntityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 /**
- * JUnit for the class {@link ConfigurationEntityStatusServiceImpl}.
+ * JUnit for the class {@link ConfigurationEntityStatusService}.
  */
 @ExtendWith(MockitoExtension.class)
-class ConfigurationEntityStatusServiceImplTest {
+class ConfigurationEntityStatusServiceTest {
 
 	private final String newStatus = "";
 	private final String id = "";
 	@InjectMocks
-	private final ConfigurationEntityStatusService configurationEntityStatusService = new ConfigurationEntityStatusServiceImpl();
+	private final ConfigurationEntityStatusService configurationEntityStatusService = new ConfigurationEntityStatusService();
 	private String updateResult = JsonConstants.EMPTY_OBJECT;
 	@Mock
 	private EntityRepository baseRepository;

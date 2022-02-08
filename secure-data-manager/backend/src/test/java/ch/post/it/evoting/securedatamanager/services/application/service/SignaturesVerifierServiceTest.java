@@ -35,7 +35,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.utils.SignatureVerifi
 import io.jsonwebtoken.SignatureException;
 
 @ExtendWith(MockitoExtension.class)
-class SignaturesVerifierServiceImplTest {
+class SignaturesVerifierServiceTest {
 
 	private static final String ELECTION_EVENT_ID = "id";
 
@@ -56,7 +56,7 @@ class SignaturesVerifierServiceImplTest {
 
 	@Spy
 	@InjectMocks
-	private SignaturesVerifierServiceImpl signaturesVerifierService;
+	private SignaturesVerifierService signaturesVerifierService;
 
 	@Mock
 	private PathResolver pathResolver;

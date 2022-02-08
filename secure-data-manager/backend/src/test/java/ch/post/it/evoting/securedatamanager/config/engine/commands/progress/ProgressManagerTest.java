@@ -21,7 +21,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.commons.progre
 class ProgressManagerTest {
 
 	@InjectMocks
-	ProgressManager sut = new ProgressManagerImpl();
+	ProgressManager sut = new ProgressManager();
 
 	@Test
 	void returnEmptyIfJobNotRegistered() {

@@ -75,7 +75,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.status.Invalid
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 /**
@@ -94,7 +94,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	private final ConfigurationEntityStatusService configurationEntityStatusService;
 	private final VoterCodesService voterCodesService;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository;
+	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 	private final AdminBoardService adminBoardService;
 	private final BallotService ballotService;
 	private final EncryptionParametersLoader encryptionParametersLoader;
@@ -112,7 +112,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	public GenerateVerificationData(final CryptoPrimitives cryptoPrimitives, final IdleStatusService idleStatusService,
 			final BallotBoxRepository ballotBoxRepository, final ConfigurationEntityStatusService configurationEntityStatusService,
 			final VoterCodesService voterCodesService, final CryptolibPayloadSignatureService payloadSignatureService,
-			final ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepository,
+			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository,
 			final AdminBoardService adminBoardService, final BallotService ballotService, final EncryptionParametersLoader encryptionParametersLoader,
 			@Qualifier("cryptoPrimitivesHashService")
 			final HashService hashService) {

@@ -42,7 +42,7 @@ import ch.post.it.evoting.securedatamanager.services.application.exception.Resou
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadRepository;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.ReturnCodeGenerationRequestPayloadFileSystemRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
@@ -69,7 +69,7 @@ class VotingCardSetComputationServiceTest extends VotingCardSetServiceTestBase {
 	private VotingCardSetChoiceCodesService votingCardSetChoiceCodesServiceMock;
 
 	@Mock
-	private ReturnCodeGenerationRequestPayloadRepository returnCodeGenerationRequestPayloadRepositoryMock;
+	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepositoryMock;
 
 	@Mock
 	private PlatformRootCAService platformRootCAService;

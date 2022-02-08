@@ -83,7 +83,7 @@ class ExportImportServiceTest {
 	private HashService hashService;
 
 	@Mock
-	private SignaturesVerifierServiceImpl signaturesVerifierService;
+	private SignaturesVerifierService signaturesVerifierService;
 
 	@Mock
 	private ConsistencyCheckService consistencyCheckService;
