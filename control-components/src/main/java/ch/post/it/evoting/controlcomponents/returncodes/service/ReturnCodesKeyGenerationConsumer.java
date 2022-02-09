@@ -4,14 +4,14 @@
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.security.KeyManagementException;
+import java.util.concurrent.TimeoutException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
-import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.domain.election.model.messaging.SafeStreamDeserializationException;
+import ch.post.it.evoting.domain.election.model.messaging.StreamSerializable;
 import ch.post.it.evoting.domain.returncodes.KeyCreationDTO;
 import ch.post.it.evoting.domain.returncodes.safestream.StreamSerializableObjectReader;
 import ch.post.it.evoting.domain.returncodes.safestream.StreamSerializableObjectReaderImpl;
@@ -29,52 +30,46 @@ import ch.post.it.evoting.domain.returncodes.safestream.StreamSerializableObject
 public class ReturnCodesKeyGenerationConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesKeyGenerationConsumer.class);
+	private static final byte CONTENT_TYPE_STREAM_SERIALIZABLE = 1;
 
 	private final RabbitTemplate rabbitTemplate;
-	private final ReturnCodesKeyRepository returnCodesKeyRepository;
 	private final String keyGenerationOutputQueue;
+	private final ReturnCodesKeyService returnCodesKeyService;
 
-	public ReturnCodesKeyGenerationConsumer(final RabbitTemplate rabbitTemplate, final ReturnCodesKeyRepository returnCodesKeyRepository,
+	public ReturnCodesKeyGenerationConsumer(final RabbitTemplate rabbitTemplate,
 			@Value("${generation.keygen.response.queue}")
-			final String keyGenerationOutputQueue) {
+			final String keyGenerationOutputQueue,
+			final ReturnCodesKeyService returnCodesKeyService) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.keyGenerationOutputQueue = keyGenerationOutputQueue;
-		this.returnCodesKeyRepository = returnCodesKeyRepository;
+		this.returnCodesKeyService = returnCodesKeyService;
 	}
 
 	@RabbitListener(id= ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX+".generation.keygen.request.queue", queues = "${generation.keygen.request.queue}", autoStartup = "false")
-	public void onMessage(final Message message) throws GeneralCryptoLibException, KeyManagementException, SafeStreamDeserializationException {
+	public void onMessage(final Message message) throws SafeStreamDeserializationException, InterruptedException {
 
-		final StreamSerializableObjectReader<KeyCreationDTO> reader = new StreamSerializableObjectReaderImpl<>();
-		final KeyCreationDTO data = reader.read(message.getBody(), 1, message.getBody().length);
+		final byte[] body = message.getBody();
+		final StreamSerializableObjectReader<StreamSerializable> reader = new StreamSerializableObjectReaderImpl<>();
 
-		LOGGER.info("Generating CCR_j Return Codes keys (CCR_j Return Codes Generation key pair and CCR_j Choice Return Codes Encryption key pair).");
+		//Skip Content type as we know it's a StreamSerializable
+		final StreamSerializable streamSerializable = reader.read(body, 1, body.length);
 
-		final KeyCreationDTO toBeReturned = createKeyCreationDTO(data);
+		final KeyCreationDTO requestDTO = (KeyCreationDTO) streamSerializable;
 
 		final StreamSerializableObjectWriter writer = new StreamSerializableObjectWriterImpl();
-		final byte[] serialisedMessage;
 		try {
-			serialisedMessage = writer.write(toBeReturned);
-		} catch (IOException e) {
-			throw new UncheckedIOException(e);
+			final KeyCreationDTO keyCreationDTO = returnCodesKeyService.getOrGenerateKey(requestDTO);
+			LOGGER.info("Generated CCR_j Return Codes keys (CCR_j Return Codes Generation key pair and CCR_j Choice Return Codes Encryption key pair).");
+
+			final byte[] returnPayload = writer.write(keyCreationDTO, 1);
+			returnPayload[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
+
+			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
+			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
+			LOGGER.info("Sent CCR_j Return Codes keys generation result");
+		} catch (GeneralCryptoLibException | KeyManagementException | IOException| TimeoutException e) {
+			LOGGER.error("Failed to send the CCR_j Return Codes keys generation result.", e);
 		}
-
-		final byte[] typedSerialisedMessage = new byte[serialisedMessage.length + 1];
-		System.arraycopy(serialisedMessage, 0, typedSerialisedMessage, 1, serialisedMessage.length);
-		typedSerialisedMessage[0] = 1;
-
-		final Message amqpMessage = new Message(typedSerialisedMessage, new MessageProperties());
-		rabbitTemplate.send(keyGenerationOutputQueue, amqpMessage);
-
 	}
-
-	private KeyCreationDTO createKeyCreationDTO(final KeyCreationDTO data) throws GeneralCryptoLibException, KeyManagementException {
-		final KeyCreationDTO toBeReturned = new KeyCreationDTO(data);
-		returnCodesKeyRepository.addGeneratedKey(toBeReturned);
-
-		return toBeReturned;
-	}
-
 }

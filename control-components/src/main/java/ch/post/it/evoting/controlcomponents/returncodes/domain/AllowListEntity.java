@@ -12,6 +12,8 @@ import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
 
+import javax.persistence.Version;
+
 @Entity
 @Table(name = "CC_ALLOW_LIST")
 @IdClass(AllowListEntityPrimaryKey.class)
@@ -29,6 +31,10 @@ public class AllowListEntity {
 	@Convert(converter = AllowListConverter.class)
 	@Column(name="ALLOW_LIST_JSON")
 	private List<String> allowList;
+
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	public AllowListEntity() {
 

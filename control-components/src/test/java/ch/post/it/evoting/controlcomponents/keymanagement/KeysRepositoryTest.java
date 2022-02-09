@@ -189,7 +189,7 @@ class KeysRepositoryTest {
 			when(electionSigningKeysEntityRepository.findById(new ElectionSigningKeysEntityPrimaryKey(NODE_ID, ELECTION_EVENT_ID)))
 					.thenReturn(Optional.of(new ElectionSigningKeysEntity(NODE_ID, ELECTION_EVENT_ID, keysBytes, passwordBytes)));
 
-			Assertions.assertEquals(electionSigningKeys, keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID));
+			Assertions.assertEquals(electionSigningKeys, keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID).get());
 			Assertions.assertTrue(password.isDestroyed());
 		}
 
@@ -208,15 +208,11 @@ class KeysRepositoryTest {
 		}
 
 		@Test
-		void testLoadElectionSigningKeysNotFound() {
+		void testLoadElectionSigningKeysNotFound() throws KeyManagementException {
 			when(electionSigningKeysEntityRepository.findById(new ElectionSigningKeysEntityPrimaryKey(NODE_ID, ELECTION_EVENT_ID)))
 					.thenReturn(Optional.empty());
 
-			final KeyNotFoundException keyNotFoundException = Assertions.assertThrows(KeyNotFoundException.class,
-					() -> keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID));
-
-			Assertions.assertEquals(String.format("Election signing keys not found for node id %s and election event id %s.", NODE_ID, ELECTION_EVENT_ID),
-					keyNotFoundException.getMessage());
+			Assertions.assertFalse(keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID).isPresent());
 		}
 
 		@Test
@@ -321,7 +317,7 @@ class KeysRepositoryTest {
 					new CcmjElectionKeysEntity(NODE_ID, ELECTION_EVENT_ID, ccmjElectionSecretKey, ccmjElectionPublicKey,
 							ccmjElectionPublicKeySignature)));
 
-			final CcmjElectionKeys ccmjElectionKeys = keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID);
+			final CcmjElectionKeys ccmjElectionKeys = keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID).get();
 
 			Assertions.assertEquals(ELGAMAL_PRIVATE_KEY, ccmjElectionKeys.getCcmjElectionSecretKey());
 			Assertions.assertEquals(ELGAMAL_PUBLIC_KEY, ccmjElectionKeys.getCcmjElectionPublicKey());
@@ -347,14 +343,11 @@ class KeysRepositoryTest {
 		}
 
 		@Test
-		void testLoadCcmjElectionKeysNotFound() {
+		void testLoadCcmjElectionKeysNotFound() throws KeyManagementException {
 			when(ccmjElectionKeysEntityRepository.findById(new CcmjElectionKeysEntityPrimaryKey(NODE_ID, ELECTION_EVENT_ID)))
 					.thenReturn(Optional.empty());
 
-			final KeyNotFoundException keyNotFoundException = Assertions.assertThrows(KeyNotFoundException.class,
-					() -> keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID));
-			Assertions.assertEquals(String.format("CCM_j Election keys not found for node id %s and election event id %s.", NODE_ID, ELECTION_EVENT_ID),
-					keyNotFoundException.getMessage());
+			Assertions.assertFalse(keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID).isPresent());
 		}
 
 		@Test
@@ -422,7 +415,7 @@ class KeysRepositoryTest {
 							ccrjReturnCodesGenerationPublicKey, ccrjReturnCodesGenerationPublicKeySignature, ccrjChoiceReturnCodesEncryptionSecretKey,
 							ccrjChoiceReturnCodesEncryptionPublicKey, ccrjChoiceReturnCodesEncryptionPublicKeySignature)));
 
-			final CcrjReturnCodesKeys ccrjReturnCodesKeys = keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID);
+			final CcrjReturnCodesKeys ccrjReturnCodesKeys = keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID).get();
 
 			Assertions.assertEquals(ELGAMAL_PRIVATE_KEY, ccrjReturnCodesKeys.getCcrjReturnCodesGenerationSecretKey());
 			Assertions.assertEquals(ELGAMAL_PUBLIC_KEY, ccrjReturnCodesKeys.getCcrjReturnCodesGenerationPublicKey());
@@ -450,17 +443,12 @@ class KeysRepositoryTest {
 		}
 
 		@Test
-		void testLoadCcrjReturnCodesKeysNotFound() {
+		void testLoadCcrjReturnCodesKeysNotFound() throws KeyManagementException {
 			when(ccrjReturnCodesKeysEntityRepository
 					.findById(new CcrjReturnCodesKeysEntityPrimaryKey(NODE_ID, ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID)))
 					.thenReturn(Optional.empty());
 
-			final KeyNotFoundException keyNotFoundException = Assertions.assertThrows(KeyNotFoundException.class,
-					() -> keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID));
-
-			Assertions.assertEquals(
-					String.format("CCR_j Return Codes keys not found for node id %s, election event id %s and verification card set id %s.", NODE_ID,
-							ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID), keyNotFoundException.getMessage());
+			Assertions.assertFalse(keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID).isPresent());
 		}
 
 		@Test

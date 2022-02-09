@@ -6,9 +6,12 @@ package ch.post.it.evoting.controlcomponents.returncodes.domain;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static org.msgpack.core.Preconditions.checkNotNull;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
+import javax.persistence.Version;
 
 @Entity
 @Table(name = "CC_VERIFICATION_CARD_PUBLIC_KEY")
@@ -19,6 +22,10 @@ class VerificationCardPublicKeyExtendedRaw {
 	private String verificationCardId;
 	private String verificationCardSetId;
 	private byte[] verificationCardPublicKey;
+
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	public VerificationCardPublicKeyExtendedRaw() {
 		// Needed by the repository.

@@ -19,8 +19,7 @@ import java.security.PublicKey;
 import java.security.UnrecoverableEntryException;
 import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
-import java.time.ZonedDateTime;
-import java.util.Date;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 
 import javax.annotation.PostConstruct;
@@ -35,7 +34,6 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidKeyStoreException;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidNodeCAException;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.InvalidPasswordException;
-import ch.post.it.evoting.controlcomponents.keymanagement.exception.KeyNotFoundException;
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.stores.StoresServiceAPI;
@@ -125,19 +123,22 @@ public class KeysManager {
 		return entry;
 	}
 
-	public void createCcrjReturnCodesKeys(final CcrjReturnCodesKeysSpec ccrjReturnCodesKeysSpec) throws KeyManagementException {
+	public CcrjReturnCodesKeys createCcrjReturnCodesKeys(final CcrjReturnCodesKeysSpec ccrjReturnCodesKeysSpec) throws KeyManagementException {
 
 		checkNotNull(ccrjReturnCodesKeysSpec);
 
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
+		final Optional<ElectionSigningKeys> electionSigningKeys = keysRepository.loadElectionSigningKeys(ccrjReturnCodesKeysSpec.getElectionEventId());
+		if (!electionSigningKeys.isPresent()){
+			throw new KeyManagementException("Cannot create a CCRj Return Code key as there are no election signing keys present");
+		}
 		final String electionEventId = ccrjReturnCodesKeysSpec.getElectionEventId();
 		final String verificationCardSetId = ccrjReturnCodesKeysSpec.getVerificationCardSetId();
-		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(electionEventId);
 
 		final CcrjReturnCodesKeys ccrjReturnCodesKeys;
 		try {
-			ccrjReturnCodesKeys = generator.generateCcrjReturnCodesKeys(ccrjReturnCodesKeysSpec, electionSigningKeys);
+			ccrjReturnCodesKeys = generator.generateCcrjReturnCodesKeys(ccrjReturnCodesKeysSpec, electionSigningKeys.get());
 		} catch (KeyManagementException e) {
 			final String errorGenerationKeyPairs = String.format(
 					"Error generating the CCR_j Choice Return Codes Encryption key pair and CCR_j Return Codes Generation key pair. [electionEventId=%s, verificationCardSetId=%s, controlComponentId=%s]",
@@ -175,60 +176,26 @@ public class KeysManager {
 			LOGGER.error(errorStoringKeyPairsMessage);
 			throw e;
 		}
+
+		return ccrjReturnCodesKeys;
 	}
 
-	public void createElectionSigningKeys(final String electionEventId, final Date validFrom, final Date validTo) throws KeyManagementException {
-		checkNotNull(electionEventId);
-		checkNotNull(validFrom);
-		checkNotNull(validTo);
+	public CcmjElectionKeys createCcmElectionKey(final CcmjElectionKeysSpec ccmjElectionKeysSpec) throws KeyManagementException {
 
-		checkNodeKeysActivated();
-
-		final ElectionSigningKeys electionSigningkeys;
-		try {
-			electionSigningkeys = generator.generateElectionSigningKeys(electionEventId, validFrom, validTo, nodeKeys.get());
-		} catch (KeyManagementException e) {
-			final String errorGeneratingSigningCertificate = String.format(
-					"Error generating the Control Component Signing Certificate. [electionEventId=%s, controlComponentId=%s]", electionEventId,
-					controlComponentId);
-
-			LOGGER.error(errorGeneratingSigningCertificate);
-			throw e;
-		}
-
-		final String signingCertificateGenerated = String.format(
-				"Control Component Signing Certificate successfully generated. [electionEventId=%s, controlComponentId=%s]", electionEventId,
-				controlComponentId);
-		LOGGER.info(signingCertificateGenerated);
-
-		keysRepository.saveElectionSigningKeys(electionEventId, electionSigningkeys);
-
-		final String keyPairsGeneratedStored = String.format(
-				"Key pair successfully generated and stored. [electionEventId=%s, controlComponentId=%s]", electionEventId, controlComponentId);
-		LOGGER.info(keyPairsGeneratedStored);
-	}
-
-	public void createElectionSigningKeys(final String electionEventId, final ZonedDateTime validFrom, final ZonedDateTime validTo)
-			throws KeyManagementException {
-
-		checkNotNull(validFrom);
-		checkNotNull(validTo);
-
-		createElectionSigningKeys(electionEventId, Date.from(validFrom.toInstant()), Date.from(validTo.toInstant()));
-	}
-
-	public void createCcmElectionKey(final CcmjElectionKeysSpec ccmjElectionKeysSpec) throws KeyManagementException {
 		checkNotNull(ccmjElectionKeysSpec);
 
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
+		final Optional<ElectionSigningKeys> electionSigningKeys = keysRepository.loadElectionSigningKeys(ccmjElectionKeysSpec.getElectionEventId());
+		if (!electionSigningKeys.isPresent()){
+			throw new KeyManagementException("Cannot create a CCM election key as there are no election signing keys present");
+		}
 		final String electionEventId = ccmjElectionKeysSpec.getElectionEventId();
 		final String electoralAuthorityId = ccmjElectionKeysSpec.getElectoralAuthorityId();
-		final ElectionSigningKeys electionSigningKeys = keysRepository.loadElectionSigningKeys(electionEventId);
 
 		final CcmjElectionKeys ccmjElectionKeys;
 		try {
-			ccmjElectionKeys = generator.generateCcmjElectionKeys(ccmjElectionKeysSpec, electionSigningKeys);
+			ccmjElectionKeys = generator.generateCcmjElectionKeys(ccmjElectionKeysSpec, electionSigningKeys.get());
 		} catch (KeyManagementException e) {
 			final String errorKeyPairGenerationMessage = String.format(
 					"Error generating the CCM_j election key pair. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
@@ -256,110 +223,90 @@ public class KeysManager {
 				"CCM_j election key pair successfully stored. [electionEventId=%s, electoralAuthorityId=%s, controlComponentId=%s]",
 				electionEventId, electoralAuthorityId, controlComponentId);
 		LOGGER.info(keyPairStoredMessage);
+
+		return ccmjElectionKeys;
 	}
 
 	public ElGamalPrivateKey getCcrjChoiceReturnCodesEncryptionSecretKey(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjChoiceReturnCodesEncryptionSecretKey();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CCRj ChoiceReturnCodesEncryptionSecretKey as CCRj return codes keys are not present."))
+				.getCcrjChoiceReturnCodesEncryptionSecretKey();
 	}
 
 	public ElGamalPublicKey getCcrjChoiceReturnCodesEncryptionPublicKey(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjChoiceReturnCodesEncryptionPublicKey();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CcrjChoiceReturnCodesEncryptionPublicKey as CCRj return codes keys are not present."))
+				.getCcrjChoiceReturnCodesEncryptionPublicKey();
 	}
 
 	public byte[] getCcrjChoiceReturnCodesEncryptionPublicKeySignature(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjChoiceReturnCodesEncryptionPublicKeySignature();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CcrjChoiceReturnCodesEncryptionPublicKeySignature as CCRj return codes keys are not present."))
+				.getCcrjChoiceReturnCodesEncryptionPublicKeySignature();
 	}
 
 	public ElGamalEncryptionParameters getEncryptionParameters(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getEncryptionParameters();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get EncryptionParameters as CCRj return codes keys are not present."))
+				.getEncryptionParameters();
 	}
 
 	public ElGamalPrivateKey getCcrjReturnCodesGenerationSecretKey(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjReturnCodesGenerationSecretKey();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CcrjReturnCodesGenerationSecretKey as CCRj return codes keys are not present."))
+				.getCcrjReturnCodesGenerationSecretKey();
 	}
 
 	public ElGamalPublicKey getCcrjReturnCodesGenerationPublicKey(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjReturnCodesGenerationPublicKey();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CcrjReturnCodesGenerationPublicKey as CCRj return codes keys are not present."))
+				.getCcrjReturnCodesGenerationPublicKey();
 	}
 
 	public byte[] getCcrjReturnCodesGenerationPublicKeySignature(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
-		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId).getCcrjReturnCodesGenerationPublicKeySignature();
-	}
-
-	public X509Certificate getElectionSigningCertificate(final String electionEventId) throws KeyManagementException {
-		return getElectionSigningKeys(electionEventId).certificate();
-	}
-
-	public X509Certificate[] getElectionSigningCertificateChain(final String electionEventId) throws KeyManagementException {
-		return getElectionSigningKeys(electionEventId).certificateChain();
-	}
-
-	public PrivateKey getElectionSigningPrivateKey(final String electionEventId) throws KeyManagementException {
-		return getElectionSigningKeys(electionEventId).privateKey();
-	}
-
-	public PublicKey getElectionSigningPublicKey(final String electionEventId) throws KeyManagementException {
-		return getElectionSigningKeys(electionEventId).publicKey();
+		return getCcrjReturnCodesKeys(electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CcrjReturnCodesGenerationPublicKeySignature as CCRj return codes keys are not present."))
+				.getCcrjReturnCodesGenerationPublicKeySignature();
 	}
 
 	public ElGamalPrivateKey getCcmjElectionSecretKey(final String electionEventId) throws KeyManagementException {
-		return getCcmjElectionKeys(electionEventId).getCcmjElectionSecretKey();
+		return getCcmjElectionKeys(electionEventId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CCMj election secret key as election signing keys are not present."))
+				.getCcmjElectionSecretKey();
 	}
 
 	public ElGamalPublicKey getCcmjElectionPublicKey(final String electionEventId) throws KeyManagementException {
-		return getCcmjElectionKeys(electionEventId).getCcmjElectionPublicKey();
+		return getCcmjElectionKeys(electionEventId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CCMj election public key as election signing keys are not present."))
+				.getCcmjElectionPublicKey();
 	}
 
 	public byte[] getCcmjElectionPublicKeySignature(final String electionEventId) throws KeyManagementException {
-		return getCcmjElectionKeys(electionEventId).getCcmjElectionPublicKeySignature();
+		return getCcmjElectionKeys(electionEventId)
+				.orElseThrow(() -> new KeyManagementException("Can not get CCMj election public key signature as election signing keys are not present."))
+				.getCcmjElectionPublicKeySignature();
 	}
 
 	public X509Certificate getPlatformCACertificate() {
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
 		// The existence of a non-empty certificate chain is mandatory, as the object cannot be built otherwise.
 		return nodeKeys.get().caCertificateChain()[nodeKeys.get().caCertificateChain().length - 1];
 	}
 
-	public boolean hasCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId) {
-		return keysRepository.hasCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
-	}
-
-	public boolean hasNodeKeysActivated() {
+	public boolean hasNodeKeys() {
 		return nodeKeys != null;
 	}
 
-	public boolean hasValidElectionSigningKeys(final String electionEventId, final Date validFrom, final Date validTo) throws KeyManagementException {
-		checkNotNull(validFrom);
-		checkNotNull(validTo);
-
-		final X509Certificate certificate;
-		try {
-			certificate = getElectionSigningCertificate(electionEventId);
-		} catch (KeyNotFoundException e) {
-			return false;
-		}
-
-		return !certificate.getNotBefore().after(validFrom) && !certificate.getNotAfter().before(validTo);
-	}
-
-	public boolean hasValidElectionSigningKeys(final String electionEventId, final ZonedDateTime validFrom, final ZonedDateTime validTo)
-			throws KeyManagementException {
-		checkNotNull(validFrom);
-		checkNotNull(validTo);
-
-		return hasValidElectionSigningKeys(electionEventId, Date.from(validFrom.toInstant()), Date.from(validTo.toInstant()));
-	}
-
 	public X509Certificate nodeCACertificate() {
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
 		return nodeKeys.get().caCertificate();
 	}
@@ -369,7 +316,7 @@ public class KeysManager {
 	}
 
 	public PrivateKey nodeLogSigningPrivateKey() {
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
 		return nodeKeys.get().logSigningPrivateKey();
 	}
@@ -407,52 +354,44 @@ public class KeysManager {
 		}
 	}
 
-	private void checkNodeKeysActivated() {
-		if (!hasNodeKeysActivated()) {
+	void throwIfNodeKeysAbsent() {
+		if (!hasNodeKeys()) {
 			throw new IllegalStateException("Node keys are not activated.");
 		}
 	}
 
-	private CcrjReturnCodesKeys getCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId)
+	public Optional<CcrjReturnCodesKeys> getCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
 		checkNotNull(electionEventId);
 		checkNotNull(verificationCardSetId);
 
-		checkNodeKeysActivated();
+		throwIfNodeKeysAbsent();
 
-		CcrjReturnCodesKeys ccrjReturnCodesKeys = cache.getCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
-		if (ccrjReturnCodesKeys == null) {
-			ccrjReturnCodesKeys = keysRepository.loadCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
-			cache.putCcrjReturnCodesKeys(electionEventId, verificationCardSetId, ccrjReturnCodesKeys);
+		CcrjReturnCodesKeys cacheCCRjReturnCodesKeys = cache.getCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
+		if (cacheCCRjReturnCodesKeys == null) {
+			final Optional<CcrjReturnCodesKeys> ccrjReturnCodesKeys = keysRepository.loadCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
+			ccrjReturnCodesKeys.ifPresent(keys -> cache.putCcrjReturnCodesKeys(electionEventId, verificationCardSetId, keys));
+			return ccrjReturnCodesKeys;
+		} else {
+			return Optional.of(cacheCCRjReturnCodesKeys);
 		}
-
-		return ccrjReturnCodesKeys;
 	}
 
-	private ElectionSigningKeys getElectionSigningKeys(final String electionEventId) throws KeyManagementException {
+	public Optional<CcmjElectionKeys> getCcmjElectionKeys(final String electionEventId) throws KeyManagementException {
 		checkNotNull(electionEventId);
+		throwIfNodeKeysAbsent();
 
-		checkNodeKeysActivated();
-
-		ElectionSigningKeys electionSigningKeys = cache.getElectionSigningKeys(electionEventId);
-		if (electionSigningKeys == null) {
-			electionSigningKeys = keysRepository.loadElectionSigningKeys(electionEventId);
-			cache.putElectionSigningKeys(electionEventId, electionSigningKeys);
+		CcmjElectionKeys cachedCcmjElectionKeys = cache.getCcmjElectionKeys(electionEventId);
+		if (cachedCcmjElectionKeys == null) {
+			final Optional<CcmjElectionKeys> ccmjElectionKeys = keysRepository.loadCcmjElectionKeys(electionEventId);
+			ccmjElectionKeys.ifPresent(electionKeys -> cache.putCcmjElectionKeys(electionEventId, electionKeys));
+			return ccmjElectionKeys;
+		} else {
+			return Optional.of(cachedCcmjElectionKeys);
 		}
-
-		return electionSigningKeys;
 	}
 
-	private CcmjElectionKeys getCcmjElectionKeys(final String electionEventId) throws KeyManagementException {
-		checkNotNull(electionEventId);
-		checkNodeKeysActivated();
-
-		CcmjElectionKeys ccmjElectionKeys = cache.getCcmjElectionKeys(electionEventId);
-		if (ccmjElectionKeys == null) {
-			ccmjElectionKeys = keysRepository.loadCcmjElectionKeys(electionEventId);
-			cache.putCcmjElectionKeys(electionEventId, ccmjElectionKeys);
-		}
-		return ccmjElectionKeys;
+	public NodeKeys getNodeKeys() {
+		return nodeKeys.get();
 	}
-
 }

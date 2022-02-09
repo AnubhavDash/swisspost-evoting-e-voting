@@ -34,9 +34,10 @@ import org.springframework.context.annotation.Primary;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
-import ch.post.it.evoting.controlcomponents.mixing.KeyManagerMock;
+import ch.post.it.evoting.controlcomponents.keymanagement.KeyServicesMock;
 import ch.post.it.evoting.controlcomponents.payloadsignature.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
@@ -78,12 +79,24 @@ class MixDecryptMessageConsumerTest {
 	@MockBean
 	private RabbitTemplate rabbitTemplate;
 
+	@Autowired
+	private ElectionSigningKeysService electionSigningKeysService;
+
 	@TestConfiguration
 	public static class TestConfig {
+
+		private static final KeyServicesMock KEY_SERVICES_MOCK =  new KeyServicesMock();
+
 		@Bean
 		@Primary
 		public KeysManager getMockKeyManager() throws GeneralCryptoLibException, KeyManagementException {
-			return (new KeyManagerMock()).keyManager();
+			return KEY_SERVICES_MOCK.keyManager();
+		}
+
+		@Bean
+		@Primary
+		public ElectionSigningKeysService getMockElectionSigningKeysService() throws GeneralCryptoLibException, KeyManagementException {
+			return KEY_SERVICES_MOCK.electionSigningKeysService();
 		}
 	}
 
@@ -97,7 +110,7 @@ class MixDecryptMessageConsumerTest {
 		X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
-				.sign(payloadHash, keysManager.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
+				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
 		payload.setSignature(signature);
 	}
 
@@ -156,7 +169,7 @@ class MixDecryptMessageConsumerTest {
 		X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
-				.sign(payloadHash, keysManager.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
+				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
 		otherPayload.setSignature(signature);
 
 		final MixnetState mixnetState = new MixnetState(1, otherPayload, 5, null);

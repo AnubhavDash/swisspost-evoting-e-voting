@@ -3,9 +3,11 @@
  */
 package ch.post.it.evoting.controlcomponents.keymanagement.persistence;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Version;
 
 @Entity
 @Table(name = "CC_NODE_KEYS")
@@ -13,6 +15,10 @@ public class NodeKeysEntity {
 
 	@Id
 	private String nodeId;
+
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	private byte[] keys;
 

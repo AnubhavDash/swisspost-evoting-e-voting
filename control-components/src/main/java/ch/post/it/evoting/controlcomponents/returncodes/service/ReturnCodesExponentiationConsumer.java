@@ -32,7 +32,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.payloadsignature.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationExtendedRepository;
@@ -73,7 +73,6 @@ public class ReturnCodesExponentiationConsumer {
 
 	private final RabbitTemplate rabbitTemplate;
 	private final ReturnCodesKeyRepository returnCodesKeyRepository;
-	private final KeysManager keysManager;
 	private final HashService hashService;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 
@@ -87,10 +86,11 @@ public class ReturnCodesExponentiationConsumer {
 	private final String computationOutputQueue;
 
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
+	private final ElectionSigningKeysService electionSigningKeysService;
 
 	public ReturnCodesExponentiationConsumer(final RabbitTemplate rabbitTemplate,
 			final ReturnCodesKeyRepository returnCodesKeyRepository,
-			final KeysManager keysManager, final HashService hashService,
+			final HashService hashService,
 			CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
 			final CreateLCCShareService createLCCShareService,
 			final CreateLVCCShareService createLVCCShareService, final ObjectMapper mapper,
@@ -101,11 +101,11 @@ public class ReturnCodesExponentiationConsumer {
 			@Value("${nodeID}")
 			final int nodeId,
 			@Value("${verification.computation.response.queue}")
-			final String computationOutputQueue) {
+			final String computationOutputQueue,
+			final ElectionSigningKeysService electionSigningKeysService) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.returnCodesKeyRepository = returnCodesKeyRepository;
-		this.keysManager = keysManager;
 		this.hashService = hashService;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.createLCCShareService = createLCCShareService;
@@ -116,6 +116,7 @@ public class ReturnCodesExponentiationConsumer {
 		this.nodeId = nodeId;
 		this.computationOutputQueue = computationOutputQueue;
 		this.returnCodesMessageFactory = returnCodesMessageFactory;
+		this.electionSigningKeysService = electionSigningKeysService;
 	}
 
 	@RabbitListener(id= ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX+".verification.computation.request.queue", queues = "${verification.computation.request.queue}", autoStartup = "false")
@@ -211,8 +212,8 @@ public class ReturnCodesExponentiationConsumer {
 		final byte[] responsePayloadHash = hashService.recursiveHash(longReturnCodesSharePayload);
 		final CryptoPrimitivesPayloadSignature payloadSignature;
 		try {
-			payloadSignature = payloadSignatureService.sign(responsePayloadHash, keysManager.getElectionSigningPrivateKey(electionEventId),
-					keysManager.getElectionSigningCertificateChain(electionEventId));
+			payloadSignature = payloadSignatureService.sign(responsePayloadHash, electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
+					electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
 		} catch (KeyManagementException | PayloadSignatureException e) {
 			LOGGER.error(String.format("Failed to sign payload for electionEventId %s, verificationCardSetId %s and verificationCardId %s.",
 					electionEventId, verificationCardSetId, verificationCardId), e);

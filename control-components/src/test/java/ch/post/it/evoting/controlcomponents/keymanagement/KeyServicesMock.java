@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2021 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.mixing;
+package ch.post.it.evoting.controlcomponents.keymanagement;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -16,6 +16,7 @@ import java.util.Date;
 
 import org.springframework.context.annotation.Configuration;
 
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
@@ -28,10 +29,10 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 
 /**
- * Configuration which publish mock implementation of {@link KeysManager}.
+ * Configuration which publish mock implementation of {@link KeysManager} and {@link ElectionSigningKeysService}.
  */
 @Configuration
-public class KeyManagerMock {
+public class KeyServicesMock {
 
 	private final KeyPair KEY_PAIR = new AsymmetricService().getKeyPairForSigning();
 
@@ -42,12 +43,15 @@ public class KeyManagerMock {
 		final KeysManager manager = mock(KeysManager.class);
 		when(manager.getCcmjElectionSecretKey(any())).thenReturn(ElGamalPrivateKey.fromJson(privateKey));
 		when(manager.getCcmjElectionPublicKey(any())).thenReturn(ElGamalPublicKey.fromJson(publicKey));
-		when(manager.hasValidElectionSigningKeys(any(), any(Date.class), any(Date.class))).thenReturn(Boolean.TRUE);
 		when(manager.getCcmjElectionPublicKeySignature(any())).thenReturn("Signature".getBytes(StandardCharsets.UTF_8));
 		when(manager.getPlatformCACertificate()).thenReturn(createTestCertificate().getCertificate());
-		when(manager.getElectionSigningPublicKey(any())).thenReturn(KEY_PAIR.getPublic());
-		when(manager.getElectionSigningPrivateKey(any())).thenReturn(KEY_PAIR.getPrivate());
 		return manager;
+	}
+
+	public ElectionSigningKeysService electionSigningKeysService() throws KeyManagementException {
+		ElectionSigningKeysService electionSigningKeysService = mock(ElectionSigningKeysService.class);
+		when(electionSigningKeysService.getElectionSigningPrivateKey(any())).thenReturn(KEY_PAIR.getPrivate());
+		return electionSigningKeysService;
 	}
 
 	private CryptoAPIX509Certificate createTestCertificate() throws GeneralCryptoLibException {

@@ -10,7 +10,7 @@ import java.security.cert.X509Certificate;
 /**
  * Election signing keys container.
  */
-class ElectionSigningKeys {
+public class ElectionSigningKeys {
 	private final PrivateKey privateKey;
 
 	private final X509Certificate[] certificateChain;

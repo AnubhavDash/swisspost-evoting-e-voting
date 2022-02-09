@@ -9,7 +9,7 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 /**
  * Container for the CCM_j election keys
  */
-class CcmjElectionKeys {
+public class CcmjElectionKeys {
 
 	private final ElGamalPrivateKey ccmjElectionSecretKey;
 	private final ElGamalPublicKey ccmjElectionPublicKey;

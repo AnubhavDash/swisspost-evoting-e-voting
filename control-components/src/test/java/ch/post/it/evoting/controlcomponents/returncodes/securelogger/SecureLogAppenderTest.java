@@ -66,7 +66,7 @@ class SecureLogAppenderTest {
 
 		Mockito.when(mockKeysManager.nodeLogSigningPrivateKey()).thenReturn(signingPrivateKey);
 		Mockito.when(mockKeysManager.nodeLogEncryptionPublicKey()).thenReturn(encryptionPublicKey);
-		Mockito.when(mockKeysManager.hasNodeKeysActivated()).thenReturn(true);
+		Mockito.when(mockKeysManager.hasNodeKeys()).thenReturn(true);
 
 		final SecureLogAppender secureLogAppender = SecureLogAppender.getAppender();
 		secureLogAppender.setKeysManager(mockKeysManager);

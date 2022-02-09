@@ -110,7 +110,7 @@ public class SecureLogAppender extends AbstractAppender {
 			getHandler().error("delegate stopped before main");
 		}
 
-		if (keysManager != null && keysManager.hasNodeKeysActivated()) {
+		if (keysManager != null && keysManager.hasNodeKeys()) {
 			try {
 				delegate.append(createCheckpointLogEvent(CHECKPOINT_REASON_LAST_LINE));
 			} catch (GeneralSecurityException e) {

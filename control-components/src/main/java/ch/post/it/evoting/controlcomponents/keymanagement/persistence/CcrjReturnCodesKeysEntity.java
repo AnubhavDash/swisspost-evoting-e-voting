@@ -3,10 +3,13 @@
  */
 package ch.post.it.evoting.controlcomponents.keymanagement.persistence;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
+
+import javax.persistence.Version;
 
 @Entity
 @Table(name = "CCR_RETURN_CODES_KEYS")
@@ -21,6 +24,10 @@ public class CcrjReturnCodesKeysEntity {
 
 	@Id
 	private String verificationCardSetId;
+
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	private byte[] ccrjReturnCodesGenerationSecretKey;
 

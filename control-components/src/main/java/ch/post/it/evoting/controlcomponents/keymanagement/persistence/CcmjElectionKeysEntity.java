@@ -3,10 +3,13 @@
  */
 package ch.post.it.evoting.controlcomponents.keymanagement.persistence;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
+
+import javax.persistence.Version;
 
 @Entity
 @Table(name = "CCM_ELECTION_KEY")
@@ -19,6 +22,9 @@ public class CcmjElectionKeysEntity {
 	@Id
 	private String electionEventId;
 
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	private byte[] ccmjElectionSecretKey;
 

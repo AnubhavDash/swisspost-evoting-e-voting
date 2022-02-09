@@ -20,8 +20,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.mixing.KeyManagerMock;
+import ch.post.it.evoting.controlcomponents.keymanagement.KeyServicesMock;
 import ch.post.it.evoting.controlcomponents.payloadsignature.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
@@ -34,6 +35,7 @@ class CryptolibPayloadSignatureServiceTest {
 	private static final AsymmetricService ASYMMETRIC_SERVICE = new AsymmetricService();
 	private static KeysManager keysManager;
 	private static CryptolibPayloadSignatureService signatureService;
+	private static ElectionSigningKeysService electionSigningKeysService;
 
 	private byte[] payloadHash;
 	private PrivateKey signingKey;
@@ -42,7 +44,9 @@ class CryptolibPayloadSignatureServiceTest {
 
 	@BeforeAll
 	static void setupAll() throws GeneralCryptoLibException, KeyManagementException {
-		keysManager = new KeyManagerMock().keyManager();
+		final KeyServicesMock keyServicesMock = new KeyServicesMock();
+		keysManager = keyServicesMock.keyManager();
+		electionSigningKeysService = keyServicesMock.electionSigningKeysService();
 		signatureService = new CryptolibPayloadSignatureService(ASYMMETRIC_SERVICE);
 	}
 
@@ -50,7 +54,7 @@ class CryptolibPayloadSignatureServiceTest {
 	void setup() throws PayloadSignatureException, KeyManagementException {
 		payloadHash = new byte[100];
 		SECURE_RANDOM.nextBytes(payloadHash);
-		signingKey = keysManager.getElectionSigningPrivateKey("0b88257ec32142bb8ee0ed1bb70f362e");
+		signingKey = electionSigningKeysService.getElectionSigningPrivateKey("0b88257ec32142bb8ee0ed1bb70f362e");
 		certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		signature = signatureService.sign(payloadHash, signingKey, certificateChain);
@@ -98,7 +102,7 @@ class CryptolibPayloadSignatureServiceTest {
 	@Test
 	@DisplayName("Verify with different certificate returns false")
 	void verifyWithInvalidCertificate() throws GeneralCryptoLibException, KeyManagementException {
-		certificateChain[0] = new KeyManagerMock().keyManager().getPlatformCACertificate();
+		certificateChain[0] = new KeyServicesMock().keyManager().getPlatformCACertificate();
 		final Boolean valid = assertDoesNotThrow(() -> signatureService.verify(signature, certificateChain[0], payloadHash));
 		assertFalse(valid);
 	}

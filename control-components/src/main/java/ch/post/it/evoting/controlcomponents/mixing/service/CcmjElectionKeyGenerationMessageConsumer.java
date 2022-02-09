@@ -52,25 +52,23 @@ public class CcmjElectionKeyGenerationMessageConsumer {
 		final byte[] body = message.getBody();
 		final StreamSerializableObjectReader<StreamSerializable> reader = new StreamSerializableObjectReaderImpl<>();
 
-		//Skip Content type as we know its a StreamSerializable
+		//Skip Content type as we know it's a StreamSerializable
 		final StreamSerializable streamSerializable = reader.read(body, 1, body.length);
 
 		final KeyCreationDTO requestDTO = (KeyCreationDTO) streamSerializable;
 
-		LOGGER.info("Generating CCM_j election key.");
-
 		final StreamSerializableObjectWriter writer = new StreamSerializableObjectWriterImpl();
 		try {
 			final KeyCreationDTO keyCreationDTO = ccmjKeyService.getOrGenerateKey(requestDTO);
-			final byte[] serializedToBeReturned = writer.write(keyCreationDTO, 1);
-			serializedToBeReturned[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
+			LOGGER.info("Generated CCM_j election key.");
+
+			final byte[] returnPayload = writer.write(keyCreationDTO, 1);
+			returnPayload[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
 
 			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
-			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, serializedToBeReturned, correlationData);
+			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
 		} catch (GeneralCryptoLibException | KeyManagementException | IOException| TimeoutException e) {
 			LOGGER.error("Failed to send the CCM_j election key generation result.", e);
-		} catch (InterruptedException e) {
-			throw e;
 		}
 	}
 }

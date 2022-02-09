@@ -65,16 +65,14 @@ public class KeysRepository {
 		this.ccrjReturnCodesKeysEntityRepository = ccrjReturnCodesKeysEntityRepository;
 	}
 
-	public CcrjReturnCodesKeys loadCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId)
+	public Optional<CcrjReturnCodesKeys> loadCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException {
 
 		final Optional<CcrjReturnCodesKeysEntity> optionalCcrjReturnCodesKeysEntity = ccrjReturnCodesKeysEntityRepository
 				.findById(new CcrjReturnCodesKeysEntityPrimaryKey(nodeId, electionEventId, verificationCardSetId));
 
 		if (!optionalCcrjReturnCodesKeysEntity.isPresent()) {
-			throw new KeyNotFoundException(
-					String.format("CCR_j Return Codes keys not found for node id %s, election event id %s and verification card set id %s.", nodeId,
-							electionEventId, verificationCardSetId));
+			return Optional.empty();
 		}
 
 		final CcrjReturnCodesKeysEntity ccrjReturnCodesKeysEntity = optionalCcrjReturnCodesKeysEntity.get();
@@ -92,28 +90,34 @@ public class KeysRepository {
 		final byte[] ccrjChoiceReturnCodesEncryptionPublicKeySignature = ccrjReturnCodesKeysEntity
 				.getCcrjChoiceReturnCodesEncryptionPublicKeySignature();
 
-		return new ch.post.it.evoting.controlcomponents.keymanagement.CcrjReturnCodesKeys.Builder()
+		return Optional.of(new CcrjReturnCodesKeys.Builder()
 				.setCcrjReturnCodesGenerationKeys(ccrjReturnCodesGenerationSecretKey, ccrjReturnCodesGenerationPublicKey,
 						ccrjReturnCodesGenerationPublicKeySignature)
 				.setCcrjChoiceReturnCodesEncryptionKeys(ccrjChoiceReturnCodesEncryptionSecretKey, ccrjChoiceReturnCodesEncryptionPublicKey,
-						ccrjChoiceReturnCodesEncryptionPublicKeySignature).build();
+						ccrjChoiceReturnCodesEncryptionPublicKeySignature).build());
 	}
 
-	public ElectionSigningKeys loadElectionSigningKeys(final String electionEventId) throws KeyManagementException {
+	/**
+	 * Loads the election signing keys from the db.
+	 * @param electionEventId the election id for which to retrieve the election signing keys.
+	 * @return the election signing keys
+	 * @throws KeyManagementException if the keys can't be decrypted.
+	 */
+	public Optional<ElectionSigningKeys> loadElectionSigningKeys(final String electionEventId) throws KeyManagementException {
 
 		final Optional<ElectionSigningKeysEntity> optionalElectionSigningKeysEntity = electionSigningKeysEntityRepository
 				.findById(new ElectionSigningKeysEntityPrimaryKey(nodeId, electionEventId));
 
 		if (!optionalElectionSigningKeysEntity.isPresent()) {
-			throw new KeyNotFoundException(
-					String.format("Election signing keys not found for node id %s and election event id %s.", nodeId, electionEventId));
+			return Optional.empty();
 		}
 
 		final ElectionSigningKeysEntity electionSigningKeysEntity = optionalElectionSigningKeysEntity.get();
 		final PasswordProtection password = codec.decryptPassword(electionSigningKeysEntity.getPassword(), encryptionKeys.get().getPrivate());
 
 		try {
-			return codec.decodeElectionSigningKeys(electionSigningKeysEntity.getKeys(), password);
+			final ElectionSigningKeys value = codec.decodeElectionSigningKeys(electionSigningKeysEntity.getKeys(), password);
+			return Optional.of(value);
 		} finally {
 			try {
 				password.destroy();
@@ -123,14 +127,13 @@ public class KeysRepository {
 		}
 	}
 
-	public CcmjElectionKeys loadCcmjElectionKeys(final String electionEventId) throws KeyManagementException {
+	public Optional<CcmjElectionKeys> loadCcmjElectionKeys(final String electionEventId) throws KeyManagementException {
 
 		final Optional<CcmjElectionKeysEntity> optionalCcmjElectionKeysEntity = ccmjElectionKeysEntityRepository
 				.findById(new CcmjElectionKeysEntityPrimaryKey(nodeId, electionEventId));
 
 		if (!optionalCcmjElectionKeysEntity.isPresent()) {
-			throw new KeyNotFoundException(
-					String.format("CCM_j Election keys not found for node id %s and election event id %s.", nodeId, electionEventId));
+			return Optional.empty();
 		}
 
 		final CcmjElectionKeysEntity ccmjElectionKeysEntity = optionalCcmjElectionKeysEntity.get();
@@ -140,7 +143,7 @@ public class KeysRepository {
 		final ElGamalPublicKey ccmjElectionPublicKey = codec.decodeElGamalPublicKey(ccmjElectionKeysEntity.getCcmjElectionPublicKey());
 		final byte[] ccmjElectionPublicKeySignature = ccmjElectionKeysEntity.getCcmjElectionPublicKeySignature();
 
-		return new ch.post.it.evoting.controlcomponents.keymanagement.CcmjElectionKeys(ccmjElectionSecretKey, ccmjElectionPublicKey, ccmjElectionPublicKeySignature);
+		return Optional.of(new CcmjElectionKeys(ccmjElectionSecretKey, ccmjElectionPublicKey, ccmjElectionPublicKeySignature));
 	}
 
 	public NodeKeys loadNodeKeys(final PasswordProtection passwordProtection) throws KeyManagementException {
@@ -155,6 +158,7 @@ public class KeysRepository {
 		return codec.decodeNodeKeys(keys, passwordProtection);
 	}
 
+	//Throws if key already exists
 	public void saveCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId,
 			final CcrjReturnCodesKeys ccrjReturnCodesKeys) throws KeyManagementException {
 
@@ -229,11 +233,6 @@ public class KeysRepository {
 
 	public void setEncryptionKeys(final PrivateKey privateKey, final PublicKey publicKey) {
 		this.encryptionKeys = new AtomicReference<>(new KeyPair(publicKey, privateKey));
-	}
-
-	protected boolean hasCcrjReturnCodesKeys(final String electionEventId, final String verificationCardSetId) {
-		return ccrjReturnCodesKeysEntityRepository
-				.existsById(new CcrjReturnCodesKeysEntityPrimaryKey(nodeId, electionEventId, verificationCardSetId));
 	}
 
 	protected boolean hasCcmjElectionKeys(final String electionEventId) {

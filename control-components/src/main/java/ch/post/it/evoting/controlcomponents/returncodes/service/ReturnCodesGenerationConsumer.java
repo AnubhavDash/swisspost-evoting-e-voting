@@ -33,7 +33,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.payloadsignature.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.AllowListEntity;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.AllowListEntityPrimaryKey;
@@ -89,7 +89,6 @@ public class ReturnCodesGenerationConsumer {
 	private final RabbitTemplate rabbitTemplate;
 	private final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService;
 	private final ReturnCodesKeyRepository returnCodesKeyRepository;
-	private final KeysManager keysManager;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final HashService hashService;
@@ -102,12 +101,12 @@ public class ReturnCodesGenerationConsumer {
 	private final String controlComponentId;
 	private final int nodeID;
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
+	private final ElectionSigningKeysService electionSigningKeysService;
 
 	@Autowired
 	public ReturnCodesGenerationConsumer(final RabbitTemplate rabbitTemplate,
 			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService,
 			final ReturnCodesKeyRepository returnCodesKeyRepository,
-			final KeysManager keysManager,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final HashService hashService,
@@ -120,12 +119,12 @@ public class ReturnCodesGenerationConsumer {
 			@Value("${keys.nodeId:defCcxId}")
 			final String controlComponentId,
 			@Value("${nodeID}")
-			final Integer nodeID, final ReturnCodesMessageFactory returnCodesMessageFactory) {
+			final Integer nodeID, final ReturnCodesMessageFactory returnCodesMessageFactory,
+			final ElectionSigningKeysService electionSigningKeysService) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.voterReturnCodeGenerationKeyDerivationService = voterReturnCodeGenerationKeyDerivationService;
 		this.returnCodesKeyRepository = returnCodesKeyRepository;
-		this.keysManager = keysManager;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.payloadSignatureService = payloadSignatureService;
 		this.hashService = hashService;
@@ -138,6 +137,7 @@ public class ReturnCodesGenerationConsumer {
 		this.controlComponentId = controlComponentId;
 		this.nodeID = nodeID;
 		this.returnCodesMessageFactory = returnCodesMessageFactory;
+		this.electionSigningKeysService = electionSigningKeysService;
 	}
 
 	@RabbitListener(id= ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX+".generation.computation.request.queue", queues = "${generation.computation.request.queue}", autoStartup = "false")
@@ -422,8 +422,8 @@ public class ReturnCodesGenerationConsumer {
 		// Sign response payload.
 		final byte[] responsePayloadHash = hashService.recursiveHash(resPayload);
 		final CryptoPrimitivesPayloadSignature payloadSignature = payloadSignatureService
-				.sign(responsePayloadHash, keysManager.getElectionSigningPrivateKey(electionEventId),
-						keysManager.getElectionSigningCertificateChain(electionEventId));
+				.sign(responsePayloadHash, electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
+						electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
 
 		resPayload.setSignature(payloadSignature);
 

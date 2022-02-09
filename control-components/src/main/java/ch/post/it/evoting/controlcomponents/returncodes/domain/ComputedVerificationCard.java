@@ -5,11 +5,14 @@ package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 
+import javax.persistence.Column;
 import javax.persistence.Convert;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
+
+import javax.persistence.Version;
 
 import ch.post.it.evoting.controlcomponents.returncodes.domain.converter.BooleanConverter;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.ComputedVerificationCardPrimaryKey;
@@ -29,6 +32,10 @@ public class ComputedVerificationCard {
 
 	@Convert(converter = BooleanConverter.class)
 	private boolean exponentiationComputed = false;
+
+	@Version
+	@Column(name = "CHANGECONTROLID")
+	private Integer version;
 
 	public ComputedVerificationCard() {
 		// Needed by the repository.

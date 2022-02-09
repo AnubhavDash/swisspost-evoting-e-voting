@@ -35,7 +35,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationExtendedRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCard;
@@ -112,13 +112,13 @@ public class PartialChoiceReturnCodesDecryptionConsumer {
 	private final PayloadSigner payloadSigner;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final VotingClientProofsValidator votingClientProofsValidator;
-	private final KeysManager keysManager;
 	private final RabbitTemplate rabbitTemplate;
 
 	private final String controlComponentId;
 	private final String decryptionOutputQueue;
 
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
+	private final ElectionSigningKeysService electionSigningKeysService;
 
 	@Autowired
 	public PartialChoiceReturnCodesDecryptionConsumer(final ReturnCodesKeyRepository returnCodesKeyRepository,
@@ -126,11 +126,12 @@ public class PartialChoiceReturnCodesDecryptionConsumer {
 			final PayloadSigningCertificateValidator certificateValidator,
 			final ComputedVerificationCardRepository computedVerificationCardRepository, final PayloadSigner payloadSigner,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
-			final VotingClientProofsValidator votingClientProofsValidator, final KeysManager keysManager, final RabbitTemplate rabbitTemplate,
+			final VotingClientProofsValidator votingClientProofsValidator, final RabbitTemplate rabbitTemplate,
 			@Value("${keys.nodeId:defCcxId}")
 			final String controlComponentId,
 			@Value("${verification.decryption.response.queue}")
-			final String decryptionOutputQueue, final ReturnCodesMessageFactory returnCodesMessageFactory) {
+			final String decryptionOutputQueue, final ReturnCodesMessageFactory returnCodesMessageFactory,
+			final ElectionSigningKeysService electionSigningKeysService) {
 
 		this.returnCodesKeyRepository = returnCodesKeyRepository;
 		this.groupElementsCompressor = groupElementsCompressor;
@@ -140,12 +141,12 @@ public class PartialChoiceReturnCodesDecryptionConsumer {
 		this.payloadSigner = payloadSigner;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.votingClientProofsValidator = votingClientProofsValidator;
-		this.keysManager = keysManager;
 		this.rabbitTemplate = rabbitTemplate;
 
 		this.controlComponentId = controlComponentId;
 		this.decryptionOutputQueue = decryptionOutputQueue;
 		this.returnCodesMessageFactory = returnCodesMessageFactory;
+		this.electionSigningKeysService = electionSigningKeysService;
 	}
 
 	private static boolean isPartialChoiceReturnCodesComputation(final ReturnCodeComputationDTO<ReturnCodesInput> data) {
@@ -511,8 +512,8 @@ public class PartialChoiceReturnCodesDecryptionConsumer {
 		}
 
 		try {
-			final CryptoPrimitivesPayloadSignature payloadSignature = payloadSigner.sign(resultPayload, keysManager.getElectionSigningPrivateKey(electionEventId),
-					keysManager.getElectionSigningCertificateChain(electionEventId));
+			final CryptoPrimitivesPayloadSignature payloadSignature = payloadSigner.sign(resultPayload, electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
+					electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
 			resultPayload.setSignature(payloadSignature);
 			LOGGER.info("Partially decrypted partial Choice Return Codes and corresponding proofs correctly signed.");
 		} catch (KeyManagementException e) {

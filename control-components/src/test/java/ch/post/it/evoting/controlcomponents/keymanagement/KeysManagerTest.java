@@ -30,10 +30,10 @@ import java.security.UnrecoverableEntryException;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.time.Duration;
-import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.Timer;
 
 import javax.security.auth.x500.X500Principal;
@@ -42,6 +42,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.integration.support.locks.LockRegistry;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.KeyAlreadyExistsException;
 import ch.post.it.evoting.controlcomponents.keymanagement.exception.KeyNotFoundException;
@@ -88,6 +89,7 @@ class KeysManagerTest {
 	private Cache cache;
 
 	private KeysManager manager;
+	private ElectionSigningKeysService electionSigningKeysService;
 
 	@BeforeEach
 	public void setUp()
@@ -186,13 +188,15 @@ class KeysManagerTest {
 
 		keysRepository = mock(KeysRepository.class);
 		when(keysRepository.loadNodeKeys(PASSWORD_PROTECTION)).thenReturn(nodeKeys);
-		when(keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID)).thenReturn(electionSigningKeys);
-		when(keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID)).thenReturn(ccmjElectionKeys);
-		when(keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID)).thenReturn(ccrjReturnCodesKeys);
+		when(keysRepository.loadElectionSigningKeys(ELECTION_EVENT_ID)).thenReturn(Optional.of(electionSigningKeys));
+		when(keysRepository.loadCcmjElectionKeys(ELECTION_EVENT_ID)).thenReturn(Optional.ofNullable(ccmjElectionKeys));
+		when(keysRepository.loadCcrjReturnCodesKeys(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID)).thenReturn(Optional.of(ccrjReturnCodesKeys));
 
 		cache = new ch.post.it.evoting.controlcomponents.keymanagement.Cache(new Timer(), Duration.ofHours(1));
 
 		manager = new ch.post.it.evoting.controlcomponents.keymanagement.KeysManager(asymmetricService, storesService, generator, keysRepository, cache, "nodeId");
+		LockRegistry nodeLockRegistry = mock(LockRegistry.class);
+		electionSigningKeysService = new ElectionSigningKeysService(manager, generator, keysRepository, cache, "nodeId", nodeLockRegistry);
 	}
 
 	@AfterEach
@@ -286,7 +290,7 @@ class KeysManagerTest {
 		manager.activateNodeKeys(nodeKeys);
 		Date validFrom = new Date();
 		Date validTo = new Date(validFrom.getTime() + 1000);
-		manager.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo);
+		electionSigningKeysService.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo);
 		verify(generator).generateElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo, nodeKeys);
 		verify(keysRepository).saveElectionSigningKeys(ELECTION_EVENT_ID, electionSigningKeys);
 	}
@@ -298,7 +302,7 @@ class KeysManagerTest {
 		doThrow(new KeyAlreadyExistsException("test")).when(keysRepository).saveElectionSigningKeys(ELECTION_EVENT_ID, electionSigningKeys);
 		Date validFrom = new Date();
 		Date validTo = new Date(validFrom.getTime() + 1000);
-		Assertions.assertThrows(KeyAlreadyExistsException.class, () -> manager.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertThrows(KeyAlreadyExistsException.class, () -> electionSigningKeysService.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
 	}
 
 	@Test
@@ -308,7 +312,7 @@ class KeysManagerTest {
 		doThrow(new KeyManagementException("test")).when(keysRepository).saveElectionSigningKeys(ELECTION_EVENT_ID, electionSigningKeys);
 		Date validFrom = new Date();
 		Date validTo = new Date(validFrom.getTime() + 1000);
-		Assertions.assertThrows(KeyManagementException.class, () -> manager.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertThrows(KeyManagementException.class, () -> electionSigningKeysService.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
 	}
 
 	@Test
@@ -318,7 +322,7 @@ class KeysManagerTest {
 		Date validFrom = new Date();
 		Date validTo = new Date(validFrom.getTime() + 1000);
 		when(generator.generateElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo, nodeKeys)).thenThrow(new KeyManagementException("test"));
-		Assertions.assertThrows(KeyManagementException.class, () -> manager.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertThrows(KeyManagementException.class, () -> electionSigningKeysService.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
 	}
 
 	@Test
@@ -327,7 +331,7 @@ class KeysManagerTest {
 		manager.activateNodeKeys(nodeKeys);
 		ZonedDateTime validFrom = ZonedDateTime.now();
 		ZonedDateTime validTo = validFrom.plusSeconds(1);
-		manager.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo);
+		electionSigningKeysService.createElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo);
 		verify(generator).generateElectionSigningKeys(ELECTION_EVENT_ID, Date.from(validFrom.toInstant()), Date.from(validTo.toInstant()), nodeKeys);
 	}
 
@@ -392,11 +396,11 @@ class KeysManagerTest {
 	void testElectionSigningKeysCaching() throws KeyManagementException {
 		manager.startup();
 		manager.activateNodeKeys(nodeKeys);
-		Assertions.assertEquals(electionSigningKeys.privateKey(), manager.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
+		Assertions.assertEquals(electionSigningKeys.privateKey(), electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
 
 		Assertions.assertEquals(electionSigningKeys, cache.getElectionSigningKeys(ELECTION_EVENT_ID));
 
-		Assertions.assertEquals(electionSigningKeys.privateKey(), manager.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
+		Assertions.assertEquals(electionSigningKeys.privateKey(), electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
 
 		verify(keysRepository, times(1)).loadElectionSigningKeys(ELECTION_EVENT_ID);
 	}
@@ -460,21 +464,21 @@ class KeysManagerTest {
 	void testGetElectionSigningCertificate() throws KeyManagementException {
 		manager.startup();
 		manager.activateNodeKeys(nodeKeys);
-		Assertions.assertEquals(electionSigningKeys.certificate(), manager.getElectionSigningCertificate(ELECTION_EVENT_ID));
+		Assertions.assertEquals(electionSigningKeys.certificate(), electionSigningKeysService.getElectionSigningCertificate(ELECTION_EVENT_ID));
 	}
 
 	@Test
 	void testGetElectionSigningPrivateKey() throws KeyManagementException {
 		manager.startup();
 		manager.activateNodeKeys(nodeKeys);
-		Assertions.assertEquals(electionSigningKeys.privateKey(), manager.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
+		Assertions.assertEquals(electionSigningKeys.privateKey(), electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID));
 	}
 
 	@Test
 	void testGetElectionSigningPublicKey() throws KeyManagementException {
 		manager.startup();
 		manager.activateNodeKeys(nodeKeys);
-		Assertions.assertEquals(electionSigningKeys.publicKey(), manager.getElectionSigningPublicKey(ELECTION_EVENT_ID));
+		Assertions.assertEquals(electionSigningKeys.publicKey(), electionSigningKeysService.getElectionSigningKeys(ELECTION_EVENT_ID).get().publicKey());
 	}
 
 	@Test
@@ -506,7 +510,7 @@ class KeysManagerTest {
 	}
 
 	@Test
-	void testHasValidElectionSigningKeysStringDateDate() throws KeyManagementException {
+	void testIsValidElectionSigningKeysStringDateDate() {
 		manager.startup();
 		manager.activateNodeKeys(nodeKeys);
 		Date notBefore = new Date();
@@ -517,38 +521,15 @@ class KeysManagerTest {
 
 		Date validFrom = notBefore;
 		Date validTo = notAfter;
-		Assertions.assertTrue(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertTrue(electionSigningKeysService.isValidInPeriod(electionSigningKeys, validFrom, validTo));
 
 		validFrom = new Date(notBefore.getTime() - 1);
 		// validTo = notAfter;
-		Assertions.assertFalse(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertFalse(electionSigningKeysService.isValidInPeriod(electionSigningKeys, validFrom, validTo));
 
 		validFrom = notBefore;
 		validTo = new Date(notAfter.getTime() + 1);
-		Assertions.assertFalse(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
-	}
-
-	@Test
-	void testHasValidElectionSigningKeysStringZonedDateTimeZonedDateTime() throws KeyManagementException {
-		manager.startup();
-		manager.activateNodeKeys(nodeKeys);
-		Date notBefore = new Date();
-		Date notAfter = new Date(notBefore.getTime() + 1000);
-		X509Certificate certificate = electionSigningKeys.certificate();
-		when(certificate.getNotBefore()).thenReturn(notBefore);
-		when(certificate.getNotAfter()).thenReturn(notAfter);
-
-		ZoneId zoneId = ZoneId.of("UTC");
-		ZonedDateTime validFrom = ZonedDateTime.ofInstant(notBefore.toInstant(), zoneId);
-		ZonedDateTime validTo = ZonedDateTime.ofInstant(notAfter.toInstant(), zoneId);
-		Assertions.assertTrue(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
-
-		validFrom = validFrom.minusSeconds(1);
-		Assertions.assertFalse(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
-
-		validFrom = validFrom.plusSeconds(1);
-		validTo = validTo.plusSeconds(1);
-		Assertions.assertFalse(manager.hasValidElectionSigningKeys(ELECTION_EVENT_ID, validFrom, validTo));
+		Assertions.assertFalse(electionSigningKeysService.isValidInPeriod(electionSigningKeys, validFrom, validTo));
 	}
 
 	@Test
