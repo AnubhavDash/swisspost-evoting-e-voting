@@ -39,29 +39,6 @@ module.exports = function (
 		}
 	};
 
-	// Called by vote correctness function for each error found in the contest
-	// e.g. if contest has 2 errors, the onContestInvalid function will be called twice
-	const onContestInvalid = function (errorKey, violatorId) {
-		const contest = this;
-
-		switch (errorKey) {
-			case 'MIN_ERROR':
-			case 'MIN_NON_BLANK_ERROR':
-				contest.errors.push({
-					message: gettext(
-						'The selection is not completed. Make sure you choose at least {{min}} candidate/s.',
-					),
-					params: {min: contest.candidatesQuestion.minChoices},
-					type: 'warning',
-				});
-				break;
-
-			default:
-				console.log(`Unhandled validation: ${errorKey} for ${violatorId}`);
-				break;
-		}
-	};
-
 	const validate = contest => {
 		contest.error = false;
 		contest.errors = [];
@@ -117,7 +94,6 @@ module.exports = function (
 	_this = {
 		initialize,
 		validate,
-		onContestInvalid,
 		addSelectedListToContest,
 		clearList,
 		_fillEmptiesWithBlanks,

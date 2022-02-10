@@ -8,7 +8,6 @@ module.exports = function (
 	ContestService,
 	ListService,
 	CandidateService,
-	gettext,
 ) {
 	'ngInject';
 
@@ -55,43 +54,6 @@ module.exports = function (
 
 			list.candidatesSummary = ListService.getCandidatesSummary(list);
 		});
-	};
-
-	// Called by vote correctness function for each error found in the contest
-	// e.g. if contest has 2 errors, the onContestInvalid function will be called twice
-	const onContestInvalid = function (errorKey, violatorId) {
-		const contest = this;
-		let min = 0;
-		let message = '';
-
-		switch (errorKey) {
-			case 'MIN_ERROR':
-			case 'MIN_NON_BLANK_ERROR':
-				if (violatorId === contest.listQuestion.id) {
-					min = contest.listQuestion.minChoices;
-					message = gettext(
-						'The selection is not completed. Make sure you choose at least {{min}} list/s.',
-					);
-				}
-
-				if (violatorId === contest.candidatesQuestion.id) {
-					min = contest.candidatesQuestion.minChoices;
-					message = gettext(
-						'The selection is not completed. Make sure you choose at least {{min}} candidate/s.',
-					);
-				}
-
-				contest.errors.push({
-					message,
-					params: {min},
-					type: 'warning',
-				});
-
-				break;
-			default:
-				console.log(`Unhandled validation: ${errorKey} for ${violatorId}`);
-				break;
-		}
 	};
 
 	const validate = contest => {
@@ -178,7 +140,6 @@ module.exports = function (
 		hasListSelected,
 		hasCandidatesSelected,
 		validate,
-		onContestInvalid,
 		addSelectedListToContest,
 		clearList,
 		_fillEmptiesWithBlanks,

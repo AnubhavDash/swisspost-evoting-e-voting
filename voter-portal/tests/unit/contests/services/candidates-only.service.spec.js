@@ -304,45 +304,4 @@ describe('Candidates Only Service', () => {
 
 	});
 
-	describe('onContestInvalid()', () => {
-
-		let onContestInvalid;
-
-		beforeEach(() => {
-
-			spyOn(console, 'log');
-
-			contest.errors = [];
-			onContestInvalid = CandidatesOnlyService.onContestInvalid.bind(contest);
-
-		});
-
-		it('logs to console if the passed error key is not treated', () => {
-
-			onContestInvalid('SOME_ERROR', 'SOME_ID');
-
-			expect(console.log).toHaveBeenCalled();
-			expect(console.log.calls.argsFor(0)[0]).toContain('SOME_ERROR');
-			expect(console.log.calls.argsFor(0)[0]).toContain('SOME_ID');
-
-		});
-
-		it('adds error to contest if it was called with MIN_ERROR', () => {
-
-			onContestInvalid('MIN_ERROR');
-
-			expect(contest.errors.length).toBe(1);
-
-		});
-
-		it('adds error to contest if it was called with MIN_NON_BLANK_ERROR', () => {
-
-			onContestInvalid('MIN_NON_BLANK_ERROR');
-
-			expect(contest.errors.length).toBe(1);
-
-		});
-
-	});
-
 });
