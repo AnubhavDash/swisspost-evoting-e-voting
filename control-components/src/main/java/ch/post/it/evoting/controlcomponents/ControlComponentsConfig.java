@@ -21,7 +21,6 @@ import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.certificates.CertificatesServiceAPI;
 import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
 import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
-import ch.post.it.evoting.cryptolib.api.proofs.ProofsServiceAPI;
 import ch.post.it.evoting.cryptolib.api.stores.StoresServiceAPI;
 import ch.post.it.evoting.cryptolib.asymmetric.service.PollingAsymmetricServiceFactory;
 import ch.post.it.evoting.cryptolib.certificates.service.PollingCertificatesServiceFactory;
@@ -33,7 +32,6 @@ import ch.post.it.evoting.cryptolib.elgamal.service.PollingElGamalServiceFactory
 import ch.post.it.evoting.cryptolib.mathematical.groups.activity.GroupElementsCompressor;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.primitives.service.PollingPrimitivesServiceFactory;
-import ch.post.it.evoting.cryptolib.proofs.service.PollingProofsServiceFactory;
 import ch.post.it.evoting.cryptolib.stores.service.PollingStoresServiceFactory;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -69,11 +67,6 @@ public class ControlComponentsConfig {
 	@Bean
 	public PrimitivesServiceAPI primitivesService() {
 		return new PollingPrimitivesServiceFactory().create();
-	}
-
-	@Bean
-	public ProofsServiceAPI proofsService() {
-		return new PollingProofsServiceFactory().create();
 	}
 
 	@Bean

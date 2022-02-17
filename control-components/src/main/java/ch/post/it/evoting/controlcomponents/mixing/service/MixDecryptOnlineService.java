@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -14,13 +15,12 @@ import java.util.stream.IntStream;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.cryptoprimitives.ConversionService;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.VerifiableDecryptions;
@@ -72,7 +72,7 @@ public class MixDecryptOnlineService {
 				"The remaining election public key and the ccm election key must have the same group.");
 
 		// Algorithm.
-		final List<String> iAux = Arrays.asList(electionEventID, balloBoxID, "MixDecOnline", ConversionService.integerToString(nodeID));
+		final List<String> iAux = Arrays.asList(electionEventID, balloBoxID, "MixDecOnline", integerToString(nodeID));
 		VerifiableShuffle shuffle = null;
 		final VerifiableDecryptions decryptions;
 		if (Nc > 1) {
@@ -81,7 +81,7 @@ public class MixDecryptOnlineService {
 		} else {
 			decryptions = zeroKnowledgeProof.genVerifiableDecryptions(cDec, ccmElectionKeyPair, iAux);
 		}
-		final ElGamalMultiRecipientPublicKey ELprimePk = ccmElectionKeyPair.getPublicKey().compress(delta);
+		final ElGamalMultiRecipientPublicKey ELprimePk = ccmElectionKeyPair.getPublicKey();
 		final ElGamalMultiRecipientPublicKey newRemainingElectionPublicKey = IntStream.range(0, ELbarPk.size())
 				.mapToObj(i -> ELbarPk.get(i).multiply(ELprimePk.get(i).invert()))
 				.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));

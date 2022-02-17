@@ -22,6 +22,7 @@ import org.junit.jupiter.api.RepeatedTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.retry.annotation.EnableRetry;
+import org.springframework.test.context.ActiveProfiles;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeyTestService;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeyTestService.IntermediateCAKeystore;
@@ -35,6 +36,7 @@ import ch.post.it.evoting.domain.returncodes.KeyCreationDTO;
 
 @EnableRetry
 @SpringBootTest
+@ActiveProfiles("test")
 class CcmjKeyServiceTest {
 
 	@Autowired

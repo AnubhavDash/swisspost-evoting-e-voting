@@ -59,7 +59,7 @@ fi;
 
 # Generate schema names
 schemas=(admin_portal authentication certificate_registry election_information extended_authentication key_translation
-orchestrator vote_verification voter_material voting_workflow)
+message_broker_orchestrator orchestrator vote_verification voter_material voting_workflow)
 
 control_components=(1 2 3 4)
 control_components_schemas=(control_component)

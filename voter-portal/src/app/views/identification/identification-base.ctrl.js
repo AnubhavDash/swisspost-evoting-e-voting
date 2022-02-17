@@ -152,26 +152,9 @@ module.exports = function (
 				break;
 
 			case 'NOT_SENT':
-				// get encryption parameters
-				ovApi
-					.getSerializedEncryptionParams()
-					.then(function (serializedEncParams) {
-						sessionService.setEncParams(serializedEncParams);
-
-						// get verification secret
-						ovApi
-							.getSerializedVerificationCardSecret()
-							.then(function (serializedVerificationCardSecret) {
-								// got our verification secret, store for later
-								sessionService.setVerificationKey(
-									serializedVerificationCardSecret,
-								);
-								$rootScope.safeApply(detailedProgressService.stopProgress);
-							});
-
-						// ok, go to choose view
-						$state.go('choose');
-					});
+				$rootScope.safeApply(detailedProgressService.stopProgress);
+				// ok, go to choose view
+				$state.go('choose');
 				break;
 
 			case 'BLOCKED':

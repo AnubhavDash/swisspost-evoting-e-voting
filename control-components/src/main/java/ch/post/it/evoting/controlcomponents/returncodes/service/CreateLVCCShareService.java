@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -25,11 +26,10 @@ import ch.post.it.evoting.controlcomponents.returncodes.service.exception.KeyDer
 import ch.post.it.evoting.controlcomponents.returncodes.service.exception.MissingComputeVerificationCardException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
-import ch.post.it.evoting.cryptoprimitives.ConversionService;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
@@ -75,16 +75,16 @@ public class CreateLVCCShareService {
 	 * @param electionEventId                    the corresponding election event id. Not null.
 	 * @return the long vote cast return code share, voter vote cast return code generation public key and exponentiation proof encapsulated in a
 	 * {@link CreateLVCCShareOutput}.
-	 * @throws NullPointerException                      if any input parameter is null.
-	 * @throws IllegalArgumentException                  if
-	 *                                                   <ul>
-	 *                                                       <li>The confirmation and secret keys do not have the same group order.</li>
-	 *                                                       <li>The verification card is not in L_sentVotes,j.</li>
-	 *                                                   </ul>
+	 * @throws NullPointerException     if any input parameter is null.
+	 * @throws IllegalArgumentException if
+	 *                                  <ul>
+	 *                                      <li>The confirmation and secret keys do not have the same group order.</li>
+	 *                                      <li>The verification card is not in L_sentVotes,j.</li>
+	 *                                  </ul>
 	 */
 	@SuppressWarnings("java:S117")
 	public CreateLVCCShareOutput createLVCCShare(final GqElement confirmationKey, final ZqElement ccrjReturnCodesGenerationSecretKey,
-			final String verificationCardId, final String electionEventId)  {
+			final String verificationCardId, final String electionEventId) {
 
 		checkNotNull(confirmationKey);
 		checkNotNull(ccrjReturnCodesGenerationSecretKey);
@@ -115,7 +115,7 @@ public class CreateLVCCShareService {
 		final GqElement hCK_id = hashService.hashAndSquare(CK_id.getValue(), CK_id.getGroup());
 		final GqElement lVCC_id = hCK_id.exponentiate(kc_j_id);
 
-		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLVCCShare", ConversionService.integerToString(nodeID), ConversionService.integerToString(attempts_id));
+		final List<String> i_aux = Arrays.asList(ee, vc_id, "CreateLVCCShare", integerToString(nodeID), integerToString(attempts_id));
 		final GroupVector<GqElement, GqGroup> bases = GroupVector.of(g, hCK_id);
 		final GroupVector<GqElement, GqGroup> exponentiations = GroupVector.of(Kc_j_id, lVCC_id);
 		final ExponentiationProof pi_expLVCC_j_id = zeroKnowledgeProofService.genExponentiationProof(bases, kc_j_id, exponentiations, i_aux);
@@ -146,7 +146,8 @@ public class CreateLVCCShareService {
 	}
 
 	private ComputedVerificationCard getComputedVerificationCard(final String electionEventId, final String verificationCardId) {
-		ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId);
+		ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+				verificationCardId);
 
 		final Optional<ComputedVerificationCard> optionalComputedVerificationCard =
 				computedVerificationCardRepository.findById(computedVerificationCardPrimaryKey);

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -15,7 +15,6 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
@@ -36,14 +35,13 @@ import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectne
 import ch.post.it.evoting.controlcomponents.returncodes.domain.CombinedCorrectnessInformationExtendedRepository;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCard;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCardRepository;
-import ch.post.it.evoting.controlcomponents.returncodes.domain.ControlComponentContext;
+import ch.post.it.evoting.controlcomponents.returncodes.domain.ReturnCodesNodeContext;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
 import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.ComputedVerificationCardPrimaryKey;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
-import ch.post.it.evoting.cryptoprimitives.TestGroupSetup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -52,7 +50,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
-import ch.post.it.evoting.cryptoprimitives.test.tools.data.GqGroupLoader;
+import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
@@ -81,7 +79,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 
 	@BeforeAll
 	static void setUpAll() {
-		createLCCShareService = new CreateLCCShareService(NODE_ID, hashService, allowListRepositoryMock, zeroKnowledgeProofService,
+		createLCCShareService = new CreateLCCShareService(hashService, allowListRepositoryMock, zeroKnowledgeProofService,
 				computedVerificationCardRepositoryMock, combinedCorrectnessInformationRepositoryMock,
 				voterReturnCodeGenerationKeyDerivationServiceMock);
 	}
@@ -93,7 +91,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 		private GroupVector<GqElement, GqGroup> partialChoiceReturnCodes;
 		private ZqElement ccrjReturnCodesGenerationSecretKey;
 		private String verificationCardId;
-		private ControlComponentContext context;
+		private ReturnCodesNodeContext context;
 
 		@BeforeEach
 		void setUp() {
@@ -110,7 +108,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 
 			final String electionEventId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
 			final String verificationCardSetId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
-			context = new ControlComponentContext(electionEventId, verificationCardSetId, String.valueOf(NODE_ID));
+			context = new ReturnCodesNodeContext(NODE_ID, electionEventId, verificationCardSetId, gqGroup);
 
 			reset(computedVerificationCardRepositoryMock);
 			reset(combinedCorrectnessInformationRepositoryMock);
@@ -132,12 +130,12 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					 new CombinedCorrectnessInformationExtended(eeid, vcsid, combinedCorrectnessInformation);
-
+					new CombinedCorrectnessInformationExtended(eeid, vcsid, combinedCorrectnessInformation);
 
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
-				new CombinedCorrectnessInformationExtendedPrimaryKey(eeid, vcsid);
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
+					new CombinedCorrectnessInformationExtendedPrimaryKey(eeid, vcsid);
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
 			final ComputedVerificationCard computedVerificationCard = new ComputedVerificationCard(eeid, verificationCardId);
 
@@ -145,7 +143,6 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
 					Optional.of(computedVerificationCard));
-
 
 			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
 
@@ -164,7 +161,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					.map(hpCC_id_i -> hashService.recursiveHash(hpCC_id_i, HashableString.from(vcsid), HashableString.from(eeid)))
 					.map(lpCC_id_id -> Base64.getEncoder().encodeToString(lpCC_id_id))
 					.collect(Collectors.toList());
-			AllowListEntity allowListEntity = new AllowListEntity(eeid,vcsid, allowList );
+			AllowListEntity allowListEntity = new AllowListEntity(eeid, vcsid, allowList);
 			AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(eeid, vcsid);
 			when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
 
@@ -176,7 +173,6 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final ExponentiationProof exponentiationProof = new ExponentiationProof(zqGroupGenerator.genRandomZqElementMember(),
 					zqGroupGenerator.genRandomZqElementMember());
 			doReturn(exponentiationProof).when(zeroKnowledgeProofService).genExponentiationProof(any(), any(), any(), any());
-
 
 			final CreateLCCShareOutput output = createLCCShareService
 					.createLCCShare(partialChoiceReturnCodes, ccrjReturnCodesGenerationSecretKey, verificationCardId, context);
@@ -221,12 +217,13 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					new CombinedCorrectnessInformationExtended( context.getElectionEventId(), context.getVerificationCardSetId(), combinedCorrectnessInformation);
+					new CombinedCorrectnessInformationExtended(context.getElectionEventId(), context.getVerificationCardSetId(),
+							combinedCorrectnessInformation);
 
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
 					new CombinedCorrectnessInformationExtendedPrimaryKey(context.getElectionEventId(), context.getVerificationCardSetId());
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
-
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
 			final GroupVector<GqElement, GqGroup> notDistinctCodes = partialChoiceReturnCodes.append(partialChoiceReturnCodes.get(0));
 
@@ -243,13 +240,16 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					new CombinedCorrectnessInformationExtended( context.getElectionEventId(), context.getVerificationCardSetId(), combinedCorrectnessInformation);
+					new CombinedCorrectnessInformationExtended(context.getElectionEventId(), context.getVerificationCardSetId(),
+							combinedCorrectnessInformation);
 
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
 					new CombinedCorrectnessInformationExtendedPrimaryKey(context.getElectionEventId(), context.getVerificationCardSetId());
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(context.getElectionEventId(), verificationCardId);
+			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(
+					context.getElectionEventId(), verificationCardId);
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(Optional.empty());
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> createLCCShareService
@@ -264,18 +264,20 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
 					Collections.singletonList(new CorrectnessInformation("1", PSI, PSI)));
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					new CombinedCorrectnessInformationExtended( context.getElectionEventId(), context.getVerificationCardSetId(), combinedCorrectnessInformation);
+					new CombinedCorrectnessInformationExtended(context.getElectionEventId(), context.getVerificationCardSetId(),
+							combinedCorrectnessInformation);
 
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
 					new CombinedCorrectnessInformationExtendedPrimaryKey(context.getElectionEventId(), context.getVerificationCardSetId());
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(context.getElectionEventId(), verificationCardId);
 			verificationCard.setExponentiationComputed(true);
 
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(context.getElectionEventId(), verificationCardId);
+			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(
+					context.getElectionEventId(), verificationCardId);
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(Optional.of(verificationCard));
-
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> createLCCShareService
 					.createLCCShare(partialChoiceReturnCodes, ccrjReturnCodesGenerationSecretKey, verificationCardId, context));
@@ -301,9 +303,9 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
 					new CombinedCorrectnessInformationExtendedPrimaryKey(context.getElectionEventId(), context.getVerificationCardSetId());
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					new CombinedCorrectnessInformationExtended( eeid, vcsid, combinedCorrectnessInformation);
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
-
+					new CombinedCorrectnessInformationExtended(eeid, vcsid, combinedCorrectnessInformation);
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
 			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(eeid, verificationCardId);
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(eeid, verificationCardId);
@@ -312,7 +314,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final List<String> allowList = Collections.singletonList("asdasd");
 
 			AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(eeid, vcsid);
-			AllowListEntity allowListEntity = new AllowListEntity(eeid,vcsid, allowList );
+			AllowListEntity allowListEntity = new AllowListEntity(eeid, vcsid, allowList);
 			when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
 
 			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
@@ -351,9 +353,9 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			CombinedCorrectnessInformationExtendedPrimaryKey combinedCorrectnessInformationExtendedPrimaryKey =
 					new CombinedCorrectnessInformationExtendedPrimaryKey(context.getElectionEventId(), context.getVerificationCardSetId());
 			final CombinedCorrectnessInformationExtended combinedCorrectnessInformationExtended =
-					new CombinedCorrectnessInformationExtended( eeid, vcsid, combinedCorrectnessInformation);
-			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
-
+					new CombinedCorrectnessInformationExtended(eeid, vcsid, combinedCorrectnessInformation);
+			when(combinedCorrectnessInformationRepositoryMock.findById(combinedCorrectnessInformationExtendedPrimaryKey)).thenReturn(
+					Optional.of(combinedCorrectnessInformationExtended));
 
 			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(eeid, verificationCardId);
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(eeid, verificationCardId);

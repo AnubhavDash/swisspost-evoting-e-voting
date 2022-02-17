@@ -17,7 +17,7 @@ import javax.inject.Inject;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;

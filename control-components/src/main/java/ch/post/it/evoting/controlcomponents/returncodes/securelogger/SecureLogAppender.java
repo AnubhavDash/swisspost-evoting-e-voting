@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToByteArray;
+
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
@@ -45,7 +47,6 @@ import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.returncodes.securelogger.events.CheckpointSecureLogEvent;
 import ch.post.it.evoting.controlcomponents.returncodes.securelogger.events.RegularSecureLogEvent;
 import ch.post.it.evoting.controlcomponents.returncodes.securelogger.events.SecureLogEventFactory;
-import ch.post.it.evoting.cryptoprimitives.ConversionService;
 
 @Plugin(name = "SecureLogAppender", category = Core.CATEGORY_NAME, elementType = Appender.ELEMENT_TYPE)
 public class SecureLogAppender extends AbstractAppender {
@@ -178,7 +179,7 @@ public class SecureLogAppender extends AbstractAppender {
 	private byte[] computeHmacForRegularEvent(LogEvent event, String message) {
 		HMac hmacFunction = getHmacFunction();
 
-		final byte[] timestampBytes = ConversionService.integerToByteArray(BigInteger.valueOf(event.getTimeMillis()));
+		final byte[] timestampBytes = integerToByteArray(BigInteger.valueOf(event.getTimeMillis()));
 		final byte[] messageBytes = message.getBytes(StandardCharsets.UTF_8);
 
 		hmacFunction.update(previousHmac, 0, previousHmac.length);
@@ -256,8 +257,8 @@ public class SecureLogAppender extends AbstractAppender {
 	private byte[] computeHmacForCheckpoint(LogEvent baseEvent, byte[] previousHmacKey, byte[] encryptedHmacKey, String message) {
 		HMac hmacFunction = getHmacFunction();
 
-		final byte[] linesBytes = ConversionService.integerToByteArray(BigInteger.valueOf(linesBetweenCheckPoints));
-		final byte[] timestampBytes = ConversionService.integerToByteArray(BigInteger.valueOf(baseEvent.getTimeMillis()));
+		final byte[] linesBytes = integerToByteArray(BigInteger.valueOf(linesBetweenCheckPoints));
+		final byte[] timestampBytes = integerToByteArray(BigInteger.valueOf(baseEvent.getTimeMillis()));
 		final byte[] messageBytes = message.getBytes(StandardCharsets.UTF_8);
 
 		hmacFunction.update(previousHmac, 0, previousHmac.length);
@@ -280,8 +281,8 @@ public class SecureLogAppender extends AbstractAppender {
 		final PrivateKey privateKey = keysManager.nodeLogSigningPrivateKey();
 		signature.initSign(privateKey);
 
-		final byte[] linesBytes = ConversionService.integerToByteArray(BigInteger.valueOf(linesBetweenCheckPoints));
-		final byte[] timestampBytes = ConversionService.integerToByteArray(BigInteger.valueOf(baseEvent.getTimeMillis()));
+		final byte[] linesBytes = integerToByteArray(BigInteger.valueOf(linesBetweenCheckPoints));
+		final byte[] timestampBytes = integerToByteArray(BigInteger.valueOf(baseEvent.getTimeMillis()));
 
 		signature.update(previousHmac);
 		signature.update(previousHmacKey);

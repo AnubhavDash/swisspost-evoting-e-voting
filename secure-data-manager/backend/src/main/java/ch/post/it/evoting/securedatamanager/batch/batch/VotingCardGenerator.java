@@ -108,8 +108,6 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 	private final VotersParametersHolder holder;
 
 	private final LoggingFactory loggerFactory;
-
-	private LoggingWriter logWriter;
 	private final JobExecutionObjectContext objectContext;
 	private final VoterCodesService voterCodesService;
 	private final ExtendedAuthenticationService extendedAuthenticationService;
@@ -117,6 +115,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 	private final VotingCardCredentialDataPackGenerator votingCardCredentialDataPackGenerator;
 	private final VerificationCardCredentialDataPackGenerator verificationCardCredentialDataPackGeneratorWithJobScope;
 	private final PathResolver pathResolver;
+	private LoggingWriter logWriter;
 
 	public VotingCardGenerator(final LoggingFactory loggerFactory, final LoggingWriter logWriter, final VoterCodesService voterCodesService,
 			@Qualifier("extendedAuthenticationServiceWithJobScope")
@@ -205,12 +204,9 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 
 			final GqGroup gqGroup = vcIdCombinedReturnCodesGenerationValues.getEncryptedPreChoiceReturnCodes().getGroup();
 			final ElGamalMultiRecipientPrivateKey setupPrivateKey = getSetupPrivateKey(gqGroup);
-			final int n = vcIdCombinedReturnCodesGenerationValues.getEncryptedPreChoiceReturnCodes().size();
-
-			final ElGamalMultiRecipientPrivateKey compressedSetupSecretKey = setupPrivateKey.compress(n);
 
 			final List<ZpGroupElement> preChoiceReturnCodes = decryptPreChoiceReturnCodes(
-					vcIdCombinedReturnCodesGenerationValues.getEncryptedPreChoiceReturnCodes(), compressedSetupSecretKey);
+					vcIdCombinedReturnCodesGenerationValues.getEncryptedPreChoiceReturnCodes(), setupPrivateKey);
 
 			final List<BigInteger> encodedVotingOptions = holder.getBallot().getEncodedVotingOptions();
 
@@ -225,7 +221,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			final String ballotCastingKey = retrieveBallotCastingKey(verificationCardSetId, verificationCardId, holder.getAbsoluteBasePath());
 
 			final ZpGroupElement preVoteCastReturnCode = decryptPreVoteCastReturnCode(
-					vcIdCombinedReturnCodesGenerationValues.getEncryptedPreVoteCastReturnCode(), compressedSetupSecretKey);
+					vcIdCombinedReturnCodesGenerationValues.getEncryptedPreVoteCastReturnCode(), setupPrivateKey);
 
 			final VerificationCardCodesDataPack verificationCardCodesDataPack = createVerificationCardCode(holder.getBallot(), verificationCardId,
 					encodedVotingOptionsToPreChoiceReturnCodes, ballotCastingKey, preVoteCastReturnCode);

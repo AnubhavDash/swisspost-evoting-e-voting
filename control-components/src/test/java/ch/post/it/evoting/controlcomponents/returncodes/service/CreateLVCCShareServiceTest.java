@@ -16,7 +16,6 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,12 +29,12 @@ import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.Comput
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
-import ch.post.it.evoting.cryptoprimitives.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
+import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
@@ -95,7 +94,8 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			computedVerificationCard.setExponentiationComputed(true);
 			computedVerificationCard.setConfirmationAttempts(0);
 
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId);
+			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
 					Optional.of(computedVerificationCard));
@@ -154,7 +154,8 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 		void notPreviouslyComputedLCC() {
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
 			verificationCard.setExponentiationComputed(false);
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId);
+			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
 					Optional.of(verificationCard));
@@ -173,7 +174,8 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
 			verificationCard.setExponentiationComputed(true);
 			verificationCard.setConfirmationAttempts(MAX_CONFIRMATION_ATTEMPTS + 1);
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId);
+			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
 					Optional.of(verificationCard));

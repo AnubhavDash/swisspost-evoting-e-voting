@@ -7,6 +7,7 @@ import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactor
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.PrivateKey;
@@ -98,6 +99,9 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	@Inject
 	private HashService hashService;
 
+	@Inject
+	private ObjectMapper objectMapper;
+
 	@Override
 	public boolean isBallotBoxEmpty(final String electionEventId, final String ballotBoxId) {
 		checkNotNull(electionEventId);
@@ -129,10 +133,16 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		final BigInteger g = new BigInteger(encryptionParametersJson.getString(G_JSON_FIELD));
 		final GqGroup encryptionParameters = new GqGroup(p, q, g);
 
-		// Convert the EncryptedVotes to ElGamalMultiRecipientCiphertext.
+		// Retrieve the encrypted votes.
 		final List<ElGamalMultiRecipientCiphertext> encryptedVotes = cleansedBallotBoxRepository.getVoteSet(ballotBoxId, 0, voteCount)
-				.map(vote -> ElGamalMultiRecipientCiphertext.create(GqElementFactory.fromValue(vote.getGamma(), encryptionParameters),
-						vote.getPhis().stream().map(bi -> GqElementFactory.fromValue(bi, encryptionParameters)).collect(Collectors.toList())))
+				.map(encryptedVoteJson -> {
+					try {
+						return objectMapper.reader().withAttribute("group", encryptionParameters)
+								.readValue(encryptedVoteJson, ElGamalMultiRecipientCiphertext.class);
+					} catch (IOException e) {
+						throw new UncheckedIOException("Failed to deserialize encrypted vote.", e);
+					}
+				})
 				.collect(Collectors.toList());
 
 		// Get the election public key.

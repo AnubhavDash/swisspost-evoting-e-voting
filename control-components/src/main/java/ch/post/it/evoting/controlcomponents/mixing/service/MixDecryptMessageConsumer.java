@@ -120,8 +120,8 @@ public class MixDecryptMessageConsumer {
 		}
 	}
 
-	@RabbitListener(id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
-			+ ".partialMixingDecryptionRequestQueue", queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false")
+	@RabbitListener(queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false", id =
+			ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX + ".partialMixingDecryptionRequestQueue")
 	public void onMessage(Message message) throws IOException, KeyManagementException, PayloadSignatureException {
 		byte[] messageBody = message.getBody();
 		byte[] mixnetStateBytes = new byte[messageBody.length - 1];

@@ -111,8 +111,6 @@ public final class Constants {
 
 	public static final String PARAMETER_PATH_VOTE = "pathVote";
 
-	public static final String PATH_ORCHESTRATOR = "pathOrchestrator";
-
 	public static final String VERIFICATION_CARD_ID = "verificationCardId";
 
 	public static final String PARAMETER_PATH_COMPUTE_CHOICE_CODES_REQUEST = "pathComputeChoiceCodesRequest";
@@ -156,6 +154,8 @@ public final class Constants {
 	public static final String VV = "VV";
 
 	public static final String OR = "OR";
+
+	public static final String MO = "MO";
 
 	public static final String PARAMETER_PATH_CONFIRMATIONS = "pathConfirmations";
 

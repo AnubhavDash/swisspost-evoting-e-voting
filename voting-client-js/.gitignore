@@ -6,7 +6,7 @@ dist/
 ov-api*tgz
 **/target/
 coverage/
-vendors/
+vendor/
 
 # Logs
 *.log

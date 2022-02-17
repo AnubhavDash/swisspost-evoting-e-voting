@@ -39,6 +39,7 @@
 		<module>evoting-dependencies</module>
 		<module>cryptolib</module>
 		<module>domain</module>
+		<module>distributed-processing</module>
 		<module>logger</module>
 		<module>voting-server</module>
 		<module>control-components</module>

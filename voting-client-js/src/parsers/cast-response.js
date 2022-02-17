@@ -3,8 +3,6 @@
  */
 /* jshint maxlen: 666  */
 
-const certificateService = require('cryptolib-js/src/certificate').newService();
-
 module.exports = (function () {
 	'use strict';
 

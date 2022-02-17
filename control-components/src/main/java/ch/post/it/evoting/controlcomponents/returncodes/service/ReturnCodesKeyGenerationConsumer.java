@@ -46,7 +46,8 @@ public class ReturnCodesKeyGenerationConsumer {
 		this.returnCodesKeyService = returnCodesKeyService;
 	}
 
-	@RabbitListener(id= ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX+".generation.keygen.request.queue", queues = "${generation.keygen.request.queue}", autoStartup = "false")
+	@RabbitListener(queues = "${generation.keygen.request.queue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+			+ ".generation.keygen.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws SafeStreamDeserializationException, InterruptedException {
 
 		final byte[] body = message.getBody();

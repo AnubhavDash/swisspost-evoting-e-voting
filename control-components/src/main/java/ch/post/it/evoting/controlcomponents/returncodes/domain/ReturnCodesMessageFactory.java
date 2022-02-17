@@ -18,12 +18,6 @@ public class ReturnCodesMessageFactory {
 		this.mapper = mapper;
 	}
 
-	public ReturnCodesMessage buildPartialDecryptPccExponentiationProofLogMessage(ControlComponentContext context,
-			PartialDecryptPccExponentiationProof exponentiationProof) {
-
-		return new ReturnCodesMessage(mapper, new PartialDecryptPccExponentiationProofLog(context, exponentiationProof));
-	}
-
 	public ReturnCodesMessage buildLongChoiceReturnCodesShareExponentiationProofLogMessage(ControlComponentContext context,
 			LongChoiceReturnCodesShareExponentiationProof exponentiationProof) {
 		return new ReturnCodesMessage(mapper, new LongChoiceReturnCodesShareExponentiationProofLog(context, exponentiationProof));

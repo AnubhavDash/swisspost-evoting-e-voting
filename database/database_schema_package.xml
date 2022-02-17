@@ -40,6 +40,11 @@
 			<directory>${project.basedir}/../voting-server/extended-authentication/extended-authentication-services/src/main/resources/db/migration</directory>
 			<outputDirectory>.</outputDirectory>
 		</fileSet>
+		<!-- Voting server - Message Broker Orchestrator -->
+		<fileSet>
+			<directory>${project.basedir}/../voting-server/message-broker-orchestrator/src/main/resources/db/migration</directory>
+			<outputDirectory>.</outputDirectory>
+		</fileSet>
 		<!-- Voting server - Orchestrator -->
 		<fileSet>
 			<directory>${project.basedir}/../voting-server/orchestrator/orchestrator-main/src/main/resources/db/migration</directory>

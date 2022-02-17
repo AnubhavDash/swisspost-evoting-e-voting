@@ -12,8 +12,12 @@ import retrofit2.Retrofit;
  */
 public class RemoteClientProducer {
 
+	private RemoteClientProducer() {
+		// Intentionally left blank.
+	}
+
 	public static <T> T createRestClient(String url, Class<T> clazz) {
-		Retrofit client = RestClientConnectionManager.getInstance().getRestClient(url);
+		Retrofit client = RestClientConnectionManager.getInstance().getRestClientWithJacksonConverter(url);
 		return client.create(clazz);
 	}
 }

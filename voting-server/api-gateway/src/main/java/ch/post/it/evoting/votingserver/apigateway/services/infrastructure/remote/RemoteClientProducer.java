@@ -35,6 +35,8 @@ public class RemoteClientProducer {
 
 	private static final String URI_ORCHESTRATOR_CONTEXT = System.getenv("ORCHESTRATOR_CONTEXT_URL");
 
+	private static final String URI_MESSAGE_BROKER_ORCHESTRATOR_CONTEXT = System.getenv("MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL");
+
 	@Produces
 	CertificateServiceClient certificateServiceClient() {
 		return ClientUtil.createRestClient(URI_CERTIFICATES_SERVICE, CertificateServiceClient.class);

@@ -31,7 +31,6 @@ import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.extendedkeystore.KeyStoreService;
 import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
-import ch.post.it.evoting.cryptolib.api.proofs.ProofsServiceAPI;
 import ch.post.it.evoting.cryptolib.api.securerandom.CryptoAPIRandomString;
 import ch.post.it.evoting.cryptolib.api.services.ServiceFactory;
 import ch.post.it.evoting.cryptolib.api.stores.StoresServiceAPI;
@@ -49,7 +48,6 @@ import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreSer
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.keystore.KeyStoreReader;
 import ch.post.it.evoting.cryptolib.primitives.service.PrimitivesServiceFactoryHelper;
-import ch.post.it.evoting.cryptolib.proofs.service.ProofsServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesServiceImpl;
 import ch.post.it.evoting.cryptolib.stores.service.PollingStoresServiceFactory;
@@ -237,16 +235,6 @@ public class SecureDataManagerConfig {
 	@Bean
 	public static PropertySourcesPlaceholderConfigurer propertyPlaceholderConfigurer() {
 		return new PropertySourcesPlaceholderConfigurer();
-	}
-
-	@Bean
-	public ServiceFactory<ProofsServiceAPI> proofsServiceAPIServiceFactory(final GenericObjectPoolConfig genericObjectPoolConfig) {
-		return ProofsServiceFactoryHelper.getFactoryOfThreadSafeServices(genericObjectPoolConfig);
-	}
-
-	@Bean
-	public ProofsServiceAPI proofsServiceAPI(final ServiceFactory<ProofsServiceAPI> proofsServiceAPIServiceFactory) throws GeneralCryptoLibException {
-		return proofsServiceAPIServiceFactory.create();
 	}
 
 	@Bean

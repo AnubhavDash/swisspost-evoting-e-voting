@@ -413,24 +413,6 @@ if (isWorker) {
 			 */
 			getAuthentication: function () {
 				return workers.main.invoke('getAuthentication', '');
-			},
-
-			/**
-             Requests the serialized encryption parameters from the main worker
-             @memberof! OvApi
-             @returns {Object} The serialized encryption parameters
-			 */
-			getSerializedEncryptionParams: function () {
-				return workers.main.invoke('getSerializedEncryptionParams');
-			},
-
-			/**
-             Requests the serialized verification card secret from the main worker
-             @memberof! OvApi
-             @returns {String} The verification card secret
-			 */
-			getSerializedVerificationCardSecret: function () {
-				return workers.main.invoke('getSerializedVerificationCardSecret');
 			}
 		};
 	};

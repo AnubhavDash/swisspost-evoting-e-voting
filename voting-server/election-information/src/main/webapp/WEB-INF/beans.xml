@@ -25,7 +25,6 @@
 			ch.post.it.evoting.votingserver.electioninformation.services.domain.service.confirmation.ConfirmationMessageCredentialIdValidationDecorator
 		</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VoteIdsRuleDecorator</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.EncryptedOptionsRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VoteCertificateChainValidationRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VoteCorrectnessRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotBoxContentRepositoryDecorator</class>

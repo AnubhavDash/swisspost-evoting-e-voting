@@ -20,6 +20,7 @@
 	<modules>
 		<module>commons</module>
 		<module>orchestrator</module>
+		<module>message-broker-orchestrator</module>
 		<module>certificate-registry</module>
 		<module>extended-authentication</module>
 		<module>api-gateway</module>

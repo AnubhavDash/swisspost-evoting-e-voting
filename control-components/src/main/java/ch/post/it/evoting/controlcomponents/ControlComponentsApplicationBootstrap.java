@@ -29,10 +29,11 @@ import ch.post.it.evoting.controlcomponents.returncodes.securelogger.SecureLogAp
 @Component
 public class ControlComponentsApplicationBootstrap {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(ControlComponentsApplicationBootstrap.class);
-
 	public static final String MIXING_CONTAINER_PREFIX = "mixing";
 	public static final String CHOICE_CODES_CONTAINER_PREFIX = "choicecodes";
+	public static final String RABBITMQ_EXCHANGE = "evoting-exchange";
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(ControlComponentsApplicationBootstrap.class);
 	private static final String KEY_ALIAS = "ccncakey";
 
 	private final NodeKeysActivator nodeKeysActivator;
@@ -40,9 +41,11 @@ public class ControlComponentsApplicationBootstrap {
 	private final String keyStoreFile;
 
 	@Bean
-	boolean isApplicationBootstrapEnabled(@Value("${application.bootstrap.enabled:true}") String enabled) {
-		LOGGER.info("Application bootstrapped enabled {}", enabled );
-		return Boolean.valueOf(enabled);
+	boolean isApplicationBootstrapEnabled(
+			@Value("${application.bootstrap.enabled:true}")
+			final String enabled) {
+		LOGGER.info("Application bootstrapped enabled {}", enabled);
+		return Boolean.parseBoolean(enabled);
 	}
 
 	private final String passwordFile;

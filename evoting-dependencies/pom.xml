@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
 				 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
@@ -51,6 +52,7 @@
 		<cryptolib.version>${project.version}</cryptolib.version>
 		<cryptolib-js.version>${project.version}</cryptolib-js.version>
 		<domain.version>${project.version}</domain.version>
+		<distributed-processing.version>${project.version}</distributed-processing.version>
 		<ech-counter.version>${project.version}</ech-counter.version>
 		<ech-file-converter.version>${project.version}</ech-file-converter.version>
 		<integration-tools-packager.version>${project.version}</integration-tools-packager.version>
@@ -67,8 +69,8 @@
 		<awaitility.version>4.1.1</awaitility.version>
 		<bouncycastle.version>1.70</bouncycastle.version>
 		<build.version>${project.version}</build.version>
-		<crypto-primitives.version>0.12.0.3</crypto-primitives.version>
-		<crypto-primitives-domain.version>0.12.0.12</crypto-primitives-domain.version>
+		<crypto-primitives.version>0.12.0.4</crypto-primitives.version>
+		<crypto-primitives-domain.version>0.12.0.13</crypto-primitives-domain.version>
 		<commons-beanutils.version>1.9.4</commons-beanutils.version>
 		<commons-cli.version>1.4</commons-cli.version>
 		<commons-codec.version>1.15</commons-codec.version>
@@ -153,6 +155,11 @@
 				<groupId>ch.post.it.evoting.domain</groupId>
 				<artifactId>domain</artifactId>
 				<version>${domain.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.distributedprocessing</groupId>
+				<artifactId>distributed-processing</artifactId>
+				<version>${distributed-processing.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>

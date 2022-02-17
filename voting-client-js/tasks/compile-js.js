@@ -10,9 +10,7 @@ const eslint = require('gulp-eslint');
 const cache = require('gulp-cached');
 const browserify = require('browserify');
 const babelify = require('babelify');
-const log = require('fancy-log');
 const gulpif = require('gulp-if');
-const uglify = require('gulp-uglify');
 const sourcemaps = require('gulp-sourcemaps');
 const source = require('vinyl-source-stream');
 const buffer = require('vinyl-buffer');
@@ -103,21 +101,7 @@ gulp.task('unit-tests:all', function (done) {
 });
 
 
-gulp.task('unit-tests:proofs', function (done) {
-	if (argv['skip-unit-tests']) {
-		console.log('[!] unit-tests skipped [!]');
-		done();
-		return;
-	}
-
-	new KarmaServer({
-		configFile: __dirname + '/../karma-proofs.conf.js',
-		singleRun: true,
-	}, done).start();
-
-});
-
-gulp.task('unit-tests', gulp.series('unit-tests:all'/*, 'unit-tests:proofs'*/));
+gulp.task('unit-tests', gulp.series('unit-tests:all'));
 
 /**
  * Bundles, minifies (if production flag is true), generates the
@@ -133,7 +117,9 @@ const compileBundle = function (browserifyStream, bundleFilename, uglifyCode, cb
 	}
 
 	return browserifyStream.bundle(cb)
-		.on('error', log)
+		.on('error', (e) => {
+			console.log(e);
+		})
 		.pipe(source(bundleFilename))
 		.pipe(buffer())
 		.pipe(concat(uglifyCode ? paths.js.bundleMinFile : paths.js.bundleFile))

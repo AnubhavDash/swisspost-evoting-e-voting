@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.domain.returncodes;
 
-import static ch.post.it.evoting.cryptoprimitives.ConversionService.integerToString;
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.Objects;

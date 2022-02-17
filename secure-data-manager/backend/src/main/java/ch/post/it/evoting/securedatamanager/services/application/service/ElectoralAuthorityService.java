@@ -106,7 +106,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAuthorityDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
-import ch.post.it.evoting.securedatamanager.services.domain.service.utils.ElGamalPublicKeyCombinerWithCompression;
+import ch.post.it.evoting.securedatamanager.services.domain.service.utils.ElGamalPublicKeyCombiner;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
@@ -522,7 +522,7 @@ public class ElectoralAuthorityService {
 
 		final List<ElGamalPublicKey> mixingPublicKeys = getMixingElGamalPublicKeys(electionEventId, electoralAuthorityId, mixingKeysJsonArray);
 
-		ElGamalPublicKey electionPublicKey = combineUsingCompression(electoralAuthorityPublicKey, mixingPublicKeys);
+		ElGamalPublicKey electionPublicKey = combinePublicKeys(electoralAuthorityPublicKey, mixingPublicKeys);
 
 		boolean areElectoralAuthorityKeysSerialized = createEBKeysSerializer
 				.serializeElectionPublicKeys(outputFolder, electoralAuthorityId, electionPublicKey, electoralAuthorityPublicKey);
@@ -533,11 +533,11 @@ public class ElectoralAuthorityService {
 
 	}
 
-	public ElGamalPublicKey combineUsingCompression(ElGamalPublicKey electoralAuthorityPublicKey, List<ElGamalPublicKey> mixingPublicKeys) {
+	private ElGamalPublicKey combinePublicKeys(ElGamalPublicKey electoralAuthorityPublicKey, List<ElGamalPublicKey> mixingPublicKeys) {
 
 		ElGamalPublicKey combinedPublicKey;
 		try {
-			combinedPublicKey = new ElGamalPublicKeyCombinerWithCompression().combine(electoralAuthorityPublicKey, mixingPublicKeys);
+			combinedPublicKey = new ElGamalPublicKeyCombiner().combine(electoralAuthorityPublicKey, mixingPublicKeys);
 		} catch (GeneralCryptoLibException e) {
 			throw new ElectoralAuthorityServiceException("Exception when trying to combine public keys: " + e.getMessage(), e);
 		}

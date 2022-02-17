@@ -21,7 +21,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -83,7 +83,7 @@ class LongReturnCodesSharePayloadTest extends MapperSetUp {
 			payloadNode.put("isCastCode", false);
 			payloadNode.put("nodeId", NODE_ID);
 
-			final ArrayNode electionPublicKeyNode = SerializationUtils.createLCCNode(longChoiceCodes);
+			final ArrayNode electionPublicKeyNode = SerializationUtils.createGqGroupVectorNode(longChoiceCodes);
 			payloadNode.set("longChoiceReturnCodeShare", electionPublicKeyNode);
 
 			payloadNode.put("voterChoiceReturnCodeGenerationPublicKey", bigIntegerToHex(publicKey.getValue()));

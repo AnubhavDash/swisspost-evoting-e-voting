@@ -4,8 +4,8 @@
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
-import static ch.post.it.evoting.cryptoprimitives.ConversionService.stringToInteger;
 import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.stringToInteger;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -45,7 +45,7 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
@@ -337,7 +337,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		final GqGroup gqGroup = pk_setup.getGroup();
 		final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
-		final BigInteger p = gqGroup.getP();
 		final RandomService randomService = new RandomService();
 		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(getBallot(verificationCardSet));
 
@@ -350,7 +349,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		// Algorithm.
 		List<String> L_pCC = new ArrayList<>();
-		final ElGamalMultiRecipientPublicKey pk_setup_hat = pk_setup.compress(n);
 		for (int i = 0; i < N_E; i++) {
 			final String vc_id = cryptoPrimitives.genRandomBase16String(l_ID).toLowerCase();
 			final ElGamalMultiRecipientKeyPair verificationCardKeyPair = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, 1, randomService);
@@ -373,7 +371,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 			// Compute c_pCC_id.
 			final ZqElement hpCC_id_exponent = ZqElement.create(cryptoPrimitives.genRandomInteger(gqGroup.getQ()), zqGroup);
-			final ElGamalMultiRecipientCiphertext c_pCC_id = ElGamalMultiRecipientCiphertext.getCiphertext(hpCC_id, hpCC_id_exponent, pk_setup_hat);
+			final ElGamalMultiRecipientCiphertext c_pCC_id = ElGamalMultiRecipientCiphertext.getCiphertext(hpCC_id, hpCC_id_exponent, pk_setup);
 
 			// Generate BCK_id.
 			final String BCK_id = voterCodesService.generateBallotCastingKey();
@@ -386,7 +384,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 					Collections.singletonList(hashService.hashAndSquare(CK_id.getValue(), gqGroup)));
 
 			final ZqElement hCKExponent = ZqElement.create(cryptoPrimitives.genRandomInteger(gqGroup.getQ()), zqGroup);
-			final ElGamalMultiRecipientCiphertext c_ck_id = ElGamalMultiRecipientCiphertext.getCiphertext(hCK_id, hCKExponent, pk_setup_hat);
+			final ElGamalMultiRecipientCiphertext c_ck_id = ElGamalMultiRecipientCiphertext.getCiphertext(hCK_id, hCKExponent, pk_setup);
 
 			// Outputs.
 			vc.add(vc_id);

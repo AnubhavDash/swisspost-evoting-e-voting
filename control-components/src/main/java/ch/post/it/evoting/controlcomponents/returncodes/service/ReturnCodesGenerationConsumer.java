@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -51,8 +52,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
-import ch.post.it.evoting.cryptoprimitives.ConversionService;
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ChoiceCodeGenerationDTO;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
@@ -65,6 +64,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKe
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
@@ -140,7 +140,8 @@ public class ReturnCodesGenerationConsumer {
 		this.electionSigningKeysService = electionSigningKeysService;
 	}
 
-	@RabbitListener(id= ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX+".generation.computation.request.queue", queues = "${generation.computation.request.queue}", autoStartup = "false")
+	@RabbitListener(queues = "${generation.computation.request.queue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+			+ ".generation.computation.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException {
 		checkNotNull(message);
 
@@ -192,7 +193,7 @@ public class ReturnCodesGenerationConsumer {
 				allowListRepository.save(existingAllowListEntity.get());
 				LOGGER.debug("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			} else {
-				AllowListEntity allowListEntity = new AllowListEntity(electionEventId,verificationCardSetId,payloadAllowList);
+				AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, payloadAllowList);
 				allowListRepository.save(allowListEntity);
 				LOGGER.debug("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			}
@@ -257,7 +258,7 @@ public class ReturnCodesGenerationConsumer {
 			final ElGamalMultiRecipientCiphertext c_pCC_id = returnCodeGenerationInput.getEncryptedHashedSquaredPartialChoiceReturnCodes();
 			final ElGamalMultiRecipientCiphertext c_expPCC_j_id = c_pCC_id.exponentiate(k_j_id);
 
-			final List<String> i_aux = Arrays.asList(ee, vc_id, "GenEncLongCodeShares", ConversionService.integerToString(nodeID));
+			final List<String> i_aux = Arrays.asList(ee, vc_id, "GenEncLongCodeShares", integerToString(nodeID));
 
 			// Compute pi_expPCC_j_id.
 			final GroupVector<GqElement, GqGroup> basesPCC = c_pCC_id.getPhi().prepend(c_pCC_id.getGamma()).prepend(g);

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.domain;
 
@@ -36,7 +36,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
@@ -64,6 +64,7 @@ import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
 import ch.post.it.evoting.cryptoprimitives.mixnet.ZeroArgument;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.DecryptionProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.PlaintextEqualityProof;
 
 public class SerializationUtils extends MapperSetUp {
 
@@ -349,11 +350,11 @@ public class SerializationUtils extends MapperSetUp {
 		return rootNode;
 	}
 
-	public static ArrayNode createLCCNode(final GroupVector<GqElement, GqGroup> longChoiceCodes) {
-		final ArrayNode lccArrayNode = mapper.createArrayNode();
-		longChoiceCodes.forEach(lcc -> lccArrayNode.add(bigIntegerToHex(lcc.getValue())));
+	public static ArrayNode createGqGroupVectorNode(final GroupVector<GqElement, GqGroup> groupVector) {
+		final ArrayNode arrayNode = mapper.createArrayNode();
+		groupVector.forEach(lcc -> arrayNode.add(bigIntegerToHex(lcc.getValue())));
 
-		return lccArrayNode;
+		return arrayNode;
 	}
 
 	public static JsonNode createLVCCNode(final GqElement longVoteCastCode) {
@@ -368,6 +369,26 @@ public class SerializationUtils extends MapperSetUp {
 		final ObjectNode rootNode = mapper.createObjectNode();
 		rootNode.put("e", bigIntegerToHex(exponentiationProof.get_e().getValue()));
 		rootNode.put("z", bigIntegerToHex(exponentiationProof.get_z().getValue()));
+
+		return rootNode;
+	}
+
+	public static ArrayNode createExponentiationProofsNode(final GroupVector<ExponentiationProof, ZqGroup> exponentiationProofs) {
+		final ArrayNode arrayNode = mapper.createArrayNode();
+		exponentiationProofs.forEach(proof -> arrayNode.add(createExponentiationProofNode(proof)));
+
+		return arrayNode;
+	}
+
+	public static ObjectNode createPlaintextEqualityProofNode(final PlaintextEqualityProof plaintextEqualityProof) {
+		final ObjectNode rootNode = mapper.createObjectNode();
+		rootNode.put("e", bigIntegerToHex(plaintextEqualityProof.get_e().getValue()));
+
+		final ArrayNode arrayNode = mapper.createArrayNode();
+		plaintextEqualityProof.get_z()
+				.forEach(el -> arrayNode.add(bigIntegerToHex(el.getValue())));
+
+		rootNode.set("z", arrayNode);
 
 		return rootNode;
 	}

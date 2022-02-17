@@ -4,11 +4,7 @@
 /* global require */
 /* global OV */
 
-const {ImmutableBigInteger} = require('crypto-primitives-ts/lib/cjs/immutable_big_integer');
-const {GqGroup} = require('crypto-primitives-ts/lib/cjs/math/gq_group');
-const {ZqGroup} = require('crypto-primitives-ts/lib/cjs/math/zq_group');
-const {ZqElement} = require('crypto-primitives-ts/lib/cjs/math/zq_element');
-const {checkNotNull} = require("crypto-primitives-ts/lib/cjs/validation/preconditions");
+const createConfirmMessage = require("../protocol/create-confirm-message");
 
 module.exports = (function () {
 	'use strict';
@@ -22,25 +18,12 @@ module.exports = (function () {
 	const createConfirmRequest = function (ballotCastingKey) {
 
 		// generate confirmation key
+		const primitivesParams = session('primitivesParams');
 
-		// prepare the context
-		const serialized_p = checkNotNull(session('encParams').serializedP);
-		const serialized_q = checkNotNull(session('encParams').serializedQ);
-		const serialized_g = checkNotNull(session('encParams').serializedG);
-		const p = ImmutableBigInteger.fromString(serialized_p);
-		const q = ImmutableBigInteger.fromString(serialized_q);
-		const g = ImmutableBigInteger.fromString(serialized_g);
-		const encryptionParameters = new GqGroup(p, q, g);
-
-		const verificationCardSecretKey = ZqElement.create(
-			ImmutableBigInteger.fromString(session('verificationCardSecret').toString()),
-			ZqGroup.sameOrderAs(encryptionParameters)
-		);
-
-		const confirmationKey = OV.createConfirmMessage(
+		const confirmationKey = createConfirmMessage(
 			ballotCastingKey,
-			verificationCardSecretKey,
-			encryptionParameters
+			primitivesParams.verificationCardSecretKey,
+			primitivesParams.encryptionGroup
 		);
 
 		// encode the confirmation key in base 64

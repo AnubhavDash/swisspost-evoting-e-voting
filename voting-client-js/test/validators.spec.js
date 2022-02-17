@@ -45,10 +45,4 @@ describe('Validators api', function () {
 			});
 		}).toThrow(new Error(errorMessage));
 	});
-
-	it('should parse a ballot box response', function () {
-		expect(function () {
-			OV.parseEncryptionParams(TD.authResponse);
-		}).not.toThrow();
-	});
 });

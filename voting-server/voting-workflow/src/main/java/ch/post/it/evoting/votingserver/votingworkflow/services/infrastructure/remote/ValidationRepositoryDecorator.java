@@ -32,17 +32,7 @@ public abstract class ValidationRepositoryDecorator implements ValidationReposit
 	private ValidationRepository validationRepository;
 
 	/**
-	 * @see ValidationRepository#validateVoteInVV(String,
-	 * String, Vote)
-	 */
-	@Override
-	public ValidationResult validateVoteInVV(String tenantId, String electionEventId, Vote vote) throws ResourceNotFoundException {
-		return validationRepository.validateVoteInVV(tenantId, electionEventId, vote);
-	}
-
-	/**
-	 * @see ValidationRepository#validateVoteInEI(String,
-	 * String, Vote)
+	 * @see ValidationRepository#validateVoteInEI(String, String, Vote)
 	 */
 	@Override
 	public ValidationResult validateVoteInEI(String tenantId, String electionEventId, Vote vote) throws ResourceNotFoundException {
@@ -50,8 +40,7 @@ public abstract class ValidationRepositoryDecorator implements ValidationReposit
 	}
 
 	/**
-	 * @see ValidationRepository#validateElectionDatesInEI(String,
-	 * String, String)
+	 * @see ValidationRepository#validateElectionDatesInEI(String, String, String)
 	 */
 	@Override
 	public ValidationResult validateElectionDatesInEI(String tenantId, String electionEventId, String ballotBoxId) throws ResourceNotFoundException {
@@ -67,8 +56,7 @@ public abstract class ValidationRepositoryDecorator implements ValidationReposit
 	}
 
 	/**
-	 * @see ValidationRepository#validateVote(String,
-	 * String, Vote)
+	 * @see ValidationRepository#validateVote(String, String, Vote)
 	 */
 	@Override
 	public ValidationVoteResult validateVote(String tenantId, String electionEventId, Vote vote) throws ResourceNotFoundException {

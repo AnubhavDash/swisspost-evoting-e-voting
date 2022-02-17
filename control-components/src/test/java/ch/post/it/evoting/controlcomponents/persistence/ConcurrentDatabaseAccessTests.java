@@ -20,6 +20,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.google.common.base.Strings;
 
@@ -35,6 +36,7 @@ import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.Comput
  * state. Optimistic locking put in place guarantees that. 
  */
 @SpringBootTest
+@ActiveProfiles("test")
 class ConcurrentDatabaseAccessTests {
 
 	@Autowired

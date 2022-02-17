@@ -13,18 +13,18 @@ module.exports = (function () {
 	 * Implements the CreateConfirmMessage algorithm described in the cryptographic protocol.
 	 * Generates a confirmation key.
 	 *
-	 * @param BCK_id the ballot casting key
-	 * @param k_id the verification card secret key
-	 * @param group the encryption parameters {GqGroup} context
-	 * @returns {GqElement} the confirmation key
+	 * @param {string} ballotCastingKey, BCK_id the ballot casting key
+	 * @param {ZqElement} verificationCardSecretKey, k_id the verification card secret key
+	 * @param {GqGroup} group, the encryption parameters context
+	 * @returns {GqElement}, CK_id the confirmation key
 	 */
 	const createConfirmMessage = function (
-		BCK_id,
-		k_id,
+		ballotCastingKey,
+		verificationCardSecretKey,
 		group
 	) {
-		checkNotNull(BCK_id);
-		checkNotNull(k_id);
+		const BCK_id = checkNotNull(ballotCastingKey);
+		const k_id = checkNotNull(verificationCardSecretKey);
 		checkNotNull(group);
 
 		checkArgument(BCK_id.length === 9, "The ballot casting key length must be 9");
@@ -33,9 +33,9 @@ module.exports = (function () {
 
 		const hashService = new HashService();
 		const hBCK_id = hashService.hashAndSquare(stringToInteger(BCK_id), group);
-		const CK_id = hBCK_id.exponentiate(k_id);
 
-		return CK_id;
+		// CK_id
+		return hBCK_id.exponentiate(k_id);
 	};
 
 	return createConfirmMessage;

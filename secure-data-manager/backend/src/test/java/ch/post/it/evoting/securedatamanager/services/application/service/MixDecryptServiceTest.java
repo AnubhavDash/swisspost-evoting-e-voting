@@ -12,8 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import ch.post.it.evoting.cryptoprimitives.GroupVector;
-import ch.post.it.evoting.cryptoprimitives.TestGroupSetup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
@@ -23,6 +22,8 @@ import ch.post.it.evoting.cryptoprimitives.hashing.TestHashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.mixnet.MixnetService;
+import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
+import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 
@@ -129,11 +130,15 @@ class MixDecryptServiceTest extends TestGroupSetup {
 
 	@Test
 	void testThatResultContainsVerifiableShuffleForMoreThanOneCiphertext() {
-		int numCiphertexts = TestGroupSetup.secureRandom.nextInt(TestGroupSetup.gqGroup.getQ().intValueExact() - 4) + 2;
-		GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> moreThanOneCiphertexts = elGamalGenerator
+		final GqGroup largeGroup = GroupTestData.getLargeGqGroup();
+		final ElGamalGenerator largeElGamalGenerator = new ElGamalGenerator(largeGroup);
+		final ElGamalMultiRecipientKeyPair largeElectoralBoardKeyPair = ElGamalMultiRecipientKeyPair.genKeyPair(largeGroup, keySize, new RandomService());
+
+		int numCiphertexts = TestGroupSetup.secureRandom.nextInt(5) + 2;
+		GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> moreThanOneCiphertexts = largeElGamalGenerator
 				.genRandomCiphertextVector(numCiphertexts, ciphertextsSize);
 		MixDecryptService.Result result = mixingDecryptionService
-				.mixDecryptOffline(moreThanOneCiphertexts, remainingElectionPublicKey, electoralBoardKeyPair, ee, bb);
+				.mixDecryptOffline(moreThanOneCiphertexts, largeElectoralBoardKeyPair.getPublicKey(), largeElectoralBoardKeyPair, ee, bb);
 		assertTrue(result.getVerifiableShuffle().isPresent());
 		assertNotNull(result.getVerifiablePlaintextDecryption());
 		assertNotNull(result.getVerifiablePlaintextDecryption());
