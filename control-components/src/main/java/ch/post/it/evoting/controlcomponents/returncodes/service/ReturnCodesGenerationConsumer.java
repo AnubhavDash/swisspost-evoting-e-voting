@@ -186,8 +186,9 @@ public class ReturnCodesGenerationConsumer {
 
 			if (existingAllowListEntity.isPresent()) {
 				List<String> existingAllowList = existingAllowListEntity.get().getAllowList();
-				existingAllowList.addAll(payloadAllowList);
-				existingAllowListEntity.get().setAllowList(existingAllowList);
+				List<String> mergedAllowList = new ArrayList<>(existingAllowList);
+				mergedAllowList.addAll(payloadAllowList);
+				existingAllowListEntity.get().setAllowList(mergedAllowList);
 				allowListRepository.save(existingAllowListEntity.get());
 				LOGGER.debug("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			} else {
