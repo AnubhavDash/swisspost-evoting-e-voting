@@ -49,12 +49,14 @@ maintain. We plan to fix code smells continuously in future versions of the e-vo
 
 ### JFrog X-Ray Analysis
 
-At the time of writing (February 2022), the published source code contains one directly dependent component with known vulnerabilities:
+At the time of writing (February 2022), the published source code contains one directly dependent Java component with known vulnerabilities:
 
 * H2 version 1.4.200 is affected by the vulnerability [CVE-2022-23221](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-23221).
 
 H2 is a Java database engine that we use for integration testing; in production, we use Oracle databases.
 We plan a major version update of H2 for the next version.
+
+In this release, we did not update the Javascript dependencies, but we plan to do so for the next release.
 
 
 ## Change Log Release 0.13
@@ -71,7 +73,7 @@ Release 0.13 includes the following functionalities and improvements:
 * Implemented synchronisation (via a database locking mechanism) during key generation operations. Introducing message validation and additional locking mechanisms to prevent mulitiple different responses to the same message. (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Incorporated the HashAndSquare operation before exponentiating to the Confirmation Key (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 * Merged the control components' Return Codes and mixing services.
-* Implemented the partial Choice Return Codes allow list in the GenVerDat and CreateLCCShare algorithms. This point refers to [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7)
+* Implemented the partial Choice Return Codes allow list in the GenVerDat and CreateLCCShare algorithms. This point refers to [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7).
 * Implemented the DecryptPCC_j algorithm in the control components.
 * Implemented the CreateVote algorithm using a TypeScript implementation of the crypto-primitives implementation (open-source).
 * Aligned the following algorithms:
@@ -83,6 +85,8 @@ Release 0.13 includes the following functionalities and improvements:
 * Removed key compression (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 * Removed the readObject method which could lead to insecure deserializations. This point refers
   to issue #YWH-PGM2323-44 mentioned in [Gitlab issue #32](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/32).
+* Fixed the lack of exception control in the class SanitizerDataHttpServletRequestWrapper This point refers
+  to issue #YWH-PGM2323-45 mentioned in [Gitlab issue #32](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/32).
 * Added the missing element to the signature of the ReturnCodeGenerationInput object (fixes the [Gitlab issue #4](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/issues/4))
 * Removed unused cryptolib code for ElGamal encryption and zero-knowledge proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Merged both Secure Data Manager backends and removed the second dependency on an external Tomcat application server (plus its associated WAR artifacts).
