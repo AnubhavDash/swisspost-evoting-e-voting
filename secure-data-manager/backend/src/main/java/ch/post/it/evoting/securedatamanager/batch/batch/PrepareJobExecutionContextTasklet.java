@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -66,7 +66,7 @@ public class PrepareJobExecutionContextTasklet implements Tasklet {
 			final String platformRootCACertificate = (String) jobParameters.get(Constants.PLATFORM_ROOT_CA_CERTIFICATE);
 			jobExecutionContext.setPlatformRootCACertificate(platformRootCACertificate);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			LOGGER.error("Prepare job execution task failed.", e);
 			throw e;
 		}

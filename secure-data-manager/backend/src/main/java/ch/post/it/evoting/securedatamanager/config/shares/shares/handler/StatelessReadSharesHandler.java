@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.handler;
 
@@ -49,8 +49,8 @@ public class StatelessReadSharesHandler {
 	private final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI;
 
 	public StatelessReadSharesHandler(final PrivateKeySerializer privateKeySerializer, final SmartCardService smartcardService,
-			AsymmetricServiceAPI asymmetricService, ElGamalServiceAPI elGamalService,
-			ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI) {
+			final AsymmetricServiceAPI asymmetricService, final ElGamalServiceAPI elGamalService,
+			final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI) {
 		this.privateKeySerializer = privateKeySerializer;
 		this.smartcardService = smartcardService;
 		this.asymmetricServiceAPI = asymmetricService;
@@ -59,10 +59,10 @@ public class StatelessReadSharesHandler {
 	}
 
 	public Share readShare(final String pin, final PublicKey issuerPublicKey) throws SharesException {
-		Share share;
+		final Share share;
 		try {
 			share = smartcardService.read(pin, issuerPublicKey);
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("An error occurred while reading the smartcard", e);
 		}
 
@@ -70,10 +70,10 @@ public class StatelessReadSharesHandler {
 	}
 
 	public Share readShareElGamal(final String pin, final PublicKey issuerPublicKey) throws SharesException {
-		Share share;
+		final Share share;
 		try {
 			share = smartcardService.readElGamal(pin, issuerPublicKey);
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("An error occurred while reading the smartcard", e);
 		}
 
@@ -84,27 +84,27 @@ public class StatelessReadSharesHandler {
 	 * Returns a base64 encoded string, which contains the serialized share. The issuer public key is used to verify the signature of the smartcard.
 	 */
 	public String readShareAndStringify(final String pin, final PublicKey issuerPublicKey) throws SharesException {
-		Share share = readShare(pin, issuerPublicKey);
-		byte[] serializedShare = thresholdSecretSharingServiceAPI.serialize(share);
+		final Share share = readShare(pin, issuerPublicKey);
+		final byte[] serializedShare = thresholdSecretSharingServiceAPI.serialize(share);
 
 		return new String(Base64.getEncoder().encode(serializedShare), StandardCharsets.UTF_8);
 	}
 
 	public String readShareAndStringifyElGamal(final String pin, final PublicKey issuerPublicKey) throws SharesException {
-		Share share = readShareElGamal(pin, issuerPublicKey);
+		final Share share = readShareElGamal(pin, issuerPublicKey);
 
 		return Base64.getEncoder().encodeToString(thresholdSecretSharingServiceAPI.serialize(share));
 	}
 
 	public PrivateKey getPrivateKey(final Set<Share> shares, final PublicKey subjectPublicKey) throws SharesException {
-		PrivateKey privateKey;
+		final PrivateKey privateKey;
 		try {
 
-			byte[] recovered = thresholdSecretSharingServiceAPI.recover(shares);
+			final byte[] recovered = thresholdSecretSharingServiceAPI.recover(shares);
 			privateKey = privateKeySerializer.reconstruct(recovered, subjectPublicKey);
 
 			validateKeyPair(subjectPublicKey, privateKey);
-		} catch (KeyException | GeneralCryptoLibException e) {
+		} catch (final KeyException | GeneralCryptoLibException e) {
 			throw new SharesException("There was an error reconstructing the private key from the shares", e);
 		}
 
@@ -118,12 +118,12 @@ public class StatelessReadSharesHandler {
 
 		final Set<Share> shares = new HashSet<>();
 
-		for (String serializedShare : serializedShares) {
-			byte[] shareBytes = Base64.getDecoder().decode(serializedShare);
-			Share share;
+		for (final String serializedShare : serializedShares) {
+			final byte[] shareBytes = Base64.getDecoder().decode(serializedShare);
+			final Share share;
 			try {
 				share = thresholdSecretSharingServiceAPI.deserialize(shareBytes);
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new SharesException("There was an error while deserializing the shares", e);
 			}
 			shares.add(share);
@@ -137,22 +137,22 @@ public class StatelessReadSharesHandler {
 
 		final List<MultipleSharesContainer> multipleSharesContainers = new ArrayList<>();
 
-		for (String serializedShare : serializedShares) {
-			byte[] shareBytes = Base64.getDecoder().decode(serializedShare.getBytes(StandardCharsets.UTF_8));
+		for (final String serializedShare : serializedShares) {
+			final byte[] shareBytes = Base64.getDecoder().decode(serializedShare.getBytes(StandardCharsets.UTF_8));
 
-			MultipleSharesContainer multipleSharesContainer;
+			final MultipleSharesContainer multipleSharesContainer;
 			multipleSharesContainer = new MultipleSharesContainer(shareBytes, MultipleSharesContainer.getModulusFromSerializedData(shareBytes));
 			multipleSharesContainers.add(multipleSharesContainer);
 		}
 
-		ElGamalPrivateKeySharesService service = new ElGamalPrivateKeySharesService();
+		final ElGamalPrivateKeySharesService service = new ElGamalPrivateKeySharesService();
 		return service.recover(multipleSharesContainers, elGamalPublicKey);
 	}
 
 	public String getSmartcardLabel() throws SharesException {
 		try {
 			return smartcardService.readSmartcardLabel();
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("Error while trying to read the smartcard label", e);
 		}
 	}
@@ -162,30 +162,30 @@ public class StatelessReadSharesHandler {
 		if ("EL_GAMAL".equals(subjectPublicKey.getAlgorithm())) {
 
 			// The only number that will be member of any given group
-			String valueToEncrypt = "1";
+			final String valueToEncrypt = "1";
 
-			ElGamalPublicKeyAdapter elGamalPublicKeyAdapter = (ElGamalPublicKeyAdapter) subjectPublicKey;
-			ElGamalPublicKey elGamalPublicKey = elGamalPublicKeyAdapter.getPublicKey();
+			final ElGamalPublicKeyAdapter elGamalPublicKeyAdapter = (ElGamalPublicKeyAdapter) subjectPublicKey;
+			final ElGamalPublicKey elGamalPublicKey = elGamalPublicKeyAdapter.getPublicKey();
 
-			ElGamalPrivateKeyAdapter elGamalPrivateKeyAdapter = (ElGamalPrivateKeyAdapter) privateKey;
-			ElGamalPrivateKey elGamalPrivateKey = elGamalPrivateKeyAdapter.getPrivateKey();
+			final ElGamalPrivateKeyAdapter elGamalPrivateKeyAdapter = (ElGamalPrivateKeyAdapter) privateKey;
+			final ElGamalPrivateKey elGamalPrivateKey = elGamalPrivateKeyAdapter.getPrivateKey();
 
-			CryptoAPIElGamalEncrypter encrypter;
-			List<ZpGroupElement> decrypted;
+			final CryptoAPIElGamalEncrypter encrypter;
+			final List<ZpGroupElement> decrypted;
 
 			try {
 				encrypter = elGamalServiceAPI.createEncrypter(elGamalPublicKey);
-				List<String> toEncrypt = new ArrayList<>();
+				final List<String> toEncrypt = new ArrayList<>();
 				toEncrypt.add(valueToEncrypt);
-				ElGamalEncrypterValues elGamalEncrypterValues = encrypter.encryptStrings(toEncrypt);
+				final ElGamalEncrypterValues elGamalEncrypterValues = encrypter.encryptStrings(toEncrypt);
 
-				CryptoAPIElGamalDecrypter decrypter = elGamalServiceAPI.createDecrypter(elGamalPrivateKey);
+				final CryptoAPIElGamalDecrypter decrypter = elGamalServiceAPI.createDecrypter(elGamalPrivateKey);
 				decrypted = decrypter.decrypt(elGamalEncrypterValues.getElGamalCiphertext(), true);
 
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new SharesException("There was an error while validating the reconstructed private key with the given public key", e);
 			}
-			String decryptedValue = decrypted.get(0).getValue().toString();
+			final String decryptedValue = decrypted.get(0).getValue().toString();
 
 			if (!valueToEncrypt.equals(decryptedValue)) {
 				throw new SharesException("There was an error validating the reconstructed private key with the given public key");
@@ -195,16 +195,16 @@ public class StatelessReadSharesHandler {
 
 			final String testString = "foobar";
 
-			byte[] encryptedTestString;
-			byte[] decrypted;
+			final byte[] encryptedTestString;
+			final byte[] decrypted;
 
 			try {
 				encryptedTestString = asymmetricServiceAPI.encrypt(subjectPublicKey, testString.getBytes(StandardCharsets.UTF_8));
 				decrypted = asymmetricServiceAPI.decrypt(privateKey, encryptedTestString);
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new SharesException("There was an error while validating the reconstructed private key with the given public key", e);
 			}
-			String decryptedTestString = new String(decrypted, StandardCharsets.UTF_8);
+			final String decryptedTestString = new String(decrypted, StandardCharsets.UTF_8);
 
 			if (!testString.equals(decryptedTestString)) {
 				throw new SharesException("There was an error validating the reconstructed private key with the given public key");

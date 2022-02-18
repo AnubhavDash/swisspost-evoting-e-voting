@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -169,7 +169,7 @@ class BallotBoxDownloadServiceTest {
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionClosed);
 		doReturn(electionInformationClientMock).when(ballotBoxDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.error(500, ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(electionInformationClientMock).getRawBallotBox(anyString(), anyString(), anyString());
@@ -182,12 +182,12 @@ class BallotBoxDownloadServiceTest {
 
 	@Test
 	void whenDownloadClosedBallotBoxThenOk() throws IOException, BallotBoxDownloadException {
-		Path targetPath = Files.createTempDirectory("temp").resolve("downloadedBallotBox.csv");
+		final Path targetPath = Files.createTempDirectory("temp").resolve("downloadedBallotBox.csv");
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionClosed);
 		doReturn(electionInformationClientMock).when(ballotBoxDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(electionInformationClientMock).getRawBallotBox(anyString(), anyString(), anyString());
@@ -200,12 +200,12 @@ class BallotBoxDownloadServiceTest {
 
 	@Test
 	void whenDownloadingTestBallotBoxThenOk() throws IOException, BallotBoxDownloadException {
-		Path targetPath = Files.createTempDirectory("temp").resolve("downloadedBallotBox.csv");
+		final Path targetPath = Files.createTempDirectory("temp").resolve("downloadedBallotBox.csv");
 
 		when(ballotBoxRepository.list(any())).thenReturn(testBallotBoxJson);
 		doReturn(electionInformationClientMock).when(ballotBoxDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(electionInformationClientMock).getRawBallotBox(anyString(), anyString(), anyString());
@@ -218,12 +218,12 @@ class BallotBoxDownloadServiceTest {
 
 	@Test
 	void whenDownloadingBallotBoxToWrongPathThenFailWriting() throws IOException {
-		Path wrongPath = Paths.get("/wrongpath/downloadedBallotBox.csv");
+		final Path wrongPath = Paths.get("/wrongpath/downloadedBallotBox.csv");
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionClosed);
 		doReturn(electionInformationClientMock).when(ballotBoxDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute()).thenReturn(
 				Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(electionInformationClientMock).getRawBallotBox(anyString(), anyString(), anyString());
@@ -241,11 +241,11 @@ class BallotBoxDownloadServiceTest {
 
 		when(ballotBoxRepository.list(any())).thenReturn(testBallotBoxJson);
 		when(ballotBoxDownloadService.getOrchestratorClient()).thenReturn(orchestratorClientMock);
-		Call<ResponseBody> callMockInitial = mock(Call.class);
+		final Call<ResponseBody> callMockInitial = mock(Call.class);
 		when(callMockInitial.execute()).thenReturn(
 				Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), mixnetInitialPayloadJson)));
 		when(orchestratorClientMock.getMixnetInitialPayloads(tenantId, electionEventId, ballotBoxId)).thenReturn(callMockInitial);
-		Call<ResponseBody> callMockShuffle = mock(Call.class);
+		final Call<ResponseBody> callMockShuffle = mock(Call.class);
 		when(callMockShuffle.execute()).thenReturn(
 				Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), mixnetShufflePayloadJson)));
 		when(orchestratorClientMock.getMixnetShufflePayloads(tenantId, electionEventId, ballotBoxId)).thenReturn(callMockShuffle);
@@ -259,7 +259,7 @@ class BallotBoxDownloadServiceTest {
 	void whenDowloadingPayloadsWithBadMixnetInitialPayloadsJsonThenThrow() throws IOException {
 		when(ballotBoxRepository.list(any())).thenReturn(testBallotBoxJson);
 		when(ballotBoxDownloadService.getOrchestratorClient()).thenReturn(orchestratorClientMock);
-		Call<ResponseBody> callMockInitial = mock(Call.class);
+		final Call<ResponseBody> callMockInitial = mock(Call.class);
 		when(callMockInitial.execute()).thenReturn(Response.success(
 				ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), "mixnetInitialPayloadJson")));
 		when(orchestratorClientMock.getMixnetInitialPayloads(tenantId, electionEventId, ballotBoxId)).thenReturn(callMockInitial);
@@ -275,11 +275,11 @@ class BallotBoxDownloadServiceTest {
 	void whenDowloadingPayloadsWithBadMixnetShufflePayloadsJsonThenThrows() throws IOException {
 		when(ballotBoxRepository.list(any())).thenReturn(testBallotBoxJson);
 		when(ballotBoxDownloadService.getOrchestratorClient()).thenReturn(orchestratorClientMock);
-		Call<ResponseBody> callMockInitial = mock(Call.class);
+		final Call<ResponseBody> callMockInitial = mock(Call.class);
 		when(callMockInitial.execute()).thenReturn(
 				Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), mixnetInitialPayloadJson)));
 		when(orchestratorClientMock.getMixnetInitialPayloads(tenantId, electionEventId, ballotBoxId)).thenReturn(callMockInitial);
-		Call<ResponseBody> callMockShuffle = mock(Call.class);
+		final Call<ResponseBody> callMockShuffle = mock(Call.class);
 		when(callMockShuffle.execute()).thenReturn(Response.success(
 				ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), "mixnetShufflePayloadJson")));
 		when(orchestratorClientMock.getMixnetShufflePayloads(tenantId, electionEventId, ballotBoxId)).thenReturn(callMockShuffle);

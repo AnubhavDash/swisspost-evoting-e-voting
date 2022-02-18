@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.rsa;
@@ -23,7 +23,7 @@ class RSAPrivateKeySerializerTest {
 
 	@BeforeAll
 	static void beforeClass() {
-		AsymmetricServiceAPI asymmetricService = new AsymmetricService();
+		final AsymmetricServiceAPI asymmetricService = new AsymmetricService();
 		rsaKeyPairGenerator = new RSAKeyPairGenerator(asymmetricService);
 	}
 

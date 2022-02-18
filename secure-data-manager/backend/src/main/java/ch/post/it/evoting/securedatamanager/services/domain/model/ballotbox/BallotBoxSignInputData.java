@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.ballotbox;
 
@@ -11,7 +11,7 @@ public class BallotBoxSignInputData {
 		return privateKeyPEM;
 	}
 
-	public void setPrivateKeyPEM(String privateKeyPEM) {
+	public void setPrivateKeyPEM(final String privateKeyPEM) {
 		this.privateKeyPEM = privateKeyPEM;
 	}
 

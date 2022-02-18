@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -155,7 +155,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 
 		try {
 			return new String(Files.readAllBytes(ballotCastingKeyPath), StandardCharsets.UTF_8);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new IllegalStateException(
 					String.format("Error retrieving the ballot casting key for the base path %s, verificationCardSetId %s and verificationCardId %s.",
 							basePath, verificationCardSetId, verificationCardId), e);
@@ -250,7 +250,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			return mapper.reader().withAttribute("group", gqGroup).readValue(pathResolver
 					.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_OFFLINE,
 							Constants.SETUP_SECRET_KEY_FILE_NAME).toFile(), ElGamalMultiRecipientPrivateKey.class);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to deserialize set up secret key.", e);
 		}
 	}
@@ -264,7 +264,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 	}
 
 	private ZpGroupElement decryptPreVoteCastReturnCode(final ElGamalMultiRecipientCiphertext encryptedPreVoteCastReturnCode,
-			ElGamalMultiRecipientPrivateKey compressedSetupSecretKey) {
+			final ElGamalMultiRecipientPrivateKey compressedSetupSecretKey) {
 
 		final ElGamalMultiRecipientMessage pVCC_id = cryptoPrimitivesElGamalService
 				.getMessage(encryptedPreVoteCastReturnCode, compressedSetupSecretKey);
@@ -313,7 +313,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			final CodesMappingTableEntry codesMappingTableEntry;
 			try {
 				codesMappingTableEntry = voterCodesService.generateCodesMappingTableEntry(shortChoiceCodeAsBytes, longChoiceCode);
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new CreateVotingCardSetException("An error occurred while generating the mapping table codes.", e);
 			}
 
@@ -347,7 +347,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			keyAsBase64 = Base64.getEncoder().encodeToString(voterCastingCodeMappingEntry.getKey());
 			dataAsBase64 = Base64.getEncoder().encodeToString(voterCastingCodeMappingEntry.getData());
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			// error storing the Vote Cast Return Code in the Codes Mapping Table
 			logWriter.log(Level.ERROR, new LogContent.LogContentBuilder().logEvent(GENVCC_ERROR_STORING_VOTECASTCODE)
 					.electionEvent(enrichedBallot.getElectionEvent().getId()).user(Constants.ADMIN_ID).objectId(verificationCardSetId)
@@ -387,7 +387,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 		try {
 			longVoteCastReturnCode = voterCodesService
 					.generateLongReturnCode(electionEventId, verificationCardId, preVoteCastReturnCode, attributesWithCorrectness);
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			// error generating the long Vote Cast Return Code
 			logWriter.log(Level.ERROR, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENVCC_ERROR_GENERATING_LONGVOTECASTCODE)
 					.electionEvent(enrichedBallot.getElectionEvent().getId()).user(Constants.ADMIN_ID).objectId(verificationCardSetId)
@@ -432,7 +432,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 							holder.getCreateVotingCardSetCertificateProperties().getCredentialAuthCertificateProperties(),
 							holder.getCredentialCACert(), holder.getElectionCACert());
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CreateVotingCardSetException("An error occurred while generating the voters credential data pack: " + e.getMessage(), e);
 		}
 		return voterCredentialDataPack;
@@ -446,7 +446,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			logWriter.log(Level.DEBUG,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENSVPK_SUCCESS_VCIDS_GENERATED).user(Constants.ADMIN_ID)
 							.electionEvent(electionEventId).objectId(votingCardSetId).additionalInfo("vcid", votingCardId).createLogInfo());
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			logWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENSVPK_ERROR_GENERATING_VCID).user(Constants.ADMIN_ID)
 							.electionEvent(electionEventId).objectId(votingCardSetId).additionalInfo(Constants.ERR_DESC, e.getMessage())
@@ -462,7 +462,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 		final String credentialId;
 		try {
 			credentialId = String.valueOf(getDerivedBytesInHEX(pbkdfDeriver, salt, startVotingKey));
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			logWriter.log(Level.ERROR, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_DERIVING_CREDENTIAL_ID)
 					.user(Constants.ADMIN_ID).objectId(votingCardSetId).electionEvent(electionEventId)
 					.additionalInfo(Constants.VCS_SIZE, Integer.toString(numberOfVotingCards)).additionalInfo(Constants.ERR_DESC, e.getMessage())
@@ -483,7 +483,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 
 		try {
 			keystoreSymmetricEncryptionKey = getDerivedBytesInHEX(pbkdfDeriver, salt, startVotingKey);
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			// error deriving the keystore symmetric encryption key KSKey
 			logWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENSVPK_ERROR_DERIVING_KEYSTORE_SYMMETRIC_ENCRYPTION_KEY)
@@ -507,7 +507,7 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 
 		try {
 			startVotingKey = startVotingKeyService.generateStartVotingKey();
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			// error when generating the Start Voting Key
 			logWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(GENSVPK_ERROR_GENERATING_SVK).electionEvent(electionEventId).user(Constants.ADMIN_ID)

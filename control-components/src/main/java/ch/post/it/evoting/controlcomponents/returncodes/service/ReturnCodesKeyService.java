@@ -1,3 +1,6 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
 import java.security.KeyManagementException;
@@ -35,12 +38,10 @@ public class ReturnCodesKeyService {
 	 * selectable voting options
 	 */
 	private static final int PHI = 120;
-
-	@Value("${key.node.id}")
-	String nodeId;
-
 	private final KeysManager keysManager;
 	private final ElectionSigningKeysService electionSigningKeysService;
+	@Value("${key.node.id}")
+	String nodeId;
 
 	public ReturnCodesKeyService(final KeysManager keysManager, final ElectionSigningKeysService electionSigningKeysService) {
 		this.keysManager = keysManager;
@@ -78,7 +79,7 @@ public class ReturnCodesKeyService {
 		ccrChoiceReturnCodesEncryptionPublicKey.setNodeCACertificate(keysManager.nodeCACertificate());
 		ccrChoiceReturnCodesEncryptionPublicKey.setKeySignature(ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionPublicKeySignature());
 
-		KeyCreationDTO responseDTO = new KeyCreationDTO(requestDTO);
+		final KeyCreationDTO responseDTO = new KeyCreationDTO(requestDTO);
 		// Contains both the CcrjReturnCodesGenerationPublicKey and the ccrChoiceReturnCodesEncryptionPublicKey
 		responseDTO.setPublicKey(Arrays.asList(ccrReturnCodesGenerationPublicKey, ccrChoiceReturnCodesEncryptionPublicKey));
 
@@ -86,11 +87,11 @@ public class ReturnCodesKeyService {
 	}
 
 	//JVM safe through optimistic locking
-	private CcrjReturnCodesKeys getOrCreateCCRjReturnCodesKeys(KeyCreationDTO requestDTO, String electionEventId, String verificationCardSetId)
+	private CcrjReturnCodesKeys getOrCreateCCRjReturnCodesKeys(final KeyCreationDTO requestDTO, final String electionEventId, final String verificationCardSetId)
 			throws KeyManagementException, GeneralCryptoLibException {
 		final Optional<CcrjReturnCodesKeys> ccrjReturnCodesKeys = keysManager.getCcrjReturnCodesKeys(electionEventId, verificationCardSetId);
-		if(!ccrjReturnCodesKeys.isPresent()) {
-			CcrjReturnCodesKeysSpec ccrjReturnCodesKeysSpec = new CcrjReturnCodesKeysSpec.Builder().setCcrjChoiceReturnCodesEncryptionKeyLength(PHI)
+		if (!ccrjReturnCodesKeys.isPresent()) {
+			final CcrjReturnCodesKeysSpec ccrjReturnCodesKeysSpec = new CcrjReturnCodesKeysSpec.Builder().setCcrjChoiceReturnCodesEncryptionKeyLength(PHI)
 					.setElectionEventId(requestDTO.getElectionEventId())
 					.setCcrjReturnCodesGenerationKeyLength(CCR_J_RETURN_CODES_GENERATION_KEY_LENGTH)
 					.setVerificationCardSetId(requestDTO.getResourceId())

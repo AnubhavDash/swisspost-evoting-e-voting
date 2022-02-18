@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.readers;
 
@@ -27,21 +27,21 @@ public class NodeContributionsReader implements ItemReader<NodeContributions> {
 
 	private Integer index = 0;
 
-	public NodeContributionsReader(List<NodeContributionsPath> nodeContributionsPaths) {
+	public NodeContributionsReader(final List<NodeContributionsPath> nodeContributionsPaths) {
 		this.nodeContributionsPaths = nodeContributionsPaths;
 	}
 
 	@Override
 	public NodeContributions read() throws IOException {
 		if (index < nodeContributionsPaths.size()) {
-			NodeContributionsPath nodeContributionsPath = nodeContributionsPaths.get(index);
+			final NodeContributionsPath nodeContributionsPath = nodeContributionsPaths.get(index);
 
-			List<ChoiceCodeGenerationDTO<ReturnCodeGenerationResponsePayload>> nodeContributionResponse = objectMapper
+			final List<ChoiceCodeGenerationDTO<ReturnCodeGenerationResponsePayload>> nodeContributionResponse = objectMapper
 					.readValue(nodeContributionsPath.getOutput().toFile(),
 							new TypeReference<List<ChoiceCodeGenerationDTO<ReturnCodeGenerationResponsePayload>>>() {
 							});
 
-			ReturnCodeGenerationRequestPayload nodeContributionRequest = objectMapper
+			final ReturnCodeGenerationRequestPayload nodeContributionRequest = objectMapper
 					.readValue(nodeContributionsPath.getInput().toFile(), new TypeReference<ReturnCodeGenerationRequestPayload>() {
 					});
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -132,64 +132,64 @@ public class ExportImportService {
 	@Value("${tenantID}")
 	private String tenantId;
 
-	private static boolean isNodeContributions(Path file) {
-		String name = file.getFileName().toString();
+	private static boolean isNodeContributions(final Path file) {
+		final String name = file.getFileName().toString();
 		return name.startsWith(Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS) && name.endsWith(Constants.JSON);
 	}
 
-	private static boolean isChoiceCodeGenerationPayload(Path file) {
-		String name = file.getFileName().toString();
+	private static boolean isChoiceCodeGenerationPayload(final Path file) {
+		final String name = file.getFileName().toString();
 		return name.startsWith(Constants.CONFIG_FILE_NAME_PREFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD) && name
 				.endsWith(Constants.CONFIG_FILE_NAME_SUFFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD);
 	}
 
 	public void dumpDatabase(final String eeid) throws ResourceNotFoundException {
-		JsonObjectBuilder dumpJsonBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder dumpJsonBuilder = Json.createObjectBuilder();
 
-		String adminBoards = administrationAuthorityRepository.list();
+		final String adminBoards = administrationAuthorityRepository.list();
 		dumpJsonBuilder.add(JsonConstants.ADMINISTRATION_AUTHORITIES, JsonUtils.getJsonObject(adminBoards).getJsonArray(JsonConstants.RESULT));
 
-		String electionEvent = electionEventRepository.find(eeid);
+		final String electionEvent = electionEventRepository.find(eeid);
 
 		if (StringUtils.isEmpty(electionEvent) || JsonConstants.EMPTY_OBJECT.equals(electionEvent)) {
 			throw new ResourceNotFoundException("Election Event not found");
 		}
 
-		JsonArray electionEvents = Json.createArrayBuilder().add(JsonUtils.getJsonObject(electionEvent)).build();
+		final JsonArray electionEvents = Json.createArrayBuilder().add(JsonUtils.getJsonObject(electionEvent)).build();
 		dumpJsonBuilder.add(JsonConstants.ELECTION_EVENTS, electionEvents);
 
-		String ballots = ballotRepository.listByElectionEvent(eeid);
-		JsonArray ballotsArray = JsonUtils.getJsonObject(ballots).getJsonArray(JsonConstants.RESULT);
+		final String ballots = ballotRepository.listByElectionEvent(eeid);
+		final JsonArray ballotsArray = JsonUtils.getJsonObject(ballots).getJsonArray(JsonConstants.RESULT);
 		dumpJsonBuilder.add(JsonConstants.BALLOTS, ballotsArray);
 
-		JsonArrayBuilder ballotBoxTextsArrayBuilder = Json.createArrayBuilder();
-		for (JsonValue ballotValue : ballotsArray) {
-			JsonObject ballotObject = (JsonObject) ballotValue;
-			String id = ballotObject.getString(JsonConstants.ID);
-			String ballotTexts = ballotTextRepository.list(Collections.singletonMap(JsonConstants.BALLOT_ID, id));
-			JsonArray ballotTextsForBallot = JsonUtils.getJsonObject(ballotTexts).getJsonArray(JsonConstants.RESULT);
-			for (JsonValue ballotText : ballotTextsForBallot) {
+		final JsonArrayBuilder ballotBoxTextsArrayBuilder = Json.createArrayBuilder();
+		for (final JsonValue ballotValue : ballotsArray) {
+			final JsonObject ballotObject = (JsonObject) ballotValue;
+			final String id = ballotObject.getString(JsonConstants.ID);
+			final String ballotTexts = ballotTextRepository.list(Collections.singletonMap(JsonConstants.BALLOT_ID, id));
+			final JsonArray ballotTextsForBallot = JsonUtils.getJsonObject(ballotTexts).getJsonArray(JsonConstants.RESULT);
+			for (final JsonValue ballotText : ballotTextsForBallot) {
 				ballotBoxTextsArrayBuilder.add(ballotText);
 			}
 		}
 		dumpJsonBuilder.add(JsonConstants.TEXTS, ballotBoxTextsArrayBuilder.build());
 
-		String ballotBoxes = ballotBoxRepository.listByElectionEvent(eeid);
+		final String ballotBoxes = ballotBoxRepository.listByElectionEvent(eeid);
 		dumpJsonBuilder.add(JsonConstants.BALLOT_BOXES, JsonUtils.getJsonObject(ballotBoxes).getJsonArray(JsonConstants.RESULT));
 
-		String votingCardSets = votingCardSetRepository.listByElectionEvent(eeid);
+		final String votingCardSets = votingCardSetRepository.listByElectionEvent(eeid);
 		dumpJsonBuilder.add(JsonConstants.VOTING_CARD_SETS, JsonUtils.getJsonObject(votingCardSets).getJsonArray(JsonConstants.RESULT));
 
-		String electoralAuthorities = electoralAuthorityRepository.listByElectionEvent(eeid);
+		final String electoralAuthorities = electoralAuthorityRepository.listByElectionEvent(eeid);
 		dumpJsonBuilder.add(JsonConstants.ELECTORAL_AUTHORITIES, JsonUtils.getJsonObject(electoralAuthorities).getJsonArray(JsonConstants.RESULT));
 
-		Path dumpPath = getPathOfDumpDatabase();
+		final Path dumpPath = getPathOfDumpDatabase();
 
 		try {
 			Files.write(dumpPath, dumpJsonBuilder.build().toString().getBytes(StandardCharsets.UTF_8));
 
 			LOGGER.info("Database export to dump file has been completed successfully: {}", dumpPath);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("An error occurred writing DB dump to: {}", dumpPath, e);
 		}
 
@@ -197,63 +197,63 @@ public class ExportImportService {
 
 	public void importDatabase() throws IOException, CertificateException, ConsistencyCheckException, GeneralCryptoLibException, CMSException {
 
-		Path dumpPath = getPathOfDumpDatabase();
+		final Path dumpPath = getPathOfDumpDatabase();
 		if (!Files.exists(dumpPath)) {
 			LOGGER.warn("There is no dump database to import");
 			return;
 		}
 
-		String dump;
+		final String dump;
 		try {
 			dump = new String(Files.readAllBytes(dumpPath), StandardCharsets.UTF_8);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new IOException("Error reading import file ", e);
 		}
 
-		JsonObject dumpJson = JsonUtils.getJsonObject(dump);
-		JsonArray adminBoards = dumpJson.getJsonArray(JsonConstants.ADMINISTRATION_AUTHORITIES);
-		for (JsonValue adminBoard : adminBoards) {
+		final JsonObject dumpJson = JsonUtils.getJsonObject(dump);
+		final JsonArray adminBoards = dumpJson.getJsonArray(JsonConstants.ADMINISTRATION_AUTHORITIES);
+		for (final JsonValue adminBoard : adminBoards) {
 			saveOrUpdate(adminBoard, administrationAuthorityRepository);
 		}
 
-		JsonArray electionEvents = dumpJson.getJsonArray(JsonConstants.ELECTION_EVENTS);
-		for (JsonValue electionEvent : electionEvents) {
+		final JsonArray electionEvents = dumpJson.getJsonArray(JsonConstants.ELECTION_EVENTS);
+		for (final JsonValue electionEvent : electionEvents) {
 			checkSignaturesAndConsistency(electionEvent);
 			saveOrUpdate(electionEvent, electionEventRepository);
 		}
 
-		JsonArray ballots = dumpJson.getJsonArray(JsonConstants.BALLOTS);
-		for (JsonValue ballot : ballots) {
+		final JsonArray ballots = dumpJson.getJsonArray(JsonConstants.BALLOTS);
+		for (final JsonValue ballot : ballots) {
 			saveOrUpdate(ballot, ballotRepository);
 		}
 
-		JsonArray ballotTexts = dumpJson.getJsonArray(JsonConstants.TEXTS);
-		for (JsonValue ballotText : ballotTexts) {
+		final JsonArray ballotTexts = dumpJson.getJsonArray(JsonConstants.TEXTS);
+		for (final JsonValue ballotText : ballotTexts) {
 			saveOrUpdate(ballotText, ballotTextRepository);
 		}
 
-		JsonArray ballotBoxes = dumpJson.getJsonArray(JsonConstants.BALLOT_BOXES);
-		for (JsonValue ballotBox : ballotBoxes) {
+		final JsonArray ballotBoxes = dumpJson.getJsonArray(JsonConstants.BALLOT_BOXES);
+		for (final JsonValue ballotBox : ballotBoxes) {
 			saveOrUpdate(ballotBox, ballotBoxRepository);
 		}
 
-		JsonArray votingCardSets = dumpJson.getJsonArray(JsonConstants.VOTING_CARD_SETS);
-		for (JsonValue votingCardSet : votingCardSets) {
+		final JsonArray votingCardSets = dumpJson.getJsonArray(JsonConstants.VOTING_CARD_SETS);
+		for (final JsonValue votingCardSet : votingCardSets) {
 			saveOrUpdate(votingCardSet, votingCardSetRepository);
 		}
 
-		JsonArray electoralAuthorities = dumpJson.getJsonArray(JsonConstants.ELECTORAL_AUTHORITIES);
-		for (JsonValue electoralAuthority : electoralAuthorities) {
+		final JsonArray electoralAuthorities = dumpJson.getJsonArray(JsonConstants.ELECTORAL_AUTHORITIES);
+		for (final JsonValue electoralAuthority : electoralAuthorities) {
 			saveOrUpdate(electoralAuthority, electoralAuthorityRepository);
 		}
 
 	}
 
 	private void saveOrUpdate(final JsonValue entity, final EntityRepository repository) {
-		JsonObject entityObject = (JsonObject) entity;
-		String id = entityObject.getString(JsonConstants.ID);
-		String foundEntityString = repository.find(id);
-		JsonObject foundEntityObject = JsonUtils.getJsonObject(foundEntityString);
+		final JsonObject entityObject = (JsonObject) entity;
+		final String id = entityObject.getString(JsonConstants.ID);
+		final String foundEntityString = repository.find(id);
+		final JsonObject foundEntityObject = JsonUtils.getJsonObject(foundEntityString);
 
 		if (foundEntityObject.isEmpty()) {
 
@@ -265,10 +265,10 @@ public class ExportImportService {
 
 			try {
 
-				String entityStatus = entityObject.getString(JsonConstants.STATUS);
-				Status entityStatusEnumValue = Enum.valueOf(Status.class, entityStatus);
-				String foundEntityStatus = foundEntityObject.getString(JsonConstants.STATUS);
-				Status foundEntityStatusEnumValue = Enum.valueOf(Status.class, foundEntityStatus);
+				final String entityStatus = entityObject.getString(JsonConstants.STATUS);
+				final Status entityStatusEnumValue = Enum.valueOf(Status.class, entityStatus);
+				final String foundEntityStatus = foundEntityObject.getString(JsonConstants.STATUS);
+				final Status foundEntityStatusEnumValue = Enum.valueOf(Status.class, foundEntityStatus);
 
 				if (foundEntityStatusEnumValue.isBefore(entityStatusEnumValue)) {
 					repository.delete(id);
@@ -276,7 +276,7 @@ public class ExportImportService {
 				} else {
 					LOGGER.warn("Entity {} can't be updated", id);
 				}
-			} catch (IllegalArgumentException e) {
+			} catch (final IllegalArgumentException e) {
 				LOGGER.error("Not supported entity status found. You might need a new version of this tool that supports such type.", e);
 			}
 		}
@@ -293,16 +293,16 @@ public class ExportImportService {
 	 * @throws IOException
 	 * @throws ConsistencyCheckException
 	 */
-	private void checkSignaturesAndConsistency(JsonValue entity)
+	private void checkSignaturesAndConsistency(final JsonValue entity)
 			throws CertificateException, GeneralCryptoLibException, CMSException, IOException, ConsistencyCheckException {
-		JsonObject eventObject = (JsonObject) entity;
-		String eeid = eventObject.getString(JsonConstants.ID);
+		final JsonObject eventObject = (JsonObject) entity;
+		final String eeid = eventObject.getString(JsonConstants.ID);
 
 		// Get encryption params
-		JsonObject encryptionParameters = eventObject.getJsonObject(JsonConstants.SETTINGS).getJsonObject(JsonConstants.ENCRYPTION_PARAMETERS);
+		final JsonObject encryptionParameters = eventObject.getJsonObject(JsonConstants.SETTINGS).getJsonObject(JsonConstants.ENCRYPTION_PARAMETERS);
 
 		// Verify jwt with that trusted chain and check consistency between jwt and encryption params
-		VerifiableElGamalEncryptionParameters verifiedParams = signaturesVerifierService.verifyEncryptionParams(eeid);
+		final VerifiableElGamalEncryptionParameters verifiedParams = signaturesVerifierService.verifyEncryptionParams(eeid);
 
 		if (!consistencyCheckService.encryptionParamsConsistent(encryptionParameters, verifiedParams.getGroup())) {
 			throw new ConsistencyCheckException("Encryption parameters consistency check between election event data and signed jwt failed.");
@@ -317,15 +317,15 @@ public class ExportImportService {
 	 * @param eeAlias  election event alias
 	 * @throws IOException
 	 */
-	public void exportElectionEventWithoutElectionInformation(String usbDrive, String eeId, String eeAlias) throws IOException {
+	public void exportElectionEventWithoutElectionInformation(final String usbDrive, final String eeId, final String eeAlias) throws IOException {
 
-		Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
-		Path usbSdmFolder = absolutePathResolver.resolve(usbDrive, SDM + eeAlias);
+		final Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
+		final Path usbSdmFolder = absolutePathResolver.resolve(usbDrive, SDM + eeAlias);
 
-		Path configFolder = sdmFolder.resolve(Constants.CONFIG_DIR_NAME);
-		Path toConfigFolder = usbSdmFolder.resolve(Constants.CONFIG_DIR_NAME);
+		final Path configFolder = sdmFolder.resolve(Constants.CONFIG_DIR_NAME);
+		final Path toConfigFolder = usbSdmFolder.resolve(Constants.CONFIG_DIR_NAME);
 
-		Set<String> files = new HashSet<>();
+		final Set<String> files = new HashSet<>();
 		files.add(Constants.SDM_CONFIG_DIR_NAME);
 		files.add(Constants.CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON); // Copy
 		files.add(Constants.CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON_SIGN);// elections_config.json
@@ -350,24 +350,24 @@ public class ExportImportService {
 
 		// Copy all csr folder
 		filter = file -> true;
-		Path csrFolder = configFolder.resolve(Constants.CSR_FOLDER);
-		Path csrUSBFolder = toConfigFolder.resolve(Constants.CSR_FOLDER);
+		final Path csrFolder = configFolder.resolve(Constants.CSR_FOLDER);
+		final Path csrUSBFolder = toConfigFolder.resolve(Constants.CSR_FOLDER);
 		copyFolder(csrFolder, csrUSBFolder, filter, false);
 
 		// Copy ONLINE folder without voterMaterial, voteVerification ,
 		// electionInformation and printing
-		Set<String> exceptions = new HashSet<>();
+		final Set<String> exceptions = new HashSet<>();
 		exceptions.add(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
 		exceptions.add(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
 		exceptions.add(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
 		exceptions.add(Constants.CONFIG_DIR_NAME_PRINTING);
 		filter = file -> !exceptions.contains(file.getFileName().toString());
 
-		Path onlineFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE);
-		Path onlineUSBFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE);
+		final Path onlineFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE);
+		final Path onlineUSBFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE);
 		copyFolder(onlineFolder, onlineUSBFolder, filter, false);
 
-		Set<String> requiredFiles = new HashSet<>();
+		final Set<String> requiredFiles = new HashSet<>();
 		requiredFiles.add(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION + Constants.CSV);
 		requiredFiles.add(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION + Constants.CSV + Constants.SIGN);
 		requiredFiles.add(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA);
@@ -375,16 +375,16 @@ public class ExportImportService {
 		filter = file -> Files.isDirectory(file) || requiredFiles.contains(file.getFileName().toString());
 
 		// Copy voterInformation.csv
-		Path voterMaterialFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path voterMaterialFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
-		Path voterMaterialUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path voterMaterialUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
 		copyFolder(voterMaterialFolder, voterMaterialUsbFolder, filter, false);
 
 		// Copy verificationCardSetData.json
-		Path voteVerificationFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path voteVerificationFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
-		Path voteVerificationUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path voteVerificationUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
 		copyFolder(voteVerificationFolder, voteVerificationUsbFolder, filter, false);
 
@@ -398,15 +398,15 @@ public class ExportImportService {
 	 * @param eeAlias
 	 * @throws IOException
 	 */
-	public void exportElectionEventElectionInformation(String usbDrive, String eeId, String eeAlias) throws IOException {
-		Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
-		Path usbSdmFolder = absolutePathResolver.resolve(usbDrive, SDM + eeAlias);
+	public void exportElectionEventElectionInformation(final String usbDrive, final String eeId, final String eeAlias) throws IOException {
+		final Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
+		final Path usbSdmFolder = absolutePathResolver.resolve(usbDrive, SDM + eeAlias);
 
-		Path configFolder = sdmFolder.resolve(Constants.CONFIG_DIR_NAME);
-		Path toConfigFolder = usbSdmFolder.resolve(Constants.CONFIG_DIR_NAME);
-		Path electionInformationFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path configFolder = sdmFolder.resolve(Constants.CONFIG_DIR_NAME);
+		final Path toConfigFolder = usbSdmFolder.resolve(Constants.CONFIG_DIR_NAME);
+		final Path electionInformationFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
-		Path electionInformationUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path electionInformationUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
 		if (Files.exists(electionInformationFolder)) {
 			copyFolder(electionInformationFolder, electionInformationUsbFolder, getElectionInformationFilter(electionInformationFolder), true);
@@ -423,26 +423,26 @@ public class ExportImportService {
 	 * @param eeAlias  election event alias
 	 * @throws IOException
 	 */
-	public void exportVotingCards(String usbDrive, String eeId, String eeAlias) throws IOException {
+	public void exportVotingCards(final String usbDrive, final String eeId, final String eeAlias) throws IOException {
 
-		Path sdmOnlineFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_ONLINE);
-		Path usbOnlineFolder = absolutePathResolver
+		final Path sdmOnlineFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_ONLINE);
+		final Path usbOnlineFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_ONLINE);
 
 		// Copy voterMaterial folder
-		Set<String> exceptions = new HashSet<>();
+		final Set<String> exceptions = new HashSet<>();
 		exceptions.add(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION + Constants.CSV);
 		exceptions.add(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION + Constants.CSV + Constants.SIGN);
 		exceptions.add(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA);
 		exceptions.add(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA + Constants.SIGN);
-		Filter<Path> filter = file -> !exceptions.contains(file.getFileName().toString());
-		Path voterMaterialFolder = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
-		Path usbVoterMaterialFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
+		final Filter<Path> filter = file -> !exceptions.contains(file.getFileName().toString());
+		final Path voterMaterialFolder = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
+		final Path usbVoterMaterialFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
 		copyFolder(voterMaterialFolder, usbVoterMaterialFolder, filter, false);
 
 		// Copy voteVerification folder
-		Path voteVerification = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
-		Path usbVoteVerificationFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+		final Path voteVerification = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+		final Path usbVoteVerificationFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
 		copyFolder(voteVerification, usbVoteVerificationFolder, filter, false);
 	}
 
@@ -454,11 +454,11 @@ public class ExportImportService {
 	 * @param eeAlias  election event alias
 	 * @throws IOException
 	 */
-	public void exportCustomerSpecificData(String usbDrive, String eeId, String eeAlias) throws IOException {
+	public void exportCustomerSpecificData(final String usbDrive, final String eeId, final String eeAlias) throws IOException {
 
-		Filter<Path> filter = file -> true;
-		Path customerFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_CUSTOMER);
-		Path usbCustomerFolder = absolutePathResolver
+		final Filter<Path> filter = file -> true;
+		final Path customerFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_CUSTOMER);
+		final Path usbCustomerFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, eeId, Constants.CONFIG_DIR_NAME_CUSTOMER);
 
 		copyFolder(customerFolder, usbCustomerFolder, filter, false);
@@ -470,15 +470,15 @@ public class ExportImportService {
 	 * @param usbElectionPath path to selected exported election event
 	 * @throws IOException
 	 */
-	public void importData(String usbElectionPath) throws IOException {
-		Filter<Path> filter = file -> true;
-		Path usbFolder = absolutePathResolver.resolve(usbElectionPath);
-		Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
+	public void importData(final String usbElectionPath) throws IOException {
+		final Filter<Path> filter = file -> true;
+		final Path usbFolder = absolutePathResolver.resolve(usbElectionPath);
+		final Path sdmFolder = pathResolver.resolve(Constants.SDM_DIR_NAME);
 
 		copyFolder(usbFolder, sdmFolder, filter, false);
 	}
 
-	private void copyFolder(Path source, Path dest, Filter<Path> filter, boolean isExportingElectionInformationFolders) throws IOException {
+	private void copyFolder(final Path source, final Path dest, final Filter<Path> filter, final boolean isExportingElectionInformationFolders) throws IOException {
 		if (!Files.exists(source)) {
 			return;
 		}
@@ -489,8 +489,8 @@ public class ExportImportService {
 				LOGGER.info("Directory created from {} to {}", source, dest);
 			}
 			Filter<Path> electionInformationFilter = filter;
-			try (DirectoryStream<Path> stream = Files.newDirectoryStream(source, electionInformationFilter)) {
-				for (Path file : stream) {
+			try (final DirectoryStream<Path> stream = Files.newDirectoryStream(source, electionInformationFilter)) {
+				for (final Path file : stream) {
 					if (isExportingElectionInformationFolders) {
 						electionInformationFilter = getElectionInformationFilter(file);
 					}
@@ -503,13 +503,13 @@ public class ExportImportService {
 				copy(source, dest, COPY_OPTIONS);
 
 				LOGGER.info("File copied from {} to {}", source, dest);
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Error copying files from {} to {}", source, dest, e);
 			}
 		}
 	}
 
-	private Filter<Path> getElectionInformationFilter(Path source) throws IOException {
+	private Filter<Path> getElectionInformationFilter(final Path source) throws IOException {
 		/*
 		 * The decompressed votes will be present only when the ballot box is decrypted. Once that stage
 		 * is reached, the decrypted contents must not be exported.
@@ -529,10 +529,10 @@ public class ExportImportService {
 		 * This includes legacy offline cleansing and mixing scenarios.
 		 */
 		if (isFilePresent("downloadedBallotBox.csv", source)) {
-			String ballotBoxId = source.getFileName().toString();
+			final String ballotBoxId = source.getFileName().toString();
 			// tenantId-(.*)-ballotBoxId(.*)
-			String payloadRegex = String.format(PAYLOAD_REGEX_FORMAT, ballotBoxId);
-			String regex = "^ballotBox(.*)|^downloadedBallotBox(.*)|^failedVotes(.*)|^successfulVotes(.*)|^" + payloadRegex;
+			final String payloadRegex = String.format(PAYLOAD_REGEX_FORMAT, ballotBoxId);
+			final String regex = "^ballotBox(.*)|^downloadedBallotBox(.*)|^failedVotes(.*)|^successfulVotes(.*)|^" + payloadRegex;
 			return file -> file.getFileName().toString().matches(regex);
 		}
 
@@ -540,7 +540,7 @@ public class ExportImportService {
 		 * The default scenario is the pre-electoral scenario, so we want to export all the
 		 * configuration data.
 		 */
-		String regex = "^ballotBox(.*)|^ballot.json$|^electionInformationContents.json(.*)";
+		final String regex = "^ballotBox(.*)|^ballot.json$|^electionInformationContents.json(.*)";
 		return file -> Files.isDirectory(file) || file.getFileName().toString().matches(regex);
 	}
 
@@ -550,8 +550,8 @@ public class ExportImportService {
 	 * @return
 	 * @throws IOException
 	 */
-	public boolean isFilePresent(String fileName, Path source) throws IOException {
-		try (Stream<Path> walk = Files.walk(source, MAX_DEPTH)) {
+	public boolean isFilePresent(final String fileName, final Path source) throws IOException {
+		try (final Stream<Path> walk = Files.walk(source, MAX_DEPTH)) {
 			return walk.anyMatch(path -> path.getFileName().toString().equals(fileName));
 		}
 	}
@@ -564,32 +564,32 @@ public class ExportImportService {
 	 * @param eeAlias         the election event alias
 	 * @throws IOException I/O error occurred.
 	 */
-	public void exportComputedChoiceCodes(String usbDrive, String electionEventId, String eeAlias) throws IOException {
-		Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+	public void exportComputedChoiceCodes(final String usbDrive, final String electionEventId, final String eeAlias) throws IOException {
+		final Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
-		Path destinationFolder = absolutePathResolver
+		final Path destinationFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 						Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
 
-		String json = votingCardSetRepository.listByElectionEvent(electionEventId);
-		JsonObject object = JsonUtils.getJsonObject(json);
-		JsonArray array = object.getJsonArray(JsonConstants.RESULT);
-		for (JsonValue value : array) {
-			JsonObject votingCardSet = (JsonObject) value;
+		final String json = votingCardSetRepository.listByElectionEvent(electionEventId);
+		final JsonObject object = JsonUtils.getJsonObject(json);
+		final JsonArray array = object.getJsonArray(JsonConstants.RESULT);
+		for (final JsonValue value : array) {
+			final JsonObject votingCardSet = (JsonObject) value;
 			JsonString attribute = votingCardSet.getJsonString(JsonConstants.STATUS);
-			Status status = Status.valueOf(attribute.getString());
+			final Status status = Status.valueOf(attribute.getString());
 			if (status == Status.COMPUTED || status.isBefore(Status.COMPUTED)) {
 				// computation results have not been downloaded yet.
 				continue;
 			}
 			attribute = votingCardSet.getJsonString(JsonConstants.VERIFICATION_CARD_SET_ID);
-			String verificationCardSetId = attribute.getString();
-			Path verificationCardSetFolder = sourceFolder.resolve(verificationCardSetId);
-			Filter<Path> filter = ExportImportService::isNodeContributions;
-			try (DirectoryStream<Path> files = newDirectoryStream(verificationCardSetFolder, filter)) {
-				for (Path source : files) {
-					Path path = sourceFolder.relativize(source);
-					Path destination = destinationFolder.resolve(path);
+			final String verificationCardSetId = attribute.getString();
+			final Path verificationCardSetFolder = sourceFolder.resolve(verificationCardSetId);
+			final Filter<Path> filter = ExportImportService::isNodeContributions;
+			try (final DirectoryStream<Path> files = newDirectoryStream(verificationCardSetFolder, filter)) {
+				for (final Path source : files) {
+					final Path path = sourceFolder.relativize(source);
+					final Path destination = destinationFolder.resolve(path);
 					createDirectories(destination.getParent());
 					copy(source, destination, COPY_OPTIONS);
 				}
@@ -605,32 +605,32 @@ public class ExportImportService {
 	 * @param eeAlias         the election event alias
 	 * @throws IOException I/O error occurred.
 	 */
-	public void exportPreComputedChoiceCodes(String usbDrive, String electionEventId, String eeAlias) throws IOException {
-		Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+	public void exportPreComputedChoiceCodes(final String usbDrive, final String electionEventId, final String eeAlias) throws IOException {
+		final Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
-		Path destinationFolder = absolutePathResolver
+		final Path destinationFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 						Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
 
-		String json = votingCardSetRepository.listByElectionEvent(electionEventId);
-		JsonObject object = JsonUtils.getJsonObject(json);
-		JsonArray array = object.getJsonArray(JsonConstants.RESULT);
-		for (JsonValue value : array) {
-			JsonObject votingCardSet = (JsonObject) value;
+		final String json = votingCardSetRepository.listByElectionEvent(electionEventId);
+		final JsonObject object = JsonUtils.getJsonObject(json);
+		final JsonArray array = object.getJsonArray(JsonConstants.RESULT);
+		for (final JsonValue value : array) {
+			final JsonObject votingCardSet = (JsonObject) value;
 			JsonString attribute = votingCardSet.getJsonString(JsonConstants.STATUS);
-			Status status = Status.valueOf(attribute.getString());
+			final Status status = Status.valueOf(attribute.getString());
 			if (status.isBefore(Status.PRECOMPUTED)) {
 				// pre-computation has not been done yet.
 				continue;
 			}
 			attribute = votingCardSet.getJsonString(JsonConstants.VERIFICATION_CARD_SET_ID);
-			String verificationCardSetId = attribute.getString();
-			Path verificationCardSetFolder = sourceFolder.resolve(verificationCardSetId);
-			Filter<Path> filter = ExportImportService::isChoiceCodeGenerationPayload;
-			try (DirectoryStream<Path> files = newDirectoryStream(verificationCardSetFolder, filter)) {
-				for (Path source : files) {
-					Path path = sourceFolder.relativize(source);
-					Path destination = destinationFolder.resolve(path);
+			final String verificationCardSetId = attribute.getString();
+			final Path verificationCardSetFolder = sourceFolder.resolve(verificationCardSetId);
+			final Filter<Path> filter = ExportImportService::isChoiceCodeGenerationPayload;
+			try (final DirectoryStream<Path> files = newDirectoryStream(verificationCardSetFolder, filter)) {
+				for (final Path source : files) {
+					final Path path = sourceFolder.relativize(source);
+					final Path destination = destinationFolder.resolve(path);
 					createDirectories(destination.getParent());
 					copy(source, destination, COPY_OPTIONS);
 				}
@@ -646,10 +646,10 @@ public class ExportImportService {
 	 * @param eeAlias         the election event alias
 	 * @throws IOException I/O error occurred.
 	 */
-	public void exportBallotBoxes(String usbDrive, String electionEventId, String eeAlias) throws IOException {
-		Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+	public void exportBallotBoxes(final String usbDrive, final String electionEventId, final String eeAlias) throws IOException {
+		final Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 				Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION, Constants.CONFIG_DIR_NAME_BALLOTS);
-		Path destinationFolder = absolutePathResolver
+		final Path destinationFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 						Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION, Constants.CONFIG_DIR_NAME_BALLOTS);
 		copyFolder(sourceFolder, destinationFolder, p -> true, false);
@@ -677,35 +677,35 @@ public class ExportImportService {
 	 */
 	public void signDumpDatabaseAndElectionsConfig(final char[] password)
 			throws IOException, CMSException, GeneralCryptoLibException, KeyStoreException, UnrecoverableKeyException, NoSuchAlgorithmException {
-		KeyStore keyStore = getOnlineKeyStore(password);
-		Enumeration<String> keyAliases = keyStore.aliases();
-		String keyAlias = keyAliases.nextElement();
+		final KeyStore keyStore = getOnlineKeyStore(password);
+		final Enumeration<String> keyAliases = keyStore.aliases();
+		final String keyAlias = keyAliases.nextElement();
 		if (keyAliases.hasMoreElements()) {
 			throw new IllegalArgumentException("There should be exactly one private key in the keystore");
 		}
-		PrivateKey signingKey = (PrivateKey) keyStore.getKey(keyAlias, password);
-		List<Certificate> chainAsList = new ArrayList<>(Arrays.asList(keyStore.getCertificateChain(keyAlias)));
-		Certificate signerCert = chainAsList.remove(0);
+		final PrivateKey signingKey = (PrivateKey) keyStore.getKey(keyAlias, password);
+		final List<Certificate> chainAsList = new ArrayList<>(Arrays.asList(keyStore.getCertificateChain(keyAlias)));
+		final Certificate signerCert = chainAsList.remove(0);
 
 		// Sign Database dump
-		Path dumpDatabasePath = getPathOfDumpDatabase();
+		final Path dumpDatabasePath = getPathOfDumpDatabase();
 		signFile(dumpDatabasePath, signingKey, chainAsList, signerCert);
 
 		// Sign elections_config.json file
-		Path electionsConfig = getPathOfElectionsConfig();
+		final Path electionsConfig = getPathOfElectionsConfig();
 		signFile(electionsConfig, signingKey, chainAsList, signerCert);
 	}
 
-	private KeyStore getOnlineKeyStore(char[] password) throws IOException, GeneralCryptoLibException {
-		Path keyStoreOnlinePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.INTEGRATION_KEYSTORE_ONLINE_FILE);
-		try (InputStream in = new FileInputStream(keyStoreOnlinePath.toFile())) {
+	private KeyStore getOnlineKeyStore(final char[] password) throws IOException, GeneralCryptoLibException {
+		final Path keyStoreOnlinePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.INTEGRATION_KEYSTORE_ONLINE_FILE);
+		try (final InputStream in = new FileInputStream(keyStoreOnlinePath.toFile())) {
 			return storesService.loadKeyStore(KeyStoreType.PKCS12, in, password);
 		}
 	}
 
-	private void signFile(Path filePath, PrivateKey signingKey, List<Certificate> chain, Certificate signerCert) throws IOException, CMSException {
+	private void signFile(final Path filePath, final PrivateKey signingKey, final List<Certificate> chain, final Certificate signerCert) throws IOException, CMSException {
 
-		Path signedFilePath = filePath.resolveSibling(filePath.getFileName() + CMSSigner.SIGNATURE_FILE_EXTENSION);
+		final Path signedFilePath = filePath.resolveSibling(filePath.getFileName() + CMSSigner.SIGNATURE_FILE_EXTENSION);
 
 		CMSSigner.sign(filePath.toFile(), signedFilePath.toFile(), signerCert, chain, signingKey);
 	}

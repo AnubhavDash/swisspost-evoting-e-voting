@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -122,7 +122,7 @@ public class VerificationCardDataWriterTest {
 				assertEquals(original.getPublicKey(), deserialized.getPublicKey());
 				assertEquals(original.getSignature(), deserialized.getSignature());
 
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				fail("invalid format");
 			}
 

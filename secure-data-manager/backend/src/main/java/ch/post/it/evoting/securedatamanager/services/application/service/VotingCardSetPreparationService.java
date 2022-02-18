@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -133,7 +133,7 @@ public class VotingCardSetPreparationService {
 			final String votingCardSetAlias = votingCardSetRepository.getVotingCardSetAlias(votingCardSetId);
 
 			// Extract VC Alias and EA Code form csv
-			List<List<String>> vcAliasesAndEaCodes = extractVcAliasesAndEaCodes(electionEventId, electionEventAlias, votingCardSetAlias);
+			final List<List<String>> vcAliasesAndEaCodes = extractVcAliasesAndEaCodes(electionEventId, electionEventAlias, votingCardSetAlias);
 			if (vcAliasesAndEaCodes.isEmpty()) {
 				throw new IllegalArgumentException("The list of voting card alias and extended authentication code must not be empty.");
 			}
@@ -170,7 +170,7 @@ public class VotingCardSetPreparationService {
 			try {
 				Files.createDirectories(directoryPath);
 				LOGGER.debug("Directory created: {}", directoryPath);
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException(String.format("Unable to create directory: %s", directoryPath), e);
 			}
 		} else {
@@ -194,17 +194,17 @@ public class VotingCardSetPreparationService {
 						.readValues(reader)) {
 
 			while (iterator.hasNextValue()) {
-				List<String> row = iterator.nextValue();
+				final List<String> row = iterator.nextValue();
 				// 0: electionEventAlias, 1: votingCardSetAlias, 2: votingCardAlias, 3: extendedAuthenticationCode
 				if (votingCardSetAlias.equals(row.get(1))) {
-					List<String> columns = new ArrayList<>();
+					final List<String> columns = new ArrayList<>();
 					columns.add(row.get(2));
 					columns.add(row.get(3));
 					vcAliasesAndEaCodes.add(columns);
 				}
 			}
 
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException(String.format("Unable to parse Voting Card Aliases file %s.", votingCardAliasPath), e);
 		}
 
@@ -224,7 +224,7 @@ public class VotingCardSetPreparationService {
 
 		try {
 			CSV_OBJECT_WRITER_WITHOUT_QUOTE_CHAR.writeValue(vcAliasesEaCodesPath.toFile(), vcAliasesAndEaCodes);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Could not persist the aliases file.", e);
 		}
 	}
@@ -241,7 +241,7 @@ public class VotingCardSetPreparationService {
 		try {
 			final Path filePath = Files.createFile(aliasesMetadataPath);
 			objectMapper.writeValue(filePath.toFile(), fileSignature);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Could not persist the aliases signature file.", e);
 		}
 	}
@@ -250,7 +250,7 @@ public class VotingCardSetPreparationService {
 		final PrivateKey signingKey;
 		try {
 			signingKey = PemUtils.privateKeyFromPem(privateKeyPEM);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Cannot decode a private key from the provided string.", e);
 		}
 
@@ -258,9 +258,9 @@ public class VotingCardSetPreparationService {
 
 		try {
 			return fileSignerService.createSignature(signingKey, path, fieldsToSign);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Couldn't read the input data.", e);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CryptoLibException("Couldn't create the signature.", e);
 		}
 	}

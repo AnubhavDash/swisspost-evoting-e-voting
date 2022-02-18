@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -73,8 +73,8 @@ public class OperationsController {
 	private SequentialExecutor sequentialExecutor;
 
 	@Autowired
-	public OperationsController(ExportImportService exportImportService, ElectionEventService electionEventService, PathResolver pathResolver,
-			SequentialExecutor sequentialExecutor) {
+	public OperationsController(final ExportImportService exportImportService, final ElectionEventService electionEventService, final PathResolver pathResolver,
+			final SequentialExecutor sequentialExecutor) {
 		this.exportImportService = exportImportService;
 		this.electionEventService = electionEventService;
 		this.pathResolver = pathResolver;
@@ -91,7 +91,8 @@ public class OperationsController {
 	public ResponseEntity<OperationResult> generatePreVotingOutputsOperation(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@RequestBody
 			final OperationsData request) {
 
@@ -101,7 +102,7 @@ public class OperationsController {
 			throw new IllegalArgumentException("PrivateKey parameter is required");
 		}
 
-		Parameters parameters = buildParameters(electionEventId, request.getPrivateKeyInBase64(), "");
+		final Parameters parameters = buildParameters(electionEventId, request.getPrivateKeyInBase64(), "");
 		return executeOperationForPhase(parameters, PhaseName.GENERATE_PRE_VOTING_OUTPUTS, true);
 
 	}
@@ -113,10 +114,12 @@ public class OperationsController {
 	public ResponseEntity<OperationResult> generatePostVotingOutputsOperation(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotBoxStatus,
+			final
+			String ballotBoxStatus,
 			@RequestBody
 			final OperationsData request) {
 
@@ -125,28 +128,28 @@ public class OperationsController {
 		if (StringUtils.isEmpty(request.getPrivateKeyInBase64())) {
 			throw new IllegalArgumentException("PrivateKey parameter is required");
 		}
-		PhaseName phaseName;
-		Parameters parameters;
+		final PhaseName phaseName;
+		final Parameters parameters;
 		try {
-			Status status = Status.valueOf(ballotBoxStatus.toUpperCase());
+			final Status status = Status.valueOf(ballotBoxStatus.toUpperCase());
 			phaseName = determinePhase(status);
 			if (phaseName == null) {
 				return handleException(OperationsOutputCode.ERROR_STATUS_NAME);
 			}
 
 			parameters = buildParameters(electionEventId, request.getPrivateKeyInBase64(), "");
-		} catch (InvalidParameterException e) {
-			int errorCode = OperationsOutputCode.MISSING_PARAMETER.value();
+		} catch (final InvalidParameterException e) {
+			final int errorCode = OperationsOutputCode.MISSING_PARAMETER.value();
 			return handleInvalidParamException(e, errorCode);
-		} catch (Exception e) {
-			int errorCode = OperationsOutputCode.ERROR_STATUS_NAME.value();
+		} catch (final Exception e) {
+			final int errorCode = OperationsOutputCode.ERROR_STATUS_NAME.value();
 			return handleException(e, errorCode);
 		}
 
 		return executeOperationForPhase(parameters, phaseName, true);
 	}
 
-	private PhaseName determinePhase(Status status) {
+	private PhaseName determinePhase(final Status status) {
 		PhaseName phaseName = null;
 		switch (status) {
 		case BB_DOWNLOADED:
@@ -168,7 +171,8 @@ public class OperationsController {
 	public ResponseEntity<OperationResult> exportOperation(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@RequestBody
 			final OperationsData request) {
 		try {
@@ -179,15 +183,15 @@ public class OperationsController {
 				throw new ResourceNotFoundException(PATH_REQUIRED);
 			}
 
-			String normalizedPath = Paths.get(request.getPath()).toFile().getAbsolutePath();
+			final String normalizedPath = Paths.get(request.getPath()).toFile().getAbsolutePath();
 
-			Parameters parameters = buildParameters(electionEventId, "", normalizedPath);
+			final Parameters parameters = buildParameters(electionEventId, "", normalizedPath);
 
 			exportImportService.dumpDatabase(electionEventId);
 
 			exportImportService.signDumpDatabaseAndElectionsConfig(request.getPassword());
 
-			String eeAlias = electionEventService.getElectionEventAlias(electionEventId);
+			final String eeAlias = electionEventService.getElectionEventAlias(electionEventId);
 
 			if (request.isElectionEventData()) {
 				exportImportService.exportElectionEventWithoutElectionInformation(request.getPath(), electionEventId, eeAlias);
@@ -214,26 +218,26 @@ public class OperationsController {
 				exportImportService.exportBallotBoxes(request.getPath(), electionEventId, eeAlias);
 			}
 
-		} catch (InvalidParameterException e) {
-			OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
+		} catch (final InvalidParameterException e) {
+			final OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
 			return handleInvalidParamException(e, code.value());
-		} catch (ResourceNotFoundException e) {
-			OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
+		} catch (final ResourceNotFoundException e) {
+			final OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
 			return handleException(e, code.value());
-		} catch (IOException e) {
-			OperationsOutputCode code = OperationsOutputCode.ERROR_IO_OPERATIONS;
+		} catch (final IOException e) {
+			final OperationsOutputCode code = OperationsOutputCode.ERROR_IO_OPERATIONS;
 			return handleException(e, code.value());
-		} catch (CMSSignerDigestMismatchException e) {
-			OperationsOutputCode code = OperationsOutputCode.SIGNATURE_VERIFICATION_FAILED;
+		} catch (final CMSSignerDigestMismatchException e) {
+			final OperationsOutputCode code = OperationsOutputCode.SIGNATURE_VERIFICATION_FAILED;
 			return handleException(e, code.value());
-		} catch (CMSException e) {
-			OperationsOutputCode code = OperationsOutputCode.ERROR_SIGNING_OPERATIONS;
+		} catch (final CMSException e) {
+			final OperationsOutputCode code = OperationsOutputCode.ERROR_SIGNING_OPERATIONS;
 			return handleException(e, code.value());
-		} catch (GeneralCryptoLibException e) {
-			OperationsOutputCode code = OperationsOutputCode.KEYSTORE_READING_FAILED;
+		} catch (final GeneralCryptoLibException e) {
+			final OperationsOutputCode code = OperationsOutputCode.KEYSTORE_READING_FAILED;
 			return handleException(e, code.value());
-		} catch (Exception e) {
-			OperationsOutputCode code = OperationsOutputCode.GENERAL_ERROR;
+		} catch (final Exception e) {
+			final OperationsOutputCode code = OperationsOutputCode.GENERAL_ERROR;
 			return handleException(e, code.value());
 		}
 		return new ResponseEntity<>(HttpStatus.OK);
@@ -256,32 +260,32 @@ public class OperationsController {
 			exportImportService.verifySignaturesOnImport();
 			exportImportService.importDatabase();
 
-		} catch (IOException e) {
-			OperationsOutputCode code = OperationsOutputCode.ERROR_IO_OPERATIONS;
+		} catch (final IOException e) {
+			final OperationsOutputCode code = OperationsOutputCode.ERROR_IO_OPERATIONS;
 			return handleException(e, code.value());
-		} catch (InvalidParameterException e) {
-			OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
+		} catch (final InvalidParameterException e) {
+			final OperationsOutputCode code = OperationsOutputCode.MISSING_PARAMETER;
 			return handleInvalidParamException(e, code.value());
-		} catch (CMSException | SignatureException e) {
-			OperationsOutputCode code = OperationsOutputCode.SIGNATURE_VERIFICATION_FAILED;
+		} catch (final CMSException | SignatureException e) {
+			final OperationsOutputCode code = OperationsOutputCode.SIGNATURE_VERIFICATION_FAILED;
 			return handleException(e, code.value());
-		} catch (GeneralCryptoLibException e) {
-			OperationsOutputCode code = OperationsOutputCode.CHAIN_VALIDATION_FAILED;
+		} catch (final GeneralCryptoLibException e) {
+			final OperationsOutputCode code = OperationsOutputCode.CHAIN_VALIDATION_FAILED;
 			return handleException(e, code.value());
-		} catch (CertificateException e) {
-			OperationsOutputCode code = OperationsOutputCode.ERROR_CERTIFICATE_PARSING;
+		} catch (final CertificateException e) {
+			final OperationsOutputCode code = OperationsOutputCode.ERROR_CERTIFICATE_PARSING;
 			return handleException(e, code.value());
-		} catch (ConsistencyCheckException e) {
-			OperationsOutputCode code = OperationsOutputCode.CONSISTENCY_ERROR;
+		} catch (final ConsistencyCheckException e) {
+			final OperationsOutputCode code = OperationsOutputCode.CONSISTENCY_ERROR;
 			return handleException(e, code.value());
-		} catch (Exception e) {
-			OperationsOutputCode code = OperationsOutputCode.GENERAL_ERROR;
+		} catch (final Exception e) {
+			final OperationsOutputCode code = OperationsOutputCode.GENERAL_ERROR;
 			return handleException(e, code.value());
 		}
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
 
-	protected List<String> getCommands(PhaseName phaseName) throws IOException, JAXBException, SAXException, XMLStreamException {
+	protected List<String> getCommands(final PhaseName phaseName) throws IOException, JAXBException, SAXException, XMLStreamException {
 
 		Path pluginXmlPath = pathResolver.resolve(Constants.SDM_DIR_NAME).resolve(PLUGIN_FILE_NAME);
 		if (!pluginXmlPath.toFile().exists()) {
@@ -292,52 +296,52 @@ public class OperationsController {
 			}
 		}
 
-		Plugins plugins = XmlObjectsLoader.unmarshal(pluginXmlPath);
-		PluginSequenceResolver pluginSequence = new PluginSequenceResolver(plugins);
+		final Plugins plugins = XmlObjectsLoader.unmarshal(pluginXmlPath);
+		final PluginSequenceResolver pluginSequence = new PluginSequenceResolver(plugins);
 		return pluginSequence.getActionsForPhase(phaseName);
 	}
 
-	private ResponseEntity<OperationResult> executeOperationForPhase(Parameters parameters, PhaseName phaseName,
-			boolean failOnEmptyCommandsForPhase) {
+	private ResponseEntity<OperationResult> executeOperationForPhase(final Parameters parameters, final PhaseName phaseName,
+			final boolean failOnEmptyCommandsForPhase) {
 		try {
-			List<String> commandsForPhase = getCommands(phaseName);
+			final List<String> commandsForPhase = getCommands(phaseName);
 
 			if (failOnEmptyCommandsForPhase && commandsForPhase.isEmpty()) {
 				return handleException(OperationsOutputCode.MISSING_COMMANDS_FOR_PHASE);
 			}
 
-			ExecutionListener listener = new ExecutionListener();
+			final ExecutionListener listener = new ExecutionListener();
 			sequentialExecutor.execute(commandsForPhase, parameters, listener);
 
 			if (listener.getError() != 0) {
 				return handleException(listener);
 			}
 
-		} catch (IOException e) {
-			int errorCode = OperationsOutputCode.ERROR_IO_OPERATIONS.value();
+		} catch (final IOException e) {
+			final int errorCode = OperationsOutputCode.ERROR_IO_OPERATIONS.value();
 			return handleException(e, errorCode);
-		} catch (JAXBException | SAXException e) {
-			int errorCode = OperationsOutputCode.ERROR_PARSING_FILE.value();
+		} catch (final JAXBException | SAXException e) {
+			final int errorCode = OperationsOutputCode.ERROR_PARSING_FILE.value();
 			return handleException(e, errorCode);
-		} catch (Exception e) {
-			int errorCode = OperationsOutputCode.GENERAL_ERROR.value();
+		} catch (final Exception e) {
+			final int errorCode = OperationsOutputCode.GENERAL_ERROR.value();
 			return handleException(e, errorCode);
 		}
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
 
-	private Parameters buildParameters(String electionEventId, String privateKeyInBase64, String path) {
-		Parameters parameters = new Parameters();
+	private Parameters buildParameters(final String electionEventId, final String privateKeyInBase64, final String path) {
+		final Parameters parameters = new Parameters();
 
 		if (StringUtils.isNotEmpty(electionEventId)) {
-			String electionEventAlias = electionEventService.getElectionEventAlias(electionEventId);
+			final String electionEventAlias = electionEventService.getElectionEventAlias(electionEventId);
 			if (StringUtils.isBlank(electionEventAlias)) {
 				throw new InvalidParameterException("Invalid Election Event Id: " + electionEventId);
 			}
 			parameters.addParam(KeyParameter.EE_ALIAS.name(), electionEventAlias);
 			parameters.addParam(KeyParameter.EE_ID.name(), electionEventId);
 		}
-		Path sdmPath = pathResolver.resolve(Constants.SDM_DIR_NAME);
+		final Path sdmPath = pathResolver.resolve(Constants.SDM_DIR_NAME);
 		parameters.addParam(KeyParameter.SDM_PATH.name(), sdmPath.toString().replace("\\", "/"));
 		if (StringUtils.isNotEmpty(privateKeyInBase64)) {
 			parameters.addParam(KeyParameter.PRIVATE_KEY.name(), privateKeyInBase64);
@@ -350,43 +354,43 @@ public class OperationsController {
 
 	private ResponseEntity<OperationResult> handleIncompleteRequest() {
 		LOGGER.error("{}: {}", OperationsOutputCode.MISSING_PARAMETER.getReasonPhrase(), PATH_REQUIRED);
-		OperationResult output = new OperationResult();
+		final OperationResult output = new OperationResult();
 		output.setError(OperationsOutputCode.MISSING_PARAMETER.value());
 		output.setMessage(PATH_REQUIRED);
 		return new ResponseEntity<>(output, HttpStatus.BAD_REQUEST);
 	}
 
-	private ResponseEntity<OperationResult> handleException(Exception e, int errorCode) {
+	private ResponseEntity<OperationResult> handleException(final Exception e, final int errorCode) {
 		LOGGER.error("{}{}", REQUEST_CAN_NOT_BE_PERFORMED, errorCode, e);
-		OperationResult output = new OperationResult();
+		final OperationResult output = new OperationResult();
 		output.setError(errorCode);
 		output.setException(e.getClass().getName());
 		output.setMessage(e.getMessage());
 		return new ResponseEntity<>(output, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
-	private ResponseEntity<OperationResult> handleException(int error, String message) {
+	private ResponseEntity<OperationResult> handleException(final int error, final String message) {
 		LOGGER.error("{}{}: {}", REQUEST_CAN_NOT_BE_PERFORMED, error, message);
-		OperationResult output = new OperationResult();
+		final OperationResult output = new OperationResult();
 		output.setError(error);
 		output.setMessage(message);
 		return new ResponseEntity<>(output, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
-	private ResponseEntity<OperationResult> handleInvalidParamException(Exception e, int errorCode) {
+	private ResponseEntity<OperationResult> handleInvalidParamException(final Exception e, final int errorCode) {
 		LOGGER.error("{}{}", REQUEST_CAN_NOT_BE_PERFORMED, errorCode, e);
-		OperationResult output = new OperationResult();
+		final OperationResult output = new OperationResult();
 		output.setError(errorCode);
 		output.setException(e.getClass().getName());
 		output.setMessage(e.getMessage());
 		return new ResponseEntity<>(output, HttpStatus.NOT_FOUND);
 	}
 
-	private ResponseEntity<OperationResult> handleException(ExecutionListener listener) {
+	private ResponseEntity<OperationResult> handleException(final ExecutionListener listener) {
 		return handleException(listener.getError(), listener.getMessage());
 	}
 
-	private ResponseEntity<OperationResult> handleException(OperationsOutputCode operationsOutputCode) {
+	private ResponseEntity<OperationResult> handleException(final OperationsOutputCode operationsOutputCode) {
 		return handleException(operationsOutputCode.value(), operationsOutputCode.getReasonPhrase());
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.config;
 
@@ -13,7 +13,7 @@ public enum SmartCardConfig {
 
 	private final boolean smartCardEnabled;
 
-	SmartCardConfig(boolean smartCardEnabled) {
+	SmartCardConfig(final boolean smartCardEnabled) {
 		this.smartCardEnabled = smartCardEnabled;
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -11,7 +11,7 @@ public class NodeContributionsPath {
 
 	private Path output;
 
-	public NodeContributionsPath(Path input, Path output) {
+	public NodeContributionsPath(final Path input, final Path output) {
 		this.setInput(input);
 		this.setOutput(output);
 	}
@@ -20,7 +20,7 @@ public class NodeContributionsPath {
 		return input;
 	}
 
-	public void setInput(Path input) {
+	public void setInput(final Path input) {
 		this.input = input;
 	}
 
@@ -28,7 +28,7 @@ public class NodeContributionsPath {
 		return output;
 	}
 
-	public void setOutput(Path output) {
+	public void setOutput(final Path output) {
 		this.output = output;
 	}
 

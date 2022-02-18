@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent;
 
@@ -53,12 +53,12 @@ public class ElectionEventRepository extends AbstractEntityRepository {
 	 * @return the election event alias.
 	 */
 	public String getElectionEventAlias(final String electionEventId) {
-		String sql = "select alias from " + entityName() + " where id = :id";
-		Map<String, Object> parameters = singletonMap(JsonConstants.ID, electionEventId);
-		List<ODocument> documents;
+		final String sql = "select alias from " + entityName() + " where id = :id";
+		final Map<String, Object> parameters = singletonMap(JsonConstants.ID, electionEventId);
+		final List<ODocument> documents;
 		try {
 			documents = selectDocuments(sql, parameters, 1);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to get election event alias.", e);
 		}
 		return documents.isEmpty() ? "" : documents.get(0).field("alias", String.class);
@@ -71,16 +71,16 @@ public class ElectionEventRepository extends AbstractEntityRepository {
 	 * @throws DatabaseException failed to list the identifier
 	 */
 	public List<String> listIds() {
-		String sql = "select id from " + entityName();
-		Map<String, Object> parameters = emptyMap();
-		List<ODocument> documents;
+		final String sql = "select id from " + entityName();
+		final Map<String, Object> parameters = emptyMap();
+		final List<ODocument> documents;
 		try {
 			documents = selectDocuments(sql, parameters, -1);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to list identifiers.", e);
 		}
-		List<String> ids = new ArrayList<>(documents.size());
-		for (ODocument document : documents) {
+		final List<String> ids = new ArrayList<>(documents.size());
+		for (final ODocument document : documents) {
 			ids.add(document.field(JsonConstants.ID, String.class));
 		}
 		return ids;

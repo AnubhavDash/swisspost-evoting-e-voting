@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.elgamal;
 
@@ -25,14 +25,14 @@ public final class ElGamalUtils {
 			throw new IllegalArgumentException("The given private key should be initialized");
 		}
 
-		List<Exponent> keys = privateKey.getKeys();
+		final List<Exponent> keys = privateKey.getKeys();
 
-		byte[] concatenated = new byte[Constants.MAX_EXPONENT_SIZE * keys.size()];
+		final byte[] concatenated = new byte[Constants.MAX_EXPONENT_SIZE * keys.size()];
 
 		for (int i = 0; i < keys.size(); i++) {
 
-			BigInteger expValue = keys.get(i).getValue();
-			byte[] b = expValue.toByteArray();
+			final BigInteger expValue = keys.get(i).getValue();
+			final byte[] b = expValue.toByteArray();
 			if (b.length > Constants.MAX_EXPONENT_SIZE) {
 				throw new IllegalArgumentException("The BigInteger " + expValue + " doesn't fit in " + Constants.MAX_EXPONENT_SIZE + "bytes");
 			}
@@ -52,13 +52,13 @@ public final class ElGamalUtils {
 			throw new IllegalArgumentException("The given byte array should be initialized");
 		}
 
-		byte[] pKeys = privateKeys.clone();
-		ZpSubgroup group = elGamalPublicKey.getGroup();
+		final byte[] pKeys = privateKeys.clone();
+		final ZpSubgroup group = elGamalPublicKey.getGroup();
 
-		List<Exponent> exponents = new ArrayList<Exponent>();
+		final List<Exponent> exponents = new ArrayList<Exponent>();
 
-		int remainedBytesInFirstKey = pKeys.length % Constants.MAX_EXPONENT_SIZE;
-		int numOfCompletedKeys = pKeys.length / Constants.MAX_EXPONENT_SIZE;
+		final int remainedBytesInFirstKey = pKeys.length % Constants.MAX_EXPONENT_SIZE;
+		final int numOfCompletedKeys = pKeys.length / Constants.MAX_EXPONENT_SIZE;
 
 		byte[] dest;
 
@@ -68,7 +68,7 @@ public final class ElGamalUtils {
 			exponents.add(createExponent(dest, group));
 		}
 
-		int initOffset = remainedBytesInFirstKey;
+		final int initOffset = remainedBytesInFirstKey;
 		int init;
 		for (int i = 0; i < numOfCompletedKeys; i++) {
 			dest = new byte[Constants.MAX_EXPONENT_SIZE];
@@ -82,7 +82,7 @@ public final class ElGamalUtils {
 
 	private Exponent createExponent(final byte[] dest, final ZpSubgroup group) throws GeneralCryptoLibException {
 
-		BigInteger value = new BigInteger(1, dest);
+		final BigInteger value = new BigInteger(1, dest);
 
 		return new Exponent(group.getQ(), value);
 	}

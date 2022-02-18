@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure;
 
@@ -29,7 +29,7 @@ public class DatabasePath {
 	 *
 	 * @param dbPath The DB_PATH to set.
 	 */
-	public void setDatabasePath(String dbPath) {
+	public void setDatabasePath(final String dbPath) {
 		this.dbPath = dbPath;
 	}
 }

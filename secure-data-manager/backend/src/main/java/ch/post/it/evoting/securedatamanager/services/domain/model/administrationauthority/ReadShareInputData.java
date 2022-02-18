@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority;
 
@@ -16,7 +16,7 @@ public class ReadShareInputData {
 		return pin;
 	}
 
-	public void setPin(String pin) {
+	public void setPin(final String pin) {
 		this.pin = pin;
 	}
 
@@ -24,7 +24,7 @@ public class ReadShareInputData {
 		return publicKeyPEM;
 	}
 
-	public void setPublicKeyPEM(String publicKeyPEM) {
+	public void setPublicKeyPEM(final String publicKeyPEM) {
 		this.publicKeyPEM = publicKeyPEM;
 	}
 }

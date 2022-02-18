@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
@@ -17,7 +17,6 @@ import java.util.Properties;
 
 import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -81,16 +80,16 @@ class BallotBoxGeneratorTest {
 
 		outputPath = Files.createTempDirectory(OUTPUT_PATH_TEMP_DIR_NAME);
 
-		Path absoluteOnlinePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_ONLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
+		final Path absoluteOnlinePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_ONLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
 				Constants.CONFIG_DIR_NAME_BALLOTS, BALLOT_ID, Constants.CONFIG_DIR_NAME_BALLOTBOXES).toAbsolutePath();
 
-		Path absoluteOfflinePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_OFFLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
+		final Path absoluteOfflinePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_OFFLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
 				Constants.CONFIG_DIR_NAME_BALLOTS, BALLOT_ID, Constants.CONFIG_DIR_NAME_BALLOTBOXES).toAbsolutePath();
 
 		Files.createDirectories(Paths.get(absoluteOnlinePath.toString(), BALLOT_BOX_ID));
 		Files.createDirectories(Paths.get(absoluteOfflinePath.toString(), BALLOT_BOX_ID));
 
-		Path ballotFilePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_ONLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
+		final Path ballotFilePath = Paths.get(outputPath.toString(), Constants.CONFIG_DIR_NAME_ONLINE, Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION,
 				Constants.CONFIG_DIR_NAME_BALLOTS, BALLOT_ID, BALLOT_FILENAME);
 
 		// Copy file from test resources to output path

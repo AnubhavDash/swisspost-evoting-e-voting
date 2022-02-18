@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.verificationcardset;
 
@@ -40,20 +40,23 @@ public class VerificationCardSetUploadRepository {
 	@Autowired
 	public VerificationCardSetUploadRepository(
 			@Value("${VV_URL}")
-					String voteVerificationURL,
+			final
+			String voteVerificationURL,
 			@Value("${connection.time.out}")
-					String connectionTimeOut,
+			final
+			String connectionTimeOut,
 			@Value("${read.time.out}")
-					String readTimeOut,
+			final
+			String readTimeOut,
 			@Value("${write.time.out}")
-					String writeTimeOut) {
+			final
+			String writeTimeOut) {
 		setTimeouts(connectionTimeOut, readTimeOut, writeTimeOut);
 		voteVerificationClient = getVoteVerificationClient(voteVerificationURL);
 	}
 
 	/**
-	 * Uploads the Return Codes mapping table from a given stream.
-	 * The client is responsible for closing the stream.
+	 * Uploads the Return Codes mapping table from a given stream. The client is responsible for closing the stream.
 	 *
 	 * @param electionEventId       the election event identifier
 	 * @param verificationCardSetId the verification card set identifier
@@ -61,7 +64,7 @@ public class VerificationCardSetUploadRepository {
 	 * @param stream                the stream
 	 * @throws IOException failed to upload the mapping.
 	 */
-	public void uploadCodesMapping(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream) throws IOException {
+	public void uploadCodesMapping(final String electionEventId, final String verificationCardSetId, final String adminBoardId, final InputStream stream) throws IOException {
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
 
 		final Response<ResponseBody> response = voteVerificationClient
@@ -71,8 +74,7 @@ public class VerificationCardSetUploadRepository {
 	}
 
 	/**
-	 * Uploads the verification card data from a given stream.
-	 * The client is responsible for closing the stream.
+	 * Uploads the verification card data from a given stream. The client is responsible for closing the stream.
 	 *
 	 * @param electionEventId       the election event identifier
 	 * @param verificationCardSetId the verification card set identifier
@@ -80,7 +82,8 @@ public class VerificationCardSetUploadRepository {
 	 * @param stream                the stream
 	 * @throws IOException failed to upload the data.
 	 */
-	public void uploadVerificationCardData(String electionEventId, String verificationCardSetId, String adminBoardId, InputStream stream)
+	public void uploadVerificationCardData(
+			final String electionEventId, final String verificationCardSetId, final String adminBoardId, final InputStream stream)
 			throws IOException {
 
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(TEXT_CSV_TYPE.toString(), stream);
@@ -92,17 +95,16 @@ public class VerificationCardSetUploadRepository {
 	}
 
 	/**
-	 * Uploads the verification card set data given a voter information JSON object
-	 * The client is responsible for closing the stream.
+	 * Uploads the verification card set data given a voter information JSON object The client is responsible for closing the stream.
 	 *
-	 * @param electionEventId         the election event identifier
-	 * @param verificationCardSetId   the verification card set identifier
-	 * @param adminBoardId            the administrative board identifier
-	 * @param voterInformationString  the voter information as a JSON object
+	 * @param electionEventId        the election event identifier
+	 * @param verificationCardSetId  the verification card set identifier
+	 * @param adminBoardId           the administrative board identifier
+	 * @param voterInformationString the voter information as a JSON object
 	 * @throws IOException failed to upload the data.
 	 */
-	public void uploadVerificationCardSetData(String electionEventId, String verificationCardSetId, String adminBoardId,
-			JsonObject verificationCardSetData) throws IOException {
+	public void uploadVerificationCardSetData(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
+			final JsonObject verificationCardSetData) throws IOException {
 
 		final InputStreamTypedOutput body = new InputStreamTypedOutput(MediaType.APPLICATION_JSON,
 				new ByteArrayInputStream(verificationCardSetData.toString().getBytes(StandardCharsets.UTF_8)));
@@ -114,11 +116,11 @@ public class VerificationCardSetUploadRepository {
 	}
 
 	private VoteVerificationClient getVoteVerificationClient(final String voteVerificationURL) {
-		Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(voteVerificationURL);
+		final Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(voteVerificationURL);
 		return restAdapter.create(VoteVerificationClient.class);
 	}
 
-	private void setTimeouts(String connectionTimeOut, String readTimeOut, String writeTimeOut) {
+	private void setTimeouts(final String connectionTimeOut, final String readTimeOut, final String writeTimeOut) {
 		System.setProperty("connection.time.out", connectionTimeOut);
 		System.setProperty("read.time.out", readTimeOut);
 		System.setProperty("write.time.out", writeTimeOut);
@@ -136,7 +138,7 @@ public class VerificationCardSetUploadRepository {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			throw new VerificationCardSetUploadRepositoryException(String.format("%s%s", errorMessage, errorBodyString));

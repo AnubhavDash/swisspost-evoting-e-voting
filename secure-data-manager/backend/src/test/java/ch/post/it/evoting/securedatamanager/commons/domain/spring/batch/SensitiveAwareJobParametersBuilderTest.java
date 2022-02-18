@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain.spring.batch;
 
@@ -23,8 +23,8 @@ class SensitiveAwareJobParametersBuilderTest {
 
 	@Test
 	void testAddSensitiveString() {
-		JobParameters parameters = new SensitiveAwareJobParametersBuilder().addSensitiveString("sensitive", "value").toJobParameters();
-		JobParameter parameter = parameters.getParameters().get("sensitive");
+		final JobParameters parameters = new SensitiveAwareJobParametersBuilder().addSensitiveString("sensitive", "value").toJobParameters();
+		final JobParameter parameter = parameters.getParameters().get("sensitive");
 		assertEquals("value", parameter.getValue());
 		assertFalse(parameter.toString().contains("value"));
 	}
@@ -32,8 +32,8 @@ class SensitiveAwareJobParametersBuilderTest {
 	@Test
 	void returnHiddenValueForSensitiveParameter() {
 
-		String sensitiveParameterKey = "sensitiveParameterKey";
-		String sensitiveParameterValue = "sensitiveParameterValue";
+		final String sensitiveParameterKey = "sensitiveParameterKey";
+		final String sensitiveParameterValue = "sensitiveParameterValue";
 		sut.addSensitiveString(sensitiveParameterKey, sensitiveParameterValue);
 
 		final JobParameters jobParameters = sut.toJobParameters();
@@ -52,10 +52,10 @@ class SensitiveAwareJobParametersBuilderTest {
 	@Test
 	void returnCorrectValueForIdentifyingParameter() {
 
-		String identifyingParamKey = "sensitiveParameterKey1";
-		String identifyingParamValue = "sensitiveParameterValue1";
-		String nonIdentifyingParamKey = "sensitiveParameterKey2";
-		String nonIdentifyingParamValue = "sensitiveParameterValue2";
+		final String identifyingParamKey = "sensitiveParameterKey1";
+		final String identifyingParamValue = "sensitiveParameterValue1";
+		final String nonIdentifyingParamKey = "sensitiveParameterKey2";
+		final String nonIdentifyingParamValue = "sensitiveParameterValue2";
 		sut.addSensitiveString(identifyingParamKey, identifyingParamValue);
 		sut.addSensitiveString(nonIdentifyingParamKey, nonIdentifyingParamValue, false);
 

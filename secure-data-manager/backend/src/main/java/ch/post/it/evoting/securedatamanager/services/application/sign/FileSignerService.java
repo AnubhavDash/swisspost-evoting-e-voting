@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.sign;
 
@@ -60,7 +60,7 @@ public class FileSignerService {
 		checkArgument(!fieldsToSign.isEmpty());
 
 		// Build a hash of the fields to sign
-		List<HashableString> hashableFields = fieldsToSign.values().stream().map(HashableString::from).collect(Collectors.toList());
+		final List<HashableString> hashableFields = fieldsToSign.values().stream().map(HashableString::from).collect(Collectors.toList());
 		final byte[] fieldsBytes = hashService.recursiveHash(HashableList.from(hashableFields));
 
 		final byte[] signature;

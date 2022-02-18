@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -14,7 +14,7 @@ public class VoterInformationWriter extends MultiFileDataWriter<GeneratedVotingC
 	}
 
 	@Override
-	protected String getLine(GeneratedVotingCardOutput item) {
+	protected String getLine(final GeneratedVotingCardOutput item) {
 		final String votingCardId = item.getVotingCardId();
 		final String ballotId = item.getBallotId();
 		final String ballotBoxId = item.getBallotBoxId();

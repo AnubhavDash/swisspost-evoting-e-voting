@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox;
 
@@ -120,7 +120,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		final int voteCount;
 		try {
 			voteCount = cleansedBallotBoxRepository.count(ballotBoxId);
-		} catch (CleansedBallotBoxRepositoryException e) {
+		} catch (final CleansedBallotBoxRepositoryException e) {
 			throw new CleansedBallotBoxServiceException(String.format("Failed to count votes for ballot box %s.", ballotBoxId), e);
 		}
 
@@ -139,7 +139,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 					try {
 						return objectMapper.reader().withAttribute("group", encryptionParameters)
 								.readValue(encryptedVoteJson, ElGamalMultiRecipientCiphertext.class);
-					} catch (IOException e) {
+					} catch (final IOException e) {
 						throw new UncheckedIOException("Failed to deserialize encrypted vote.", e);
 					}
 				})
@@ -158,7 +158,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 			// Convert cryptolib public key to crypto-primitives public key.
 			electionPublicKey = keys.stream().map(k -> GqElementFactory.fromValue(k.getValue(), encryptionParameters))
 					.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 			throw new CleansedBallotBoxServiceException("Failed to retrieve election public key.");
 		}
 
@@ -184,10 +184,10 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		LOGGER.info("Obtained the signing key for tenant {}, signing the initial payload...", TENANT_ID);
 
 		// Sign the payload hash.
-		byte[] signature;
+		final byte[] signature;
 		try {
 			signature = asymmetricService.sign(signingKey, payloadHash);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CleansedBallotBoxServiceException("Failed to sign the initial payload.", e);
 		}
 		final CryptoPrimitivesPayloadSignature payloadSignature = new CryptoPrimitivesPayloadSignature(signature, certificateChain);
@@ -204,7 +204,7 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	 * @return a ballot box's information as a JSON object
 	 * @throws ResourceNotFoundException if the ballot box is not found
 	 */
-	private JsonObject getBallotBoxInformationJson(BallotBoxId ballotBoxId) throws ResourceNotFoundException {
+	private JsonObject getBallotBoxInformationJson(final BallotBoxId ballotBoxId) throws ResourceNotFoundException {
 		return JsonUtils.getJsonObject(ballotBoxInformationRepository
 				.findByTenantIdElectionEventIdBallotBoxId(ballotBoxId.getTenantId(), ballotBoxId.getElectionEventId(), ballotBoxId.getId())
 				.getJson());
@@ -212,14 +212,14 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 
 	@Override
 	@TransactionAttribute(TransactionAttributeType.REQUIRED)
-	public void storeCleansedVote(Vote vote) throws DuplicateEntryException {
-		CleansedBallotBox cleansedBallotBox = new CleansedBallotBox();
+	public void storeCleansedVote(final Vote vote) throws DuplicateEntryException {
+		final CleansedBallotBox cleansedBallotBox = new CleansedBallotBox();
 		cleansedBallotBox.setTenantId(vote.getTenantId());
 		cleansedBallotBox.setElectionEventId(vote.getElectionEventId());
 		cleansedBallotBox.setVotingCardId(vote.getVotingCardId());
 		cleansedBallotBox.setBallotId(vote.getBallotId());
 		cleansedBallotBox.setBallotBoxId(vote.getBallotBoxId());
-		String encryptedVote = vote.getEncryptedOptions();
+		final String encryptedVote = vote.getEncryptedOptions();
 
 		cleansedBallotBox.setEncryptedVote(encryptedVote);
 		cleansedBallotBoxAccess.save(cleansedBallotBox);
@@ -234,9 +234,9 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	 */
 	@Override
 	@TransactionAttribute(TransactionAttributeType.REQUIRED)
-	public void storeSuccessfulVote(String tenantId, String electionEventId, String ballotBoxId, String votingCardId) throws DuplicateEntryException {
-		ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		SuccessfulVote successfulVote = new SuccessfulVote();
+	public void storeSuccessfulVote(final String tenantId, final String electionEventId, final String ballotBoxId, final String votingCardId) throws DuplicateEntryException {
+		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+		final SuccessfulVote successfulVote = new SuccessfulVote();
 		successfulVote.setTimestamp(now);
 		successfulVote.setTenantId(tenantId);
 		successfulVote.setElectionEventId(electionEventId);
@@ -256,12 +256,12 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	 * @throws GeneralCryptoLibException if there was a problem de-serialising the electoral authority key
 	 * @throws IOException
 	 */
-	private ElGamalPublicKey getVoteEncryptionKey(String tenantId, String electionEventId, String electoralAuthorityId)
+	private ElGamalPublicKey getVoteEncryptionKey(final String tenantId, final String electionEventId, final String electoralAuthorityId)
 			throws ResourceNotFoundException, GeneralCryptoLibException, IOException {
-		ElectionPublicKey entity = electionPublicKeyRepository
+		final ElectionPublicKey entity = electionPublicKeyRepository
 				.findByTenantIdElectionEventIdElectoralAuthorityId(tenantId, electionEventId, electoralAuthorityId);
 
-		String elGamalPublicKeyJson = new String(Base64.getDecoder().decode(new ObjectMapper().readTree(entity.getJson()).get("publicKey").asText()),
+		final String elGamalPublicKeyJson = new String(Base64.getDecoder().decode(new ObjectMapper().readTree(entity.getJson()).get("publicKey").asText()),
 				StandardCharsets.UTF_8);
 
 		return ElGamalPublicKey.fromJson(elGamalPublicKeyJson);

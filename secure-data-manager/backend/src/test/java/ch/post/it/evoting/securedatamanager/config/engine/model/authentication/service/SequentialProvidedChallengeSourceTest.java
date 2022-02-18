@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -25,23 +25,23 @@ class SequentialProvidedChallengeSourceTest {
 	@Test
 	void returnCorrectNextValue() throws URISyntaxException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
-		Path aliasesPath = new File(url.toURI()).toPath();
-		SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
-		ProvidedChallenges challenges = source.next();
-		String alias = challenges.getAlias();
+		final Path aliasesPath = new File(url.toURI()).toPath();
+		final SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
+		final ProvidedChallenges challenges = source.next();
+		final String alias = challenges.getAlias();
 		assertEquals("alias1", alias);
 	}
 
 	@Test
 	void returnCorrectNextValuesForThreads() throws URISyntaxException, InterruptedException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
-		Path aliasesPath = new File(url.toURI()).toPath();
-		SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
+		final Path aliasesPath = new File(url.toURI()).toPath();
+		final SequentialProvidedChallengeSource source = new SequentialProvidedChallengeSource(aliasesPath);
 
-		ExecutorService executor = Executors.newFixedThreadPool(10);
-		CountDownLatch latch = new CountDownLatch(10);
+		final ExecutorService executor = Executors.newFixedThreadPool(10);
+		final CountDownLatch latch = new CountDownLatch(10);
 
-		Queue<String> queue = new ConcurrentLinkedQueue<>();
+		final Queue<String> queue = new ConcurrentLinkedQueue<>();
 		for (int i = 0; i < 10; i++) {
 			executor.execute(() -> {
 				queue.add(source.next().getAlias());

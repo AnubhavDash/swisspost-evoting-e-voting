@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents;
 
@@ -39,17 +39,7 @@ public class ControlComponentsApplicationBootstrap {
 	private final NodeKeysActivator nodeKeysActivator;
 	private final RabbitListenerEndpointRegistry rabbitListenerEndpointRegistry;
 	private final String keyStoreFile;
-
-	@Bean
-	boolean isApplicationBootstrapEnabled(
-			@Value("${application.bootstrap.enabled:true}")
-			final String enabled) {
-		LOGGER.info("Application bootstrapped enabled {}", enabled);
-		return Boolean.parseBoolean(enabled);
-	}
-
 	private final String passwordFile;
-
 	@Value("${mixing.rabbitmq.listeners.enabled:true}")
 	boolean isMixingEnabled;
 
@@ -65,6 +55,14 @@ public class ControlComponentsApplicationBootstrap {
 		this.passwordFile = passwordFile;
 	}
 
+	@Bean
+	boolean isApplicationBootstrapEnabled(
+			@Value("${application.bootstrap.enabled:true}")
+			final String enabled) {
+		LOGGER.info("Application bootstrapped enabled {}", enabled);
+		return Boolean.parseBoolean(enabled);
+	}
+
 	@EventListener(value = ApplicationReadyEvent.class, condition = "@isApplicationBootstrapEnabled")
 	public void bootstrap() throws IOException, KeyManagementException, InterruptedException, TimeoutException {
 		activateNodeKeys();
@@ -74,8 +72,8 @@ public class ControlComponentsApplicationBootstrap {
 
 	private void startRabbitMQListeningContainers() {
 
-		List<String> mixingContainers = getContainerNames(MIXING_CONTAINER_PREFIX);
-		List<String> choiceCodeContainers = getContainerNames(CHOICE_CODES_CONTAINER_PREFIX);
+		final List<String> mixingContainers = getContainerNames(MIXING_CONTAINER_PREFIX);
+		final List<String> choiceCodeContainers = getContainerNames(CHOICE_CODES_CONTAINER_PREFIX);
 
 		if (isMixingEnabled) {
 			startRabbitMQContainers(mixingContainers);
@@ -83,7 +81,7 @@ public class ControlComponentsApplicationBootstrap {
 		startRabbitMQContainers(choiceCodeContainers);
 	}
 
-	private List<String> getContainerNames(String containerPrefix) {
+	private List<String> getContainerNames(final String containerPrefix) {
 		return rabbitListenerEndpointRegistry.getListenerContainerIds().stream()
 				.filter(c -> c.contains(containerPrefix))
 				.collect(Collectors.toList());
@@ -101,7 +99,7 @@ public class ControlComponentsApplicationBootstrap {
 		nodeKeysActivator.activateNodeKeys(keyStorePath, KEY_ALIAS, passwordPath);
 	}
 
-	private void startRabbitMQContainers(List<String> rabbitMQContainerNames) {
+	private void startRabbitMQContainers(final List<String> rabbitMQContainerNames) {
 		rabbitMQContainerNames.stream()
 				.map(rabbitListenerEndpointRegistry::getListenerContainer)
 				.forEach(Lifecycle::start);

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload;
 
@@ -49,9 +49,9 @@ class MixnetShufflePayloadFileRepositoryTest {
 
 	@BeforeAll
 	static void setUpAll() {
-		int numVotes = random.nextInt(10) + 1;
-		int voteSize = random.nextInt(10) + 1;
-		GqGroup group = GroupTestData.getGqGroup();
+		final int numVotes = random.nextInt(10) + 1;
+		final int voteSize = random.nextInt(10) + 1;
+		final GqGroup group = GroupTestData.getGqGroup();
 		expectedMixnetPayload = new MixnetShufflePayloadGenerator(group).genPayload(numVotes, voteSize, nodeId);
 		payloadResolver = Mockito.mock(PathResolver.class);
 		mixnetShufflePayloadFileRepository = new MixnetShufflePayloadFileRepository(FILE_PREFIX, DomainObjectMapper.getNewInstance(),
@@ -65,10 +65,10 @@ class MixnetShufflePayloadFileRepositoryTest {
 		when(payloadResolver.resolveBallotBoxPath(electionEventId, ballotId, ballotBoxId)).thenReturn(tempDir);
 		mixnetShufflePayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, expectedMixnetPayload);
 
-		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = Mockito.mockStatic(SecurityLevelConfig.class)) {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = Mockito.mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			// Read payload and check
-			MixnetShufflePayload actualMixnetPayload = mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, nodeId);
+			final MixnetShufflePayload actualMixnetPayload = mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, nodeId);
 
 			assertEquals(expectedMixnetPayload, actualMixnetPayload);
 		}
@@ -84,7 +84,7 @@ class MixnetShufflePayloadFileRepositoryTest {
 		assertFalse(Files.exists(expectedPayloadPath), "The mixnet payload file should not exist at this point");
 
 		// Write payload
-		Path actualPayloadPath = mixnetShufflePayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, expectedMixnetPayload);
+		final Path actualPayloadPath = mixnetShufflePayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, expectedMixnetPayload);
 
 		assertTrue(Files.exists(actualPayloadPath), "The mixnet payload file should exist at this point");
 		assertEquals(expectedPayloadPath, actualPayloadPath, "Both payload paths should resolve to the same file");

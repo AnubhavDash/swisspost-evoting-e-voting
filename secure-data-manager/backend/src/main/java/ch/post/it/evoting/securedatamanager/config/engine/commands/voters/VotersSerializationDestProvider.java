@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -32,8 +32,8 @@ public class VotersSerializationDestProvider {
 		this.extendedAuthenticationPath = extendedAuthenticationPath;
 	}
 
-	private static boolean isNodeContributions(Path file) {
-		String name = file.getFileName().toString();
+	private static boolean isNodeContributions(final Path file) {
+		final String name = file.getFileName().toString();
 		return name.startsWith(Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS) && name.endsWith(Constants.JSON);
 	}
 
@@ -71,24 +71,24 @@ public class VotersSerializationDestProvider {
 	 */
 	public List<NodeContributionsPath> getNodeContributions() {
 
-		List<NodeContributionsPath> returnList = new ArrayList<>();
+		final List<NodeContributionsPath> returnList = new ArrayList<>();
 
-		try (DirectoryStream<Path> stream = Files.newDirectoryStream(voteVerificationOnlinePath)) {
+		try (final DirectoryStream<Path> stream = Files.newDirectoryStream(voteVerificationOnlinePath)) {
 
-			for (Path path : stream) {
+			for (final Path path : stream) {
 
 				if (isNodeContributions(path)) {
 
-					String nodeContributionsFileName = path.getFileName().toString();
-					String choiceCodeGenerationRequestFileName = constructChoiceCodeGenerationRequestFileName(nodeContributionsFileName);
+					final String nodeContributionsFileName = path.getFileName().toString();
+					final String choiceCodeGenerationRequestFileName = constructChoiceCodeGenerationRequestFileName(nodeContributionsFileName);
 
-					Path pathOutputFile = Paths.get(voteVerificationOnlinePath.toAbsolutePath().toString(), nodeContributionsFileName);
-					Path pathInputFile = Paths.get(voteVerificationOnlinePath.toAbsolutePath().toString(), choiceCodeGenerationRequestFileName);
+					final Path pathOutputFile = Paths.get(voteVerificationOnlinePath.toAbsolutePath().toString(), nodeContributionsFileName);
+					final Path pathInputFile = Paths.get(voteVerificationOnlinePath.toAbsolutePath().toString(), choiceCodeGenerationRequestFileName);
 					returnList.add(new NodeContributionsPath(pathInputFile, pathOutputFile));
 				}
 			}
 
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new CreateVotingCardSetException(
 					String.format("Exception while trying to read from the directory %s", voteVerificationOnlinePath.toAbsolutePath().toString()), e);
 		}
@@ -108,8 +108,8 @@ public class VotersSerializationDestProvider {
 	 * @param nodeContributionsFileName the name of the file that contains the data returned by the channel.
 	 * @return the constructed filename.
 	 */
-	private String constructChoiceCodeGenerationRequestFileName(String nodeContributionsFileName) {
-		String chunkId = nodeContributionsFileName.substring(nodeContributionsFileName.indexOf(Constants.SEPARATOR_BEFORE_CHUNK_ID) + 1,
+	private String constructChoiceCodeGenerationRequestFileName(final String nodeContributionsFileName) {
+		final String chunkId = nodeContributionsFileName.substring(nodeContributionsFileName.indexOf(Constants.SEPARATOR_BEFORE_CHUNK_ID) + 1,
 				nodeContributionsFileName.lastIndexOf(Constants.JSON));
 		return Constants.CHOICE_CODES_GENERATION_REQUEST_FILENAME + Constants.SEPARATOR_BEFORE_CHUNK_ID + chunkId + Constants.JSON;
 	}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -11,8 +11,8 @@ import org.springframework.batch.item.support.CompositeItemWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.GeneratedVotingCardOutput;
 
 /**
- * The purpose of this class is to filter out the outputs that are marked as error, before passing
- * the valid ones to the 'delegate' writers (that do the real writing)
+ * The purpose of this class is to filter out the outputs that are marked as error, before passing the valid ones to the 'delegate' writers (that do
+ * the real writing)
  */
 public class CompositeOutputWriter extends CompositeItemWriter<GeneratedVotingCardOutput> {
 
@@ -27,7 +27,7 @@ public class CompositeOutputWriter extends CompositeItemWriter<GeneratedVotingCa
 
 	private List<GeneratedVotingCardOutput> removeItemsInError(final List<? extends GeneratedVotingCardOutput> items) {
 		final List<GeneratedVotingCardOutput> validItems = new ArrayList<>(items.size());
-		for (GeneratedVotingCardOutput item : items) {
+		for (final GeneratedVotingCardOutput item : items) {
 			if (!item.isError()) {
 				validItems.add(item);
 			}

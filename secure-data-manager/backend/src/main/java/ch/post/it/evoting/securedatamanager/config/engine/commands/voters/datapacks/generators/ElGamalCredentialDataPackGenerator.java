@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
@@ -27,7 +27,7 @@ public class ElGamalCredentialDataPackGenerator extends CredentialDataPackGenera
 
 	protected CryptoExtendedKeyStoreWithPBKDF createCryptoKeyStoreWithPBKDF() {
 
-		KeyStoreService service = new ExtendedKeyStoreService();
+		final KeyStoreService service = new ExtendedKeyStoreService();
 		return (CryptoExtendedKeyStoreWithPBKDF) service.createKeyStore();
 	}
 

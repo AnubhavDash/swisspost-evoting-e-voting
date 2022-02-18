@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -68,27 +68,27 @@ public class MultiFileDataWriter<T> extends FlatFileItemWriter<T> {
 	}
 
 	private FileSystemResource getNextResource() {
-		String basePathStr = basePath.toString();
-		String basePathPrefixStr = FilenameUtils.removeExtension(basePathStr);
+		final String basePathStr = basePath.toString();
+		final String basePathPrefixStr = FilenameUtils.removeExtension(basePathStr);
 
-		String path = String.format("%s.%s%s", basePathPrefixStr, fileNumber, Constants.CSV);
+		final String path = String.format("%s.%s%s", basePathPrefixStr, fileNumber, Constants.CSV);
 		return new FileSystemResource(path);
 	}
 
 	private void deletePreExistingOutputFiles() {
-		Path baseParentPath = basePath.getParent();
+		final Path baseParentPath = basePath.getParent();
 
-		File baseParentDirectory = new File(baseParentPath.toString());
+		final File baseParentDirectory = new File(baseParentPath.toString());
 		if (!baseParentDirectory.exists()) {
 			return;
 		}
 
-		try (Stream<Path> pathStream = Files.walk(baseParentPath)) {
+		try (final Stream<Path> pathStream = Files.walk(baseParentPath)) {
 			pathStream.map(Path::toFile)
 					.filter(file -> (file.getName().startsWith(Constants.CONFIG_FILE_NAME_CREDENTIAL_DATA) && file.getName().endsWith(Constants.CSV)))
 					.forEach(File::delete);
-		} catch (IOException e) {
-			String errorMsg = "Error - could not delete all pre-existing credential data files. " + e.getMessage();
+		} catch (final IOException e) {
+			final String errorMsg = "Error - could not delete all pre-existing credential data files. " + e.getMessage();
 			loggingWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_KEYSTORE).user(Constants.ADMIN_ID)
 							.additionalInfo(Constants.ERR_DESC, errorMsg).createLogInfo());
@@ -112,7 +112,7 @@ public class MultiFileDataWriter<T> extends FlatFileItemWriter<T> {
 		setShouldDeleteIfExists(false);
 	}
 
-	protected String getLine(T item) {
+	protected String getLine(final T item) {
 		return item.toString();
 	}
 

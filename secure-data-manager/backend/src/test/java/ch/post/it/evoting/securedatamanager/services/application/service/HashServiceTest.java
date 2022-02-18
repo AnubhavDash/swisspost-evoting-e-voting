@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -37,39 +37,39 @@ class HashServiceTest {
 
 	@Test
 	void testHashFileHappyPath() throws Exception {
-		String fileHash = hashService.getB64FileHash(fileToHash);
+		final String fileHash = hashService.getB64FileHash(fileToHash);
 		assertEquals(TEST_BYTES_B64_HASH, fileHash);
 	}
 
 	@Test
 	void testHashBytesHappyPath() throws HashServiceException {
-		String bytesHash = hashService.getB64Hash(TEST_BYTES);
+		final String bytesHash = hashService.getB64Hash(TEST_BYTES);
 		assertEquals(TEST_BYTES_B64_HASH, bytesHash);
 	}
 
 	@Test
 	void testHashMemberHappyPath() throws HashServiceException {
-		String memberHash = hashService.getHashValueForMember(TEST_MEMBER);
+		final String memberHash = hashService.getHashValueForMember(TEST_MEMBER);
 		assertEquals(TEST_BYTES_B64_HASH, memberHash);
 	}
 
 	@Test
 	void testHashFileDoesNotExistThrowException() {
-		Path wrongPath = Paths.get("wrongPath");
+		final Path wrongPath = Paths.get("wrongPath");
 		final HashServiceException exception = assertThrows(HashServiceException.class, () -> hashService.getB64FileHash(wrongPath));
 		assertEquals("Error computing the hash of " + wrongPath.toString(), exception.getMessage());
 	}
 
 	@Test
 	void testHashBytesNoDataToHash() {
-		byte[] dataToHash = null;
+		final byte[] dataToHash = null;
 		final HashServiceException exception = assertThrows(HashServiceException.class, () -> hashService.getB64Hash(dataToHash));
 		assertEquals("Error computing a hash with provided bytes", exception.getMessage());
 	}
 
 	@Test
 	void testHashMemberNoDataToHash() {
-		String dataToHash = "";
+		final String dataToHash = "";
 		final HashServiceException exception = assertThrows(HashServiceException.class, () -> hashService.getHashValueForMember(dataToHash));
 		assertEquals("Error computing a hash with provided bytes", exception.getMessage());
 	}

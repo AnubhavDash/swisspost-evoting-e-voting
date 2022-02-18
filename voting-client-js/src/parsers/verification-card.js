@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 const keyStoreService = require('cryptolib-js/src/extendedkeystore').newService();
 const codec = require('cryptolib-js/src/codec');

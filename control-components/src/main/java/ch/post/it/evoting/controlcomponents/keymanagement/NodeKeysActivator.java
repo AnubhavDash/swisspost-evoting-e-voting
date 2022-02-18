@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement;
 
@@ -55,17 +55,14 @@ public class NodeKeysActivator {
 	private final LockRegistry nodeLockRegistry;
 	private final Generator generator;
 	private final NodeKeysEntityRepository nodeKeysEntityRepository;
-
+	private final KeysManager keysManager;
+	private final Codec codec;
 	@Value("${key.node.id}")
 	String nodeId;
 
-	private final KeysManager keysManager;
-
-	private final Codec codec;
-
-	public NodeKeysActivator(LockRegistry registry,
-			Generator generator, NodeKeysEntityRepository nodeKeysEntityRepository,
-			final KeysManager manager, Codec codec) {
+	public NodeKeysActivator(final LockRegistry registry,
+			final Generator generator, final NodeKeysEntityRepository nodeKeysEntityRepository,
+			final KeysManager manager, final Codec codec) {
 		this.nodeLockRegistry = registry;
 		this.generator = generator;
 		this.nodeKeysEntityRepository = nodeKeysEntityRepository;
@@ -73,7 +70,7 @@ public class NodeKeysActivator {
 		this.codec = codec;
 	}
 
-	private static void deletePasswordFile(Path passwordFile) throws IOException {
+	private static void deletePasswordFile(final Path passwordFile) throws IOException {
 		if (LOGGER.isDebugEnabled()) {
 			LOGGER.debug(format("Deleting password file ''{0}''...", passwordFile));
 		}
@@ -83,21 +80,21 @@ public class NodeKeysActivator {
 		}
 	}
 
-	private static void destroyPassword(PasswordProtection password) {
+	private static void destroyPassword(final PasswordProtection password) {
 		try {
 			password.destroy();
-		} catch (DestroyFailedException e) {
+		} catch (final DestroyFailedException e) {
 			LOGGER.warn("Failed to destroy password.", e);
 		}
 	}
 
-	private static PasswordProtection loadPassword(Path file) throws IOException {
+	private static PasswordProtection loadPassword(final Path file) throws IOException {
 		if (LOGGER.isDebugEnabled()) {
 			LOGGER.debug(format("Loading password from file ''{0}''...", file));
 		}
-		ByteBuffer bytes = ByteBuffer.wrap(readAllBytes(file));
+		final ByteBuffer bytes = ByteBuffer.wrap(readAllBytes(file));
 		try {
-			CharBuffer chars = StandardCharsets.UTF_8.decode(bytes);
+			final CharBuffer chars = StandardCharsets.UTF_8.decode(bytes);
 			try {
 				if (LOGGER.isDebugEnabled()) {
 					LOGGER.debug(format("Password has been loaded from file ''{0}''.", file));
@@ -121,9 +118,9 @@ public class NodeKeysActivator {
 		checkNotNull(passwordFile);
 
 		//A node level lock across all instances.
-		Lock nodeLock = nodeLockRegistry.obtain(LockKey.NODE_KEY.getKey());
+		final Lock nodeLock = nodeLockRegistry.obtain(LockKey.NODE_KEY.getKey());
 
-		PasswordProtection password = loadPassword(passwordFile);
+		final PasswordProtection password = loadPassword(passwordFile);
 		checkNotNull(password, "Password cannot be empty {} see file : ", passwordFile);
 
 		//The lock is released in the final section
@@ -132,7 +129,7 @@ public class NodeKeysActivator {
 			try {
 				final Optional<NodeKeysEntity> optionalNodeKeysEntity = nodeKeysEntityRepository.findById(nodeId);
 
-				NodeKeys nodeKeys;
+				final NodeKeys nodeKeys;
 
 				if (optionalNodeKeysEntity.isPresent()) {
 					final byte[] keys = optionalNodeKeysEntity.get().getKeys();
@@ -140,16 +137,16 @@ public class NodeKeysActivator {
 					LOGGER.info("Found node keys in database and successfully decrypted them");
 				} else {
 
-					KeyStore loadKeyStore = keysManager.loadKeyStore(newInputStream(keyStoreFile), password);
+					final KeyStore loadKeyStore = keysManager.loadKeyStore(newInputStream(keyStoreFile), password);
 
-					PrivateKeyEntry privateKeyEntry = keysManager.getPrivateKeyEntry(loadKeyStore, nodeAlias, password);
-					X509Certificate[] certificates = keysManager.getCertificates(privateKeyEntry);
+					final PrivateKeyEntry privateKeyEntry = keysManager.getPrivateKeyEntry(loadKeyStore, nodeAlias, password);
+					final X509Certificate[] certificates = keysManager.getCertificates(privateKeyEntry);
 
 					validateNodeCAX509Elements(privateKeyEntry.getPrivateKey(), certificates);
 
 					nodeKeys = generator.generateNodeKeys(privateKeyEntry.getPrivateKey(), certificates);
 					final byte[] keys = codec.encodeNodeKeysAsKeystore(nodeKeys, password);
-					NodeKeysEntity nodeKeysEntity = new NodeKeysEntity(nodeId, keys);
+					final NodeKeysEntity nodeKeysEntity = new NodeKeysEntity(nodeId, keys);
 					nodeKeysEntityRepository.save(nodeKeysEntity);
 					LOGGER.info("Did not find node keys in database, successfully created them");
 				}
@@ -167,7 +164,7 @@ public class NodeKeysActivator {
 		}
 	}
 
-	private void validateNodeCAX509Elements(PrivateKey nodeCAPrivateKey, X509Certificate[] nodeCACertificateChain) throws InvalidNodeCAException {
+	private void validateNodeCAX509Elements(final PrivateKey nodeCAPrivateKey, final X509Certificate[] nodeCACertificateChain) throws InvalidNodeCAException {
 		checkNotNull(nodeCAPrivateKey, "Node CA private key cannot be null.");
 		checkNotNull(nodeCACertificateChain, "Node CA Certificate chain cannot be null.");
 		checkArgument(nodeCACertificateChain.length != 0, "Node CA certificate chain is empty.");

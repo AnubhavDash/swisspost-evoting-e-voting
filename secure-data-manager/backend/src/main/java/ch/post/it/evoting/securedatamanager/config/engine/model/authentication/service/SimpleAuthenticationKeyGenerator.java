@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -18,7 +18,7 @@ import ch.post.it.evoting.securedatamanager.config.commons.config.model.authenti
 public class SimpleAuthenticationKeyGenerator implements AuthenticationKeyGenerator {
 
 	@Override
-	public AuthenticationKey generateAuthKey(StartVotingKey startVotingKey) {
+	public AuthenticationKey generateAuthKey(final StartVotingKey startVotingKey) {
 
 		final Optional<List<String>> secrets = Optional.of(Arrays.asList(startVotingKey.getValue()));
 

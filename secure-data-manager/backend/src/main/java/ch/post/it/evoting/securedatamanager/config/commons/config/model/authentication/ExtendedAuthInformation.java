@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication;
 
@@ -65,27 +65,27 @@ public class ExtendedAuthInformation {
 
 		private Optional<ExtendedAuthChallenge> extendedAuthChallenge;
 
-		public Builder setAuthenticationId(AuthenticationDerivedElement authenticationId) {
+		public Builder setAuthenticationId(final AuthenticationDerivedElement authenticationId) {
 			this.authenticationId = authenticationId;
 			return this;
 		}
 
-		public Builder setAuthenticationPin(AuthenticationDerivedElement authenticationPin) {
+		public Builder setAuthenticationPin(final AuthenticationDerivedElement authenticationPin) {
 			this.authenticationPin = authenticationPin;
 			return this;
 		}
 
-		public Builder setAuthenticationKey(AuthenticationKey authenticationKey) {
+		public Builder setAuthenticationKey(final AuthenticationKey authenticationKey) {
 			this.authenticationKey = authenticationKey;
 			return this;
 		}
 
-		public Builder setEncryptedSVK(String encryptedSVK) {
+		public Builder setEncryptedSVK(final String encryptedSVK) {
 			this.encryptedSVK = encryptedSVK;
 			return this;
 		}
 
-		public Builder setDerivedChallenges(Optional<ExtendedAuthChallenge> extendedAuthChallenge) {
+		public Builder setDerivedChallenges(final Optional<ExtendedAuthChallenge> extendedAuthChallenge) {
 			this.extendedAuthChallenge = extendedAuthChallenge;
 			return this;
 		}

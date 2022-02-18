@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -57,10 +57,12 @@ public class MixDecryptController {
 	public ResponseEntity<IdleState> mixOffline(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotBoxId,
+			final
+			String ballotBoxId,
 			@ApiParam(value = "MixingData", required = true)
 			@RequestBody
 			final MixingKeys mixingKeys) {
@@ -68,13 +70,13 @@ public class MixDecryptController {
 		try {
 			validateUUID(electionEventId);
 			validateUUID(ballotBoxId);
-		} catch (IllegalArgumentException e) {
+		} catch (final IllegalArgumentException e) {
 			LOGGER.warn("A malformed ID was requested to be mixed");
 			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 		}
 
 		// If the ballot box is already being operated on, exit immediately.
-		IdleState idleState = new IdleState();
+		final IdleState idleState = new IdleState();
 		if (!(idleStatusService.getIdLock(ballotBoxId))) {
 			idleState.setIdle(true);
 			return new ResponseEntity<>(idleState, HttpStatus.OK);
@@ -82,15 +84,15 @@ public class MixDecryptController {
 
 		try {
 			mixOfflineFacade.mixOffline(electionEventId, ballotBoxId, mixingKeys);
-		} catch (ResourceNotFoundException e) {
+		} catch (final ResourceNotFoundException e) {
 			LOGGER.error("This ballot box could not be found", e);
 			idleStatusService.freeIdLock(ballotBoxId);
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} catch (CheckedIllegalStateException e) {
+		} catch (final CheckedIllegalStateException e) {
 			LOGGER.error("The ballot box cannot be mixed", e);
 			idleStatusService.freeIdLock(ballotBoxId);
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			LOGGER.error("Internal error when performing the mixing", e);
 			idleStatusService.freeIdLock(ballotBoxId);
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

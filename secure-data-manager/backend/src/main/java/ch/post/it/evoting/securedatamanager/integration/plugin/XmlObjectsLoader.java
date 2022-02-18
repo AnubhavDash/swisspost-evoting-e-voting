@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
@@ -37,29 +37,29 @@ public class XmlObjectsLoader {
 	private XmlObjectsLoader() {
 	}
 
-	public static Plugins unmarshal(Path xml) throws IOException, JAXBException, SAXException, XMLStreamException {
+	public static Plugins unmarshal(final Path xml) throws IOException, JAXBException, SAXException, XMLStreamException {
 		return unmarshal(xml, "/xsd/plugins.xsd", Plugins.class);
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <T> T unmarshal(final Path xml, final String schemaPath, Class<?> clazz)
+	public static <T> T unmarshal(final Path xml, final String schemaPath, final Class<?> clazz)
 			throws IOException, JAXBException, SAXException, XMLStreamException {
-		InputStream is = Files.newInputStream(xml);
-		XMLStreamReader reader = XML_INPUT_FACTORY.createXMLStreamReader(is);
+		final InputStream is = Files.newInputStream(xml);
+		final XMLStreamReader reader = XML_INPUT_FACTORY.createXMLStreamReader(is);
 		return (T) create(schemaPath, clazz).unmarshal(reader);
 	}
 
-	private static Unmarshaller create(String schemaPath, Class<?> clazz) throws JAXBException, SAXException {
-		Unmarshaller unmarshaller = JAXBContext.newInstance(clazz).createUnmarshaller();
+	private static Unmarshaller create(final String schemaPath, final Class<?> clazz) throws JAXBException, SAXException {
+		final Unmarshaller unmarshaller = JAXBContext.newInstance(clazz).createUnmarshaller();
 		if (schemaPath != null) {
-			Schema schema = getSchema(schemaPath, clazz);
+			final Schema schema = getSchema(schemaPath, clazz);
 			unmarshaller.setSchema(schema);
 		}
 		return unmarshaller;
 	}
 
-	private static Schema getSchema(String schemaPath, Class<?> clazz) throws SAXException {
-		SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+	private static Schema getSchema(final String schemaPath, final Class<?> clazz) throws SAXException {
+		final SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
 		schemaFactory.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
 		schemaFactory.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
 		final URL resource = clazz.getResource(schemaPath);
@@ -73,9 +73,9 @@ public class XmlObjectsLoader {
 	 * @return true if OK RuntimeException if NOK
 	 * @throws IOException
 	 */
-	public static Boolean validatePath(String xmlPath) throws IOException {
-		Boolean output;
-		File f = new File(xmlPath);
+	public static Boolean validatePath(final String xmlPath) throws IOException {
+		final Boolean output;
+		final File f = new File(xmlPath);
 		if (f.exists() && !f.isDirectory()) {
 			output = true;
 		} else {
@@ -94,9 +94,9 @@ public class XmlObjectsLoader {
 	 * @throws IOException
 	 * @throws URISyntaxException
 	 */
-	public static Plugins loadFile(String path) throws IOException, JAXBException, SAXException, URISyntaxException, XMLStreamException {
-		String resourcePath;
-		Plugins plugins;
+	public static Plugins loadFile(final String path) throws IOException, JAXBException, SAXException, URISyntaxException, XMLStreamException {
+		final String resourcePath;
+		final Plugins plugins;
 		resourcePath = XmlObjectsLoader.class.getResource(path).toURI().getPath();
 		plugins = unmarshal(new File(resourcePath).toPath());
 		return plugins;

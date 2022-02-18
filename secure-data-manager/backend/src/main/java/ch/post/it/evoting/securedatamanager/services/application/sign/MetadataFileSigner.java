@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.sign;
 
@@ -47,7 +47,7 @@ public class MetadataFileSigner {
 	public SignatureMetadata createSignature(final PrivateKey signingKey, final InputStream originalStream, final Map<String, String> signedFields)
 			throws IOException, GeneralCryptoLibException {
 
-		StringBuilder fieldStringBuilder = new StringBuilder();
+		final StringBuilder fieldStringBuilder = new StringBuilder();
 		final SignatureMetadata.SignatureMetadataBuilder builder = SignatureMetadata.builder();
 		signedFields.forEach((k, v) -> {
 			builder.addSignedField(k, v);
@@ -56,10 +56,10 @@ public class MetadataFileSigner {
 
 		final byte[] bytes = fieldStringBuilder.toString().getBytes(StandardCharsets.UTF_8);
 
-		String encodedSignature;
-		try (InputStream bs = new ByteArrayInputStream(bytes);
+		final String encodedSignature;
+		try (final InputStream bs = new ByteArrayInputStream(bytes);
 				// original + fields
-				InputStream seq = new SequenceInputStream(originalStream, bs)) {
+				final InputStream seq = new SequenceInputStream(originalStream, bs)) {
 
 			final byte[] signatureBytes = signer.sign(signingKey, seq);
 			encodedSignature = Base64.getEncoder().encodeToString(signatureBytes);

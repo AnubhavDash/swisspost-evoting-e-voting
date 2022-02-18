@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -66,7 +66,7 @@ public class VotersHolderInitializer {
 	public VotersParametersHolder init(final VotersParametersHolder holder, final File configurationInputFile)
 			throws IOException, CertificateException, GeneralCryptoLibException {
 
-		try (InputStream inputStream = Files.newInputStream(configurationInputFile.toPath())) {
+		try (final InputStream inputStream = Files.newInputStream(configurationInputFile.toPath())) {
 			return init(holder, inputStream);
 		}
 	}
@@ -126,7 +126,7 @@ public class VotersHolderInitializer {
 			electionCACert = loadCertificate(absoluteBasePath, pemFileElectionCA);
 			LOGGER.info("Obtaining the ServicesCA certificate {} ...", pemFileServicesCA);
 			servicesCACert = loadCertificate(absoluteBasePath, pemFileServicesCA);
-		} catch (GeneralSecurityException | GeneralCryptoLibException e) {
+		} catch (final GeneralSecurityException | GeneralCryptoLibException e) {
 			throw new CreateVotingCardSetException("An error occurred while loading the CA certificates: " + e.getMessage(), e);
 		}
 
@@ -134,7 +134,7 @@ public class VotersHolderInitializer {
 			LOGGER.info("Obtaining the CredentialsCA private key from its keystore {} with alias \"{}\" ...", nameCredentialsCA,
 					aliasCredentialsCAPrivateKey);
 			credentialCAPrivKey = getCredentialsCAPrivateKey(absoluteBasePath, nameCredentialsCA, aliasCredentialsCAPrivateKey);
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			throw new CreateVotingCardSetException(
 					String.format("An error occurred while retrieving the private key of %s with the alias \"%s\": %s", nameCredentialsCA,
 							aliasCredentialsCAPrivateKey, e.getMessage()), e);
@@ -144,7 +144,7 @@ public class VotersHolderInitializer {
 			LOGGER.info("Obtaining the ServicesCA private key from its keystore {} with the alias \"{}\" ...", nameServicesCA,
 					aliasServicesCAPrivateKey);
 			servicesCAPrivKey = getServicesCAPrivateKey(absoluteBasePath, nameServicesCA, aliasServicesCAPrivateKey);
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			throw new CreateVotingCardSetException(
 					"An error occurred while retrieving the private key of " + nameServicesCA + " with the alias \"" + aliasServicesCAPrivateKey
 							+ "\": " + e.getMessage(), e);
@@ -174,7 +174,7 @@ public class VotersHolderInitializer {
 		try {
 			// encryption params file inside election (id) folder
 			encryptionParameters = encryptionParametersLoader.load(absoluteBasePath);
-		} catch (IOException | CMSException e) {
+		} catch (final IOException | CMSException e) {
 			throw new CreateVotingCardSetException(
 					"An error occurred while loading the encryption parameters from the path " + absoluteBasePath.toString() + ": " + e.getMessage(),
 					e);
@@ -197,7 +197,7 @@ public class VotersHolderInitializer {
 			throws GeneralSecurityException, GeneralCryptoLibException {
 		try {
 			return x509CertificateLoader.load(Paths.get(absoluteBasePath.toString(), Constants.CONFIG_DIR_NAME_OFFLINE, pemFile).toString());
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new CreateVotingCardSetException("An error occurred while loading certificate: " + e.getMessage(), e);
 		}
 	}
@@ -206,7 +206,7 @@ public class VotersHolderInitializer {
 		final ConfigurationInput configurationInput;
 		try {
 			configurationInput = configurationInputReader.fromStreamToJava(configurationInputStream);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new CreateVotingCardSetException("An error occurred while fetching the configuration json of the api: " + e.getMessage(), e);
 		}
 		return configurationInput;

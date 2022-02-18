@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.payloadsignature;
 
@@ -39,7 +39,7 @@ public class CryptolibPayloadSignatureService {
 		final byte[] signature;
 		try {
 			signature = asymmetricService.sign(signingKey, payloadHash);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new PayloadSignatureException("Failed to sign payload hash: " + e.getMessage());
 		}
 
@@ -63,7 +63,7 @@ public class CryptolibPayloadSignatureService {
 			// Verify signature
 			final PublicKey publicKey = certificateChain[0].getPublicKey();
 			return asymmetricService.verifySignature(signature.getSignatureContents(), publicKey, payloadHash);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new PayloadVerificationException(e);
 		}
 	}

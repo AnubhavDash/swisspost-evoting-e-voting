@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service.writers;
 
@@ -66,9 +66,9 @@ public class VotePrimeFactorsFileRepository {
 	private static final String MIXING_SERVICE_NAME = "mixing";
 	private static final CsvMapper CSV_MAPPER = new CsvMapper();
 	private static final CsvSchema CSV_SCHEMA_WITH_QUOTE_CHAR = CSV_MAPPER.schemaFor(ImmutableList.class).withColumnSeparator(SEMICOLON_SEPARATOR);
+	private static final ObjectWriter CSV_OBJECT_WRITER_WITH_QUOTE_CHAR = CSV_MAPPER.writer(CSV_SCHEMA_WITH_QUOTE_CHAR);
 	private static final CsvSchema CSV_SCHEMA_WITHOUT_QUOTE_CHAR = CSV_MAPPER.schemaFor(ImmutableList.class).withColumnSeparator(SEMICOLON_SEPARATOR)
 			.withoutQuoteChar();
-	private static final ObjectWriter CSV_OBJECT_WRITER_WITH_QUOTE_CHAR = CSV_MAPPER.writer(CSV_SCHEMA_WITH_QUOTE_CHAR);
 	private static final ObjectWriter CSV_OBJECT_WRITER_WITHOUT_QUOTE_CHAR = CSV_MAPPER.writer(CSV_SCHEMA_WITHOUT_QUOTE_CHAR);
 
 	private final PathResolver pathResolver;
@@ -126,12 +126,12 @@ public class VotePrimeFactorsFileRepository {
 				.collect(ImmutableList.toImmutableList()), false);
 
 		// Sign file and save a metadata file
-		SignerMetadata signer = new SignerMetadata();
+		final SignerMetadata signer = new SignerMetadata();
 		try {
 			signer.sign(signingKey, decompressedVotesFilePath);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Couldn't read the decompressed votes file.", e);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CryptoLibException("Couldn't create the signature for the decompressed votes metadata file.", e);
 		}
 	}
@@ -197,7 +197,7 @@ public class VotePrimeFactorsFileRepository {
 		try {
 			final byte[] signatureBytes = objectMapper.writeValueAsBytes(fileSignature);
 			Files.write(path, signatureBytes, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Couldn't persist the signature", e);
 		}
 	}
@@ -215,14 +215,14 @@ public class VotePrimeFactorsFileRepository {
 	 * @param content       the content to be written. Must be non-null.
 	 * @param withQuoteChar a boolean to indicate whether the content must be wrapped in quotes or not.
 	 */
-	private void saveContent(final File file, final ImmutableList<ImmutableList<String>> content, boolean withQuoteChar) {
+	private void saveContent(final File file, final ImmutableList<ImmutableList<String>> content, final boolean withQuoteChar) {
 		checkNotNull(content);
 		checkNotNull(file);
 
 		final ObjectWriter objectWriter = withQuoteChar ? CSV_OBJECT_WRITER_WITH_QUOTE_CHAR : CSV_OBJECT_WRITER_WITHOUT_QUOTE_CHAR;
 		try {
 			objectWriter.writeValue(file, content);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException(String.format("Couldn't create, write or close file %s", file), e);
 		}
 	}
@@ -232,9 +232,9 @@ public class VotePrimeFactorsFileRepository {
 
 		try {
 			return fileSignerService.createSignature(privateKey, path, signedFields);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Couldn't create the signature", e);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CryptoLibException("Couldn't create the signature", e);
 		}
 	}

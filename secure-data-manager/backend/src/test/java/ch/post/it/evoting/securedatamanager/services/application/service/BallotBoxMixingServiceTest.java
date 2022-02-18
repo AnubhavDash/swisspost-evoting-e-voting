@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -57,7 +57,7 @@ class BallotBoxMixingServiceTest {
 			httpServer.setExecutor(null); // creates a default executor
 			httpServer.start();
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			System.out.println("Failed to create HTTP server on port 8080 of localhost");
 			e.printStackTrace();
 
@@ -78,7 +78,7 @@ class BallotBoxMixingServiceTest {
 				result = tempServer.getLocalPort();
 				break;
 
-			} catch (IOException ex) {
+			} catch (final IOException ex) {
 				// try next port
 			}
 		}

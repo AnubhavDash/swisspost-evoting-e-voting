@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -43,9 +43,9 @@ public class ExtendedAuthenticationUploadService {
 	public void uploadExtendedAuthenticationFiles(final Path extAuthPath, final String electionEventId, final String adminBoardId)
 			throws IOException {
 
-		try (DirectoryStream<Path> files = newDirectoryStream(extAuthPath, Constants.CSV_GLOB)) {
-			for (Path file : files) {
-				String name = file.getFileName().toString();
+		try (final DirectoryStream<Path> files = newDirectoryStream(extAuthPath, Constants.CSV_GLOB)) {
+			for (final Path file : files) {
+				final String name = file.getFileName().toString();
 				if (name.startsWith(Constants.CONFIG_FILE_EXTENDED_AUTHENTICATION_DATA)) {
 					LOGGER.info("Uploading extended authentication file and its signature {}", name);
 					uploadExtendedAuthentication(electionEventId, adminBoardId, file);
@@ -56,7 +56,7 @@ public class ExtendedAuthenticationUploadService {
 
 	private void uploadExtendedAuthentication(final String electionEventId, final String adminBoardId, final Path filePath) throws IOException {
 
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
+		try (final InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
 			votingCardSetUploadRepository.uploadExtendedAuthData(electionEventId, adminBoardId, stream);
 		}
 

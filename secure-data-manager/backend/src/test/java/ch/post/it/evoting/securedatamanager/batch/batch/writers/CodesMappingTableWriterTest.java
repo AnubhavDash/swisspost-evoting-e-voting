@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -62,8 +62,8 @@ public class CodesMappingTableWriterTest {
 		// then
 		final List<String> strings = new ArrayList<>();
 		for (int i = 0; i < numFiles; i++) {
-			Path tempPath = Paths.get(tempBasePathPrefix + "." + i + Constants.CSV);
-			List<String> elemsFile = Files.readAllLines(tempPath);
+			final Path tempPath = Paths.get(tempBasePathPrefix + "." + i + Constants.CSV);
+			final List<String> elemsFile = Files.readAllLines(tempPath);
 			strings.addAll(elemsFile);
 			if (i == numFiles - 1) {
 				assertEquals(numCredentials - (numFiles - 1) * maxNumCredsPerFile, elemsFile.size());
@@ -81,13 +81,13 @@ public class CodesMappingTableWriterTest {
 			final String json = new String(Base64.getDecoder().decode(columns[1]), StandardCharsets.UTF_8);
 			try {
 				assertTrue(objectMapper.fromJSONToJava(json, Map.class).isEmpty());
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				fail("unexpected format");
 			}
 		});
 	}
 
-	private GeneratedVotingCardOutput createOutput(String verificationCardId) {
+	private GeneratedVotingCardOutput createOutput(final String verificationCardId) {
 		final String ballotCastingKey = "ignored";
 		final String voteCastingCode = "ignored";
 

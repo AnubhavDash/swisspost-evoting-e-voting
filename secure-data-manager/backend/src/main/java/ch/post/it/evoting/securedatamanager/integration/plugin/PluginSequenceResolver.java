@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
@@ -12,18 +12,18 @@ public class PluginSequenceResolver {
 
 	private final Plugins plugins;
 
-	public PluginSequenceResolver(Plugins plugins) {
+	public PluginSequenceResolver(final Plugins plugins) {
 		this.plugins = plugins;
 	}
 
-	public List<String> getActionsForPhase(String name) {
-		PhaseName phaseName = PhaseName.fromValue(name);
+	public List<String> getActionsForPhase(final String name) {
+		final PhaseName phaseName = PhaseName.fromValue(name);
 		return getActionsForPhase(phaseName);
 	}
 
-	public List<String> getActionsForPhase(PhaseName phaseName) {
+	public List<String> getActionsForPhase(final PhaseName phaseName) {
 
-		Optional<Phase> selectedPhase = findPhaseBasedOnProperties(phaseName);
+		final Optional<Phase> selectedPhase = findPhaseBasedOnProperties(phaseName);
 
 		if (selectedPhase.isPresent()) {
 			return retrieveCommandLineActionsInOrder(selectedPhase.get());
@@ -31,27 +31,27 @@ public class PluginSequenceResolver {
 		return Collections.emptyList();
 	}
 
-	private Optional<Phase> findPhaseBasedOnProperties(PhaseName phaseName) {
+	private Optional<Phase> findPhaseBasedOnProperties(final PhaseName phaseName) {
 		return plugins.getPhase().stream().filter(phase -> phaseName.equals(phase.getName())).findAny();
 	}
 
-	private List<String> retrieveCommandLineActionsInOrder(Phase phase) {
-		List<Plugin> pluginList = phase.getPlugin();
-		List<String> actionList = pluginList.stream().sorted((p1, p2) -> p1.getOrder().compareTo(p2.getOrder())).map(sc -> sc.getValue())
+	private List<String> retrieveCommandLineActionsInOrder(final Phase phase) {
+		final List<Plugin> pluginList = phase.getPlugin();
+		final List<String> actionList = pluginList.stream().sorted((p1, p2) -> p1.getOrder().compareTo(p2.getOrder())).map(sc -> sc.getValue())
 				.collect(Collectors.toList());
 		return actionList;
 	}
 
-	private List<String> retrieveCommandLineActionsByOrder(Phase phase, Integer order) {
-		List<Plugin> pluginList = phase.getPlugin();
-		List<String> actionList = pluginList.stream().filter(p -> p.getOrder().equals(order)).map(sc -> sc.getValue()).collect(Collectors.toList());
+	private List<String> retrieveCommandLineActionsByOrder(final Phase phase, final Integer order) {
+		final List<Plugin> pluginList = phase.getPlugin();
+		final List<String> actionList = pluginList.stream().filter(p -> p.getOrder().equals(order)).map(sc -> sc.getValue()).collect(Collectors.toList());
 		return actionList;
 	}
 
-	public List<String> getActionsForPhaseAndOrder(String name, Integer order) {
-		PhaseName phaseName = PhaseName.fromValue(name);
+	public List<String> getActionsForPhaseAndOrder(final String name, final Integer order) {
+		final PhaseName phaseName = PhaseName.fromValue(name);
 
-		Optional<Phase> selectedPhase = findPhaseBasedOnProperties(phaseName);
+		final Optional<Phase> selectedPhase = findPhaseBasedOnProperties(phaseName);
 
 		if (selectedPhase.isPresent()) {
 			return retrieveCommandLineActionsByOrder(selectedPhase.get(), order);

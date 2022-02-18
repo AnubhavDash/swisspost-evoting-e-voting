@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -182,32 +182,32 @@ public class ReturnCodesGenerationConsumer {
 
 			// When chunking occurs, we merge the partial Choice Return Codes allow list of the chunks for the same (eeid, vcsid) into the existing one.
 
-			AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
+			final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
 			final Optional<AllowListEntity> existingAllowListEntity = allowListRepository.findById(allowListEntityPrimaryKey);
 
 			if (existingAllowListEntity.isPresent()) {
-				List<String> existingAllowList = existingAllowListEntity.get().getAllowList();
-				List<String> mergedAllowList = new ArrayList<>(existingAllowList);
+				final List<String> existingAllowList = existingAllowListEntity.get().getAllowList();
+				final List<String> mergedAllowList = new ArrayList<>(existingAllowList);
 				mergedAllowList.addAll(payloadAllowList);
 				existingAllowListEntity.get().setAllowList(mergedAllowList);
 				allowListRepository.save(existingAllowListEntity.get());
 				LOGGER.debug("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			} else {
-				AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, payloadAllowList);
+				final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, payloadAllowList);
 				allowListRepository.save(allowListEntity);
 				LOGGER.debug("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
 			}
 
 			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
-		} catch (GeneralCryptoLibException | KeyManagementException | MessagingException e) {
+		} catch (final GeneralCryptoLibException | KeyManagementException | MessagingException e) {
 			LOGGER.error("Failed to handle the return code generation request.", e);
-		} catch (PayloadSignatureException e) {
+		} catch (final PayloadSignatureException e) {
 			LOGGER.error("Failed to sign the return code generation response.", e);
-		} catch (MissingSignatureException e) {
+		} catch (final MissingSignatureException e) {
 			LOGGER.error("Failed to find a signature in the received request.", e);
-		} catch (InvalidSignatureException e) {
+		} catch (final InvalidSignatureException e) {
 			LOGGER.error("The signature of the received request is invalid.", e);
-		} catch (PayloadVerificationException e) {
+		} catch (final PayloadVerificationException e) {
 			LOGGER.error("Exception while trying to verify the signature of the received request.", e);
 		}
 	}
@@ -357,7 +357,7 @@ public class ReturnCodesGenerationConsumer {
 					"Successfully derived the Voter Choice Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
 					processingId);
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LOGGER.error(
 					"Could not derive the Voter Choice Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
 					processingId);
@@ -383,7 +383,7 @@ public class ReturnCodesGenerationConsumer {
 					"Successfully derived the Voter Vote Cast Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
 					processingId);
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LOGGER.error(
 					"Could not derive the Voter Vote Cast Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
 					processingId);
@@ -396,16 +396,16 @@ public class ReturnCodesGenerationConsumer {
 
 	private void logEncryptedConfirmationKeySuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
 			final String verificationCardId) {
-		ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context, verificationCardId);
+		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
+		final ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context, verificationCardId);
 
 		SECURE_LOGGER.info(message);
 	}
 
 	private void logEncryptedPartialChoiceCodesSuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
 			final String verificationCardId) {
-		ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		ReturnCodesMessage message = returnCodesMessageFactory
+		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
+		final ReturnCodesMessage message = returnCodesMessageFactory
 				.buildEncryptedPartialChoiceReturnCodeExponentiationLogMessage(context, verificationCardId);
 
 		SECURE_LOGGER.info(message);
@@ -439,13 +439,13 @@ public class ReturnCodesGenerationConsumer {
 		final String responseJson;
 		try {
 			responseJson = objectMapper.writeValueAsString(choiceCodeGenerationDTOResponse);
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException("Failed to serialize response ChoiceCodeGenerationDTO.", e);
 		}
-		byte[] serializedResponsePayloadBytes = responseJson.getBytes(StandardCharsets.UTF_8);
+		final byte[] serializedResponsePayloadBytes = responseJson.getBytes(StandardCharsets.UTF_8);
 
 		// The MessagingService in the voting-server expects the first byte to be the type.
-		byte[] byteContent = new byte[serializedResponsePayloadBytes.length + 1];
+		final byte[] byteContent = new byte[serializedResponsePayloadBytes.length + 1];
 		byteContent[0] = 0;
 		System.arraycopy(serializedResponsePayloadBytes, 0, byteContent, 1, serializedResponsePayloadBytes.length);
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.readers;
 
@@ -17,13 +17,13 @@ public class ComputedValuesReader implements ItemReader<VcIdCombinedReturnCodesG
 
 	private final BlockingQueue<VcIdCombinedReturnCodesGenerationValues> computedValuesQueue;
 
-	public ComputedValuesReader(BlockingQueue<VcIdCombinedReturnCodesGenerationValues> computedValuesQueue) {
+	public ComputedValuesReader(final BlockingQueue<VcIdCombinedReturnCodesGenerationValues> computedValuesQueue) {
 		this.computedValuesQueue = computedValuesQueue;
 	}
 
 	@Override
 	public VcIdCombinedReturnCodesGenerationValues read() throws InterruptedException {
-		VcIdCombinedReturnCodesGenerationValues computedValues = computedValuesQueue.take();
+		final VcIdCombinedReturnCodesGenerationValues computedValues = computedValuesQueue.take();
 		if (!computedValues.isPoisonPill()) {
 			return computedValues;
 		} else {

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.progress;
 
@@ -33,7 +33,7 @@ class ProgressManagerTest {
 	@Test
 	void returnProgressIfJobRegistered() {
 
-		UUID jobId = UUID.randomUUID();
+		final UUID jobId = UUID.randomUUID();
 		sut.registerJob(jobId, JobProgressDetails.EMPTY);
 
 		final Optional<JobProgressDetails> progress = sut.getJobProgress(jobId);
@@ -44,7 +44,7 @@ class ProgressManagerTest {
 	@Test
 	void removeEmptyAfterUnregisterJob() {
 
-		UUID jobId = UUID.randomUUID();
+		final UUID jobId = UUID.randomUUID();
 		sut.registerJob(jobId, JobProgressDetails.EMPTY);
 		final Optional<JobProgressDetails> progress = sut.getJobProgress(jobId);
 		assertTrue(progress.isPresent());
@@ -59,15 +59,15 @@ class ProgressManagerTest {
 	@Test
 	void returnUpdatedWorkCompletedAfterUpdateJob() {
 
-		UUID jobId = UUID.randomUUID();
-		long totalWorkAmount = 1;
-		JobProgressDetails progressDetails = new JobProgressDetails(jobId, totalWorkAmount);
+		final UUID jobId = UUID.randomUUID();
+		final long totalWorkAmount = 1;
+		final JobProgressDetails progressDetails = new JobProgressDetails(jobId, totalWorkAmount);
 		sut.registerJob(jobId, progressDetails);
 		final Optional<JobProgressDetails> progress = sut.getJobProgress(jobId);
 		assertTrue(progress.isPresent());
 		assertEquals(totalWorkAmount, (long) progress.get().getTotalWorkAmount());
 
-		long workCompleted = 1;
+		final long workCompleted = 1;
 		sut.updateProgress(jobId, workCompleted);
 
 		final Optional<JobProgressDetails> updatedProgress = sut.getJobProgress(jobId);

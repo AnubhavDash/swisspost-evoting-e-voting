@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -54,39 +54,39 @@ public class ChoiceCodesComputationService {
 	 * Check if the choice code contributions for generation are ready and update the status of the voting card set they belong to.
 	 */
 	public void updateChoiceCodesComputationStatus(final String electionEventId) throws IOException {
-		Map<String, Object> votingCardSetsParams = new HashMap<>();
+		final Map<String, Object> votingCardSetsParams = new HashMap<>();
 		votingCardSetsParams.put(JsonConstants.STATUS, Status.COMPUTING.name());
 		votingCardSetsParams.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
 
-		String votingCardSetJSON = votingCardSetRepository.list(votingCardSetsParams);
-		JsonArray votingCardSets = new JsonParser().parse(votingCardSetJSON).getAsJsonObject().get(JsonConstants.RESULT).getAsJsonArray();
+		final String votingCardSetJSON = votingCardSetRepository.list(votingCardSetsParams);
+		final JsonArray votingCardSets = new JsonParser().parse(votingCardSetJSON).getAsJsonObject().get(JsonConstants.RESULT).getAsJsonArray();
 
 		for (int i = 0; i < votingCardSets.size(); i++) {
-			JsonObject votingCardSetInArray = votingCardSets.get(i).getAsJsonObject();
-			String verificationCardSetId = votingCardSetInArray.get(JsonConstants.VERIFICATION_CARD_SET_ID).getAsString();
+			final JsonObject votingCardSetInArray = votingCardSets.get(i).getAsJsonObject();
+			final String verificationCardSetId = votingCardSetInArray.get(JsonConstants.VERIFICATION_CARD_SET_ID).getAsString();
 
-			int chunkCount;
+			final int chunkCount;
 			try {
 				chunkCount = returnCodeGenerationRequestPayloadRepository.getCount(electionEventId, verificationCardSetId);
-			} catch (PayloadStorageException e) {
+			} catch (final PayloadStorageException e) {
 				throw new IllegalStateException(e);
 			}
 
-			Response<ResponseBody> choiceCodesComputationStatusResponse = executeCall(
+			final Response<ResponseBody> choiceCodesComputationStatusResponse = executeCall(
 					getOrchestratorClient().getChoiceCodesComputationStatus(tenantId, electionEventId, verificationCardSetId, chunkCount));
 
 			if (!choiceCodesComputationStatusResponse.isSuccessful()) {
 				final String errorBodyString;
 				try {
 					errorBodyString = choiceCodesComputationStatusResponse.errorBody().string();
-				} catch (IOException e) {
+				} catch (final IOException e) {
 					throw new UncheckedIOException("Failed to convert response body to string.", e);
 				}
 				throw new ChoiceCodesComputationServiceException(String.format("Request to orchestrator failed with error: %s", errorBodyString));
 			}
 
-			JsonObject jsonObject;
-			try (ResponseBody body = choiceCodesComputationStatusResponse.body(); Reader reader = body.charStream()) {
+			final JsonObject jsonObject;
+			try (final ResponseBody body = choiceCodesComputationStatusResponse.body(); final Reader reader = body.charStream()) {
 				jsonObject = new JsonParser().parse(reader).getAsJsonObject();
 			}
 
@@ -99,14 +99,14 @@ public class ChoiceCodesComputationService {
 	 * Gets the orchestrator Retrofit client
 	 */
 	private OrchestratorClient getOrchestratorClient() {
-		Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(orchestratorUrl);
+		final Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(orchestratorUrl);
 		return restAdapter.create(OrchestratorClient.class);
 	}
 
 	/**
 	 * Testing-gate for static method mocking.
 	 */
-	<T> Response<T> executeCall(Call<T> call) throws IOException {
+	<T> Response<T> executeCall(final Call<T> call) throws IOException {
 		return call.execute();
 	}
 }

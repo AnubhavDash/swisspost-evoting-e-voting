@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent;
 
@@ -39,7 +39,7 @@ public class CreateElectionEventOutput {
 	 * Clears passwords in contained {@link ElectionCredentialDataPack} instances.
 	 */
 	public void clearPasswords() {
-		for (ElectionCredentialDataPack pack : dataPackMap.values()) {
+		for (final ElectionCredentialDataPack pack : dataPackMap.values()) {
 			pack.clearPassword();
 		}
 		authTokenSigner.clearPassword();

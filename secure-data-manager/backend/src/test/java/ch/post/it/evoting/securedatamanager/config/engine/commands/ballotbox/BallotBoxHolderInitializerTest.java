@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
@@ -54,12 +54,12 @@ class BallotBoxHolderInitializerTest {
 	void setKeysConfigurationFromFile() throws Exception {
 
 		// given
-		BallotBoxParametersHolder holder = mock(BallotBoxParametersHolder.class);
+		final BallotBoxParametersHolder holder = mock(BallotBoxParametersHolder.class);
 		when(holder.getOutputPath()).thenReturn(tempDir);
 
-		ConfigurationInput mockInput = mock(ConfigurationInput.class);
-		CredentialProperties mockCredentialProperties = mock(CredentialProperties.class);
-		Map<String, CredentialProperties> mockProperties = mock(Map.class);
+		final ConfigurationInput mockInput = mock(ConfigurationInput.class);
+		final CredentialProperties mockCredentialProperties = mock(CredentialProperties.class);
+		final Map<String, CredentialProperties> mockProperties = mock(Map.class);
 		when(mockProperties.get(Constants.CONFIGURATION_SERVICES_CA_JSON_TAG)).thenReturn(mockCredentialProperties);
 		when(mockProperties.get(Constants.CONFIGURATION_ELECTION_CA_JSON_TAG)).thenReturn(mockCredentialProperties);
 		when(mockInput.getConfigProperties()).thenReturn(mockProperties);
@@ -77,7 +77,7 @@ class BallotBoxHolderInitializerTest {
 		sut.init(holder, mock(InputStream.class));
 
 		// then
-		int numberOfInvocations = 1;
+		final int numberOfInvocations = 1;
 		verify(holder, atLeastOnce()).getOutputPath(); // avoid error of
 		// no more
 		// interactions
@@ -93,13 +93,13 @@ class BallotBoxHolderInitializerTest {
 	void setKeysConfigurationFromStream() throws Exception {
 
 		// given
-		BallotBoxParametersHolder holder = mock(BallotBoxParametersHolder.class);
+		final BallotBoxParametersHolder holder = mock(BallotBoxParametersHolder.class);
 		when(holder.getOutputPath()).thenReturn(tempDir);
 
-		InputStream configInputStream = mock(InputStream.class);
-		ConfigurationInput mockInput = mock(ConfigurationInput.class);
-		CredentialProperties mockCredentialProperties = mock(CredentialProperties.class);
-		Map<String, CredentialProperties> mockProperties = mock(Map.class);
+		final InputStream configInputStream = mock(InputStream.class);
+		final ConfigurationInput mockInput = mock(ConfigurationInput.class);
+		final CredentialProperties mockCredentialProperties = mock(CredentialProperties.class);
+		final Map<String, CredentialProperties> mockProperties = mock(Map.class);
 		when(mockProperties.get(Constants.CONFIGURATION_SERVICES_CA_JSON_TAG)).thenReturn(mockCredentialProperties);
 		when(mockProperties.get(Constants.CONFIGURATION_ELECTION_CA_JSON_TAG)).thenReturn(mockCredentialProperties);
 		when(mockInput.getConfigProperties()).thenReturn(mockProperties);
@@ -117,7 +117,7 @@ class BallotBoxHolderInitializerTest {
 		sut.init(holder, configInputStream);
 
 		// then
-		int numberOfInvocations = 1;
+		final int numberOfInvocations = 1;
 		verify(holder, atLeastOnce()).getOutputPath(); // avoid error of
 		// no more
 		// interactions

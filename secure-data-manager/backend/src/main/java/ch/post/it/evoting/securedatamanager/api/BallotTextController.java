@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -53,18 +53,20 @@ public class BallotTextController {
 	public ResponseEntity<String> getBallotTexts(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotId) {
+			final
+			String ballotId) {
 
 		validateUUID(electionEventId);
 		validateUUID(ballotId);
 
-		Map<String, Object> params = new HashMap<>();
+		final Map<String, Object> params = new HashMap<>();
 		params.put("ballot.id", ballotId);
-		String result = ballotTextRepository.list(params);
-		JsonObject jsonObject = JsonUtils.getJsonObject(result);
+		final String result = ballotTextRepository.list(params);
+		final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 		if (!jsonObject.isEmpty()) {
 			return new ResponseEntity<>(result, HttpStatus.OK);
 		}

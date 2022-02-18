@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -38,10 +38,10 @@ public class SdmConfigController {
 	@ApiOperation(value = "Get SDM configuration service", notes = "", response = String.class)
 	@ApiResponses({ @ApiResponse(code = 500, message = "Internal Server Error") })
 	public ResponseEntity<Object> getSdmConfig() {
-		SdmConfigData config = new SdmConfigData();
+		final SdmConfigData config = new SdmConfigData();
 		try {
 			config.setConfig(sdmConfigService.getConfig());
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error trying to get SDM configuration.", e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
 		}
@@ -53,16 +53,17 @@ public class SdmConfigController {
 	@ApiResponses({ @ApiResponse(code = 500, message = "Internal Server Error") })
 	public ResponseEntity<Object> loadLanguage(
 			@PathVariable(value = "langCode")
-					String languageCode) {
+			final
+			String languageCode) {
 
 		try {
-			FileSystemResource languageFile = sdmConfigService.loadLanguage(languageCode);
+			final FileSystemResource languageFile = sdmConfigService.loadLanguage(languageCode);
 			if (languageFile.exists()) {
 				return ResponseEntity.ok(languageFile);
 			} else {
 				return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 			}
-		} catch (IllegalArgumentException e) {
+		} catch (final IllegalArgumentException e) {
 			LOGGER.info("Error trying to get SDM language.", e);
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.toString());
 		}

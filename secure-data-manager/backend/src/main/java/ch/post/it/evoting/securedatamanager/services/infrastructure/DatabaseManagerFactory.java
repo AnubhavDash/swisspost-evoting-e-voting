@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure;
 
@@ -92,7 +92,7 @@ public final class DatabaseManagerFactory implements AutoCloseable {
 		final Properties properties = new Properties();
 		try (final InputStream inputStream = Files.newInputStream(path)) {
 			properties.load(inputStream);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException(String.format("Failed to read password file at location %s.", path), e);
 		}
 

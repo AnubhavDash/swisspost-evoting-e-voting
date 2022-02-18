@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -62,7 +62,8 @@ public class BallotController {
 	public String getBallots(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) {
+			final
+			String electionEventId) {
 
 		validateUUID(electionEventId);
 
@@ -84,10 +85,12 @@ public class BallotController {
 	public ResponseEntity<Void> signBallot(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotId,
+			final
+			String ballotId,
 			@ApiParam(value = "BallotSignInputData", required = true)
 			@RequestBody
 			final BallotSignInputData input) {
@@ -99,10 +102,10 @@ public class BallotController {
 
 			ballotService.sign(electionEventId, ballotId, input.getPrivateKeyPEM());
 
-		} catch (ResourceNotFoundException e) {
+		} catch (final ResourceNotFoundException e) {
 			LOGGER.error("An error occurred while fetching the ballot to sign", e);
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LOGGER.error("An error occurred while signing the ballot", e);
 			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
 		}

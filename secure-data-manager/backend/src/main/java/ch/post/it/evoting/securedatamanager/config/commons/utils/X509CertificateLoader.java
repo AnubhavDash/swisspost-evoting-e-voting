@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -25,13 +25,13 @@ import ch.post.it.evoting.cryptolib.certificates.factory.CryptoX509Certificate;
 public class X509CertificateLoader {
 
 	public CryptoAPIX509Certificate load(final String fileName) throws GeneralSecurityException, GeneralCryptoLibException, IOException {
-		try (InputStream is = Files.newInputStream(Paths.get(fileName))) {
+		try (final InputStream is = Files.newInputStream(Paths.get(fileName))) {
 			return load(is);
 		}
 	}
 
 	public CryptoAPIX509Certificate load(final Path fileName) throws GeneralSecurityException, GeneralCryptoLibException, IOException {
-		try (InputStream is = Files.newInputStream(fileName)) {
+		try (final InputStream is = Files.newInputStream(fileName)) {
 			return load(is);
 		}
 	}
@@ -39,7 +39,7 @@ public class X509CertificateLoader {
 	public CryptoAPIX509Certificate load(final InputStream inputStream) throws GeneralSecurityException, GeneralCryptoLibException {
 
 		final CertificateFactory cf = CertificateFactory.getInstance("X.509");
-		X509Certificate crt = (X509Certificate) cf.generateCertificate(inputStream);
+		final X509Certificate crt = (X509Certificate) cf.generateCertificate(inputStream);
 		return new CryptoX509Certificate(crt);
 	}
 }

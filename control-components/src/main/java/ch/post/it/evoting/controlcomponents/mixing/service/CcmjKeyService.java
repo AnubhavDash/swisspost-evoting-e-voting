@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
@@ -45,16 +45,13 @@ public class CcmjKeyService {
 	 */
 	private static final int MU = 16;
 	private static final Logger LOGGER = LoggerFactory.getLogger(CcmjKeyService.class);
-
+	private final LockRegistry nodeLockRegistry;
+	private final KeysManager keysManager;
+	private final ElectionSigningKeysService electionSigningKeysService;
 	@Value("${key.node.id}")
 	String nodeId;
 
-	private final LockRegistry nodeLockRegistry;
-
-	private final KeysManager keysManager;
-	private final ElectionSigningKeysService electionSigningKeysService;
-
-	public CcmjKeyService(LockRegistry nodeLockRegistry, final KeysManager keysManager, final ElectionSigningKeysService electionSigningKeysService) {
+	public CcmjKeyService(final LockRegistry nodeLockRegistry, final KeysManager keysManager, final ElectionSigningKeysService electionSigningKeysService) {
 		this.nodeLockRegistry = nodeLockRegistry;
 		this.keysManager = keysManager;
 		this.electionSigningKeysService = electionSigningKeysService;
@@ -65,14 +62,14 @@ public class CcmjKeyService {
 	public KeyCreationDTO getOrGenerateKey(final KeyCreationDTO requestDTO)
 			throws GeneralCryptoLibException, KeyManagementException, InterruptedException, TimeoutException {
 
-		String electionEventId = requestDTO.getElectionEventId();
-		ZonedDateTime from = requestDTO.getFrom();
-		ZonedDateTime to = requestDTO.getTo();
+		final String electionEventId = requestDTO.getElectionEventId();
+		final ZonedDateTime from = requestDTO.getFrom();
+		final ZonedDateTime to = requestDTO.getTo();
 
 		//Election signing keys are required to generate CCMj election keys
 		final ElectionSigningKeys electionSigningKeys = electionSigningKeysService.getOrCreateElectionSigningKeys(electionEventId, from, to);
 
-		CcmjElectionKeys ccmjElectionKeys = getOrCreateCCMjElectionKeys(requestDTO, electionEventId);
+		final CcmjElectionKeys ccmjElectionKeys = getOrCreateCCMjElectionKeys(requestDTO, electionEventId);
 
 		final X509Certificate signingCertificate = electionSigningKeys.certificate();
 		final ElGamalPublicKey ccmjElectionPublicKey = ccmjElectionKeys.getCcmjElectionPublicKey();
@@ -84,18 +81,18 @@ public class CcmjKeyService {
 		generatedKey.setKeySignature(keysManager.getCcmjElectionPublicKeySignature(electionEventId));
 		generatedKey.setNodeCACertificate(keysManager.nodeCACertificate());
 
-		KeyCreationDTO responseDTO = new KeyCreationDTO(requestDTO);
+		final KeyCreationDTO responseDTO = new KeyCreationDTO(requestDTO);
 		responseDTO.setPublicKey(Collections.singletonList(generatedKey));
 
 		return responseDTO;
 	}
 
 	//JVM safe
-	private CcmjElectionKeys getOrCreateCCMjElectionKeys(KeyCreationDTO requestDTO, String electionEventId)
+	private CcmjElectionKeys getOrCreateCCMjElectionKeys(final KeyCreationDTO requestDTO, final String electionEventId)
 			throws InterruptedException, KeyManagementException, GeneralCryptoLibException, TimeoutException {
 		//Node level lock across all instances
 		final String lockId = LockKey.CCM_KEY.getKey();
-		Lock lock = nodeLockRegistry.obtain(lockId);
+		final Lock lock = nodeLockRegistry.obtain(lockId);
 
 		CcmjElectionKeys ccmjElectionKeys;
 		if (lock.tryLock(5, TimeUnit.SECONDS)) {
@@ -103,7 +100,7 @@ public class CcmjKeyService {
 				LOGGER.info("Acquired node lock [node: {},lockId: {} ]", nodeId, lockId);
 
 				final Optional<CcmjElectionKeys> optionalCCMjElectionKeys = keysManager.getCcmjElectionKeys(electionEventId);
-				if(!optionalCCMjElectionKeys.isPresent()) {
+				if (!optionalCCMjElectionKeys.isPresent()) {
 					LOGGER.info("CCMj election keys do not exist");
 
 					//Create CCM_ELECTION_KEY database entry. Elgamal Key Pair

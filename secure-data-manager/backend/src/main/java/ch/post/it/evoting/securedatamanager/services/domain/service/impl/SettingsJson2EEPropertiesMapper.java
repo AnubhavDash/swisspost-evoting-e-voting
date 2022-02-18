@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
 
@@ -44,32 +44,32 @@ public class SettingsJson2EEPropertiesMapper {
 	 * @param electionEventAsJson The election event in json format from which to read the properties.
 	 * @return a Properties object containing a set of properties read from the json.
 	 */
-	public Properties createConfigPropertiesFromJson(String electionEventAsJson) {
-		Properties properties = new Properties();
+	public Properties createConfigPropertiesFromJson(final String electionEventAsJson) {
+		final Properties properties = new Properties();
 		if (StringUtils.isBlank(electionEventAsJson)) {
 			return properties;
 		}
-		JsonObject electionEvent = JsonUtils.getJsonObject(electionEventAsJson);
+		final JsonObject electionEvent = JsonUtils.getJsonObject(electionEventAsJson);
 
-		String dateFromJson = electionEvent.getString(JSON_PARAM_NAME_DATE_FROM);
+		final String dateFromJson = electionEvent.getString(JSON_PARAM_NAME_DATE_FROM);
 		properties.setProperty(CONFIG_PROPERTY_NAME_START, dateFromJson);
-		String dateToJson = electionEvent.getString(JSON_PARAM_NAME_DATE_TO);
+		final String dateToJson = electionEvent.getString(JSON_PARAM_NAME_DATE_TO);
 		properties.setProperty(CONFIG_PROPERTY_NAME_END, dateToJson);
 
-		JsonObject settings = electionEvent.getJsonObject(JsonConstants.SETTINGS);
-		int validityPeriodJson = settings.getInt(JSON_PARAM_NAME_CERTIFICATES_VALIDITY_PERIOD);
+		final JsonObject settings = electionEvent.getJsonObject(JsonConstants.SETTINGS);
+		final int validityPeriodJson = settings.getInt(JSON_PARAM_NAME_CERTIFICATES_VALIDITY_PERIOD);
 		properties.setProperty(CONFIG_PROPERTY_NAME_VALIDITY_PERIOD, String.valueOf(validityPeriodJson));
-		int challengeResponseExpirationTimeJson = settings.getInt(JSON_PARAM_NAME_CHALLENGE_RESPONSE_EXPIRATION_TIME);
+		final int challengeResponseExpirationTimeJson = settings.getInt(JSON_PARAM_NAME_CHALLENGE_RESPONSE_EXPIRATION_TIME);
 		properties.setProperty(CONFIG_PROPERTY_NAME_CHALLENGE_RES_EXP_TIME, String.valueOf(challengeResponseExpirationTimeJson));
-		int authTokenExpirationTimeJson = settings.getInt(JSON_PARAM_NAME_AUTH_TOKEN_EXPIRATION_TIME);
+		final int authTokenExpirationTimeJson = settings.getInt(JSON_PARAM_NAME_AUTH_TOKEN_EXPIRATION_TIME);
 		properties.setProperty(CONFIG_PROPERTY_NAME_AUTH_TOKEN_EXP_TIME, String.valueOf(authTokenExpirationTimeJson));
-		int challengeLengthJson = settings.getInt(JSON_PARAM_NAME_CHALLENGE_LENGTH);
+		final int challengeLengthJson = settings.getInt(JSON_PARAM_NAME_CHALLENGE_LENGTH);
 		properties.setProperty(CONFIG_PROPERTY_NAME_CHALLENGE_LENGTH, String.valueOf(challengeLengthJson));
-		int numberVotesPerVotingCardJson = settings.getInt(JSON_PARAM_NAME_NUMBER_VOTES_PER_VOTING_CARD);
+		final int numberVotesPerVotingCardJson = settings.getInt(JSON_PARAM_NAME_NUMBER_VOTES_PER_VOTING_CARD);
 		properties.setProperty(CONFIG_PROPERTY_NAME_NUM_VOTES_PER_VOTING_CARD, String.valueOf(numberVotesPerVotingCardJson));
-		int numberVotesPerAuthTokenJson = settings.getInt(JSON_PARAM_NAME_NUMBER_VOTES_PER_AUTH_TOKEN);
+		final int numberVotesPerAuthTokenJson = settings.getInt(JSON_PARAM_NAME_NUMBER_VOTES_PER_AUTH_TOKEN);
 		properties.setProperty(CONFIG_PROPERTY_NAME_NUM_VOTES_PER_AUTH_TOKEN, String.valueOf(numberVotesPerAuthTokenJson));
-		int maximumNumberOfAttemptsJson = settings.getInt(JSON_PARAM_NAME_MAXIMUM_NUMBER_OF_ATTEMPTS);
+		final int maximumNumberOfAttemptsJson = settings.getInt(JSON_PARAM_NAME_MAXIMUM_NUMBER_OF_ATTEMPTS);
 		properties.setProperty(CONFIG_PROPERTY_NAME_MAX_NUMBER_OF_ATTEMPTS, String.valueOf(maximumNumberOfAttemptsJson));
 		return properties;
 	}

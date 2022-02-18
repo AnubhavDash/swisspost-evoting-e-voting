@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -61,7 +61,8 @@ public class ReturnCodesKeyGenerationConsumer {
 		final StreamSerializableObjectWriter writer = new StreamSerializableObjectWriterImpl();
 		try {
 			final KeyCreationDTO keyCreationDTO = returnCodesKeyService.getOrGenerateKey(requestDTO);
-			LOGGER.info("Generated CCR_j Return Codes keys (CCR_j Return Codes Generation key pair and CCR_j Choice Return Codes Encryption key pair).");
+			LOGGER.info(
+					"Generated CCR_j Return Codes keys (CCR_j Return Codes Generation key pair and CCR_j Choice Return Codes Encryption key pair).");
 
 			final byte[] returnPayload = writer.write(keyCreationDTO, 1);
 			returnPayload[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
@@ -69,7 +70,7 @@ public class ReturnCodesKeyGenerationConsumer {
 			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
 			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
 			LOGGER.info("Sent CCR_j Return Codes keys generation result");
-		} catch (GeneralCryptoLibException | KeyManagementException | IOException| TimeoutException e) {
+		} catch (final GeneralCryptoLibException | KeyManagementException | IOException | TimeoutException e) {
 			LOGGER.error("Failed to send the CCR_j Return Codes keys generation result.", e);
 		}
 	}

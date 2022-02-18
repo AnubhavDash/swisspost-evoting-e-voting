@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement;
 
@@ -16,8 +16,6 @@ import java.util.Date;
 
 import org.springframework.context.annotation.Configuration;
 
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateData;
@@ -49,20 +47,20 @@ public class KeyServicesMock {
 	}
 
 	public ElectionSigningKeysService electionSigningKeysService() throws KeyManagementException {
-		ElectionSigningKeysService electionSigningKeysService = mock(ElectionSigningKeysService.class);
+		final ElectionSigningKeysService electionSigningKeysService = mock(ElectionSigningKeysService.class);
 		when(electionSigningKeysService.getElectionSigningPrivateKey(any())).thenReturn(KEY_PAIR.getPrivate());
 		return electionSigningKeysService;
 	}
 
 	private CryptoAPIX509Certificate createTestCertificate() throws GeneralCryptoLibException {
-		ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		ZonedDateTime end = now.plusYears(1);
-		ValidityDates validityDates = new ValidityDates(Date.from(now.toInstant()), Date.from(end.toInstant()));
+		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+		final ZonedDateTime end = now.plusYears(1);
+		final ValidityDates validityDates = new ValidityDates(Date.from(now.toInstant()), Date.from(end.toInstant()));
 
-		CertificateData certificateData = new CertificateData();
+		final CertificateData certificateData = new CertificateData();
 		certificateData.setSubjectPublicKey(KEY_PAIR.getPublic());
 		certificateData.setValidityDates(validityDates);
-		X509DistinguishedName distinguishedName = new X509DistinguishedName.Builder("certId", "CH").build();
+		final X509DistinguishedName distinguishedName = new X509DistinguishedName.Builder("certId", "CH").build();
 		certificateData.setSubjectDn(distinguishedName);
 		certificateData.setIssuerDn(distinguishedName);
 

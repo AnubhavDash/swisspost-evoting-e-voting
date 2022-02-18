@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.status;
 
@@ -28,7 +28,7 @@ public enum Status {
 
 	private final int index;
 
-	Status(int index) {
+	Status(final int index) {
 		this.index = index;
 	}
 
@@ -38,7 +38,7 @@ public enum Status {
 	 * @param other the other status
 	 * @return is before.
 	 */
-	public boolean isBefore(Status other) {
+	public boolean isBefore(final Status other) {
 		return index < other.index;
 	}
 }

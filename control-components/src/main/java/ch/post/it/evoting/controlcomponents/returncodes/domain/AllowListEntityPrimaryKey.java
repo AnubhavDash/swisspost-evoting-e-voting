@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
@@ -12,7 +12,7 @@ public class AllowListEntityPrimaryKey implements Serializable {
 
 	String verificationCardSetID;
 
-	public AllowListEntityPrimaryKey(String electionEventID, String verificationCardSetID) {
+	public AllowListEntityPrimaryKey(final String electionEventID, final String verificationCardSetID) {
 		this.electionEventID = electionEventID;
 		this.verificationCardSetID = verificationCardSetID;
 	}
@@ -22,14 +22,14 @@ public class AllowListEntityPrimaryKey implements Serializable {
 	}
 
 	@Override
-	public boolean equals(Object o) {
+	public boolean equals(final Object o) {
 		if (this == o) {
 			return true;
 		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		AllowListEntityPrimaryKey that = (AllowListEntityPrimaryKey) o;
+		final AllowListEntityPrimaryKey that = (AllowListEntityPrimaryKey) o;
 		return Objects.equals(electionEventID, that.electionEventID) && Objects.equals(verificationCardSetID,
 				that.verificationCardSetID);
 	}

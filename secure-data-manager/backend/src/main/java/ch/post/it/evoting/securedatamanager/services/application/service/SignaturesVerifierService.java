@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -39,22 +39,22 @@ public class SignaturesVerifierService {
 	 * @return The verified ElGamalEncryptionParameters object
 	 * @throws CMSException, GeneralCryptoLibException, IOException, CertificateException
 	 */
-	public VerifiableElGamalEncryptionParameters verifyEncryptionParams(String eeId)
+	public VerifiableElGamalEncryptionParameters verifyEncryptionParams(final String eeId)
 			throws CMSException, GeneralCryptoLibException, IOException, CertificateException {
 
-		Path trustedChainPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
+		final Path trustedChainPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
 
 		if (!trustedChainPath.toFile().exists()) {
 			signatureVerifier.saveOfflineTrustedChain(verifyPrimeNumbers(eeId), trustedChainPath);
 		}
 
-		Path paramsJwtPath = pathResolver
+		final Path paramsJwtPath = pathResolver
 				.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT,
 						Constants.CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_SIGN_JSON);
 
 		// Can trust the public key used for signing the prime files, it is the same used for the
 		// encryption params
-		PublicKey trustedKey = getOfflineTrustedChain(eeId).get(0).getPublicKey();
+		final PublicKey trustedKey = getOfflineTrustedChain(eeId).get(0).getPublicKey();
 
 		return signatureVerifier.verifyJwt(paramsJwtPath, trustedKey);
 	}
@@ -67,16 +67,16 @@ public class SignaturesVerifierService {
 	 * @return The trusted chain
 	 * @throws IOException, CMSException, GeneralCryptoLibException, CertificateException
 	 */
-	public Certificate[] verifyPkcs7(Path filePath, Path signaturePath)
+	public Certificate[] verifyPkcs7(final Path filePath, final Path signaturePath)
 			throws IOException, CMSException, GeneralCryptoLibException, CertificateException {
-		Path trustedCAPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
+		final Path trustedCAPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
 
 		return signatureVerifier.verifyPkcs7(filePath, signaturePath, trustedCAPath);
 
 	}
 
-	private List<Certificate> getOfflineTrustedChain(String eeId) throws IOException, CertificateException {
-		Path trustedChainPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
+	private List<Certificate> getOfflineTrustedChain(final String eeId) throws IOException, CertificateException {
+		final Path trustedChainPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
 
 		return signatureVerifier.readPemCertificates(trustedChainPath);
 	}
@@ -88,15 +88,15 @@ public class SignaturesVerifierService {
 	 * @return The verified and trusted certificate chain
 	 * @throws CMSException, GeneralCryptoLibException, IOException, CertificateException
 	 */
-	private Certificate[] verifyPrimeNumbers(String eeId) throws CMSException, GeneralCryptoLibException, IOException, CertificateException {
-		Path customerOutputPath = pathResolver
+	private Certificate[] verifyPrimeNumbers(final String eeId) throws CMSException, GeneralCryptoLibException, IOException, CertificateException {
+		final Path customerOutputPath = pathResolver
 				.resolve(Constants.CONFIG_FILES_BASE_DIR, eeId, Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT);
 
-		Path trustedCAPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
+		final Path trustedCAPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
 
 		// Validate prime numbers
-		Path primesSignaturePath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV_SIGN);
-		Path primesPath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV);
+		final Path primesSignaturePath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV_SIGN);
+		final Path primesPath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV);
 		return signatureVerifier.verifyPkcs7(primesPath, primesSignaturePath, trustedCAPath);
 	}
 

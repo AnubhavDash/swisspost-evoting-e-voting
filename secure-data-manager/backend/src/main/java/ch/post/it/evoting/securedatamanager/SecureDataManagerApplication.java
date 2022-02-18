@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager;
 
@@ -17,12 +17,12 @@ public class SecureDataManagerApplication {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(SecureDataManagerApplication.class);
 
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		LOGGER.info("-------------------- Starting Secure Data Manager... --------------------");
 
 		Security.addProvider(new BouncyCastleProvider());
 
-		ConfigurableApplicationContext applicationContext = new SpringApplicationBuilder(SecureDataManagerApplication.class).run(args);
+		final ConfigurableApplicationContext applicationContext = new SpringApplicationBuilder(SecureDataManagerApplication.class).run(args);
 
 		applicationContext.registerShutdownHook();
 

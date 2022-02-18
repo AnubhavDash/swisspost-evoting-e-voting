@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication;
 
@@ -33,17 +33,17 @@ class ExtendedAuthenticationTest {
 	@Test
 	void generateExtendedAuthentication() {
 
-		String eeID = "d710a4df654a4d7480df52f0ae9de610";
-		ExtendedAuthInformation extendedAuthentication = extendedAuthenticationService.create(startVotingKey, eeID);
+		final String eeID = "d710a4df654a4d7480df52f0ae9de610";
+		final ExtendedAuthInformation extendedAuthentication = extendedAuthenticationService.create(startVotingKey, eeID);
 		assertNotNull(extendedAuthentication.getAuthenticationId());
-		AuthenticationKey authenticationKey = extendedAuthentication.getAuthenticationKey();
+		final AuthenticationKey authenticationKey = extendedAuthentication.getAuthenticationKey();
 		assertNotNull(authenticationKey);
 
 		assertNotNull(authenticationKey);
 
 		assertNotNull(extendedAuthentication.getAuthenticationPin());
 
-		Optional<ExtendedAuthChallenge> extendedAuthChallengeOptional = extendedAuthentication.getExtendedAuthChallenge();
+		final Optional<ExtendedAuthChallenge> extendedAuthChallengeOptional = extendedAuthentication.getExtendedAuthChallenge();
 
 		assertNotNull(extendedAuthChallengeOptional);
 

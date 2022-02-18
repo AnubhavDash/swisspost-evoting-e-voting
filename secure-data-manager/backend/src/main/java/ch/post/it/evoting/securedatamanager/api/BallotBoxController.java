@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -96,7 +96,8 @@ public class BallotBoxController {
 	public void updateBallotBoxesMixingStatus(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) throws IOException {
+			final
+			String electionEventId) throws IOException {
 
 		validateUUID(electionEventId);
 
@@ -116,19 +117,21 @@ public class BallotBoxController {
 	public ResponseEntity<String> getBallotBox(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotBoxId) {
+			final
+			String ballotBoxId) {
 
 		validateUUID(electionEventId);
 		validateUUID(ballotBoxId);
 
-		Map<String, Object> attributeValueMap = new HashMap<>();
+		final Map<String, Object> attributeValueMap = new HashMap<>();
 		attributeValueMap.put(JsonConstants.ID, ballotBoxId);
 		attributeValueMap.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
-		String result = ballotBoxRepository.find(attributeValueMap);
-		JsonObject jsonObject = JsonUtils.getJsonObject(result);
+		final String result = ballotBoxRepository.find(attributeValueMap);
+		final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 		if (!jsonObject.isEmpty()) {
 			return new ResponseEntity<>(result, HttpStatus.OK);
 		}
@@ -147,8 +150,9 @@ public class BallotBoxController {
 	public String getBallotBoxes(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) {
-		Map<String, Object> attributeValueMap = new HashMap<>();
+			final
+			String electionEventId) {
+		final Map<String, Object> attributeValueMap = new HashMap<>();
 		attributeValueMap.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
 
 		validateUUID(electionEventId);
@@ -169,16 +173,18 @@ public class BallotBoxController {
 	public ResponseEntity<IdleState> downloadBallotBox(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotBoxId) {
+			final
+			String ballotBoxId) {
 
 		validateUUID(electionEventId);
 		validateUUID(ballotBoxId);
 
 		// checks firstly if the ballot box id is already doing an operation
-		IdleState idleState = new IdleState();
+		final IdleState idleState = new IdleState();
 		if (idleStatusService.getIdLock(ballotBoxId)) {
 			try {
 				// Download the mixing payloads.
@@ -190,10 +196,10 @@ public class BallotBoxController {
 				// Mark the ballot box as downloaded.
 				ballotBoxDownloadService.updateBallotBoxStatus(ballotBoxId);
 				return new ResponseEntity<>(idleState, HttpStatus.OK);
-			} catch (BallotBoxDownloadException e) {
+			} catch (final BallotBoxDownloadException e) {
 				LOGGER.error("Error downloading ballot box ", e);
 				return new ResponseEntity<>(idleState, HttpStatus.FORBIDDEN);
-			} catch (CleansingOutputsDownloadException e) {
+			} catch (final CleansingOutputsDownloadException e) {
 				LOGGER.error("Error downloading cleansing outputs ", e);
 				return new ResponseEntity<>(idleState, HttpStatus.FORBIDDEN);
 			} finally {
@@ -220,26 +226,29 @@ public class BallotBoxController {
 	public ResponseEntity<Void> signBallotBox(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String ballotBoxId,
+			final
+			String ballotBoxId,
 			@ApiParam(value = "BallotBoxSignInputData", required = true)
 			@RequestBody
-					BallotBoxSignInputData input) {
+			final
+			BallotBoxSignInputData input) {
 
 		validateUUID(electionEventId);
 		validateUUID(ballotBoxId);
 
 		try {
 			ballotBoxService.sign(electionEventId, ballotBoxId, input.getPrivateKeyPEM());
-		} catch (ResourceNotFoundException e) {
-			String errorMessage = "An error occurred while fetching the given ballot box to sign";
+		} catch (final ResourceNotFoundException e) {
+			final String errorMessage = "An error occurred while fetching the given ballot box to sign";
 			LOGGER.error(errorMessage, e);
 
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} catch (GeneralCryptoLibException | IOException e) {
-			String errorMessage = "An error occurred while signing the ballot box";
+		} catch (final GeneralCryptoLibException | IOException e) {
+			final String errorMessage = "An error occurred while signing the ballot box";
 			LOGGER.error(errorMessage, e);
 			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
 		}
@@ -253,10 +262,12 @@ public class BallotBoxController {
 	public ResponseEntity<String> mixBallotBox(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@RequestBody
-					List<String> ballotBoxesIds) {
+			final
+			List<String> ballotBoxesIds) {
 
 		validateUUID(electionEventId);
 		ballotBoxesIds.forEach(Validate::validateUUID);

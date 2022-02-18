@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.rsa;
 
@@ -33,13 +33,13 @@ public final class RSAPrivateKeySerializer implements PrivateKeySerializer {
 			throw new IllegalArgumentException("The public key must be an RSA private key");
 		}
 
-		RSAPrivateKeySpec spec = new RSAPrivateKeySpec(((RSAPublicKey) publicKey).getModulus(), new BigInteger(recovered));
-		KeyFactory factory;
+		final RSAPrivateKeySpec spec = new RSAPrivateKeySpec(((RSAPublicKey) publicKey).getModulus(), new BigInteger(recovered));
+		final KeyFactory factory;
 		try {
 			factory = KeyFactory.getInstance("RSA");
 			return factory.generatePrivate(spec);
 
-		} catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
+		} catch (final NoSuchAlgorithmException | InvalidKeySpecException e) {
 			throw new KeyException("An error occured while generating the private key from the byte[]", e);
 		}
 	}

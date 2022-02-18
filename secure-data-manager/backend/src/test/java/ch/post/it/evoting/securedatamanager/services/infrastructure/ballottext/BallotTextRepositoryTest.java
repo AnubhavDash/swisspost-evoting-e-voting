@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.ballottext;
 
@@ -41,7 +41,7 @@ class BallotTextRepositoryTest {
 		fixture.setUp();
 		repository = new BallotTextRepository(fixture.databaseManager());
 		repository.initialize();
-		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
+		final URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(repository.entityName(), resource);
 	}
 
@@ -53,7 +53,7 @@ class BallotTextRepositoryTest {
 	@Test
 	void testUpdateSignedBallotText() {
 		repository.updateSignedBallotText("1dde9338ca074c6389407caba5c28d26en-GB", "signedBallotText");
-		JsonObject object = JsonUtils.getJsonObject(repository.find("1dde9338ca074c6389407caba5c28d26en-GB"));
+		final JsonObject object = JsonUtils.getJsonObject(repository.find("1dde9338ca074c6389407caba5c28d26en-GB"));
 		assertEquals("signedBallotText", object.getString(JsonConstants.SIGNED_OBJECT));
 		assertEquals(Status.SIGNED.name(), object.getString(JsonConstants.STATUS));
 	}
@@ -65,10 +65,10 @@ class BallotTextRepositoryTest {
 
 	@Test
 	void testListSignatures() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("ballot.id", "1dde9338ca074c6389407caba5c28d26");
 		criteria.put(JsonConstants.LOCALE, "fr-CH");
-		List<String> signatures = repository.listSignatures(criteria);
+		final List<String> signatures = repository.listSignatures(criteria);
 		assertEquals(1, signatures.size());
 		assertEquals("eyJhbGciOiJQUzI1NiJ9.eyJvYmplY3RUb1NpZ24iOiJ7XCJiYWxsb3RcIjp7XCJpZ"
 						+ "FwiOlwiMWRkZTkzMzhjYTA3NGM2Mzg5NDA3Y2FiYTVjMjhkMjZcIn0sXCJsb2Nhb"
@@ -87,7 +87,7 @@ class BallotTextRepositoryTest {
 
 	@Test
 	void testListSignaturesNotFound() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("ballot.id", "1dde9338ca074c6389407caba5c28d26");
 		criteria.put(JsonConstants.LOCALE, "ru-RU");
 		assertTrue(repository.listSignatures(criteria).isEmpty());

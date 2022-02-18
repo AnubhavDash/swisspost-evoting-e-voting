@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -104,7 +104,7 @@ class MixnetShufflePayloadServiceTest {
 		@DisplayName("with a null input throws a NullPointerException.")
 		void nullInputTest() {
 			assertAll(() -> assertThrows(NullPointerException.class,
-					() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(null, ballotId, ballotBoxId)),
+							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(null, ballotId, ballotBoxId)),
 					() -> assertThrows(NullPointerException.class,
 							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, null, ballotBoxId)),
 					() -> assertThrows(NullPointerException.class,
@@ -115,7 +115,7 @@ class MixnetShufflePayloadServiceTest {
 		@DisplayName("with a non-UUID input throws a FailedValidationException.")
 		void nonUUIDInputTest() {
 			assertAll(() -> assertThrows(FailedValidationException.class,
-					() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid("electionEventId", ballotId, ballotBoxId)),
+							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid("electionEventId", ballotId, ballotBoxId)),
 					() -> assertThrows(FailedValidationException.class,
 							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, "ballotId", ballotBoxId)),
 					() -> assertThrows(FailedValidationException.class,

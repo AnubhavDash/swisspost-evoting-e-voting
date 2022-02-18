@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.service;
 
@@ -38,22 +38,22 @@ class DefaultSmartCardService implements SmartCardService {
 	@Override
 	public synchronized void write(final Share share, final String name, final String oldPinPuk, final String newPinPuk,
 			final PrivateKey signingPrivateKey) throws SmartcardException {
-		Token token = acquireToken();
+		final Token token = acquireToken();
 		try {
-			EncryptedShare encryptedShare = new EncryptedShare(share, signingPrivateKey);
+			final EncryptedShare encryptedShare = new EncryptedShare(share, signingPrivateKey);
 			tokenOps.writeShare(token, oldPinPuk.toCharArray(), newPinPuk.toCharArray(), name, encryptedShare);
-		} catch (TokenException e) {
+		} catch (final TokenException e) {
 			throw new SmartcardException("Error while writing the token to the smartcard", e);
 		}
 	}
 
 	@Override
 	public synchronized Share read(final String pin, final PublicKey signatureVerificationPublicKey) throws SmartcardException {
-		Token token = acquireToken();
-		Share shareRead;
+		final Token token = acquireToken();
+		final Share shareRead;
 		try {
 			shareRead = tokenOps.readShare(token, pin.toCharArray(), signatureVerificationPublicKey);
-		} catch (TokenException | SharesException | IllegalArgumentException e) {
+		} catch (final TokenException | SharesException | IllegalArgumentException e) {
 			// Due to bad design of TokenOps, IllegalArgumentException here means that
 			// the share or it's signature are missing in the smartcard.
 			throw new SmartcardException("There was an error reading the smartcard", e);
@@ -68,12 +68,12 @@ class DefaultSmartCardService implements SmartCardService {
 	public synchronized MultipleSharesContainer readElGamal(final String pin, final PublicKey signatureVerificationPublicKey)
 			throws SmartcardException {
 
-		TokenOpsForMultipleSharesContainer tokenOpsForMultipleSharesContainer = new TokenOpsForMultipleSharesContainer();
-		Token token = acquireToken();
-		MultipleSharesContainer shareRead;
+		final TokenOpsForMultipleSharesContainer tokenOpsForMultipleSharesContainer = new TokenOpsForMultipleSharesContainer();
+		final Token token = acquireToken();
+		final MultipleSharesContainer shareRead;
 		try {
 			shareRead = tokenOpsForMultipleSharesContainer.readShare(token, pin.toCharArray(), signatureVerificationPublicKey);
-		} catch (TokenException | SharesException | IllegalArgumentException e) {
+		} catch (final TokenException | SharesException | IllegalArgumentException e) {
 			// Due to bad design of TokenOps, IllegalArgumentException here means that
 			// the share or it's signature are missing in the smartcard.
 			throw new SmartcardException("There was an error reading the smartcard", e);
@@ -92,18 +92,18 @@ class DefaultSmartCardService implements SmartCardService {
 
 	@Override
 	public synchronized String readSmartcardLabel() throws SmartcardException {
-		Token token = acquireToken();
+		final Token token = acquireToken();
 		try {
 			// Label is trimmed as it is padded to the max label size (32
 			// chars)
 			return token.getTokenInfo().getLabel().trim();
-		} catch (TokenException e) {
+		} catch (final TokenException e) {
 			throw new SmartcardException("There was an error reading the smartcard label", e);
 		}
 	}
 
 	private Token acquireToken() throws NoSmartcardFoundException {
-		Token token = tryAcquireToken();
+		final Token token = tryAcquireToken();
 		if (token == null) {
 			throw new NoSmartcardFoundException();
 		}
@@ -111,8 +111,8 @@ class DefaultSmartCardService implements SmartCardService {
 	}
 
 	private Token tryAcquireToken() {
-		Module module = ModuleManager.INSTANCE.getModule();
-		GuiOutput output = new GuiOutput() {
+		final Module module = ModuleManager.INSTANCE.getModule();
+		final GuiOutput output = new GuiOutput() {
 
 			@Override
 			public void tooManyTokens(final int nTokens) {

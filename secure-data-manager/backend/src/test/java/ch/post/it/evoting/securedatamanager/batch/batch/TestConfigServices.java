@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -36,7 +36,7 @@ public class TestConfigServices {
 	}
 
 	@Bean
-	VotersHolderInitializer votersHolderInitializer(VotersParametersHolder holder) throws CertificateException, GeneralCryptoLibException {
+	VotersHolderInitializer votersHolderInitializer(final VotersParametersHolder holder) throws CertificateException, GeneralCryptoLibException {
 		final VotersHolderInitializer initializer = mock(VotersHolderInitializer.class);
 		when(initializer.init(any(), any(InputStream.class))).thenReturn(holder);
 		return initializer;

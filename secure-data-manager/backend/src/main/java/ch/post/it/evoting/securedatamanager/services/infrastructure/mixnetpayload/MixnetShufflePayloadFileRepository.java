@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload;
 
@@ -52,7 +52,7 @@ public class MixnetShufflePayloadFileRepository extends MixnetPayloadFileReposit
 
 		try {
 			return objectMapper.readValue(payloadPath.toFile(), MixnetShufflePayload.class);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Unable to read the mixnet payload file", e);
 		}
 	}

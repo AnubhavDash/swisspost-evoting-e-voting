@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.operation;
 
@@ -19,7 +19,7 @@ public class OperationsData {
 		return path;
 	}
 
-	public void setPath(String path) {
+	public void setPath(final String path) {
 		this.path = path;
 	}
 
@@ -27,7 +27,7 @@ public class OperationsData {
 		return privateKeyInBase64;
 	}
 
-	public void setPrivateKeyInBase64(String privateKeyInBase64) {
+	public void setPrivateKeyInBase64(final String privateKeyInBase64) {
 		this.privateKeyInBase64 = privateKeyInBase64;
 	}
 
@@ -35,7 +35,7 @@ public class OperationsData {
 		return password;
 	}
 
-	public void setPassword(char[] password) {
+	public void setPassword(final char[] password) {
 		this.password = password;
 	}
 
@@ -43,7 +43,7 @@ public class OperationsData {
 		return electionEventData;
 	}
 
-	public void setElectionEventData(boolean electionEventData) {
+	public void setElectionEventData(final boolean electionEventData) {
 		this.electionEventData = electionEventData;
 	}
 
@@ -51,7 +51,7 @@ public class OperationsData {
 		return votingCardsData;
 	}
 
-	public void setVotingCardsData(boolean votingCardsData) {
+	public void setVotingCardsData(final boolean votingCardsData) {
 		this.votingCardsData = votingCardsData;
 	}
 
@@ -59,7 +59,7 @@ public class OperationsData {
 		return customerData;
 	}
 
-	public void setCustomerData(boolean customerData) {
+	public void setCustomerData(final boolean customerData) {
 		this.customerData = customerData;
 	}
 
@@ -67,7 +67,7 @@ public class OperationsData {
 		return computedChoiceCodes;
 	}
 
-	public void setComputedChoiceCodes(boolean computedChoiceCodes) {
+	public void setComputedChoiceCodes(final boolean computedChoiceCodes) {
 		this.computedChoiceCodes = computedChoiceCodes;
 	}
 
@@ -75,7 +75,7 @@ public class OperationsData {
 		return preComputedChoiceCodes;
 	}
 
-	public void setPreComputedChoiceCodes(boolean preComputedChoiceCodes) {
+	public void setPreComputedChoiceCodes(final boolean preComputedChoiceCodes) {
 		this.preComputedChoiceCodes = preComputedChoiceCodes;
 	}
 
@@ -83,7 +83,7 @@ public class OperationsData {
 		return ballotBoxes;
 	}
 
-	public void setBallotBoxes(boolean ballotBoxes) {
+	public void setBallotBoxes(final boolean ballotBoxes) {
 		this.ballotBoxes = ballotBoxes;
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -32,7 +32,7 @@ public class VerificationCardDataWriter extends MultiFileDataWriter<GeneratedVot
 	}
 
 	@Override
-	protected String getLine(GeneratedVotingCardOutput item) {
+	protected String getLine(final GeneratedVotingCardOutput item) {
 		final String verificationCardId = item.getVerificationCardId();
 		final String verificationCardSetId = item.getVerificationCardSetId();
 		final String electionEventId = item.getElectionEventId();
@@ -43,28 +43,28 @@ public class VerificationCardDataWriter extends MultiFileDataWriter<GeneratedVot
 		confirmAndLogKeystore(verificationCardSerializedKeyStoreB64, verificationCardId, verificationCardSetId, electionEventId, loggingWriter);
 
 		final ElGamalPublicKey verificationCardPublicKey = verificationCardCredentialDataPack.getVerificationCardKeyPair().getPublicKeys();
-		String verificationCardPublicKeyB64;
+		final String verificationCardPublicKeyB64;
 		try {
 			verificationCardPublicKeyB64 = Base64.getEncoder().encodeToString(verificationCardPublicKey.toJson().getBytes(StandardCharsets.UTF_8));
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CreateVotingCardSetException(
 					"Exception while trying to obtain a representation of the verification card publickey: " + e.getMessage(), e);
 		}
 
 		final byte[] signatureBytes = verificationCardCredentialDataPack.getSignatureVCardPubKeyEEIDVCID();
 		final String signatureBase64 = Base64.getEncoder().encodeToString(signatureBytes);
-		VerificationCardPublicKeyAndSignature verCardBean = new VerificationCardPublicKeyAndSignature();
+		final VerificationCardPublicKeyAndSignature verCardBean = new VerificationCardPublicKeyAndSignature();
 		verCardBean.setPublicKey(verificationCardPublicKeyB64);
 		verCardBean.setSignature(signatureBase64);
 
 		try {
-			String serializedVerCardBeanB64 = Base64.getEncoder().encodeToString(mapper.fromJavaToJSON(verCardBean).getBytes(StandardCharsets.UTF_8));
+			final String serializedVerCardBeanB64 = Base64.getEncoder().encodeToString(mapper.fromJavaToJSON(verCardBean).getBytes(StandardCharsets.UTF_8));
 
 			return String
 					.format("%s,%s,%s,%s,%s", verificationCardId, verificationCardSerializedKeyStoreB64, serializedVerCardBeanB64, electionEventId,
 							verificationCardSetId);
 
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new CreateVotingCardSetException("Exception while trying to encode verification card to Json", e);
 		}
 	}

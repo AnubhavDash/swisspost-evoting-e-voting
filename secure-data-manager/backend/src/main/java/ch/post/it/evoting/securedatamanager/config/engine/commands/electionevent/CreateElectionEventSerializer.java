@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent;
 
@@ -130,19 +130,19 @@ public class CreateElectionEventSerializer {
 
 		authenticationVoterData.setElectionEventId(holder.getInputDataPack().getEeid());
 
-		String electionRootCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_ELECTION_CA_JSON_TAG));
+		final String electionRootCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_ELECTION_CA_JSON_TAG));
 		authenticationVoterData.setElectionRootCA(electionRootCA);
 
-		String servicesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_SERVICES_CA_JSON_TAG));
+		final String servicesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_SERVICES_CA_JSON_TAG));
 		authenticationVoterData.setServicesCA(servicesCA);
 
-		String authoritiesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG));
+		final String authoritiesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG));
 		authenticationVoterData.setAuthoritiesCA(authoritiesCA);
 
-		String credentialsCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG));
+		final String credentialsCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG));
 		authenticationVoterData.setCredentialsCA(credentialsCA);
 
-		String authTokenSignerCert = serializeCertificate(createElectionEventOutput.getAuthTokenSigner().getCertificate());
+		final String authTokenSignerCert = serializeCertificate(createElectionEventOutput.getAuthTokenSigner().getCertificate());
 		authenticationVoterData.setAuthenticationTokenSignerCert(authTokenSignerCert);
 
 		return authenticationVoterData;
@@ -155,7 +155,7 @@ public class CreateElectionEventSerializer {
 
 		authenticationContextData.setElectionEventId(holder.getInputDataPack().getEeid());
 
-		CryptoAPIExtendedKeyStore keystore = createElectionEventOutput.getAuthTokenSigner().getKeyStore();
+		final CryptoAPIExtendedKeyStore keystore = createElectionEventOutput.getAuthTokenSigner().getKeyStore();
 		final String authTokenSignerSKSJSONBase64 = KeyStoreReader.toString(keystore, createElectionEventOutput.getAuthTokenSigner().getPassword());
 
 		authenticationContextData.setAuthenticationTokenSignerKeystore(authTokenSignerSKSJSONBase64);
@@ -176,19 +176,19 @@ public class CreateElectionEventSerializer {
 
 		final ElectionInformationContents electionInformationContents = new ElectionInformationContents();
 
-		String electionEventId = holder.getInputDataPack().getEeid();
+		final String electionEventId = holder.getInputDataPack().getEeid();
 		electionInformationContents.setElectionEventId(electionEventId);
 
-		String authoritiesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG));
+		final String authoritiesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_AUTHORITIES_CA_JSON_TAG));
 		electionInformationContents.setAuthoritiesCA(authoritiesCA);
 
-		String credentialsCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG));
+		final String credentialsCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_CREDENTIALS_CA_JSON_TAG));
 		electionInformationContents.setCredentialsCA(credentialsCA);
 
-		String electionCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_ELECTION_CA_JSON_TAG));
+		final String electionCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_ELECTION_CA_JSON_TAG));
 		electionInformationContents.setElectionRootCA(electionCA);
 
-		String servicesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_SERVICES_CA_JSON_TAG));
+		final String servicesCA = serializeCertificate(getCertFromDataPack(dataPacksMap, Constants.CONFIGURATION_SERVICES_CA_JSON_TAG));
 		electionInformationContents.setServicesCA(servicesCA);
 
 		electionInformationContents.setElectionInformationParams(holder.getElectionInformationParams());
@@ -223,7 +223,7 @@ public class CreateElectionEventSerializer {
 
 		try {
 
-			byte[] bytesReadFromFile = Files.readAllBytes(path);
+			final byte[] bytesReadFromFile = Files.readAllBytes(path);
 
 			if (bytesReadFromFile.length < 1) {
 				throw new GeneralCryptoLibException("The keystore that was written appears to be empty or inaccessible");
@@ -231,7 +231,7 @@ public class CreateElectionEventSerializer {
 
 			LOGGER.info(ConfigGeneratorLogEvents.GENEECA_SUCCESS_STORING_KEYSTORE.getInfo(), eeid, "adminID");
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			LOGGER.info(ConfigGeneratorLogEvents.GENEECA_ERROR_STORING_KEYSTORE.getInfo(), eeid, "adminID", "err_desc", e.getMessage());
 			throw new GenerateElectionEventCAException(e);
@@ -241,7 +241,7 @@ public class CreateElectionEventSerializer {
 	private void writeKeyStorePasswordsToFile(final Map<String, ElectionCredentialDataPack> dataPacksMap, final Path path)
 			throws FileNotFoundException {
 
-		try (PrintStream out = new PrintStream(path.toFile())) {
+		try (final PrintStream out = new PrintStream(path.toFile())) {
 			for (final Entry<String, ElectionCredentialDataPack> entry : dataPacksMap.entrySet()) {
 				final String name = entry.getKey();
 				final ElectionCredentialDataPack electionCredentialDataPack = entry.getValue();

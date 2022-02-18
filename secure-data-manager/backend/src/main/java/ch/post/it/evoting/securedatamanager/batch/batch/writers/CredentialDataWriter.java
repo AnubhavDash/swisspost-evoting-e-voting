@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -21,7 +21,7 @@ public class CredentialDataWriter extends MultiFileDataWriter<GeneratedVotingCar
 	}
 
 	@Override
-	protected String getLine(GeneratedVotingCardOutput item) {
+	protected String getLine(final GeneratedVotingCardOutput item) {
 		final String credentialId = item.getCredentialId();
 		final String votingCardSetId = item.getVotingCardSetId();
 		final String electionEventId = item.getElectionEventId();
@@ -32,7 +32,7 @@ public class CredentialDataWriter extends MultiFileDataWriter<GeneratedVotingCar
 			loggingWriter.log(Level.DEBUG, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_SUCCESS_KEYSTORE_GENERATED)
 					.electionEvent(electionEventId).user("adminID").objectId(votingCardSetId).additionalInfo("c_id", credentialId).createLogInfo());
 		} else {
-			String errorMsg = "Error - the keyStore that is being written to file is invalid";
+			final String errorMsg = "Error - the keyStore that is being written to file is invalid";
 			loggingWriter.log(Level.ERROR, new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_KEYSTORE)
 					.objectId(votingCardSetId).electionEvent(electionEventId).user("adminID").additionalInfo("c_id", credentialId)
 					.additionalInfo("err_desc", errorMsg).createLogInfo());

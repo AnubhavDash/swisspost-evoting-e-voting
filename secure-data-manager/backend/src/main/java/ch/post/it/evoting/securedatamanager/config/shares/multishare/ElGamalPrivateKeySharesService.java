@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.multishare;
 
@@ -52,29 +52,29 @@ public class ElGamalPrivateKeySharesService {
 
 		validateSplitInputs(privateKey, numberShares, threshold);
 
-		List<Exponent> subkeys = privateKey.getKeys();
+		final List<Exponent> subkeys = privateKey.getKeys();
 
 		// split each subkey into shares
-		List<List<Share>> allShares = new ArrayList<>();
+		final List<List<Share>> allShares = new ArrayList<>();
 
-		for (Exponent subkey : subkeys) {
-			byte[] secret = subkey.getValue().toByteArray();
-			Set<Share> shareForSubkey;
+		for (final Exponent subkey : subkeys) {
+			final byte[] secret = subkey.getValue().toByteArray();
+			final Set<Share> shareForSubkey;
 			try {
 				shareForSubkey = thresholdSecretSharingServiceAPI.split(secret, numberShares, threshold, privateKey.getGroup().getQ());
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new SharesException("An error occured while splitting the shares.", e);
 			}
 			allShares.add(new ArrayList<>(shareForSubkey));
 		}
 
 		// now arrange data into the containers that will be serialized
-		int numSubkeys = subkeys.size();
-		List<MultipleSharesContainer> containers = new ArrayList<>();
+		final int numSubkeys = subkeys.size();
+		final List<MultipleSharesContainer> containers = new ArrayList<>();
 
 		for (int i = 0; i < numberShares; i++) {
 
-			List<byte[]> sharesForCard = new ArrayList<>();
+			final List<byte[]> sharesForCard = new ArrayList<>();
 			for (int j = 0; j < numSubkeys; j++) {
 				sharesForCard.add(thresholdSecretSharingServiceAPI.serialize(allShares.get(j).get(i)));
 			}
@@ -91,32 +91,32 @@ public class ElGamalPrivateKeySharesService {
 	 * @param elGamalPublicKey the publickey that corresponds to the private key.
 	 * @return the recovered ElGamal privatekey.
 	 */
-	public ElGamalPrivateKey recover(List<MultipleSharesContainer> containers, ElGamalPublicKey elGamalPublicKey) throws SharesException {
+	public ElGamalPrivateKey recover(final List<MultipleSharesContainer> containers, final ElGamalPublicKey elGamalPublicKey) throws SharesException {
 
 		validateRecoverInputs(containers, elGamalPublicKey);
 
-		int numSubkeys = containers.get(0).getShares().size();
+		final int numSubkeys = containers.get(0).getShares().size();
 
-		List<Exponent> recoveredListOfSubkeys = new ArrayList<>();
+		final List<Exponent> recoveredListOfSubkeys = new ArrayList<>();
 
 		for (int i = 0; i < numSubkeys; i++) {
 
-			Set<Share> sharesForRecoveringParticularSubkey = new HashSet<>();
-			for (MultipleSharesContainer container : containers) {
+			final Set<Share> sharesForRecoveringParticularSubkey = new HashSet<>();
+			for (final MultipleSharesContainer container : containers) {
 
-				List<byte[]> allSharesFromContainer = container.getShares();
+				final List<byte[]> allSharesFromContainer = container.getShares();
 				try {
 					sharesForRecoveringParticularSubkey.add(thresholdSecretSharingServiceAPI.deserialize(allSharesFromContainer.get(i)));
-				} catch (GeneralCryptoLibException e) {
+				} catch (final GeneralCryptoLibException e) {
 					throw new SharesException("Exception while deserializing the shares.", e);
 				}
 			}
 
-			Exponent recoveredSubkey;
+			final Exponent recoveredSubkey;
 			try {
-				byte[] recoveredData = thresholdSecretSharingServiceAPI.recover(sharesForRecoveringParticularSubkey);
+				final byte[] recoveredData = thresholdSecretSharingServiceAPI.recover(sharesForRecoveringParticularSubkey);
 				recoveredSubkey = new Exponent(elGamalPublicKey.getGroup().getQ(), new BigInteger(1, recoveredData));
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new SharesException("Exception while trying to reconstruct Privatekey Exponent", e);
 			}
 			recoveredListOfSubkeys.add(recoveredSubkey);
@@ -124,12 +124,12 @@ public class ElGamalPrivateKeySharesService {
 
 		try {
 			return new ElGamalPrivateKey(recoveredListOfSubkeys, elGamalPublicKey.getGroup());
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new SharesException("Exception while trying to create new ElGamalPrivateKey", e);
 		}
 	}
 
-	private void validateSplitInputs(ElGamalPrivateKey privateKey, int numberShares, int threshold) throws SharesException {
+	private void validateSplitInputs(final ElGamalPrivateKey privateKey, final int numberShares, final int threshold) throws SharesException {
 
 		if (privateKey == null) {
 			throw new SharesException("The received ElGamal private key was null");
@@ -144,7 +144,7 @@ public class ElGamalPrivateKeySharesService {
 		}
 	}
 
-	private void validateRecoverInputs(List<MultipleSharesContainer> containers, ElGamalPublicKey elGamalPublicKey) throws SharesException {
+	private void validateRecoverInputs(final List<MultipleSharesContainer> containers, final ElGamalPublicKey elGamalPublicKey) throws SharesException {
 
 		if (containers == null) {
 			throw new SharesException("The received list of containers was null");

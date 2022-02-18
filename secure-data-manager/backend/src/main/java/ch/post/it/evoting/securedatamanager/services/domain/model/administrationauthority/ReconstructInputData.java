@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority;
 
@@ -18,7 +18,7 @@ public class ReconstructInputData {
 		return serializedShares;
 	}
 
-	public void setSerializedShares(List<String> serializedShares) {
+	public void setSerializedShares(final List<String> serializedShares) {
 		this.serializedShares = serializedShares;
 	}
 
@@ -26,7 +26,7 @@ public class ReconstructInputData {
 		return serializedPublicKey;
 	}
 
-	public void setSerializedPublicKey(String serializedPublicKey) {
+	public void setSerializedPublicKey(final String serializedPublicKey) {
 		this.serializedPublicKey = serializedPublicKey;
 	}
 }

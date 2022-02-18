@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload;
 
@@ -80,7 +80,7 @@ class MixnetFinalPayloadFileRepositoryTest {
 		when(payloadResolver.resolveBallotBoxPath(electionEventId, ballotId, ballotBoxId)).thenReturn(tempDir);
 		mixnetFinalPayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, expectedMixnetPayload);
 
-		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = Mockito.mockStatic(SecurityLevelConfig.class)) {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = Mockito.mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			// Read payload and check
 			final MixnetFinalPayload actualMixnetPayload = mixnetFinalPayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId);

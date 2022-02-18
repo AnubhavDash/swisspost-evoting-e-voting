@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -137,7 +137,7 @@ public class CreateLVCCShareService {
 			voterVoteCastReturnCodeGenerationSecretKey = voterReturnCodeGenerationKeyDerivationService
 					.deriveVoterReturnCodeGenerationPrivateKey(exponent, seed, q);
 			LOGGER.info("Voter Vote Cast Return Code Generation secret key successfully derived for verificationCardId {}", verificationCardId);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LOGGER.error("The derivation of the private key has failed for verificationCardId {}", verificationCardId);
 			throw new KeyDerivationException(verificationCardId);
 		}
@@ -146,7 +146,7 @@ public class CreateLVCCShareService {
 	}
 
 	private ComputedVerificationCard getComputedVerificationCard(final String electionEventId, final String verificationCardId) {
-		ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+		final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
 				verificationCardId);
 
 		final Optional<ComputedVerificationCard> optionalComputedVerificationCard =

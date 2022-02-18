@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
 
@@ -47,8 +47,8 @@ public class VotersParametersHolderAdapter {
 		final int numProcessors;
 		final String eeID;
 		final Ballot ballot;
-		List<String> choiceCodesEncryptionKeyAsListStrings;
-		VotersParametersHolder holder;
+		final List<String> choiceCodesEncryptionKeyAsListStrings;
+		final VotersParametersHolder holder;
 
 		numberVotingCards = input.getNumberVotingCards();
 		ballotID = input.getBallotID();
@@ -90,7 +90,7 @@ public class VotersParametersHolderAdapter {
 			throw new IllegalArgumentException("End date cannot be after Start date plus validity period.");
 		}
 
-		String keyForProtectingKeystorePassword = input.getKeyForProtectingKeystorePassword();
+		final String keyForProtectingKeystorePassword = input.getKeyForProtectingKeystorePassword();
 
 		holder = new VotersParametersHolder(numberVotingCards, ballotID, ballot, ballotBoxID, votingCardSetID, verificationCardSetID,
 				electoralAuthorityID, absoluteBasePath, numCredentialsPerFile, numProcessors, eeID, startValidityPeriod, endValidityPeriod,
@@ -130,7 +130,7 @@ public class VotersParametersHolderAdapter {
 		final String eeid = baseAbsolutePath.getFileName().toString();
 		try {
 			validateUUID(eeid);
-		} catch (IllegalArgumentException e) {
+		} catch (final IllegalArgumentException e) {
 			throw new IllegalArgumentException(prefixErrorMessage + "\" requires an election event id in UUID format.", e);
 		}
 
@@ -156,7 +156,7 @@ public class VotersParametersHolderAdapter {
 	}
 
 	private Ballot getBallotFromFile(final String ballotPath, final File ballotFile) {
-		Ballot ballot;
+		final Ballot ballot;
 		try {
 			ballot = mapper.fromJSONFileToJava(ballotFile, Ballot.class);
 		} catch (final IOException e) {

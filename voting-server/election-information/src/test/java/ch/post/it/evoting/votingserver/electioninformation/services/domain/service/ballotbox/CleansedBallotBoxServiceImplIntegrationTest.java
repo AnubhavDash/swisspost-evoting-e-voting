@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox;
 
@@ -111,7 +111,7 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 		// Make it accessible.
 		maxSizeField.setAccessible(true);
 		// Make it non-final.
-		Field modifiersField = Field.class.getDeclaredField("modifiers");
+		final Field modifiersField = Field.class.getDeclaredField("modifiers");
 		modifiersField.setAccessible(true);
 		modifiersField.setInt(maxSizeField, maxSizeField.getModifiers() & ~Modifier.FINAL);
 		// Alter its value.
@@ -136,11 +136,11 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 
 	private static void setUpEiTenantSystemKeysMock() throws InvalidNameException, GeneralCryptoLibException {
 
-		KeyPair signingKeyPair = asymmetricService.getKeyPairForSigning();
-		X509Certificate signingCertificate = testCertificateGenerator.createCACertificate(signingKeyPair, "Signing certificate");
+		final KeyPair signingKeyPair = asymmetricService.getKeyPairForSigning();
+		final X509Certificate signingCertificate = testCertificateGenerator.createCACertificate(signingKeyPair, "Signing certificate");
 
 		// Set up the certificate chain for signing.
-		X509Certificate[] certificateChain = { signingCertificate, testCertificateGenerator.getRootCertificate() };
+		final X509Certificate[] certificateChain = { signingCertificate, testCertificateGenerator.getRootCertificate() };
 		when(eiTenantSystemKeys.getSigningCertificateChain(anyString())).thenReturn(certificateChain);
 
 		// Set up the signing key.
@@ -148,27 +148,27 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 	}
 
 	private static void setUpBallotBoxInformationRepositoryMock() throws ResourceNotFoundException, IOException {
-		String jsonString;
-		try (InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream("ballot_box_information-empty.json");
-				Scanner scanner = new Scanner(is)) {
+		final String jsonString;
+		try (final InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream("ballot_box_information-empty.json");
+				final Scanner scanner = new Scanner(is)) {
 			assertNotNull(is);
 			jsonString = scanner.useDelimiter("\\A").next();
 			assertFalse(jsonString.isEmpty());
 		}
-		BallotBoxInformation bbi = mock(BallotBoxInformation.class);
+		final BallotBoxInformation bbi = mock(BallotBoxInformation.class);
 		when(bbi.getJson()).thenReturn(jsonString);
 		when(ballotBoxInformationRepository.findByTenantIdElectionEventIdBallotBoxId(anyString(), anyString(), anyString())).thenReturn(bbi);
 	}
 
 	private static void setUpElectoralAuthorityRepositoryMock() throws GeneralCryptoLibException, ResourceNotFoundException {
-		ElGamalKeyPair electoralAuthorityKeyPair = CryptoTestData.generateElGamalKeyPair(1);
+		final ElGamalKeyPair electoralAuthorityKeyPair = CryptoTestData.generateElGamalKeyPair(1);
 
-		String elGamalPublicKeyJson = electoralAuthorityKeyPair.getPublicKeys().toJson();
-		String base64PublicKey = Base64.getEncoder().encodeToString(elGamalPublicKeyJson.getBytes(StandardCharsets.UTF_8));
+		final String elGamalPublicKeyJson = electoralAuthorityKeyPair.getPublicKeys().toJson();
+		final String base64PublicKey = Base64.getEncoder().encodeToString(elGamalPublicKeyJson.getBytes(StandardCharsets.UTF_8));
 
-		JsonObject jsonObject = Json.createObjectBuilder().add("publicKey", base64PublicKey).build();
+		final JsonObject jsonObject = Json.createObjectBuilder().add("publicKey", base64PublicKey).build();
 
-		ElectionPublicKey entity = mock(ElectionPublicKey.class);
+		final ElectionPublicKey entity = mock(ElectionPublicKey.class);
 		when(entity.getJson()).thenReturn(jsonObject.toString());
 		when(ELECTION_PUBLIC_KEY_REPOSITORY.findByTenantIdElectionEventIdElectoralAuthorityId(anyString(), anyString(), anyString()))
 				.thenReturn(entity);
@@ -179,10 +179,10 @@ public class CleansedBallotBoxServiceImplIntegrationTest {
 	public void testPayloadWithValidVoteSet() throws ResourceNotFoundException, CleansedBallotBoxServiceException {
 		assertEquals(TESTING_VOTE_SET_MAX_SIZE, CleansedBallotBox.CHUNK_SIZE);
 
-		Stream<String> voteStream = Stream.generate(() -> "{\"gamma\": \"0x4\", \"phis\": [\"0x9\"]}").limit(TESTING_VOTE_SET_MAX_SIZE);
+		final Stream<String> voteStream = Stream.generate(() -> "{\"gamma\": \"0x4\", \"phis\": [\"0x9\"]}").limit(TESTING_VOTE_SET_MAX_SIZE);
 		when(cleansedBallotBoxRepository.getVoteSet(any(), anyInt(), anyInt())).thenReturn(voteStream);
 
-		byte[] bytes = new byte[] { 1, 2, 3 };
+		final byte[] bytes = new byte[] { 1, 2, 3 };
 		when(hashService.recursiveHash(any())).thenReturn(bytes);
 
 		final MixnetInitialPayload mixnetInitialPayload = cleansedBallotBoxService.getMixnetInitialPayload(ballotBoxId);

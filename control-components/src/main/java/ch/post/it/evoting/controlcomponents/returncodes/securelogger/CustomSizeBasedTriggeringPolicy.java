@@ -1,3 +1,6 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger;
 
 import org.apache.logging.log4j.core.Core;
@@ -15,12 +18,12 @@ public class CustomSizeBasedTriggeringPolicy extends SizeBasedTriggeringPolicy {
 
 	private final SizeBasedTriggeringPolicy delegate;
 
-	public CustomSizeBasedTriggeringPolicy(String maxFileSize) {
+	public CustomSizeBasedTriggeringPolicy(final String maxFileSize) {
 		this.delegate = SizeBasedTriggeringPolicy.createPolicy(maxFileSize);
 	}
 
 	@Override
-	public boolean isTriggeringEvent(LogEvent event) {
+	public boolean isTriggeringEvent(final LogEvent event) {
 		return !(event instanceof CheckpointSecureLogEvent) && delegate.isTriggeringEvent(event);
 	}
 
@@ -30,7 +33,7 @@ public class CustomSizeBasedTriggeringPolicy extends SizeBasedTriggeringPolicy {
 	}
 
 	@Override
-	public void initialize(RollingFileManager aManager) {
+	public void initialize(final RollingFileManager aManager) {
 		delegate.initialize(aManager);
 	}
 

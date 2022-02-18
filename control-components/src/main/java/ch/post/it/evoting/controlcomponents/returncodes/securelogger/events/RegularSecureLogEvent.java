@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -17,7 +17,7 @@ import org.apache.logging.log4j.util.Strings;
 public class RegularSecureLogEvent extends AbstractSecureLogEvent {
 	private static final Base64.Encoder encoder = Base64.getEncoder();
 
-	private RegularSecureLogEvent(LogEvent delegate, SortedMap<SecureLogProperty, String> properties) {
+	private RegularSecureLogEvent(final LogEvent delegate, final SortedMap<SecureLogProperty, String> properties) {
 		super(delegate, properties);
 	}
 
@@ -30,17 +30,17 @@ public class RegularSecureLogEvent extends AbstractSecureLogEvent {
 		private String hmac;
 		private String lineCounter;
 
-		Builder withDelegate(LogEvent delegate) {
+		Builder withDelegate(final LogEvent delegate) {
 			this.delegate = delegate;
 			return this;
 		}
 
-		Builder withHMAC(byte[] hmac) {
+		Builder withHMAC(final byte[] hmac) {
 			this.hmac = encoder.encodeToString(hmac);
 			return this;
 		}
 
-		Builder withLineCounter(int lineCounter) {
+		Builder withLineCounter(final int lineCounter) {
 			this.lineCounter = Integer.toString(lineCounter);
 			return this;
 		}
@@ -52,8 +52,8 @@ public class RegularSecureLogEvent extends AbstractSecureLogEvent {
 			}
 
 			final Map<SecureLogProperty, String> properties = Stream.of(new AbstractMap.SimpleEntry<>(SecureLogProperty.HMAC, hmac),
-					new AbstractMap.SimpleEntry<>(SecureLogProperty.TIMESTAMP, Long.toString(delegate.getInstant().getEpochMillisecond())),
-					new AbstractMap.SimpleEntry<>(SecureLogProperty.COUNTER, lineCounter))
+							new AbstractMap.SimpleEntry<>(SecureLogProperty.TIMESTAMP, Long.toString(delegate.getInstant().getEpochMillisecond())),
+							new AbstractMap.SimpleEntry<>(SecureLogProperty.COUNTER, lineCounter))
 					.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
 			return new RegularSecureLogEvent(delegate, new TreeMap<>(properties));

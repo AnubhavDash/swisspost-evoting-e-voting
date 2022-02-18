@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -67,7 +67,7 @@ class BallotServiceTest {
 
 	@BeforeAll
 	public static void init() throws IOException {
-		ClassLoader classLoader = BallotServiceTest.class.getClassLoader();
+		final ClassLoader classLoader = BallotServiceTest.class.getClassLoader();
 		JSON_BALLOT_WITH_REPRESENTATIONS = IOUtils
 				.toString(classLoader.getResource("ballot_result_with_representations.json").openStream(), StandardCharsets.UTF_8);
 		JSON_BALLOT_WITH_INVALID_REPRESENTATIONS = IOUtils
@@ -84,8 +84,8 @@ class BallotServiceTest {
 	@Test
 	void sign() throws IOException {
 
-		String electionEventId = "db033b3f729c45719db8aba15d24043c";
-		String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
+		final String electionEventId = "db033b3f729c45719db8aba15d24043c";
+		final String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
 
 		when(pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_CUSTOMER,
 				Constants.CONFIG_DIR_NAME_OUTPUT, Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV)).thenReturn(representationsFile);
@@ -123,7 +123,7 @@ class BallotServiceTest {
 
 	@Test
 	void signFails() {
-		String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
+		final String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
 
 		when(ballotRepositoryMock.list(anyMap())).thenThrow(DatabaseException.class);
 
@@ -132,7 +132,7 @@ class BallotServiceTest {
 
 	@Test
 	void signEmptyJsonBallot() {
-		String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
+		final String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
 
 		when(ballotRepositoryMock.list(anyMap())).thenReturn("{}");
 
@@ -141,7 +141,7 @@ class BallotServiceTest {
 
 	@Test
 	void signEmptyStringBallot() {
-		String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
+		final String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
 
 		when(ballotRepositoryMock.list(anyMap())).thenReturn("");
 
@@ -150,7 +150,7 @@ class BallotServiceTest {
 
 	@Test
 	void signNullBallot() {
-		String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
+		final String ballotId = "8365b61d3f194c11bbd03e421462b6ad";
 
 		when(ballotRepositoryMock.list(anyMap())).thenReturn(null);
 

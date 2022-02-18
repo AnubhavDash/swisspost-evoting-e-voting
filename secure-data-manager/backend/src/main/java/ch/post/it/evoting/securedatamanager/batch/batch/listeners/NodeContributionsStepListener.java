@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.listeners;
 
@@ -28,15 +28,15 @@ public class NodeContributionsStepListener implements StepExecutionListener {
 	}
 
 	@Override
-	public void beforeStep(StepExecution stepExecution) {
+	public void beforeStep(final StepExecution stepExecution) {
 		// nothing to do.
 	}
 
 	@Override
-	public ExitStatus afterStep(StepExecution stepExecution) {
+	public ExitStatus afterStep(final StepExecution stepExecution) {
 		try {
 			queue.put(VcIdCombinedReturnCodesGenerationValues.poisonPill());
-		} catch (InterruptedException e) {
+		} catch (final InterruptedException e) {
 			LOGGER.error("Unexpected state", e);
 			Thread.currentThread().interrupt();
 		}

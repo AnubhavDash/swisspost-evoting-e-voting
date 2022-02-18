@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -24,14 +24,14 @@ public class CodesMappingTableWriter extends MultiFileDataWriter<GeneratedVoting
 	}
 
 	@Override
-	protected String getLine(GeneratedVotingCardOutput item) {
+	protected String getLine(final GeneratedVotingCardOutput item) {
 		final VerificationCardCodesDataPack verificationCardCodesDataPack = item.getVerificationCardCodesDataPack();
-		String mappingAsJSONB64;
+		final String mappingAsJSONB64;
 		try {
 			// The TreeMap reorders the entries by their key to ensure that the original order of insertion is completely lost.
 			mappingAsJSONB64 = Base64.getEncoder().encodeToString(
 					mapper.fromJavaToJSON(new TreeMap<>(verificationCardCodesDataPack.getCodesMappingTable())).getBytes(StandardCharsets.UTF_8));
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new CreateVotingCardSetException("Exception while trying to encode codes mapping table to Json", e);
 		}
 		final String verificationCardId = item.getVerificationCardId();

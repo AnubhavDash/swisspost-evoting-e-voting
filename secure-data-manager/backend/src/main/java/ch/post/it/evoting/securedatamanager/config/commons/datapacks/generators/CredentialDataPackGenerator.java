@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.datapacks.generators;
 
@@ -60,7 +60,7 @@ public class CredentialDataPackGenerator {
 			final CertificateParameters certificateParameters, final KeyPair keyPair) throws GeneralCryptoLibException {
 
 		final PublicKey publicKey = keyPair.getPublic();
-		PrivateKey parentPrivateKey;
+		final PrivateKey parentPrivateKey;
 
 		if (electionInputDataPack.getParentKeyPair() == null) {
 			parentPrivateKey = keyPair.getPrivate();

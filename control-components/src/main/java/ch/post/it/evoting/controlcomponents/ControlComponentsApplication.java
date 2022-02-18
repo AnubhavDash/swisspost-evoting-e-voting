@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents;
 
@@ -16,7 +16,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @SpringBootApplication(scanBasePackages = { "ch.post.it.evoting" })
 public class ControlComponentsApplication {
 
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		Security.addProvider(new BouncyCastleProvider());
 		SpringApplication.run(ControlComponentsApplication.class);
 	}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -219,7 +219,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	/**
 	 * Verifies the signature of a given CSV file, and removes the signature from it.
 	 */
-	private boolean verify(PublicKey publicKey, Path csvSignedFile) throws IOException, GeneralCryptoLibException {
+	private boolean verify(final PublicKey publicKey, final Path csvSignedFile) throws IOException, GeneralCryptoLibException {
 
 		// Validate file path
 		if (csvSignedFile == null) {
@@ -229,25 +229,25 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 		}
 
 		// Get signature from file
-		File csvFile = csvSignedFile.toFile();
-		String signatureB64;
-		try (ReversedLinesFileReader reversedLinesFileReader = new ReversedLinesFileReader(csvFile, 4096, StandardCharsets.UTF_8)) {
+		final File csvFile = csvSignedFile.toFile();
+		final String signatureB64;
+		try (final ReversedLinesFileReader reversedLinesFileReader = new ReversedLinesFileReader(csvFile, 4096, StandardCharsets.UTF_8)) {
 			signatureB64 = reversedLinesFileReader.readLine();
 		}
 
 		// Remove signature from file
-		try (RandomAccessFile randomAccessFile = new RandomAccessFile(csvFile, "rw")) {
+		try (final RandomAccessFile randomAccessFile = new RandomAccessFile(csvFile, "rw")) {
 
-			long length = randomAccessFile.length();
-			int sizeLastLine = signatureB64.getBytes(StandardCharsets.UTF_8).length + 1;
+			final long length = randomAccessFile.length();
+			final int sizeLastLine = signatureB64.getBytes(StandardCharsets.UTF_8).length + 1;
 			randomAccessFile.setLength(length - sizeLastLine);
 		}
 
 		// Validate signature
-		try (FileInputStream csvFileIn = new FileInputStream(csvFile)) {
+		try (final FileInputStream csvFileIn = new FileInputStream(csvFile)) {
 
-			byte[] signatureBytes = Base64.getDecoder().decode(signatureB64);
-			AsymmetricService asymmetricService = new AsymmetricService();
+			final byte[] signatureBytes = Base64.getDecoder().decode(signatureB64);
+			final AsymmetricService asymmetricService = new AsymmetricService();
 			return asymmetricService.verifySignature(signatureBytes, publicKey, csvFileIn);
 		}
 	}

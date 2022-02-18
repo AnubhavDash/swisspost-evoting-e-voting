@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -253,8 +253,8 @@ class VotingCardGeneratorTest {
 		}
 
 		@Bean
-		ElGamalKeyPair secureDataManagerKeyPair(ElGamalServiceAPI elGamalService) throws GeneralCryptoLibException {
-			ElGamalEncryptionParameters parameters = new ElGamalEncryptionParameters(new BigInteger(VotingCardGeneratorTest.P),
+		ElGamalKeyPair secureDataManagerKeyPair(final ElGamalServiceAPI elGamalService) throws GeneralCryptoLibException {
+			final ElGamalEncryptionParameters parameters = new ElGamalEncryptionParameters(new BigInteger(VotingCardGeneratorTest.P),
 					new BigInteger(VotingCardGeneratorTest.Q), new BigInteger(VotingCardGeneratorTest.G));
 			return elGamalService.generateKeyPair(parameters, 1);
 		}
@@ -285,7 +285,7 @@ class VotingCardGeneratorTest {
 			final CryptoAPIPBKDFDeriver cryptoAPIPBKDFDeriverMock = mock(CryptoAPIPBKDFDeriver.class);
 			when(cryptoAPIPBKDFDeriverMock.deriveKey(any(), any())).thenReturn("1"::getBytes);
 
-			PrimitivesServiceAPI primitivesServiceAPIMock = mock(PrimitivesServiceAPI.class);
+			final PrimitivesServiceAPI primitivesServiceAPIMock = mock(PrimitivesServiceAPI.class);
 			when(primitivesServiceAPIMock.getPBKDFDeriver()).thenReturn(cryptoAPIPBKDFDeriverMock);
 
 			return primitivesServiceAPIMock;
@@ -327,7 +327,7 @@ class VotingCardGeneratorTest {
 
 		@Bean
 		LoggingFactory loggingFactory() {
-			PipeSeparatedFormatter pipeSeparatedFormatterMock = mock(PipeSeparatedFormatter.class);
+			final PipeSeparatedFormatter pipeSeparatedFormatterMock = mock(PipeSeparatedFormatter.class);
 
 			when(pipeSeparatedFormatterMock.buildMessage(any())).thenReturn("splunkFormatterMock buildMessage call");
 

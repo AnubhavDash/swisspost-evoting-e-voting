@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -11,7 +11,7 @@ import org.apache.logging.log4j.util.Strings;
 
 public class CheckpointSecureLogEvent extends AbstractCheckpointSecureLogEvent {
 
-	private CheckpointSecureLogEvent(LogEvent delegate, SortedMap<SecureLogProperty, String> properties) {
+	private CheckpointSecureLogEvent(final LogEvent delegate, final SortedMap<SecureLogProperty, String> properties) {
 		super(delegate, properties);
 	}
 
@@ -24,12 +24,12 @@ public class CheckpointSecureLogEvent extends AbstractCheckpointSecureLogEvent {
 		private String previousHmac;
 		private String previousHmacKey;
 
-		Builder withPreviousHmac(byte[] previousHmac) {
+		Builder withPreviousHmac(final byte[] previousHmac) {
 			this.previousHmac = ENCODER.encodeToString(previousHmac);
 			return this;
 		}
 
-		Builder withPreviousHmacKey(byte[] previousHmacKey) {
+		Builder withPreviousHmacKey(final byte[] previousHmacKey) {
 			this.previousHmacKey = ENCODER.encodeToString(previousHmacKey);
 			return this;
 		}
@@ -41,7 +41,7 @@ public class CheckpointSecureLogEvent extends AbstractCheckpointSecureLogEvent {
 				throw new IllegalStateException("missing properties");
 			}
 
-			TreeMap<SecureLogProperty, String> props = new TreeMap<>();
+			final TreeMap<SecureLogProperty, String> props = new TreeMap<>();
 			props.put(SecureLogProperty.PREVIOUS_KEY, previousHmacKey);
 			props.put(SecureLogProperty.ENCRYPTED_KEY, encryptedHmacKey);
 			props.put(SecureLogProperty.PREVIOUS_HMAC, previousHmac);

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -107,7 +107,7 @@ class VotingCardSetPreparationServiceTest {
 	@DisplayName("with invalid parameters")
 	void prepareInvalidParametersTest() {
 		assertAll(() -> assertThrows(IllegalArgumentException.class,
-				() -> votingCardSetPreparationService.prepare("a12", votingCardSetId, privateKeyPEM)),
+						() -> votingCardSetPreparationService.prepare("a12", votingCardSetId, privateKeyPEM)),
 				() -> assertThrows(IllegalArgumentException.class,
 						() -> votingCardSetPreparationService.prepare(electionEventId, "b34", privateKeyPEM)));
 	}

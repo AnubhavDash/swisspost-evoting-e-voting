@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent;
 
@@ -31,8 +31,8 @@ class CreateElectionEventHolderInitializerTest {
 	void setKeysConfigurationFromStream() throws Exception {
 
 		// given
-		CreateElectionEventParametersHolder holder = mock(CreateElectionEventParametersHolder.class);
-		InputStream configInputStream = mock(InputStream.class);
+		final CreateElectionEventParametersHolder holder = mock(CreateElectionEventParametersHolder.class);
+		final InputStream configInputStream = mock(InputStream.class);
 
 		// when
 		sut.init(holder, configInputStream);

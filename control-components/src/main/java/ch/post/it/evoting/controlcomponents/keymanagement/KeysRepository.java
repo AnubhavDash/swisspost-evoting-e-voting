@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement;
 
@@ -99,6 +99,7 @@ public class KeysRepository {
 
 	/**
 	 * Loads the election signing keys from the db.
+	 *
 	 * @param electionEventId the election id for which to retrieve the election signing keys.
 	 * @return the election signing keys
 	 * @throws KeyManagementException if the keys can't be decrypted.
@@ -121,7 +122,7 @@ public class KeysRepository {
 		} finally {
 			try {
 				password.destroy();
-			} catch (DestroyFailedException e) {
+			} catch (final DestroyFailedException e) {
 				LOGGER.warn(String.format("Failed to destroy the password for node id %s and election event id %s.", nodeId, electionEventId), e);
 			}
 		}
@@ -174,7 +175,8 @@ public class KeysRepository {
 		final byte[] ccrjReturnCodesGenerationPublicKeySignature = ccrjReturnCodesKeys.getCcrjReturnCodesGenerationPublicKeySignature();
 
 		final byte[] ccrjChoiceReturnCodesEncryptionSecretKey = codec
-				.encryptAndEncodeElGamalPrivateKey(ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionSecretKey(), encryptionKeys.get().getPublic());
+				.encryptAndEncodeElGamalPrivateKey(ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionSecretKey(),
+						encryptionKeys.get().getPublic());
 		final byte[] ccrjChoiceReturnCodesEncryptionPublicKey = codec
 				.encodeElGamalPublicKey(ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionPublicKey());
 		final byte[] ccrjChoiceReturnCodesEncryptionPublicKeySignature = ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionPublicKeySignature();
@@ -203,7 +205,7 @@ public class KeysRepository {
 		} finally {
 			try {
 				passwordProtection.destroy();
-			} catch (DestroyFailedException e) {
+			} catch (final DestroyFailedException e) {
 				LOGGER.warn(String.format("Failed to destroy the password for node id %s and election event id %s.", nodeId, electionEventId), e);
 			}
 		}
@@ -215,7 +217,8 @@ public class KeysRepository {
 					String.format("CCM_j election keys already exist for node id %s and election event id %s.", nodeId, electionEventId));
 		}
 
-		final byte[] ccmjElectionSecretKey = codec.encryptAndEncodeElGamalPrivateKey(ccmjElectionKeys.getCcmjElectionSecretKey(), encryptionKeys.get().getPublic());
+		final byte[] ccmjElectionSecretKey = codec.encryptAndEncodeElGamalPrivateKey(ccmjElectionKeys.getCcmjElectionSecretKey(),
+				encryptionKeys.get().getPublic());
 		final byte[] ccmjElectionPublicKey = codec.encodeElGamalPublicKey(ccmjElectionKeys.getCcmjElectionPublicKey());
 
 		ccmjElectionKeysEntityRepository.save(new CcmjElectionKeysEntity(nodeId, electionEventId, ccmjElectionSecretKey, ccmjElectionPublicKey,

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -18,7 +18,7 @@ public enum SecureLogProperty {
 	@JsonValue
 	public final String label;
 
-	SecureLogProperty(String label) {
+	SecureLogProperty(final String label) {
 		this.label = label;
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -64,10 +64,10 @@ public class WriteVerificationDataTasklet implements Tasklet {
 			verificationCardSetData.setElectionEventId(electionEventId);
 
 			final ElGamalPublicKey choiceCodesPublicKey = verificationCardSetCredentialDataPack.getChoiceCodesEncryptionPublicKey();
-			String choiceCodesPublicKeyB64;
+			final String choiceCodesPublicKeyB64;
 			try {
 				choiceCodesPublicKeyB64 = Base64.getEncoder().encodeToString(choiceCodesPublicKey.toJson().getBytes(StandardCharsets.UTF_8));
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new CreateVotingCardSetException(
 						"An error occurred while attempting to serialize the choices code publickey: " + e.getMessage(), e);
 			}
@@ -92,14 +92,14 @@ public class WriteVerificationDataTasklet implements Tasklet {
 
 			final ElGamalPublicKey[] nonCombinedChoiceCodesEncryptionPublicKeys = verificationCardSetCredentialDataPack
 					.getNonCombinedChoiceCodesEncryptionPublicKeys();
-			StringJoiner nonCombinedChoiceCodesPublicKeysB64Builder = new StringJoiner(";");
-			for (ElGamalPublicKey nonCombinedElGamalPublicKey : nonCombinedChoiceCodesEncryptionPublicKeys) {
+			final StringJoiner nonCombinedChoiceCodesPublicKeysB64Builder = new StringJoiner(";");
+			for (final ElGamalPublicKey nonCombinedElGamalPublicKey : nonCombinedChoiceCodesEncryptionPublicKeys) {
 
 				try {
-					String nonCombinedChoiceCodesPublicKeyB64 = Base64.getEncoder()
+					final String nonCombinedChoiceCodesPublicKeyB64 = Base64.getEncoder()
 							.encodeToString(nonCombinedElGamalPublicKey.toJson().getBytes(StandardCharsets.UTF_8));
 					nonCombinedChoiceCodesPublicKeysB64Builder.add(nonCombinedChoiceCodesPublicKeyB64);
-				} catch (GeneralCryptoLibException e) {
+				} catch (final GeneralCryptoLibException e) {
 					throw new CreateVotingCardSetException(
 							"An error occurred while attempting to serialize one of the non combined choices code publickeys: " + e.getMessage(), e);
 				}
@@ -110,7 +110,7 @@ public class WriteVerificationDataTasklet implements Tasklet {
 			final File voteVerificationContextDataFile = voteVerContextDataJSON.toFile();
 			configObjectMapper.fromJavaToJSONFile(voteVerificationContextData, voteVerificationContextDataFile);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			LOGGER.error("Write verification data task failed.", e);
 			throw e;
 		}

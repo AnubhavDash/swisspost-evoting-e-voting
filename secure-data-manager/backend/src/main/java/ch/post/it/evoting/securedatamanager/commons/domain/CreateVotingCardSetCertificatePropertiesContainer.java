@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain;
 
@@ -29,7 +29,7 @@ public class CreateVotingCardSetCertificatePropertiesContainer {
 		return verificationCardSetCertificateProperties;
 	}
 
-	public void setVerificationCardSetCertificateProperties(Properties verificationCardSetCertificateProperties) {
+	public void setVerificationCardSetCertificateProperties(final Properties verificationCardSetCertificateProperties) {
 		this.verificationCardSetCertificateProperties = verificationCardSetCertificateProperties;
 	}
 
@@ -37,7 +37,7 @@ public class CreateVotingCardSetCertificatePropertiesContainer {
 		return credentialSignCertificateProperties;
 	}
 
-	public void setCredentialSignCertificateProperties(Properties credentialSignCertificateProperties) {
+	public void setCredentialSignCertificateProperties(final Properties credentialSignCertificateProperties) {
 		this.credentialSignCertificateProperties = credentialSignCertificateProperties;
 	}
 
@@ -45,7 +45,7 @@ public class CreateVotingCardSetCertificatePropertiesContainer {
 		return credentialAuthCertificateProperties;
 	}
 
-	public void setCredentialAuthCertificateProperties(Properties credentialAuthCertificateProperties) {
+	public void setCredentialAuthCertificateProperties(final Properties credentialAuthCertificateProperties) {
 		this.credentialAuthCertificateProperties = credentialAuthCertificateProperties;
 	}
 }

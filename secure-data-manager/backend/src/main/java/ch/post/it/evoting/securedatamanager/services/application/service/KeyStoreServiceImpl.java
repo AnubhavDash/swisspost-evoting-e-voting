@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -38,7 +38,7 @@ public class KeyStoreServiceImpl implements KeyStoreService {
 	public void readPrivateKey() {
 		LOGGER.info("Trying to get Private key from proper keystore to sign requests...");
 
-		try (Reader reader = new FileReader(Paths.get(passwordFile).toFile())) {
+		try (final Reader reader = new FileReader(Paths.get(passwordFile).toFile())) {
 			final Properties prop = new Properties();
 			prop.load(reader);
 			final String password = prop.getProperty(PRIVATE_KEYSTORE_PW);
@@ -47,7 +47,7 @@ public class KeyStoreServiceImpl implements KeyStoreService {
 				LOGGER.error("Unable to create request signing key with the password stored at: {}", passwordFile);
 				throw new KeyStoreServiceException("Unable to create request signing key with the password stored at: " + passwordFile);
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Failed to read keystore password from file: {}", passwordFile);
 			throw new KeyStoreServiceException("Failed to read keystore password from file: " + passwordFile, e);
 		}

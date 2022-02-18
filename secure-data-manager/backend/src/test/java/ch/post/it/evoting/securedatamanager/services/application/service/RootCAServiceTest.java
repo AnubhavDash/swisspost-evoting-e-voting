@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -39,7 +39,7 @@ class RootCAServiceTest {
 	@BeforeEach
 	void setUp() throws IOException {
 		file = createTempFile("platformRootCA", ".pem");
-		PathResolver resolver = args -> file;
+		final PathResolver resolver = args -> file;
 		service = new FileRootCAService(resolver, file.getFileName().toString());
 	}
 
@@ -50,22 +50,22 @@ class RootCAServiceTest {
 
 	@Test
 	void testSaveLoad() throws GeneralCryptoLibException, CertificateManagementException {
-		AsymmetricServiceAPI asymmetricService = new AsymmetricService();
-		KeyPair pair = asymmetricService.getKeyPairForSigning();
-		CertificatesServiceAPI certificateService = new CertificatesService();
-		RootCertificateData data = new RootCertificateData();
-		X509DistinguishedName name = new X509DistinguishedName.Builder("TEST", "ES").build();
+		final AsymmetricServiceAPI asymmetricService = new AsymmetricService();
+		final KeyPair pair = asymmetricService.getKeyPairForSigning();
+		final CertificatesServiceAPI certificateService = new CertificatesService();
+		final RootCertificateData data = new RootCertificateData();
+		final X509DistinguishedName name = new X509DistinguishedName.Builder("TEST", "ES").build();
 		data.setSubjectPublicKey(pair.getPublic());
 		data.setSubjectDn(name);
-		Date from = new Date();
-		Date to = new Date(from.getTime() + 1000);
-		ValidityDates dates = new ValidityDates(from, to);
+		final Date from = new Date();
+		final Date to = new Date(from.getTime() + 1000);
+		final ValidityDates dates = new ValidityDates(from, to);
 		data.setValidityDates(dates);
-		CryptoAPIX509Certificate certificate = certificateService.createRootAuthorityX509Certificate(data, pair.getPrivate());
+		final CryptoAPIX509Certificate certificate = certificateService.createRootAuthorityX509Certificate(data, pair.getPrivate());
 
-		X509Certificate expected = certificate.getCertificate();
+		final X509Certificate expected = certificate.getCertificate();
 		service.save(expected);
-		X509Certificate actual = service.load();
+		final X509Certificate actual = service.load();
 		assertEquals(expected, actual);
 	}
 }

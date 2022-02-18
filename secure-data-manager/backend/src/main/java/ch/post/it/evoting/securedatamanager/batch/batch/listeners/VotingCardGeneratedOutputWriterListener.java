@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.listeners;
 
@@ -41,7 +41,7 @@ public class VotingCardGeneratedOutputWriterListener implements ItemWriteListene
 	public void beforeWrite(final List<? extends GeneratedVotingCardOutput> items) {
 		items.forEach(item -> {
 			if (item.isError()) {
-				int errorCount = jobExecutionContext.getErrorCount();
+				final int errorCount = jobExecutionContext.getErrorCount();
 				jobExecutionContext.setErrorCount(errorCount + 1);
 
 				LOGGER.warn("Generated output " + item.getVotingCardId() + " is in error due to an 'expected' exception. "
@@ -61,7 +61,7 @@ public class VotingCardGeneratedOutputWriterListener implements ItemWriteListene
 	public void afterWrite(final List<? extends GeneratedVotingCardOutput> items) {
 		items.forEach(item -> {
 			if (!item.isError()) {
-				int generatedCount = jobExecutionContext.getGeneratedCardCount();
+				final int generatedCount = jobExecutionContext.getGeneratedCardCount();
 				jobExecutionContext.setGeneratedCardCount(generatedCount + 1);
 
 				progressManager.updateProgress(jobId, 1);

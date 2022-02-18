@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain;
 
@@ -101,7 +101,7 @@ public class CreateBallotBoxesInput {
 		return test;
 	}
 
-	public void setTest(String test) {
+	public void setTest(final String test) {
 		this.test = test;
 	}
 
@@ -109,7 +109,7 @@ public class CreateBallotBoxesInput {
 		return gracePeriod;
 	}
 
-	public void setGracePeriod(String gracePeriod) {
+	public void setGracePeriod(final String gracePeriod) {
 		this.gracePeriod = gracePeriod;
 	}
 
@@ -117,7 +117,7 @@ public class CreateBallotBoxesInput {
 		return alias;
 	}
 
-	public void setAlias(String alias) {
+	public void setAlias(final String alias) {
 		this.alias = alias;
 	}
 
@@ -125,7 +125,7 @@ public class CreateBallotBoxesInput {
 		return writeInAlphabet;
 	}
 
-	public void setWriteInAlphabet(String writeInAlphabet) {
+	public void setWriteInAlphabet(final String writeInAlphabet) {
 		this.writeInAlphabet = writeInAlphabet;
 	}
 
@@ -133,7 +133,7 @@ public class CreateBallotBoxesInput {
 		return ballotBoxCertificateProperties;
 	}
 
-	public void setBallotBoxCertificateProperties(Properties ballotBoxCertificateProperties) {
+	public void setBallotBoxCertificateProperties(final Properties ballotBoxCertificateProperties) {
 		this.ballotBoxCertificateProperties = ballotBoxCertificateProperties;
 	}
 }

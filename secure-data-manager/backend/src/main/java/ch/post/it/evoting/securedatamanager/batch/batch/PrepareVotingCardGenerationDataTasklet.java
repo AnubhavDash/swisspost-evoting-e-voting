@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -58,30 +58,30 @@ public class PrepareVotingCardGenerationDataTasklet implements Tasklet {
 			final String jobInstanceId = jobExecutionContext.getJobInstanceId();
 			final VotersParametersHolder parametersHolder = stepExecutionObjectContext.get(jobInstanceId, VotersParametersHolder.class);
 			final String verificationCardSetId = jobExecutionContext.getVerificationCardSetId();
-			VotersParametersHolder updatedParametersHolder;
-			try (InputStream is = getKeysConfiguration()) {
+			final VotersParametersHolder updatedParametersHolder;
+			try (final InputStream is = getKeysConfiguration()) {
 				updatedParametersHolder = votersHolderInitializer.init(parametersHolder, is);
 			}
 			stepExecutionObjectContext.put(jobInstanceId, updatedParametersHolder, VotersParametersHolder.class);
 
-			String choiceCodesEncryptionKey = jobExecutionContext.getChoiceCodesEncryptionKey();
+			final String choiceCodesEncryptionKey = jobExecutionContext.getChoiceCodesEncryptionKey();
 
 			final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = getVerificationCardSetCredentialDataPack(
 					updatedParametersHolder, verificationCardSetId, choiceCodesEncryptionKey);
 			stepExecutionObjectContext.put(jobInstanceId, verificationCardSetCredentialDataPack, VerificationCardSetCredentialDataPack.class);
 
-			byte[] saltCredentialId = primitivesService.getHash((CREDENTIAL_ID + electionEventId).getBytes(StandardCharsets.UTF_8));
+			final byte[] saltCredentialId = primitivesService.getHash((CREDENTIAL_ID + electionEventId).getBytes(StandardCharsets.UTF_8));
 			jobExecutionContext.setSaltCredentialId(Base64.getEncoder().encodeToString(saltCredentialId));
-			byte[] saltKeystoreSymmetricEncryptionKey = primitivesService.getHash((KEYSTORE_PIN + electionEventId).getBytes(StandardCharsets.UTF_8));
+			final byte[] saltKeystoreSymmetricEncryptionKey = primitivesService.getHash((KEYSTORE_PIN + electionEventId).getBytes(StandardCharsets.UTF_8));
 			jobExecutionContext.setSaltKeystoreSymmetricEncryptionKey(Base64.getEncoder().encodeToString(saltKeystoreSymmetricEncryptionKey));
 
-		} catch (CreateVotingCardSetException e) {
+		} catch (final CreateVotingCardSetException e) {
 			LOGGER.error("Failed to generate card set data pack.", e);
 			throw e;
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LOGGER.error("Failed salt (credential|pin) hash values.", e);
 			throw e;
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			LOGGER.error("Prepare voting card generation task failed.", e);
 			throw e;
 		}
@@ -94,7 +94,7 @@ public class PrepareVotingCardGenerationDataTasklet implements Tasklet {
 	}
 
 	private VerificationCardSetCredentialDataPack getVerificationCardSetCredentialDataPack(final VotersParametersHolder holder,
-			final String verificationCardSetID, String choiceCodesEncryptionKey) {
+			final String verificationCardSetID, final String choiceCodesEncryptionKey) {
 
 		final VerificationCardSetCredentialInputDataPack verificationCardSetCredentialInputDataPack = holder
 				.getVerificationCardSetCredentialInputDataPack();

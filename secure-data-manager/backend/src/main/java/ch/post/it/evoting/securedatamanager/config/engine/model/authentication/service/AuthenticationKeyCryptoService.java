@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -44,13 +44,13 @@ public class AuthenticationKeyCryptoService {
 
 		try {
 
-			CryptoAPIPBKDFDeriver pbkdfDeriver = primitivesService.getPBKDFDeriver();
-			String composedSalt = salt.concat(electionEventId);
+			final CryptoAPIPBKDFDeriver pbkdfDeriver = primitivesService.getPBKDFDeriver();
+			final String composedSalt = salt.concat(electionEventId);
 			final byte[] hashedSalt = primitivesService.getHash(composedSalt.getBytes(StandardCharsets.UTF_8));
 			final CryptoAPIDerivedKey cryptoAPIDerivedKey = pbkdfDeriver.deriveKey(value.toCharArray(), hashedSalt);
 			final byte[] keyIdBytes = cryptoAPIDerivedKey.getEncoded();
 			return AuthenticationDerivedElement.of(cryptoAPIDerivedKey, new String(Hex.encodeHex(keyIdBytes)));
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new GenerateAuthenticationValuesException(e);
 		}
 	}
@@ -67,9 +67,9 @@ public class AuthenticationKeyCryptoService {
 		try {
 
 			final SecretKey secretKeyForEncryption = symmetricService.getSecretKeyForEncryptionFromDerivedKey(derivedPassword.getDerivedKey());
-			byte[] encryptedValue = symmetricService.encrypt(secretKeyForEncryption, svk.getValue().getBytes(StandardCharsets.UTF_8));
+			final byte[] encryptedValue = symmetricService.encrypt(secretKeyForEncryption, svk.getValue().getBytes(StandardCharsets.UTF_8));
 			return Base64.getEncoder().encodeToString(encryptedValue);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new GenerateAuthenticationValuesException(e);
 		}
 	}
@@ -86,9 +86,9 @@ public class AuthenticationKeyCryptoService {
 		try {
 
 			final SecretKey secretKeyForEncryption = symmetricService.getSecretKeyForEncryptionFromDerivedKey(derivedPassword.getDerivedKey());
-			byte[] decryptedValue = symmetricService.decrypt(secretKeyForEncryption, Base64.getDecoder().decode(encryptedSVK));
+			final byte[] decryptedValue = symmetricService.decrypt(secretKeyForEncryption, Base64.getDecoder().decode(encryptedSVK));
 			return new String(decryptedValue, StandardCharsets.UTF_8);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new GenerateAuthenticationValuesException(e);
 		}
 	}

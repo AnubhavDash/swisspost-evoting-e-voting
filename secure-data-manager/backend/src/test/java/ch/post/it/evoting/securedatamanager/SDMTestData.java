@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager;
 
@@ -34,26 +34,26 @@ public class SDMTestData {
 	 *
 	 * @param encryptionParameters the Zp subgroup
 	 */
-	public static String generateBallotBoxJson(String ballotBoxId, String ballotId, String electoralAuthorityId, ZpSubgroup encryptionParameters) {
-		JsonObjectBuilder ballotBoxBuilder = Json.createObjectBuilder();
+	public static String generateBallotBoxJson(final String ballotBoxId, final String ballotId, final String electoralAuthorityId, final ZpSubgroup encryptionParameters) {
+		final JsonObjectBuilder ballotBoxBuilder = Json.createObjectBuilder();
 
 		ballotBoxBuilder.add(JsonConstants.ID, ballotBoxId);
 		ballotBoxBuilder.add(JsonConstants.STATUS, Status.BB_DOWNLOADED.name());
 		ballotBoxBuilder.add(JsonConstants.ELECTORAL_AUTHORITY_ID, electoralAuthorityId);
 
 		// Ballot section.
-		JsonObjectBuilder ballotBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder ballotBuilder = Json.createObjectBuilder();
 		ballotBuilder.add(JsonConstants.ID, ballotId);
 		ballotBoxBuilder.add(JsonConstants.BALLOT, ballotBuilder.build());
 
 		// Encryption parameters section.
-		JsonObjectBuilder encryptionParametersBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder encryptionParametersBuilder = Json.createObjectBuilder();
 		encryptionParametersBuilder.add(JsonConstants.P, encryptionParameters.getP().toString());
 		encryptionParametersBuilder.add(JsonConstants.Q, encryptionParameters.getQ().toString());
 		encryptionParametersBuilder.add(JsonConstants.G, encryptionParameters.getG().toString());
 		ballotBoxBuilder.add(JsonConstants.ENCRYPTION_PARAMETERS, encryptionParametersBuilder.build());
 
-		JsonObject ballotBox = ballotBoxBuilder.build();
+		final JsonObject ballotBox = ballotBoxBuilder.build();
 
 		return ballotBox.toString();
 	}
@@ -62,13 +62,13 @@ public class SDMTestData {
 	 * Generate the election event JSON.
 	 */
 	public static String generateElectionEventJson() {
-		JsonObjectBuilder electionEventBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder electionEventBuilder = Json.createObjectBuilder();
 
-		JsonObjectBuilder administrationAuthorityBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder administrationAuthorityBuilder = Json.createObjectBuilder();
 		administrationAuthorityBuilder.add(JsonConstants.ID, ADMINISTRATION_AUTHORITY_ID);
 		electionEventBuilder.add(JsonConstants.ADMINISTRATION_AUTHORITY, administrationAuthorityBuilder);
 
-		JsonObjectBuilder settingsBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder settingsBuilder = Json.createObjectBuilder();
 		settingsBuilder
 				.add(JsonConstants.WRITE_IN_ALPHABET, Base64.getEncoder().encodeToString(WRITE_IN_ALPHABET.getBytes(Charset.defaultCharset())));
 		settingsBuilder.add(JsonConstants.ENCRYPTION_PARAMETERS, Json.createReader(new StringReader(ENCRYPTION_PARAMS)).readObject());

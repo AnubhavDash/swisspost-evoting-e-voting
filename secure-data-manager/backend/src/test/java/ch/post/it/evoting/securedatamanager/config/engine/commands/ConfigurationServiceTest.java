@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands;
 
@@ -39,32 +39,30 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingC
 @ExtendWith(MockitoExtension.class)
 class ConfigurationServiceTest {
 
+	@Mock
+	JobExplorer jobExplorerMock;
+	@Mock
+	ProgressManager progressManagerMock;
 	@InjectMocks
 	@Spy
 	private ConfigurationService configurationService;
-
-	@Mock
-	JobExplorer jobExplorerMock;
-
-	@Mock
-	ProgressManager progressManagerMock;
 
 	@Test
 	void returnListOfJobStatusAsStartingWhenJobsAreCreated() {
 
 		// given
-		String tenantId = "fake";
-		String electionEventid = "fake";
-		UUID jobId = UUID.randomUUID();
+		final String tenantId = "fake";
+		final String electionEventid = "fake";
+		final UUID jobId = UUID.randomUUID();
 
-		List<JobInstance> fakeJobInstances = new ArrayList<>();
-		JobInstance fakeJobInstance = new JobInstance(1L, "fakeJob");
+		final List<JobInstance> fakeJobInstances = new ArrayList<>();
+		final JobInstance fakeJobInstance = new JobInstance(1L, "fakeJob");
 		fakeJobInstances.add(fakeJobInstance);
 
-		JobParameters fakeJobParameters = getFakeJobParameters(tenantId, electionEventid, jobId.toString());
-		JobExecution fakeJobExecution = new JobExecution(fakeJobInstance, 1L, fakeJobParameters, null);
+		final JobParameters fakeJobParameters = getFakeJobParameters(tenantId, electionEventid, jobId.toString());
+		final JobExecution fakeJobExecution = new JobExecution(fakeJobInstance, 1L, fakeJobParameters, null);
 
-		List<JobExecution> fakeJobExecutions = new ArrayList<>();
+		final List<JobExecution> fakeJobExecutions = new ArrayList<>();
 		fakeJobExecutions.add(fakeJobExecution);
 
 		when(jobExplorerMock.findJobInstancesByJobName(anyString(), anyInt(), anyInt())).thenReturn(fakeJobInstances);
@@ -88,7 +86,7 @@ class ConfigurationServiceTest {
 	}
 
 	private JobParameters getFakeJobParameters(final String tenantId, final String electionEventId, final String jobId) {
-		JobParametersBuilder builder = new JobParametersBuilder();
+		final JobParametersBuilder builder = new JobParametersBuilder();
 		builder.addString(TENANT_ID, tenantId);
 		builder.addString(ELECTION_EVENT_ID, electionEventId);
 		builder.addString(JOB_INSTANCE_ID, jobId);

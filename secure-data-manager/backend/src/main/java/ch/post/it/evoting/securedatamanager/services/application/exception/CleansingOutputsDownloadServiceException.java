@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.exception;
 
@@ -7,15 +7,15 @@ public class CleansingOutputsDownloadServiceException extends RuntimeException {
 
 	private static final long serialVersionUID = 1739724214530186991L;
 
-	public CleansingOutputsDownloadServiceException(Throwable cause) {
+	public CleansingOutputsDownloadServiceException(final Throwable cause) {
 		super(cause);
 	}
 
-	public CleansingOutputsDownloadServiceException(String message) {
+	public CleansingOutputsDownloadServiceException(final String message) {
 		super(message);
 	}
 
-	public CleansingOutputsDownloadServiceException(String message, Throwable cause) {
+	public CleansingOutputsDownloadServiceException(final String message, final Throwable cause) {
 		super(message, cause);
 	}
 }

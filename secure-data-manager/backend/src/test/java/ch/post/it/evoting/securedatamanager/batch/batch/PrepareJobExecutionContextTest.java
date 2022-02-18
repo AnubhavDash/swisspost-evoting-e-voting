@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -64,10 +64,10 @@ class PrepareJobExecutionContextTest {
 	void addInputParametersToJobExecutionContext() {
 
 		// given
-		JobParameters jobParameters = getJobInputParameters();
+		final JobParameters jobParameters = getJobInputParameters();
 
 		// when
-		JobExecution jobExecution = jobLauncherTestUtils.launchStep(STEP_IN_TEST, jobParameters);
+		final JobExecution jobExecution = jobLauncherTestUtils.launchStep(STEP_IN_TEST, jobParameters);
 
 		// then
 		assertEquals(BatchStatus.COMPLETED, jobExecution.getStatus());
@@ -88,7 +88,7 @@ class PrepareJobExecutionContextTest {
 	}
 
 	private JobParameters getJobInputParameters() {
-		JobParametersBuilder jobParametersBuilder = new JobParametersBuilder();
+		final JobParametersBuilder jobParametersBuilder = new JobParametersBuilder();
 		jobParametersBuilder.addString(JOB_INSTANCE_ID, UUID.randomUUID().toString(), true);
 		jobParametersBuilder.addString(TENANT_ID, "tenantId", true);
 		jobParametersBuilder.addString(ELECTION_EVENT_ID, "electionEventId", true);
@@ -122,7 +122,7 @@ class PrepareJobExecutionContextTest {
 		}
 
 		@Bean
-		public Step step(Tasklet tasklet) {
+		public Step step(final Tasklet tasklet) {
 			return stepBuilder.get(STEP_IN_TEST).tasklet(tasklet).build();
 		}
 
@@ -132,7 +132,7 @@ class PrepareJobExecutionContextTest {
 		}
 
 		@Bean
-		Job job(Step step) {
+		Job job(final Step step) {
 			return jobBuilder.get("job").start(step).build();
 		}
 

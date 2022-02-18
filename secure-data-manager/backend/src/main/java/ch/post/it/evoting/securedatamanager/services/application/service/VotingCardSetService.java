@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -90,38 +90,38 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	@Autowired
 	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
-	private static boolean isNodeContributions(Path file) {
-		String name = file.getFileName().toString();
+	private static boolean isNodeContributions(final Path file) {
+		final String name = file.getFileName().toString();
 		return name.startsWith(Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS) && name.endsWith(Constants.JSON);
 	}
 
 	private static void signJSONs(final PrivateKey privateKey, final Path voteVerificationPath) throws IOException {
 
-		ConfigObjectMapper mapper = new ConfigObjectMapper();
+		final ConfigObjectMapper mapper = new ConfigObjectMapper();
 
-		Path verificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA).toAbsolutePath();
+		final Path verificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA).toAbsolutePath();
 
-		Path signedVerificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA).toAbsolutePath();
+		final Path signedVerificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA).toAbsolutePath();
 
-		VerificationCardSetData verificationCardSetData = mapper
+		final VerificationCardSetData verificationCardSetData = mapper
 				.fromJSONFileToJava(new File(verificationCardSetPath.toString()), VerificationCardSetData.class);
 
 		LOGGER.info("Signing verification card set data");
-		String signedVerificationCardSetData = JsonSignatureService.sign(privateKey, verificationCardSetData);
-		SignedObject signedSignedVerificationCardSetDataObject = new SignedObject();
+		final String signedVerificationCardSetData = JsonSignatureService.sign(privateKey, verificationCardSetData);
+		final SignedObject signedSignedVerificationCardSetDataObject = new SignedObject();
 		signedSignedVerificationCardSetDataObject.setSignature(signedVerificationCardSetData);
 		mapper.fromJavaToJSONFile(signedSignedVerificationCardSetDataObject, new File(signedVerificationCardSetPath.toString()));
 
-		Path verificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATION_CONTEXT_DATA);
+		final Path verificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATION_CONTEXT_DATA);
 
-		Path signedVerificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
+		final Path signedVerificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
 
-		VoteVerificationContextData voteVerificationContextData = mapper
+		final VoteVerificationContextData voteVerificationContextData = mapper
 				.fromJSONFileToJava(new File(verificationContextPath.toString()), VoteVerificationContextData.class);
 
 		LOGGER.info("Signing vote verification context data");
-		String signedVoteVerificationContextData = JsonSignatureService.sign(privateKey, voteVerificationContextData);
-		SignedObject signedSignedVoteVerificationContextDataObject = new SignedObject();
+		final String signedVoteVerificationContextData = JsonSignatureService.sign(privateKey, voteVerificationContextData);
+		final SignedObject signedSignedVoteVerificationContextDataObject = new SignedObject();
 		signedSignedVoteVerificationContextDataObject.setSignature(signedVoteVerificationContextData);
 		mapper.fromJavaToJSONFile(signedSignedVoteVerificationContextDataObject, new File(signedVerificationContextPath.toString()));
 	}
@@ -135,7 +135,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	 *
 	 * @throws InvalidStatusTransitionException if the original status does not allow the download
 	 */
-	public void download(String votingCardSetId, String electionEventId)
+	public void download(final String votingCardSetId, final String electionEventId)
 			throws ResourceNotFoundException, InvalidStatusTransitionException, IOException {
 
 		if (!idleStatusService.getIdLock(votingCardSetId)) {
@@ -143,25 +143,25 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 		}
 
 		try {
-			Status fromStatus = Status.COMPUTED;
-			Status toStatus = Status.VCS_DOWNLOADED;
+			final Status fromStatus = Status.COMPUTED;
+			final Status toStatus = Status.VCS_DOWNLOADED;
 
 			checkVotingCardSetStatusTransition(electionEventId, votingCardSetId, fromStatus, toStatus);
 
-			JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
-			String verificationCardSetId = getVerificationCardSetId(votingCardSetJson);
+			final JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
+			final String verificationCardSetId = getVerificationCardSetId(votingCardSetJson);
 
 			deleteNodeContributions(electionEventId, verificationCardSetId);
 
-			int chunkCount;
+			final int chunkCount;
 			try {
 				chunkCount = returnCodeGenerationRequestPayloadRepository.getCount(electionEventId, verificationCardSetId);
-			} catch (PayloadStorageException e) {
+			} catch (final PayloadStorageException e) {
 				throw new IllegalStateException("Failed to get the chunk count.", e);
 			}
 
 			for (int i = 0; i < chunkCount; i++) {
-				try (InputStream contributions = votingCardSetChoiceCodesService.download(electionEventId, verificationCardSetId, i)) {
+				try (final InputStream contributions = votingCardSetChoiceCodesService.download(electionEventId, verificationCardSetId, i)) {
 					writeNodeContributions(electionEventId, verificationCardSetId, i, contributions);
 				}
 			}
@@ -174,24 +174,24 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	}
 
-	private void deleteNodeContributions(String electionEventId, String verificationCardSetId) throws IOException {
-		Path folder = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+	private void deleteNodeContributions(final String electionEventId, final String verificationCardSetId) throws IOException {
+		final Path folder = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId);
-		Filter<Path> filter = VotingCardSetService::isNodeContributions;
-		try (DirectoryStream<Path> files = newDirectoryStream(folder, filter)) {
-			for (Path file : files) {
+		final Filter<Path> filter = VotingCardSetService::isNodeContributions;
+		try (final DirectoryStream<Path> files = newDirectoryStream(folder, filter)) {
+			for (final Path file : files) {
 				delete(file);
 			}
 		}
 	}
 
-	private void writeNodeContributions(String electionEventId, String verificationCardSetId, int chunkId, InputStream contributions)
+	private void writeNodeContributions(final String electionEventId, final String verificationCardSetId, final int chunkId, final InputStream contributions)
 			throws IOException {
-		String fileName = Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS + "." + chunkId + Constants.JSON;
-		Path file = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final String fileName = Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS + "." + chunkId + Constants.JSON;
+		final Path file = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId).resolve(fileName);
 
-		try (OutputStream stream = newOutputStream(file)) {
+		try (final OutputStream stream = newOutputStream(file)) {
 			IOUtils.copy(contributions, stream);
 		}
 	}
@@ -214,8 +214,8 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 		try {
 
-			Status fromStatus = Status.VCS_DOWNLOADED;
-			Status toStatus = Status.GENERATED;
+			final Status fromStatus = Status.VCS_DOWNLOADED;
+			final Status toStatus = Status.GENERATED;
 			DataGeneratorResponse result;
 
 			checkVotingCardSetStatusTransition(electionEventId, votingCardSetId, fromStatus, toStatus);
@@ -243,14 +243,14 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 		DataGeneratorResponse result = new DataGeneratorResponse();
 
 		// get voting card set from repository
-		String ballotBoxId = votingCardSetRepository.getBallotBoxId(votingCardSetId);
+		final String ballotBoxId = votingCardSetRepository.getBallotBoxId(votingCardSetId);
 		if (StringUtils.isEmpty(ballotBoxId)) {
 			result.setSuccessful(false);
 			return result;
 		}
 
 		// get ballot box from repository
-		String ballotId = ballotBoxRepository.getBallotId(ballotBoxId);
+		final String ballotId = ballotBoxRepository.getBallotId(ballotBoxId);
 		if (StringUtils.isEmpty(ballotId)) {
 			result.setSuccessful(false);
 			return result;
@@ -264,8 +264,8 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 		// generate ballot box data if it is not already done
 		// The status locked means that it is not generated yet
-		String ballotBoxAsJson = ballotBoxRepository.find(ballotBoxId);
-		String ballotBoxStatus = JsonUtils.getJsonObject(ballotBoxAsJson).getString(JsonConstants.STATUS);
+		final String ballotBoxAsJson = ballotBoxRepository.find(ballotBoxId);
+		final String ballotBoxStatus = JsonUtils.getJsonObject(ballotBoxAsJson).getString(JsonConstants.STATUS);
 		if (Status.LOCKED.name().equals(ballotBoxStatus)) {
 			result = ballotBoxDataGeneratorService.generate(ballotBoxId, electionEventId);
 			if (!result.isSuccessful()) {
@@ -290,15 +290,15 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 		boolean result = false;
 
-		JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
+		final JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
 
 		if (votingCardSetJson != null && votingCardSetJson.containsKey(JsonConstants.STATUS)) {
-			String status = votingCardSetJson.getString(JsonConstants.STATUS);
+			final String status = votingCardSetJson.getString(JsonConstants.STATUS);
 			if (Status.GENERATED.name().equals(status)) {
 
-				PrivateKey privateKey = PemUtils.privateKeyFromPem(privateKeyPEM);
+				final PrivateKey privateKey = PemUtils.privateKeyFromPem(privateKeyPEM);
 
-				String verificationCardSetId = getVerificationCardSetId(votingCardSetJson);
+				final String verificationCardSetId = getVerificationCardSetId(votingCardSetJson);
 
 				LOGGER.info("Signing voting card set {}", votingCardSetId);
 				LOGGER.info("Signing voter material configuration");
@@ -323,16 +323,16 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	private void signVoteVerification(final String electionEventId, final String verificationCardSetId, final String votingCardSetId,
 			final PrivateKey privateKey) throws IOException {
 
-		Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+		final Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 				.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId);
 
-		boolean correctSigning = signAllVoteVerificationCSVFiles(privateKey, voteVerificationPath);
+		final boolean correctSigning = signAllVoteVerificationCSVFiles(privateKey, voteVerificationPath);
 
 		if (!correctSigning) {
 			LOGGER.error("An error occurred while signing the verification card set, rolling back to its original state");
 			signatureService.deleteSignaturesFromCSVs(voteVerificationPath);
 
-			Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL).resolve(votingCardSetId);
 
 			signatureService.deleteSignaturesFromCSVs(voterMaterialPath);
@@ -345,16 +345,16 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	private void signExtendedAuthentication(final String electionEventId, final String votingCardSetId, final String verificationCardSetId,
 			final PrivateKey privateKey) throws IOException {
 
-		boolean signatureResult = extendedAuthenticationService.signExtendedAuthentication(electionEventId, votingCardSetId, privateKey);
+		final boolean signatureResult = extendedAuthenticationService.signExtendedAuthentication(electionEventId, votingCardSetId, privateKey);
 
 		if (!signatureResult) {
 
 			LOGGER.error("An error occurred while signing the extended authentication , rolling back to its original state");
-			Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId);
 			signatureService.deleteSignaturesFromCSVs(voteVerificationPath);
 
-			Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL).resolve(votingCardSetId);
 
 			signatureService.deleteSignaturesFromCSVs(voterMaterialPath);
@@ -364,27 +364,27 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private boolean signAllVoteVerificationCSVFiles(final PrivateKey privateKey, final Path voteVerificationPath) {
 		return evaluateUploadResult(() -> {
-			long numberFailed;
+			final long numberFailed;
 			try {
 				numberFailed = Files.walk(voteVerificationPath, 1).filter(csvPath -> {
 					boolean failed = false;
 					try {
-						String name = csvPath.getFileName().toString();
+						final String name = csvPath.getFileName().toString();
 						if ((name.startsWith(Constants.CONFIG_FILE_NAME_CODES_MAPPING) && name.endsWith(Constants.CSV)) || (
 								name.startsWith(Constants.CONFIG_FILE_VERIFICATION_CARD_DATA) && name.endsWith(Constants.CSV))) {
 
 							LOGGER.info(TWO_PARAMETERS_LOGGER_STRING, Constants.SIGNING_FILE, name);
-							String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
+							final String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
 							LOGGER.info(Constants.SAVING_SIGNATURE);
 							signatureService.saveCSVSignature(signatureB64, csvPath);
 						}
-					} catch (IOException | GeneralCryptoLibException e) {
+					} catch (final IOException | GeneralCryptoLibException e) {
 						LOGGER.warn("Error trying to sign All Vote Verification CSV Files.", e);
 						failed = true;
 					}
 					return failed;
 				}).count();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.warn("Error trying to sign All Vote Verification CSV Files.", e);
 				return Boolean.FALSE;
 			}
@@ -394,10 +394,10 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private void signVoterMaterial(final String electionEventId, final String votingCardSetId, final PrivateKey privateKey) throws IOException {
 
-		Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+		final Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 				.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL).resolve(votingCardSetId);
 
-		boolean correctSigning = signAllVoterMaterialCSVFiles(privateKey, voterMaterialPath);
+		final boolean correctSigning = signAllVoterMaterialCSVFiles(privateKey, voterMaterialPath);
 
 		if (!correctSigning) {
 			LOGGER.error("An error occurred while signing the voting card set, rolling back to its original state");
@@ -408,27 +408,27 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private boolean signAllVoterMaterialCSVFiles(final PrivateKey privateKey, final Path voterMaterialPath) {
 		return evaluateUploadResult(() -> {
-			long numberFailed;
+			final long numberFailed;
 			try {
 				numberFailed = Files.walk(voterMaterialPath, 1).filter(csvPath -> {
 					boolean failed = false;
 					try {
-						String name = csvPath.getFileName().toString();
+						final String name = csvPath.getFileName().toString();
 						if ((name.startsWith(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION) && name.endsWith(Constants.CSV)) || (
 								name.startsWith(Constants.CONFIG_FILE_NAME_CREDENTIAL_DATA) && name.endsWith(Constants.CSV))) {
 
 							LOGGER.info(TWO_PARAMETERS_LOGGER_STRING, Constants.SIGNING_FILE, name);
-							String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
+							final String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
 							LOGGER.info(Constants.SAVING_SIGNATURE);
 							signatureService.saveCSVSignature(signatureB64, csvPath);
 						}
-					} catch (IOException | GeneralCryptoLibException e) {
+					} catch (final IOException | GeneralCryptoLibException e) {
 						LOGGER.warn("Error trying to sign All Vote Material CSV Files.", e);
 						failed = true;
 					}
 					return failed;
 				}).count();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.warn("Error trying to sign All Vote Material CSV Files.", e);
 				return Boolean.FALSE;
 			}
@@ -438,10 +438,10 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private void signPrinting(final String electionEventId, final String votingCardSetId, final PrivateKey privateKey) throws IOException {
 
-		Path printingPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path printingPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_PRINTING).resolve(votingCardSetId);
 
-		boolean correctSigning = signAllPrintingDataCSVFiles(privateKey, printingPath);
+		final boolean correctSigning = signAllPrintingDataCSVFiles(privateKey, printingPath);
 
 		if (!correctSigning) {
 			LOGGER.error("An error occurred while signing the printing data, rolling back to its original state");
@@ -452,25 +452,25 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private boolean signAllPrintingDataCSVFiles(final PrivateKey privateKey, final Path voteVerificationPath) {
 		return evaluateUploadResult(() -> {
-			long numberFailed;
+			final long numberFailed;
 			try {
 				numberFailed = Files.walk(voteVerificationPath, 1).filter(csvPath -> {
 					boolean failed = false;
 					try {
-						String name = csvPath.getFileName().toString();
+						final String name = csvPath.getFileName().toString();
 						if ((name.startsWith(Constants.PRINTING_DATA) && name.endsWith(Constants.CSV))) {
 							LOGGER.info(TWO_PARAMETERS_LOGGER_STRING, Constants.SIGNING_FILE, name);
-							String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
+							final String signatureB64 = signatureService.signCSV(privateKey, csvPath.toFile());
 							LOGGER.info(Constants.SAVING_SIGNATURE);
 							signatureService.saveCSVSignature(signatureB64, csvPath);
 						}
-					} catch (IOException | GeneralCryptoLibException e) {
+					} catch (final IOException | GeneralCryptoLibException e) {
 						LOGGER.warn("Error trying to sign All Printing Data CSV Files.", e);
 						failed = true;
 					}
 					return failed;
 				}).count();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.warn("Error trying to sign All Printing Data CSV Files.", e);
 				return Boolean.FALSE;
 			}
@@ -484,7 +484,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	 * @param votingCardSetJson the voting card set Json object
 	 * @return the verification card set identifier
 	 */
-	protected String getVerificationCardSetId(JsonObject votingCardSetJson) {
+	protected String getVerificationCardSetId(final JsonObject votingCardSetJson) {
 
 		return votingCardSetJson.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
 	}

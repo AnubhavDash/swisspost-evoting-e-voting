@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
@@ -21,7 +21,7 @@ public enum ResultCode {
 
 	private final int value;
 
-	ResultCode(int value) {
+	ResultCode(final int value) {
 		this.value = value;
 	}
 

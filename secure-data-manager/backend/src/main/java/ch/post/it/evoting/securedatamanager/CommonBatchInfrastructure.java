@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager;
 
@@ -75,7 +75,7 @@ public class CommonBatchInfrastructure extends DefaultBatchConfigurer {
 
 	@Override
 	protected JobLauncher createJobLauncher() {
-		SimpleJobLauncher jobLauncher = new SimpleJobLauncher();
+		final SimpleJobLauncher jobLauncher = new SimpleJobLauncher();
 		jobLauncher.setTaskExecutor(jobExecutor());
 		jobLauncher.setJobRepository(getJobRepository());
 		return jobLauncher;
@@ -91,19 +91,19 @@ public class CommonBatchInfrastructure extends DefaultBatchConfigurer {
 			@Value("${spring.batch.steps.concurrency:4}")
 			final String stepConcurrency) {
 
-		ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+		final ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
 		// avoid creating more threads than necessary. If the vcset has a low number of voting cards, no
 		// need to create many
 		// thread that will not be doing anything (start, return null, die)
 		// we MUST have at least 3 threads (2 already used, one for doing work)
-		int workThreadCount = Math.min(Math.max(3, numberOfVotingCards), Math.abs(Integer.parseInt(stepConcurrency)));
+		final int workThreadCount = Math.min(Math.max(3, numberOfVotingCards), Math.abs(Integer.parseInt(stepConcurrency)));
 
 		// for each job we are using at least 2 threads (one for the generation step and one for the
 		// writing step).
 		// so we have to add at least those 2 to the number of threads we will be using for processing
 		// to avoid blocking the job.
-		int coreThreadCount = workThreadCount + 2;
-		int maxThreadCount = coreThreadCount;
+		final int coreThreadCount = workThreadCount + 2;
+		final int maxThreadCount = coreThreadCount;
 		executor.setCorePoolSize(coreThreadCount);
 		executor.setMaxPoolSize(maxThreadCount);
 		LOGGER.info("Configured StepExecutor with [core={}, max={}] threads", workThreadCount, workThreadCount);
@@ -115,10 +115,10 @@ public class CommonBatchInfrastructure extends DefaultBatchConfigurer {
 
 	@Bean
 	public TaskExecutor jobExecutor() {
-		ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+		final ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
 		// limit the number of concurrent jobs executing to a maximum of the number of processors.
 		// we may need to limit to a lower number than available processors due to memory usage
-		int threadCount = Math.min(Integer.parseInt(jobConcurrency), Runtime.getRuntime().availableProcessors());
+		final int threadCount = Math.min(Integer.parseInt(jobConcurrency), Runtime.getRuntime().availableProcessors());
 		executor.setAllowCoreThreadTimeOut(true);
 		executor.setKeepAliveSeconds(60);
 		executor.setCorePoolSize(threadCount);

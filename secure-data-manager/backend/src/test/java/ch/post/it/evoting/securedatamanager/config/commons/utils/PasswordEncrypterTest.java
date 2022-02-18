@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -25,11 +25,11 @@ class PasswordEncrypterTest {
 	@Test
 	void givenEmptyPrivateKeyWhenEncryptThenReturnOriginalPassword() throws GeneralCryptoLibException {
 
-		String NO_KEY = "";
+		final String NO_KEY = "";
 
-		String encryptedPassword = TARGET.encryptPasswordIfEncryptionKeyAvailable(PLAINTEXT_PASSWORD, NO_KEY);
+		final String encryptedPassword = TARGET.encryptPasswordIfEncryptionKeyAvailable(PLAINTEXT_PASSWORD, NO_KEY);
 
-		String errorMsg = "Encrypted password did not match original password";
+		final String errorMsg = "Encrypted password did not match original password";
 		assertEquals(new String(PLAINTEXT_PASSWORD), encryptedPassword, errorMsg);
 	}
 

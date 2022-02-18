@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -69,16 +69,16 @@ class PrepareVotingCardGenerationDataTaskletTest {
 
 	private static CreateVotingCardSetCertificatePropertiesContainer getCreateVotingCardSetCertificateProperties() throws IOException {
 
-		CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
+		final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
 
-		String verificationCardSetCertificatePropertiesPath = "certificateProperties/verificationCardSetX509Certificate.properties";
-		Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificatePropertiesPath);
+		final String verificationCardSetCertificatePropertiesPath = "certificateProperties/verificationCardSetX509Certificate.properties";
+		final Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificatePropertiesPath);
 
-		String credentailSignCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
-		Properties loadedcredentailSignCertificateProperties = getCertificateParameters(credentailSignCertificatePropertiesPath);
+		final String credentailSignCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
+		final Properties loadedcredentailSignCertificateProperties = getCertificateParameters(credentailSignCertificatePropertiesPath);
 
-		String credentailAuthCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
-		Properties loadedCredentailAuthCertificateProperties = getCertificateParameters(credentailAuthCertificatePropertiesPath);
+		final String credentailAuthCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
+		final Properties loadedCredentailAuthCertificateProperties = getCertificateParameters(credentailAuthCertificatePropertiesPath);
 
 		createVotingCardSetCertificateProperties.setVerificationCardSetCertificateProperties(loadedVerificationCardSetCertificateProperties);
 		createVotingCardSetCertificateProperties.setCredentialSignCertificateProperties(loadedcredentailSignCertificateProperties);
@@ -87,11 +87,11 @@ class PrepareVotingCardGenerationDataTaskletTest {
 		return createVotingCardSetCertificateProperties;
 	}
 
-	private static Properties getCertificateParameters(String path) throws IOException {
+	private static Properties getCertificateParameters(final String path) throws IOException {
 
 		final Properties props = new Properties();
 
-		try (InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(path)) {
+		try (final InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(path)) {
 			props.load(input);
 		}
 
@@ -102,10 +102,10 @@ class PrepareVotingCardGenerationDataTaskletTest {
 	void generateAndAddSaltParametersToJobExecutionContext() {
 
 		// given
-		JobParameters jobParameters = getJobInputParameters();
+		final JobParameters jobParameters = getJobInputParameters();
 
 		// when
-		JobExecution jobExecution = jobLauncherTestUtils.launchStep(STEP_IN_TEST, jobParameters);
+		final JobExecution jobExecution = jobLauncherTestUtils.launchStep(STEP_IN_TEST, jobParameters);
 
 		// then (we want to know that the "new" job parameters are generated and stored in the context)
 		assertEquals(BatchStatus.COMPLETED, jobExecution.getStatus());
@@ -118,7 +118,7 @@ class PrepareVotingCardGenerationDataTaskletTest {
 	}
 
 	private JobParameters getJobInputParameters() {
-		JobParametersBuilder jobParametersBuilder = new JobParametersBuilder();
+		final JobParametersBuilder jobParametersBuilder = new JobParametersBuilder();
 		jobParametersBuilder.addString(JOB_INSTANCE_ID, UUID.randomUUID().toString(), true);
 		jobParametersBuilder.addString(TENANT_ID, "tenantId", true);
 		jobParametersBuilder.addString(ELECTION_EVENT_ID, "electionEventId", true);
@@ -152,7 +152,7 @@ class PrepareVotingCardGenerationDataTaskletTest {
 		}
 
 		@Bean
-		public Step step(Tasklet tasklet) {
+		public Step step(final Tasklet tasklet) {
 			return stepBuilder.get(STEP_IN_TEST).tasklet(tasklet).build();
 		}
 
@@ -162,13 +162,13 @@ class PrepareVotingCardGenerationDataTaskletTest {
 		}
 
 		@Bean
-		Job job(Step step) {
+		Job job(final Step step) {
 			return jobBuilder.get("job").start(step).build();
 		}
 
 		@Bean
 		VotersParametersHolder holder() throws IOException {
-			VotersParametersHolder holder = mock(VotersParametersHolder.class);
+			final VotersParametersHolder holder = mock(VotersParametersHolder.class);
 			when(holder.getCreateVotingCardSetCertificateProperties()).thenReturn(getCreateVotingCardSetCertificateProperties());
 			return holder;
 		}

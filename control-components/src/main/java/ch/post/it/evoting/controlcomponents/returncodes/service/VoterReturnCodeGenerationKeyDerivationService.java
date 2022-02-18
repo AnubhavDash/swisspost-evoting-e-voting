@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -42,17 +42,18 @@ public class VoterReturnCodeGenerationKeyDerivationService {
 	 * @return the Voter Return Code Generation private key
 	 * @throws GeneralCryptoLibException if key derivation fails.
 	 */
-	public Exponent deriveVoterReturnCodeGenerationPrivateKey(Exponent ccrjChoiceReturnCodeGenerationPrivateKey, String seed, BigInteger q)
+	public Exponent deriveVoterReturnCodeGenerationPrivateKey(
+			final Exponent ccrjChoiceReturnCodeGenerationPrivateKey, final String seed, final BigInteger q)
 			throws GeneralCryptoLibException {
 		BigInteger derivedValue;
 		boolean smallerThanQ;
 		CryptoAPIDerivedKey derivedKey;
-		CryptoAPIKDFDeriver kdfDeriver = primitivesServiceAPI.getKDFDeriver();
-		String concatenation = seed.concat(ccrjChoiceReturnCodeGenerationPrivateKey.getValue().toString());
+		final CryptoAPIKDFDeriver kdfDeriver = primitivesServiceAPI.getKDFDeriver();
+		final String concatenation = seed.concat(ccrjChoiceReturnCodeGenerationPrivateKey.getValue().toString());
 		byte[] derivedKeyBytes = concatenation.getBytes(StandardCharsets.UTF_8);
 
-		int derivedKeyBitlength = q.bitLength() + 1;
-		int derivedKeyBytelength = derivedKeyBitlength / BITS_TO_BYTES_FACTOR;
+		final int derivedKeyBitlength = q.bitLength() + 1;
+		final int derivedKeyBytelength = derivedKeyBitlength / BITS_TO_BYTES_FACTOR;
 
 		do {
 			derivedKey = kdfDeriver.deriveKey(derivedKeyBytes, derivedKeyBytelength);

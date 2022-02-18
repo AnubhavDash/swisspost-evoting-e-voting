@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.multishare;
 
@@ -75,8 +75,8 @@ public class EncryptedMultipleSharesContainer {
 	public EncryptedMultipleSharesContainer(final Share share, final PrivateKey boardPrivate) {
 		initServices();
 
-		SecretKeyDestroyer secretKeyDestroyer = new SecretKeyDestroyer();
-		SecretKey shareSecretKey = sharesCrypto.generateSecretKey();
+		final SecretKeyDestroyer secretKeyDestroyer = new SecretKeyDestroyer();
+		final SecretKey shareSecretKey = sharesCrypto.generateSecretKey();
 		secretKeyBytes = sharesCrypto.serializeSecretKey(shareSecretKey);
 		encryptedShare = sharesCrypto.encryptShare(thresholdSecretSharingServiceAPI.serialize(share), shareSecretKey);
 		secretKeyDestroyer.destroyInstances((SecretKeySpec) shareSecretKey);
@@ -95,7 +95,7 @@ public class EncryptedMultipleSharesContainer {
 		if (secretKeyBytes == null) {
 			return null;
 		}
-		byte[] shareDecrypted = sharesCrypto.decryptShare(encryptedShare, secretKeyBytes);
+		final byte[] shareDecrypted = sharesCrypto.decryptShare(encryptedShare, secretKeyBytes);
 		return new MultipleSharesContainer(shareDecrypted, MultipleSharesContainer.getModulusFromSerializedData(shareDecrypted));
 	}
 

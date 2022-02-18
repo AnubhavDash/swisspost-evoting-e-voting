@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -89,19 +89,19 @@ public class AdminAuthorityController {
 			final String adminBoardId,
 			@ApiParam(value = "file", required = true)
 			@RequestParam("file")
-					MultipartFile file,
+			final
+			MultipartFile file,
 			@ApiParam(value = "keyStorePassword", required = true)
 			@RequestParam("keystorePassword")
 			final char[] keystorePassword) throws ResourceNotFoundException, SharesException, IOException {
 
 		validateUUID(adminBoardId);
 
-		try (InputStream in = file.getInputStream()) {
+		try (final InputStream in = file.getInputStream()) {
 
 			adminBoardService.constitute(adminBoardId, in, keystorePassword);
 
 		}
-
 
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -115,7 +115,7 @@ public class AdminAuthorityController {
 	@ApiOperation(value = "Check smartcard reader status", notes = "Checks the smartcard reader status.", response = SmartCardStatus.class)
 	public ResponseEntity<SmartCardStatus> status() {
 
-		SmartCardStatus status = adminBoardService.getSmartCardReaderStatus();
+		final SmartCardStatus status = adminBoardService.getSmartCardReaderStatus();
 
 		return new ResponseEntity<>(status, HttpStatus.OK);
 	}
@@ -148,8 +148,8 @@ public class AdminAuthorityController {
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ConstituteOutcomeMessages> handleConfigurationEngineError(final HttpServletRequest req, final Exception exception) {
 
-		ConstituteOutcomeMessages constituteOutcomeMessages = new ConstituteOutcomeMessages();
-		List<String> messages = new ArrayList<>();
+		final ConstituteOutcomeMessages constituteOutcomeMessages = new ConstituteOutcomeMessages();
+		final List<String> messages = new ArrayList<>();
 		messages.add(exception.getMessage());
 		constituteOutcomeMessages.setMessages(messages);
 
@@ -165,11 +165,12 @@ public class AdminAuthorityController {
 	public ResponseEntity<ActivateOutputData> activate(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String adminBoardId) throws GeneralCryptoLibException {
+			final
+			String adminBoardId) throws GeneralCryptoLibException {
 
 		validateUUID(adminBoardId);
 
-		ActivateOutputData output = adminBoardService.activate(adminBoardId);
+		final ActivateOutputData output = adminBoardService.activate(adminBoardId);
 		return new ResponseEntity<>(output, HttpStatus.OK);
 
 	}
@@ -182,34 +183,37 @@ public class AdminAuthorityController {
 	public ResponseEntity<ReadShareOutputData> readShare(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String adminBoardId,
+			final
+			String adminBoardId,
 			@ApiParam(value = "Integer", required = true)
 			@PathVariable
-					Integer shareNumber,
+			final
+			Integer shareNumber,
 			@ApiParam(value = "ReadShareInputData", required = true)
 			@RequestBody
-					ReadShareInputData inputData) {
+			final
+			ReadShareInputData inputData) {
 
 		validateUUID(adminBoardId);
 
 		try {
-			String share = adminBoardService.readShare(adminBoardId, shareNumber, inputData.getPin(), inputData.getPublicKeyPEM());
+			final String share = adminBoardService.readShare(adminBoardId, shareNumber, inputData.getPin(), inputData.getPublicKeyPEM());
 
-			ReadShareOutputData outputData = new ReadShareOutputData();
+			final ReadShareOutputData outputData = new ReadShareOutputData();
 			outputData.setSerializedShare(share);
 
 			return new ResponseEntity<>(outputData, HttpStatus.OK);
 
-		} catch (ResourceNotFoundException e) {
-			String errorMessage = "Missing information required to read admin board share";
+		} catch (final ResourceNotFoundException e) {
+			final String errorMessage = "Missing information required to read admin board share";
 			LOGGER.error(errorMessage, e);
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} catch (SharesException e) {
-			String errorMessage = "Error occurred reading the admin board share";
+		} catch (final SharesException e) {
+			final String errorMessage = "Error occurred reading the admin board share";
 			LOGGER.error(errorMessage, e);
 			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-		} catch (IllegalArgumentException e) {
-			String errorMessage = "Invalid input data to read admin board share";
+		} catch (final IllegalArgumentException e) {
+			final String errorMessage = "Invalid input data to read admin board share";
 			LOGGER.error(errorMessage, e);
 			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
 		}
@@ -224,16 +228,18 @@ public class AdminAuthorityController {
 	public ResponseEntity<ReconstructOutputData> reconstruct(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String adminBoardId,
+			final
+			String adminBoardId,
 			@ApiParam(value = "ReconstructInputData", required = true)
 			@RequestBody
-					ReconstructInputData inputData) throws SharesException, GeneralCryptoLibException {
+			final
+			ReconstructInputData inputData) throws SharesException, GeneralCryptoLibException {
 
 		validateUUID(adminBoardId);
 
-		String privateKeyPEM = adminBoardService.reconstruct(adminBoardId, inputData.getSerializedShares(), inputData.getSerializedPublicKey());
+		final String privateKeyPEM = adminBoardService.reconstruct(adminBoardId, inputData.getSerializedShares(), inputData.getSerializedPublicKey());
 
-		ReconstructOutputData output = new ReconstructOutputData();
+		final ReconstructOutputData output = new ReconstructOutputData();
 		output.setSerializedPrivateKey(privateKeyPEM);
 
 		return new ResponseEntity<>(output, HttpStatus.OK);

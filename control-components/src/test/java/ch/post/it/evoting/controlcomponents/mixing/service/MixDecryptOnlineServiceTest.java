@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
@@ -85,7 +85,7 @@ class MixDecryptOnlineServiceTest {
 	@DisplayName("MixDecOnline with ciphertexts that contain too many elements throws an IllegalArgumentException")
 	void mixDecOnlineWithCiphertextsTooManyElements() {
 		ciphertexts = new ElGamalGenerator(gqGroup).genRandomCiphertextVector(10, CIPHERTEXT_SIZE + 1);
-		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> mixDecryptOnlineService.mixDecOnline(ELECTION_EVENT_ID, BALLOT_BOX_ID, ciphertexts, remainingElectionPublicKey, ccmKeyPair));
 		assertEquals("The ciphertexts size must be equal to the number of allowed write-ins + 1.", exception.getMessage());
 	}
@@ -94,7 +94,7 @@ class MixDecryptOnlineServiceTest {
 	@DisplayName("MixDecOnline with a too long remaining election public key throws an IllegalArgumentException")
 	void mixDecOnlineWithCiphertextsTooLongRemainingElectionPublicKey() {
 		remainingElectionPublicKey = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, NUM_KEY_ELEMENTS + 1, randomService).getPublicKey();
-		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> mixDecryptOnlineService.mixDecOnline(ELECTION_EVENT_ID, BALLOT_BOX_ID, ciphertexts, remainingElectionPublicKey, ccmKeyPair));
 		assertEquals("The remaining election public key must not be longer than the control component public key.", exception.getMessage());
 	}
@@ -103,7 +103,7 @@ class MixDecryptOnlineServiceTest {
 	@DisplayName("MixDecOnline with ciphertext vector from other group throws an IllegalArgumentException")
 	void mixDecOnlineWithCiphertextsFromOtherGroup() {
 		ciphertexts = new ElGamalGenerator(otherGqGroup).genRandomCiphertextVector(10, CIPHERTEXT_SIZE);
-		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> mixDecryptOnlineService.mixDecOnline(ELECTION_EVENT_ID, BALLOT_BOX_ID, ciphertexts, remainingElectionPublicKey, ccmKeyPair));
 		assertEquals("The ciphertexts to be decrypted must have the same group as the remaining election public key.", exception.getMessage());
 	}
@@ -112,7 +112,7 @@ class MixDecryptOnlineServiceTest {
 	@DisplayName("MixDecOnline with remaining election public key from other group throws an IllegalArgumentException")
 	void mixDecOnlineWithRemainingElectionPublicKeyFromOtherGroup() {
 		remainingElectionPublicKey = ElGamalMultiRecipientKeyPair.genKeyPair(otherGqGroup, NUM_KEY_ELEMENTS, randomService).getPublicKey();
-		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> mixDecryptOnlineService.mixDecOnline(ELECTION_EVENT_ID, BALLOT_BOX_ID, ciphertexts, remainingElectionPublicKey, ccmKeyPair));
 		assertEquals("The ciphertexts to be decrypted must have the same group as the remaining election public key.", exception.getMessage());
 	}
@@ -121,7 +121,7 @@ class MixDecryptOnlineServiceTest {
 	@DisplayName("MixDecOnline with ccm election key pair from other group throws an IllegalArgumentException")
 	void mixDecOnlineWithCCMElectionKeyPairFromOtherGroup() {
 		ccmKeyPair = ElGamalMultiRecipientKeyPair.genKeyPair(otherGqGroup, NUM_KEY_ELEMENTS, randomService);
-		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> mixDecryptOnlineService.mixDecOnline(ELECTION_EVENT_ID, BALLOT_BOX_ID, ciphertexts, remainingElectionPublicKey, ccmKeyPair));
 		assertEquals("The remaining election public key and the ccm election key must have the same group.", exception.getMessage());
 	}

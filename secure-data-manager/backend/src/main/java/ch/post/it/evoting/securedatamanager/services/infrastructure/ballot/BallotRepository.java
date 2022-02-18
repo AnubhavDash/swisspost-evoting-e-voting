@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.ballot;
 
@@ -60,16 +60,16 @@ public class BallotRepository extends AbstractEntityRepository {
 	 * @throws DatabaseException failed to list aliases.
 	 */
 	public List<String> listAliases(final String id) {
-		String sql = "select alias from " + entityName() + " where id=:id";
-		Map<String, Object> parameters = singletonMap(JsonConstants.ID, id);
-		List<ODocument> documents;
+		final String sql = "select alias from " + entityName() + " where id=:id";
+		final Map<String, Object> parameters = singletonMap(JsonConstants.ID, id);
+		final List<ODocument> documents;
 		try {
 			documents = selectDocuments(sql, parameters, -1);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to list aliases.", e);
 		}
-		List<String> aliases = new ArrayList<>(documents.size());
-		for (ODocument document : documents) {
+		final List<String> aliases = new ArrayList<>(documents.size());
+		for (final ODocument document : documents) {
 			aliases.add(document.field("alias", String.class));
 		}
 		return aliases;
@@ -82,15 +82,15 @@ public class BallotRepository extends AbstractEntityRepository {
 	 */
 	public void updateRelatedBallotBox(final List<String> ballotIds) {
 		try {
-			for (String id : ballotIds) {
-				ODocument ballot = getDocument(id);
-				List<String> relatedIds = ballotBoxRepository.listAliases(id);
+			for (final String id : ballotIds) {
+				final ODocument ballot = getDocument(id);
+				final List<String> relatedIds = ballotBoxRepository.listAliases(id);
 				// to maintain compatibility with FE, save as comma-separated
 				// string
 				ballot.field(JsonConstants.BALLOT_BOXES, StringUtils.join(relatedIds, ","));
 				saveDocument(ballot);
 			}
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to update related ballot box.", e);
 		}
 	}
@@ -103,10 +103,10 @@ public class BallotRepository extends AbstractEntityRepository {
 	 */
 	public void updateSignedBallot(final String ballotId, final String signedBallot) {
 		try {
-			ODocument ballot = getDocument(ballotId);
+			final ODocument ballot = getDocument(ballotId);
 			ballot.field(JsonConstants.SIGNED_OBJECT, signedBallot);
 			saveDocument(ballot);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to update signed ballot.", e);
 		}
 	}

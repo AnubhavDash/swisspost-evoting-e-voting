@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -90,7 +90,8 @@ public class ConfigurationController {
 	public void uploadElectionEventConfigurationConfiguration(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) throws IOException {
+			final
+			String electionEventId) throws IOException {
 
 		validateUUID(electionEventId);
 
@@ -101,7 +102,7 @@ public class ConfigurationController {
 		}
 	}
 
-	private void uploadElectionEventData(String electionEventId) throws IOException {
+	private void uploadElectionEventData(final String electionEventId) throws IOException {
 		LOGGER.info("Uploading the configuration of election event {}", electionEventId);
 
 		LOGGER.info("Uploading administration board certificates");

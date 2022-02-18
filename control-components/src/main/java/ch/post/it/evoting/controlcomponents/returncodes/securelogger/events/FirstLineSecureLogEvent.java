@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -10,7 +10,7 @@ import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.util.Strings;
 
 public class FirstLineSecureLogEvent extends AbstractCheckpointSecureLogEvent {
-	private FirstLineSecureLogEvent(LogEvent delegate, SortedMap<SecureLogProperty, String> properties) {
+	private FirstLineSecureLogEvent(final LogEvent delegate, final SortedMap<SecureLogProperty, String> properties) {
 		super(delegate, properties);
 	}
 
@@ -27,7 +27,7 @@ public class FirstLineSecureLogEvent extends AbstractCheckpointSecureLogEvent {
 				throw new IllegalStateException("missing properties");
 			}
 
-			TreeMap<SecureLogProperty, String> props = new TreeMap<>();
+			final TreeMap<SecureLogProperty, String> props = new TreeMap<>();
 			props.put(SecureLogProperty.ENCRYPTED_KEY, encryptedHmacKey);
 			props.put(SecureLogProperty.LINES, lines);
 			props.put(SecureLogProperty.TIMESTAMP, Long.toString(delegate.getInstant().getEpochMillisecond()));

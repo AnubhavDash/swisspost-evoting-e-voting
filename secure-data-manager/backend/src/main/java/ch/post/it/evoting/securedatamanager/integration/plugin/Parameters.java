@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
@@ -15,7 +15,7 @@ public class Parameters {
 		parametersMap = new HashMap<>();
 	}
 
-	public Parameters(Map<String, String> map) {
+	public Parameters(final Map<String, String> map) {
 
 		parametersMap = map;
 	}

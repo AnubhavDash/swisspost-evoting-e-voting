@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.actions;
 
@@ -99,7 +99,7 @@ public class ExtendedAuthenticationService {
 			final Optional<ExtendedAuthChallenge> extendedAuthChallenge = challengeService.createExtendedAuthChallenge();
 			return new ExtendedAuthInformation.Builder().setAuthenticationId(authId).setAuthenticationKey(authenticationKey).setAuthenticationPin(pin)
 					.setDerivedChallenges(extendedAuthChallenge).setEncryptedSVK(encryptedSVK).build();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new GenerateAuthenticationValuesException(e);
 		}
 	}

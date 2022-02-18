@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -12,9 +12,10 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 @Service
 public class TenantCAService extends FileRootCAService {
 
-	public TenantCAService(PathResolver pathResolver,
+	public TenantCAService(final PathResolver pathResolver,
 			@Value("${tenantID}")
-					String tenantId) {
+			final
+			String tenantId) {
 		super(pathResolver, String.format(Constants.CONFIG_FILE_NAME_TENANT_CA_PATTERN, tenantId));
 	}
 }

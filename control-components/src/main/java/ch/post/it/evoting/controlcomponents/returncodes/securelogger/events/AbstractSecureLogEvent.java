@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -20,7 +20,7 @@ public abstract class AbstractSecureLogEvent implements SecureLogEvent {
 	private final LogEvent delegate;
 	private final SortedMap<SecureLogProperty, String> properties;
 
-	protected AbstractSecureLogEvent(LogEvent delegate, SortedMap<SecureLogProperty, String> properties) {
+	protected AbstractSecureLogEvent(final LogEvent delegate, final SortedMap<SecureLogProperty, String> properties) {
 		this.delegate = delegate.toImmutable();
 		this.properties = new TreeMap<>(properties);
 	}
@@ -127,7 +127,7 @@ public abstract class AbstractSecureLogEvent implements SecureLogEvent {
 	}
 
 	@Override
-	public void setEndOfBatch(boolean endOfBatch) {
+	public void setEndOfBatch(final boolean endOfBatch) {
 		delegate.setEndOfBatch(endOfBatch);
 	}
 
@@ -137,7 +137,7 @@ public abstract class AbstractSecureLogEvent implements SecureLogEvent {
 	}
 
 	@Override
-	public void setIncludeLocation(boolean locationRequired) {
+	public void setIncludeLocation(final boolean locationRequired) {
 		delegate.setIncludeLocation(locationRequired);
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.exception;
 
@@ -7,15 +7,15 @@ public class ChoiceCodesComputationServiceException extends RuntimeException {
 
 	private static final long serialVersionUID = 4050170916637297678L;
 
-	public ChoiceCodesComputationServiceException(Throwable cause) {
+	public ChoiceCodesComputationServiceException(final Throwable cause) {
 		super(cause);
 	}
 
-	public ChoiceCodesComputationServiceException(String message) {
+	public ChoiceCodesComputationServiceException(final String message) {
 		super(message);
 	}
 
-	public ChoiceCodesComputationServiceException(String message, Throwable cause) {
+	public ChoiceCodesComputationServiceException(final String message, final Throwable cause) {
 		super(message, cause);
 	}
 }

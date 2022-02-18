@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure;
 
@@ -41,13 +41,13 @@ public final class DatabaseFixture {
 	 * @throws OException  failed to save the document.
 	 */
 	public void createDocuments(final String entityName, final URL resource) throws IOException, OException {
-		JsonArray array;
-		try (JsonReader reader = Json.createReader(new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8))) {
+		final JsonArray array;
+		try (final JsonReader reader = Json.createReader(new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8))) {
 			array = reader.readArray();
 		}
-		try (ODatabaseDocument database = databaseManager.openDatabase()) {
-			for (JsonValue value : array) {
-				ODocument document = new ODocument(entityName);
+		try (final ODatabaseDocument database = databaseManager.openDatabase()) {
+			for (final JsonValue value : array) {
+				final ODocument document = new ODocument(entityName);
 				document.fromJSON(value.toString());
 				database.save(document);
 			}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
@@ -20,24 +20,24 @@ public class AllowListConverter implements AttributeConverter<List<String>, byte
 
 	final ObjectMapper objectMapper;
 
-	public AllowListConverter(ObjectMapper objectMapper) {
+	public AllowListConverter(final ObjectMapper objectMapper) {
 		this.objectMapper = objectMapper;
 	}
 
 	@Override
-	public byte[] convertToDatabaseColumn(List<String> allowList) {
+	public byte[] convertToDatabaseColumn(final List<String> allowList) {
 		try {
 			return objectMapper.writeValueAsString(allowList).getBytes(StandardCharsets.UTF_8);
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(e);
 		}
 	}
 
 	@Override
-	public List<String> convertToEntityAttribute(byte[] allowList) {
+	public List<String> convertToEntityAttribute(final byte[] allowList) {
 		try {
 			return Arrays.asList(objectMapper.readValue(new String(allowList, StandardCharsets.UTF_8), String[].class));
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(e);
 		}
 	}

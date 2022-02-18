@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -21,16 +21,16 @@ class CompositeOutputWriterTest {
 	void writeIntoQueueAllItems() throws Exception {
 
 		// given
-		List<GeneratedVotingCardOutput> inputItems = new ArrayList<>();
+		final List<GeneratedVotingCardOutput> inputItems = new ArrayList<>();
 		inputItems.add(createOutput());
 		inputItems.add(createOutput());
 		inputItems.add(createErrorOutput());
 		inputItems.add(createOutput());
 
-		List<GeneratedVotingCardOutput> outputItems = new ArrayList<>();
-		ListOutputItemWriter listOutputItemWriter = new ListOutputItemWriter(outputItems);
+		final List<GeneratedVotingCardOutput> outputItems = new ArrayList<>();
+		final ListOutputItemWriter listOutputItemWriter = new ListOutputItemWriter(outputItems);
 
-		CompositeOutputWriter sut = new CompositeOutputWriter();
+		final CompositeOutputWriter sut = new CompositeOutputWriter();
 		sut.setDelegates(Collections.singletonList(listOutputItemWriter));
 		sut.write(inputItems);
 		sut.close();

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication;
 
@@ -14,7 +14,7 @@ public class StartVotingKey {
 		this.value = value;
 	}
 
-	public static StartVotingKey ofValue(String value) {
+	public static StartVotingKey ofValue(final String value) {
 		return new StartVotingKey(value);
 	}
 

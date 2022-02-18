@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -68,7 +68,7 @@ class SignaturesVerifierServiceTest {
 	static void init() throws CertificateException, NoSuchProviderException {
 		signatureVerifier = new SignatureVerifier();
 
-		Path customerOutputPath = Paths.get("src", "test", "resources");
+		final Path customerOutputPath = Paths.get("src", "test", "resources");
 
 		integrationCAFilePath = customerOutputPath.resolve("integrationCA.pem");
 		integrationCAInvalidFilePath = customerOutputPath.resolve("integrationCA_invalid.pem");
@@ -89,7 +89,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyPrimesWrongSignature() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -108,7 +108,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyPrimesWrongTrustedCA() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -128,7 +128,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyPrimesFileNonExistent() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -148,7 +148,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyPrimesTrustedCANonExistent() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -168,7 +168,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyPrimesSignatureFileNonExistent() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -188,7 +188,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyJwt() throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -205,7 +205,7 @@ class SignaturesVerifierServiceTest {
 				.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT,
 						Constants.CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_SIGN_JSON)).thenReturn(encryptionParametersJwtPath);
 
-		VerifiableElGamalEncryptionParameters params = signaturesVerifierService.verifyEncryptionParams(ELECTION_EVENT_ID);
+		final VerifiableElGamalEncryptionParameters params = signaturesVerifierService.verifyEncryptionParams(ELECTION_EVENT_ID);
 
 		assertEquals("3", params.getGroup().getG().toString());
 	}
@@ -213,7 +213,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyJwtWrongTrustedChain() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM), trustedChainInvalidPath);
 
@@ -236,7 +236,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyJwtNonExistent() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 
@@ -259,7 +259,7 @@ class SignaturesVerifierServiceTest {
 	@Test
 	void verifyJwtInvalidSignature() throws IOException {
 
-		Path tmpPath = Files.createTempDirectory("dir");
+		final Path tmpPath = Files.createTempDirectory("dir");
 		when(pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM))
 				.thenReturn(tmpPath.resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM));
 

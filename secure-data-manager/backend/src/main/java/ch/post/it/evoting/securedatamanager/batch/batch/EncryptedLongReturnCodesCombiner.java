@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -55,7 +55,7 @@ public class EncryptedLongReturnCodesCombiner implements ItemProcessor<NodeContr
 
 		try {
 			this.trustedCertificate = (X509Certificate) PemUtils.certificateFromPem(platformRootCACertificate);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Error obtaining platform root certificate", e);
 		}
 
@@ -234,7 +234,7 @@ public class EncryptedLongReturnCodesCombiner implements ItemProcessor<NodeContr
 	private String convertToJson(final ElGamalMultiRecipientPublicKey elGamalMultiRecipientPublicKey) {
 		try {
 			return CryptoAdapters.convert(elGamalMultiRecipientPublicKey).toJson();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Failed to convert multi recipient public key to single recipient public key json.");
 		}
 	}

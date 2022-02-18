@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -20,7 +20,7 @@ public class GeneratedVotingCardOutputWriter implements ItemWriter<GeneratedVoti
 
 	@Override
 	public void write(final List<? extends GeneratedVotingCardOutput> items) throws Exception {
-		for (GeneratedVotingCardOutput item : items) {
+		for (final GeneratedVotingCardOutput item : items) {
 			queue.put(item);
 		}
 	}

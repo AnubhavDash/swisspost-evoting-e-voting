@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
@@ -89,7 +89,7 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 
 		assertEquals(result.getChoiceCodesEncryptionPublicKey(), expectedCombinedKey);
 
-		for (ElGamalPublicKey nonCombinedChoiceCodeEncryptionPublicKey : result.getNonCombinedChoiceCodesEncryptionPublicKeys()) {
+		for (final ElGamalPublicKey nonCombinedChoiceCodeEncryptionPublicKey : result.getNonCombinedChoiceCodesEncryptionPublicKeys()) {
 			assertEquals(nonCombinedChoiceCodeEncryptionPublicKey, choiceCodesKey);
 		}
 	}
@@ -98,7 +98,7 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 
 		final Properties props = new Properties();
 
-		try (InputStream input = Thread.currentThread().getContextClassLoader()
+		try (final InputStream input = Thread.currentThread().getContextClassLoader()
 				.getResourceAsStream("certificateProperties/verificationCardSetX509Certificate.properties")) {
 			props.load(input);
 		}
@@ -106,7 +106,7 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 		return props;
 	}
 
-	private VerificationCardSetCredentialInputDataPack createInputDataPack(String alias) {
+	private VerificationCardSetCredentialInputDataPack createInputDataPack(final String alias) {
 
 		final CredentialProperties credentialProperties = new CredentialProperties();
 		credentialProperties.setAlias(new LinkedHashMap<>(1));

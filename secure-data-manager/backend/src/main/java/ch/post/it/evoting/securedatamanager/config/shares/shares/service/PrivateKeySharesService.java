@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.service;
 
@@ -25,14 +25,14 @@ public final class PrivateKeySharesService {
 
 	public List<Share> split(final PrivateKey privateKey, final int n, final int threshold) throws KeyException {
 
-		RSAPrivateKey rsaPrivateKey = (RSAPrivateKey) privateKey;
-		byte[] secretForShamir = privateKeySerializer.serialize(privateKey);
+		final RSAPrivateKey rsaPrivateKey = (RSAPrivateKey) privateKey;
+		final byte[] secretForShamir = privateKeySerializer.serialize(privateKey);
 
 		try {
-			ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
+			final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
 			return new ArrayList<>(
 					thresholdSecretSharingServiceAPI.split(secretForShamir, n, threshold, rsaPrivateKey.getModulus().nextProbablePrime()));
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyException("An error occurred while trying to split the private key", e);
 		}
 	}

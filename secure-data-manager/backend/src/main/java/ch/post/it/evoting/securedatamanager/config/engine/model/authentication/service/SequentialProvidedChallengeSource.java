@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -40,12 +40,12 @@ public class SequentialProvidedChallengeSource {
 			final CSVParser parser = new CSVParserBuilder().withSeparator(';').build();
 			providedChallengeCSVReader = new CSVReaderBuilder(fReader).withCSVParser(parser).build();
 
-		} catch (FileNotFoundException e) {
+		} catch (final FileNotFoundException e) {
 			closeProvidedChallengeCSVReader();
 			LOGGER.error("Could not find provided challenge input data file: {}", providedChallengePath);
 			throw new SequentialProvidedChallengeSourceException(
 					String.format("Could not find provided challenge input data file: %s", providedChallengePath.toString()), e);
-		} catch (RuntimeException e) {
+		} catch (final RuntimeException e) {
 			closeProvidedChallengeCSVReader();
 			throw e;
 		}
@@ -53,9 +53,9 @@ public class SequentialProvidedChallengeSource {
 
 	public ProvidedChallenges next() {
 
-		String alias;
-		List<String> challenges;
-		String[] nextLine;
+		final String alias;
+		final List<String> challenges;
+		final String[] nextLine;
 
 		try {
 			synchronized (providedChallengeCSVReader) {
@@ -69,10 +69,10 @@ public class SequentialProvidedChallengeSource {
 				closeProvidedChallengeCSVReader();
 				return null;
 			}
-		} catch (IOException | CsvValidationException e) {
+		} catch (final IOException | CsvValidationException e) {
 			closeProvidedChallengeCSVReader();
 			throw new ConfigurationEngineException("Error retrieving the next challenge", e);
-		} catch (RuntimeException e) {
+		} catch (final RuntimeException e) {
 			closeProvidedChallengeCSVReader();
 			throw e;
 		}
@@ -85,7 +85,7 @@ public class SequentialProvidedChallengeSource {
 			if (providedChallengeCSVReader != null) {
 				providedChallengeCSVReader.close();
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error trying to close file reader.");
 			throw new SequentialProvidedChallengeSourceException("Error trying to close file reader.", e);
 		}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.domain.election.helpers;
 
@@ -29,7 +29,7 @@ public class CertificateParametersLoader {
 
 	public CertificateParameters load(final Properties properties, final CertificateParameters.Type type) {
 
-		CertificateParameters certificateParameters = new CertificateParameters();
+		final CertificateParameters certificateParameters = new CertificateParameters();
 
 		certificateParameters.setType(type);
 		certificateParameters.setUserSubjectCn(getProperty(properties, SUBJECT_COMMON_NAME_PROPERTY_NAME));
@@ -46,7 +46,7 @@ public class CertificateParametersLoader {
 	}
 
 	private String getProperty(final Properties properties, final String name) {
-		String value = properties.getProperty(name);
+		final String value = properties.getProperty(name);
 		return replacements.applyReplacements(value);
 	}
 }

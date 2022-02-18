@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -77,8 +77,7 @@ public class ElectoralAuthorityController {
 	}
 
 	/**
-	 * Execute the constitute action: create keypair, split private key into shares and keep them in
-	 * memory.
+	 * Execute the constitute action: create keypair, split private key into shares and keep them in memory.
 	 *
 	 * @param electionEventId      the election event id.
 	 * @param electoralAuthorityId the electoral authority id.
@@ -110,7 +109,7 @@ public class ElectoralAuthorityController {
 	@ApiOperation(value = "Check smartcard reader status", notes = "Checks the smartcard reader status.", response = SmartCardStatus.class)
 	public ResponseEntity<SmartCardStatus> status() {
 
-		SmartCardStatus status = electoralAuthorityService.getSmartCardReaderStatus();
+		final SmartCardStatus status = electoralAuthorityService.getSmartCardReaderStatus();
 
 		return new ResponseEntity<>(status, HttpStatus.OK);
 	}
@@ -161,7 +160,7 @@ public class ElectoralAuthorityController {
 		validateUUID(electionEventId);
 		validateUUID(electoralAuthorityId);
 
-		ActivateOutputData output = electoralAuthorityService.activate(electionEventId, electoralAuthorityId);
+		final ActivateOutputData output = electoralAuthorityService.activate(electionEventId, electoralAuthorityId);
 		return new ResponseEntity<>(output, HttpStatus.OK);
 	}
 
@@ -179,18 +178,20 @@ public class ElectoralAuthorityController {
 			final String electoralAuthorityId,
 			@ApiParam(value = "Integer", required = true)
 			@PathVariable
-					Integer shareNumber,
+			final
+			Integer shareNumber,
 			@ApiParam(value = "ReadShareInputData", required = true)
 			@RequestBody
-					ReadShareInputData inputData) throws ResourceNotFoundException, SharesException {
+			final
+			ReadShareInputData inputData) throws ResourceNotFoundException, SharesException {
 
 		validateUUID(electionEventId);
 		validateUUID(electoralAuthorityId);
 
-		String share = electoralAuthorityService
+		final String share = electoralAuthorityService
 				.readShare(electionEventId, electoralAuthorityId, shareNumber, inputData.getPin(), inputData.getPublicKeyPEM());
 
-		ReadShareOutputData outputData = new ReadShareOutputData();
+		final ReadShareOutputData outputData = new ReadShareOutputData();
 		outputData.setSerializedShare(share);
 
 		return new ResponseEntity<>(outputData, HttpStatus.OK);
@@ -211,27 +212,26 @@ public class ElectoralAuthorityController {
 			final String electoralAuthorityId,
 			@ApiParam(value = "ReconstructInputData", required = true)
 			@RequestBody
-					ReconstructInputData inputData) throws SharesException, GeneralCryptoLibException {
+			final
+			ReconstructInputData inputData) throws SharesException, GeneralCryptoLibException {
 
 		validateUUID(electionEventId);
 		validateUUID(electoralAuthorityId);
 
-		String serializedPrivateKey = electoralAuthorityService
+		final String serializedPrivateKey = electoralAuthorityService
 				.reconstruct(electoralAuthorityId, inputData.getSerializedShares(), inputData.getSerializedPublicKey());
-		ReconstructOutputData output = new ReconstructOutputData();
+		final ReconstructOutputData output = new ReconstructOutputData();
 		output.setSerializedPrivateKey(serializedPrivateKey);
 		return new ResponseEntity<>(output, HttpStatus.OK);
 	}
 
 	/**
-	 * Change the state of the electoral authority from constituted to signed for a given election
-	 * event and electoral authority id.
+	 * Change the state of the electoral authority from constituted to signed for a given election event and electoral authority id.
 	 *
 	 * @param electionEventId      the election event id.
 	 * @param electoralAuthorityId the electoral authority id.
-	 * @return HTTP status code 200 - If the electoral authority is successfully signed. HTTP status
-	 * code 404 - If the resource is not found. HTTP status code 412 - If the electoral
-	 * authority is already signed.
+	 * @return HTTP status code 200 - If the electoral authority is successfully signed. HTTP status code 404 - If the resource is not found. HTTP
+	 * status code 412 - If the electoral authority is already signed.
 	 */
 	@PutMapping(value = "/electionevent/{electionEventId}/electoralauthority/{electoralAuthorityId}")
 	@ApiOperation(value = "Sign electoral authority", notes = "Service to change the state of the electoral authority from constituted to signed "
@@ -240,13 +240,16 @@ public class ElectoralAuthorityController {
 	public ResponseEntity<Void> signElectoralAuthority(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId,
+			final
+			String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electoralAuthorityId,
+			final
+			String electoralAuthorityId,
 			@ApiParam(value = "ElectoralAuthoritySignInputData", required = true)
 			@RequestBody
-					ElectoralAuthoritySignInputData inputData) {
+			final
+			ElectoralAuthoritySignInputData inputData) {
 
 		validateUUID(electionEventId);
 		validateUUID(electoralAuthorityId);
@@ -259,10 +262,10 @@ public class ElectoralAuthorityController {
 				LOGGER.error("An error occurred while fetching the given electoral authority to sign");
 				return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
 			}
-		} catch (ResourceNotFoundException e) {
+		} catch (final ResourceNotFoundException e) {
 			LOGGER.error("An error occurred while fetching the given electoral authority to sign", e);
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 			LOGGER.error("An error occurred while signing the given electoral authority", e);
 			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
 		}

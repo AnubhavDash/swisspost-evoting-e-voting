@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger;
 
@@ -66,8 +66,8 @@ public class SecureLogAppender extends AbstractAppender {
 	private byte[] currentHmacKey;
 	private KeysManager keysManager;
 
-	protected SecureLogAppender(String name, Filter filter, SecureLogLayout layout, String fileName, String filePattern, String sizePolicy,
-			int linesBetweenCheckPoints) {
+	protected SecureLogAppender(final String name, final Filter filter, final SecureLogLayout layout, final String fileName, final String filePattern, final String sizePolicy,
+			final int linesBetweenCheckPoints) {
 		super(name, filter, layout, false, new Property[0]);
 
 		delegate = RollingFileAppender.newBuilder()
@@ -89,7 +89,7 @@ public class SecureLogAppender extends AbstractAppender {
 	}
 
 	public static SecureLogAppender getAppender() {
-		Logger logger = (Logger) LogManager.getLogger("SecureLog");
+		final Logger logger = (Logger) LogManager.getLogger("SecureLog");
 		final Map<String, Appender> appenders = logger.getAppenders();
 		return (SecureLogAppender) appenders.get("SecureLogAppender");
 	}
@@ -106,7 +106,7 @@ public class SecureLogAppender extends AbstractAppender {
 	}
 
 	@Override
-	public boolean stop(long timeout, TimeUnit timeUnit) {
+	public boolean stop(final long timeout, final TimeUnit timeUnit) {
 		if (delegate.isStopped()) {
 			getHandler().error("delegate stopped before main");
 		}
@@ -114,7 +114,7 @@ public class SecureLogAppender extends AbstractAppender {
 		if (keysManager != null && keysManager.hasNodeKeys()) {
 			try {
 				delegate.append(createCheckpointLogEvent(CHECKPOINT_REASON_LAST_LINE));
-			} catch (GeneralSecurityException e) {
+			} catch (final GeneralSecurityException e) {
 				getStatusLogger().error(e);
 				getHandler().error("failed to log final checkpoint", e);
 			}
@@ -126,7 +126,7 @@ public class SecureLogAppender extends AbstractAppender {
 	}
 
 	@Override
-	public synchronized void append(LogEvent event) {
+	public synchronized void append(final LogEvent event) {
 		if (!isStarted() || keysManager == null) {
 			throw new IllegalStateException("SecureLogAppender " + getName() + " is not active");
 		}
@@ -136,7 +136,7 @@ public class SecureLogAppender extends AbstractAppender {
 				delegate.append(createCheckpointLogEvent(CHECKPOINT_REASON_PRE_ROLLOVER));
 				delegate.getManager().rollover();
 				delegate.append(createCheckpointLogEvent(CHECKPOINT_REASON_POST_ROLLOVER));
-			} catch (GeneralSecurityException e) {
+			} catch (final GeneralSecurityException e) {
 				getHandler().error("Failed to log rollover checkpoint", event, e);
 			}
 			lastCheckpointLine = lineNumber.get();
@@ -147,14 +147,14 @@ public class SecureLogAppender extends AbstractAppender {
 		if (lineNumber.get() - lastCheckpointLine >= linesBetweenCheckPoints) {
 			try {
 				delegate.append(createCheckpointLogEvent(CHECKPOINT_REASON_LINE_COUNTER));
-			} catch (GeneralSecurityException e) {
+			} catch (final GeneralSecurityException e) {
 				getHandler().error("Failed to log", event, e);
 			}
 			lastCheckpointLine = lineNumber.get();
 		}
 	}
 
-	public void setKeysManager(KeysManager keysManager) {
+	public void setKeysManager(final KeysManager keysManager) {
 		this.keysManager = keysManager;
 	}
 
@@ -163,21 +163,21 @@ public class SecureLogAppender extends AbstractAppender {
 			if (keysManager != null) {
 				delegate.append(createFirstLineLogEvent());
 			}
-		} catch (GeneralSecurityException e) {
+		} catch (final GeneralSecurityException e) {
 			getHandler().error("Failed to create checkpoint", e);
 		}
 	}
 
-	private RegularSecureLogEvent createRegularLogEvent(LogEvent event) {
+	private RegularSecureLogEvent createRegularLogEvent(final LogEvent event) {
 		final String message = layout.innerSerializable(event);
-		byte[] currentHmac = computeHmacForRegularEvent(event, message);
+		final byte[] currentHmac = computeHmacForRegularEvent(event, message);
 		// Prepare for the next event
 		previousHmac = currentHmac.clone();
 		return SecureLogEventFactory.regularEvent(event, currentHmac, lineNumber.getAndIncrement());
 	}
 
-	private byte[] computeHmacForRegularEvent(LogEvent event, String message) {
-		HMac hmacFunction = getHmacFunction();
+	private byte[] computeHmacForRegularEvent(final LogEvent event, final String message) {
+		final HMac hmacFunction = getHmacFunction();
 
 		final byte[] timestampBytes = integerToByteArray(BigInteger.valueOf(event.getTimeMillis()));
 		final byte[] messageBytes = message.getBytes(StandardCharsets.UTF_8);
@@ -192,7 +192,7 @@ public class SecureLogAppender extends AbstractAppender {
 	}
 
 	private LogEvent createFirstLineLogEvent() throws GeneralSecurityException {
-		LogEvent baseEvent = Log4jLogEvent.newBuilder()
+		final LogEvent baseEvent = Log4jLogEvent.newBuilder()
 				.setMessage(new SimpleMessage(String.format(CHECKPOINT_MESSAGE, CHECKPOINT_REASON_FIRST_LINE)))
 				.setLevel(Level.INFO)
 				.setLoggerName(this.getClass().getSimpleName())
@@ -203,7 +203,7 @@ public class SecureLogAppender extends AbstractAppender {
 
 		final String message = layout.innerSerializable(baseEvent);
 
-		byte[] currentHmac = computeHmacForCheckpoint(baseEvent, new byte[0], encryptedHmacKey, message);
+		final byte[] currentHmac = computeHmacForCheckpoint(baseEvent, new byte[0], encryptedHmacKey, message);
 
 		final byte[] sig = signCheckpoint(baseEvent, new byte[0], encryptedHmacKey, message, currentHmac);
 
@@ -212,9 +212,9 @@ public class SecureLogAppender extends AbstractAppender {
 		return SecureLogEventFactory.firstLineEvent(baseEvent, encryptedHmacKey, linesBetweenCheckPoints, currentHmac, sig);
 	}
 
-	private LogEvent createCheckpointLogEvent(String reason) throws GeneralSecurityException {
+	private LogEvent createCheckpointLogEvent(final String reason) throws GeneralSecurityException {
 
-		LogEvent baseEvent = Log4jLogEvent.newBuilder()
+		final LogEvent baseEvent = Log4jLogEvent.newBuilder()
 				.setMessage(new SimpleMessage(String.format(CHECKPOINT_MESSAGE, reason)))
 				.setLevel(Level.INFO)
 				.setLoggerName(this.getClass().getSimpleName())
@@ -233,7 +233,7 @@ public class SecureLogAppender extends AbstractAppender {
 
 		final String message = layout.innerSerializable(baseEvent);
 
-		byte[] currentHmac = computeHmacForCheckpoint(baseEvent, previousHmacKey, encryptedHmacKey, message);
+		final byte[] currentHmac = computeHmacForCheckpoint(baseEvent, previousHmacKey, encryptedHmacKey, message);
 
 		final byte[] signature = signCheckpoint(baseEvent, previousHmacKey, encryptedHmacKey, message, currentHmac);
 
@@ -254,8 +254,8 @@ public class SecureLogAppender extends AbstractAppender {
 		csprng.nextBytes(currentHmacKey);
 	}
 
-	private byte[] computeHmacForCheckpoint(LogEvent baseEvent, byte[] previousHmacKey, byte[] encryptedHmacKey, String message) {
-		HMac hmacFunction = getHmacFunction();
+	private byte[] computeHmacForCheckpoint(final LogEvent baseEvent, final byte[] previousHmacKey, final byte[] encryptedHmacKey, final String message) {
+		final HMac hmacFunction = getHmacFunction();
 
 		final byte[] linesBytes = integerToByteArray(BigInteger.valueOf(linesBetweenCheckPoints));
 		final byte[] timestampBytes = integerToByteArray(BigInteger.valueOf(baseEvent.getTimeMillis()));
@@ -274,7 +274,8 @@ public class SecureLogAppender extends AbstractAppender {
 		return hmac;
 	}
 
-	private byte[] signCheckpoint(LogEvent baseEvent, byte[] previousHmacKey, byte[] encryptedHmacKey, String message, byte[] currentHmac)
+	private byte[] signCheckpoint(
+			final LogEvent baseEvent, final byte[] previousHmacKey, final byte[] encryptedHmacKey, final String message, final byte[] currentHmac)
 			throws GeneralSecurityException {
 		final Signature signature = Signature.getInstance("SHA256withRSA");
 
@@ -296,8 +297,8 @@ public class SecureLogAppender extends AbstractAppender {
 	}
 
 	private byte[] encryptHmacKey() throws GeneralSecurityException {
-		Cipher c = Cipher.getInstance("RSA/NONE/OAEPWithSHA256AndMGF1Padding", "BC");
-		OAEPParameterSpec oaepSpec = new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT);
+		final Cipher c = Cipher.getInstance("RSA/NONE/OAEPWithSHA256AndMGF1Padding", "BC");
+		final OAEPParameterSpec oaepSpec = new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT);
 		final PublicKey publicKey = keysManager.nodeLogEncryptionPublicKey();
 		c.init(Cipher.ENCRYPT_MODE, publicKey, oaepSpec);
 		return c.doFinal(currentHmacKey);

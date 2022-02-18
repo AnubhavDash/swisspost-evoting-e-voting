@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -70,11 +70,12 @@ public class ElectionEventController {
 	public ResponseEntity<Void> secureElectionEvent(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) throws IOException {
+			final
+			String electionEventId) throws IOException {
 
 		validateUUID(electionEventId);
 
-		DataGeneratorResponse response = electionEventService.create(electionEventId);
+		final DataGeneratorResponse response = electionEventService.create(electionEventId);
 
 		if (response.isSuccessful()) {
 			return new ResponseEntity<>(HttpStatus.CREATED);
@@ -96,12 +97,13 @@ public class ElectionEventController {
 	public ResponseEntity<String> getElectionEvent(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-					String electionEventId) {
+			final
+			String electionEventId) {
 
 		validateUUID(electionEventId);
 
-		String result = electionEventRepository.find(electionEventId);
-		JsonObject jsonObject = JsonUtils.getJsonObject(result);
+		final String result = electionEventRepository.find(electionEventId);
+		final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 		if (!jsonObject.isEmpty()) {
 			return new ResponseEntity<>(result, HttpStatus.OK);
 		}
@@ -122,7 +124,7 @@ public class ElectionEventController {
 
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
 	@ExceptionHandler(Exception.class)
-	public ResponseEntity<String> error(HttpServletRequest req, Exception exception) {
+	public ResponseEntity<String> error(final HttpServletRequest req, final Exception exception) {
 		LOGGER.error("Failed to process request to '{}.", req.getRequestURI(), exception);
 		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).contentType(MediaType.TEXT_PLAIN)
 				.body(ExceptionUtils.getRootCauseMessage(exception));

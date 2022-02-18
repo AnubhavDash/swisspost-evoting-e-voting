@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.sdmconfig;
 
@@ -14,7 +14,7 @@ public class SdmConfigData {
 		return config;
 	}
 
-	public void setConfig(Map<String, Object> config) {
+	public void setConfig(final Map<String, Object> config) {
 		this.config = config;
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
@@ -63,9 +63,9 @@ class MixDecryptMessageConsumerTest {
 			BigInteger.valueOf(2));
 
 	private static final ElGamalGenerator elGamalGenerator = new ElGamalGenerator(gqGroup);
-
+	@Autowired
+	NodeKeysActivator nodeKeysActivator;
 	private MixnetInitialPayload payload;
-
 	@Autowired
 	private KeysManager keysManager;
 	@Autowired
@@ -74,33 +74,11 @@ class MixDecryptMessageConsumerTest {
 	private MixDecryptMessageConsumer mixDecryptMessageConsumer;
 	@Autowired
 	private CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
-
-	@Autowired
-	NodeKeysActivator nodeKeysActivator;
-
 	@MockBean
 	private RabbitTemplate rabbitTemplate;
 
 	@Autowired
 	private ElectionSigningKeysService electionSigningKeysService;
-
-	@TestConfiguration
-	public static class TestConfig {
-
-		private static final KeyServicesMock KEY_SERVICES_MOCK =  new KeyServicesMock();
-
-		@Bean
-		@Primary
-		public KeysManager getMockKeyManager() throws GeneralCryptoLibException, KeyManagementException {
-			return KEY_SERVICES_MOCK.keyManager();
-		}
-
-		@Bean
-		@Primary
-		public ElectionSigningKeysService getMockElectionSigningKeysService() throws GeneralCryptoLibException, KeyManagementException {
-			return KEY_SERVICES_MOCK.electionSigningKeysService();
-		}
-	}
 
 	@BeforeEach
 	void setup() throws PayloadSignatureException, KeyManagementException {
@@ -109,7 +87,7 @@ class MixDecryptMessageConsumerTest {
 
 		payload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, encryptedVotes, electionPublicKey);
 		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(payload);
-		X509Certificate[] certificateChain = new X509Certificate[1];
+		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
 				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
@@ -123,7 +101,7 @@ class MixDecryptMessageConsumerTest {
 
 		mixDecryptMessageConsumer.onMessage(message);
 
-		MixnetState outputMixnetState = getOutputMixnetState();
+		final MixnetState outputMixnetState = getOutputMixnetState();
 		assertErrorMessage(mixnetState, outputMixnetState,
 				"The following fields present validation errors: [Node to visit is expected to be 1, but was 4]");
 	}
@@ -135,7 +113,7 @@ class MixDecryptMessageConsumerTest {
 
 		mixDecryptMessageConsumer.onMessage(message);
 
-		MixnetState outputMixnetState = getOutputMixnetState();
+		final MixnetState outputMixnetState = getOutputMixnetState();
 		assertErrorMessage(mixnetState, outputMixnetState, "The following fields present validation errors: [No payload provided]");
 	}
 
@@ -146,7 +124,7 @@ class MixDecryptMessageConsumerTest {
 
 		mixDecryptMessageConsumer.onMessage(message);
 
-		MixnetState outputMixnetState = getOutputMixnetState();
+		final MixnetState outputMixnetState = getOutputMixnetState();
 		assertNull(outputMixnetState.getMixnetError());
 		assertNotEquals(mixnetState, outputMixnetState);
 		assertNotNull(outputMixnetState.getPayload());
@@ -166,9 +144,10 @@ class MixDecryptMessageConsumerTest {
 		final ElGamalGenerator otherGenerator = new ElGamalGenerator(otherGqGroup);
 		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(otherGenerator.genRandomCiphertextVector(2, 1));
 		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(2);
-		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
+		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes,
+				otherElectionPublicKey);
 		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(otherPayload);
-		X509Certificate[] certificateChain = new X509Certificate[1];
+		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
 				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
@@ -179,12 +158,10 @@ class MixDecryptMessageConsumerTest {
 
 		mixDecryptMessageConsumer.onMessage(message);
 
-		MixnetState outputMixnetState = getOutputMixnetState();
+		final MixnetState outputMixnetState = getOutputMixnetState();
 		assertErrorMessage(mixnetState, outputMixnetState,
 				"Incompatible input arguments: The remaining election public key and the ccm election key must have the same group.");
 	}
-
-	// Utility functions
 
 	/**
 	 * Asserts that both MixnetStates are the same, with the output MixnetState having an error message in addition.
@@ -202,6 +179,8 @@ class MixDecryptMessageConsumerTest {
 		assertEquals(errorMessage, outputMixnetState.getMixnetError());
 	}
 
+	// Utility functions
+
 	/**
 	 * Serializes a MixnetState and puts it into a Message.
 	 *
@@ -211,8 +190,8 @@ class MixDecryptMessageConsumerTest {
 	 */
 	private Message createMessage(final MixnetState mixnetState) throws JsonProcessingException {
 		final String mixnetStateJson = objectMapper.writeValueAsString(mixnetState);
-		byte[] serializedMixnetState = mixnetStateJson.getBytes(StandardCharsets.UTF_8);
-		byte[] byteContent = new byte[serializedMixnetState.length + 1];
+		final byte[] serializedMixnetState = mixnetStateJson.getBytes(StandardCharsets.UTF_8);
+		final byte[] byteContent = new byte[serializedMixnetState.length + 1];
 		byteContent[0] = 0;
 		System.arraycopy(serializedMixnetState, 0, byteContent, 1, serializedMixnetState.length);
 
@@ -226,12 +205,30 @@ class MixDecryptMessageConsumerTest {
 	 * @throws IOException if the sending of the MixnetState failed or it could not be deserialized.
 	 */
 	private MixnetState getOutputMixnetState() throws IOException {
-		ArgumentCaptor<byte[]> argumentCaptor = ArgumentCaptor.forClass(byte[].class);
+		final ArgumentCaptor<byte[]> argumentCaptor = ArgumentCaptor.forClass(byte[].class);
 		verify(rabbitTemplate).convertAndSend(any(), argumentCaptor.capture());
 		final byte[] update = argumentCaptor.getValue();
-		byte[] mixnetStateBytes = new byte[update.length - 1];
+		final byte[] mixnetStateBytes = new byte[update.length - 1];
 		System.arraycopy(update, 1, mixnetStateBytes, 0, update.length - 1);
 
 		return objectMapper.readValue(mixnetStateBytes, MixnetState.class);
+	}
+
+	@TestConfiguration
+	public static class TestConfig {
+
+		private static final KeyServicesMock KEY_SERVICES_MOCK = new KeyServicesMock();
+
+		@Bean
+		@Primary
+		public KeysManager getMockKeyManager() throws GeneralCryptoLibException, KeyManagementException {
+			return KEY_SERVICES_MOCK.keyManager();
+		}
+
+		@Bean
+		@Primary
+		public ElectionSigningKeysService getMockElectionSigningKeysService() throws GeneralCryptoLibException, KeyManagementException {
+			return KEY_SERVICES_MOCK.electionSigningKeysService();
+		}
 	}
 }

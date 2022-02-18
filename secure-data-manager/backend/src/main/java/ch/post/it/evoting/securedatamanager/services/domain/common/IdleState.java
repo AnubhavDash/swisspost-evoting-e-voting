@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.common;
 
@@ -15,7 +15,7 @@ public class IdleState {
 		return idle;
 	}
 
-	public void setIdle(boolean idle) {
+	public void setIdle(final boolean idle) {
 		this.idle = idle;
 	}
 }

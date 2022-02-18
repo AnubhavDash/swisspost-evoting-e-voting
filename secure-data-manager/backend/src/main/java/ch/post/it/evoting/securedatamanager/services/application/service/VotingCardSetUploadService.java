@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -76,38 +76,38 @@ public class VotingCardSetUploadService {
 
 	public void uploadSynchronizableVotingCardSets(final String electionEvent) {
 
-		Map<String, Object> votingCardSetsParams = new HashMap<>();
+		final Map<String, Object> votingCardSetsParams = new HashMap<>();
 		addSigned(votingCardSetsParams);
 		addPendingToSynchronize(votingCardSetsParams);
 		addElectionEventIdIfNotNull(electionEvent, votingCardSetsParams);
 
-		String votingCardSetDocuments = votingCardSetRepository.list(votingCardSetsParams);
+		final String votingCardSetDocuments = votingCardSetRepository.list(votingCardSetsParams);
 
-		JsonArray votingCardSets = JsonUtils.getJsonObject(votingCardSetDocuments).getJsonArray(JsonConstants.RESULT);
+		final JsonArray votingCardSets = JsonUtils.getJsonObject(votingCardSetDocuments).getJsonArray(JsonConstants.RESULT);
 
 		for (int i = 0; i < votingCardSets.size(); i++) {
 
-			JsonObject votingCardSetInArray = votingCardSets.getJsonObject(i);
-			String electionEventId = votingCardSetInArray.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
+			final JsonObject votingCardSetInArray = votingCardSets.getJsonObject(i);
+			final String electionEventId = votingCardSetInArray.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
 
-			JsonObject eEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
-			JsonObject adminBoard = eEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
+			final JsonObject eEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
+			final JsonObject adminBoard = eEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
 
-			String adminBoardId = adminBoard.getString(JsonConstants.ID);
+			final String adminBoardId = adminBoard.getString(JsonConstants.ID);
 
-			String votingCardSetId = votingCardSetInArray.getString(JsonConstants.ID);
-			String verificationCardSetId = votingCardSetInArray.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
+			final String votingCardSetId = votingCardSetInArray.getString(JsonConstants.ID);
+			final String verificationCardSetId = votingCardSetInArray.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
 
-			Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path voterMaterialPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERMATERIAL).resolve(votingCardSetId);
 
-			Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path voteVerificationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId);
 
-			Path extendedAuthenticationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final Path extendedAuthenticationPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_FILE_EXTENDED_AUTHENTICATION_DATA).resolve(votingCardSetId);
 
-			JsonObjectBuilder builder = Json.createObjectBuilder();
+			final JsonObjectBuilder builder = Json.createObjectBuilder();
 			try {
 				LOGGER.info("Uploading voter material configuration");
 				uploadVoterMaterialContents(voterMaterialPath, electionEventId, votingCardSetId, adminBoardId);
@@ -120,7 +120,7 @@ public class VotingCardSetUploadService {
 				builder.add(JsonConstants.SYNCHRONIZED, SynchronizeStatus.SYNCHRONIZED.getIsSynchronized().toString());
 				builder.add(JsonConstants.DETAILS, SynchronizeStatus.SYNCHRONIZED.getStatus());
 				LOGGER.info("The voting card and verification card sets where successfully uploaded");
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("An error occurred while uploading the signed voting card set and verification card set", e);
 				builder.add(JsonConstants.ID, votingCardSetId);
 				builder.add(JsonConstants.DETAILS, SynchronizeStatus.FAILED.getStatus());
@@ -146,9 +146,9 @@ public class VotingCardSetUploadService {
 
 	private void uploadVoterMaterialContents(final Path voterMaterialPath, final String electionEventId, final String votingCardSetId,
 			final String adminBoardId) throws IOException {
-		try (DirectoryStream<Path> files = newDirectoryStream(voterMaterialPath, Constants.CSV_GLOB)) {
-			for (Path file : files) {
-				String name = file.getFileName().toString();
+		try (final DirectoryStream<Path> files = newDirectoryStream(voterMaterialPath, Constants.CSV_GLOB)) {
+			for (final Path file : files) {
+				final String name = file.getFileName().toString();
 				if (name.startsWith(Constants.CONFIG_FILE_NAME_VOTER_INFORMATION)) {
 					LOGGER.info("Uploading voter information file {} and its signature", name);
 					uploadVoterInformationFromCSV(electionEventId, votingCardSetId, adminBoardId, file);
@@ -162,9 +162,9 @@ public class VotingCardSetUploadService {
 
 	private void uploadVoteVerificationContents(final Path voteVerificationPath, final String electionEventId, final String verificationCardSetId,
 			final String adminBoardId) throws IOException {
-		try (DirectoryStream<Path> files = newDirectoryStream(voteVerificationPath, Constants.CSV_GLOB)) {
-			for (Path file : files) {
-				String name = file.getFileName().toString();
+		try (final DirectoryStream<Path> files = newDirectoryStream(voteVerificationPath, Constants.CSV_GLOB)) {
+			for (final Path file : files) {
+				final String name = file.getFileName().toString();
 				if (name.startsWith(Constants.CONFIG_FILE_NAME_CODES_MAPPING)) {
 					LOGGER.info("Uploading codes mapping file {} and its signature", name);
 					uploadCodesMappingFromCSV(electionEventId, verificationCardSetId, adminBoardId, file);
@@ -180,7 +180,7 @@ public class VotingCardSetUploadService {
 	private void uploadVoterInformationFromCSV(final String electionEventId, final String votingCardSetId, final String adminBoardId,
 			final Path filePath) throws IOException {
 
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
+		try (final InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
 
 			votingCardSetUploadRepository.uploadVoterInformation(electionEventId, votingCardSetId, adminBoardId, stream);
 
@@ -190,7 +190,7 @@ public class VotingCardSetUploadService {
 	private void uploadCredentialDataFromCSV(final String electionEventId, final String votingCardSetId, final String adminBoardId,
 			final Path filePath) throws IOException {
 
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
+		try (final InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
 
 			votingCardSetUploadRepository.uploadCredentialData(electionEventId, votingCardSetId, adminBoardId, stream);
 
@@ -200,7 +200,7 @@ public class VotingCardSetUploadService {
 	private void uploadCodesMappingFromCSV(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
 			final Path filePath) throws IOException {
 
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
+		try (final InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
 
 			verificationCardSetUploadRepository.uploadCodesMapping(electionEventId, verificationCardSetId, adminBoardId, stream);
 
@@ -210,7 +210,7 @@ public class VotingCardSetUploadService {
 	private void uploadVerificationCardDataFromCSV(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
 			final Path filePath) throws IOException {
 
-		try (InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
+		try (final InputStream stream = signatureService.newCSVAndSignatureInputStream(filePath)) {
 
 			verificationCardSetUploadRepository.uploadVerificationCardData(electionEventId, verificationCardSetId, adminBoardId, stream);
 
@@ -219,11 +219,11 @@ public class VotingCardSetUploadService {
 
 	private void uploadVerificationCardSetDataFromJSON(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
 			final Path filePath) throws IOException {
-		Path verificationCardSetPath = filePath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA);
-		Path verificationContextPath = filePath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
-		JsonObject verificationCardSetData = JsonUtils.getJsonObject(new String(Files.readAllBytes(verificationCardSetPath), StandardCharsets.UTF_8));
-		JsonObject verificationContextData = JsonUtils.getJsonObject(new String(Files.readAllBytes(verificationContextPath), StandardCharsets.UTF_8));
-		JsonObject jsonInput = Json.createObjectBuilder().add(CONSTANT_VERIFICATIONCARDSETDATA, verificationCardSetData.toString())
+		final Path verificationCardSetPath = filePath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA);
+		final Path verificationContextPath = filePath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
+		final JsonObject verificationCardSetData = JsonUtils.getJsonObject(new String(Files.readAllBytes(verificationCardSetPath), StandardCharsets.UTF_8));
+		final JsonObject verificationContextData = JsonUtils.getJsonObject(new String(Files.readAllBytes(verificationContextPath), StandardCharsets.UTF_8));
+		final JsonObject jsonInput = Json.createObjectBuilder().add(CONSTANT_VERIFICATIONCARDSETDATA, verificationCardSetData.toString())
 				.add(CONSTANT_VOTEVERIFICATIONCONTEXTDATA, verificationContextData.toString()).build();
 
 		LOGGER.info("Uploading verification card set and context configuration");

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -14,8 +14,9 @@ public class PropertiesBasedJobSelectionStrategy {
 	private static final String PREFIX = Constants.VOTING_CARD_SET_GENERATION;
 	private final String qualifier;
 
-	public PropertiesBasedJobSelectionStrategy(@Value("${spring.batch.jobs.qualifier:}")
-	final String qualifier) {
+	public PropertiesBasedJobSelectionStrategy(
+			@Value("${spring.batch.jobs.qualifier:}")
+			final String qualifier) {
 		this.qualifier = qualifier;
 	}
 

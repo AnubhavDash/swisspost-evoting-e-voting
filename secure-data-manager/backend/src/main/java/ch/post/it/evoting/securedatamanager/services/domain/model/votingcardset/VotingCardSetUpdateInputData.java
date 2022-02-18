@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset;
 
@@ -22,11 +22,14 @@ public class VotingCardSetUpdateInputData {
 	@JsonCreator
 	public VotingCardSetUpdateInputData(
 			@JsonProperty("status")
-					Status status,
+			final
+			Status status,
 			@JsonProperty("privateKeyPEM")
-					String privateKeyPEM,
+			final
+			String privateKeyPEM,
 			@JsonProperty("adminBoardId")
-					String adminBoardId) {
+			final
+			String adminBoardId) {
 		this.status = status;
 		this.privateKeyPEM = privateKeyPEM;
 		this.adminBoardId = adminBoardId;

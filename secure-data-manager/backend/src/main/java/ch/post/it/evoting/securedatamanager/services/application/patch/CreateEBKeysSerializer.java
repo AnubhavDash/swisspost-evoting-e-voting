@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.patch;
 
@@ -48,40 +48,40 @@ public class CreateEBKeysSerializer {
 	 * @param electoralAuthorityPublicKey the public part of the shares key
 	 * @return True if both the Electoral Authority and the shares public key were successfully serialized, false otherwise.
 	 */
-	public boolean serializeElectionPublicKeys(Path outputFolder, String electoralAuthorityId, ElGamalPublicKey electionPublicKey,
-			ElGamalPublicKey electoralAuthorityPublicKey) {
+	public boolean serializeElectionPublicKeys(final Path outputFolder, final String electoralAuthorityId, final ElGamalPublicKey electionPublicKey,
+			final ElGamalPublicKey electoralAuthorityPublicKey) {
 
-		String electionPublicKeyB64;
-		String electoralAuthorityPublicKeyB64;
+		final String electionPublicKeyB64;
+		final String electoralAuthorityPublicKeyB64;
 		try {
 			electionPublicKeyB64 = Base64.getEncoder().encodeToString(electionPublicKey.toJson().getBytes(StandardCharsets.UTF_8));
 			electoralAuthorityPublicKeyB64 = Base64.getEncoder()
 					.encodeToString(electoralAuthorityPublicKey.toJson().getBytes(StandardCharsets.UTF_8));
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CreateEBKeysSerializerException("An error occurred while attempting to serialize an ElGamal public key: " + e.getMessage(), e);
 		}
 
 		LOGGER.info("Persisting the electoral authority " + electoralAuthorityId + "...");
 
-		ElectionPublicKey electionPK = new ElectionPublicKey();
+		final ElectionPublicKey electionPK = new ElectionPublicKey();
 		electionPK.setId(electoralAuthorityId);
 		electionPK.setPublicKey(electionPublicKeyB64);
 
-		ElectoralAuthorityPublicKey electoralAuthorityPublicKeyDTO = new ElectoralAuthorityPublicKey();
+		final ElectoralAuthorityPublicKey electoralAuthorityPublicKeyDTO = new ElectoralAuthorityPublicKey();
 		electoralAuthorityPublicKeyDTO.setElectoralAuthorityId(electoralAuthorityId);
 		electoralAuthorityPublicKeyDTO.setPublicKey(electoralAuthorityPublicKeyB64);
 
 		final Path electoralAuthorityFolder = outputFolder.resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY).resolve(electoralAuthorityId);
 
-		Path electionPublicKeyJsonPath = electoralAuthorityFolder.resolve(Constants.CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON);
-		Path electoralAuthorityKeyJsonPath = electoralAuthorityFolder.resolve(Constants.CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON);
+		final Path electionPublicKeyJsonPath = electoralAuthorityFolder.resolve(Constants.CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON);
+		final Path electoralAuthorityKeyJsonPath = electoralAuthorityFolder.resolve(Constants.CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON);
 
 		try {
 			Files.createDirectories(electoralAuthorityFolder);
 			configObjectMapper.fromJavaToJSONFile(electionPK, electionPublicKeyJsonPath.toFile());
 			configObjectMapper.fromJavaToJSONFile(electoralAuthorityPublicKeyDTO, electoralAuthorityKeyJsonPath.toFile());
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("An error occurred while serializing the public keys for the Electoral Authority " + electoralAuthorityId,
 					e);
 		}

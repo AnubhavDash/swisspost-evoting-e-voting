@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -47,10 +47,10 @@ public final class PasswordEncrypter {
 
 		} else {
 
-			PublicKey publicKey = PemUtils.publicKeyFromPem(publicKeyToBeUsedToEncryptThePassword);
-			CharBuffer charBuffer = CharBuffer.wrap(plaintextPassword);
-			ByteBuffer byteBuffer = StandardCharsets.UTF_8.encode(charBuffer);
-			byte[] bytes = new byte[byteBuffer.remaining()];
+			final PublicKey publicKey = PemUtils.publicKeyFromPem(publicKeyToBeUsedToEncryptThePassword);
+			final CharBuffer charBuffer = CharBuffer.wrap(plaintextPassword);
+			final ByteBuffer byteBuffer = StandardCharsets.UTF_8.encode(charBuffer);
+			final byte[] bytes = new byte[byteBuffer.remaining()];
 			byteBuffer.get(bytes);
 			String encryptedPassword;
 			try {
@@ -86,12 +86,12 @@ public final class PasswordEncrypter {
 	 */
 	public char[] decryptPassword(final String encryptedPassword, final PrivateKey privateKey) throws GeneralCryptoLibException {
 
-		byte[] ciphertextAsBytes = Base64.getDecoder().decode(encryptedPassword);
+		final byte[] ciphertextAsBytes = Base64.getDecoder().decode(encryptedPassword);
 
-		ByteBuffer byteBuffer = ByteBuffer.wrap(asymmetricService.decrypt(privateKey, ciphertextAsBytes));
+		final ByteBuffer byteBuffer = ByteBuffer.wrap(asymmetricService.decrypt(privateKey, ciphertextAsBytes));
 		char[] plaintextPassword;
 		try {
-			CharBuffer charBuffer = StandardCharsets.UTF_8.decode(byteBuffer);
+			final CharBuffer charBuffer = StandardCharsets.UTF_8.decode(byteBuffer);
 			try {
 				plaintextPassword = new char[charBuffer.remaining()];
 				charBuffer.get(plaintextPassword);

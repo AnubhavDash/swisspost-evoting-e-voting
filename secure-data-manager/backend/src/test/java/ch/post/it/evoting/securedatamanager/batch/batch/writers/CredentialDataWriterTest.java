@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -132,7 +132,7 @@ public class CredentialDataWriterTest {
 				.success(null, null, null, null, CREDENTIAL_ID, null, null, null, null, votingCardCredentialDataPack, null, null, null);
 	}
 
-	private void assertFileContent(List<String> lineStrings) {
+	private void assertFileContent(final List<String> lineStrings) {
 
 		final int expectedFormatLength = "%s,%s".split(",").length;
 
@@ -147,7 +147,7 @@ public class CredentialDataWriterTest {
 		});
 	}
 
-	private int countExistingFiles(String prefix) throws IOException {
+	private int countExistingFiles(final String prefix) throws IOException {
 
 		final List<File> filesFound = Files.walk(tempFolderPath).map(Path::toFile)
 				.filter(file -> (file.getName().startsWith(prefix) && file.getName().endsWith(Constants.CSV))).collect(Collectors.toList());

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -38,7 +38,7 @@ public class VotingCardSetChoiceCodesService {
 			@Value("${OR_URL}")
 			final String orchestratorUrl,
 			@Value("${tenantID}")
-			final String tenantId, ObjectMapper mapper) {
+			final String tenantId, final ObjectMapper mapper) {
 
 		this.orchestratorUrl = orchestratorUrl;
 		this.tenantId = tenantId;
@@ -60,7 +60,7 @@ public class VotingCardSetChoiceCodesService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			throw new VotingCardSetChoiceCodesServiceException(String.format("Failed to compute voting card set choice codes: %s", errorBodyString));
@@ -70,14 +70,14 @@ public class VotingCardSetChoiceCodesService {
 	/**
 	 * Download the contributions of the control components to generate the choice return codes and the vote cast return code
 	 */
-	public InputStream download(String electionEventId, String verificationCardSetId, int chunkId) throws IOException {
+	public InputStream download(final String electionEventId, final String verificationCardSetId, final int chunkId) throws IOException {
 		final Response<ResponseBody> response = getOrchestratorClient().download(tenantId, electionEventId, verificationCardSetId, chunkId).execute();
 
 		if (!response.isSuccessful()) {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			throw new VotingCardSetChoiceCodesServiceException(String.format("Failed to download node contributions: %s", errorBodyString));
@@ -90,7 +90,7 @@ public class VotingCardSetChoiceCodesService {
 	 * Get the orchestrator Retrofit client
 	 */
 	private OrchestratorClient getOrchestratorClient() {
-		Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(orchestratorUrl);
+		final Retrofit restAdapter = RestClientService.getInstance().getRestClientWithJacksonConverter(orchestratorUrl);
 		return restAdapter.create(OrchestratorClient.class);
 	}
 }

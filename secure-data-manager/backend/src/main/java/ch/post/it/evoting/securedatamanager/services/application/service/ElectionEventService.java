@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -70,7 +70,7 @@ public class ElectionEventService {
 		final Path electionEventPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId);
 		try {
 			encryptionParameters = encryptionParametersLoader.load(electionEventPath);
-		} catch (CertificateException | CMSException | GeneralCryptoLibException e) {
+		} catch (final CertificateException | CMSException | GeneralCryptoLibException e) {
 			throw new IllegalStateException(String.format("Failed to load the encryption parameters located at: %s", electionEventPath), e);
 		}
 		final BigInteger p = new BigInteger(encryptionParameters.getP());
@@ -98,7 +98,7 @@ public class ElectionEventService {
 	/**
 	 * This method returns election event alias based on the given id
 	 */
-	public String getElectionEventAlias(String electionEventId) {
+	public String getElectionEventAlias(final String electionEventId) {
 
 		return electionEventRepository.getElectionEventAlias(electionEventId);
 	}

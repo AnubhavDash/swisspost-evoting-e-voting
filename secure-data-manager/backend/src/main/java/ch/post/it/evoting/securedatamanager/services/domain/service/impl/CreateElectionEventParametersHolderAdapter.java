@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl;
 
@@ -28,21 +28,21 @@ public class CreateElectionEventParametersHolderAdapter {
 	public CreateElectionEventParametersHolder adapt(
 			@RequestBody
 			final CreateElectionEventInput input) {
-		ElectionInputDataPack electionInputDataPack = new ElectionInputDataPack();
+		final ElectionInputDataPack electionInputDataPack = new ElectionInputDataPack();
 
 		// get EEID parameter
-		String eeid = input.getEeid();
+		final String eeid = input.getEeid();
 		electionInputDataPack.setEeid(eeid);
-		ReplacementsHolder replacementHolder = new ReplacementsHolder(eeid);
+		final ReplacementsHolder replacementHolder = new ReplacementsHolder(eeid);
 		electionInputDataPack.setReplacementsHolder(replacementHolder);
 
-		String end = input.getEnd();
-		Integer validityPeriod = input.getValidityPeriod();
+		final String end = input.getEnd();
+		final Integer validityPeriod = input.getValidityPeriod();
 
 		// ISO_INSTANT format => 2011-12-03T10:15:30Z
-		ZonedDateTime startValidityPeriod = ZonedDateTime.now(ZoneOffset.UTC);
-		ZonedDateTime electionEndDate = ZonedDateTime.ofInstant(Instant.parse(end), ZoneOffset.UTC);
-		ZonedDateTime endValidityPeriod = electionEndDate.plusYears(validityPeriod);
+		final ZonedDateTime startValidityPeriod = ZonedDateTime.now(ZoneOffset.UTC);
+		final ZonedDateTime electionEndDate = ZonedDateTime.ofInstant(Instant.parse(end), ZoneOffset.UTC);
+		final ZonedDateTime endValidityPeriod = electionEndDate.plusYears(validityPeriod);
 
 		if (electionEndDate.isAfter(endValidityPeriod)) {
 			throw new IllegalArgumentException("End date cannot be after Start date plus validity period.");
@@ -51,37 +51,37 @@ public class CreateElectionEventParametersHolderAdapter {
 		electionInputDataPack.setStartDate(startValidityPeriod);
 		electionInputDataPack.setEndDate(endValidityPeriod);
 
-		String challengeResExpTime = input.getChallengeResExpTime();
-		String authTokenExpTime = input.getAuthTokenExpTime();
-		String challengeLength = input.getChallengeLength();
-		String numVotesPerVotingCard = input.getNumVotesPerVotingCard();
-		String numVotesPerAuthToken = input.getNumVotesPerAuthToken();
-		String maxNumberOfAttempts = input.getMaxNumberOfAttempts();
+		final String challengeResExpTime = input.getChallengeResExpTime();
+		final String authTokenExpTime = input.getAuthTokenExpTime();
+		final String challengeLength = input.getChallengeLength();
+		final String numVotesPerVotingCard = input.getNumVotesPerVotingCard();
+		final String numVotesPerAuthToken = input.getNumVotesPerAuthToken();
+		final String maxNumberOfAttempts = input.getMaxNumberOfAttempts();
 
-		ElectionInformationParams electionInformationParams = new ElectionInformationParams(numVotesPerVotingCard, numVotesPerAuthToken);
+		final ElectionInformationParams electionInformationParams = new ElectionInformationParams(numVotesPerVotingCard, numVotesPerAuthToken);
 
-		AuthenticationParams authenticationParams = new AuthenticationParams(challengeResExpTime, authTokenExpTime, challengeLength);
+		final AuthenticationParams authenticationParams = new AuthenticationParams(challengeResExpTime, authTokenExpTime, challengeLength);
 
-		VotingWorkflowContextData votingWorkflowContextData = new VotingWorkflowContextData();
+		final VotingWorkflowContextData votingWorkflowContextData = new VotingWorkflowContextData();
 		votingWorkflowContextData.setMaxNumberOfAttempts(maxNumberOfAttempts);
 
-		String outputPath = input.getOutputPath();
+		final String outputPath = input.getOutputPath();
 
-		Path electionFolder = Paths.get(outputPath, eeid);
+		final Path electionFolder = Paths.get(outputPath, eeid);
 
-		Path offlinePath = electionFolder.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
+		final Path offlinePath = electionFolder.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
 
-		Path onlinePath = electionFolder.resolve(Constants.CONFIG_DIR_NAME_ONLINE);
+		final Path onlinePath = electionFolder.resolve(Constants.CONFIG_DIR_NAME_ONLINE);
 
-		Path autenticationPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_AUTHENTICATION);
+		final Path autenticationPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_AUTHENTICATION);
 
-		Path electionInformationPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
+		final Path electionInformationPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
 
-		Path votingWorkflowPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_VOTINGWORKFLOW);
+		final Path votingWorkflowPath = onlinePath.resolve(Constants.CONFIG_DIR_NAME_VOTINGWORKFLOW);
 
-		String keyForProtectingKeystorePassword = input.getKeyForProtectingKeystorePassword();
+		final String keyForProtectingKeystorePassword = input.getKeyForProtectingKeystorePassword();
 
-		CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput = input.getCertificatePropertiesInput();
+		final CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput = input.getCertificatePropertiesInput();
 
 		return new CreateElectionEventParametersHolder(electionInputDataPack, Paths.get(outputPath), electionFolder, offlinePath, autenticationPath,
 				electionInformationPath, votingWorkflowPath, authenticationParams, electionInformationParams, votingWorkflowContextData,

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
@@ -91,16 +91,16 @@ public class MixDecryptMessageConsumer {
 	 * @param privateKey the private key of the key pair
 	 * @return a key pair
 	 */
-	private static ElGamalMultiRecipientKeyPair getCCMElectionKeyPair(ElGamalPrivateKey privateKey) {
-		ZpSubgroup decryptionKeyGroup = privateKey.getGroup();
-		BigInteger p = decryptionKeyGroup.getP();
-		BigInteger q = decryptionKeyGroup.getQ();
-		BigInteger g = decryptionKeyGroup.getG();
-		GqGroup decryptionGroup = new GqGroup(p, q, g);
-		List<Exponent> keys = privateKey.getKeys();
-		List<ZqElement> ccmPrivateKeyElements = keys.stream().map(Exponent::getValue)
+	private static ElGamalMultiRecipientKeyPair getCCMElectionKeyPair(final ElGamalPrivateKey privateKey) {
+		final ZpSubgroup decryptionKeyGroup = privateKey.getGroup();
+		final BigInteger p = decryptionKeyGroup.getP();
+		final BigInteger q = decryptionKeyGroup.getQ();
+		final BigInteger g = decryptionKeyGroup.getG();
+		final GqGroup decryptionGroup = new GqGroup(p, q, g);
+		final List<Exponent> keys = privateKey.getKeys();
+		final List<ZqElement> ccmPrivateKeyElements = keys.stream().map(Exponent::getValue)
 				.map(bi -> ZqElement.create(bi, ZqGroup.sameOrderAs(decryptionGroup))).collect(Collectors.toList());
-		ElGamalMultiRecipientPrivateKey ccmElectionPrivateKey = new ElGamalMultiRecipientPrivateKey(ccmPrivateKeyElements);
+		final ElGamalMultiRecipientPrivateKey ccmElectionPrivateKey = new ElGamalMultiRecipientPrivateKey(ccmPrivateKeyElements);
 		return ElGamalMultiRecipientKeyPair.from(ccmElectionPrivateKey, decryptionGroup.getGenerator());
 	}
 
@@ -122,14 +122,14 @@ public class MixDecryptMessageConsumer {
 
 	@RabbitListener(queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false", id =
 			ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX + ".partialMixingDecryptionRequestQueue")
-	public void onMessage(Message message) throws IOException, KeyManagementException, PayloadSignatureException {
-		byte[] messageBody = message.getBody();
-		byte[] mixnetStateBytes = new byte[messageBody.length - 1];
+	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException {
+		final byte[] messageBody = message.getBody();
+		final byte[] mixnetStateBytes = new byte[messageBody.length - 1];
 		System.arraycopy(messageBody, 1, mixnetStateBytes, 0, messageBody.length - 1);
 
 		MixnetState mixnetState = objectMapper.readValue(mixnetStateBytes, MixnetState.class);
 
-		List<String> validationErrors = validateData(mixnetState);
+		final List<String> validationErrors = validateData(mixnetState);
 		if (!validationErrors.isEmpty()) {
 			sendWithError(mixnetState, "The following fields present validation errors: " + validationErrors);
 			return;
@@ -140,20 +140,20 @@ public class MixDecryptMessageConsumer {
 		final String electionEventId = mixnetState.getPayload().getElectionEventId();
 		LOGGER.info("Received ballot box {} for election event {} from {} for mixing and decrypting", ballotBoxId, electionEventId, message);
 
-		ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
-		ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(decryptionKey);
+		final ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
+		final ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(decryptionKey);
 
 		LOGGER.info("Mixing and decryption of {} from control component node {} finished, sending results to {}", ballotBoxId,
 				mixnetState.getNodeToVisit(), mixingOutputQueue);
 
-		MixDecryptOutput mixDecryptOutput;
+		final MixDecryptOutput mixDecryptOutput;
 		try {
 			mixDecryptOutput = mixDecryptOnlineService
 					.mixDecOnline(electionEventId, ballotBoxId, ciphertexts, remainingPublicKey, ccmElectionKeyPair);
-		} catch (IllegalArgumentException e) {
+		} catch (final IllegalArgumentException e) {
 			sendWithError(mixnetState, "Incompatible input arguments: " + e.getMessage());
 			return;
-		} catch (NullPointerException e) {
+		} catch (final NullPointerException e) {
 			sendWithError(mixnetState, "The payload contains null objects.");
 			return;
 		}
@@ -162,7 +162,7 @@ public class MixDecryptMessageConsumer {
 				mixnetState.getNodeToVisit());
 
 		// Pack result back into a MixnetState
-		MixnetShufflePayload payload = new MixnetShufflePayload(electionEventId, ballotBoxId, ccmElectionKeyPair.getGroup(),
+		final MixnetShufflePayload payload = new MixnetShufflePayload(electionEventId, ballotBoxId, ccmElectionKeyPair.getGroup(),
 				mixDecryptOutput.getVerifiableDecryptions(),
 				mixDecryptOutput.getVerifiableShuffle(),
 				mixDecryptOutput.getRemainingElectionPublicKey(),
@@ -192,21 +192,21 @@ public class MixDecryptMessageConsumer {
 	 * @return a list of error messages, if there are any
 	 */
 	private List<String> validateData(final MixnetState mixnetState) {
-		List<String> errors = new ArrayList<>();
+		final List<String> errors = new ArrayList<>();
 
 		final MixnetPayload payload = mixnetState.getPayload();
 
 		if (mixnetState.getNodeToVisit() != nodeID) {
-			String errorMessage = String.format("Node to visit is expected to be %d, but was %d", nodeID, mixnetState.getNodeToVisit());
+			final String errorMessage = String.format("Node to visit is expected to be %d, but was %d", nodeID, mixnetState.getNodeToVisit());
 			errors.add(errorMessage);
 			LOGGER.error(errorMessage);
 		}
 		if (payload == null) {
-			String errorMessage = "No payload provided";
+			final String errorMessage = "No payload provided";
 			errors.add(errorMessage);
 			LOGGER.error(errorMessage);
 		} else if (containsNullFields(payload)) {
-			String errorMessage = "The payload contains null objects.";
+			final String errorMessage = "The payload contains null objects.";
 			errors.add(errorMessage);
 			LOGGER.error(errorMessage);
 		} else {
@@ -218,14 +218,14 @@ public class MixDecryptMessageConsumer {
 				final boolean validSignature = signatureService.verify(signature, ccmjKeyService.getPlatformCACertificate(), payloadHash);
 
 				if (!validSignature) {
-					String errorMessage = "Invalid signature.";
+					final String errorMessage = "Invalid signature.";
 					errors.add(errorMessage);
 					LOGGER.error(errorMessage);
 				} else {
 					LOGGER.info("The signature is valid.");
 				}
-			} catch (PayloadVerificationException e) {
-				String errorMessage = "Signature verification failed.";
+			} catch (final PayloadVerificationException e) {
+				final String errorMessage = "Signature verification failed.";
 				errors.add(errorMessage);
 				LOGGER.error(errorMessage);
 			}
@@ -251,17 +251,17 @@ public class MixDecryptMessageConsumer {
 	 *
 	 * @param mixnetState the MixnetState object to be send
 	 */
-	private void send(MixnetState mixnetState) {
+	private void send(final MixnetState mixnetState) {
 		try {
 			final String outputMixnetStateJson = objectMapper.writeValueAsString(mixnetState);
 
-			byte[] serializedOutputMixnetState = outputMixnetStateJson.getBytes(StandardCharsets.UTF_8);
-			byte[] byteContent = new byte[serializedOutputMixnetState.length + 1];
+			final byte[] serializedOutputMixnetState = outputMixnetStateJson.getBytes(StandardCharsets.UTF_8);
+			final byte[] byteContent = new byte[serializedOutputMixnetState.length + 1];
 			byteContent[0] = 0;
 			System.arraycopy(serializedOutputMixnetState, 0, byteContent, 1, serializedOutputMixnetState.length);
 
 			rabbitTemplate.convertAndSend(mixingOutputQueue, byteContent);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to send the mixing DTO", e);
 		}
 	}
@@ -272,7 +272,7 @@ public class MixDecryptMessageConsumer {
 	 * @param mixnetState  the MixnetState object to be send
 	 * @param errorMessage the error message to be set
 	 */
-	private void sendWithError(MixnetState mixnetState, String errorMessage) {
+	private void sendWithError(final MixnetState mixnetState, final String errorMessage) {
 		mixnetState.setMixnetError(errorMessage);
 		send(mixnetState);
 	}

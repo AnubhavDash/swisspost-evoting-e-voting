@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -24,21 +24,21 @@ public class PathResolverTestConfig {
 
 	@Bean
 	PathResolver pathResolver() throws IOException {
-		Path basePath = Files.createTempDirectory("mdv-test");
+		final Path basePath = Files.createTempDirectory("mdv-test");
 
 		// Trivial implementation of PathResolver with an ad-hoc temporary path.
 		return new PathResolver() {
 			@Override
-			public Path resolve(String... strings) {
-				String firstString = strings[0];
+			public Path resolve(final String... strings) {
+				final String firstString = strings[0];
 				String[] otherStrings = null;
-				int newLength = strings.length - 1;
+				final int newLength = strings.length - 1;
 				if (newLength > 0) {
 					otherStrings = new String[newLength];
 					System.arraycopy(strings, 1, otherStrings, 0, newLength);
 				}
 
-				Path pathToResolve = otherStrings == null ? Paths.get(firstString) : Paths.get(firstString, otherStrings);
+				final Path pathToResolve = otherStrings == null ? Paths.get(firstString) : Paths.get(firstString, otherStrings);
 
 				return basePath.resolve(pathToResolve);
 			}
@@ -51,13 +51,13 @@ public class PathResolverTestConfig {
 			public void shutdown() throws IOException {
 				Files.walkFileTree(basePath, new SimpleFileVisitor<Path>() {
 					@Override
-					public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+					public FileVisitResult visitFile(final Path file, final BasicFileAttributes attrs) throws IOException {
 						Files.delete(file);
 						return FileVisitResult.CONTINUE;
 					}
 
 					@Override
-					public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
+					public FileVisitResult postVisitDirectory(final Path dir, final IOException exc) throws IOException {
 						Files.delete(dir);
 						return FileVisitResult.CONTINUE;
 					}

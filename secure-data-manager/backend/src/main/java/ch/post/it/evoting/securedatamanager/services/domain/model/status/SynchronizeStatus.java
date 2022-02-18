@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.status;
 
@@ -15,7 +15,7 @@ public enum SynchronizeStatus {
 	private final String status;
 	private final Boolean isSynchronized;
 
-	SynchronizeStatus(String status, Boolean sync) {
+	SynchronizeStatus(final String status, final Boolean sync) {
 		this.status = status;
 		isSynchronized = sync;
 	}

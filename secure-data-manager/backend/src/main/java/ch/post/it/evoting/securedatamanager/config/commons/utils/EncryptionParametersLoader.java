@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -35,20 +35,20 @@ public class EncryptionParametersLoader {
 	public EncryptionParameters load(final Path electionEventFolder)
 			throws IOException, CertificateException, GeneralCryptoLibException, CMSException {
 
-		Path trustedChainPath = Paths.get(electionEventFolder.toString(), Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
+		final Path trustedChainPath = Paths.get(electionEventFolder.toString(), Constants.CONFIG_FILE_NAME_TRUSTED_CHAIN_PEM);
 		if (!trustedChainPath.toFile().exists()) {
-			Path customerOutputPath = Paths.get(electionEventFolder.toString(), Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT);
+			final Path customerOutputPath = Paths.get(electionEventFolder.toString(), Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT);
 
-			Path trustedCAPath = electionEventFolder.getParent().resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
+			final Path trustedCAPath = electionEventFolder.getParent().resolve(Constants.CONFIG_FILE_NAME_TRUSTED_CA_PEM);
 
 			// Validate prime numbers to get trusted chain
-			Path primesSignaturePath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV_SIGN);
-			Path primesPath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV);
-			Certificate[] chain = signatureVerifier.verifyPkcs7(primesPath, primesSignaturePath, trustedCAPath);
+			final Path primesSignaturePath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV_SIGN);
+			final Path primesPath = customerOutputPath.resolve(Constants.CONFIG_FILE_NAME_REPRESENTATIONS_CSV);
+			final Certificate[] chain = signatureVerifier.verifyPkcs7(primesPath, primesSignaturePath, trustedCAPath);
 			signatureVerifier.saveOfflineTrustedChain(chain, trustedChainPath);
 		}
 
-		PublicKey trustedKey = signatureVerifier.readPemCertificates(trustedChainPath).get(0).getPublicKey();
+		final PublicKey trustedKey = signatureVerifier.readPemCertificates(trustedChainPath).get(0).getPublicKey();
 
 		final Path jwtPath = Paths.get(electionEventFolder.toString(), Constants.CONFIG_DIR_NAME_CUSTOMER, Constants.CONFIG_DIR_NAME_OUTPUT,
 				Constants.CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_SIGN_JSON);
@@ -56,7 +56,7 @@ public class EncryptionParametersLoader {
 			throw new IOException("Encryption parameters file not found in path " + jwtPath.toString());
 		}
 
-		VerifiableElGamalEncryptionParameters verifiableElGamalEncryptionParameters = signatureVerifier.verifyJwt(jwtPath, trustedKey);
+		final VerifiableElGamalEncryptionParameters verifiableElGamalEncryptionParameters = signatureVerifier.verifyJwt(jwtPath, trustedKey);
 
 		return new EncryptionParameters(verifiableElGamalEncryptionParameters.getP().toString(),
 				verifiableElGamalEncryptionParameters.getQ().toString(), verifiableElGamalEncryptionParameters.getG().toString());

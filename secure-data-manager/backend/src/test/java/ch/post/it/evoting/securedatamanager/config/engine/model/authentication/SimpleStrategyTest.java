@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication;
 
@@ -24,7 +24,7 @@ class SimpleStrategyTest {
 	@Test
 	void generateNotNull() {
 
-		AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
+		final AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
 		assertNotNull(authenticationKey);
 
 	}
@@ -32,8 +32,8 @@ class SimpleStrategyTest {
 	@Test
 	void haveValueEqualToSVK() {
 
-		AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
-		String authKeyValue = authenticationKey.getValue();
+		final AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
+		final String authKeyValue = authenticationKey.getValue();
 		assertEquals(startVotingKey.getValue(), authKeyValue);
 
 	}
@@ -41,17 +41,17 @@ class SimpleStrategyTest {
 	@Test
 	void havePresentSecret() {
 
-		AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
-		Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
+		final AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
+		final Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
 		assertTrue(optionalSecrets.isPresent());
 	}
 
 	@Test
 	void haveSingleSecret() {
 
-		AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
-		Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
-		List<String> secrets = optionalSecrets.get();
+		final AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
+		final Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
+		final List<String> secrets = optionalSecrets.get();
 		assertEquals(1, secrets.size());
 
 	}
@@ -59,9 +59,9 @@ class SimpleStrategyTest {
 	@Test
 	void haveSecretEqualToSVK() {
 
-		AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
-		Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
-		List<String> secrets = optionalSecrets.get();
+		final AuthenticationKey authenticationKey = simpleStrategy.generateAuthKey(startVotingKey);
+		final Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
+		final List<String> secrets = optionalSecrets.get();
 		assertEquals(startVotingKey.getValue(), secrets.get(0));
 
 	}

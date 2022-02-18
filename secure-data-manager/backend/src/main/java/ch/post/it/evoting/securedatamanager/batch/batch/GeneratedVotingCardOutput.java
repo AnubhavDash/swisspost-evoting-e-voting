@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -59,7 +59,7 @@ public class GeneratedVotingCardOutput {
 		this.extendedAuthInformation = extendedAuthInformation;
 	}
 
-	public static GeneratedVotingCardOutput error(Exception error) {
+	public static GeneratedVotingCardOutput error(final Exception error) {
 		return new GeneratedVotingCardOutput(error);
 	}
 

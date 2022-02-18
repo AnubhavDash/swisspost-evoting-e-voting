@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons;
 
@@ -14,7 +14,8 @@ public class VerificationCardSet {
 	private final String verificationCardSetId;
 	private final String votingCardSetId;
 
-	public VerificationCardSet(String electionEventId, String ballotBoxId, String votingCardSetId, String verificationCardSetId, String adminBoardId) {
+	public VerificationCardSet(final String electionEventId, final String ballotBoxId, final String votingCardSetId, final String verificationCardSetId,
+			final String adminBoardId) {
 		this.adminBoardId = adminBoardId;
 		this.ballotBoxId = ballotBoxId;
 		this.electionEventId = electionEventId;

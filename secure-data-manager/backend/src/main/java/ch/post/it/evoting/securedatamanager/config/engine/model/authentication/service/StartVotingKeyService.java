@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -34,9 +34,9 @@ public class StartVotingKeyService {
 	private final CryptoRandomString cryptoRandomString;
 	private int startVotingKeyLength;
 
-	public StartVotingKeyService(AuthenticationKeyGenerator authenticationKeyGenerator) {
+	public StartVotingKeyService(final AuthenticationKeyGenerator authenticationKeyGenerator) {
 		this.authenticationKeyGenerator = authenticationKeyGenerator;
-		SecureRandomFactory secureRandomFactory = new SecureRandomFactory();
+		final SecureRandomFactory secureRandomFactory = new SecureRandomFactory();
 		cryptoRandomString = secureRandomFactory.createStringRandom(Constants.SVK_ALPHABET);
 	}
 
@@ -59,7 +59,7 @@ public class StartVotingKeyService {
 	 */
 	private int calculateStartVotingKeyLength() {
 
-		int result;
+		final int result;
 
 		if (authenticationKeyGenerator.getAlphabet().length() == Constants.SVK_ALPHABET.length()) {
 			// By default, the start voting key length equals the authentication key length.
@@ -68,10 +68,10 @@ public class StartVotingKeyService {
 			result = authenticationKeyGenerator.getSecretsLength();
 		} else {
 
-			int alphabetLength = authenticationKeyGenerator.getAlphabet().length();
-			int secretsLength = authenticationKeyGenerator.getSecretsLength();
+			final int alphabetLength = authenticationKeyGenerator.getAlphabet().length();
+			final int secretsLength = authenticationKeyGenerator.getSecretsLength();
 
-			double computation = computeAuthenticationEntropy(alphabetLength, secretsLength);
+			final double computation = computeAuthenticationEntropy(alphabetLength, secretsLength);
 			result = (int) computation;
 
 		}
@@ -82,9 +82,9 @@ public class StartVotingKeyService {
 
 	private double computeAuthenticationEntropy(final int alphabetLength, final int secretsLength) {
 
-		double pow = Math.pow(alphabetLength, secretsLength);
-		double log = Math.log(pow) / Math.log(DESIRED_BASE);
-		double logValueRounded = Math.round(log);
+		final double pow = Math.pow(alphabetLength, secretsLength);
+		final double log = Math.log(pow) / Math.log(DESIRED_BASE);
+		final double logValueRounded = Math.round(log);
 
 		return Math.round(logValueRounded / NUMBER_OF_BITS_PER_SVK_CHARACTER);
 

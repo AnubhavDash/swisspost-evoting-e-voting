@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.handler;
 
@@ -128,10 +128,10 @@ public final class CreateSharesHandler {
 		}
 
 		// Generate key pair
-		KeyPair keyPair;
+		final KeyPair keyPair;
 		try {
 			keyPair = keyPairGenerator.generate();
-		} catch (KeyException e) {
+		} catch (final KeyException e) {
 			throw new SharesException("Error while generating the keypair", e);
 		}
 
@@ -148,12 +148,12 @@ public final class CreateSharesHandler {
 
 			} else {
 
-				ElGamalPrivateKeySharesService service = new ElGamalPrivateKeySharesService();
+				final ElGamalPrivateKeySharesService service = new ElGamalPrivateKeySharesService();
 				shares = convertToListOfShares(service.split(getElGamalPrivateKey(keyPair), n, threshold));
 				wipeElGamalPrivateKeyFromMemory(keyPair.getPrivate());
 			}
 
-		} catch (KeyException e) {
+		} catch (final KeyException e) {
 			throw new SharesException("There was an error while trying to split the private key", e);
 		}
 
@@ -174,10 +174,10 @@ public final class CreateSharesHandler {
 
 		validateCsrInputsAndState(x500Principal, csrGenerator);
 
-		PKCS10CertificationRequest csr;
+		final PKCS10CertificationRequest csr;
 		try {
 			csr = csrGenerator.generate(publicKey, privateKey, x500Principal);
-		} catch (OperatorCreationException e) {
+		} catch (final OperatorCreationException e) {
 			throw new SharesException("There was an error while trying to create the CSR", e);
 		}
 
@@ -197,7 +197,7 @@ public final class CreateSharesHandler {
 	 * @param finalOperation runnable executed when the last share is written
 	 * @throws SharesException if the {@link SharesType} is not ELECTORAL_BOARD.
 	 */
-	public void writeShareAndSelfSign(final int i, final String name, final String oldPinPuk, final String newPinPuk, Runnable finalOperation)
+	public void writeShareAndSelfSign(final int i, final String name, final String oldPinPuk, final String newPinPuk, final Runnable finalOperation)
 			throws SharesException {
 
 		validateInputs(i, name, oldPinPuk, newPinPuk);
@@ -225,7 +225,7 @@ public final class CreateSharesHandler {
 	 * @throws SharesException if the {@link SharesType} is not ADMIN_BOARD.
 	 */
 	public void writeShare(final int i, final String name, final String oldPinPuk, final String newPinPuk,
-			final PrivateKey privateKeyToBeUsedToSignShare, Runnable finalOperation) throws SharesException {
+			final PrivateKey privateKeyToBeUsedToSignShare, final Runnable finalOperation) throws SharesException {
 
 		validateInputs(i, name, oldPinPuk, newPinPuk, privateKeyToBeUsedToSignShare);
 
@@ -257,15 +257,15 @@ public final class CreateSharesHandler {
 		return !(shares == null || shares.isEmpty());
 	}
 
-	private List<Share> convertToListOfShares(List<MultipleSharesContainer> multipleSharesContainers) {
+	private List<Share> convertToListOfShares(final List<MultipleSharesContainer> multipleSharesContainers) {
 		return new ArrayList<>(multipleSharesContainers);
 	}
 
-	private ElGamalPrivateKey getElGamalPrivateKey(KeyPair keyPair) throws SharesException {
+	private ElGamalPrivateKey getElGamalPrivateKey(final KeyPair keyPair) throws SharesException {
 
-		PrivateKey privateK = keyPair.getPrivate();
+		final PrivateKey privateK = keyPair.getPrivate();
 
-		ElGamalPrivateKeyAdapter elGamalPrivateKeyAdapter;
+		final ElGamalPrivateKeyAdapter elGamalPrivateKeyAdapter;
 		if (privateK instanceof ElGamalPrivateKeyAdapter) {
 			elGamalPrivateKeyAdapter = (ElGamalPrivateKeyAdapter) privateK;
 		} else {
@@ -292,13 +292,13 @@ public final class CreateSharesHandler {
 	}
 
 	private void processShare(final int i, final String name, final String oldPinPuk, final String newPinPuk,
-			final PrivateKey privateKeyToBeUsedToSign, Runnable finalOperation) throws SharesException {
+			final PrivateKey privateKeyToBeUsedToSign, final Runnable finalOperation) throws SharesException {
 
-		Share share = shares.get(i);
+		final Share share = shares.get(i);
 
 		try {
 			smartcardService.write(share, name, oldPinPuk, newPinPuk, privateKeyToBeUsedToSign);
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("An error occured while trying to write a share", e);
 		}
 
@@ -312,7 +312,7 @@ public final class CreateSharesHandler {
 
 	private void wipeAllSharesFromMemory() {
 
-		for (Share s : shares) {
+		for (final Share s : shares) {
 			s.destroy();
 		}
 		// after wiping the secret information from memory, we set the reference to null as a final clean-up step
@@ -321,7 +321,7 @@ public final class CreateSharesHandler {
 
 	private void wipeRsaPrivateKeyFromMemory() throws SharesException {
 
-		RSAPrivateCrtKey referenceAsRsaPrivateCrtKey;
+		final RSAPrivateCrtKey referenceAsRsaPrivateCrtKey;
 		if (privateKey instanceof RSAPrivateCrtKey) {
 			referenceAsRsaPrivateCrtKey = (RSAPrivateCrtKey) privateKey;
 		} else {

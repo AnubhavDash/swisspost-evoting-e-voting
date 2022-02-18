@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons;
 
@@ -32,7 +32,7 @@ public class PrefixPathResolver implements PathResolver {
 			@Value("${user.home}")
 			final String prefixPathString) {
 		super();
-		Path path = Paths.get(prefixPathString.trim());
+		final Path path = Paths.get(prefixPathString.trim());
 		if (path.isAbsolute() || path.startsWith(File.separator)) {
 			prefixPath = path;
 		} else {
@@ -44,7 +44,7 @@ public class PrefixPathResolver implements PathResolver {
 
 	@Override
 	public Path resolve(final String... pathStrings) {
-		Path firstPath = Paths.get(pathStrings[0].trim());
+		final Path firstPath = Paths.get(pathStrings[0].trim());
 
 		Path resolvedPath;
 		if (firstPath.isAbsolute() || firstPath.startsWith(File.separator)) {
@@ -64,13 +64,13 @@ public class PrefixPathResolver implements PathResolver {
 	private String getCanonicalPathString(final Path path) {
 		try {
 			return path.toFile().getCanonicalPath();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new PrefixPathResolverException("Could not retrieve canonical form of path " + path, e);
 		}
 	}
 
 	private void validate(final Path path) {
-		String canonicalPathString = getCanonicalPathString(path);
+		final String canonicalPathString = getCanonicalPathString(path);
 
 		if (!canonicalPathString.startsWith(prefixCanonicalPathString)) {
 			throw new PrefixPathResolverException(

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.elgamal;
 
@@ -41,7 +41,7 @@ public final class ElGamalPublicKeyAdapter implements PublicKey {
 	public byte[] getEncoded() {
 		try {
 			return publicKey.toJson().getBytes(StandardCharsets.UTF_8);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new ConfigSharesException("Error while trying to get the encoding of the ElGamal public key", e);
 		}
 	}

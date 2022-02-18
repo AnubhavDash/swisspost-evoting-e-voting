@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -75,7 +75,7 @@ public class BallotBoxMixingService {
 		final Response<ResponseBody> response;
 		try {
 			response = getOrchestratorClient().mixBallotBoxes(tenantId, electionEventId, ballotBoxIds).execute();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to communicate with orchestrator.", e);
 		}
 
@@ -83,7 +83,7 @@ public class BallotBoxMixingService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			final String errormessage = String
@@ -93,7 +93,7 @@ public class BallotBoxMixingService {
 
 		try {
 			return response.body().string();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to convert response body to string.", e);
 		}
 	}
@@ -125,7 +125,7 @@ public class BallotBoxMixingService {
 				final String errorBodyString;
 				try {
 					errorBodyString = ballotBoxMixingStatusResponse.errorBody().string();
-				} catch (IOException e) {
+				} catch (final IOException e) {
 					throw new UncheckedIOException("Failed to convert response body to string.", e);
 				}
 				throw new IOException(String.format("Request to orchestrator failed with error: %s", errorBodyString));

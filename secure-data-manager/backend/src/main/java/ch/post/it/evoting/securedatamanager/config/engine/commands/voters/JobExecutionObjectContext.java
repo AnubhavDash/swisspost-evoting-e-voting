@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -41,7 +41,7 @@ public class JobExecutionObjectContext {
 		Stream.of(keySet).filter(StringUtils::isNotBlank).filter(key -> key.startsWith(jobInstanceId)).forEach(map::remove);
 	}
 
-	private String generateKey(String key, String suffix) {
+	private String generateKey(final String key, final String suffix) {
 		return String.format("%s#%s", key, suffix);
 	}
 

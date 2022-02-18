@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority;
 
@@ -53,18 +53,17 @@ public class ElectoralAuthorityRepository extends AbstractEntityRepository {
 	/**
 	 * Updates the related ballot box(es).
 	 *
-	 * @param list The list of identifiers of the electoral authorities where to update the
-	 *             identifiers of the related ballot boxes.
+	 * @param list The list of identifiers of the electoral authorities where to update the identifiers of the related ballot boxes.
 	 */
 	public void updateRelatedBallotBox(final List<String> electoralAuthoritiesIds) {
 		try {
-			for (String id : electoralAuthoritiesIds) {
-				ODocument authority = getDocument(id);
-				List<String> aliases = getBallotBoxAliases(id);
+			for (final String id : electoralAuthoritiesIds) {
+				final ODocument authority = getDocument(id);
+				final List<String> aliases = getBallotBoxAliases(id);
 				authority.field(JsonConstants.BALLOT_BOX_ALIAS, aliases);
 				saveDocument(authority);
 			}
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to update related ballot box.", e);
 		}
 	}
@@ -88,9 +87,9 @@ public class ElectoralAuthorityRepository extends AbstractEntityRepository {
 	// Return the aliases of all the ballot boxes for the electoral authority
 	// identified by electoralAuthorityId.
 	private List<String> getBallotBoxAliases(final String electoralAuthorityId) {
-		JsonArray ballotBoxesResult = JsonUtils.getJsonObject(ballotBoxRepository.findByElectoralAuthority(electoralAuthorityId))
+		final JsonArray ballotBoxesResult = JsonUtils.getJsonObject(ballotBoxRepository.findByElectoralAuthority(electoralAuthorityId))
 				.getJsonArray(JsonConstants.RESULT);
-		List<String> ballotBoxIds = new ArrayList<>();
+		final List<String> ballotBoxIds = new ArrayList<>();
 		for (int index = 0; index < ballotBoxesResult.size(); index++) {
 			ballotBoxIds.add(ballotBoxesResult.getJsonObject(index).getString(JsonConstants.ALIAS));
 		}

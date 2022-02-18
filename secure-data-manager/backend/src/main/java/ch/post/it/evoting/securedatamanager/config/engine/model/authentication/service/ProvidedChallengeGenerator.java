@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -22,12 +22,12 @@ public class ProvidedChallengeGenerator implements ChallengeGenerator {
 	@Override
 	public ExtraParams generateExtraParams() {
 
-		ProvidedChallenges providedChallenges = providedChallengeSource.next();
+		final ProvidedChallenges providedChallenges = providedChallengeSource.next();
 
-		String alias = providedChallenges.getAlias();
-		List<String> challenges = providedChallenges.getChallenges();
+		final String alias = providedChallenges.getAlias();
+		final List<String> challenges = providedChallenges.getChallenges();
 
-		String value = challenges.stream().collect(Collectors.joining());
+		final String value = challenges.stream().collect(Collectors.joining());
 
 		return ExtraParams.ofChallenges(Optional.of(value), Optional.of(alias));
 	}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -42,9 +42,9 @@ class BaseVotingCardSetService {
 	 * @throws InvalidStatusTransitionException
 	 * @throws ResourceNotFoundException
 	 */
-	protected void checkVotingCardSetStatusTransition(String electionEventId, String votingCardSetId, Status from, Status to)
+	protected void checkVotingCardSetStatusTransition(final String electionEventId, final String votingCardSetId, final Status from, final Status to)
 			throws ResourceNotFoundException, InvalidStatusTransitionException {
-		JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
+		final JsonObject votingCardSetJson = votingCardSetRepository.getVotingCardSetJson(electionEventId, votingCardSetId);
 
 		if (votingCardSetJson != null) {
 			if (!(votingCardSetJson.containsKey(JsonConstants.STATUS) && votingCardSetJson.getString(JsonConstants.STATUS).equals(from.name()))) {

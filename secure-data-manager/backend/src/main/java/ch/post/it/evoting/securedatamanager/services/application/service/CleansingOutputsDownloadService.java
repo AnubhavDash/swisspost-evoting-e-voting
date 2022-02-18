@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -55,7 +55,7 @@ public class CleansingOutputsDownloadService {
 
 	@PostConstruct
 	void configure() {
-		PrivateKey requestSigningKey = keystoreService.getPrivateKey();
+		final PrivateKey requestSigningKey = keystoreService.getPrivateKey();
 		restAdapter = RestClientService.getInstance()
 				.getRestClientWithInterceptorAndJacksonConverter(eiBaseURL, requestSigningKey, "SECURE_DATA_MANAGER");
 	}
@@ -68,19 +68,19 @@ public class CleansingOutputsDownloadService {
 	 * @throws CleansingOutputsDownloadException if something fails when downloading the cleansing outputs.
 	 */
 	public void download(final String electionEventId, final String ballotBoxId) throws CleansingOutputsDownloadException {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put(JsonConstants.ID, ballotBoxId);
 		criteria.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
-		String json = ballotBoxRepository.list(criteria);
-		JsonArray ballotBoxes = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
-		JsonObject ballotBox = ballotBoxes.getJsonObject(0);
-		String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
+		final String json = ballotBoxRepository.list(criteria);
+		final JsonArray ballotBoxes = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
+		final JsonObject ballotBox = ballotBoxes.getJsonObject(0);
+		final String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
 
-		ResponseBody successfulVotesResponseBody = downloadSuccessfulVotes(electionEventId, ballotBoxId);
+		final ResponseBody successfulVotesResponseBody = downloadSuccessfulVotes(electionEventId, ballotBoxId);
 
 		writeSuccessfulVotesStreamToFile(electionEventId, ballotId, ballotBoxId, successfulVotesResponseBody);
 
-		ResponseBody failedVotesResponseBody = downloadFailedVotes(electionEventId, ballotBoxId);
+		final ResponseBody failedVotesResponseBody = downloadFailedVotes(electionEventId, ballotBoxId);
 
 		writeFailedVotesStreamToFile(electionEventId, ballotId, ballotBoxId, failedVotesResponseBody);
 	}
@@ -92,7 +92,7 @@ public class CleansingOutputsDownloadService {
 	 * @param ballotBoxId     the ballot box identifier.
 	 * @throws CleansingOutputsDownloadException if the download of successful votes fails.
 	 */
-	private ResponseBody downloadSuccessfulVotes(String electionEventId, String ballotBoxId) throws CleansingOutputsDownloadException {
+	private ResponseBody downloadSuccessfulVotes(final String electionEventId, final String ballotBoxId) throws CleansingOutputsDownloadException {
 		final Response<ResponseBody> response;
 		try {
 			response = getElectionInformationClient().downloadSuccessfulVotes(tenantId, electionEventId, ballotBoxId).execute();
@@ -104,7 +104,7 @@ public class CleansingOutputsDownloadService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			final String error = String
@@ -123,7 +123,7 @@ public class CleansingOutputsDownloadService {
 	 * @param ballotBoxId     the ballot box identifier.
 	 * @throws CleansingOutputsDownloadException if the download of failed votes fails.
 	 */
-	private ResponseBody downloadFailedVotes(String electionEventId, String ballotBoxId) throws CleansingOutputsDownloadException {
+	private ResponseBody downloadFailedVotes(final String electionEventId, final String ballotBoxId) throws CleansingOutputsDownloadException {
 		final Response<ResponseBody> response;
 		try {
 			response = getElectionInformationClient().downloadFailedVotes(tenantId, electionEventId, ballotBoxId).execute();
@@ -135,7 +135,7 @@ public class CleansingOutputsDownloadService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			final String error = String
@@ -151,13 +151,13 @@ public class CleansingOutputsDownloadService {
 	 *
 	 * @param responseBody the stream containing the bsuccessful vote raw bytes
 	 */
-	private void writeSuccessfulVotesStreamToFile(String electionEventId, String ballotId, String ballotBoxId, ResponseBody responseBody)
+	private void writeSuccessfulVotesStreamToFile(final String electionEventId, final String ballotId, final String ballotBoxId, final ResponseBody responseBody)
 			throws CleansingOutputsDownloadException {
-		try (InputStream stream = responseBody.byteStream()) {
-			Path ballotBoxFile = getDownloadedSuccessfulVotesPath(electionEventId, ballotId, ballotBoxId);
+		try (final InputStream stream = responseBody.byteStream()) {
+			final Path ballotBoxFile = getDownloadedSuccessfulVotesPath(electionEventId, ballotId, ballotBoxId);
 			Files.copy(stream, ballotBoxFile, StandardCopyOption.REPLACE_EXISTING);
-		} catch (IOException e) {
-			String errorMessage = String.format("Failed to write successful votes [electionEvent=%s, ballotBox=%s]", electionEventId, ballotBoxId);
+		} catch (final IOException e) {
+			final String errorMessage = String.format("Failed to write successful votes [electionEvent=%s, ballotBox=%s]", electionEventId, ballotBoxId);
 			throw new CleansingOutputsDownloadException(errorMessage, e);
 		}
 	}
@@ -167,13 +167,13 @@ public class CleansingOutputsDownloadService {
 	 *
 	 * @param responseBody the stream containing the failed votes raw bytes
 	 */
-	private void writeFailedVotesStreamToFile(String electionEventId, String ballotId, String ballotBoxId, ResponseBody responseBody)
+	private void writeFailedVotesStreamToFile(final String electionEventId, final String ballotId, final String ballotBoxId, final ResponseBody responseBody)
 			throws CleansingOutputsDownloadException {
-		try (InputStream stream = responseBody.byteStream()) {
-			Path ballotBoxFile = getDownloadedFailedVotesPath(electionEventId, ballotId, ballotBoxId);
+		try (final InputStream stream = responseBody.byteStream()) {
+			final Path ballotBoxFile = getDownloadedFailedVotesPath(electionEventId, ballotId, ballotBoxId);
 			Files.copy(stream, ballotBoxFile, StandardCopyOption.REPLACE_EXISTING);
-		} catch (IOException e) {
-			String errorMessage = String.format("Failed to write failed votes [electionEvent=%s, ballotBox=%s]", electionEventId, ballotBoxId);
+		} catch (final IOException e) {
+			final String errorMessage = String.format("Failed to write failed votes [electionEvent=%s, ballotBox=%s]", electionEventId, ballotBoxId);
 			throw new CleansingOutputsDownloadException(errorMessage, e);
 		}
 	}

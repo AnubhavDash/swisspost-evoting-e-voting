@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure;
 
@@ -68,11 +68,11 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 
 	@Override
 	public void delete(final Map<String, Object> criteria) {
-		Map<String, Object> parameters = new HashMap<>();
-		String sql = buildDeleteSQL(criteria, parameters);
+		final Map<String, Object> parameters = new HashMap<>();
+		final String sql = buildDeleteSQL(criteria, parameters);
 		try {
 			deleteDocuments(sql, parameters);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to delete.", e);
 		}
 	}
@@ -84,10 +84,10 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 
 	@Override
 	public String find(final Map<String, Object> criteria) {
-		ODocument document;
+		final ODocument document;
 		try {
 			document = findDocument(criteria);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to find.", e);
 		}
 		return document != null ? document.toJSON("") : JsonConstants.EMPTY_OBJECT;
@@ -104,10 +104,10 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws DatabaseException failed to initialize the repository.
 	 */
 	public void initialize() {
-		try (ODatabaseDocument database = openDatabase()) {
-			OSchema schema = database.getMetadata().getSchema();
+		try (final ODatabaseDocument database = openDatabase()) {
+			final OSchema schema = database.getMetadata().getSchema();
 			if (!schema.existsClass(entityName())) {
-				OClass entity = schema.createClass(entityName());
+				final OClass entity = schema.createClass(entityName());
 				if (!entity.existsProperty(JsonConstants.ID)) {
 					entity.createProperty(JsonConstants.ID, OType.STRING).setMandatory(true).setNotNull(true);
 				}
@@ -115,7 +115,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 					entity.createIndex(entityName() + "_Unique", OClass.INDEX_TYPE.UNIQUE, JsonConstants.ID);
 				}
 			}
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to initialize.", e);
 		}
 	}
@@ -127,16 +127,16 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 
 	@Override
 	public String list(final Map<String, Object> criteria) {
-		List<ODocument> documents;
+		final List<ODocument> documents;
 		try {
 			documents = listDocuments(criteria);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to list.", e);
 		}
-		String prefix = "{\"" + JsonConstants.RESULT + "\":[";
-		String suffix = "]}";
-		StringJoiner joiner = new StringJoiner(",", prefix, suffix);
-		for (ODocument document : documents) {
+		final String prefix = "{\"" + JsonConstants.RESULT + "\":[";
+		final String suffix = "]}";
+		final StringJoiner joiner = new StringJoiner(",", prefix, suffix);
+		for (final ODocument document : documents) {
 			joiner.add(document.toJSON(""));
 		}
 		return joiner.toString();
@@ -146,7 +146,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	public String save(final String json) {
 		try {
 			saveDocument(newDocument(json));
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to save.", e);
 		}
 		return json;
@@ -154,13 +154,13 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 
 	@Override
 	public String update(final String json) {
-		ODocument newDocument = newDocument(json);
-		String id = newDocument.field(JsonConstants.ID, String.class);
+		final ODocument newDocument = newDocument(json);
+		final String id = newDocument.field(JsonConstants.ID, String.class);
 		String[] dirtyFields = new String[0];
-		try (ODatabaseDocument database = openDatabase()) {
+		try (final ODatabaseDocument database = openDatabase()) {
 			for (int retry = 0; retry < MAX_RETRY_ORIENTDB; ++retry) {
 				database.begin();
-				ODocument oldDocument = findDocument(database, singletonMap(JsonConstants.ID, id));
+				final ODocument oldDocument = findDocument(database, singletonMap(JsonConstants.ID, id));
 				if (oldDocument == null) {
 					throw new DatabaseException(format("Entity ''{0}'' does not exist.", id));
 				}
@@ -170,18 +170,18 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 					saveDocument(database, oldDocument);
 					database.commit();
 					break;
-				} catch (ONeedRetryException e) {
+				} catch (final ONeedRetryException e) {
 					oldDocument.reload();
 				}
 			}
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to update.", e);
 		}
-		JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
-		for (String field : dirtyFields) {
+		final JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
+		for (final String field : dirtyFields) {
 			arrayBuilder.add(field);
 		}
-		JsonObjectBuilder builder = Json.createObjectBuilder();
+		final JsonObjectBuilder builder = Json.createObjectBuilder();
 		builder.add(JsonConstants.RESULT, arrayBuilder.build());
 		return builder.build().toString();
 	}
@@ -194,8 +194,8 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws OException failed to delete documents.
 	 */
 	protected void deleteDocuments(final String sql, final Map<String, Object> parameters) {
-		try (ODatabaseDocument database = openDatabase()) {
-			OCommandSQL command = new OCommandSQL(sql);
+		try (final ODatabaseDocument database = openDatabase()) {
+			final OCommandSQL command = new OCommandSQL(sql);
 			database.command(command).execute(parameters);
 		}
 	}
@@ -215,16 +215,16 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws OException failed to find the document.
 	 */
 	protected ODocument findDocument(final Map<String, Object> criteria) {
-		Map<String, Object> parameters = new HashMap<>();
-		String sql = buildSelectSQL(criteria, parameters);
-		List<ODocument> documents = selectDocuments(sql, parameters, 1);
+		final Map<String, Object> parameters = new HashMap<>();
+		final String sql = buildSelectSQL(criteria, parameters);
+		final List<ODocument> documents = selectDocuments(sql, parameters, 1);
 		return documents.isEmpty() ? null : documents.get(0);
 	}
 
 	protected ODocument findDocument(final ODatabaseDocument oDatabaseDocument, final Map<String, Object> criteria) {
-		Map<String, Object> parameters = new HashMap<>();
-		String sql = buildSelectSQL(criteria, parameters);
-		List<ODocument> documents = selectDocuments(oDatabaseDocument, sql, parameters, 1);
+		final Map<String, Object> parameters = new HashMap<>();
+		final String sql = buildSelectSQL(criteria, parameters);
+		final List<ODocument> documents = selectDocuments(oDatabaseDocument, sql, parameters, 1);
 		return documents.isEmpty() ? null : documents.get(0);
 	}
 
@@ -247,7 +247,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws OException the document does not exist or error occurred.
 	 */
 	protected ODocument getDocument(final String id) {
-		ODocument document = findDocument(id);
+		final ODocument document = findDocument(id);
 		if (document == null) {
 			throw new OIOException(format("Document ''{0}'' does not exist.", id));
 		}
@@ -262,8 +262,8 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws OException failed to list the documents
 	 */
 	protected List<ODocument> listDocuments(final Map<String, Object> criteria) {
-		Map<String, Object> parameters = new HashMap<>();
-		String sql = buildSelectSQL(criteria, parameters);
+		final Map<String, Object> parameters = new HashMap<>();
+		final String sql = buildSelectSQL(criteria, parameters);
 		return selectDocuments(sql, parameters, -1);
 	}
 
@@ -283,7 +283,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 */
 	protected ODocument newDocument(final String json) {
 		requireNonNull(json, "JSON is null");
-		ODocument document = newDocument();
+		final ODocument document = newDocument();
 		document.fromJSON(json);
 		return document;
 	}
@@ -306,7 +306,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 */
 	protected void saveDocument(final ODocument document) {
 		requireNonNull(document, "Document is null.");
-		try (ODatabaseDocument database = openDatabase()) {
+		try (final ODatabaseDocument database = openDatabase()) {
 			database.save(document);
 		}
 	}
@@ -326,9 +326,9 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	 * @throws OException failed to select the documents.
 	 */
 	protected List<ODocument> selectDocuments(final String sql, final Map<String, Object> parameters, final int limit) {
-		List<ODocument> documents;
-		try (ODatabaseDocument database = openDatabase()) {
-			OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<>(sql, limit);
+		final List<ODocument> documents;
+		try (final ODatabaseDocument database = openDatabase()) {
+			final OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<>(sql, limit);
 			documents = database.query(query, parameters);
 		}
 		return documents;
@@ -336,19 +336,19 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 
 	protected List<ODocument> selectDocuments(final ODatabaseDocument database, final String sql, final Map<String, Object> parameters,
 			final int limit) {
-		OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<>(sql, limit);
+		final OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<>(sql, limit);
 		return database.query(query, parameters);
 	}
 
 	private String buildConditions(final Map<String, Object> criteria, final Map<String, Object> parameters) {
-		StringJoiner conditions = new StringJoiner(" and ");
+		final StringJoiner conditions = new StringJoiner(" and ");
 		int i = 0;
-		for (Entry<String, Object> entry : criteria.entrySet()) {
-			String attribute = entry.getKey();
+		for (final Entry<String, Object> entry : criteria.entrySet()) {
+			final String attribute = entry.getKey();
 			requireNonNull(attribute, "Attribute is null.");
-			Object value = entry.getValue();
+			final Object value = entry.getValue();
 			if (value != null) {
-				String parameter = "p" + i++;
+				final String parameter = "p" + i++;
 				conditions.add(attribute + "=:" + parameter);
 				parameters.put(parameter, value);
 			} else {
@@ -359,7 +359,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	}
 
 	private String buildDeleteSQL(final Map<String, Object> criteria, final Map<String, Object> parameters) {
-		StringBuilder sql = new StringBuilder();
+		final StringBuilder sql = new StringBuilder();
 		sql.append("delete from ").append(entityName());
 		if (!criteria.isEmpty()) {
 			sql.append(" where ");
@@ -369,7 +369,7 @@ public abstract class AbstractEntityRepository implements EntityRepository {
 	}
 
 	private String buildSelectSQL(final Map<String, Object> criteria, final Map<String, Object> parameters) {
-		StringBuilder sql = new StringBuilder();
+		final StringBuilder sql = new StringBuilder();
 		sql.append("select from ").append(entityName());
 		if (!criteria.isEmpty()) {
 			sql.append(" where ");

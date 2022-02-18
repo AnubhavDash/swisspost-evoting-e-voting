@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.certificateRegistry;
 
@@ -13,7 +13,7 @@ public class Certificate {
 		return certificateName;
 	}
 
-	public void setCertificateName(String certificateName) {
+	public void setCertificateName(final String certificateName) {
 		this.certificateName = certificateName;
 	}
 
@@ -21,7 +21,7 @@ public class Certificate {
 		return certificateContent;
 	}
 
-	public void setCertificateContent(String certificateContent) {
+	public void setCertificateContent(final String certificateContent) {
 		this.certificateContent = certificateContent;
 	}
 }

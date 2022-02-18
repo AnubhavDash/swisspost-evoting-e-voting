@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -55,12 +55,12 @@ public class SignatureVerifier {
 	 * @throws CMSException
 	 * @throws GeneralCryptoLibException
 	 */
-	public Certificate[] verifyPkcs7(Path filePath, Path signaturePath, Path trustedCAPath)
+	public Certificate[] verifyPkcs7(final Path filePath, final Path signaturePath, final Path trustedCAPath)
 			throws IOException, CMSException, GeneralCryptoLibException, CertificateException {
-		Certificate trusted = getTrustedCA(trustedCAPath);
+		final Certificate trusted = getTrustedCA(trustedCAPath);
 
-		Certificate[][] verifiedChains;
-		try (InputStream is = Files.newInputStream(filePath)) {
+		final Certificate[][] verifiedChains;
+		try (final InputStream is = Files.newInputStream(filePath)) {
 			verifiedChains = CMSSigner.verify(Files.readAllBytes(signaturePath), is);
 		}
 
@@ -68,7 +68,7 @@ public class SignatureVerifier {
 			throw new IllegalArgumentException("Unexpected structure of the chain.");
 		}
 
-		Certificate[] chain = new Certificate[verifiedChains[0].length - 1];
+		final Certificate[] chain = new Certificate[verifiedChains[0].length - 1];
 		System.arraycopy(verifiedChains[0], 1, chain, 0, verifiedChains[0].length - 1);
 
 		ChainValidator.validateChain(trusted, chain, verifiedChains[0][0], X509CertificateType.SIGN);
@@ -76,8 +76,8 @@ public class SignatureVerifier {
 		return verifiedChains[0];
 	}
 
-	private Certificate getTrustedCA(Path trustedCAPath) throws IOException, CertificateException {
-		List<Certificate> trustedCA = readPemCertificates(trustedCAPath);
+	private Certificate getTrustedCA(final Path trustedCAPath) throws IOException, CertificateException {
+		final List<Certificate> trustedCA = readPemCertificates(trustedCAPath);
 		if (trustedCA.size() != 1) {
 			throw new IllegalArgumentException("Trusted CA PEM file doesn't contain exactly 1 certificate.");
 		}
@@ -92,10 +92,10 @@ public class SignatureVerifier {
 	 * @param trustedChainPath path on which to save the secured trusted chain
 	 * @throws IOException
 	 */
-	public void saveOfflineTrustedChain(Certificate[] trustedChain, Path trustedChainPath) throws IOException {
+	public void saveOfflineTrustedChain(final Certificate[] trustedChain, final Path trustedChainPath) throws IOException {
 
-		try (JcaPEMWriter pemWriter = new JcaPEMWriter(new FileWriter(trustedChainPath.toFile()))) {
-			for (Certificate chainElem : trustedChain) {
+		try (final JcaPEMWriter pemWriter = new JcaPEMWriter(new FileWriter(trustedChainPath.toFile()))) {
+			for (final Certificate chainElem : trustedChain) {
 				pemWriter.writeObject(chainElem);
 				pemWriter.flush();
 			}
@@ -111,8 +111,8 @@ public class SignatureVerifier {
 	 * @return
 	 * @throws IOException
 	 */
-	public VerifiableElGamalEncryptionParameters verifyJwt(Path jwtPath, PublicKey trustedKey) throws IOException {
-		SignedObject jwtObject = mapper.fromJSONFileToJava(jwtPath.toFile(), SignedObject.class);
+	public VerifiableElGamalEncryptionParameters verifyJwt(final Path jwtPath, final PublicKey trustedKey) throws IOException {
+		final SignedObject jwtObject = mapper.fromJSONFileToJava(jwtPath.toFile(), SignedObject.class);
 		return JsonSignatureService.verify(trustedKey, jwtObject.getSignature(), VerifiableElGamalEncryptionParameters.class);
 	}
 
@@ -124,11 +124,11 @@ public class SignatureVerifier {
 	 * @throws IOException
 	 * @throws CertificateException
 	 */
-	public List<Certificate> readPemCertificates(Path filePath) throws IOException, CertificateException {
-		List<Certificate> certificates = new ArrayList<>();
-		try (PemReader reader = new PemReader(new FileReader(filePath.toFile()))) {
+	public List<Certificate> readPemCertificates(final Path filePath) throws IOException, CertificateException {
+		final List<Certificate> certificates = new ArrayList<>();
+		try (final PemReader reader = new PemReader(new FileReader(filePath.toFile()))) {
 			for (PemObject elem = reader.readPemObject(); elem != null; elem = reader.readPemObject()) {
-				InputStream x509InputStream = new ByteArrayInputStream(elem.getContent());
+				final InputStream x509InputStream = new ByteArrayInputStream(elem.getContent());
 				certificates.add(cf.generateCertificate(x509InputStream));
 			}
 		}

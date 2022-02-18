@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager;
 
@@ -139,9 +139,9 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public GenericObjectPoolConfig genericObjectPoolConfig(Environment env) {
+	public GenericObjectPoolConfig genericObjectPoolConfig(final Environment env) {
 
-		GenericObjectPoolConfig genericObjectPoolConfig = new GenericObjectPoolConfig();
+		final GenericObjectPoolConfig genericObjectPoolConfig = new GenericObjectPoolConfig();
 		genericObjectPoolConfig.setMaxTotal(Integer.parseInt(env.getProperty("services.cryptolib.pool.size")));
 		genericObjectPoolConfig.setMaxIdle(Integer.parseInt(env.getProperty("services.cryptolib.timeout")));
 
@@ -156,7 +156,7 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public PayloadSigner payloadSigner(AsymmetricServiceAPI asymmetricService) {
+	public PayloadSigner payloadSigner(final AsymmetricServiceAPI asymmetricService) {
 		return new CryptolibPayloadSigner(asymmetricService);
 	}
 
@@ -166,7 +166,7 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public PayloadVerifier payloadVerifier(AsymmetricServiceAPI asymmetricService, PayloadSigningCertificateValidator certificateValidator) {
+	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService, final PayloadSigningCertificateValidator certificateValidator) {
 		return new CryptolibPayloadVerifier(asymmetricService, certificateValidator);
 	}
 
@@ -268,12 +268,12 @@ public class SecureDataManagerConfig {
 
 	@Bean
 	public ObjectReader readerForDeserialization() {
-		ObjectMapper mapper = mapperForDeserialization();
+		final ObjectMapper mapper = mapperForDeserialization();
 		return mapper.reader();
 	}
 
 	private ObjectMapper mapperForDeserialization() {
-		ObjectMapper mapper = new ObjectMapper();
+		final ObjectMapper mapper = new ObjectMapper();
 		mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 		mapper.disable(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES);
 		mapper.findAndRegisterModules();
@@ -315,7 +315,7 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public VoterCodesService voterCodesService(PrimitivesServiceAPI primitivesService, SymmetricServiceAPI symmetricService) {
+	public VoterCodesService voterCodesService(final PrimitivesServiceAPI primitivesService, final SymmetricServiceAPI symmetricService) {
 		return new VoterCodesServiceImpl(primitivesService, symmetricService);
 	}
 

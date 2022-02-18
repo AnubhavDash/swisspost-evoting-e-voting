@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -89,23 +89,23 @@ public class AdminBoardUploadService {
 	/**
 	 * Uploads admin board certificates of all adminBoards pending to synchronize
 	 */
-	public void uploadSynchronizableAdminBoards(String electionEventId, PrivateKey requestSigningKey) {
+	public void uploadSynchronizableAdminBoards(final String electionEventId, final PrivateKey requestSigningKey) {
 
 		// query ballot boxes to process
-		JsonArray adminBoards = getAdminBoardDataToUpload(electionEventId);
+		final JsonArray adminBoards = getAdminBoardDataToUpload(electionEventId);
 
 		try {
 			// process them
 			for (int i = 0; i < adminBoards.size(); i++) {
-				JsonObject adminBoard = adminBoards.getJsonObject(i);
-				String adminBoardId = adminBoard.getString(JsonConstants.ID);
+				final JsonObject adminBoard = adminBoards.getJsonObject(i);
+				final String adminBoardId = adminBoard.getString(JsonConstants.ID);
 
-				Path signedCertificatePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER, adminBoardId + ".pem");
-				FileInputStream fisTargetFile = new FileInputStream(signedCertificatePath.toFile());
-				String content = IOUtils.toString(fisTargetFile, StandardCharsets.UTF_8);
-				X509Certificate certificate = (X509Certificate) PemUtils.certificateFromPem(content);
-				CryptoX509Certificate cryptoX509Certificate = new CryptoX509Certificate(certificate);
-				String certificateName = cryptoX509Certificate.getSubjectDn().getCommonName();
+				final Path signedCertificatePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER, adminBoardId + ".pem");
+				final FileInputStream fisTargetFile = new FileInputStream(signedCertificatePath.toFile());
+				final String content = IOUtils.toString(fisTargetFile, StandardCharsets.UTF_8);
+				final X509Certificate certificate = (X509Certificate) PemUtils.certificateFromPem(content);
+				final CryptoX509Certificate cryptoX509Certificate = new CryptoX509Certificate(certificate);
+				final String certificateName = cryptoX509Certificate.getSubjectDn().getCommonName();
 
 				LOGGER.info("Checking if the Administration board certificate has to be uploaded");
 
@@ -116,14 +116,14 @@ public class AdminBoardUploadService {
 
 					LOGGER.info("The administration board certificate was already uploaded");
 
-					JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
+					final JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
 					jsonObjectBuilder.add(JsonConstants.ID, adminBoardId);
 					jsonObjectBuilder.add(JsonConstants.SYNCHRONIZED, SynchronizeStatus.SYNCHRONIZED.getIsSynchronized().toString());
 					jsonObjectBuilder.add(JsonConstants.DETAILS, SynchronizeStatus.SYNCHRONIZED.getStatus());
 					administrationAuthorityRepository.update(jsonObjectBuilder.build().toString());
 				}
 			}
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			LOGGER.error("Error trying to get the certificate information", e);
 		}
 
@@ -134,20 +134,20 @@ public class AdminBoardUploadService {
 	 *
 	 * @return JsonArray with ballot boxes to upload
 	 */
-	private JsonArray getAdminBoardDataToUpload(String electionEvent) {
+	private JsonArray getAdminBoardDataToUpload(final String electionEvent) {
 
-		Map<String, Object> params = new HashMap<>();
+		final Map<String, Object> params = new HashMap<>();
 
 		params.put(JsonConstants.STATUS, Status.CONSTITUTED.name());
 		params.put(JsonConstants.SYNCHRONIZED, SynchronizeStatus.PENDING.getIsSynchronized().toString());
 		// If there is an election event as parameter, it will be included in
 		// the query
 		if (!NULL_ELECTION_EVENT_ID.equals(electionEvent)) {
-			JsonObject electionEventObject = JsonUtils.getJsonObject(electionEventRepository.find(electionEvent));
-			String adminBoardId = electionEventObject.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY).getString(JsonConstants.ID);
+			final JsonObject electionEventObject = JsonUtils.getJsonObject(electionEventRepository.find(electionEvent));
+			final String adminBoardId = electionEventObject.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY).getString(JsonConstants.ID);
 			params.put(JsonConstants.ID, adminBoardId);
 		}
-		String serializedBallotBoxes = administrationAuthorityRepository.list(params);
+		final String serializedBallotBoxes = administrationAuthorityRepository.list(params);
 
 		return JsonUtils.getJsonObject(serializedBallotBoxes).getJsonArray(JsonConstants.RESULT);
 	}
@@ -155,25 +155,25 @@ public class AdminBoardUploadService {
 	/**
 	 * Uploads certificated
 	 */
-	private void uploadCertificate(String adminBoardId, String tenantId, String content, String certName, PrivateKey requestSigningKey) {
+	private void uploadCertificate(final String adminBoardId, final String tenantId, final String content, final String certName, final PrivateKey requestSigningKey) {
 
 		LOGGER.info("Trying to upload Certificate...");
 
-		Retrofit restAdapter = RestClientService.getInstance()
+		final Retrofit restAdapter = RestClientService.getInstance()
 				.getRestClientWithInterceptorAndJacksonConverter(apiGateWayURL, requestSigningKey, "SECURE_DATA_MANAGER");
 
-		CertificateRegistryClient crClient = restAdapter.create(CertificateRegistryClient.class);
+		final CertificateRegistryClient crClient = restAdapter.create(CertificateRegistryClient.class);
 
-		Certificate certificate = new Certificate();
+		final Certificate certificate = new Certificate();
 		certificate.setCertificateName(certName);
-		String sanitizedContent = ESAPI.encoder().canonicalize(content);
+		final String sanitizedContent = ESAPI.encoder().canonicalize(content);
 		certificate.setCertificateContent(sanitizedContent);
-		JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
+		final JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
 
 		final retrofit2.Response<ResponseBody> response;
 		try {
 			response = crClient.saveCertificate(tenantId, certificate).execute();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to communicate with certificate registry.", e);
 		}
 
@@ -186,7 +186,7 @@ public class AdminBoardUploadService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			LOGGER.error("Request to certificate registry failed with error: {}", errorBodyString);
@@ -198,23 +198,23 @@ public class AdminBoardUploadService {
 		administrationAuthorityRepository.update(jsonObjectBuilder.build().toString());
 	}
 
-	private boolean checkAdminBoardCertificateIsEmpty(String tenantId, String name) {
+	private boolean checkAdminBoardCertificateIsEmpty(final String tenantId, final String name) {
 
 		boolean result = Boolean.TRUE;
-		WebTarget target = ClientBuilder.newClient().target(apiGateWayURL + ENDPOINT_ADMIN_BOARD_CONTENTS_GET);
+		final WebTarget target = ClientBuilder.newClient().target(apiGateWayURL + ENDPOINT_ADMIN_BOARD_CONTENTS_GET);
 
-		Response response = target.resolveTemplate(TENANT_ID_PARAM, tenantId).resolveTemplate(CERTIFICATE_NAME_PARAM, name)
+		final Response response = target.resolveTemplate(TENANT_ID_PARAM, tenantId).resolveTemplate(CERTIFICATE_NAME_PARAM, name)
 				.request(MediaType.APPLICATION_JSON).get();
 		if (response.getStatus() == Response.Status.OK.getStatusCode()) {
-			String json = response.readEntity(String.class);
+			final String json = response.readEntity(String.class);
 			final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 			try {
-				ValidationResult validationResult = objectMapper.readValue(json, ValidationResult.class);
+				final ValidationResult validationResult = objectMapper.readValue(json, ValidationResult.class);
 				// if the certificate exists the result will be
 				// TRUE/SUCCESS so we have to return the inverse
 				// if we want to check if "empty"
 				result = !validationResult.isResult();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Error checking if a ballot box is empty", e);
 			}
 		}

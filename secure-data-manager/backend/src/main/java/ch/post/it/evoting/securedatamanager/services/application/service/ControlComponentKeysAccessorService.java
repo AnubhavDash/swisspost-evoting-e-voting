@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -49,18 +49,18 @@ public class ControlComponentKeysAccessorService {
 	 * @return the JSON array containing the mixing keys.
 	 * @throws ResourceNotFoundException if electoral authority cannot be found.
 	 */
-	public JsonArray downloadMixingKeys(String electoralAuthorityId) throws ResourceNotFoundException {
+	public JsonArray downloadMixingKeys(final String electoralAuthorityId) throws ResourceNotFoundException {
 		LOGGER.info("Downloading control component mixing keys for electoral authority {} from SDM database.", electoralAuthorityId);
 
-		String electoralAuthorityJsonStr = electoralAuthorityRepository.find(electoralAuthorityId);
+		final String electoralAuthorityJsonStr = electoralAuthorityRepository.find(electoralAuthorityId);
 
 		if (electoralAuthorityJsonStr.isEmpty() || JsonConstants.EMPTY_OBJECT.equals(electoralAuthorityJsonStr)) {
 			throw new ResourceNotFoundException("Electoral Authority with ID " + electoralAuthorityId + " could not be found in SDM database.");
 		}
 
-		JsonObject electoralAuthorityJsonObj = JsonUtils.getJsonObject(electoralAuthorityJsonStr);
+		final JsonObject electoralAuthorityJsonObj = JsonUtils.getJsonObject(electoralAuthorityJsonStr);
 
-		String mixingKeysJsonArrayStr = electoralAuthorityJsonObj.getString(Constants.MIX_DEC_KEY_LABEL);
+		final String mixingKeysJsonArrayStr = electoralAuthorityJsonObj.getString(Constants.MIX_DEC_KEY_LABEL);
 
 		return JsonUtils.getJsonArray(mixingKeysJsonArrayStr);
 	}
@@ -74,17 +74,17 @@ public class ControlComponentKeysAccessorService {
 	 * @param mixingKeysJsonArray  the JSON array containing the mixing keys.
 	 * @throws IOException if a file write operation fails.
 	 */
-	public void writeMixingKeys(String electionEventId, String electoralAuthorityId, JsonArray mixingKeysJsonArray) throws IOException {
+	public void writeMixingKeys(final String electionEventId, final String electoralAuthorityId, final JsonArray mixingKeysJsonArray) throws IOException {
 		LOGGER.info("Writing control component mixing keys for election event {} and electoral authority {} to SDM configuration area.",
 				electionEventId, electoralAuthorityId);
 
-		Path electoralAuthorityPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+		final Path electoralAuthorityPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 				Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY, electoralAuthorityId);
 		Files.createDirectories(electoralAuthorityPath);
 
-		Path mixingKeysJsonArrayPath = pathResolver.resolve(electoralAuthorityPath.toString(), Constants.MIX_DEC_KEYS_JSON);
+		final Path mixingKeysJsonArrayPath = pathResolver.resolve(electoralAuthorityPath.toString(), Constants.MIX_DEC_KEYS_JSON);
 
-		String mixingKeysJsonArrayStr = mixingKeysJsonArray.toString();
+		final String mixingKeysJsonArrayStr = mixingKeysJsonArray.toString();
 
 		Files.write(mixingKeysJsonArrayPath, mixingKeysJsonArrayStr.getBytes(StandardCharsets.UTF_8));
 	}
@@ -96,18 +96,18 @@ public class ControlComponentKeysAccessorService {
 	 * @return the JSON array containing the choice code keys.
 	 * @throws ResourceNotFoundException if voting card set cannot be found.
 	 */
-	public JsonArray downloadChoiceCodeKeys(String votingCardSetId) throws ResourceNotFoundException {
+	public JsonArray downloadChoiceCodeKeys(final String votingCardSetId) throws ResourceNotFoundException {
 		LOGGER.info("Downloading control component choice code keys for voting card set {} from SDM database.", votingCardSetId);
 
-		String votingCardSetJsonStr = votingCardSetRepository.find(votingCardSetId);
+		final String votingCardSetJsonStr = votingCardSetRepository.find(votingCardSetId);
 
 		if (votingCardSetJsonStr.isEmpty() || JsonConstants.EMPTY_OBJECT.equals(votingCardSetJsonStr)) {
 			throw new ResourceNotFoundException("Voting card set with ID " + votingCardSetId + " could not be found in SDM database.");
 		}
 
-		JsonObject votingCardSetJsonObj = JsonUtils.getJsonObject(votingCardSetJsonStr);
+		final JsonObject votingCardSetJsonObj = JsonUtils.getJsonObject(votingCardSetJsonStr);
 
-		String choiceCodeKeysJsonArrayStr = votingCardSetJsonObj.getString(JsonConstants.CHOICE_CODES_ENCRYPTION_KEY);
+		final String choiceCodeKeysJsonArrayStr = votingCardSetJsonObj.getString(JsonConstants.CHOICE_CODES_ENCRYPTION_KEY);
 
 		return JsonUtils.getJsonArray(choiceCodeKeysJsonArrayStr);
 	}
@@ -121,17 +121,17 @@ public class ControlComponentKeysAccessorService {
 	 * @param choiceCodeKeysJsonArray the JSON array containing the choice code keys.
 	 * @throws IOException if a file write operation fails.
 	 */
-	public void writeChoiceCodeKeys(String electionEventId, String verificationCardSetId, JsonArray choiceCodeKeysJsonArray) throws IOException {
+	public void writeChoiceCodeKeys(final String electionEventId, final String verificationCardSetId, final JsonArray choiceCodeKeysJsonArray) throws IOException {
 		LOGGER.info("Writing control component choice code keys for election event " + electionEventId + " and verification card set "
 				+ verificationCardSetId + " to SDM configuration area.");
 
-		Path verificationCardSetPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+		final Path verificationCardSetPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
 				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION, verificationCardSetId);
 		Files.createDirectories(verificationCardSetPath);
 
-		Path choiceCodeKeysJsonArrayPath = pathResolver.resolve(verificationCardSetPath.toString(), Constants.CHOICE_CODES_ENCRYPTION_KEYS_JSON);
+		final Path choiceCodeKeysJsonArrayPath = pathResolver.resolve(verificationCardSetPath.toString(), Constants.CHOICE_CODES_ENCRYPTION_KEYS_JSON);
 
-		String choiceCodeKeysJsonArrayStr = choiceCodeKeysJsonArray.toString();
+		final String choiceCodeKeysJsonArrayStr = choiceCodeKeysJsonArray.toString();
 
 		Files.write(choiceCodeKeysJsonArrayPath, choiceCodeKeysJsonArrayStr.getBytes(StandardCharsets.UTF_8));
 	}

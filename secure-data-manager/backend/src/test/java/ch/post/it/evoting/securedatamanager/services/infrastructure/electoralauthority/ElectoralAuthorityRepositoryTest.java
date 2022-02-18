@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority;
 
@@ -54,7 +54,7 @@ class ElectoralAuthorityRepositoryTest {
 		repository = new ElectoralAuthorityRepository(fixture.databaseManager());
 		repository.ballotBoxRepository = ballotBoxRepository;
 		repository.initialize();
-		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
+		final URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(repository.entityName(), resource);
 	}
 
@@ -74,12 +74,12 @@ class ElectoralAuthorityRepositoryTest {
 						.add(Json.createObjectBuilder().add(JsonConstants.ALIAS, "7"))).build();
 		when(ballotBoxRepository.findByElectoralAuthority("331279febbb0423298d44ee58702d582")).thenReturn(ballotBoxes.toString());
 		repository.updateRelatedBallotBox(asList("331279febbb0423298d44ee58702d581", "331279febbb0423298d44ee58702d582"));
-		try (ODatabaseDocument database = fixture.databaseManager().openDatabase()) {
-			ORecordIteratorClass<ODocument> iterator = database.browseClass(repository.entityName());
+		try (final ODatabaseDocument database = fixture.databaseManager().openDatabase()) {
+			final ORecordIteratorClass<ODocument> iterator = database.browseClass(repository.entityName());
 			while (iterator.hasNext()) {
-				ODocument document = iterator.next();
-				String id = document.field(JsonConstants.ID, String.class);
-				List<String> aliases = document.field(JsonConstants.BALLOT_BOX_ALIAS, List.class);
+				final ODocument document = iterator.next();
+				final String id = document.field(JsonConstants.ID, String.class);
+				final List<String> aliases = document.field(JsonConstants.BALLOT_BOX_ALIAS, List.class);
 				switch (id) {
 				case "331279febbb0423298d44ee58702d581":
 					assertEquals(2, aliases.size());
@@ -108,11 +108,11 @@ class ElectoralAuthorityRepositoryTest {
 
 	@Test
 	void testListByElectionEvent() {
-		String json = repository.listByElectionEvent("101549c5a4a04c7b88a0cb9be8ab3df6");
-		JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
+		final String json = repository.listByElectionEvent("101549c5a4a04c7b88a0cb9be8ab3df6");
+		final JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
 		assertEquals(2, array.size());
-		Set<String> ids = new HashSet<>();
-		for (JsonValue value : array) {
+		final Set<String> ids = new HashSet<>();
+		for (final JsonValue value : array) {
 			ids.add(((JsonObject) value).getString(JsonConstants.ID));
 		}
 		assertTrue(ids.contains("331279febbb0423298d44ee58702d581"));
@@ -121,8 +121,8 @@ class ElectoralAuthorityRepositoryTest {
 
 	@Test
 	void testListByElectionEventNotFound() {
-		String json = repository.listByElectionEvent("unknownElectionEvent");
-		JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
+		final String json = repository.listByElectionEvent("unknownElectionEvent");
+		final JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
 		assertTrue(array.isEmpty());
 	}
 }

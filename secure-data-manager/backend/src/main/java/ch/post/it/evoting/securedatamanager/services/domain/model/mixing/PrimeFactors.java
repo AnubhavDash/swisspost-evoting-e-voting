@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.mixing;
 
@@ -37,14 +37,14 @@ public class PrimeFactors {
 	}
 
 	@Override
-	public boolean equals(Object o) {
+	public boolean equals(final Object o) {
 		if (this == o) {
 			return true;
 		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		PrimeFactors that = (PrimeFactors) o;
+		final PrimeFactors that = (PrimeFactors) o;
 		return factors.equals(that.factors);
 	}
 

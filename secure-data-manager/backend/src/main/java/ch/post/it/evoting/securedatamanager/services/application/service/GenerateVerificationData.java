@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -45,7 +45,6 @@ import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
@@ -60,6 +59,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
@@ -175,7 +175,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		checkVotingCardSetStatusTransition(precomputeContext.getElectionEventId(), precomputeContext.getVotingCardSetId(), fromStatus, toStatus);
 
-		int numberOfVotingCardsToGenerate = votingCardSetRepository
+		final int numberOfVotingCardsToGenerate = votingCardSetRepository
 				.getNumberOfVotingCards(precomputeContext.getElectionEventId(), precomputeContext.getVotingCardSetId());
 
 		LOGGER.info("Generating {} voting cards for votingCardSetId {}...", numberOfVotingCardsToGenerate, precomputeContext.getVotingCardSetId());
@@ -265,7 +265,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		LOGGER.debug("Signing payload for verificationCardSet {} and chunkId {}...", precomputeContext.getVerificationCardSetId(), chunkId);
 		try {
 			signPayload(precomputeContext, payload, administrationBoardPrivateKeyPEM);
-		} catch (CertificateManagementException | PayloadSignatureException e) {
+		} catch (final CertificateManagementException | PayloadSignatureException e) {
 			throw new PayloadSignatureException(e);
 		}
 
@@ -284,13 +284,13 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 * @throws CertificateManagementException If an error occurs while getting the admin board's certificate chain.
 	 */
 	private void signPayload(final VerificationCardSet precomputeContext, final ReturnCodeGenerationRequestPayload payload,
-			String administrationBoardPrivateKeyPEM)
+			final String administrationBoardPrivateKeyPEM)
 			throws PayloadSignatureException, CertificateManagementException {
 		// Get the admin board's signing key.
 		final PrivateKey signingKey;
 		try {
 			signingKey = PemUtils.privateKeyFromPem(administrationBoardPrivateKeyPEM);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new PayloadSignatureException(e);
 		}
 
@@ -419,7 +419,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 				.resolve(precomputeContext.getVerificationCardSetId());
 		try {
 			Files.createDirectories(verificationCardSetKeyPairsPath);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException(String.format("Failed to create all directories along the path %s.", verificationCardSetKeyPairsPath), e);
 		}
 
@@ -439,7 +439,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			try {
 				verificationCardSecretKey = elGamalPrivateKey.toJson();
 				verificationCardPublicKey = elGamalPublicKey.toJson();
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new IllegalArgumentException("Failed to convert keys to json.", e);
 			}
 
@@ -448,7 +448,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			try {
 				FileUtils.writeByteArrayToFile(verificationCardKeyPairFilePath.toFile(),
 						(verificationCardSecretKey + System.lineSeparator() + verificationCardPublicKey).getBytes(StandardCharsets.UTF_8));
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new IllegalStateException("Error saving verification cards key pairs", e);
 			}
 		}
@@ -477,7 +477,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final String BCK = genVerDatOutput.getBallotCastingKeys().get(i);
 			try {
 				Files.write(ballotCastingKeysDirPath.resolve(verificationCardId + Constants.KEY), BCK.getBytes(StandardCharsets.UTF_8));
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new IllegalStateException(String.format(
 						"An error occurred while saving ballot casting key for electionEventId %s, verificationCardSetId %s and verificationCardId %s.",
 						precomputeContext.getElectionEventId(), precomputeContext.getVerificationCardSetId(), verificationCardId), e);
@@ -514,7 +514,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		final Path electionEventPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, precomputeContext.getElectionEventId());
 		try {
 			encryptionParameters = encryptionParametersLoader.load(electionEventPath);
-		} catch (CertificateException | CMSException | GeneralCryptoLibException | IOException e) {
+		} catch (final CertificateException | CMSException | GeneralCryptoLibException | IOException e) {
 			throw new IllegalStateException(String.format("Failed to load the encryption parameters located at: %s", electionEventPath), e);
 		}
 		final BigInteger p = new BigInteger(encryptionParameters.getP(), 10);
@@ -530,7 +530,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 			// Create key pair from the setup secret key and retrieve corresponding setup public key.
 			return ElGamalMultiRecipientKeyPair.from(setupSecretKey, gqGroup.getGenerator()).getPublicKey();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to deserialize setup secret key.", e);
 		}
 	}

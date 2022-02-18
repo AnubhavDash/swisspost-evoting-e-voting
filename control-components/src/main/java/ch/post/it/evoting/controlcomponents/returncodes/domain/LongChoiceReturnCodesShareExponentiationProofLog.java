@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
@@ -9,8 +9,8 @@ public class LongChoiceReturnCodesShareExponentiationProofLog implements ReturnC
 	private final ControlComponentContext context;
 	private final LongChoiceReturnCodesShareExponentiationProof exponentiationProof;
 
-	public LongChoiceReturnCodesShareExponentiationProofLog(ControlComponentContext context,
-			LongChoiceReturnCodesShareExponentiationProof exponentiationProof) {
+	public LongChoiceReturnCodesShareExponentiationProofLog(final ControlComponentContext context,
+			final LongChoiceReturnCodesShareExponentiationProof exponentiationProof) {
 		this.eventType = "LCCPROOF";
 		this.context = context;
 		this.exponentiationProof = exponentiationProof;

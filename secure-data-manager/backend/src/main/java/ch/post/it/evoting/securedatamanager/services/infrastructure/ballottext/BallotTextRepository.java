@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.ballottext;
 
@@ -46,11 +46,11 @@ public class BallotTextRepository extends AbstractEntityRepository {
 
 	public void updateSignedBallotText(final String ballotTextId, final String signedBallotText) {
 		try {
-			ODocument text = getDocument(ballotTextId);
+			final ODocument text = getDocument(ballotTextId);
 			text.field(JsonConstants.SIGNED_OBJECT, signedBallotText);
 			text.field(JsonConstants.STATUS, Status.SIGNED.name());
 			saveDocument(text);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to update signed ballot text.", e);
 		}
 	}
@@ -63,14 +63,14 @@ public class BallotTextRepository extends AbstractEntityRepository {
 	 * @throws DatabaseException failed to list signatures.
 	 */
 	public List<String> listSignatures(final Map<String, Object> criteria) {
-		List<ODocument> documents;
+		final List<ODocument> documents;
 		try {
 			documents = listDocuments(criteria);
-		} catch (OException e) {
+		} catch (final OException e) {
 			throw new DatabaseException("Failed to list signatures.", e);
 		}
-		List<String> signatures = new ArrayList<>(documents.size());
-		for (ODocument document : documents) {
+		final List<String> signatures = new ArrayList<>(documents.size());
+		for (final ODocument document : documents) {
 			signatures.add(document.field(JsonConstants.SIGNED_OBJECT, String.class));
 		}
 		return signatures;

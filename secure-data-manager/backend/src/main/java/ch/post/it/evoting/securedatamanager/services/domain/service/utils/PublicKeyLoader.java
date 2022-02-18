@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.utils;
 
@@ -30,24 +30,24 @@ public class PublicKeyLoader {
 
 	public String getPublicKeyAsStringFromCertificate(final Path certificatePath) throws IOException {
 
-		String certificateFullPath = certificatePath.toAbsolutePath().toString();
+		final String certificateFullPath = certificatePath.toAbsolutePath().toString();
 		LOGGER.info("Attempting to obtain public key from certificate at: " + certificateFullPath);
 
-		PublicKey publicKey;
+		final PublicKey publicKey;
 
 		try {
 
 			publicKey = getPublicKeyFromCertificatePemFile(certificateFullPath);
 
-			String publickeyAsPem = PemUtils.publicKeyToPem(publicKey);
+			final String publickeyAsPem = PemUtils.publicKeyToPem(publicKey);
 
 			LOGGER.info("Successfully obtained public key");
 			return publickeyAsPem;
 
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 
-			String errorMsg1 = "Error while trying to obtain public key from certificate at: " + certificateFullPath;
-			String errorMsg2 = "Exception was " + e.getMessage();
+			final String errorMsg1 = "Error while trying to obtain public key from certificate at: " + certificateFullPath;
+			final String errorMsg2 = "Exception was " + e.getMessage();
 			LOGGER.error(errorMsg1);
 			LOGGER.error(errorMsg2);
 			throw new IOException(errorMsg1, e);
@@ -56,11 +56,11 @@ public class PublicKeyLoader {
 
 	private PublicKey getPublicKeyFromCertificatePemFile(final String path) throws IOException, GeneralCryptoLibException {
 
-		InputStream inputStream = new FileInputStream(new File(path));
+		final InputStream inputStream = new FileInputStream(new File(path));
 
-		String certificateAsPemString = IOUtils.toString(inputStream, CHAR_SET);
+		final String certificateAsPemString = IOUtils.toString(inputStream, CHAR_SET);
 
-		Certificate cert = PemUtils.certificateFromPem(certificateAsPemString);
+		final Certificate cert = PemUtils.certificateFromPem(certificateAsPemString);
 
 		return cert.getPublicKey();
 	}

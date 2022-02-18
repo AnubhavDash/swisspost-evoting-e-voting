@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -42,8 +42,8 @@ class ConsistencyCheckServiceTest {
 	private JsonObject jsonObjectMock;
 
 	private static Path getPathOfFileInResources(final String path) throws URISyntaxException {
-		ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-		URL resource = classLoader.getResource(path);
+		final ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+		final URL resource = classLoader.getResource(path);
 		return Paths.get(resource.toURI());
 	}
 
@@ -59,7 +59,7 @@ class ConsistencyCheckServiceTest {
 		when(jsonObjectMock.getString(JsonConstants.Q)).thenReturn("11");
 		when(jsonObjectMock.getString(JsonConstants.G)).thenReturn("2");
 
-		boolean res = consistencyCheckService.encryptionParamsConsistent(jsonObjectMock, params.getGroup());
+		final boolean res = consistencyCheckService.encryptionParamsConsistent(jsonObjectMock, params.getGroup());
 
 		assertTrue(res, "Encryption params aren't consistent, expected them to be");
 	}
@@ -70,35 +70,35 @@ class ConsistencyCheckServiceTest {
 		when(jsonObjectMock.getString(JsonConstants.Q)).thenReturn("11");
 		when(jsonObjectMock.getString(JsonConstants.G)).thenReturn("2");
 
-		boolean res = consistencyCheckService.encryptionParamsConsistent(jsonObjectMock, params.getGroup());
+		final boolean res = consistencyCheckService.encryptionParamsConsistent(jsonObjectMock, params.getGroup());
 
 		assertFalse(res, "Encryption params are consistent, expected them not to be");
 	}
 
 	@Test
 	void representationsConsistent() throws URISyntaxException, IOException {
-		Path primesTestPath = getPathOfFileInResources("primes.csv");
+		final Path primesTestPath = getPathOfFileInResources("primes.csv");
 
-		String electionOption = "{ \"representation\": \"29\"}";
-		String electionOption2 = "{ \"representation\": \"31\"}";
-		String contest = "{ \"options\": [" + electionOption + "," + electionOption2 + "]}";
-		String ballotJson = "{ \"contests\": [" + contest + "]}";
+		final String electionOption = "{ \"representation\": \"29\"}";
+		final String electionOption2 = "{ \"representation\": \"31\"}";
+		final String contest = "{ \"options\": [" + electionOption + "," + electionOption2 + "]}";
+		final String ballotJson = "{ \"contests\": [" + contest + "]}";
 
-		boolean res = consistencyCheckService.representationsConsistent(ballotJson, primesTestPath);
+		final boolean res = consistencyCheckService.representationsConsistent(ballotJson, primesTestPath);
 
 		assertTrue(res, "Prime numbers from test ballot aren't consistent, expected them to be");
 	}
 
 	@Test
 	void representationsNotConsistent() throws URISyntaxException, IOException {
-		Path primesTestPath = getPathOfFileInResources("primes.csv");
+		final Path primesTestPath = getPathOfFileInResources("primes.csv");
 
-		String electionOption = "{ \"representation\": \"30\"}";
-		String electionOption2 = "{ \"representation\": \"31\"}";
-		String contest = "{ \"options\": [" + electionOption + "," + electionOption2 + "]}";
-		String ballotJson = "{ \"contests\": [" + contest + "]}";
+		final String electionOption = "{ \"representation\": \"30\"}";
+		final String electionOption2 = "{ \"representation\": \"31\"}";
+		final String contest = "{ \"options\": [" + electionOption + "," + electionOption2 + "]}";
+		final String ballotJson = "{ \"contests\": [" + contest + "]}";
 
-		boolean res = consistencyCheckService.representationsConsistent(ballotJson, primesTestPath);
+		final boolean res = consistencyCheckService.representationsConsistent(ballotJson, primesTestPath);
 
 		assertFalse(res, "Prime numbers from test ballot are consistent, expecting them not to be");
 	}

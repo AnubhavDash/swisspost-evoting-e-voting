@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -100,7 +100,7 @@ public class MixnetShufflePayloadService {
 		final X509Certificate platformRootCertificate;
 		try {
 			platformRootCertificate = platformRootCAService.load();
-		} catch (CertificateManagementException e) {
+		} catch (final CertificateManagementException e) {
 			LOGGER.error("Failed to load the platform root certificate.", e);
 			return false;
 		}
@@ -108,13 +108,14 @@ public class MixnetShufflePayloadService {
 		boolean isPayloadSignatureValid = false;
 		try {
 			isPayloadSignatureValid = cryptolibPayloadSignatureService.verify(signature, platformRootCertificate, payloadHash);
-		} catch (PayloadVerificationException e) {
+		} catch (final PayloadVerificationException e) {
 			LOGGER.error(String.format(
 					"An error occurred while verifying the signature. [electionEventId: %s, ballotId: %s, ballotBoxId: %s, nodeId %s]",
 					electionEventId, ballotId, ballotBoxId, controlComponentsNodeId), e);
 		}
 
-		LOGGER.debug("Result of the verification of the signature of payload. [result: {}, electionEventId {}, ballotId {}, ballotBoxId: {} and control component {}.",
+		LOGGER.debug(
+				"Result of the verification of the signature of payload. [result: {}, electionEventId {}, ballotId {}, ballotBoxId: {} and control component {}.",
 				isPayloadSignatureValid ? "Successful" : "Unsuccessful", electionEventId, ballotId, ballotBoxId, controlComponentsNodeId);
 
 		return isPayloadSignatureValid;

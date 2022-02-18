@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -64,9 +64,9 @@ class ElectionEventServiceTest {
 
 	@Test
 	void createElectionEventGenerateFails() throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
-		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
-			DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
+			final DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
 			resultElectionEventGeneration.setSuccessful(false);
 			when(electionEventDataGeneratorServiceMock.generate(anyString())).thenReturn(resultElectionEventGeneration);
 			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(Paths.get("test"));
@@ -84,7 +84,7 @@ class ElectionEventServiceTest {
 			@TempDir
 			final Path tempDir) throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
 
-		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			final DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
 			resultElectionEventGeneration.setSuccessful(true);

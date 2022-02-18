@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.elgamal;
 
@@ -46,9 +46,9 @@ public final class ElGamalPrivateKeySerializer implements PrivateKeySerializer {
 		}
 
 		try {
-			ElGamalPrivateKey elGamalPrivateKey = elGamalUtils.reconstruct(((ElGamalPublicKeyAdapter) publicKeyAdapter).getPublicKey(), recovered);
+			final ElGamalPrivateKey elGamalPrivateKey = elGamalUtils.reconstruct(((ElGamalPublicKeyAdapter) publicKeyAdapter).getPublicKey(), recovered);
 			return new ElGamalPrivateKeyAdapter(elGamalPrivateKey);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyException("Reconstruction of El Gamal private key failed", e);
 		}
 	}

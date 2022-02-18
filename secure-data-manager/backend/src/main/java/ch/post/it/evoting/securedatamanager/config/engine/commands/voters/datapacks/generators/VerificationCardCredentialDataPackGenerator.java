@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
@@ -76,7 +76,7 @@ public class VerificationCardCredentialDataPackGenerator extends ElGamalCredenti
 			final byte[] verificationCardPublicKeyAsBytes = verificationCardKeypair.getPublicKeys().toJson().getBytes(StandardCharsets.UTF_8);
 			signature = asymmetricService
 					.sign(verificationCardSetIssuerPrivKey, verificationCardPublicKeyAsBytes, eeidAsBytes, verificationCardIDAsBytes);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 
 			LOGGER.error(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_CARD_PUBLIC_KEY.getInfo(), eeid, Constants.ADMIN_ID,
 					Constants.VERIFCS_ID, verificationCardSetID, Constants.VERIFC_ID, verificationCardID, Constants.ERR_DESC, e.getMessage());
@@ -94,11 +94,11 @@ public class VerificationCardCredentialDataPackGenerator extends ElGamalCredenti
 			final VerificationCardCredentialDataPack dataPack, final Path absoluteBasePath) {
 
 		try {
-			Path verificationCardsKeyPairsFilePath = absoluteBasePath.resolve(Constants.CONFIG_DIR_NAME_OFFLINE)
+			final Path verificationCardsKeyPairsFilePath = absoluteBasePath.resolve(Constants.CONFIG_DIR_NAME_OFFLINE)
 					.resolve(Constants.CONFIG_VERIFICATION_CARDS_KEY_PAIR_DIRECTORY).resolve(verificationCardSetID)
 					.resolve(verificationCardID + Constants.KEY);
 
-			String[] verificationCardKeyPair = new String(Files.readAllBytes(verificationCardsKeyPairsFilePath), StandardCharsets.UTF_8)
+			final String[] verificationCardKeyPair = new String(Files.readAllBytes(verificationCardsKeyPairsFilePath), StandardCharsets.UTF_8)
 					.split(System.lineSeparator());
 
 			dataPack.setVerificationCardKeyPair(new ElGamalKeyPair(ElGamalPrivateKey.fromJson(verificationCardKeyPair[0]),
@@ -107,7 +107,7 @@ public class VerificationCardCredentialDataPackGenerator extends ElGamalCredenti
 			LOGGER.debug(ConfigGeneratorLogEvents.GENVCD_SUCCESS_GENERATING_VERIFICATION_CARD_KEYPAIR.getInfo(), eeid, Constants.ADMIN_ID,
 					Constants.VERIFCS_ID, verificationCardSetID, Constants.VERIFC_ID, verificationCardID);
 
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 
 			LOGGER.error(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_CARD_KEYPAIR.getInfo(), eeid, Constants.ADMIN_ID,
 					Constants.VERIFCS_ID, verificationCardSetID, Constants.VERIFC_ID, verificationCardID, Constants.ERR_DESC, e.getMessage());

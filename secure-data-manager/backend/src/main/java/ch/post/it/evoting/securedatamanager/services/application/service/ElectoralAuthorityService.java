@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -100,7 +100,6 @@ import ch.post.it.evoting.securedatamanager.services.application.exception.Elect
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.patch.CreateEBKeysSerializer;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ActivateOutputData;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
@@ -108,6 +107,7 @@ import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAut
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.ElGamalPublicKeyCombiner;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 @Service
@@ -175,16 +175,16 @@ public class ElectoralAuthorityService {
 
 		keyStoreService = new ExtendedKeyStoreService();
 
-		AsymmetricServiceAPI asymmetricServiceAPI = new AsymmetricService();
+		final AsymmetricServiceAPI asymmetricServiceAPI = new AsymmetricService();
 
 		elGamalServiceAPI = new ElGamalService();
 
-		ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
+		final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
 
 		configObjectMapper = new ConfigObjectMapper();
 		createEBKeysSerializer = new CreateEBKeysSerializer(configObjectMapper);
 
-		PrivateKeySerializer elGamalPrivateKeySerializer = new ElGamalPrivateKeySerializer();
+		final PrivateKeySerializer elGamalPrivateKeySerializer = new ElGamalPrivateKeySerializer();
 
 		statelessReadSharesHandler = new StatelessReadSharesHandler(elGamalPrivateKeySerializer, smartcardService, asymmetricServiceAPI,
 				elGamalServiceAPI, thresholdSecretSharingServiceAPI);
@@ -223,20 +223,20 @@ public class ElectoralAuthorityService {
 
 		LOGGER.info("Constituting electoral authority...");
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = createElGamalKeyPairGenerator(electionEventId, elGamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = createElGamalKeyPairGenerator(electionEventId, elGamalServiceAPI);
 
-		CreateSharesHandler createSharesHandlerElGamal = new CreateSharesHandler(createSharesOperationContextElGamal, elGamalKeyPairGenerator,
+		final CreateSharesHandler createSharesHandlerElGamal = new CreateSharesHandler(createSharesOperationContextElGamal, elGamalKeyPairGenerator,
 				privateKeySharesServiceElGamal, smartcardService);
 
 		createSharesHandlerElGamalMap.put(electoralAuthorityId, createSharesHandlerElGamal);
 
 		// get threshold and number of members
-		JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
+		final JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
 
-		int minimumThreshold = Integer.parseInt(electoralAuthority.getString(Constants.MINIMUM_THRESHOLD));
+		final int minimumThreshold = Integer.parseInt(electoralAuthority.getString(Constants.MINIMUM_THRESHOLD));
 
-		JsonArray administrationBoardMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
-		int numberOfMembers = administrationBoardMembers.size();
+		final JsonArray administrationBoardMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
+		final int numberOfMembers = administrationBoardMembers.size();
 
 		LOGGER.info("Threshold {}, numberOfMembers {}", minimumThreshold, numberOfMembers);
 
@@ -259,13 +259,13 @@ public class ElectoralAuthorityService {
 	public boolean sign(final String electionEventId, final String electoralAuthorityId, final String privateKeyPEM)
 			throws ResourceNotFoundException, GeneralCryptoLibException, IOException {
 
-		JsonObject electoralAuthorityJson = getElectoralAuthorityJsonObject(electoralAuthorityId);
+		final JsonObject electoralAuthorityJson = getElectoralAuthorityJsonObject(electoralAuthorityId);
 
 		if (electoralAuthorityJson != null && electoralAuthorityJson.containsKey(JsonConstants.STATUS)) {
-			String status = electoralAuthorityJson.getString(JsonConstants.STATUS);
+			final String status = electoralAuthorityJson.getString(JsonConstants.STATUS);
 			if (Status.READY.name().equals(status)) {
 
-				PrivateKey privateKey = PemUtils.privateKeyFromPem(privateKeyPEM);
+				final PrivateKey privateKey = PemUtils.privateKeyFromPem(privateKeyPEM);
 
 				LOGGER.info("Signing authentication context data");
 				signAuthenticationContextData(electionEventId, privateKey);
@@ -305,15 +305,15 @@ public class ElectoralAuthorityService {
 	public void writeShare(final String electionEventId, final String electoralAuthorityId, final Integer shareNumber, final String pin)
 			throws IOException, GeneralCryptoLibException, SharesException, ResourceNotFoundException {
 
-		CreateSharesHandler createSharesHandlerElGamal = getHandler(electoralAuthorityId);
+		final CreateSharesHandler createSharesHandlerElGamal = getHandler(electoralAuthorityId);
 
-		JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
-		JsonArray electoralAuthorityMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
+		final JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
+		final JsonArray electoralAuthorityMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
 
-		Runnable serializePublicKey = () -> {
+		final Runnable serializePublicKey = () -> {
 
 			try {
-				JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
+				final JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
 
 				controlComponentKeysAccessorService.writeMixingKeys(electionEventId, electoralAuthorityId, mixingKeysJsonArray);
 
@@ -322,12 +322,12 @@ public class ElectoralAuthorityService {
 				updateElectoralAuthorityStatus(electoralAuthorityId, electoralAuthority);
 
 				createSharesHandlerElGamalMap.remove(electionEventId);
-			} catch (ResourceNotFoundException | SharesException | IOException e) {
+			} catch (final ResourceNotFoundException | SharesException | IOException e) {
 				throw new LambdaException(e);
 			}
 		};
 
-		String member = electoralAuthorityMembers.getString(shareNumber);
+		final String member = electoralAuthorityMembers.getString(shareNumber);
 		if (member == null) {
 			throw new ResourceNotFoundException("Electoral board member for share number " + shareNumber + " is null.");
 		}
@@ -339,7 +339,7 @@ public class ElectoralAuthorityService {
 		String label;
 		try {
 			label = hashService.getHashValueForMember(member);
-		} catch (HashServiceException e) {
+		} catch (final HashServiceException e) {
 			throw new ElectoralAuthorityServiceException("Failed to hash the electoral authority member", e);
 		}
 		if (label.length() > Constants.SMART_CARD_LABEL_MAX_LENGTH) {
@@ -348,16 +348,16 @@ public class ElectoralAuthorityService {
 
 		try {
 			createSharesHandlerElGamal.writeShare(shareNumber, label, puk, pin, getPrivateKeyToBeUsedForSigning(electionEventId), serializePublicKey);
-		} catch (LambdaException | ResourceNotFoundException e) {
+		} catch (final LambdaException | ResourceNotFoundException e) {
 			LOGGER.error("Error trying to write share", e);
-			Throwable cause = e.getCause();
+			final Throwable cause = e.getCause();
 			if (cause instanceof SharesException) {
 				throw (SharesException) cause;
 			} else {
 				throw new ElectoralAuthorityServiceException("This lambda exception should have been properly handled", cause);
 			}
 		}
-		String retrievedLabel = statelessReadSharesHandler.getSmartcardLabel();
+		final String retrievedLabel = statelessReadSharesHandler.getSmartcardLabel();
 		if (!retrievedLabel.equals(label)) {
 			throw new IllegalStateException(
 					"Label for share number " + shareNumber + " and member '" + member + "' was not correctly written. " + "Expected: '" + label
@@ -377,7 +377,7 @@ public class ElectoralAuthorityService {
 	private void signElectoralAuthority(final String electionEventId, final String electoralAuthorityId, final PrivateKey privateKey)
 			throws IOException {
 
-		Path pathToFile = pathResolver
+		final Path pathToFile = pathResolver
 				.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_ELECTORAL_AUTHORITY, electoralAuthorityId);
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON, CONFIG_FILE_NAME_SIGNED_ELECTION_PUBLIC_KEY_JSON,
@@ -396,7 +396,7 @@ public class ElectoralAuthorityService {
 	 */
 	private void signElectionInformationContents(final String electionEventId, final PrivateKey privateKey) throws IOException {
 
-		Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_ELECTIONINFORMATION);
+		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_ELECTIONINFORMATION);
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS,
 				CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS, ElectionInformationContents.class);
@@ -411,7 +411,7 @@ public class ElectoralAuthorityService {
 	 */
 	private void signAuthenticationContextData(final String electionEventId, final PrivateKey privateKey) throws IOException {
 
-		Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_AUTHENTICATION);
+		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_AUTHENTICATION);
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_AUTH_CONTEXT_DATA, CONFIG_FILE_NAME_SIGNED_AUTH_CONTEXT_DATA,
 				AuthenticationContextData.class);
@@ -429,7 +429,7 @@ public class ElectoralAuthorityService {
 	 */
 	private void signVotingWorkflowContextData(final String electionEventId, final PrivateKey privateKey) throws IOException {
 
-		Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_VOTINGWORKFLOW);
+		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_VOTINGWORKFLOW);
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA, CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA_SIGNED,
 				VotingWorkflowContextData.class);
@@ -448,14 +448,14 @@ public class ElectoralAuthorityService {
 	private <T> void signFileDataJson(final PrivateKey privateKey, final Path pathToFile, final String fileNameToSign, final String fileNameSigned,
 			final Class<T> classJsonFileRepresents) throws IOException {
 
-		Path fileToSignPath = pathResolver.resolve(pathToFile.toString(), fileNameToSign);
-		Path fileSignedPath = pathResolver.resolve(pathToFile.toString(), fileNameSigned);
+		final Path fileToSignPath = pathResolver.resolve(pathToFile.toString(), fileNameToSign);
+		final Path fileSignedPath = pathResolver.resolve(pathToFile.toString(), fileNameSigned);
 
 		if (doesNotExist(fileSignedPath)) {
-			T objectToSign = configObjectMapper.fromJSONFileToJava(new File(fileToSignPath.toString()), classJsonFileRepresents);
+			final T objectToSign = configObjectMapper.fromJSONFileToJava(new File(fileToSignPath.toString()), classJsonFileRepresents);
 
-			String signedData = JsonSignatureService.sign(privateKey, objectToSign);
-			SignedObject signedDataObject = new SignedObject();
+			final String signedData = JsonSignatureService.sign(privateKey, objectToSign);
+			final SignedObject signedDataObject = new SignedObject();
 			signedDataObject.setSignature(signedData);
 			configObjectMapper.fromJavaToJSONFile(signedDataObject, new File(fileSignedPath.toString()));
 		}
@@ -480,7 +480,7 @@ public class ElectoralAuthorityService {
 	 */
 	private CreateSharesHandler getHandler(final String electoralAuthorityId) throws ResourceNotFoundException {
 
-		CreateSharesHandler createSharesHandlerElGamal = createSharesHandlerElGamalMap.get(electoralAuthorityId);
+		final CreateSharesHandler createSharesHandlerElGamal = createSharesHandlerElGamalMap.get(electoralAuthorityId);
 		if (createSharesHandlerElGamal == null) {
 			throw new ResourceNotFoundException("CreateSharesHandler for this electoralAuthorityId '" + electoralAuthorityId + "' not found");
 		}
@@ -495,7 +495,7 @@ public class ElectoralAuthorityService {
 	 */
 	private void updateElectoralAuthorityStatus(final String electoralAuthorityId, final JsonObject electoralAuthority) {
 
-		String status = electoralAuthority.getString("status");
+		final String status = electoralAuthority.getString("status");
 		if (Status.LOCKED.name().equals(status)) {
 			statusService.update(Status.READY.name(), electoralAuthorityId, electoralAuthorityRepository);
 		}
@@ -512,19 +512,19 @@ public class ElectoralAuthorityService {
 	private void serializePublicKeysAndVerifyThatTheyWereWritten(final String electionEventId, final String electoralAuthorityId,
 			final CreateSharesHandler createSharesHandler) throws SharesException, ResourceNotFoundException {
 
-		CreateElectoralBoardKeyPairInput createEbKeyPairInput = electoralAuthorityDataGeneratorService
+		final CreateElectoralBoardKeyPairInput createEbKeyPairInput = electoralAuthorityDataGeneratorService
 				.generate(electoralAuthorityId, electionEventId);
-		Path outputFolder = pathResolver.resolve(createEbKeyPairInput.getOutputFolder());
+		final Path outputFolder = pathResolver.resolve(createEbKeyPairInput.getOutputFolder());
 
 		final ElGamalPublicKey electoralAuthorityPublicKey = getElectoralAuthorityPublicKey(createSharesHandler);
 
-		JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
+		final JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
 
 		final List<ElGamalPublicKey> mixingPublicKeys = getMixingElGamalPublicKeys(electionEventId, electoralAuthorityId, mixingKeysJsonArray);
 
-		ElGamalPublicKey electionPublicKey = combinePublicKeys(electoralAuthorityPublicKey, mixingPublicKeys);
+		final ElGamalPublicKey electionPublicKey = combinePublicKeys(electoralAuthorityPublicKey, mixingPublicKeys);
 
-		boolean areElectoralAuthorityKeysSerialized = createEBKeysSerializer
+		final boolean areElectoralAuthorityKeysSerialized = createEBKeysSerializer
 				.serializeElectionPublicKeys(outputFolder, electoralAuthorityId, electionPublicKey, electoralAuthorityPublicKey);
 		if (!areElectoralAuthorityKeysSerialized) {
 			throw new IllegalStateException(
@@ -533,39 +533,39 @@ public class ElectoralAuthorityService {
 
 	}
 
-	private ElGamalPublicKey combinePublicKeys(ElGamalPublicKey electoralAuthorityPublicKey, List<ElGamalPublicKey> mixingPublicKeys) {
+	private ElGamalPublicKey combinePublicKeys(final ElGamalPublicKey electoralAuthorityPublicKey, final List<ElGamalPublicKey> mixingPublicKeys) {
 
-		ElGamalPublicKey combinedPublicKey;
+		final ElGamalPublicKey combinedPublicKey;
 		try {
 			combinedPublicKey = new ElGamalPublicKeyCombiner().combine(electoralAuthorityPublicKey, mixingPublicKeys);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new ElectoralAuthorityServiceException("Exception when trying to combine public keys: " + e.getMessage(), e);
 		}
 
 		return combinedPublicKey;
 	}
 
-	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(String electionEventId, String electoralAuthorityId, JsonArray mixingKeysJsonArray) {
-		List<ElGamalPublicKey> mixingPublicKeys = new ArrayList<>();
+	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(final String electionEventId, final String electoralAuthorityId, final JsonArray mixingKeysJsonArray) {
+		final List<ElGamalPublicKey> mixingPublicKeys = new ArrayList<>();
 		try {
-			X509Certificate rootCACertificate = platformRootCAService.load();
-			for (JsonObject jsonObject : jsonArrayToJsonObjects(mixingKeysJsonArray)) {
-				ElGamalPublicKey publicKey = ElGamalPublicKey.fromJson(jsonObject.get("publicKey").toString());
-				byte[] signature = Base64.getDecoder().decode(jsonObject.getString("signature"));
-				X509Certificate signingCertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("signerCertificate"));
-				X509Certificate nodeCACertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("nodeCACertificate"));
-				X509Certificate[] chain = { signingCertificate, nodeCACertificate, rootCACertificate };
+			final X509Certificate rootCACertificate = platformRootCAService.load();
+			for (final JsonObject jsonObject : jsonArrayToJsonObjects(mixingKeysJsonArray)) {
+				final ElGamalPublicKey publicKey = ElGamalPublicKey.fromJson(jsonObject.get("publicKey").toString());
+				final byte[] signature = Base64.getDecoder().decode(jsonObject.getString("signature"));
+				final X509Certificate signingCertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("signerCertificate"));
+				final X509Certificate nodeCACertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("nodeCACertificate"));
+				final X509Certificate[] chain = { signingCertificate, nodeCACertificate, rootCACertificate };
 				keySignatureValidator.checkMixingKeySignature(signature, chain, publicKey, electionEventId, electoralAuthorityId);
 				mixingPublicKeys.add(publicKey);
 			}
-		} catch (SignatureException | GeneralCryptoLibException | CertificateManagementException e) {
+		} catch (final SignatureException | GeneralCryptoLibException | CertificateManagementException e) {
 			throw new IllegalStateException("Failed to get mixing ElGamal public keys", e);
 		}
 		return mixingPublicKeys;
 	}
 
-	private List<JsonObject> jsonArrayToJsonObjects(JsonArray array) {
-		List<JsonObject> jsonObjects = new ArrayList<>(array.size());
+	private List<JsonObject> jsonArrayToJsonObjects(final JsonArray array) {
+		final List<JsonObject> jsonObjects = new ArrayList<>(array.size());
 		for (int i = 0; i < array.size(); i++) {
 			jsonObjects.add(array.getJsonObject(i));
 		}
@@ -586,9 +586,9 @@ public class ElectoralAuthorityService {
 		final ElGamalEncryptionParameters encryptionParameters;
 		try {
 			encryptionParameters = getEncryptionParameters(electionEventId);
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 			throw new ResourceNotFoundException("Failed to obtain encryption parameters", e);
-		} catch (CertificateException | CMSException e) {
+		} catch (final CertificateException | CMSException e) {
 			throw new GeneralCryptoLibException("Failed to validate encryption parameters", e);
 		}
 
@@ -612,7 +612,7 @@ public class ElectoralAuthorityService {
 	 */
 	private ElGamalPublicKey getElectoralAuthorityPublicKey(final CreateSharesHandler createSharesHandler) throws SharesException {
 
-		PublicKey publicKey = createSharesHandler.getPublicKey();
+		final PublicKey publicKey = createSharesHandler.getPublicKey();
 		if (!(publicKey instanceof ElGamalPublicKeyAdapter)) {
 			throw new ElectoralAuthorityServiceException("Error while trying to obtain the electoral authority public key",
 					new IllegalStateException());
@@ -632,9 +632,9 @@ public class ElectoralAuthorityService {
 	private PrivateKey getPrivateKeyToBeUsedForSigning(final String electionEventId)
 			throws IOException, GeneralCryptoLibException, ResourceNotFoundException {
 
-		Path path = pathResolver.resolve(CONFIG_FILES_BASE_DIR);
-		String authoritiesCAtag = "authoritiesca";
-		String alias = "privatekey";
+		final Path path = pathResolver.resolve(CONFIG_FILES_BASE_DIR);
+		final String authoritiesCAtag = "authoritiesca";
+		final String alias = "privatekey";
 
 		return getAuthoritiesCAPrivateKey(path, electionEventId, authoritiesCAtag, alias);
 	}
@@ -704,7 +704,7 @@ public class ElectoralAuthorityService {
 	 */
 	private JsonObject getElectoralAuthorityJsonObject(final String electoralAuthorityId) throws ResourceNotFoundException {
 
-		String electoralAuthorityJSON = electoralAuthorityRepository.find(electoralAuthorityId);
+		final String electoralAuthorityJSON = electoralAuthorityRepository.find(electoralAuthorityId);
 
 		if (StringUtils.isEmpty(electoralAuthorityJSON) || JsonConstants.EMPTY_OBJECT.equals(electoralAuthorityJSON)) {
 			throw new ResourceNotFoundException("Electoral Authority not found");
@@ -725,7 +725,7 @@ public class ElectoralAuthorityService {
 	private ElGamalEncryptionParameters getEncryptionParameters(final String electionEventId)
 			throws GeneralCryptoLibException, CertificateException, IOException, CMSException {
 
-		VerifiableElGamalEncryptionParameters verifiedParams = signaturesVerifierService.verifyEncryptionParams(electionEventId);
+		final VerifiableElGamalEncryptionParameters verifiedParams = signaturesVerifierService.verifyEncryptionParams(electionEventId);
 
 		return new ElGamalEncryptionParameters(verifiedParams.getGroup().getP(), verifiedParams.getGroup().getQ(), verifiedParams.getGroup().getG());
 	}
@@ -741,17 +741,17 @@ public class ElectoralAuthorityService {
 	public ActivateOutputData activate(final String electionEventId, final String electoralAuthorityId) throws GeneralCryptoLibException {
 
 		LOGGER.info("Loading the authorities CA public key...");
-		PublicKey publicKey = loadAuthoritiesCAPublicKey(electionEventId);
+		final PublicKey publicKey = loadAuthoritiesCAPublicKey(electionEventId);
 		LOGGER.info("Authorities CA public key successfully loaded");
-		String issuerPublicKeyPEM = PemUtils.publicKeyToPem(publicKey);
+		final String issuerPublicKeyPEM = PemUtils.publicKeyToPem(publicKey);
 
 		LOGGER.info("Loading the electoral authority {} public key...", electoralAuthorityId);
-		ElGamalPublicKey elGamalPublicKey = loadElectoralAuthorityPublicKey(electionEventId, electoralAuthorityId);
-		String elGamalPublicKeyB64 = new String(Base64.getEncoder().encode(elGamalPublicKey.toJson().getBytes(StandardCharsets.UTF_8)),
+		final ElGamalPublicKey elGamalPublicKey = loadElectoralAuthorityPublicKey(electionEventId, electoralAuthorityId);
+		final String elGamalPublicKeyB64 = new String(Base64.getEncoder().encode(elGamalPublicKey.toJson().getBytes(StandardCharsets.UTF_8)),
 				StandardCharsets.UTF_8);
 		LOGGER.info("Authorities CA public key successfully loaded");
 
-		ActivateOutputData output = new ActivateOutputData();
+		final ActivateOutputData output = new ActivateOutputData();
 		output.setIssuerPublicKeyPEM(issuerPublicKeyPEM);
 		output.setSerializedSubjectPublicKey(elGamalPublicKeyB64);
 		return output;
@@ -773,7 +773,7 @@ public class ElectoralAuthorityService {
 	public String readShare(final String electionEventId, final String electoralAuthorityId, final Integer shareNumber, final String pin,
 			final String issuerPublicKeyPEM) throws ResourceNotFoundException, SharesException {
 
-		String electoralAuthorityMember = getElectoralAuthorityMember(electoralAuthorityId, shareNumber);
+		final String electoralAuthorityMember = getElectoralAuthorityMember(electoralAuthorityId, shareNumber);
 
 		LOGGER.info("Reading share of election event {} for electoral authority {} and member {}...", electionEventId, electoralAuthorityId,
 				electoralAuthorityMember);
@@ -782,7 +782,7 @@ public class ElectoralAuthorityService {
 		String label;
 		try {
 			label = hashService.getHashValueForMember(electoralAuthorityMember);
-		} catch (HashServiceException e) {
+		} catch (final HashServiceException e) {
 			throw new ElectoralAuthorityServiceException("Failed to hash electoral authority member", e);
 		}
 		if (label.length() > Constants.SMART_CARD_LABEL_MAX_LENGTH) {
@@ -793,15 +793,15 @@ public class ElectoralAuthorityService {
 					"The smartcard introduced does not correspond to the selected member: " + electoralAuthorityMember);
 		}
 
-		PublicKey authoritiesCAPublicKey;
+		final PublicKey authoritiesCAPublicKey;
 		try {
 			authoritiesCAPublicKey = PemUtils.publicKeyFromPem(issuerPublicKeyPEM);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Public key is not in valid PEM format", e);
 		}
 
 		LOGGER.info("Reading share from smartcard...");
-		String shareSerialized = statelessReadSharesHandler.readShareAndStringifyElGamal(pin, authoritiesCAPublicKey);
+		final String shareSerialized = statelessReadSharesHandler.readShareAndStringifyElGamal(pin, authoritiesCAPublicKey);
 		LOGGER.info("Share successfully read");
 
 		return shareSerialized;
@@ -816,8 +816,8 @@ public class ElectoralAuthorityService {
 	 * @throws ResourceNotFoundException the resource not found exception
 	 */
 	private String getElectoralAuthorityMember(final String electoralAuthorityId, final Integer shareNumber) throws ResourceNotFoundException {
-		JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
-		JsonArray electoralAuthorityMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
+		final JsonObject electoralAuthority = getElectoralAuthorityJsonObject(electoralAuthorityId);
+		final JsonArray electoralAuthorityMembers = electoralAuthority.getJsonArray(Constants.ELECTORAL_BOARD_LABEL);
 		return electoralAuthorityMembers.getString(shareNumber);
 	}
 
@@ -834,14 +834,14 @@ public class ElectoralAuthorityService {
 	public String reconstruct(final String electoralAuthorityId, final List<String> serializedShares, final String serializedPublicKey)
 			throws SharesException, GeneralCryptoLibException {
 
-		ElGamalPublicKey elGamalPublicKey = ElGamalPublicKey
+		final ElGamalPublicKey elGamalPublicKey = ElGamalPublicKey
 				.fromJson(new String(Base64.getDecoder().decode(serializedPublicKey), StandardCharsets.UTF_8));
 
 		LOGGER.info("Reconstructing private key of electoral authority {}...", electoralAuthorityId);
-		ElGamalPrivateKey elGamalPrivateKey = statelessReadSharesHandler
+		final ElGamalPrivateKey elGamalPrivateKey = statelessReadSharesHandler
 				.getPrivateKeyWithSerializedSharesElGamal(new HashSet<>(serializedShares), elGamalPublicKey);
 
-		String elGamalPrivateKeyB64 = new String(Base64.getEncoder().encode(elGamalPrivateKey.toJson().getBytes(StandardCharsets.UTF_8)),
+		final String elGamalPrivateKeyB64 = new String(Base64.getEncoder().encode(elGamalPrivateKey.toJson().getBytes(StandardCharsets.UTF_8)),
 				StandardCharsets.UTF_8);
 		LOGGER.info("Private key successfully reconstructed");
 
@@ -857,19 +857,19 @@ public class ElectoralAuthorityService {
 	 */
 	private ElGamalPublicKey loadElectoralAuthorityPublicKey(final String electionEventId, final String electoralAuthorityId) {
 
-		Path electoralAuthorityPubKeyPath = pathResolver
+		final Path electoralAuthorityPubKeyPath = pathResolver
 				.resolve(CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE, Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY,
 						electoralAuthorityId, CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON);
 
 		try {
-			ElectoralAuthorityPublicKey electoralAuthorityPublicKey = configObjectMapper
+			final ElectoralAuthorityPublicKey electoralAuthorityPublicKey = configObjectMapper
 					.fromJSONFileToJava(electoralAuthorityPubKeyPath.toFile(), ElectoralAuthorityPublicKey.class);
 
-			String serializedPublicKey = electoralAuthorityPublicKey.getPublicKey();
+			final String serializedPublicKey = electoralAuthorityPublicKey.getPublicKey();
 
 			return ElGamalPublicKey.fromJson(new String(Base64.getDecoder().decode(serializedPublicKey), StandardCharsets.UTF_8));
 
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			throw new ElectoralAuthorityServiceException("An error occurred while loading the electoral authority public key " + electoralAuthorityId,
 					e);
 		}
@@ -883,14 +883,14 @@ public class ElectoralAuthorityService {
 	 */
 	private PublicKey loadAuthoritiesCAPublicKey(final String electionEventId) {
 
-		Path authoritiesCAPath = pathResolver
+		final Path authoritiesCAPath = pathResolver
 				.resolve(CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_OFFLINE, "authoritiesca" + Constants.PEM);
 
 		try {
-			X509Certificate authoritiesCA = (X509Certificate) PemUtils
+			final X509Certificate authoritiesCA = (X509Certificate) PemUtils
 					.certificateFromPem(new String(Files.readAllBytes(authoritiesCAPath), StandardCharsets.UTF_8));
 			return authoritiesCA.getPublicKey();
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 			throw new ElectoralAuthorityServiceException("An error occurred while loading the authorities CA public key", e);
 		}
 

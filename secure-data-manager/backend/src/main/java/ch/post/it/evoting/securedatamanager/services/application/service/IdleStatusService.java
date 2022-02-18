@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -22,11 +22,11 @@ public class IdleStatusService {
 	 * @param id
 	 * @return
 	 */
-	public synchronized boolean getIdLock(String id) {
+	public synchronized boolean getIdLock(final String id) {
 		if (lockedIds.containsKey(id)) {
 			return lockedIds.get(id).compareAndSet(false, true);
 		} else {
-			AtomicBoolean atomicBoolean = new AtomicBoolean(true);
+			final AtomicBoolean atomicBoolean = new AtomicBoolean(true);
 			lockedIds.put(id, atomicBoolean);
 			return true;
 		}
@@ -38,7 +38,7 @@ public class IdleStatusService {
 	 *
 	 * @param id
 	 */
-	public void freeIdLock(String id) {
+	public void freeIdLock(final String id) {
 		lockedIds.get(id).set(false);
 	}
 

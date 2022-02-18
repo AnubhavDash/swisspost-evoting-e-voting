@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.exception;
 
@@ -7,15 +7,15 @@ public class VerificationCardDataGeneratorServiceException extends RuntimeExcept
 
 	private static final long serialVersionUID = 262169831436423910L;
 
-	public VerificationCardDataGeneratorServiceException(Throwable cause) {
+	public VerificationCardDataGeneratorServiceException(final Throwable cause) {
 		super(cause);
 	}
 
-	public VerificationCardDataGeneratorServiceException(String message) {
+	public VerificationCardDataGeneratorServiceException(final String message) {
 		super(message);
 	}
 
-	public VerificationCardDataGeneratorServiceException(String message, Throwable cause) {
+	public VerificationCardDataGeneratorServiceException(final String message, final Throwable cause) {
 		super(message, cause);
 	}
 

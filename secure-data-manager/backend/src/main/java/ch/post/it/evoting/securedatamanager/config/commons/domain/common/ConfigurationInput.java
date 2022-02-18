@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.domain.common;
 
@@ -99,7 +99,7 @@ public class ConfigurationInput {
 		return secureDataManager;
 	}
 
-	public void setSecureDataManager(CredentialProperties secureDataManager) {
+	public void setSecureDataManager(final CredentialProperties secureDataManager) {
 		this.secureDataManager = secureDataManager;
 	}
 }

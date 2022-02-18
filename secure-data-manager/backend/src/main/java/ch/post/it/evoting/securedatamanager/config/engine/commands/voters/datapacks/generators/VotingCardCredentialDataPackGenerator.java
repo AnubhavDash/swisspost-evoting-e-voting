@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
@@ -51,13 +51,13 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 	public VotingCardCredentialDataPack generate(final VotingCardCredentialInputDataPack inputDataPack, final ReplacementsHolder replacementsHolder,
 			final char[] keystoreSymmetricEncryptionKey, final String credentialID, final String votingCardSetID,
-			Properties credentialSignCertificateProperties, final Properties credentialAuthCertificateProperties,
+			final Properties credentialSignCertificateProperties, final Properties credentialAuthCertificateProperties,
 			final CryptoAPIX509Certificate... parentCerts) throws GeneralCryptoLibException {
 
 		final VotingCardCredentialDataPack dataPack = new VotingCardCredentialDataPack();
 
-		ExecutionTimeLogger timer = new ExecutionTimeLogger("generateVotingCardCredentialDataPack-Detailed");
-		KeyPair keyPairSign;
+		final ExecutionTimeLogger timer = new ExecutionTimeLogger("generateVotingCardCredentialDataPack-Detailed");
+		final KeyPair keyPairSign;
 		try {
 			keyPairSign = asymmetricService.getKeyPairForSigning();
 
@@ -68,7 +68,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 			dataPack.setKeyPairSign(keyPairSign);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			loggingWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_SIGNING_KEYPAIR)
@@ -78,7 +78,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 			throw new GenerateCredentialDataException(e);
 		}
 		timer.log("generateKeyPairForSigning");
-		KeyPair keyPairAuth;
+		final KeyPair keyPairAuth;
 		try {
 			keyPairAuth = asymmetricService.getKeyPairForSigning();
 
@@ -89,7 +89,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 			dataPack.setKeyPairAuth(keyPairAuth);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			loggingWriter.log(Level.ERROR, new LogContent.LogContentBuilder()
 					.logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_ID_AUTHENTICATION_KEYPAIR)
@@ -102,7 +102,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 		final CertificateParameters certificateParametersSign = getCertificateParameters(inputDataPack.getCredentialSignProperties(),
 				inputDataPack.getStartDate(), inputDataPack.getEndDate(), replacementsHolder, credentialSignCertificateProperties);
 
-		CryptoAPIX509Certificate certificateSign;
+		final CryptoAPIX509Certificate certificateSign;
 		try {
 			certificateSign = createX509Certificate(inputDataPack, certificateParametersSign, keyPairSign);
 
@@ -114,7 +114,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 			dataPack.setCertificateSign(certificateSign);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			loggingWriter.log(Level.ERROR,
 					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_ID_SIGNING_CERTIFICATE)
@@ -127,7 +127,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 		}
 
 		timer.log("signCertificate");
-		CryptoAPIX509Certificate certificateAuth;
+		final CryptoAPIX509Certificate certificateAuth;
 
 		final CertificateParameters certificateParametersAuth = getCertificateParameters(inputDataPack.getCredentialAuthProperties(),
 				inputDataPack.getStartDate(), inputDataPack.getEndDate(), replacementsHolder, credentialAuthCertificateProperties);
@@ -144,7 +144,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 			dataPack.setCertificateAuth(certificateAuth);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			loggingWriter.log(Level.ERROR, new LogContent.LogContentBuilder()
 					.logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_ID_AUTHENTICATION_CERTIFICATE)
@@ -158,7 +158,7 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 		timer.log("certificateAuth");
 
-		CryptoAPIExtendedKeyStore keyStore = storesService.createKeyStore();
+		final CryptoAPIExtendedKeyStore keyStore = storesService.createKeyStore();
 
 		final CryptoAPIX509Certificate[] certs;
 

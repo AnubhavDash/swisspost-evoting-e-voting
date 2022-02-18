@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.api;
 
@@ -97,7 +97,7 @@ public class ConfigurationService {
 	public StartVotingCardGenerationJobResponse startVotingCardGenerationJob(final String tenantId, final String electionEventId,
 			final VotersParametersHolder holder) {
 
-		JobParameters jobParams = prepareJobParameters(tenantId, electionEventId, holder);
+		final JobParameters jobParams = prepareJobParameters(tenantId, electionEventId, holder);
 		final String jobInstanceId = jobParams.getString(JOB_INSTANCE_ID);
 		jobExecutionObjectContext.put(jobInstanceId, holder, VotersParametersHolder.class);
 
@@ -115,7 +115,7 @@ public class ConfigurationService {
 			progressManager.registerJob(jobId, new JobProgressDetails(jobId, numberOfVotingCards));
 
 			return new StartVotingCardGenerationJobResponse(jobInstanceId, jobStatus, createdStr);
-		} catch (JobExecutionException e) {
+		} catch (final JobExecutionException e) {
 			// in case we registered the job, remove it.
 			progressManager.unregisterJob(jobId);
 			throw new ConfigurationEngineException(e);
@@ -139,7 +139,7 @@ public class ConfigurationService {
 		jobParametersBuilder.addString(VALIDITY_PERIOD_END, input.getCertificatesEndValidityPeriod().toString());
 		jobParametersBuilder.addString(Constants.BASE_PATH, input.getAbsoluteBasePath().toString());
 
-		String choiceCodeEncryptionKeyAsString = String.join(SEMICOLON, input.getChoiceCodesEncryptionKey());
+		final String choiceCodeEncryptionKeyAsString = String.join(SEMICOLON, input.getChoiceCodesEncryptionKey());
 		jobParametersBuilder.addString(Constants.CHOICE_CODES_ENCRYPTION_KEY, choiceCodeEncryptionKeyAsString);
 		jobParametersBuilder.addString(Constants.PLATFORM_ROOT_CA_CERTIFICATE, input.getPlatformRootCACertificate());
 
@@ -151,7 +151,7 @@ public class ConfigurationService {
 			if (BatchStatus.UNKNOWN.equals(je.getStatus())) {
 				return VotingCardGenerationJobStatus.UNKNOWN;
 			} else {
-				ExecutionContext executionContext = je.getExecutionContext();
+				final ExecutionContext executionContext = je.getExecutionContext();
 				// JobParameters by id because it might get a request before it runs the
 				// "job preparation task" where it populates the job execution context.
 				// Meanwhile, the execution context is empty and will return null or empty.

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -22,7 +22,7 @@ public class FileRootCAService {
 
 	private final String certificateFileName;
 
-	public FileRootCAService(PathResolver pathResolver, String certificateFileName) {
+	public FileRootCAService(final PathResolver pathResolver, final String certificateFileName) {
 		this.pathResolver = pathResolver;
 		this.certificateFileName = certificateFileName;
 	}
@@ -32,20 +32,20 @@ public class FileRootCAService {
 	 *
 	 * @param certificate the certificate
 	 */
-	public void save(X509Certificate certificate) throws CertificateManagementException {
-		String pem;
+	public void save(final X509Certificate certificate) throws CertificateManagementException {
+		final String pem;
 		try {
 			pem = PemUtils.certificateToPem(certificate);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Invalid certificate", e);
 		}
-		byte[] bytes = pem.getBytes(StandardCharsets.UTF_8);
+		final byte[] bytes = pem.getBytes(StandardCharsets.UTF_8);
 
-		Path file = getCertificatePath();
+		final Path file = getCertificatePath();
 		try {
 			Files.createDirectories(file.getParent());
 			Files.write(file, bytes);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new CertificateManagementException(e);
 		}
 	}
@@ -57,11 +57,11 @@ public class FileRootCAService {
 	 */
 	public X509Certificate load() throws CertificateManagementException {
 		try {
-			byte[] pem = Files.readAllBytes(getCertificatePath());
+			final byte[] pem = Files.readAllBytes(getCertificatePath());
 			return (X509Certificate) PemUtils.certificateFromPem(new String(pem, StandardCharsets.UTF_8));
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new CertificateManagementException(e);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalStateException("Invalid certificate file", e);
 		}
 	}

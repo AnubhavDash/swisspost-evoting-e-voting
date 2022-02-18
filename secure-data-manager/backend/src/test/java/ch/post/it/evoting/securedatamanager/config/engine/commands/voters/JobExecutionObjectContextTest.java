@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 
@@ -17,8 +17,8 @@ class JobExecutionObjectContextTest {
 
 	@Test
 	void returnSameObjectAsStored() {
-		String id = UUID.randomUUID().toString();
-		String expectedValue = "someValue";
+		final String id = UUID.randomUUID().toString();
+		final String expectedValue = "someValue";
 
 		sut.put(id, expectedValue, String.class);
 
@@ -30,8 +30,8 @@ class JobExecutionObjectContextTest {
 
 	@Test
 	void returnNullRemoveAllOfId() {
-		String id = UUID.randomUUID().toString();
-		String expectedValue = "someValue";
+		final String id = UUID.randomUUID().toString();
+		final String expectedValue = "someValue";
 		sut.put(id, expectedValue, String.class);
 
 		sut.removeAll(id);
@@ -42,12 +42,12 @@ class JobExecutionObjectContextTest {
 
 	@Test
 	void keepValueForIdWhenRemoveAllOfOtherId() {
-		String id = UUID.randomUUID().toString();
-		String expectedValue = "someValue";
+		final String id = UUID.randomUUID().toString();
+		final String expectedValue = "someValue";
 		sut.put(id, expectedValue, String.class);
 
-		String id2 = UUID.randomUUID().toString();
-		String expectedValue2 = "someValue2";
+		final String id2 = UUID.randomUUID().toString();
+		final String expectedValue2 = "someValue2";
 		sut.put(id2, expectedValue2, String.class);
 
 		sut.removeAll(id);

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -91,7 +91,7 @@ public class VotingCardSetComputationService extends BaseVotingCardSetService {
 			final X509Certificate platformRootCACertificate;
 			try {
 				platformRootCACertificate = platformRootCAService.load();
-			} catch (CertificateManagementException e) {
+			} catch (final CertificateManagementException e) {
 				// The payload cannot be verified because the certificate could not be loaded.
 				throw new PayloadVerificationException(e);
 			}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.config;
 
@@ -89,7 +89,7 @@ public class Config {
 
 	@Bean(initMethod = "createDatabase")
 	DatabaseManager databaseManager() {
-		String name = UUID.randomUUID().toString();
+		final String name = UUID.randomUUID().toString();
 		return databaseManagerFactory.newDatabaseManager(name);
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -85,33 +85,33 @@ public class SdmConfigService {
 		return new FileSystemResource(languageFilePath.toFile());
 	}
 
-	private boolean isDefaultLanguageCode(String languageCode) {
-		I18nConfiguration i18nConfiguration = (I18nConfiguration) config.get(I18N_PROPERTY);
+	private boolean isDefaultLanguageCode(final String languageCode) {
+		final I18nConfiguration i18nConfiguration = (I18nConfiguration) config.get(I18N_PROPERTY);
 		return languageCode.equals(i18nConfiguration.getDefaultLanguage());
 	}
 
 	private void addLanguagesConfiguration(final Map<String, Object> config) throws IOException {
 
-		I18nConfiguration i18nConfiguration = new I18nConfiguration();
-		List<String> languageCodes = discoverAvailableLanguages();
-		for (String languageCode : languageCodes) {
-			String localeName = extractLocaleNameFromFile(languageCode);
-			Language lang = processLocaleName(localeName);
-			boolean isDefault = languageCode.equalsIgnoreCase(DEFAULT_LOCALE_FILE_NAME);
+		final I18nConfiguration i18nConfiguration = new I18nConfiguration();
+		final List<String> languageCodes = discoverAvailableLanguages();
+		for (final String languageCode : languageCodes) {
+			final String localeName = extractLocaleNameFromFile(languageCode);
+			final Language lang = processLocaleName(localeName);
+			final boolean isDefault = languageCode.equalsIgnoreCase(DEFAULT_LOCALE_FILE_NAME);
 			i18nConfiguration.addLanguage(lang, isDefault);
 		}
 		config.put(I18N_PROPERTY, i18nConfiguration);
 	}
 
 	private Language processLocaleName(final String localeName) {
-		String languageTag = localeName.replace('_', '-');
-		Locale locale = Locale.forLanguageTag(languageTag);
+		final String languageTag = localeName.replace('_', '-');
+		final Locale locale = Locale.forLanguageTag(languageTag);
 		return new Language(locale.toString(), locale.getDisplayLanguage(locale));
 	}
 
 	private String extractLocaleNameFromFile(final String localeFileName) throws IOException {
 		final Path localeFilePath = Paths.get(workspace, SDM_DIR_NAME, SDM_LANGS_DIR_NAME, localeFileName + ".json");
-		try (InputStream is = Files.newInputStream(localeFilePath)) {
+		try (final InputStream is = Files.newInputStream(localeFilePath)) {
 			// get the first element 'name' from the json file. MUST be the name of a locale
 			return jsonReader.readTree(is).fieldNames().next();
 		}
@@ -119,10 +119,10 @@ public class SdmConfigService {
 
 	private List<String> discoverAvailableLanguages() {
 		final Path languagesPath = Paths.get(workspace, SDM_DIR_NAME, SDM_LANGS_DIR_NAME);
-		try (Stream<Path> streamPath = Files.list(languagesPath)) {
+		try (final Stream<Path> streamPath = Files.list(languagesPath)) {
 			return streamPath.map(p -> p.toFile().getName()).filter(this::isValidNameOrDefault).map(FilenameUtils::getBaseName)
 					.collect(Collectors.toList());
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error trying to discover available languages.", e);
 		}
 		return Collections.emptyList();

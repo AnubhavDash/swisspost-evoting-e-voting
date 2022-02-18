@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
@@ -91,7 +91,7 @@ public class VotingCardGenerationJobExecutionContext {
 		setExecutionContextValue(Constants.NUMBER_VOTING_CARDS, value);
 	}
 
-	private <R extends Object> R getExecutionContextValue(String key) {
+	private <R extends Object> R getExecutionContextValue(final String key) {
 		return (R) executionContext.get(key);
 	}
 
@@ -115,7 +115,7 @@ public class VotingCardGenerationJobExecutionContext {
 		return getExecutionContextValue(Constants.GENERATED_VC_COUNT);
 	}
 
-	public void setGeneratedCardCount(int value) {
+	public void setGeneratedCardCount(final int value) {
 		setExecutionContextValue(Constants.GENERATED_VC_COUNT, value);
 	}
 
@@ -143,7 +143,7 @@ public class VotingCardGenerationJobExecutionContext {
 		setExecutionContextValue(Constants.SALT_KEYSTORE_SYM_ENC_KEY, value);
 	}
 
-	public void setVotingCardSetName(String value) {
+	public void setVotingCardSetName(final String value) {
 		setExecutionContextValue(Constants.VOTING_CARD_SET_NAME, value);
 	}
 
@@ -151,11 +151,11 @@ public class VotingCardGenerationJobExecutionContext {
 		return getExecutionContextValue(Constants.CHOICE_CODES_ENCRYPTION_KEY);
 	}
 
-	public void setChoiceCodesEncryptionKey(String value) {
+	public void setChoiceCodesEncryptionKey(final String value) {
 		setExecutionContextValue(Constants.CHOICE_CODES_ENCRYPTION_KEY, value);
 	}
 
-	public void setPlatformRootCACertificate(String value) {
+	public void setPlatformRootCACertificate(final String value) {
 		setExecutionContextValue(Constants.PLATFORM_ROOT_CA_CERTIFICATE, value);
 	}
 

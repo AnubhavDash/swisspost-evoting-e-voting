@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.service;
 
@@ -40,14 +40,14 @@ class FileSystemSmartCardService implements SmartCardService {
 			throws SmartcardException {
 
 		try {
-			EncryptedShare encryptedShare = new EncryptedShare(share, signingPrivateKey);
+			final EncryptedShare encryptedShare = new EncryptedShare(share, signingPrivateKey);
 			Files.createDirectories(SMART_CARD_FOLDER);
-			Path path = SMART_CARD_FILE_PATH;
+			final Path path = SMART_CARD_FILE_PATH;
 			LOGGER.info("Saving smartcard to: {}", path.toAbsolutePath());
 			Files.write(path, Arrays.asList(Base64.getEncoder().encodeToString(encryptedShare.getEncryptedShare()),
 					Base64.getEncoder().encodeToString(encryptedShare.getEncryptedShareSignature()),
 					Base64.getEncoder().encodeToString(encryptedShare.getSecretKeyBytes()), name));
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new SmartcardException(e.getMessage(), e);
 		}
 	}
@@ -56,12 +56,12 @@ class FileSystemSmartCardService implements SmartCardService {
 	public Share read(final String pin, final PublicKey signatureVerificationPublicKey) throws SmartcardException {
 
 		try {
-			List<String> lines = readFile();
+			final List<String> lines = readFile();
 
-			EncryptedShare es = new EncryptedShare(Base64.getDecoder().decode(lines.get(0)), Base64.getDecoder().decode(lines.get(1)),
+			final EncryptedShare es = new EncryptedShare(Base64.getDecoder().decode(lines.get(0)), Base64.getDecoder().decode(lines.get(1)),
 					signatureVerificationPublicKey);
 			return es.decrypt(Base64.getDecoder().decode(lines.get(2)));
-		} catch (SharesException | IOException e) {
+		} catch (final SharesException | IOException e) {
 			throw new SmartcardException(e.getMessage(), e);
 		}
 	}
@@ -86,9 +86,9 @@ class FileSystemSmartCardService implements SmartCardService {
 	@Override
 	public String readSmartcardLabel() throws SmartcardException {
 		try {
-			List<String> lines = readFile();
+			final List<String> lines = readFile();
 			return lines.get(3);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new SmartcardException(e.getMessage(), e);
 		}
 	}
@@ -99,13 +99,13 @@ class FileSystemSmartCardService implements SmartCardService {
 	}
 
 	@Override
-	public MultipleSharesContainer readElGamal(String pin, PublicKey signatureVerificationPublicKey) throws SmartcardException {
+	public MultipleSharesContainer readElGamal(final String pin, final PublicKey signatureVerificationPublicKey) throws SmartcardException {
 		try {
-			List<String> lines = readFile();
-			EncryptedMultipleSharesContainer es = new EncryptedMultipleSharesContainer(Base64.getDecoder().decode(lines.get(0)),
+			final List<String> lines = readFile();
+			final EncryptedMultipleSharesContainer es = new EncryptedMultipleSharesContainer(Base64.getDecoder().decode(lines.get(0)),
 					Base64.getDecoder().decode(lines.get(1)), signatureVerificationPublicKey);
 			return es.decrypt(Base64.getDecoder().decode(lines.get(2)));
-		} catch (SharesException | IOException e) {
+		} catch (final SharesException | IOException e) {
 			throw new SmartcardException(e.getMessage(), e);
 		}
 	}

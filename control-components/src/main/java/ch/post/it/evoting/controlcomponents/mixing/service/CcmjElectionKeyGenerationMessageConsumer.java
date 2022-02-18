@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.mixing.service;
 
@@ -46,7 +46,8 @@ public class CcmjElectionKeyGenerationMessageConsumer {
 		this.ccmjKeyService = ccmjKeyService;
 	}
 
-	@RabbitListener( id= ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX+".keyGenerationRequestQueue", queues = "${keyGenerationRequestQueue}", autoStartup = "false")
+	@RabbitListener(id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
+			+ ".keyGenerationRequestQueue", queues = "${keyGenerationRequestQueue}", autoStartup = "false")
 	public void onMessage(final Message message) throws SafeStreamDeserializationException, InterruptedException {
 
 		final byte[] body = message.getBody();
@@ -67,7 +68,7 @@ public class CcmjElectionKeyGenerationMessageConsumer {
 
 			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
 			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
-		} catch (GeneralCryptoLibException | KeyManagementException | IOException| TimeoutException e) {
+		} catch (final GeneralCryptoLibException | KeyManagementException | IOException | TimeoutException e) {
 			LOGGER.error("Failed to send the CCM_j election key generation result.", e);
 		}
 	}

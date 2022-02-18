@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority;
 
@@ -13,7 +13,7 @@ public class ActivateOutputData {
 		return issuerPublicKeyPEM;
 	}
 
-	public void setIssuerPublicKeyPEM(String issuerPublicKeyPEM) {
+	public void setIssuerPublicKeyPEM(final String issuerPublicKeyPEM) {
 		this.issuerPublicKeyPEM = issuerPublicKeyPEM;
 	}
 
@@ -21,7 +21,7 @@ public class ActivateOutputData {
 		return serializedSubjectPublicKey;
 	}
 
-	public void setSerializedSubjectPublicKey(String serializedSubjectPublicKey) {
+	public void setSerializedSubjectPublicKey(final String serializedSubjectPublicKey) {
 		this.serializedSubjectPublicKey = serializedSubjectPublicKey;
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.cc;
 
@@ -8,7 +8,7 @@ package ch.post.it.evoting.securedatamanager.services.infrastructure.cc;
  */
 public class PayloadStorageException extends Exception {
 
-	public PayloadStorageException(Throwable cause) {
+	public PayloadStorageException(final Throwable cause) {
 		super(cause);
 	}
 }

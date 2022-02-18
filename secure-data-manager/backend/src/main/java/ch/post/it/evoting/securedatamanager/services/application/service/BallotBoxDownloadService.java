@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -109,11 +109,11 @@ public class BallotBoxDownloadService {
 	 * @throws BallotBoxDownloadException if the ballot box to download does not exist in DB or the download/write of the ballot box fails.
 	 */
 	public void download(final String electionEventId, final String ballotBoxId) throws BallotBoxDownloadException {
-		JsonNode ballotBox = getBallotBoxJson(ballotBoxId, electionEventId);
+		final JsonNode ballotBox = getBallotBoxJson(ballotBoxId, electionEventId);
 		checkBallotBoxStatusForDownload(ballotBox, ballotBoxId);
 
-		ResponseBody responseBody = downloadBallotBox(electionEventId, ballotBoxId);
-		String ballotId = ballotBox.get(JsonConstants.BALLOT).get(JsonConstants.ID).textValue();
+		final ResponseBody responseBody = downloadBallotBox(electionEventId, ballotBoxId);
+		final String ballotId = ballotBox.get(JsonConstants.BALLOT).get(JsonConstants.ID).textValue();
 		writeBallotBoxStreamToFile(electionEventId, ballotId, ballotBoxId, responseBody);
 	}
 
@@ -131,17 +131,17 @@ public class BallotBoxDownloadService {
 		validateUUID(ballotBoxId);
 
 		LOGGER.info("Requesting payloads for ballot box {}...", ballotBoxId);
-		JsonNode ballotBox = getBallotBoxJson(ballotBoxId, electionEventId);
+		final JsonNode ballotBox = getBallotBoxJson(ballotBoxId, electionEventId);
 
 		// Check that the full ballot box has been mixed.
 		checkBallotBoxStatusForDownload(ballotBox, ballotBoxId);
-		String ballotId = ballotBox.get(JsonConstants.BALLOT).get(JsonConstants.ID).textValue();
+		final String ballotId = ballotBox.get(JsonConstants.BALLOT).get(JsonConstants.ID).textValue();
 
 		// Get payloads, then persist them
-		ResponseBody initialPayload = getInitialPayloads(electionEventId, ballotBoxId);
+		final ResponseBody initialPayload = getInitialPayloads(electionEventId, ballotBoxId);
 		persistBallotBoxInitialPayload(electionEventId, ballotId, ballotBoxId, initialPayload);
 
-		ResponseBody shufflePayloads = getMixingPayloads(electionEventId, ballotBoxId);
+		final ResponseBody shufflePayloads = getMixingPayloads(electionEventId, ballotBoxId);
 		persistBallotBoxShufflePayloads(electionEventId, ballotId, ballotBoxId, shufflePayloads);
 	}
 
@@ -152,19 +152,19 @@ public class BallotBoxDownloadService {
 	 * @param ballotBoxId     the ballot box identifier
 	 * @throws BallotBoxDownloadException if the download call fails.
 	 */
-	private ResponseBody downloadBallotBox(String electionEventId, String ballotBoxId) throws BallotBoxDownloadException {
+	private ResponseBody downloadBallotBox(final String electionEventId, final String ballotBoxId) throws BallotBoxDownloadException {
 		final Response<ResponseBody> execute;
 		try {
 			execute = getElectionInformationClient().getRawBallotBox(tenantId, electionEventId, ballotBoxId).execute();
 		} catch (final IOException e) {
-			String errormessage = String
+			final String errormessage = String
 					.format("Failed to download encrypted BallotBox [electionEvent=%s, ballotBox=%s]: %s", electionEventId, ballotBoxId,
 							e.getMessage());
 			throw new BallotBoxDownloadException(errormessage, e);
 		}
 
 		if (!execute.isSuccessful()) {
-			String errormessage = String
+			final String errormessage = String
 					.format("Failed to download encrypted BallotBox [electionEvent=%s, ballotBox=%s]: %s", electionEventId, ballotBoxId, "500");
 			throw new BallotBoxDownloadException(errormessage);
 		}
@@ -179,7 +179,7 @@ public class BallotBoxDownloadService {
 	 * @param ballotBoxId     the ballot box identifier
 	 * @throws BallotBoxDownloadException if the download call fails.
 	 */
-	private ResponseBody getInitialPayloads(String electionEventId, String ballotBoxId) throws BallotBoxDownloadException {
+	private ResponseBody getInitialPayloads(final String electionEventId, final String ballotBoxId) throws BallotBoxDownloadException {
 		LOGGER.info("Requesting to the Orchestrator the initial payload for ballot box {} ", ballotBoxId);
 		final Response<ResponseBody> execute;
 		try {
@@ -189,7 +189,7 @@ public class BallotBoxDownloadService {
 		}
 
 		if (!execute.isSuccessful()) {
-			String errormessage = String
+			final String errormessage = String
 					.format("Failed to download mixnet initial payload [electionEvent=%s, ballotBox=%s]: %s", electionEventId, ballotBoxId, "500");
 			throw new BallotBoxDownloadException(errormessage);
 		}
@@ -204,7 +204,7 @@ public class BallotBoxDownloadService {
 	 * @param ballotBoxId     the ballot box identifier
 	 * @throws BallotBoxDownloadException if the download call fails.
 	 */
-	private ResponseBody getMixingPayloads(String electionEventId, String ballotBoxId) throws BallotBoxDownloadException {
+	private ResponseBody getMixingPayloads(final String electionEventId, final String ballotBoxId) throws BallotBoxDownloadException {
 		LOGGER.info("Requesting to the Orchestrator the mixnet shuffle payloads for ballot box {} ", ballotBoxId);
 
 		final Response<ResponseBody> response;
@@ -218,7 +218,7 @@ public class BallotBoxDownloadService {
 			final String errorBodyString;
 			try {
 				errorBodyString = response.errorBody().string();
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				throw new UncheckedIOException("Failed to convert response body to string.", e);
 			}
 			final String errormessage = String
@@ -235,14 +235,14 @@ public class BallotBoxDownloadService {
 	 *
 	 * @param responseBody the stream containing the ballot box raw bytes
 	 */
-	private void writeBallotBoxStreamToFile(String electionEventId, String ballotId, String ballotBoxId, ResponseBody responseBody)
+	private void writeBallotBoxStreamToFile(final String electionEventId, final String ballotId, final String ballotBoxId, final ResponseBody responseBody)
 			throws BallotBoxDownloadException {
-		Path ballotBoxFile;
-		try (InputStream stream = responseBody.byteStream()) {
+		final Path ballotBoxFile;
+		try (final InputStream stream = responseBody.byteStream()) {
 			ballotBoxFile = getDownloadedBallotBoxPath(electionEventId, ballotId, ballotBoxId);
 			Files.copy(stream, ballotBoxFile, StandardCopyOption.REPLACE_EXISTING);
-		} catch (IOException e) {
-			String errorMessage = String
+		} catch (final IOException e) {
+			final String errorMessage = String
 					.format("Failed to write downloaded BallotBox [electionEvent=%s, ballotBox=%s] to file.", electionEventId, ballotBoxId);
 			throw new BallotBoxDownloadException(errorMessage, e);
 		}
@@ -253,20 +253,20 @@ public class BallotBoxDownloadService {
 	 *
 	 * @param payloadResponse the payloads in JSON format.
 	 */
-	private void persistBallotBoxInitialPayload(String electionEventId, String ballotId, String ballotBoxId, ResponseBody payloadResponse) {
+	private void persistBallotBoxInitialPayload(final String electionEventId, final String ballotId, final String ballotBoxId, final ResponseBody payloadResponse) {
 		LOGGER.info("Persist locally the mixnet initial payloads for ballot box {} ", ballotBoxId);
 
-		MixnetInitialPayload[] payloads;
+		final MixnetInitialPayload[] payloads;
 		try {
 			payloads = objectMapper.readValue(payloadResponse.string(), MixnetInitialPayload[].class);
-		} catch (IOException e) {
-			String errorMessage = String.format("The ballot box's initial payload can not be read, ballotBox: %s", ballotBoxId);
+		} catch (final IOException e) {
+			final String errorMessage = String.format("The ballot box's initial payload can not be read, ballotBox: %s", ballotBoxId);
 			throw new UncheckedIOException(errorMessage, e);
 		}
 
 		// There is at most 1 mixnet initial payload per ballot box.
 		if (payloads.length == 1) {
-			MixnetInitialPayload payload = payloads[0];
+			final MixnetInitialPayload payload = payloads[0];
 			mixnetInitialPayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, payload);
 			LOGGER.info("Mixnet initial payload stored for electionEvent:{}, ballot:{}, ballotBox:{}", electionEventId, ballotId, ballotBoxId);
 		}
@@ -277,24 +277,24 @@ public class BallotBoxDownloadService {
 	 *
 	 * @param payloadResponse the payloads in JSON format.
 	 */
-	private void persistBallotBoxShufflePayloads(String electionEventId, String ballotId, String ballotBoxId, ResponseBody payloadResponse) {
+	private void persistBallotBoxShufflePayloads(final String electionEventId, final String ballotId, final String ballotBoxId, final ResponseBody payloadResponse) {
 		LOGGER.info("Persist locally the mixnet shuffle payloads for ballot box {} ", ballotBoxId);
 
-		MixnetShufflePayload[] payloads;
+		final MixnetShufflePayload[] payloads;
 		try {
 			payloads = objectMapper.readValue(payloadResponse.string(), MixnetShufflePayload[].class);
-		} catch (IOException e) {
-			String errorMessage = String.format("The ballot box's mixnet shuffle payloads can not be read, ballotBox: %s", ballotBoxId);
+		} catch (final IOException e) {
+			final String errorMessage = String.format("The ballot box's mixnet shuffle payloads can not be read, ballotBox: %s", ballotBoxId);
 			throw new UncheckedIOException(errorMessage, e);
 		}
 
-		for (MixnetShufflePayload payload : payloads) {
+		for (final MixnetShufflePayload payload : payloads) {
 			mixnetShufflePayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, payload);
 			LOGGER.info("Mixnet shuffle payload stored for electionEvent:{}, ballot:{}, ballotBox:{}", electionEventId, ballotId, ballotBoxId);
 		}
 	}
 
-	public void updateBallotBoxStatus(String ballotBoxId) {
+	public void updateBallotBoxStatus(final String ballotBoxId) {
 		configurationEntityStatusService.update(Status.BB_DOWNLOADED.name(), ballotBoxId, ballotBoxRepository);
 	}
 
@@ -349,24 +349,24 @@ public class BallotBoxDownloadService {
 	 * @param electionEventId the election event the ballot box belongs to
 	 * @return a JSON representation of the ballot box
 	 */
-	private JsonNode getBallotBoxJson(String ballotBoxId, String electionEventId) throws BallotBoxDownloadException {
+	private JsonNode getBallotBoxJson(final String ballotBoxId, final String electionEventId) throws BallotBoxDownloadException {
 		LOGGER.info("Retrieving the JSON representation of ballot box {}...", ballotBoxId);
 
 		// Prepare query
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put(JsonConstants.ID, ballotBoxId);
 		criteria.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
-		String json = ballotBoxRepository.list(criteria);
+		final String json = ballotBoxRepository.list(criteria);
 
-		ObjectMapper mapper = new ObjectMapper();
-		JsonNode ballotBoxJsonNode;
+		final ObjectMapper mapper = new ObjectMapper();
+		final JsonNode ballotBoxJsonNode;
 		try {
 			ballotBoxJsonNode = mapper.readTree(json);
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new BallotBoxDownloadException("Parsing error of json ballot box", e);
 		}
 
-		ArrayNode ballotBoxes = (ArrayNode) ballotBoxJsonNode.get(JsonConstants.RESULT);
+		final ArrayNode ballotBoxes = (ArrayNode) ballotBoxJsonNode.get(JsonConstants.RESULT);
 
 		if (ballotBoxes.isEmpty()) {
 			LOGGER.info("No ballot boxes found for ballotBoxId {}", ballotBoxId);

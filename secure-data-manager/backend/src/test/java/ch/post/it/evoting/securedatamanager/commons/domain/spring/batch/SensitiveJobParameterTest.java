@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain.spring.batch;
 
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class SensitiveJobParameterTest {
 	@Test
 	void testToString() {
-		SensitiveJobParameter parameter = new SensitiveJobParameter("value", true);
+		final SensitiveJobParameter parameter = new SensitiveJobParameter("value", true);
 		assertFalse(parameter.toString().contains("value"));
 	}
 }

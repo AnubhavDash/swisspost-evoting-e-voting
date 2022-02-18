@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent;
 
@@ -62,8 +62,8 @@ public class CreateElectionEventGenerator {
 		final List<CredentialProperties> sortedCredentialProperties = new ArrayList<>(configProperties.values());
 		sortedCredentialProperties.sort(Comparator.comparing(CredentialProperties::getCredentialType));
 
-		UUID jobId = UUID.randomUUID();
-		JobProgressDetails details = new JobProgressDetails(jobId, sortedCredentialProperties.size());
+		final UUID jobId = UUID.randomUUID();
+		final JobProgressDetails details = new JobProgressDetails(jobId, sortedCredentialProperties.size());
 
 		votersProgressManager.registerJob(jobId, details);
 
@@ -76,10 +76,10 @@ public class CreateElectionEventGenerator {
 				if (StringUtils.isNotEmpty(current.getParentName())) {
 					electionInputDataPack.setParentKeyPair(createElectionEventOutput.getDataPackMap().get(current.getParentName()).getKeyPair());
 				}
-				CryptoAPIX509Certificate[] parentCertificates = getParentCertificatesChain(current.getParentName(),
+				final CryptoAPIX509Certificate[] parentCertificates = getParentCertificatesChain(current.getParentName(),
 						createElectionEventOutput.getDataPackMap(), configProperties);
 
-				Properties certificateProperties = sharedData.getCertificatePropertiesInput().getNameToCertificateProperties().get(current.getName());
+				final Properties certificateProperties = sharedData.getCertificatePropertiesInput().getNameToCertificateProperties().get(current.getName());
 
 				final ElectionCredentialDataPack dataPack = electionCredentialDataPackGenerator
 						.generate(electionInputDataPack, electionInputDataPack.getReplacementsHolder(), current.getName(), Constants.EMPTY,
@@ -95,12 +95,12 @@ public class CreateElectionEventGenerator {
 							dataPack.getCertificate().getSerialNumber().toString());
 				}
 
-			} catch (Exception e) {
+			} catch (final Exception e) {
 
 				if (current.getName().equals(Constants.CONFIGURATION_ELECTION_CA_JSON_TAG)) {
 					// log error - Error generating the CA certificate
 					String commonName = "";
-					ElectionCredentialDataPack dataPack = createElectionEventOutput.getDataPackMap().get(current.getName());
+					final ElectionCredentialDataPack dataPack = createElectionEventOutput.getDataPackMap().get(current.getName());
 					if (dataPack != null) {
 						commonName = dataPack.getCertificate().getSubjectDn().getCommonName();
 					}
@@ -124,12 +124,12 @@ public class CreateElectionEventGenerator {
 
 		electionInputDataPack.setParentKeyPair(createElectionEventOutput.getDataPackMap().get(authTokenSigner.getParentName()).getKeyPair());
 
-		CryptoAPIX509Certificate[] parentCertificates = getParentCertificatesChain(authTokenSigner.getParentName(),
+		final CryptoAPIX509Certificate[] parentCertificates = getParentCertificatesChain(authTokenSigner.getParentName(),
 				createElectionEventOutput.getDataPackMap(), configProperties);
 
-		String keyForProtectingKeystorePassword = sharedData.getKeyForProtectingKeystorePassword();
+		final String keyForProtectingKeystorePassword = sharedData.getKeyForProtectingKeystorePassword();
 
-		Properties certificateProperties = sharedData.getCertificatePropertiesInput().getAuthTokenSignerCertificateProperties();
+		final Properties certificateProperties = sharedData.getCertificatePropertiesInput().getAuthTokenSignerCertificateProperties();
 
 		createElectionEventOutput.setAuthTokenSigner(electionCredentialDataPackGenerator
 				.generate(electionInputDataPack, electionInputDataPack.getReplacementsHolder(), Constants.CONFIGURATION_AUTH_TOKEN_SIGNER_JSON_TAG,
@@ -144,7 +144,7 @@ public class CreateElectionEventGenerator {
 	private CryptoAPIX509Certificate[] getParentCertificatesChain(final String parentName, final Map<String, ElectionCredentialDataPack> dataPackMap,
 			final Map<String, CredentialProperties> credentialPropertiesMap) {
 
-		List<CryptoAPIX509Certificate> parentCertificates = new ArrayList<>();
+		final List<CryptoAPIX509Certificate> parentCertificates = new ArrayList<>();
 		if (parentName != null) {
 			String currentParent = parentName;
 			while (currentParent != null) {

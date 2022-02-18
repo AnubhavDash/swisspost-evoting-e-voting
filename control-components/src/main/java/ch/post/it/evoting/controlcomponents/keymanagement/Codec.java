@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement;
 
@@ -57,41 +57,41 @@ public class Codec {
 		this.asymmetricService = asymmetricService;
 	}
 
-	private static PrivateKeyEntry getPrivateKeyEntry(KeyStore store, String alias, PasswordProtection protection) throws KeyManagementException {
+	private static PrivateKeyEntry getPrivateKeyEntry(final KeyStore store, final String alias, final PasswordProtection protection) throws KeyManagementException {
 		try {
 			if (!store.entryInstanceOf(alias, PrivateKeyEntry.class)) {
 				throw new KeyManagementException(format("Key entry ''{0}'' is missing or invalid.", alias));
 			}
 			return (PrivateKeyEntry) store.getEntry(alias, protection);
-		} catch (UnrecoverableKeyException e) {
+		} catch (final UnrecoverableKeyException e) {
 			throw new InvalidPasswordException("Invalid key password.", e);
-		} catch (KeyStoreException | NoSuchAlgorithmException | UnrecoverableEntryException e) {
+		} catch (final KeyStoreException | NoSuchAlgorithmException | UnrecoverableEntryException e) {
 			throw new KeyManagementException("Failed to decode private key entry.", e);
 		}
 	}
 
-	public ElectionSigningKeys decodeElectionSigningKeys(byte[] bytes, PasswordProtection protection) throws KeyManagementException {
-		KeyStore store = decodeKeyStore(bytes, protection);
-		PrivateKeyEntry entry = getPrivateKeyEntry(store, ELECTION_SIGNING_ALIAS, protection);
+	public ElectionSigningKeys decodeElectionSigningKeys(final byte[] bytes, final PasswordProtection protection) throws KeyManagementException {
+		final KeyStore store = decodeKeyStore(bytes, protection);
+		final PrivateKeyEntry entry = getPrivateKeyEntry(store, ELECTION_SIGNING_ALIAS, protection);
 		return new ElectionSigningKeys(entry.getPrivateKey(), (X509Certificate[]) entry.getCertificateChain());
 	}
 
-	public ElGamalPrivateKey decryptElGamalPrivateKey(byte[] bytes, PrivateKey encryptionKey) throws KeyManagementException {
+	public ElGamalPrivateKey decryptElGamalPrivateKey(final byte[] bytes, final PrivateKey encryptionKey) throws KeyManagementException {
 
 		try {
-			byte[] decryptedBytes = asymmetricService.decrypt(encryptionKey, bytes);
-			String json = new String(decryptedBytes, StandardCharsets.UTF_8);
+			final byte[] decryptedBytes = asymmetricService.decrypt(encryptionKey, bytes);
+			final String json = new String(decryptedBytes, StandardCharsets.UTF_8);
 			return ElGamalPrivateKey.fromJson(json);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to decode ElGamal private key.", e);
 		}
 	}
 
-	public ElGamalPublicKey decodeElGamalPublicKey(byte[] bytes) throws KeyManagementException {
-		String json = new String(bytes, StandardCharsets.UTF_8);
+	public ElGamalPublicKey decodeElGamalPublicKey(final byte[] bytes) throws KeyManagementException {
+		final String json = new String(bytes, StandardCharsets.UTF_8);
 		try {
 			return ElGamalPublicKey.fromJson(json);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to decode ElGamal public key.", e);
 		}
 	}
@@ -104,17 +104,17 @@ public class Codec {
 				.setLogEncryptionKeys(getPrivateKeyEntry(store, NODE_LOG_ENCRYPTION_ALIAS, password)).build();
 	}
 
-	public PasswordProtection decryptPassword(byte[] bytes, PrivateKey encryptionKey) throws KeyManagementException {
+	public PasswordProtection decryptPassword(final byte[] bytes, final PrivateKey encryptionKey) throws KeyManagementException {
 
-		byte[] decryptedBytes;
+		final byte[] decryptedBytes;
 		try {
 			decryptedBytes = asymmetricService.decrypt(encryptionKey, bytes);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to decode password.", e);
 		}
-		ByteBuffer byteBuffer = ByteBuffer.wrap(decryptedBytes);
+		final ByteBuffer byteBuffer = ByteBuffer.wrap(decryptedBytes);
 		try {
-			CharBuffer charBuffer = StandardCharsets.UTF_8.decode(byteBuffer);
+			final CharBuffer charBuffer = StandardCharsets.UTF_8.decode(byteBuffer);
 			try {
 				return new PasswordProtection(charBuffer.array());
 			} finally {
@@ -135,24 +135,24 @@ public class Codec {
 				store.store(stream, protection.getPassword());
 				return stream.toByteArray();
 			}
-		} catch (IOException | GeneralCryptoLibException | GeneralSecurityException e) {
+		} catch (final IOException | GeneralCryptoLibException | GeneralSecurityException e) {
 			throw new KeyManagementException("Failed to encode election signing keys.", e);
 		}
 	}
 
-	public byte[] encryptAndEncodeElGamalPrivateKey(ElGamalPrivateKey key, PublicKey encryptionKey) throws KeyManagementException {
+	public byte[] encryptAndEncodeElGamalPrivateKey(final ElGamalPrivateKey key, final PublicKey encryptionKey) throws KeyManagementException {
 		try {
-			byte[] bytes = key.toJson().getBytes(StandardCharsets.UTF_8);
+			final byte[] bytes = key.toJson().getBytes(StandardCharsets.UTF_8);
 			return asymmetricService.encrypt(encryptionKey, bytes);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to encode ElGamal private key.", e);
 		}
 	}
 
-	public byte[] encodeElGamalPublicKey(ElGamalPublicKey key) throws KeyManagementException {
+	public byte[] encodeElGamalPublicKey(final ElGamalPublicKey key) throws KeyManagementException {
 		try {
 			return key.toJson().getBytes(StandardCharsets.UTF_8);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to encode ElGamal public key.", e);
 		}
 	}
@@ -171,19 +171,19 @@ public class Codec {
 				store.store(stream, protection.getPassword());
 				return stream.toByteArray();
 			}
-		} catch (IOException | GeneralCryptoLibException | GeneralSecurityException e) {
+		} catch (final IOException | GeneralCryptoLibException | GeneralSecurityException e) {
 			throw new KeyManagementException("Failed to encode election signing keys.", e);
 		}
 	}
 
-	public byte[] encryptAndEncodePassword(PasswordProtection protection, PublicKey encryptionKey) throws KeyManagementException {
-		CharBuffer charBuffer = CharBuffer.wrap(protection.getPassword());
-		ByteBuffer byteBuffer = StandardCharsets.UTF_8.encode(charBuffer);
-		byte[] bytes = new byte[byteBuffer.limit()];
+	public byte[] encryptAndEncodePassword(final PasswordProtection protection, final PublicKey encryptionKey) throws KeyManagementException {
+		final CharBuffer charBuffer = CharBuffer.wrap(protection.getPassword());
+		final ByteBuffer byteBuffer = StandardCharsets.UTF_8.encode(charBuffer);
+		final byte[] bytes = new byte[byteBuffer.limit()];
 		byteBuffer.get(bytes);
 		try {
 			return asymmetricService.encrypt(encryptionKey, bytes);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to encode password.", e);
 		} finally {
 			fill(bytes, (byte) 0);
@@ -192,16 +192,16 @@ public class Codec {
 		}
 	}
 
-	private KeyStore decodeKeyStore(byte[] bytes, PasswordProtection protection) throws KeyManagementException {
-		try (InputStream stream = new ByteArrayInputStream(bytes)) {
+	private KeyStore decodeKeyStore(final byte[] bytes, final PasswordProtection protection) throws KeyManagementException {
+		try (final InputStream stream = new ByteArrayInputStream(bytes)) {
 			return storesService.loadKeyStore(KeyStoreType.PKCS12, stream, protection.getPassword());
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			if (e.getCause() instanceof IOException && e.getCause().getCause() instanceof UnrecoverableKeyException) {
 				throw new InvalidPasswordException("Key store password is invalid.", e);
 			} else {
 				throw new KeyManagementException("Failed to decode the key store.", e);
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new KeyManagementException("Failed to decode the key store.", e);
 		}
 	}

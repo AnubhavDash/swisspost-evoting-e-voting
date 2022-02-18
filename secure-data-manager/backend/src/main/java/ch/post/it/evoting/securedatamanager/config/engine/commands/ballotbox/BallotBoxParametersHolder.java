@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
@@ -45,7 +45,7 @@ public class BallotBoxParametersHolder {
 
 	public BallotBoxParametersHolder(final String ballotID, final String electoralAuthorityID, final String ballotBoxID, final String alias,
 			final Path outputPath, final String eeID, final ElectionInputDataPack electionInputDataPack, final String test, final String gracePeriod,
-			final String writeInAlphabet, Properties certificateProperties) {
+			final String writeInAlphabet, final Properties certificateProperties) {
 		this.ballotID = ballotID;
 		this.electoralAuthorityID = electoralAuthorityID;
 		this.ballotBoxID = ballotBoxID;
@@ -131,7 +131,7 @@ public class BallotBoxParametersHolder {
 		return test;
 	}
 
-	public void setTest(String test) {
+	public void setTest(final String test) {
 		this.test = test;
 	}
 
@@ -143,7 +143,7 @@ public class BallotBoxParametersHolder {
 		return gracePeriod;
 	}
 
-	public void setGracePeriod(String gracePeriod) {
+	public void setGracePeriod(final String gracePeriod) {
 		this.gracePeriod = gracePeriod;
 	}
 

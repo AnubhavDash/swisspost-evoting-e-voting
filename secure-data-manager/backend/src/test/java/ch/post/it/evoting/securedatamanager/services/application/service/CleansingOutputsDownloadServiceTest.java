@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -71,12 +71,12 @@ class CleansingOutputsDownloadServiceTest {
 
 	@Test
 	void whenDownloadSuccessfulVoteAndResponseNotOKFromVPThenException() throws Exception {
-		ElectionInformationClient clientMock = mock(ElectionInformationClient.class);
+		final ElectionInformationClient clientMock = mock(ElectionInformationClient.class);
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionMixed);
 		doReturn(clientMock).when(cleansingOutputsDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.error(500, ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(clientMock).downloadSuccessfulVotes(anyString(), anyString(), anyString());
@@ -90,13 +90,13 @@ class CleansingOutputsDownloadServiceTest {
 
 	@Test
 	void whenDownloadSuccessfulVotesThenOK() throws IOException, CleansingOutputsDownloadException {
-		ElectionInformationClient clientMock = mock(ElectionInformationClient.class);
-		Path successfulVotesPath = Files.createTempDirectory("temp").resolve(Constants.CONFIG_FILE_NAME_SUCCESSFUL_VOTES);
+		final ElectionInformationClient clientMock = mock(ElectionInformationClient.class);
+		final Path successfulVotesPath = Files.createTempDirectory("temp").resolve(Constants.CONFIG_FILE_NAME_SUCCESSFUL_VOTES);
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionMixed);
 		doReturn(clientMock).when(cleansingOutputsDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(clientMock).downloadSuccessfulVotes(anyString(), anyString(), anyString());
@@ -110,12 +110,12 @@ class CleansingOutputsDownloadServiceTest {
 
 	@Test
 	void whenWritingSuccessfulVotesToWrongPathThenException() throws IOException {
-		Path wrongPath = Paths.get("/wrongpath/successfulVotes.csv");
+		final Path wrongPath = Paths.get("/wrongpath/successfulVotes.csv");
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionMixed);
 		doReturn(clientMock).when(cleansingOutputsDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(clientMock).downloadSuccessfulVotes(anyString(), anyString(), anyString());
@@ -129,13 +129,13 @@ class CleansingOutputsDownloadServiceTest {
 
 	@Test
 	void whenWritingFailedVotesToWrongPathThenException() throws IOException {
-		Path failedVotesWrongPath = Paths.get("/wrongpath/successfulVotes.csv");
-		Path successfulVotesCorrectPAth = Files.createTempDirectory("temp").resolve(Constants.CONFIG_FILE_NAME_SUCCESSFUL_VOTES);
+		final Path failedVotesWrongPath = Paths.get("/wrongpath/successfulVotes.csv");
+		final Path successfulVotesCorrectPAth = Files.createTempDirectory("temp").resolve(Constants.CONFIG_FILE_NAME_SUCCESSFUL_VOTES);
 
 		when(ballotBoxRepository.list(any())).thenReturn(ballotBoxJsonElectionMixed);
 		doReturn(clientMock).when(cleansingOutputsDownloadService).getElectionInformationClient();
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = mock(Call.class);
+		final Call<ResponseBody> callMock = mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_OCTET_STREAM), ballotBoxCsv)));
 		doReturn(callMock).when(clientMock).downloadSuccessfulVotes(anyString(), anyString(), anyString());

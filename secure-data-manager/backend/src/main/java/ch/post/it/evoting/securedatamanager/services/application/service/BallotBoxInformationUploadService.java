@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -78,31 +78,31 @@ public class BallotBoxInformationUploadService {
 	/**
 	 * Uploads additional information of all ballot boxes pending for upload to the voting portal.
 	 */
-	public void uploadSynchronizableBallotBoxInformation(String eeid) {
+	public void uploadSynchronizableBallotBoxInformation(final String eeid) {
 
-		JsonArray ballotBoxes = ballotBoxService.getBallotBoxesReadyToSynchronize(eeid);
+		final JsonArray ballotBoxes = ballotBoxService.getBallotBoxesReadyToSynchronize(eeid);
 
 		for (int i = 0; i < ballotBoxes.size(); i++) {
 
-			JsonObject ballotBox = ballotBoxes.getJsonObject(i);
+			final JsonObject ballotBox = ballotBoxes.getJsonObject(i);
 
-			String ballotBoxId = ballotBox.getString(JsonConstants.ID);
-			String electionEventId = ballotBox.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
+			final String ballotBoxId = ballotBox.getString(JsonConstants.ID);
+			final String electionEventId = ballotBox.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
 
-			JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
-			JsonObject adminBoard = electionEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
+			final JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
+			final JsonObject adminBoard = electionEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
 
-			String adminBoardId = adminBoard.getString(JsonConstants.ID);
+			final String adminBoardId = adminBoard.getString(JsonConstants.ID);
 
 			if (isBallotBoxEmpty(electionEventId, ballotBoxId)) {
-				String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
+				final String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
 
 				try {
-					boolean uploadResultBBInformation = uploadBallotBoxConfiguration(electionEventId, ballotBoxId, ballotId, adminBoardId);
+					final boolean uploadResultBBInformation = uploadBallotBoxConfiguration(electionEventId, ballotBoxId, ballotId, adminBoardId);
 
 					uploadResultBallotBoxInformation(uploadResultBBInformation, ballotBoxId);
 
-				} catch (IOException e) {
+				} catch (final IOException e) {
 					LOGGER.error(MessageFormat
 							.format("Error trying to find ballot box configuration to upload for ballot box id {0}, skipping: {1} ", ballotBoxId, e));
 				}
@@ -116,26 +116,26 @@ public class BallotBoxInformationUploadService {
 	/**
 	 * Uploads ballot box configuration
 	 */
-	private boolean uploadBallotBoxConfiguration(String electionEventId, String ballotBoxId, String ballotId, final String adminBoardId)
+	private boolean uploadBallotBoxConfiguration(final String electionEventId, final String ballotBoxId, final String ballotId, final String adminBoardId)
 			throws IOException {
 
 		LOGGER.info("Loading the signed ballot box configuration");
-		JsonObject ballotBoxConfiguration = loadFilesToUpload(electionEventId, ballotBoxId, ballotId);
+		final JsonObject ballotBoxConfiguration = loadFilesToUpload(electionEventId, ballotBoxId, ballotId);
 		LOGGER.info("Uploading the signed ballot box configuration");
-		Response response = uploadBallotBoxConfiguration(electionEventId, ballotBoxId, adminBoardId, ballotBoxConfiguration);
+		final Response response = uploadBallotBoxConfiguration(electionEventId, ballotBoxId, adminBoardId, ballotBoxConfiguration);
 		return response.getStatus() == Response.Status.OK.getStatusCode();
 
 	}
 
 	private Response uploadBallotBoxConfiguration(final String electionEventId, final String ballotBoxId, final String adminBoardId,
 			final JsonObject ballotBoxConfiguration) {
-		WebTarget target = ClientBuilder.newClient().target(electionInformationBaseURL + ENDPOINT_BALLOT_BOX_CONTENTS);
+		final WebTarget target = ClientBuilder.newClient().target(electionInformationBaseURL + ENDPOINT_BALLOT_BOX_CONTENTS);
 		return target.resolveTemplate(TENANT_ID_PARAM, tenantId).resolveTemplate(ELECTION_EVENT_ID_PARAM, electionEventId)
 				.resolveTemplate(BALLOT_BOX_ID_PARAM, ballotBoxId).resolveTemplate(ADMIN_BOARD_ID_PARAM, adminBoardId).request()
 				.post(Entity.entity(ballotBoxConfiguration.toString(), MediaType.APPLICATION_JSON_TYPE));
 	}
 
-	private void uploadResultBallotBoxInformation(boolean uploadResultBBInformation, String ballotBoxId) {
+	private void uploadResultBallotBoxInformation(final boolean uploadResultBBInformation, final String ballotBoxId) {
 		LOGGER.info("Updating the synchronization status of the ballot box");
 		ballotBoxService.updateSynchronizationStatus(ballotBoxId, uploadResultBBInformation);
 		LOGGER.info("The ballot box configuration was uploaded successfully");
@@ -144,14 +144,14 @@ public class BallotBoxInformationUploadService {
 	/**
 	 * Retrieve json files on filesystem to upload
 	 */
-	private JsonObject loadFilesToUpload(String electionEventId, String ballotBoxId, String ballotId) throws IOException {
+	private JsonObject loadFilesToUpload(final String electionEventId, final String ballotBoxId, final String ballotId) throws IOException {
 
-		JsonFactory jsonFactory = new JsonFactory();
-		ObjectMapper jsonMapper = new ObjectMapper(jsonFactory);
+		final JsonFactory jsonFactory = new JsonFactory();
+		final ObjectMapper jsonMapper = new ObjectMapper(jsonFactory);
 
-		Path ballotBoxConfigurationFilesPath = getCommonPathForConfigurationFiles(electionEventId, ballotBoxId, ballotId);
-		JsonNode ballotBoxNode = getBallotBoxSignature(jsonFactory, jsonMapper, ballotBoxConfigurationFilesPath);
-		JsonNode ballotBoxContextDataNode = getBallotBoxContextDataSignature(jsonFactory, jsonMapper, ballotBoxConfigurationFilesPath);
+		final Path ballotBoxConfigurationFilesPath = getCommonPathForConfigurationFiles(electionEventId, ballotBoxId, ballotId);
+		final JsonNode ballotBoxNode = getBallotBoxSignature(jsonFactory, jsonMapper, ballotBoxConfigurationFilesPath);
+		final JsonNode ballotBoxContextDataNode = getBallotBoxContextDataSignature(jsonFactory, jsonMapper, ballotBoxConfigurationFilesPath);
 
 		return (Json.createObjectBuilder().add(CONSTANT_BALLOT_BOX_DATA, ballotBoxNode.toString())
 				.add(CONSTANT_BALLOT_BOX_CONTENT_DATA, ballotBoxContextDataNode.toString())).build();
@@ -175,21 +175,21 @@ public class BallotBoxInformationUploadService {
 				.resolve(Constants.CONFIG_DIR_NAME_BALLOTBOXES).resolve(ballotBoxId);
 	}
 
-	private boolean isBallotBoxEmpty(String electionEvent, String ballotBoxId) {
+	private boolean isBallotBoxEmpty(final String electionEvent, final String ballotBoxId) {
 
 		boolean result = Boolean.FALSE;
-		WebTarget target = ClientBuilder.newClient().target(electionInformationBaseURL + ENDPOINT_CHECK_IF_BALLOT_BOXES_EMPTY);
+		final WebTarget target = ClientBuilder.newClient().target(electionInformationBaseURL + ENDPOINT_CHECK_IF_BALLOT_BOXES_EMPTY);
 
-		Response response = target.resolveTemplate(TENANT_ID_PARAM, tenantId).resolveTemplate(ELECTION_EVENT_ID_PARAM, electionEvent)
+		final Response response = target.resolveTemplate(TENANT_ID_PARAM, tenantId).resolveTemplate(ELECTION_EVENT_ID_PARAM, electionEvent)
 				.resolveTemplate(BALLOT_BOX_ID_PARAM, ballotBoxId).request(MediaType.APPLICATION_JSON).get();
 
 		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 		if (response.getStatus() == Response.Status.OK.getStatusCode()) {
-			String json = response.readEntity(String.class);
+			final String json = response.readEntity(String.class);
 			ValidationResult validationResult = new ValidationResult();
 			try {
 				validationResult = objectMapper.readValue(json, ValidationResult.class);
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Error checking if a ballot box is empty", e);
 			}
 			result = validationResult.isResult();

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication;
 
@@ -29,7 +29,7 @@ class SingleSecretStrategyTest {
 	@Test
 	void generateNotNull() {
 
-		AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
+		final AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
 		assertNotNull(authenticationKey);
 
 	}
@@ -37,9 +37,9 @@ class SingleSecretStrategyTest {
 	@Test
 	void generatesRandomString() {
 		for (int i = 0; i < 1000; i++) {
-			AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
-			String authKeyValue = authenticationKey.getValue();
-			boolean added = randomStrings.add(authKeyValue);
+			final AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
+			final String authKeyValue = authenticationKey.getValue();
+			final boolean added = randomStrings.add(authKeyValue);
 			// make sure each time is a different string
 			assertTrue(added);
 		}
@@ -48,24 +48,24 @@ class SingleSecretStrategyTest {
 	@Test
 	void havePresentSecret() {
 
-		AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
-		Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
+		final AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
+		final Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
 		assertTrue(optionalSecrets.isPresent());
 	}
 
 	@Test
 	void haveSingleSecret() {
 
-		AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
-		Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
-		List<String> secrets = optionalSecrets.get();
+		final AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
+		final Optional<List<String>> optionalSecrets = authenticationKey.getSecrets();
+		final List<String> secrets = optionalSecrets.get();
 		assertEquals(1, secrets.size());
 	}
 
 	@Test
 	void generatesRandomStringWithCorrectSize() {
-		AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
-		String authKeyValue = authenticationKey.getValue();
+		final AuthenticationKey authenticationKey = singleSecretStrategy.generateAuthKey(ignored);
+		final String authKeyValue = authenticationKey.getValue();
 		assertEquals(Constants.SVK_LENGTH, authKeyValue.length());
 
 	}

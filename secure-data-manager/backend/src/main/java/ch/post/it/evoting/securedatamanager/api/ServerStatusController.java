@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -41,8 +41,8 @@ public class ServerStatusController {
 	@ResponseStatus(value = HttpStatus.OK)
 	@ApiOperation(value = "Health Check Service", response = String.class, notes = "Service to validate application is up & running.")
 	public String getStatus() {
-		String status = manager.isActive() ? OPEN_STATUS : CLOSED_STATUS;
-		JsonObjectBuilder builder = Json.createObjectBuilder();
+		final String status = manager.isActive() ? OPEN_STATUS : CLOSED_STATUS;
+		final JsonObjectBuilder builder = Json.createObjectBuilder();
 		builder.add(JsonConstants.STATUS, status);
 		return builder.build().toString();
 	}
@@ -55,7 +55,7 @@ public class ServerStatusController {
 	@ApiOperation(value = "Close Database", response = String.class, notes = "Service to close the database.")
 	public String closeDatabase() {
 		manager.shutdown();
-		JsonObjectBuilder builder = Json.createObjectBuilder();
+		final JsonObjectBuilder builder = Json.createObjectBuilder();
 		builder.add(JsonConstants.STATUS, CLOSED_STATUS);
 
 		return builder.build().toString();

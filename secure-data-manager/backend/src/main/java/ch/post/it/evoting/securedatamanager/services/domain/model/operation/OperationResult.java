@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.operation;
 
@@ -13,7 +13,7 @@ public class OperationResult {
 		return error;
 	}
 
-	public void setError(int errorCode) {
+	public void setError(final int errorCode) {
 		this.error = errorCode;
 	}
 
@@ -21,7 +21,7 @@ public class OperationResult {
 		return message;
 	}
 
-	public void setMessage(String message) {
+	public void setMessage(final String message) {
 		this.message = message;
 	}
 
@@ -29,7 +29,7 @@ public class OperationResult {
 		return exception;
 	}
 
-	public void setException(String exceptionName) {
+	public void setException(final String exceptionName) {
 		this.exception = exceptionName;
 	}
 

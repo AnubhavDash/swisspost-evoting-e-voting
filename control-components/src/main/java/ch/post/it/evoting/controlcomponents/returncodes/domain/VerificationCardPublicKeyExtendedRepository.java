@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
@@ -56,7 +56,7 @@ public class VerificationCardPublicKeyExtendedRepository {
 		final byte[] verificationCardPublicKeyBytes;
 		try {
 			verificationCardPublicKeyBytes = objectMapper.writeValueAsString(verificationCardPublicKey).getBytes(StandardCharsets.UTF_8);
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new VerificationCardPublicKeyRepositoryException(
 					String.format("An error occurred while saving the provided verification card public key entry with verification card id %s.",
 							verificationCardId), e);
@@ -86,7 +86,7 @@ public class VerificationCardPublicKeyExtendedRepository {
 		try {
 			verificationCardPublicKey = getObjectReaderWithGroup(electionEventId, verificationCardSetId)
 					.readValue(elGamalMultiRecipientPublicKeyByteArray, ElGamalMultiRecipientPublicKey.class);
-		} catch (KeyManagementException | IOException e) {
+		} catch (final KeyManagementException | IOException e) {
 			throw new VerificationCardPublicKeyExtendedRepositoryException(
 					String.format("An error occurred while retrieving the verification card public key extended entry for verification card id %s.",
 							verificationCardId), e);

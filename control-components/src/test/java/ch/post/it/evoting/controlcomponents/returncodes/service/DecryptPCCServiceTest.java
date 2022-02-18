@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.service;
 
@@ -148,7 +148,7 @@ class DecryptPCCServiceTest extends TestGroupSetup {
 				final GroupVector<GqElement, GqGroup> exponentiatedGammaElements,
 				final GroupVector<GroupVector<GqElement, GqGroup>, GqGroup> otherExponentiatedGammaElements,
 				final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> otherExponentiationProofs,
-				GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> otherChoiceReturnCodesEncryptionKeys,
+				final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> otherChoiceReturnCodesEncryptionKeys,
 				final ElGamalMultiRecipientCiphertext encryptedVote, final ElGamalMultiRecipientCiphertext exponentiatedEncryptedVote,
 				final ElGamalMultiRecipientCiphertext encryptedPartialChoiceReturnCodes) {
 
@@ -197,7 +197,8 @@ class DecryptPCCServiceTest extends TestGroupSetup {
 					.addEncryptedPartialChoiceReturnCodes(encryptedPartialChoiceReturnCodes);
 
 			IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, decryptPCCInputBuilder::build);
-			assertEquals("The exponentiated gamma elements, the other CCR's exponentiated gamma elements and the other CCR's exponentiation proofs must have the same size",
+			assertEquals(
+					"The exponentiated gamma elements, the other CCR's exponentiated gamma elements and the other CCR's exponentiation proofs must have the same size",
 					Throwables.getRootCause(exception).getMessage());
 
 			final GroupVector<GqElement, GqGroup> tooLongExponentiatedGammaElements = gqGroupGenerator.genRandomGqElementVector(PHI + 1);
@@ -213,7 +214,8 @@ class DecryptPCCServiceTest extends TestGroupSetup {
 					.addEncryptedPartialChoiceReturnCodes(encryptedPartialChoiceReturnCodes);
 
 			exception = assertThrows(IllegalArgumentException.class, decryptPCCInputBuilder::build);
-			assertEquals("The exponentiated gamma elements, the other CCR's exponentiated gamma elements and the other CCR's exponentiation proofs must have the same size",
+			assertEquals(
+					"The exponentiated gamma elements, the other CCR's exponentiated gamma elements and the other CCR's exponentiation proofs must have the same size",
 					Throwables.getRootCause(exception).getMessage());
 		}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
@@ -51,7 +51,7 @@ public class BallotBoxHolderInitializer {
 	public void init(final BallotBoxParametersHolder holder, final File configurationInputFile)
 			throws IOException, GeneralSecurityException, GeneralCryptoLibException, CMSException {
 
-		try (InputStream is = Files.newInputStream(configurationInputFile.toPath())) {
+		try (final InputStream is = Files.newInputStream(configurationInputFile.toPath())) {
 			final ConfigurationInput configurationInput = getConfigurationInput(is);
 			initFromConfigurationInput(holder, configurationInput);
 		}

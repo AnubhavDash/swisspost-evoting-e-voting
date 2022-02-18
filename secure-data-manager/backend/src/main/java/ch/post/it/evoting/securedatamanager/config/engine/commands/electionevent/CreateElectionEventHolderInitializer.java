@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent;
 
@@ -22,7 +22,7 @@ public class CreateElectionEventHolderInitializer {
 
 	public void init(final CreateElectionEventParametersHolder holder, final InputStream configurationInputStream) throws IOException {
 
-		ConfigurationInput configurationInput = configurationInputReader.fromStreamToJava(configurationInputStream);
+		final ConfigurationInput configurationInput = configurationInputReader.fromStreamToJava(configurationInputStream);
 		holder.setConfigurationInput(configurationInput);
 	}
 }

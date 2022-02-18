@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -49,7 +49,7 @@ abstract class VotingCardSetServiceTestBase {
 		}
 	}
 
-	protected String getBallotBoxWithStatus(Status status) {
+	protected String getBallotBoxWithStatus(final Status status) {
 		return "{ \"id\": \"" + BALLOT_BOX_ID
 				+ "\", \"defaultTitle\": \"Ballot Box Title\", \"defaultDescription\": \"Ballot Box Description\", \"alias\": \"Ballot Box Alias\", "
 				+ "\"dateFrom\": \"12/12/2012\", \"dateTo\": \"14/12/2012\"," + "\"electionEvent\": { \"id\": \"314bd34dcf6e4de4b771a92fa3849d3d\"},"

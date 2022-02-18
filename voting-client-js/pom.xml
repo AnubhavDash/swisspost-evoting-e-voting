@@ -30,7 +30,6 @@
 		<dependency>
 			<groupId>ch.post.it.evoting.cryptoprimitives.ts</groupId>
 			<artifactId>crypto-primitives-ts</artifactId>
-			<version>0.0.1.1-SNAPSHOT</version>
 			<type>zip</type>
 		</dependency>
 	</dependencies>

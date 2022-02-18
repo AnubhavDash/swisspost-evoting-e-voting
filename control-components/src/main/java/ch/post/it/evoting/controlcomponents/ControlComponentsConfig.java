@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents;
 
@@ -85,7 +85,7 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	public SecureLogAppender secureLogAppender(KeysManager manager) {
+	public SecureLogAppender secureLogAppender(final KeysManager manager) {
 		final SecureLogAppender secureLogAppender = SecureLogAppender.getAppender();
 		secureLogAppender.setKeysManager(manager);
 		return secureLogAppender;
@@ -112,7 +112,7 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	public PayloadSigner payloadSigner(AsymmetricServiceAPI asymmetricService) {
+	public PayloadSigner payloadSigner(final AsymmetricServiceAPI asymmetricService) {
 		return new CryptolibPayloadSigner(asymmetricService);
 	}
 
@@ -122,7 +122,7 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	public PayloadVerifier payloadVerifier(AsymmetricServiceAPI asymmetricService, PayloadSigningCertificateValidator certificateChainValidator) {
+	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService, final PayloadSigningCertificateValidator certificateChainValidator) {
 		return new CryptolibPayloadVerifier(asymmetricService, certificateChainValidator);
 	}
 
@@ -137,12 +137,12 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	DefaultLockRepository defaultLockRepository(DataSource datasource) {
+	DefaultLockRepository defaultLockRepository(final DataSource datasource) {
 		return new DefaultLockRepository(datasource);
 	}
 
 	@Bean
-	LockRegistry jdbcLockRegistry(LockRepository lockRepository) {
+	LockRegistry jdbcLockRegistry(final LockRepository lockRepository) {
 		return new JdbcLockRegistry(lockRepository);
 	}
 

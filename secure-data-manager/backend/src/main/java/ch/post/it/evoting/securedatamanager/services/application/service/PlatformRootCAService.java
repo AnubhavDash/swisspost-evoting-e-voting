@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -10,7 +10,7 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 
 @Service
 public class PlatformRootCAService extends FileRootCAService {
-	public PlatformRootCAService(PathResolver pathResolver) {
+	public PlatformRootCAService(final PathResolver pathResolver) {
 		super(pathResolver, Constants.CONFIG_FILE_NAME_PLATFORM_ROOT_CA);
 	}
 }

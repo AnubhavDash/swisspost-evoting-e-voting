@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -21,9 +21,9 @@ public class ComputedValuesOutputWriter implements ItemWriter<List<VcIdCombinedR
 	}
 
 	@Override
-	public void write(List<? extends List<VcIdCombinedReturnCodesGenerationValues>> itemsList) throws Exception {
-		for (List<VcIdCombinedReturnCodesGenerationValues> items : itemsList) {
-			for (VcIdCombinedReturnCodesGenerationValues item : items) {
+	public void write(final List<? extends List<VcIdCombinedReturnCodesGenerationValues>> itemsList) throws Exception {
+		for (final List<VcIdCombinedReturnCodesGenerationValues> items : itemsList) {
+			for (final VcIdCombinedReturnCodesGenerationValues item : items) {
 				queue.put(item);
 			}
 		}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -79,18 +79,18 @@ class VotingCardSetControllerTest {
 
 	@Test
 	void testGenerate() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
-		DataGeneratorResponse dataGeneratorResponse = mock(DataGeneratorResponse.class);
+		final DataGeneratorResponse dataGeneratorResponse = mock(DataGeneratorResponse.class);
 		when(dataGeneratorResponse.isSuccessful()).thenReturn(true);
 		when(votingCardSetService.generate(any(), any())).thenReturn(dataGeneratorResponse);
 
-		UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromUriString("");
+		final UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromUriString("");
 
-		ResponseEntity<?> response = sut.createVotingCardSet(VALID_ELECTION_EVENT_ID, VALID_VOTING_CARD_SET_ID, uriBuilder);
+		final ResponseEntity<?> response = sut.createVotingCardSet(VALID_ELECTION_EVENT_ID, VALID_VOTING_CARD_SET_ID, uriBuilder);
 
 		assertEquals(HttpStatus.CREATED, response.getStatusCode());
 	}
 
-	private HttpStatus getResultingStatusCode(Status status)
+	private HttpStatus getResultingStatusCode(final Status status)
 			throws ResourceNotFoundException, IOException, GeneralCryptoLibException, PayloadStorageException, PayloadSignatureException,
 			PayloadVerificationException {
 

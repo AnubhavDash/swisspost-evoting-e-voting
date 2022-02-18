@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.domain;
 
@@ -11,7 +11,7 @@ public class ControlComponentContext {
 	private final String verificationCardSetId;
 	private final String controlComponentId;
 
-	public ControlComponentContext(String electionEventId, String verificationCardSetId, String controlComponentId) {
+	public ControlComponentContext(final String electionEventId, final String verificationCardSetId, final String controlComponentId) {
 		validateUUID(electionEventId);
 		validateUUID(verificationCardSetId);
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.preconfiguration;
 
@@ -57,9 +57,9 @@ class PreconfigurationRepositoryTest {
 
 	@AfterEach
 	void tearDown() throws IOException {
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			OSchema schema = database.getMetadata().getSchema();
-			for (OClass oClass : schema.getClasses()) {
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final OSchema schema = database.getMetadata().getSchema();
+			for (final OClass oClass : schema.getClasses()) {
 				if (!SYSTEM_CLASSES.contains(oClass.getName())) {
 					oClass.truncate();
 				}
@@ -69,11 +69,11 @@ class PreconfigurationRepositoryTest {
 
 	@Test
 	void readFromFileAndSave() throws IOException, URISyntaxException {
-		Path path = Paths.get(getClass().getClassLoader().getResource(filename).toURI());
-		String result = repository.readFromFileAndSave(path.toAbsolutePath().toString());
+		final Path path = Paths.get(getClass().getClassLoader().getResource(filename).toURI());
+		final String result = repository.readFromFileAndSave(path.toAbsolutePath().toString());
 
 		assertNotNull(result);
-		JsonObject jsonObject = JsonUtils.getJsonObject(result);
+		final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 		assertNotNull(jsonObject);
 		assertFalse(jsonObject.isEmpty());
 		assertFalse(jsonObject.getJsonArray(JsonConstants.ADMINISTRATION_AUTHORITIES).isEmpty());
@@ -84,12 +84,12 @@ class PreconfigurationRepositoryTest {
 
 	@Test
 	void readFromFileAndSaveExceptionDuplicated() throws IOException, URISyntaxException {
-		Path path = Paths.get(getClass().getClassLoader().getResource(filename).toURI());
+		final Path path = Paths.get(getClass().getClassLoader().getResource(filename).toURI());
 		repository.readFromFileAndSave(path.toAbsolutePath().toString());
-		String result = repository.readFromFileAndSave(path.toAbsolutePath().toString());
+		final String result = repository.readFromFileAndSave(path.toAbsolutePath().toString());
 
 		assertNotNull(result);
-		JsonObject jsonObject = JsonUtils.getJsonObject(result);
+		final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 		assertNotNull(jsonObject);
 		assertFalse(jsonObject.isEmpty());
 		assertTrue(jsonObject.getJsonArray(JsonConstants.ADMINISTRATION_AUTHORITIES).isEmpty());

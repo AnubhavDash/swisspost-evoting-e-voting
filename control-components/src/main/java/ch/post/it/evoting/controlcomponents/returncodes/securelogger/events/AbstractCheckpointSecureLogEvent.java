@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.returncodes.securelogger.events;
 
@@ -11,7 +11,7 @@ import org.apache.logging.log4j.core.LogEvent;
 public class AbstractCheckpointSecureLogEvent extends AbstractSecureLogEvent {
 	protected static final Base64.Encoder ENCODER = Base64.getEncoder();
 
-	protected AbstractCheckpointSecureLogEvent(LogEvent delegate, SortedMap<SecureLogProperty, String> properties) {
+	protected AbstractCheckpointSecureLogEvent(final LogEvent delegate, final SortedMap<SecureLogProperty, String> properties) {
 		super(delegate, properties);
 	}
 
@@ -22,27 +22,27 @@ public class AbstractCheckpointSecureLogEvent extends AbstractSecureLogEvent {
 		protected String hmac;
 		protected String signature;
 
-		B withDelegate(LogEvent delegate) {
+		B withDelegate(final LogEvent delegate) {
 			this.delegate = delegate;
 			return asBuilder();
 		}
 
-		B withEncryptedHmacKey(byte[] encryptedHmacKey) {
+		B withEncryptedHmacKey(final byte[] encryptedHmacKey) {
 			this.encryptedHmacKey = ENCODER.encodeToString(encryptedHmacKey);
 			return asBuilder();
 		}
 
-		B withLines(int lines) {
+		B withLines(final int lines) {
 			this.lines = Integer.toString(lines);
 			return asBuilder();
 		}
 
-		B withHmac(byte[] hmac) {
+		B withHmac(final byte[] hmac) {
 			this.hmac = ENCODER.encodeToString(hmac);
 			return asBuilder();
 		}
 
-		B withSignature(byte[] signature) {
+		B withSignature(final byte[] signature) {
 			this.signature = ENCODER.encodeToString(signature);
 			return asBuilder();
 		}

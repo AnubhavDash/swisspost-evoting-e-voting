@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -215,7 +215,7 @@ class BallotBoxServiceTest {
 
 	static class MyHttpHandler implements HttpHandler {
 		@Override
-		public void handle(HttpExchange httpExchange) throws IOException {
+		public void handle(final HttpExchange httpExchange) throws IOException {
 			final String response = "{\"status\":\"MIXED\"}";
 			httpExchange.getResponseHeaders().add("Content-Type", "application/json");
 			httpExchange.sendResponseHeaders(200, response.length());

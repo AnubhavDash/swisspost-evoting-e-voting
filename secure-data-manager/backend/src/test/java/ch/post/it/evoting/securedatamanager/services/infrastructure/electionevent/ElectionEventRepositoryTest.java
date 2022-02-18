@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent;
 
@@ -32,7 +32,7 @@ class ElectionEventRepositoryTest {
 		fixture.setUp();
 		repository = new ElectionEventRepository(fixture.databaseManager());
 		repository.initialize();
-		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
+		final URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(repository.entityName(), resource);
 	}
 
@@ -53,7 +53,7 @@ class ElectionEventRepositoryTest {
 
 	@Test
 	void testListIds() {
-		List<String> ids = repository.listIds();
+		final List<String> ids = repository.listIds();
 		assertEquals(2, ids.size());
 		assertTrue(ids.contains("101549c5a4a04c7b88a0cb9be8ab3df6"));
 		assertTrue(ids.contains("101549c5a4a04c7b88a0cb9be8ab3df7"));

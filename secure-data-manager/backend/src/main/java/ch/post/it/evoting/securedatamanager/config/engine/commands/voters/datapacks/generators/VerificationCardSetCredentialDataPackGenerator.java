@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
@@ -49,7 +49,7 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 
 		final VerificationCardSetCredentialDataPack dataPack = new VerificationCardSetCredentialDataPack();
 
-		KeyPair verificationCardSetIssuerKeyPair;
+		final KeyPair verificationCardSetIssuerKeyPair;
 		try {
 
 			verificationCardSetIssuerKeyPair = asymmetricService.getKeyPairForSigning();
@@ -59,7 +59,7 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 
 			dataPack.setVerificationCardSetIssuerKeyPair(verificationCardSetIssuerKeyPair);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			LOGGER.error(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_CARD_SET_ISSUER_KEYPAIR.getInfo(), inputDataPack.getEeid(),
 					Constants.ADMIN_ID, Constants.VERIFCS_ID, verificationCardSetID, Constants.ERR_DESC, e.getMessage());
@@ -71,7 +71,7 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 				inputDataPack.getVerificationCardSetProperties(), inputDataPack.getStartDate(), inputDataPack.getEndDate(),
 				inputDataPack.getReplacementsHolder(), verificationCardSetCerificateProperties);
 
-		CryptoAPIX509Certificate verificationCardSetIssuerCert;
+		final CryptoAPIX509Certificate verificationCardSetIssuerCert;
 		try {
 			verificationCardSetIssuerCert = createX509Certificate(inputDataPack, verificationCardIssuerCertificateParameters,
 					verificationCardSetIssuerKeyPair);
@@ -80,7 +80,7 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 					Constants.ADMIN_ID, "cert_cn", verificationCardSetIssuerCert.getSubjectDn().getCommonName(), "cert_sn",
 					verificationCardSetIssuerCert.getSerialNumber());
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			LOGGER.error(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_CARD_SET_ISSUER_CERIFICATE.getInfo(), inputDataPack.getEeid(),
 					Constants.ADMIN_ID, "cert_cn", verificationCardIssuerCertificateParameters.getUserSubjectDn().getCommonName(), Constants.ERR_DESC,
@@ -91,9 +91,9 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 
 		dataPack.setVerificationCardSetIssuerCert(verificationCardSetIssuerCert);
 
-		String[] choiceCodesEncryptionKeys = choiceCodesEncryptionKeyAsConcatenatedString.split(SEMICOLON);
+		final String[] choiceCodesEncryptionKeys = choiceCodesEncryptionKeyAsConcatenatedString.split(SEMICOLON);
 		ElGamalPublicKey combinedChoiceCodesEncryptionPublicKey;
-		ElGamalPublicKey[] nonCombinedChoiceCodesEncryptionPublicKeys = new ElGamalPublicKey[choiceCodesEncryptionKeys.length];
+		final ElGamalPublicKey[] nonCombinedChoiceCodesEncryptionPublicKeys = new ElGamalPublicKey[choiceCodesEncryptionKeys.length];
 
 		try {
 
@@ -116,7 +116,7 @@ public class VerificationCardSetCredentialDataPackGenerator extends ElGamalCrede
 			LOGGER.info(ConfigGeneratorLogEvents.GENVCD_SUCCESS_GENERATING_CHOICES_CODES_KEYPAIR.getInfo(), inputDataPack.getEeid(),
 					Constants.ADMIN_ID, Constants.VERIFCS_ID, verificationCardSetID);
 
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			LOGGER.error(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_CHOICES_CODES_KEYPAIR.getInfo(), inputDataPack.getEeid(),
 					Constants.ADMIN_ID, Constants.VERIFCS_ID, verificationCardSetID, Constants.ERR_DESC, e.getMessage());

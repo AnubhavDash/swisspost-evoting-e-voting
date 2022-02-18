@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain;
 
@@ -36,7 +36,7 @@ public class CreateElectionEventCertificatePropertiesContainer {
 		return this.nameToCertificateProperties;
 	}
 
-	public void setNameToCertificateProperties(Map<String, Properties> mapNameToCertificateParameters) {
+	public void setNameToCertificateProperties(final Map<String, Properties> mapNameToCertificateParameters) {
 		this.nameToCertificateProperties = mapNameToCertificateParameters;
 	}
 
@@ -44,7 +44,7 @@ public class CreateElectionEventCertificatePropertiesContainer {
 		return authTokenSignerCertificateProperties;
 	}
 
-	public void setAuthTokenSignerCertificateProperties(Properties authTokenSignerX509CertificateProperties) {
+	public void setAuthTokenSignerCertificateProperties(final Properties authTokenSignerX509CertificateProperties) {
 		this.authTokenSignerCertificateProperties = authTokenSignerX509CertificateProperties;
 	}
 }

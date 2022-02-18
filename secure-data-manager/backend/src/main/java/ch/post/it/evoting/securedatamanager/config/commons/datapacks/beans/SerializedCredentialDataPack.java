@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.datapacks.beans;
 
@@ -43,7 +43,7 @@ public class SerializedCredentialDataPack {
 		return serializedKeyStore;
 	}
 
-	public void setKeystoreToBeSerialized(final CryptoAPIExtendedKeyStore keyStore, char[] password) {
+	public void setKeystoreToBeSerialized(final CryptoAPIExtendedKeyStore keyStore, final char[] password) {
 		this.serializedKeyStore = KeyStoreReader.toString(keyStore, password);
 		setPassword(password);
 	}

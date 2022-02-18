@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -10,7 +10,7 @@ public class CertificateManagementException extends Exception {
 
 	private static final long serialVersionUID = 1588022932761467427L;
 
-	public CertificateManagementException(Throwable cause) {
+	public CertificateManagementException(final Throwable cause) {
 		super(cause);
 	}
 }

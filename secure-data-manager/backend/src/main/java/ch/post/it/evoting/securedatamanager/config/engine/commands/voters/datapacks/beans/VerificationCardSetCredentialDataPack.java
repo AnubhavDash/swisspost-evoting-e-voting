@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans;
 
@@ -23,7 +23,7 @@ public class VerificationCardSetCredentialDataPack extends SerializedCredentialD
 		return nonCombinedChoiceCodesEncryptionPublicKeys;
 	}
 
-	public void setNonCombinedChoiceCodesEncryptionPublicKeys(ElGamalPublicKey[] nonCombinedChoiceCodesEncryptionPublicKeys) {
+	public void setNonCombinedChoiceCodesEncryptionPublicKeys(final ElGamalPublicKey[] nonCombinedChoiceCodesEncryptionPublicKeys) {
 		this.nonCombinedChoiceCodesEncryptionPublicKeys = nonCombinedChoiceCodesEncryptionPublicKeys;
 	}
 

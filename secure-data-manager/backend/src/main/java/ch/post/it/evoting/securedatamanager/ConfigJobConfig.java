@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager;
 
@@ -213,7 +213,7 @@ public class ConfigJobConfig {
 
 	@Bean
 	@JobScope
-	VotingCardGeneratedOutputWriterListener votingCardGeneratedOutputWriterListener(ProgressManager progressManager,
+	VotingCardGeneratedOutputWriterListener votingCardGeneratedOutputWriterListener(final ProgressManager progressManager,
 			@Value("#{jobExecutionContext['" + Constants.JOB_INSTANCE_ID + "']}")
 			final String jobInstanceId,
 			@Value("#{jobExecution}")

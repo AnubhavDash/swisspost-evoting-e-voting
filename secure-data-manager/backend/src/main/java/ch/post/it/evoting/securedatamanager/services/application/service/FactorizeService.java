@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -17,10 +17,10 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.cryptolib.mathematical.MathematicalUtils;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupElement;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.PrimeFactors;
 
 @Service
@@ -42,8 +42,8 @@ public class FactorizeService {
 	}
 
 	/**
-	 * Factorizes a group element {@code x} into its prime factors. Factorizing the element is efficient since the primes are small and the set of primes is
-	 * known (as {@code encodingPrimes}).
+	 * Factorizes a group element {@code x} into its prime factors. Factorizing the element is efficient since the primes are small and the set of
+	 * primes is known (as {@code encodingPrimes}).
 	 * <p>
 	 * The element and encoding primes must be part of the same group.
 	 *

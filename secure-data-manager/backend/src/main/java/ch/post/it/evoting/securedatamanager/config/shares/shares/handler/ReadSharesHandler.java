@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.handler;
 
@@ -35,8 +35,8 @@ public final class ReadSharesHandler {
 	private final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI;
 
 	public ReadSharesHandler(final ReadSharesOperationContext context, final PrivateKeySerializer privateKeySerializer,
-			final SmartCardService smartcardService, AsymmetricServiceAPI asymmetricServiceAPI,
-			ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI) {
+			final SmartCardService smartcardService, final AsymmetricServiceAPI asymmetricServiceAPI,
+			final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI) {
 		this.context = context;
 		this.privateKeySerializer = privateKeySerializer;
 		this.shares = new HashSet<>();
@@ -47,11 +47,11 @@ public final class ReadSharesHandler {
 
 	public void readShare(final String pin) throws SharesException {
 
-		Share share;
+		final Share share;
 		try {
 			share = smartcardService.read(pin, context.getAuthoritiesPublicKey());
 			shares.add(share);
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("An error occurred while reading the smartcard", e);
 		}
 	}
@@ -59,18 +59,18 @@ public final class ReadSharesHandler {
 	public PrivateKey getPrivateKey() throws SharesException {
 		try {
 
-			byte[] recovered = thresholdSecretSharingServiceAPI.recover(shares);
+			final byte[] recovered = thresholdSecretSharingServiceAPI.recover(shares);
 
-			PublicKey boardPublicKey = context.getBoardPublicKey();
-			PrivateKey privateKey = privateKeySerializer.reconstruct(recovered, boardPublicKey);
+			final PublicKey boardPublicKey = context.getBoardPublicKey();
+			final PrivateKey privateKey = privateKeySerializer.reconstruct(recovered, boardPublicKey);
 
 			validateKeyPair(boardPublicKey, privateKey);
 
 			return privateKey;
 
-		} catch (KeyException e) {
+		} catch (final KeyException e) {
 			throw new SharesException("There was an error reconstructing the private key from the shares", e);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new SharesException("There was an error reconstructing the secret from the shares", e);
 		}
 	}
@@ -79,7 +79,7 @@ public final class ReadSharesHandler {
 
 		try {
 			return smartcardService.readSmartcardLabel();
-		} catch (SmartcardException e) {
+		} catch (final SmartcardException e) {
 			throw new SharesException("Error while trying to read the smartcard label", e);
 		}
 	}
@@ -109,13 +109,13 @@ public final class ReadSharesHandler {
 	private void validateKeyPair(final PublicKey subjectPublicKey, final PrivateKey privateKey) throws SharesException {
 
 		final String testString = "foobar";
-		byte[] encryptedTestString;
-		byte[] decryptedTestString;
+		final byte[] encryptedTestString;
+		final byte[] decryptedTestString;
 
 		try {
 			encryptedTestString = asymmetricServiceAPI.encrypt(subjectPublicKey, testString.getBytes(StandardCharsets.UTF_8));
 			decryptedTestString = asymmetricServiceAPI.decrypt(privateKey, encryptedTestString);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new SharesException("There was an error while validating the reconstructed private key with the given public key", e);
 		}
 		final String decrypted = new String(decryptedTestString, StandardCharsets.UTF_8);

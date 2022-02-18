@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.spring.batch;
 
@@ -24,7 +24,7 @@ public class StepTaskDecorator implements TaskDecorator {
 
 	@Override
 	public Runnable decorate(final Runnable task) {
-		JobContext context = JobSynchronizationManager.getContext();
+		final JobContext context = JobSynchronizationManager.getContext();
 		return () -> runTask(task, context);
 	}
 

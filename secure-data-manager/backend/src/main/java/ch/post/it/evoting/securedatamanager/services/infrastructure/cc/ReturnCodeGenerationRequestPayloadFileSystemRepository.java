@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.cc;
 
@@ -30,8 +30,8 @@ import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 
 /**
- * Manages the storage and retrieval of return code generation (for both choice return codes and vote cast return codes) request payloads
- * stored on the file system.
+ * Manages the storage and retrieval of return code generation (for both choice return codes and vote cast return codes) request payloads stored on
+ * the file system.
  */
 @Repository
 public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
@@ -55,19 +55,19 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 	 * @param verificationCardSetId the verification card set the payload was generated for
 	 * @param chunkId               the chunk identifier
 	 */
-	public static Path getStoragePath(PathResolver pathResolver, String electionEventId, String verificationCardSetId, int chunkId) {
-		String fileName = Constants.CONFIG_FILE_NAME_PREFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD + chunkId
+	public static Path getStoragePath(final PathResolver pathResolver, final String electionEventId, final String verificationCardSetId, final int chunkId) {
+		final String fileName = Constants.CONFIG_FILE_NAME_PREFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD + chunkId
 				+ Constants.CONFIG_FILE_NAME_SUFFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD;
 		return getVerificationCardSetFolder(pathResolver, electionEventId, verificationCardSetId).resolve(fileName);
 	}
 
-	private static Path getVerificationCardSetFolder(PathResolver pathResolver, String electionEventId, String verificationCardSetId) {
+	private static Path getVerificationCardSetFolder(final PathResolver pathResolver, final String electionEventId, final String verificationCardSetId) {
 		return pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION).resolve(verificationCardSetId);
 	}
 
-	private static boolean isPayloadFile(Path file) {
-		String name = file.getFileName().toString();
+	private static boolean isPayloadFile(final Path file) {
+		final String name = file.getFileName().toString();
 		return name.startsWith(Constants.CONFIG_FILE_NAME_PREFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD) && name
 				.endsWith(Constants.CONFIG_FILE_NAME_SUFFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD);
 	}
@@ -78,22 +78,22 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 	 * @param payload the payload to store.
 	 * @throws PayloadStorageException if the storage did not succeed
 	 */
-	public void store(ReturnCodeGenerationRequestPayload payload) throws PayloadStorageException {
-		String electionEventId = payload.getElectionEventId();
-		String verificationCardSetId = payload.getVerificationCardSetId();
-		int chunkId = payload.getChunkId();
+	public void store(final ReturnCodeGenerationRequestPayload payload) throws PayloadStorageException {
+		final String electionEventId = payload.getElectionEventId();
+		final String verificationCardSetId = payload.getVerificationCardSetId();
+		final int chunkId = payload.getChunkId();
 
 		LOGGER.info("Storing choice code generation request payload {}-{}-{}...", electionEventId, verificationCardSetId, chunkId);
 
-		Path file = getStoragePath(pathResolver, electionEventId, verificationCardSetId, chunkId);
+		final Path file = getStoragePath(pathResolver, electionEventId, verificationCardSetId, chunkId);
 		try {
 			if (!exists(file.getParent())) {
 				createDirectories(file.getParent());
 			}
-			try (OutputStream stream = newOutputStream(file)) {
+			try (final OutputStream stream = newOutputStream(file)) {
 				objectMapper.writeValue(stream, payload);
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new PayloadStorageException(e);
 		}
 
@@ -110,17 +110,17 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 	 * @return the requested return code generation request payload
 	 * @throws PayloadStorageException if retrieving the payload did not succeed
 	 */
-	public ReturnCodeGenerationRequestPayload retrieve(String electionEventId, String verificationCardSetId, int chunkId)
+	public ReturnCodeGenerationRequestPayload retrieve(final String electionEventId, final String verificationCardSetId, final int chunkId)
 			throws PayloadStorageException {
-		Path file = getStoragePath(pathResolver, electionEventId, verificationCardSetId, chunkId);
+		final Path file = getStoragePath(pathResolver, electionEventId, verificationCardSetId, chunkId);
 
 		LOGGER.info("Retrieving choice code generation request payload {}-{}-{} from {}...", electionEventId, verificationCardSetId, chunkId,
 				file.toAbsolutePath());
 
-		ReturnCodeGenerationRequestPayload payload;
-		try (InputStream stream = newInputStream(file)) {
+		final ReturnCodeGenerationRequestPayload payload;
+		try (final InputStream stream = newInputStream(file)) {
 			payload = objectMapper.readValue(stream, ReturnCodeGenerationRequestPayload.class);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new PayloadStorageException(e);
 		}
 
@@ -136,15 +136,15 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 	 * @param verificationCardSetId the verification card set identifier
 	 * @throws PayloadStorageException failed to remove payloads
 	 */
-	public void remove(String electionEventId, String verificationCardSetId) throws PayloadStorageException {
-		try (DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {
-			for (Path file : files) {
+	public void remove(final String electionEventId, final String verificationCardSetId) throws PayloadStorageException {
+		try (final DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {
+			for (final Path file : files) {
 				deleteIfExists(file);
 			}
-		} catch (NoSuchFileException e) {
+		} catch (final NoSuchFileException e) {
 			LOGGER.debug("The verification card set folder does not exist.", e);
 			// nothing to do, the verification card set folder does not exist.
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new PayloadStorageException(e);
 		}
 	}
@@ -157,23 +157,24 @@ public class ReturnCodeGenerationRequestPayloadFileSystemRepository {
 	 * @return the number of payloads
 	 * @throws PayloadStorageException failed to get the number of payloads
 	 */
-	public int getCount(String electionEventId, String verificationCardSetId) throws PayloadStorageException {
+	public int getCount(final String electionEventId, final String verificationCardSetId) throws PayloadStorageException {
 		int count = 0;
-		try (DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {
+		try (final DirectoryStream<Path> files = getPayloadFiles(electionEventId, verificationCardSetId)) {
 			for (
 					@SuppressWarnings("unused")
-							Path file : files) {
+					final
+					Path file : files) {
 				count++;
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new PayloadStorageException(e);
 		}
 		return count;
 	}
 
-	private DirectoryStream<Path> getPayloadFiles(String electionEventId, String verificationCardSetId) throws IOException {
-		Path folder = getVerificationCardSetFolder(pathResolver, electionEventId, verificationCardSetId);
-		Filter<? super Path> filter = ReturnCodeGenerationRequestPayloadFileSystemRepository::isPayloadFile;
+	private DirectoryStream<Path> getPayloadFiles(final String electionEventId, final String verificationCardSetId) throws IOException {
+		final Path folder = getVerificationCardSetFolder(pathResolver, electionEventId, verificationCardSetId);
+		final Filter<? super Path> filter = ReturnCodeGenerationRequestPayloadFileSystemRepository::isPayloadFile;
 		return newDirectoryStream(folder, filter);
 	}
 }

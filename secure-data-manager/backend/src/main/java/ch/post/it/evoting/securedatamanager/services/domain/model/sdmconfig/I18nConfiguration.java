@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.sdmconfig;
 
@@ -13,7 +13,7 @@ public class I18nConfiguration {
 	private final List<Language> supportedLanguages = new ArrayList<>();
 	private Language defaultLanguage;
 
-	public void addLanguage(final Language language, boolean isDefault) {
+	public void addLanguage(final Language language, final boolean isDefault) {
 		if (!languageExists(language)) {
 			supportedLanguages.add(language);
 		}
@@ -23,7 +23,7 @@ public class I18nConfiguration {
 		}
 	}
 
-	private boolean languageExists(Language language) {
+	private boolean languageExists(final Language language) {
 		return supportedLanguages.stream().anyMatch(l -> l.getCode().equals(language.getCode()));
 	}
 

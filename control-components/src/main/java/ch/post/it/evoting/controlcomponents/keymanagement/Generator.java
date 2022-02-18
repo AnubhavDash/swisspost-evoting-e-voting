@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement;
 
@@ -61,13 +61,13 @@ public class Generator {
 		this.nodeId = nodeId;
 	}
 
-	private static X509DistinguishedName generateSubjectDn(String commonName, X509DistinguishedName issuerDn) throws GeneralCryptoLibException {
+	private static X509DistinguishedName generateSubjectDn(final String commonName, final X509DistinguishedName issuerDn) throws GeneralCryptoLibException {
 		return new X509DistinguishedName.Builder(commonName, issuerDn.getCountry()).addLocality(issuerDn.getLocality())
 				.addOrganization(issuerDn.getOrganization()).addOrganizationalUnit(issuerDn.getOrganizationalUnit()).build();
 	}
 
-	private static X509Certificate[] newCertificateChain(X509Certificate certificate, X509Certificate[] issuerChain) {
-		X509Certificate[] chain = new X509Certificate[issuerChain.length + 1];
+	private static X509Certificate[] newCertificateChain(final X509Certificate certificate, final X509Certificate[] issuerChain) {
+		final X509Certificate[] chain = new X509Certificate[issuerChain.length + 1];
 		chain[0] = certificate;
 		arraycopy(issuerChain, 0, chain, 1, issuerChain.length);
 		return chain;
@@ -97,12 +97,12 @@ public class Generator {
 		return builder.build();
 	}
 
-	public ElectionSigningKeys generateElectionSigningKeys(String electionEventId, Date validFrom, Date validTo, NodeKeys nodeKeys)
+	public ElectionSigningKeys generateElectionSigningKeys(final String electionEventId, final Date validFrom, final Date validTo, final NodeKeys nodeKeys)
 			throws KeyManagementException {
-		KeyPair pair = asymmetricService.getKeyPairForSigning();
-		X509Certificate certificate = generateElectionSigningCertificate(electionEventId, validFrom, validTo, pair.getPublic(),
+		final KeyPair pair = asymmetricService.getKeyPairForSigning();
+		final X509Certificate certificate = generateElectionSigningCertificate(electionEventId, validFrom, validTo, pair.getPublic(),
 				nodeKeys.caPrivateKey(), nodeKeys.caCertificate());
-		X509Certificate[] certificateChain = newCertificateChain(certificate, nodeKeys.caCertificateChain());
+		final X509Certificate[] certificateChain = newCertificateChain(certificate, nodeKeys.caCertificateChain());
 		return new ElectionSigningKeys(pair.getPrivate(), certificateChain);
 	}
 
@@ -117,58 +117,58 @@ public class Generator {
 		return new CcmjElectionKeys(ccmjElectionKeyPair.getPrivateKeys(), ccmjElectionKeyPair.getPublicKeys(), publicKeySignature);
 	}
 
-	public NodeKeys generateNodeKeys(PrivateKey caPrivateKey, X509Certificate[] caCertificateChain) throws KeyManagementException {
-		NodeKeys.Builder builder = new NodeKeys.Builder();
+	public NodeKeys generateNodeKeys(final PrivateKey caPrivateKey, final X509Certificate[] caCertificateChain) throws KeyManagementException {
+		final NodeKeys.Builder builder = new NodeKeys.Builder();
 
 		builder.setCAKeys(caPrivateKey, caCertificateChain);
 
-		KeyPair encryptionPair = asymmetricService.getKeyPairForEncryption();
-		X509Certificate encryptionCertificate = generateNodeEncryptionCertificate(encryptionPair.getPublic(), caPrivateKey, caCertificateChain[0]);
+		final KeyPair encryptionPair = asymmetricService.getKeyPairForEncryption();
+		final X509Certificate encryptionCertificate = generateNodeEncryptionCertificate(encryptionPair.getPublic(), caPrivateKey, caCertificateChain[0]);
 
-		X509Certificate[] encryptionCertificateChain = newCertificateChain(encryptionCertificate, caCertificateChain);
+		final X509Certificate[] encryptionCertificateChain = newCertificateChain(encryptionCertificate, caCertificateChain);
 		builder.setEncryptionKeys(encryptionPair.getPrivate(), encryptionCertificateChain);
 
-		KeyPair logSignPair = asymmetricService.getKeyPairForSigning();
-		X509Certificate logSignCertificate = generateNodeLogSignCertificate(logSignPair.getPublic(), caPrivateKey, caCertificateChain[0]);
-		X509Certificate[] logSignCertificateChain = newCertificateChain(logSignCertificate, caCertificateChain);
+		final KeyPair logSignPair = asymmetricService.getKeyPairForSigning();
+		final X509Certificate logSignCertificate = generateNodeLogSignCertificate(logSignPair.getPublic(), caPrivateKey, caCertificateChain[0]);
+		final X509Certificate[] logSignCertificateChain = newCertificateChain(logSignCertificate, caCertificateChain);
 		builder.setLogSigningKeys(logSignPair.getPrivate(), logSignCertificateChain);
 
-		KeyPair logEncryptionPair = asymmetricService.getKeyPairForEncryption();
-		X509Certificate logEncryptionCertificate = generateNodeLogEncryptionCertificate(logEncryptionPair.getPublic(), caPrivateKey,
+		final KeyPair logEncryptionPair = asymmetricService.getKeyPairForEncryption();
+		final X509Certificate logEncryptionCertificate = generateNodeLogEncryptionCertificate(logEncryptionPair.getPublic(), caPrivateKey,
 				caCertificateChain[0]);
-		X509Certificate[] logEncryptionCertificateChain = newCertificateChain(logEncryptionCertificate, caCertificateChain);
+		final X509Certificate[] logEncryptionCertificateChain = newCertificateChain(logEncryptionCertificate, caCertificateChain);
 		builder.setLogEncryptionKeys(logEncryptionPair.getPrivate(), logEncryptionCertificateChain);
 
 		return builder.build();
 	}
 
 	public PasswordProtection generatePassword() throws KeyManagementException {
-		CryptoAPIRandomString generator = primitivesService.get32CharAlphabetCryptoRandomString();
-		String password;
+		final CryptoAPIRandomString generator = primitivesService.get32CharAlphabetCryptoRandomString();
+		final String password;
 		try {
 			password = generator.nextRandom(PASSWORD_LENGTH);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to generate password.", e);
 		}
 		return new PasswordProtection(password.toCharArray());
 	}
 
-	private X509Certificate generateElectionSigningCertificate(String electionEventId, Date validFrom, Date validTo, PublicKey publicKey,
-			PrivateKey caPrivateKey, X509Certificate caCertificate) throws KeyManagementException {
+	private X509Certificate generateElectionSigningCertificate(final String electionEventId, final Date validFrom, final Date validTo, final PublicKey publicKey,
+			final PrivateKey caPrivateKey, final X509Certificate caCertificate) throws KeyManagementException {
 		try {
-			CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
-			X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
+			final CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
+			final X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
 
-			CertificateData data = new CertificateData();
-			X509DistinguishedName subjectDn = generateSubjectDn(electionEventId, issuerDn);
+			final CertificateData data = new CertificateData();
+			final X509DistinguishedName subjectDn = generateSubjectDn(electionEventId, issuerDn);
 			data.setSubjectDn(subjectDn);
 			data.setSubjectPublicKey(publicKey);
-			ValidityDates dates = new ValidityDates(validFrom, validTo);
+			final ValidityDates dates = new ValidityDates(validFrom, validTo);
 			data.setValidityDates(dates);
 			data.setIssuerDn(issuerDn);
 
 			return certificatesService.createSignX509Certificate(data, caPrivateKey).getCertificate();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to generate election signing certificate.", e);
 		}
 	}
@@ -176,77 +176,77 @@ public class Generator {
 	private ElGamalKeyPair generateElGamalKeyPair(final ElGamalEncryptionParameters parameters, final int length) throws KeyManagementException {
 		try {
 			return elGamalService.generateKeyPair(parameters, length);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to generate ElGamal key pair.", e);
 		}
 	}
 
-	private X509Certificate generateNodeEncryptionCertificate(PublicKey publicKey, PrivateKey caPrivateKey, X509Certificate caCertificate)
+	private X509Certificate generateNodeEncryptionCertificate(final PublicKey publicKey, final PrivateKey caPrivateKey, final X509Certificate caCertificate)
 			throws KeyManagementException {
 		try {
-			CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
-			X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
+			final CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
+			final X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
 
-			CertificateData data = new CertificateData();
-			String commonName = nodeId + " Encryption";
+			final CertificateData data = new CertificateData();
+			final String commonName = nodeId + " Encryption";
 			data.setSubjectDn(generateSubjectDn(commonName, issuerDn));
 			data.setSubjectPublicKey(publicKey);
 			data.setValidityDates(new ValidityDates(issuerCertificate.getNotBefore(), issuerCertificate.getNotAfter()));
 			data.setIssuerDn(issuerDn);
 
 			return certificatesService.createEncryptionX509Certificate(data, caPrivateKey).getCertificate();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException(FAILED_TO_GENERATE_NODE_ENCRYPTION_CERTIFICATE, e);
 		}
 	}
 
-	private X509Certificate generateNodeLogEncryptionCertificate(PublicKey publicKey, PrivateKey caPrivateKey, X509Certificate caCertificate)
+	private X509Certificate generateNodeLogEncryptionCertificate(final PublicKey publicKey, final PrivateKey caPrivateKey, final X509Certificate caCertificate)
 			throws KeyManagementException {
 		try {
-			CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
-			X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
+			final CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
+			final X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
 
-			CertificateData data = new CertificateData();
-			String commonName = nodeId + " Log Encryption";
+			final CertificateData data = new CertificateData();
+			final String commonName = nodeId + " Log Encryption";
 			data.setSubjectDn(generateSubjectDn(commonName, issuerDn));
 			data.setSubjectPublicKey(publicKey);
 			data.setValidityDates(new ValidityDates(issuerCertificate.getNotBefore(), issuerCertificate.getNotAfter()));
 			data.setIssuerDn(issuerDn);
 
 			return certificatesService.createEncryptionX509Certificate(data, caPrivateKey).getCertificate();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException(FAILED_TO_GENERATE_NODE_ENCRYPTION_CERTIFICATE, e);
 		}
 	}
 
-	private X509Certificate generateNodeLogSignCertificate(PublicKey publicKey, PrivateKey caPrivateKey, X509Certificate caCertificate)
+	private X509Certificate generateNodeLogSignCertificate(final PublicKey publicKey, final PrivateKey caPrivateKey, final X509Certificate caCertificate)
 			throws KeyManagementException {
 		try {
-			CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
-			X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
+			final CryptoX509Certificate issuerCertificate = new CryptoX509Certificate(caCertificate);
+			final X509DistinguishedName issuerDn = issuerCertificate.getSubjectDn();
 
-			CertificateData data = new CertificateData();
-			String commonName = nodeId + " Log Sign";
+			final CertificateData data = new CertificateData();
+			final String commonName = nodeId + " Log Sign";
 			data.setSubjectDn(generateSubjectDn(commonName, issuerDn));
 			data.setSubjectPublicKey(publicKey);
 			data.setValidityDates(new ValidityDates(issuerCertificate.getNotBefore(), issuerCertificate.getNotAfter()));
 			data.setIssuerDn(issuerDn);
 
 			return certificatesService.createSignX509Certificate(data, caPrivateKey).getCertificate();
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException(FAILED_TO_GENERATE_NODE_ENCRYPTION_CERTIFICATE, e);
 		}
 	}
 
-	private byte[] signElGamalPublicKey(PrivateKey signingKey, ElGamalPublicKey key, String... attributes) throws KeyManagementException {
-		byte[][] data = new byte[attributes.length + 1][];
+	private byte[] signElGamalPublicKey(final PrivateKey signingKey, final ElGamalPublicKey key, final String... attributes) throws KeyManagementException {
+		final byte[][] data = new byte[attributes.length + 1][];
 		data[0] = codec.encodeElGamalPublicKey(key);
 		for (int i = 0; i < attributes.length; i++) {
 			data[i + 1] = attributes[i].getBytes(StandardCharsets.UTF_8);
 		}
 		try {
 			return asymmetricService.sign(signingKey, data);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyManagementException("Failed to sign ElGamal public key.", e);
 		}
 	}

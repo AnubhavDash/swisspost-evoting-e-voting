@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
@@ -121,7 +121,7 @@ public class BallotBoxGenerator {
 
 		electionInputDataPack.setParentKeyPair(new KeyPair(servicesCACert.getPublicKey(), servicesCAPrivKey));
 
-		String keyForProtectingKeystorePassword = ballotBoxHolder.getKeyForProtectingKeystorePassword();
+		final String keyForProtectingKeystorePassword = ballotBoxHolder.getKeyForProtectingKeystorePassword();
 
 		LOGGER.info("Generating ballot box {}...", ballotBoxID);
 		final Path onlinePath = Paths.get(absoluteOnlinePath.toString(), ballotBoxID);
@@ -158,7 +158,7 @@ public class BallotBoxGenerator {
 		final Path[] outputPaths = new Path[2];
 		outputPaths[0] = absoluteOnlinePath;
 
-		BallotBoxesServiceOutput ballotBoxesServiceOutput = new BallotBoxesServiceOutput();
+		final BallotBoxesServiceOutput ballotBoxesServiceOutput = new BallotBoxesServiceOutput();
 		ballotBoxesServiceOutput.setOutputPath(outputPaths[0].toString());
 		return ballotBoxesServiceOutput;
 	}
@@ -206,7 +206,7 @@ public class BallotBoxGenerator {
 		final Path pathFile = Paths.get(onlinePath.toString(), Constants.CONFIG_DIR_NAME_BALLOTBOX_JSON);
 		mapper.fromJavaToJSONFileWithoutNull(ballotBox, pathFile.toFile());
 
-		BallotBoxContextData ballotBoxContextData = new BallotBoxContextData();
+		final BallotBoxContextData ballotBoxContextData = new BallotBoxContextData();
 		ballotBoxContextData.setElectionEvent(new ElectionEvent(eeID));
 		ballotBoxContextData.setId(bbid);
 		ballotBoxContextData.setKeystore(KeyStoreReader.toString(dataPack.getKeyStore(), dataPack.getPassword()));

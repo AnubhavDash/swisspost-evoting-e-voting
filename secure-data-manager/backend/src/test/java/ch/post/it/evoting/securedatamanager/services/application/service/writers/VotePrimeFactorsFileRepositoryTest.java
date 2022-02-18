@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service.writers;
 
@@ -156,7 +156,7 @@ class VotePrimeFactorsFileRepositoryTest {
 	@Test
 	void persistDecompressedVotesNullTest() {
 		assertAll(() -> assertThrows(NullPointerException.class,
-				() -> votePrimeFactorsFileRepository.saveDecompressedVotes(null, electionEventId, ballotId, ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveDecompressedVotes(null, electionEventId, ballotId, ballotBoxId, privateKey)),
 				() -> assertThrows(NullPointerException.class, () -> votePrimeFactorsFileRepository
 						.saveDecompressedVotes(selectedEncodedVotingOptions, electionEventId, null, ballotBoxId, privateKey)),
 				() -> assertThrows(NullPointerException.class, () -> votePrimeFactorsFileRepository
@@ -216,7 +216,8 @@ class VotePrimeFactorsFileRepositoryTest {
 				// decompressed votes must contain exactly the given input selectedEncodedVotingOptions.
 				() -> assertEquals(selectedEncodedVotingOptions, Files.lines(tempDir.resolve(DECOMPRESSED_VOTES_FILENAME))
 						.map(line -> Arrays.stream(line.split(SEMICOLON_SEPARATOR + ""))
-								.map(encodedVotingOption -> GqElementFactory.fromValue(BigInteger.valueOf(Long.parseLong(encodedVotingOption)), group))
+								.map(encodedVotingOption -> GqElementFactory.fromValue(BigInteger.valueOf(Long.parseLong(encodedVotingOption)),
+										group))
 								.collect(Collectors.collectingAndThen(toImmutableList(), PrimeFactors::new))).collect(Collectors.toList())),
 
 				// decompressed votes metadata must contain one single line.
@@ -244,8 +245,8 @@ class VotePrimeFactorsFileRepositoryTest {
 		// auditable votes must contain exactly the given errors.
 		assertEquals(errorsList,
 				Files.lines(tempDir.resolve(AUDITABLE_VOTES_FILENAME)).map(line -> Arrays.stream(line.split(SEMICOLON_SEPARATOR + ""))
-						// Remove quotes char added on persist.
-						.map(split -> split.isEmpty() ? split : split.substring(1, split.length() - 1)).collect(Collectors.toList()))
+								// Remove quotes char added on persist.
+								.map(split -> split.isEmpty() ? split : split.substring(1, split.length() - 1)).collect(Collectors.toList()))
 						.collect(Collectors.toList()));
 
 		// auditable votes metadata must contain one single line.
@@ -275,7 +276,7 @@ class VotePrimeFactorsFileRepositoryTest {
 	@Test
 	void persistAuditableVotesNullTest() {
 		assertAll(() -> assertThrows(NullPointerException.class,
-				() -> votePrimeFactorsFileRepository.saveAuditableVotes(null, electionEventId, ballotId, ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveAuditableVotes(null, electionEventId, ballotId, ballotBoxId, privateKey)),
 				() -> assertThrows(NullPointerException.class,
 						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, null, ballotBoxId, privateKey)),
 				() -> assertThrows(NullPointerException.class,
@@ -289,7 +290,7 @@ class VotePrimeFactorsFileRepositoryTest {
 	@Test
 	void persistAuditableVotesInvalidUUIDTest() {
 		assertAll(() -> assertThrows(IllegalArgumentException.class,
-				() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, "123", ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, "123", ballotBoxId, privateKey)),
 				() -> assertThrows(IllegalArgumentException.class,
 						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, ballotId, "456", privateKey)),
 				() -> assertThrows(IllegalArgumentException.class,
@@ -304,7 +305,7 @@ class VotePrimeFactorsFileRepositoryTest {
 
 		final List<List<String>> emptyErrorsList = Collections.emptyList();
 		assertAll(() -> assertDoesNotThrow(
-				() -> votePrimeFactorsFileRepository.saveAuditableVotes(emptyErrorsList, electionEventId, ballotId, ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveAuditableVotes(emptyErrorsList, electionEventId, ballotId, ballotBoxId, privateKey)),
 
 				// auditable votes must be empty.
 				() -> assertEquals(0, Files.lines(tempDir.resolve(AUDITABLE_VOTES_FILENAME)).count()),
@@ -313,7 +314,7 @@ class VotePrimeFactorsFileRepositoryTest {
 				() -> assertEquals(1, Files.lines(tempDir.resolve(AUDITABLE_VOTES_SIGNATURE_FILENAME)).count()));
 
 		assertAll(() -> assertThrows(IllegalArgumentException.class,
-				() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, "", ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, "", ballotBoxId, privateKey)),
 				() -> assertThrows(IllegalArgumentException.class,
 						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, ballotId, "", privateKey)),
 				() -> assertThrows(IllegalArgumentException.class,
@@ -330,13 +331,13 @@ class VotePrimeFactorsFileRepositoryTest {
 		assertTrue(tempDir.resolve(AUDITABLE_VOTES_SIGNATURE_FILENAME).toFile().createNewFile());
 
 		assertAll(() -> assertDoesNotThrow(
-				() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, ballotId, ballotBoxId, privateKey)),
+						() -> votePrimeFactorsFileRepository.saveAuditableVotes(errorsList, electionEventId, ballotId, ballotBoxId, privateKey)),
 
 				// auditable votes must contain exactly the given errors.
 				() -> assertEquals(errorsList,
 						Files.lines(tempDir.resolve(AUDITABLE_VOTES_FILENAME)).map(line -> Arrays.stream(line.split(SEMICOLON_SEPARATOR + ""))
-								// Remove quotes char added on persist.
-								.map(split -> split.isEmpty() ? split : split.substring(1, split.length() - 1)).collect(Collectors.toList()))
+										// Remove quotes char added on persist.
+										.map(split -> split.isEmpty() ? split : split.substring(1, split.length() - 1)).collect(Collectors.toList()))
 								.collect(Collectors.toList())),
 
 				// auditable votes metadata must contain one single line.

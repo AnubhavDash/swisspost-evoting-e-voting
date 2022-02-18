@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication.service;
 
@@ -46,16 +46,16 @@ public class ChallengeService {
 	 */
 	public Optional<ExtendedAuthChallenge> createExtendedAuthChallenge() throws GeneralCryptoLibException {
 
-		ExtraParams extraParams = challengeGenerator.generateExtraParams();
-		Optional<String> extraParamsValue = extraParams.getValue();
+		final ExtraParams extraParams = challengeGenerator.generateExtraParams();
+		final Optional<String> extraParamsValue = extraParams.getValue();
 		if (!extraParamsValue.isPresent()) {
 			return Optional.empty();
 		}
 
 		String extraAuthParam = extraParamsValue.get();
-		Optional<String> alias = extraParams.getAlias();
+		final Optional<String> alias = extraParams.getAlias();
 
-		byte[] salt = primitivesService.genRandomBytes(Constants.RANDOM_SALT_LENGTH);
+		final byte[] salt = primitivesService.genRandomBytes(Constants.RANDOM_SALT_LENGTH);
 
 		if (extraAuthParam.length() < Constants.PBKDF2_MIN_EXTRA_PARAM_LENGTH) {
 			extraAuthParam = StringUtils.leftPad(extraAuthParam, Constants.PBKDF2_MIN_EXTRA_PARAM_LENGTH);

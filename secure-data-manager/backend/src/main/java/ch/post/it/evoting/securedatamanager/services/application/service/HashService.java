@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -35,10 +35,10 @@ public class HashService {
 	 * @return the encoded B64 file hash.
 	 * @throws HashServiceException if there is an error hashing the data.
 	 */
-	public String getB64FileHash(Path filePath) throws HashServiceException {
-		try (InputStream fileIn = new FileInputStream(filePath.toString())) {
+	public String getB64FileHash(final Path filePath) throws HashServiceException {
+		try (final InputStream fileIn = new FileInputStream(filePath.toString())) {
 			return Base64.getEncoder().encodeToString(primitivesService.getHash(fileIn));
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			throw new HashServiceException("Error computing the hash of " + filePath.toString(), e);
 		}
 	}
@@ -50,11 +50,11 @@ public class HashService {
 	 * @return the hashed bytes B64 encoded.
 	 * @throws HashServiceException if there is an error hashing the data.
 	 */
-	public String getB64Hash(byte[] dataToHash) throws HashServiceException {
+	public String getB64Hash(final byte[] dataToHash) throws HashServiceException {
 		try {
-			byte[] hashBytes = primitivesService.getHash(dataToHash);
+			final byte[] hashBytes = primitivesService.getHash(dataToHash);
 			return Base64.getEncoder().encodeToString(hashBytes);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new HashServiceException("Error computing a hash with provided bytes", e);
 		}
 	}
@@ -68,7 +68,7 @@ public class HashService {
 	 */
 	public String getHashValueForMember(final String member) throws HashServiceException {
 
-		byte[] memberByteArray = member.getBytes(StandardCharsets.UTF_8);
+		final byte[] memberByteArray = member.getBytes(StandardCharsets.UTF_8);
 		return getB64Hash(memberByteArray);
 	}
 }

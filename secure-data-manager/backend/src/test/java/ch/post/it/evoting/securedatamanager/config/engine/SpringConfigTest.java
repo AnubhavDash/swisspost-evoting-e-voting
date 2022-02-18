@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine;
 
@@ -51,7 +51,7 @@ public class SpringConfigTest {
 	@Bean
 	public SequentialProvidedChallengeSource providedChallengeSource() throws URISyntaxException {
 		final URL url = this.getClass().getResource("/aliasDataSample.csv");
-		Path aliasesPath = new File(url.toURI()).toPath();
+		final Path aliasesPath = new File(url.toURI()).toPath();
 		return new SequentialProvidedChallengeSource(aliasesPath);
 	}
 

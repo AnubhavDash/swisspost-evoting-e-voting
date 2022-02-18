@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure;
 
@@ -58,7 +58,7 @@ class AbstractEntityRepositoryTest {
 		manager = fixture.databaseManager();
 		repository = new TestableEntityRepository(manager);
 		repository.initialize();
-		URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
+		final URL resource = getClass().getResource(getClass().getSimpleName() + ".json");
 		fixture.createDocuments(ENTITY_NAME, resource);
 	}
 
@@ -69,13 +69,13 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testDeleteDocuments() {
-		String sql = "delete from " + ENTITY_NAME + " where id = :id and age = :age";
-		Map<String, Object> parameters = new HashMap<>();
+		final String sql = "delete from " + ENTITY_NAME + " where id = :id and age = :age";
+		final Map<String, Object> parameters = new HashMap<>();
 		parameters.put("id", "3");
 		parameters.put("age", 3);
 		repository.deleteDocuments(sql, parameters);
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
 			assertTrue(iterator.hasNext());
 			assertODocumentCorrect(iterator.next());
 			assertFalse(iterator.hasNext());
@@ -84,25 +84,25 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testDeleteDocumentsNoMatching() {
-		String sql = "delete from " + ENTITY_NAME + " where id = :id and age = :age";
-		Map<String, Object> parameters = new HashMap<>();
+		final String sql = "delete from " + ENTITY_NAME + " where id = :id and age = :age";
+		final Map<String, Object> parameters = new HashMap<>();
 		parameters.put("id", "1");
 		parameters.put("age", 2);
 		repository.deleteDocuments(sql, parameters);
-		try (ODatabaseDocument database = manager.openDatabase()) {
+		try (final ODatabaseDocument database = manager.openDatabase()) {
 			assertTrue(database.browseClass(ENTITY_NAME).hasNext());
 		}
 	}
 
 	@Test
 	void testDeleteMapOfStringObject() throws OException {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "3");
 		criteria.put("age", 3);
 		criteria.put("electionEvent.alias", "alias4");
 		repository.delete(criteria);
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
 			assertTrue(iterator.hasNext());
 			assertODocumentCorrect(iterator.next());
 			assertFalse(iterator.hasNext());
@@ -112,7 +112,7 @@ class AbstractEntityRepositoryTest {
 	@Test
 	void testDeleteMapOfStringObjectNoMatching() throws OException {
 		repository.delete(singletonMap("age", 2));
-		try (ODatabaseDocument database = manager.openDatabase()) {
+		try (final ODatabaseDocument database = manager.openDatabase()) {
 			assertTrue(database.browseClass(ENTITY_NAME).hasNext());
 		}
 	}
@@ -120,8 +120,8 @@ class AbstractEntityRepositoryTest {
 	@Test
 	void testDeleteString() throws OException {
 		repository.delete("3");
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
 			assertTrue(iterator.hasNext());
 			assertODocumentCorrect(iterator.next());
 			assertFalse(iterator.hasNext());
@@ -131,8 +131,8 @@ class AbstractEntityRepositoryTest {
 	@Test
 	void testDeleteStringNoMatching() throws OException {
 		repository.delete("2");
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final ORecordIteratorClass<ODocument> iterator = database.browseClass(ENTITY_NAME);
 			assertTrue(iterator.hasNext());
 			ODocument document = iterator.next();
 			if ("1".equals(document.field(JsonConstants.ID, String.class))) {
@@ -149,7 +149,7 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testFindDocumentMapOfStringObject() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 1);
 		criteria.put("electionEvent.alias", null);
@@ -158,7 +158,7 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testFindDocumentMapOfStringObjectNoMatching() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 2);
 		criteria.put("electionEvent.alias", null);
@@ -177,7 +177,7 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testFindMapOfStringObject() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 1);
 		criteria.put("electionEvent.alias", null);
@@ -186,7 +186,7 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testFindMapOfStringObjectNoMatching() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 2);
 		criteria.put("electionEvent.alias", null);
@@ -215,16 +215,16 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testInitialize() {
-		try (ODatabaseDocument database = manager.openDatabase()) {
-			OSchema schema = database.getMetadata().getSchema();
-			OClass entityClass = schema.getClass(ENTITY_NAME);
-			OProperty property = entityClass.getProperty(JsonConstants.ID);
+		try (final ODatabaseDocument database = manager.openDatabase()) {
+			final OSchema schema = database.getMetadata().getSchema();
+			final OClass entityClass = schema.getClass(ENTITY_NAME);
+			final OProperty property = entityClass.getProperty(JsonConstants.ID);
 			assertEquals(OType.STRING, property.getType());
 			assertTrue(property.isMandatory());
 			assertTrue(property.isNotNull());
-			Collection<OIndex> indexes = property.getAllIndexes();
+			final Collection<OIndex> indexes = property.getAllIndexes();
 			assertEquals(1, indexes.size());
-			OIndex index = indexes.iterator().next();
+			final OIndex index = indexes.iterator().next();
 			assertEquals(ENTITY_NAME + "_Unique", index.getName());
 			assertEquals(INDEX_TYPE.UNIQUE.name(), index.getType());
 		}
@@ -232,11 +232,11 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testList() {
-		String json = repository.list();
-		JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
+		final String json = repository.list();
+		final JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
 		assertEquals(2, array.size());
-		for (JsonValue value : array) {
-			JsonObject object = ((JsonObject) value);
+		for (final JsonValue value : array) {
+			final JsonObject object = ((JsonObject) value);
 			if ("1".equals(object.getString(JsonConstants.ID))) {
 				assertJsonObjectCorrect(object);
 			}
@@ -245,18 +245,18 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testListDocuments() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 1);
 		criteria.put("electionEvent.alias", null);
-		List<ODocument> documents = repository.listDocuments(criteria);
+		final List<ODocument> documents = repository.listDocuments(criteria);
 		assertEquals(1, documents.size());
 		assertODocumentCorrect(documents.get(0));
 	}
 
 	@Test
 	void testListDocumentsNoMatching() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 2);
 		criteria.put("electionEvent.alias", null);
@@ -265,23 +265,23 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testListMapOfStringObject() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 1);
 		criteria.put("electionEvent.alias", null);
-		String json = repository.list(criteria);
-		JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
+		final String json = repository.list(criteria);
+		final JsonArray array = JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT);
 		assertEquals(1, array.size());
 		assertJsonObjectCorrect(array.getJsonObject(0));
 	}
 
 	@Test
 	void testListMapOfStringObjectNoMatching() {
-		Map<String, Object> criteria = new HashMap<>();
+		final Map<String, Object> criteria = new HashMap<>();
 		criteria.put("id", "1");
 		criteria.put("age", 2);
 		criteria.put("electionEvent.alias", null);
-		String json = repository.list(criteria);
+		final String json = repository.list(criteria);
 		assertTrue(JsonUtils.getJsonObject(json).getJsonArray(JsonConstants.RESULT).isEmpty());
 	}
 
@@ -292,20 +292,20 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testNewDocumentString() {
-		String json = repository.find("1");
+		final String json = repository.find("1");
 		assertODocumentCorrect(repository.newDocument(json));
 	}
 
 	@Test
 	void testOpenDatabase() {
-		try (ODatabaseDocument database = repository.openDatabase()) {
+		try (final ODatabaseDocument database = repository.openDatabase()) {
 			assertEquals(getClass().getSimpleName(), database.getName());
 		}
 	}
 
 	@Test
 	void testSave() {
-		String json = repository.find("1");
+		final String json = repository.find("1");
 		repository.delete("1");
 		assertEquals(json, repository.save(json));
 		assertEquals(json, repository.find("1"));
@@ -313,22 +313,22 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testSaveDocument() {
-		String json = repository.find("1");
+		final String json = repository.find("1");
 		repository.delete("1");
-		ODocument document = repository.newDocument(json);
+		final ODocument document = repository.newDocument(json);
 		repository.saveDocument(document);
 		assertEquals(json, repository.find("1"));
 	}
 
 	@Test
 	void testSelectDocuments() {
-		String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " where id = :id and age = :age";
-		Map<String, Object> parameters = new HashMap<>();
+		final String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " where id = :id and age = :age";
+		final Map<String, Object> parameters = new HashMap<>();
 		parameters.put("id", "1");
 		parameters.put("age", 1);
-		List<ODocument> documents = repository.selectDocuments(sql, parameters, -1);
+		final List<ODocument> documents = repository.selectDocuments(sql, parameters, -1);
 		assertEquals(1, documents.size());
-		ODocument document = documents.get(0);
+		final ODocument document = documents.get(0);
 		assertEquals("name1", document.field("name", String.class));
 		assertEquals("name2", document.field("eventName", String.class));
 		assertNull(document.field("eventAlias", String.class));
@@ -336,11 +336,11 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testSelectDocumentsLimit() {
-		String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " order by name";
-		Map<String, Object> parameters = emptyMap();
-		List<ODocument> documents = repository.selectDocuments(sql, parameters, 1);
+		final String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " order by name";
+		final Map<String, Object> parameters = emptyMap();
+		final List<ODocument> documents = repository.selectDocuments(sql, parameters, 1);
 		assertEquals(1, documents.size());
-		ODocument document = documents.get(0);
+		final ODocument document = documents.get(0);
 		assertEquals("name1", document.field("name", String.class));
 		assertEquals("name2", document.field("eventName", String.class));
 		assertNull(document.field("eventAlias", String.class));
@@ -348,8 +348,8 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testSelectDocumentsNoMatching() {
-		String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " where id = :id and age = :age";
-		Map<String, Object> parameters = new HashMap<>();
+		final String sql = "select name, electionEvent.name as eventName, electionEvent.alias from " + ENTITY_NAME + " where id = :id and age = :age";
+		final Map<String, Object> parameters = new HashMap<>();
 		parameters.put("id", "1");
 		parameters.put("age", 2);
 		assertTrue(repository.selectDocuments(sql, parameters, -1).isEmpty());
@@ -357,13 +357,13 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testUpdate() {
-		String json = repository.find("1");
-		ODocument document = repository.getDocument("1");
+		final String json = repository.find("1");
+		final ODocument document = repository.getDocument("1");
 		document.field("name", "name3");
 		repository.saveDocument(document);
-		String update = repository.update(json);
+		final String update = repository.update(json);
 		assertEquals(json, repository.find("1"));
-		JsonArray array = JsonUtils.getJsonObject(update).getJsonArray(JsonConstants.RESULT);
+		final JsonArray array = JsonUtils.getJsonObject(update).getJsonArray(JsonConstants.RESULT);
 		assertEquals(2, array.size());
 		assertEquals("name", array.getString(0));
 		assertEquals("electionEvent", array.getString(1));
@@ -371,7 +371,7 @@ class AbstractEntityRepositoryTest {
 
 	@Test
 	void testUpdateMissing() {
-		String json = repository.find("1");
+		final String json = repository.find("1");
 		repository.delete("1");
 		assertThrows(DatabaseException.class, () -> repository.update(json));
 	}
@@ -380,7 +380,7 @@ class AbstractEntityRepositoryTest {
 		assertEquals("1", object.getString("id"));
 		assertEquals("name1", object.getString("name"));
 		assertEquals(1, object.getInt("age"));
-		JsonObject eventObject = object.getJsonObject("electionEvent");
+		final JsonObject eventObject = object.getJsonObject("electionEvent");
 		assertEquals("2", eventObject.getString("id"));
 		assertEquals("name2", eventObject.getString("name"));
 		assertEquals(JsonValue.NULL, eventObject.get("alias"));

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.readers;
 
@@ -26,7 +26,7 @@ public class OutputQueueReader implements ItemReader<GeneratedVotingCardOutput> 
 				return null;
 			}
 			return output;
-		} catch (InterruptedException e) {
+		} catch (final InterruptedException e) {
 			// signal the framework that we got interrupted.
 			Thread.currentThread().interrupt();
 			// nothing else we can do. signal termination

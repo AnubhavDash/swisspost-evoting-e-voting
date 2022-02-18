@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.datapacks.generators;
 
@@ -49,7 +49,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 
 		final ElectionCredentialDataPack dataPack = new ElectionCredentialDataPack();
 
-		KeyPair keyPair;
+		final KeyPair keyPair;
 		try {
 
 			keyPair = asymmetricService.getKeyPairForSigning();
@@ -81,7 +81,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 				LOGGER.warn("Unknown Json tag when generating key pair: {}.", name);
 				break;
 			}
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			switch (name) {
 			case Constants.CONFIGURATION_ELECTION_CA_JSON_TAG:
@@ -103,7 +103,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 			}
 		}
 
-		CryptoAPIX509Certificate certificate;
+		final CryptoAPIX509Certificate certificate;
 		try {
 
 			final CertificateParameters certificateParameters = getCertificateParameters(electionInputDataPack.getCredentialProperties(),
@@ -137,7 +137,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 				LOGGER.warn("Unknown Json tag when generating certificate: {}.", name);
 				break;
 			}
-		} catch (Exception e) {
+		} catch (final Exception e) {
 
 			switch (name) {
 			case Constants.CONFIGURATION_ADMINBOARD_CA_JSON_TAG:
@@ -156,7 +156,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 			}
 		}
 
-		char[] keyStorePassword = cryptoRandomString.nextRandom(Constants.KEYSTORE_PW_LENGTH).toCharArray();
+		final char[] keyStorePassword = cryptoRandomString.nextRandom(Constants.KEYSTORE_PW_LENGTH).toCharArray();
 		dataPack.setPassword(keyStorePassword);
 
 		final CryptoAPIExtendedKeyStore keyStore = storesService.createKeyStore();
@@ -179,7 +179,7 @@ public class ElectionCredentialDataPackGenerator extends CredentialDataPackGener
 
 		}
 
-		String encryptedKeyStorePassword = passwordEncrypter
+		final String encryptedKeyStorePassword = passwordEncrypter
 				.encryptPasswordIfEncryptionKeyAvailable(keyStorePassword, keyForProtectingKeystorePassword);
 		dataPack.setEncryptedPassword(encryptedKeyStorePassword);
 

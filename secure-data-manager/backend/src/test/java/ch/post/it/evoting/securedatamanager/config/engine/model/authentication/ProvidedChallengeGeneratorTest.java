@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication;
 
@@ -25,7 +25,7 @@ class ProvidedChallengeGeneratorTest {
 
 	private final ChallengeGenerator challengeGenerator = new ProvidedChallengeGenerator(
 			new SequentialProvidedChallengeSource(aliasesPath));
-			//() -> new ProvidedChallenges(RandomStringUtils.random(10), Collections.emptyList()));
+	//() -> new ProvidedChallenges(RandomStringUtils.random(10), Collections.emptyList()));
 
 	ProvidedChallengeGeneratorTest() throws URISyntaxException {
 	}

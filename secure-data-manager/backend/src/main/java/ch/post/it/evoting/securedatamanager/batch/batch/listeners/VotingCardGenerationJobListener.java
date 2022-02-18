@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.listeners;
 
@@ -57,7 +57,7 @@ public class VotingCardGenerationJobListener implements JobExecutionListener {
 
 		} else {
 			LOGGER.warn("Job [{}] failed with the exit status: {}", jobInstanceId, jobExecution.getExitStatus());
-			for (Throwable e : jobExecution.getAllFailureExceptions()) {
+			for (final Throwable e : jobExecution.getAllFailureExceptions()) {
 				LOGGER.warn(format("Job [{0}] failed because of error:", jobInstanceId), e);
 			}
 		}

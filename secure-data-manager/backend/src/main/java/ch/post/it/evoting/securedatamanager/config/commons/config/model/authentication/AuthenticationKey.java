@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication;
 
@@ -20,7 +20,7 @@ public class AuthenticationKey {
 		this.secrets = secrets;
 	}
 
-	public static AuthenticationKey ofSecrets(String value, Optional<List<String>> secrets) {
+	public static AuthenticationKey ofSecrets(final String value, final Optional<List<String>> secrets) {
 		return new AuthenticationKey(value, secrets);
 	}
 

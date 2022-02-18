@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
@@ -41,10 +41,10 @@ public class StandardPrintingDataWriter extends FlatFileItemWriter<GeneratedVoti
 			final String voteCastingCode = verificationCardCodesDataPack.getVoteCastingCode();
 			final String startVotingKey = item.getStartVotingKey();
 
-			String mapChoicesCodesToVotingOptionsAsJSON;
+			final String mapChoicesCodesToVotingOptionsAsJSON;
 			try {
 				mapChoicesCodesToVotingOptionsAsJSON = mapper.fromJavaToJSON(verificationCardCodesDataPack.getMapChoiceCodesToVotingOption());
-			} catch (JsonProcessingException e) {
+			} catch (final JsonProcessingException e) {
 				throw new CreateVotingCardSetException("Exception while trying to encode choice codes to voting options map to Json", e);
 			}
 			return String.format("%s;%s;%s;%s;%s;%s;%s;%s", votingCardId, verificationCardId, electionEventId, mapChoicesCodesToVotingOptionsAsJSON,

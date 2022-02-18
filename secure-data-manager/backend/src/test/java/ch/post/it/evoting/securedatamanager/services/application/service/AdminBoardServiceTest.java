@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -237,7 +237,7 @@ class AdminBoardServiceTest {
 			mdEnc.update(memberByteArray, 0, memberByteArray.length);
 
 			return Base64.getEncoder().encodeToString(mdEnc.digest());
-		} catch (NoSuchAlgorithmException e) {
+		} catch (final NoSuchAlgorithmException e) {
 			throw new RuntimeException("No such algorithm exception when getting hash for member: " + member, e);
 		}
 	}

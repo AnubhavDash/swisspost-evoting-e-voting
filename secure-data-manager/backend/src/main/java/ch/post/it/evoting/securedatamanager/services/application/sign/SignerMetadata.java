@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.sign;
 
@@ -34,20 +34,20 @@ public class SignerMetadata {
 	 * @throws IOException               if an I/O error occurs when opening an FileInputStream from the originalPath.
 	 * @throws GeneralCryptoLibException if the signing process does not successfully complete.
 	 */
-	public void sign(PrivateKey signingKey, final Path originalPath) throws IOException, GeneralCryptoLibException {
+	public void sign(final PrivateKey signingKey, final Path originalPath) throws IOException, GeneralCryptoLibException {
 		checkNotNull(signingKey);
 		checkNotNull(originalPath);
 
-		try (FileInputStream fileInput = new FileInputStream(originalPath.toFile())) {
-			Map<String, String> map = new LinkedHashMap<>();
+		try (final FileInputStream fileInput = new FileInputStream(originalPath.toFile())) {
+			final Map<String, String> map = new LinkedHashMap<>();
 			map.put(COMPONENT, "eCH-Tools");
 			map.put(FILENAME, originalPath.toString());
 
-			MetadataFileSigner mdfs = new MetadataFileSigner(new AsymmetricService());
-			SignatureMetadata signature = mdfs.createSignature(signingKey, fileInput, map);
+			final MetadataFileSigner mdfs = new MetadataFileSigner(new AsymmetricService());
+			final SignatureMetadata signature = mdfs.createSignature(signingKey, fileInput, map);
 
-			OutputStream os = new FileOutputStream(originalPath + METADATA_SUFFIX);
-			try (JsonWriter json = Json.createWriter(os)) {
+			final OutputStream os = new FileOutputStream(originalPath + METADATA_SUFFIX);
+			try (final JsonWriter json = Json.createWriter(os)) {
 				json.writeObject(signature.toJsonObject());
 			}
 

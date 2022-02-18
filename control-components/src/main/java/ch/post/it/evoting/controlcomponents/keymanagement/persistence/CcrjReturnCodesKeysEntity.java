@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.controlcomponents.keymanagement.persistence;
 
@@ -8,7 +8,6 @@ import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
-
 import javax.persistence.Version;
 
 @Entity
@@ -46,14 +45,14 @@ public class CcrjReturnCodesKeysEntity {
 	}
 
 	public CcrjReturnCodesKeysEntity(final String nodeId,
-									final String electionEventId,
-									final String verificationCardSetId,
-									final byte[] ccrjReturnCodesGenerationSecretKey,
-									final byte[] ccrjReturnCodesGenerationPublicKey,
-									final byte[] ccrjReturnCodesGenerationPublicKeySignature,
-									final byte[] ccrjChoiceReturnCodesEncryptionSecretKey,
-									final byte[] ccrjChoiceReturnCodesEncryptionPublicKey,
-									final byte[] ccrjChoiceReturnCodesEncryptionPublicKeySignature) {
+			final String electionEventId,
+			final String verificationCardSetId,
+			final byte[] ccrjReturnCodesGenerationSecretKey,
+			final byte[] ccrjReturnCodesGenerationPublicKey,
+			final byte[] ccrjReturnCodesGenerationPublicKeySignature,
+			final byte[] ccrjChoiceReturnCodesEncryptionSecretKey,
+			final byte[] ccrjChoiceReturnCodesEncryptionPublicKey,
+			final byte[] ccrjChoiceReturnCodesEncryptionPublicKeySignature) {
 		this.nodeId = nodeId;
 		this.electionEventId = electionEventId;
 		this.verificationCardSetId = verificationCardSetId;

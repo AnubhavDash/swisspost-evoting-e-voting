@@ -1,3 +1,6 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
 package ch.post.it.evoting.distributedprocessing.commands;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,24 +33,25 @@ class CommandServiceTest {
 	@BeforeAll
 	public static void bootstrap(
 			@Autowired
-					CommandService commandService) throws NoSuchAlgorithmException {
+			final
+			CommandService commandService) throws NoSuchAlgorithmException {
 
-		CommandId commandIdOneNodeOne = new CommandId()
+		final CommandId commandIdOneNodeOne = new CommandId()
 				.setCorrelationId("1")
 				.setContextId("unique-id-1")
 				.setContext("key-generation")
 				.setNodeId(1)
 				.createCommandId();
 
-		CommandId commandIdOneNodeTwo = new CommandId()
+		final CommandId commandIdOneNodeTwo = new CommandId()
 				.setCorrelationId("1")
 				.setContextId("unique-id-1")
 				.setContext("key-generation")
 				.setNodeId(2)
 				.createCommandId();
 
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
-		byte[] requestPayload = new byte[10];
+		final SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+		final byte[] requestPayload = new byte[10];
 
 		secureRandom.nextBytes(requestPayload);
 		commandService.saveRequest(commandIdOneNodeOne, requestPayload);
@@ -56,84 +60,84 @@ class CommandServiceTest {
 
 	@Test
 	void findIdenticalCommand() {
-		CommandId commandIdOneNodeOne = new CommandId()
+		final CommandId commandIdOneNodeOne = new CommandId()
 				.setCorrelationId("1")
 				.setContextId("unique-id-1")
 				.setContext("key-generation")
 				.setNodeId(1)
 				.createCommandId();
 
-		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeOne);
+		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeOne);
 		assertTrue(identicalCommand.isPresent());
 	}
 
 	@Test
 	void findSemanticallyIdenticalCommand() {
-		CommandId commandIdOneNodeTwo = new CommandId()
+		final CommandId commandIdOneNodeTwo = new CommandId()
 				.setCorrelationId("2")
 				.setContextId("unique-id-1")
 				.setContext("key-generation")
 				.setNodeId(1)
 				.createCommandId();
 
-		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeTwo);
+		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeTwo);
 		assertFalse(identicalCommand.isPresent());
 
-		Optional<Command> semanticallyIdenticalCommand = commandService.findSemanticallyIdenticalCommand(commandIdOneNodeTwo);
+		final Optional<Command> semanticallyIdenticalCommand = commandService.findSemanticallyIdenticalCommand(commandIdOneNodeTwo);
 		assertTrue(semanticallyIdenticalCommand.isPresent());
 	}
 
 	@Test
 	void failToFindCommand() {
-		CommandId commandIdTwoNodeTwo = new CommandId()
+		final CommandId commandIdTwoNodeTwo = new CommandId()
 				.setCorrelationId("1")
 				.setContextId("unique-id-2")
 				.setContext("key-generation")
 				.setNodeId(1)
 				.createCommandId();
 
-		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdTwoNodeTwo);
+		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdTwoNodeTwo);
 		assertFalse(identicalCommand.isPresent());
 
-		Optional<Command> semanticallyIdenticalCommand = commandService.findSemanticallyIdenticalCommand(commandIdTwoNodeTwo);
+		final Optional<Command> semanticallyIdenticalCommand = commandService.findSemanticallyIdenticalCommand(commandIdTwoNodeTwo);
 		assertFalse(semanticallyIdenticalCommand.isPresent());
 	}
 
 	@Test
 	void saveResponseSuccessfullyFindRequest() throws NoSuchAlgorithmException {
-		String contextId = "unique-id-1";
-		String context = "key-generation";
-		CommandId commandIdOneNodeOne = new CommandId()
+		final String contextId = "unique-id-1";
+		final String context = "key-generation";
+		final CommandId commandIdOneNodeOne = new CommandId()
 				.setCorrelationId("1")
 				.setContextId(contextId)
 				.setContext(context)
 				.setNodeId(1)
 				.createCommandId();
 
-		boolean requestForContextIdAndContextAlreadyPresent = commandService.isRequestForContextIdAndContextAlreadyPresent(contextId, context);
+		final boolean requestForContextIdAndContextAlreadyPresent = commandService.isRequestForContextIdAndContextAlreadyPresent(contextId, context);
 		assertTrue(requestForContextIdAndContextAlreadyPresent);
 
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+		final SecureRandom secureRandom = SecureRandom.getInstanceStrong();
 
-		byte[] responsePayload = new byte[10];
+		final byte[] responsePayload = new byte[10];
 		secureRandom.nextBytes(responsePayload);
-		Command command = commandService.saveResponse(commandIdOneNodeOne, responsePayload);
+		final Command command = commandService.saveResponse(commandIdOneNodeOne, responsePayload);
 		assertNotNull(command.getResponsePayload());
 
 	}
 
 	@Test
 	void saveResponseFailingToFindRequest() throws NoSuchAlgorithmException {
-		CommandId commandIdOneNodeOne = new CommandId()
+		final CommandId commandIdOneNodeOne = new CommandId()
 				.setCorrelationId("3")
 				.setContextId("unique-id-1")
 				.setContext("key-generation")
 				.setNodeId(1)
 				.createCommandId();
 
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+		final SecureRandom secureRandom = SecureRandom.getInstanceStrong();
 
-		byte[] responsePayload = new byte[10];
+		final byte[] responsePayload = new byte[10];
 		secureRandom.nextBytes(responsePayload);
 		assertThrows(IllegalStateException.class, () -> commandService.saveResponse(commandIdOneNodeOne, responsePayload));
 
@@ -141,8 +145,8 @@ class CommandServiceTest {
 
 	@Test
 	void findAllMessagesWithCorrelationId() {
-		String correlationId = "1";
-		List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithCorrelationId(correlationId);
+		final String correlationId = "1";
+		final List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithCorrelationId(correlationId);
 		assertEquals(2, allMessagesWithCorrelationId.size());
 	}
 }

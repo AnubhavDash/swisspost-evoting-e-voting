@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -135,15 +135,15 @@ public class AdminBoardService {
 	@PostConstruct
 	public void init() throws GeneralCryptoLibException {
 
-		AsymmetricServiceAPI asymmetricServiceAPI = new AsymmetricService();
-		ElGamalServiceAPI elGamalServiceAPI = new ElGamalService();
-		ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
+		final AsymmetricServiceAPI asymmetricServiceAPI = new AsymmetricService();
+		final ElGamalServiceAPI elGamalServiceAPI = new ElGamalService();
+		final ThresholdSecretSharingServiceAPI thresholdSecretSharingServiceAPI = new ThresholdSecretSharingService();
 
 		rsaKeyPairGenerator = new RSAKeyPairGenerator(asymmetricServiceAPI);
 
 		smartcardService = SmartCardServiceFactory.getSmartCardService(smartCardConfig.isSmartCardEnabled());
 
-		PrivateKeySerializer rsaPrivateKeySerializer = new RSAPrivateKeySerializer();
+		final PrivateKeySerializer rsaPrivateKeySerializer = new RSAPrivateKeySerializer();
 
 		statelessReadSharesHandler = new StatelessReadSharesHandler(rsaPrivateKeySerializer, smartcardService, asymmetricServiceAPI,
 				elGamalServiceAPI, thresholdSecretSharingServiceAPI);
@@ -169,7 +169,7 @@ public class AdminBoardService {
 	 * @throws ResourceNotFoundException the resource not found exception
 	 * @throws SharesException           the shares exception
 	 */
-	public void constitute(final String adminBoardId, final InputStream in, char[] password) throws ResourceNotFoundException, SharesException {
+	public void constitute(final String adminBoardId, final InputStream in, final char[] password) throws ResourceNotFoundException, SharesException {
 
 		LOGGER.info("Constituting adminBoard...");
 
@@ -177,15 +177,15 @@ public class AdminBoardService {
 
 		LOGGER.info("Extracted contents from tenant keystore.");
 
-		CreateSharesHandler createSharesHandlerRSA = new CreateSharesHandler(createSharesOperationContextRSA, rsaKeyPairGenerator,
+		final CreateSharesHandler createSharesHandlerRSA = new CreateSharesHandler(createSharesOperationContextRSA, rsaKeyPairGenerator,
 				privateKeySharesServiceRSA, smartcardService);
 
 		createSharesHandlerRSAMap.put(adminBoardId, createSharesHandlerRSA);
 
-		JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
-		int minimumThreshold = Integer.parseInt(administrationAuthority.getString(Constants.MINIMUM_THRESHOLD));
-		JsonArray administrationBoardMembers = administrationAuthority.getJsonArray(Constants.ADMINISTRATION_BOARD_LABEL);
-		int numberOfMembers = administrationBoardMembers.size();
+		final JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
+		final int minimumThreshold = Integer.parseInt(administrationAuthority.getString(Constants.MINIMUM_THRESHOLD));
+		final JsonArray administrationBoardMembers = administrationAuthority.getJsonArray(Constants.ADMINISTRATION_BOARD_LABEL);
+		final int numberOfMembers = administrationBoardMembers.size();
 
 		LOGGER.info("Threshold {}, numberOfMembers {}", minimumThreshold, numberOfMembers);
 
@@ -226,29 +226,29 @@ public class AdminBoardService {
 	public void writeShare(final String adminBoardId, final Integer shareNumber, final String pin)
 			throws ResourceNotFoundException, SharesException, IOException {
 
-		CreateSharesHandler createSharesHandlerRSA = createSharesHandlerRSAMap.get(adminBoardId);
+		final CreateSharesHandler createSharesHandlerRSA = createSharesHandlerRSAMap.get(adminBoardId);
 		if (createSharesHandlerRSA == null) {
 			throw new ResourceNotFoundException("CreateSharesHandler for this adminBoardID '" + adminBoardId + "' not found");
 		}
 
-		JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
+		final JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
 
-		Runnable createAdminBoardCertificate = () -> {
+		final Runnable createAdminBoardCertificate = () -> {
 			try {
 
 				createAdminBoardCertificate(adminBoardId, createSharesHandlerRSA, administrationAuthority);
 				createSharesHandlerRSAMap.remove(adminBoardId);
-			} catch (IOException | SharesException | CertificateManagementException e) {
+			} catch (final IOException | SharesException | CertificateManagementException e) {
 				throw new LambdaException(e);
 			}
 		};
 
-		String member = getMemberFromRepository(administrationAuthority, shareNumber);
+		final String member = getMemberFromRepository(administrationAuthority, shareNumber);
 		LOGGER.info("Writing share for share number {} and member '{}'", shareNumber, member);
 		String label;
 		try {
 			label = hashService.getHashValueForMember(member);
-		} catch (HashServiceException e) {
+		} catch (final HashServiceException e) {
 			throw new AdminBoardServiceException("Failed to get hash value for admin board member", e);
 		}
 		if (label.length() > Constants.SMART_CARD_LABEL_MAX_LENGTH) {
@@ -256,8 +256,8 @@ public class AdminBoardService {
 		}
 		try {
 			createSharesHandlerRSA.writeShareAndSelfSign(shareNumber, label, puk, pin, createAdminBoardCertificate);
-		} catch (LambdaException e) {
-			Exception cause = e.getCause();
+		} catch (final LambdaException e) {
+			final Exception cause = e.getCause();
 			if (cause instanceof IOException) {
 				throw (IOException) cause;
 			} else if (cause instanceof SharesException) {
@@ -266,7 +266,7 @@ public class AdminBoardService {
 				throw new AdminBoardServiceException("This lambda exception should have been properly handled", cause);
 			}
 		}
-		String retrievedLabel = statelessReadSharesHandler.getSmartcardLabel();
+		final String retrievedLabel = statelessReadSharesHandler.getSmartcardLabel();
 		if (!retrievedLabel.equals(label)) {
 			throw new IllegalStateException(
 					"Label for share number " + shareNumber + " and member '" + member + "' was not correctly written. " + "Expected: '" + label
@@ -287,7 +287,7 @@ public class AdminBoardService {
 	 */
 	public void createAdminBoardCertificate(final String adminBoardId, final CreateSharesHandler createSharesHandlerRSA,
 			final JsonObject administrationAuthority) throws IOException, SharesException, CertificateManagementException {
-		String status = administrationAuthority.getString("status");
+		final String status = administrationAuthority.getString("status");
 		if (Status.LOCKED.name().equals(status)) {
 			serializeDataToFile(adminBoardId, createSharesHandlerRSA);
 			statusService.updateWithSynchronizedStatus(Status.CONSTITUTED.name(), adminBoardId, administrationAuthorityRepository,
@@ -304,14 +304,14 @@ public class AdminBoardService {
 	 * @param password the keystore password
 	 * @return the keys.
 	 */
-	private PrivateKeyEntry extractTenantKeys(final InputStream in, char[] password) {
-		PrivateKey key;
-		Certificate[] chain;
+	private PrivateKeyEntry extractTenantKeys(final InputStream in, final char[] password) {
+		final PrivateKey key;
+		final Certificate[] chain;
 		try {
-			CryptoAPIExtendedKeyStore store = keyStoreService.loadKeyStore(in, password);
+			final CryptoAPIExtendedKeyStore store = keyStoreService.loadKeyStore(in, password);
 			key = store.getPrivateKeyEntry(PRIVATE_KEY_ALIAS, password);
 			chain = store.getCertificateChain(PRIVATE_KEY_ALIAS);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalStateException("Failed to extract the tenant keys.", e);
 		}
 		return new PrivateKeyEntry(key, chain);
@@ -324,9 +324,9 @@ public class AdminBoardService {
 	 * @return the admin board certificate chain, wit the admin board certificate as the first certificate
 	 * @throws CertificateManagementException
 	 */
-	public X509Certificate[] getCertificateChain(String adminBoardId) throws CertificateManagementException {
-		X509Certificate adminBoardCertificate = getAdminBoardCertificate(adminBoardId);
-		X509Certificate tenantCACertificate = tenantCAService.load();
+	public X509Certificate[] getCertificateChain(final String adminBoardId) throws CertificateManagementException {
+		final X509Certificate adminBoardCertificate = getAdminBoardCertificate(adminBoardId);
+		final X509Certificate tenantCACertificate = tenantCAService.load();
 
 		return new X509Certificate[] { adminBoardCertificate, tenantCACertificate };
 	}
@@ -345,13 +345,13 @@ public class AdminBoardService {
 
 		LOGGER.info("Serializing data to file");
 
-		X500Principal subjectX500Principal = getSubjectX500Principal(adminBoardId);
+		final X500Principal subjectX500Principal = getSubjectX500Principal(adminBoardId);
 
-		PKCS10CertificationRequest csr = createSharesHandlerRSA.generateCSR(subjectX500Principal, csrGenerator);
+		final PKCS10CertificationRequest csr = createSharesHandlerRSA.generateCSR(subjectX500Principal, csrGenerator);
 
 		LOGGER.info("Created CSR");
 
-		Path outputFilePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER);
+		final Path outputFilePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER);
 
 		LOGGER.info("Path: {}", outputFilePath.toAbsolutePath());
 
@@ -363,7 +363,7 @@ public class AdminBoardService {
 		saveSignedCertificateToFile(adminBoardId, csr, outputFilePath);
 		LOGGER.info("Saved signed certificate");
 
-		Certificate[] certificateChain = tenantKeys.getCertificateChain();
+		final Certificate[] certificateChain = tenantKeys.getCertificateChain();
 		if (certificateChain.length < 2) {
 			throw new IllegalStateException("Platform CA certificate may be missing");
 		}
@@ -375,19 +375,19 @@ public class AdminBoardService {
 		LOGGER.info("Saved PlatformRoot CA certificate");
 	}
 
-	private void saveTenantCACertificate(Certificate[] certificateChain) throws CertificateManagementException {
+	private void saveTenantCACertificate(final Certificate[] certificateChain) throws CertificateManagementException {
 		if (certificateChain.length < 1) {
 			throw new IllegalArgumentException("No certificates in this chain");
 		}
-		X509Certificate tenantCACertificate = (X509Certificate) certificateChain[0];
+		final X509Certificate tenantCACertificate = (X509Certificate) certificateChain[0];
 		tenantCAService.save(tenantCACertificate);
 	}
 
-	private void savePlatformRootCACertificate(Certificate[] certificateChain) throws CertificateManagementException {
+	private void savePlatformRootCACertificate(final Certificate[] certificateChain) throws CertificateManagementException {
 		if (certificateChain.length < 2) {
 			throw new IllegalArgumentException("The platform root CA certificate may be missing");
 		}
-		X509Certificate platformCACertificate = (X509Certificate) certificateChain[1];
+		final X509Certificate platformCACertificate = (X509Certificate) certificateChain[1];
 		platformRootCAService.save(platformCACertificate);
 	}
 
@@ -399,12 +399,12 @@ public class AdminBoardService {
 	 */
 	private X500Principal getSubjectX500Principal(final String adminBoardId) {
 
-		X509DistinguishedName x509DistinguishedName = getX509DistinguishedName((X509Certificate) tenantKeys.getCertificate());
+		final X509DistinguishedName x509DistinguishedName = getX509DistinguishedName((X509Certificate) tenantKeys.getCertificate());
 
-		String subjectCommonName = "AdministrationBoard " + adminBoardId;
-		String subjectOrganizationalUnit = x509DistinguishedName.getOrganizationalUnit();
-		String subjectOrganization = x509DistinguishedName.getOrganization();
-		String subjectCountry = x509DistinguishedName.getCountry();
+		final String subjectCommonName = "AdministrationBoard " + adminBoardId;
+		final String subjectOrganizationalUnit = x509DistinguishedName.getOrganizationalUnit();
+		final String subjectOrganization = x509DistinguishedName.getOrganization();
+		final String subjectCountry = x509DistinguishedName.getCountry();
 
 		return new X500Principal(
 				"C=" + subjectCountry + ", O=" + subjectOrganization + ", OU=" + subjectOrganizationalUnit + ", CN=" + subjectCommonName);
@@ -418,7 +418,7 @@ public class AdminBoardService {
 	 */
 	private X509DistinguishedName getX509DistinguishedName(final X509Certificate x509Certificate) {
 
-		CryptoAPIX509Certificate cryptoAPIX509Certificate = getCryptoAPIX509CertificateFromX509Certificate(x509Certificate);
+		final CryptoAPIX509Certificate cryptoAPIX509Certificate = getCryptoAPIX509CertificateFromX509Certificate(x509Certificate);
 
 		return cryptoAPIX509Certificate.getSubjectDn();
 	}
@@ -436,11 +436,11 @@ public class AdminBoardService {
 		if (!outputFilePath.toFile().exists()) {
 			throw new AdminBoardServiceException("Error while creating the CSR folder structure");
 		}
-		Path csrPath = pathResolver.resolve(outputFilePath.toString(), adminBoardId + "_CSR.pem");
-		try (BufferedWriter writer = new BufferedWriter(new FileWriter(csrPath.toFile()))) {
-			String data = PemUtils.certificateSigningRequestToPem(csr);
+		final Path csrPath = pathResolver.resolve(outputFilePath.toString(), adminBoardId + "_CSR.pem");
+		try (final BufferedWriter writer = new BufferedWriter(new FileWriter(csrPath.toFile()))) {
+			final String data = PemUtils.certificateSigningRequestToPem(csr);
 			writer.write(data);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new AdminBoardServiceException("Error while creating the CSR folder structure", e);
 		}
 	}
@@ -454,29 +454,29 @@ public class AdminBoardService {
 	 */
 	private void saveSignedCertificateToFile(final String adminBoardId, final PKCS10CertificationRequest csr, final Path outputFilePath) {
 
-		X509Certificate x509CertificateFromKeystore = (X509Certificate) tenantKeys.getCertificate();
-		CryptoAPIX509Certificate cryptoAPIX509Certificate = getCryptoAPIX509CertificateFromX509Certificate(x509CertificateFromKeystore);
+		final X509Certificate x509CertificateFromKeystore = (X509Certificate) tenantKeys.getCertificate();
+		final CryptoAPIX509Certificate cryptoAPIX509Certificate = getCryptoAPIX509CertificateFromX509Certificate(x509CertificateFromKeystore);
 
-		CSRSigningInputProperties csrSingingInputProperties = constructCsrSigningInputProperties(cryptoAPIX509Certificate);
+		final CSRSigningInputProperties csrSingingInputProperties = constructCsrSigningInputProperties(cryptoAPIX509Certificate);
 
-		JcaPKCS10CertificationRequest jcaPKCS10CertificationRequest = new JcaPKCS10CertificationRequest(csr);
+		final JcaPKCS10CertificationRequest jcaPKCS10CertificationRequest = new JcaPKCS10CertificationRequest(csr);
 
-		CryptoAPIX509Certificate signedCertificate;
+		final CryptoAPIX509Certificate signedCertificate;
 		try {
-			CertificateRequestSigner certificateRequestSigner = new BouncyCastleCertificateRequestSigner();
+			final CertificateRequestSigner certificateRequestSigner = new BouncyCastleCertificateRequestSigner();
 			signedCertificate = certificateRequestSigner
 					.signCSR(x509CertificateFromKeystore, tenantKeys.getPrivateKey(), jcaPKCS10CertificationRequest, csrSingingInputProperties);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new AdminBoardServiceException("Could not sign CSR", e);
 		}
 
 		LOGGER.info("Created signed certificate");
 
-		Path signedCertificatePath = pathResolver.resolve(outputFilePath.toString(), adminBoardId + ".pem");
+		final Path signedCertificatePath = pathResolver.resolve(outputFilePath.toString(), adminBoardId + ".pem");
 
 		try {
 			ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.saveCertificateToFile(signedCertificate, signedCertificatePath);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new AdminBoardServiceException(e);
 		}
 
@@ -491,8 +491,8 @@ public class AdminBoardService {
 	 */
 	private CSRSigningInputProperties constructCsrSigningInputProperties(final CryptoAPIX509Certificate cryptoAPIX509Certificate) {
 
-		ZonedDateTime notBefore = ZonedDateTime.now(ZoneOffset.UTC);
-		ZonedDateTime notAfter = cryptoAPIX509Certificate.getNotAfter().toInstant().atZone(ZoneOffset.UTC).minusSeconds(1);
+		final ZonedDateTime notBefore = ZonedDateTime.now(ZoneOffset.UTC);
+		final ZonedDateTime notAfter = cryptoAPIX509Certificate.getNotAfter().toInstant().atZone(ZoneOffset.UTC).minusSeconds(1);
 		return new CSRSigningInputProperties(notBefore, notAfter, CertificateParameters.Type.SIGN);
 	}
 
@@ -506,7 +506,7 @@ public class AdminBoardService {
 
 		try {
 			return new CryptoX509Certificate(x509Certificate);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new ConfigurationEngineException("Exceptional while trying to creating CryptoAPIX509Certificate from X509Certificate", e);
 		}
 	}
@@ -521,7 +521,7 @@ public class AdminBoardService {
 	private JsonObject getAdminBoardJsonObject(final String adminBoardId) throws ResourceNotFoundException {
 
 		// get number of members, threshold
-		String administrationAuthorityJSON = administrationAuthorityRepository.find(adminBoardId);
+		final String administrationAuthorityJSON = administrationAuthorityRepository.find(adminBoardId);
 
 		if (StringUtils.isEmpty(administrationAuthorityJSON) || JsonConstants.EMPTY_OBJECT.equals(administrationAuthorityJSON)) {
 			throw new ResourceNotFoundException("Administration Authority not found");
@@ -539,10 +539,10 @@ public class AdminBoardService {
 	 */
 	public ActivateOutputData activate(final String adminBoardId) throws GeneralCryptoLibException {
 		LOGGER.info("Loading the admin board {} public key...", adminBoardId);
-		PublicKey publicKey = loadAdminBoardPublicKey(adminBoardId);
+		final PublicKey publicKey = loadAdminBoardPublicKey(adminBoardId);
 		LOGGER.info("Admin board {} public key successfully loaded", adminBoardId);
-		String publicKeyPEM = ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.publicKeyToPem(publicKey);
-		ActivateOutputData output = new ActivateOutputData();
+		final String publicKeyPEM = ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.publicKeyToPem(publicKey);
+		final ActivateOutputData output = new ActivateOutputData();
 		output.setIssuerPublicKeyPEM(publicKeyPEM);
 		output.setSerializedSubjectPublicKey(publicKeyPEM);
 		return output;
@@ -562,14 +562,14 @@ public class AdminBoardService {
 	public String readShare(final String adminBoardId, final Integer shareNumber, final String pin, final String publicKeyPEM)
 			throws ResourceNotFoundException, SharesException {
 
-		String member = getMemberFromRepository(adminBoardId, shareNumber);
+		final String member = getMemberFromRepository(adminBoardId, shareNumber);
 		LOGGER.info("Reading share of admin board {} and member {}...", adminBoardId, member);
 
 		LOGGER.info("Checking that the smartcard corresponds to member {}...", member);
 		String label;
 		try {
 			label = hashService.getHashValueForMember(member);
-		} catch (HashServiceException e) {
+		} catch (final HashServiceException e) {
 			throw new AdminBoardServiceException("Failed to get hash value for admin board member", e);
 		}
 		if (label.length() > Constants.SMART_CARD_LABEL_MAX_LENGTH) {
@@ -579,15 +579,15 @@ public class AdminBoardService {
 			throw new AdminBoardServiceException("The smartcard introduced does not correspond to the selected member: " + member);
 		}
 
-		PublicKey adminBoardPublicKey;
+		final PublicKey adminBoardPublicKey;
 		try {
 			adminBoardPublicKey = ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.publicKeyFromPem(publicKeyPEM);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalArgumentException("Public key is not in valid PEM format", e);
 		}
 
 		LOGGER.info("Reading share from smartcard...");
-		String shareSerialized = statelessReadSharesHandler.readShareAndStringify(pin, adminBoardPublicKey);
+		final String shareSerialized = statelessReadSharesHandler.readShareAndStringify(pin, adminBoardPublicKey);
 		LOGGER.info("Share successfully read");
 
 		return shareSerialized;
@@ -606,10 +606,10 @@ public class AdminBoardService {
 	public String reconstruct(final String adminBoardId, final List<String> serializedShares, final String publicKeyPEM)
 			throws SharesException, GeneralCryptoLibException {
 
-		PublicKey adminBoardPublicKey = ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.publicKeyFromPem(publicKeyPEM);
+		final PublicKey adminBoardPublicKey = ch.post.it.evoting.cryptolib.certificates.utils.PemUtils.publicKeyFromPem(publicKeyPEM);
 
 		LOGGER.info("Reconstructing private key of admin board {}...", adminBoardId);
-		PrivateKey adminBoardPrivateKey = statelessReadSharesHandler
+		final PrivateKey adminBoardPrivateKey = statelessReadSharesHandler
 				.getPrivateKeyWithSerializedShares(new HashSet<>(serializedShares), adminBoardPublicKey);
 
 		LOGGER.info("Private key successfully reconstructed");
@@ -626,7 +626,7 @@ public class AdminBoardService {
 	 * @throws ResourceNotFoundException the resource not found exception
 	 */
 	private String getMemberFromRepository(final String adminBoardId, final Integer shareNumber) throws ResourceNotFoundException {
-		JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
+		final JsonObject administrationAuthority = getAdminBoardJsonObject(adminBoardId);
 		return getMemberFromRepository(administrationAuthority, shareNumber);
 	}
 
@@ -639,9 +639,9 @@ public class AdminBoardService {
 	 * @throws ResourceNotFoundException the resource not found exception
 	 */
 	private String getMemberFromRepository(final JsonObject administrationAuthority, final Integer shareNumber) throws ResourceNotFoundException {
-		JsonArray administrationBoardMembers = administrationAuthority.getJsonArray("administrationBoard");
+		final JsonArray administrationBoardMembers = administrationAuthority.getJsonArray("administrationBoard");
 
-		String member = administrationBoardMembers.getString(shareNumber);
+		final String member = administrationBoardMembers.getString(shareNumber);
 		if (member == null) {
 			throw new ResourceNotFoundException("Administration board member for share number " + shareNumber + " is null.");
 		}
@@ -662,21 +662,21 @@ public class AdminBoardService {
 		return getAdminBoardCertificate(adminBoardId).getPublicKey();
 	}
 
-	private X509Certificate getAdminBoardCertificate(String adminBoardId) {
-		Path adminBoardCertPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER, adminBoardId + Constants.PEM);
+	private X509Certificate getAdminBoardCertificate(final String adminBoardId) {
+		final Path adminBoardCertPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, Constants.CSR_FOLDER, adminBoardId + Constants.PEM);
 
 		try {
-			X509Certificate adminBoardCert = (X509Certificate) ch.post.it.evoting.cryptolib.certificates.utils.PemUtils
+			final X509Certificate adminBoardCert = (X509Certificate) ch.post.it.evoting.cryptolib.certificates.utils.PemUtils
 					.certificateFromPem(new String(Files.readAllBytes(adminBoardCertPath), StandardCharsets.UTF_8));
 
-			CryptoAPIX509Certificate cryptoCert = new CryptoX509Certificate(adminBoardCert);
+			final CryptoAPIX509Certificate cryptoCert = new CryptoX509Certificate(adminBoardCert);
 			if (!cryptoCert.getSubjectDn().getCommonName().contains(adminBoardId)) {
 				throw new AdminBoardServiceException(
 						"The loaded administration board certificate does not correspond to the board with id: " + adminBoardId);
 			}
 
 			return cryptoCert.getCertificate();
-		} catch (GeneralCryptoLibException | IOException e) {
+		} catch (final GeneralCryptoLibException | IOException e) {
 			throw new AdminBoardServiceException("An error occurred while loading the administration board public key", e);
 		}
 	}

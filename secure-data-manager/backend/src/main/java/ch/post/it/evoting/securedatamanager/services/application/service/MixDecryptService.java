@@ -1,10 +1,10 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
-import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
 import static ch.post.it.evoting.cryptoprimitives.utils.Validations.allEqual;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -18,13 +18,13 @@ import org.springframework.stereotype.Service;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.VerifiablePlaintextDecryption;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.VerifiableShuffle;
@@ -93,7 +93,7 @@ class MixDecryptService {
 		checkArgument(l <= delta, "Ciphertexts must be smaller than the key size.");
 
 		//Group checks
-		ImmutableList<GqGroup> groups = ImmutableList
+		final ImmutableList<GqGroup> groups = ImmutableList
 				.of(ciphertexts.getGroup(), remainingElectionPublicKey.getGroup(), electoralBoardKeyPair.getGroup());
 		checkArgument(allEqual(groups.stream(), Function.identity()),
 				"The partially decrypted votes, remaining public key and electoral board key must belong to the same encryption group.");
@@ -117,7 +117,7 @@ class MixDecryptService {
 
 		final VerifiableShuffle verifiableShuffle;
 		final VerifiableDecryptions verifiableDecryptions;
-		if(Nc > 1) {
+		if (Nc > 1) {
 			verifiableShuffle = mixnet.genVerifiableShuffle(c, EL);
 			verifiableDecryptions = zeroKnowledgeProof.genVerifiableDecryptions(verifiableShuffle.getShuffledCiphertexts(), EB, iAux);
 		} else {
@@ -125,7 +125,7 @@ class MixDecryptService {
 			verifiableDecryptions = zeroKnowledgeProof.genVerifiableDecryptions(c, EB, iAux);
 		}
 
-		GroupVector<ElGamalMultiRecipientMessage, GqGroup> m = verifiableDecryptions.getCiphertexts()
+		final GroupVector<ElGamalMultiRecipientMessage, GqGroup> m = verifiableDecryptions.getCiphertexts()
 				.stream()
 				.map(ElGamalMultiRecipientCiphertext::getPhi)
 				.map(ElGamalMultiRecipientMessage::new)

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.engine.model.authentication;
 
@@ -19,7 +19,7 @@ public class AuthKeyGeneratorBeyondLimit implements AuthenticationKeyGenerator {
 	public static final int SECRETS_LENGTH = 200;
 
 	@Override
-	public AuthenticationKey generateAuthKey(StartVotingKey startVotingKey) {
+	public AuthenticationKey generateAuthKey(final StartVotingKey startVotingKey) {
 		final Optional<List<String>> secrets = Optional.of(Arrays.asList(startVotingKey.getValue()));
 
 		return AuthenticationKey.ofSecrets(startVotingKey.getValue(), secrets);

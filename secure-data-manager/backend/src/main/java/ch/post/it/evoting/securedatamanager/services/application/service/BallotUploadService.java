@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -54,9 +54,9 @@ public class BallotUploadService {
 	/**
 	 * Uploads the available ballots and ballot texts to the voter portal.
 	 */
-	public void uploadSynchronizableBallots(String eeid) {
+	public void uploadSynchronizableBallots(final String eeid) {
 
-		Map<String, Object> ballotParams = new HashMap<>();
+		final Map<String, Object> ballotParams = new HashMap<>();
 
 		addSignedBallots(ballotParams);
 		addPendingToSynchBallots(ballotParams);
@@ -65,39 +65,39 @@ public class BallotUploadService {
 			addBallotsOfElectionEvent(eeid, ballotParams);
 		}
 
-		String ballotDocuments = ballotRepository.list(ballotParams);
-		JsonArray ballots = JsonUtils.getJsonObject(ballotDocuments).getJsonArray(JsonConstants.RESULT);
+		final String ballotDocuments = ballotRepository.list(ballotParams);
+		final JsonArray ballots = JsonUtils.getJsonObject(ballotDocuments).getJsonArray(JsonConstants.RESULT);
 
 		for (int i = 0; i < ballots.size(); i++) {
 
-			JsonObject ballotInArray = ballots.getJsonObject(i);
-			String signedBallot = ballotInArray.getString(JsonConstants.SIGNED_OBJECT);
+			final JsonObject ballotInArray = ballots.getJsonObject(i);
+			final String signedBallot = ballotInArray.getString(JsonConstants.SIGNED_OBJECT);
 
-			String electionEventId = ballotInArray.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
-			String ballotId = ballotInArray.getString(JsonConstants.ID);
+			final String electionEventId = ballotInArray.getJsonObject(JsonConstants.ELECTION_EVENT).getString(JsonConstants.ID);
+			final String ballotId = ballotInArray.getString(JsonConstants.ID);
 
-			JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
-			JsonObject adminBoard = electionEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
+			final JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
+			final JsonObject adminBoard = electionEvent.getJsonObject(JsonConstants.ADMINISTRATION_AUTHORITY);
 
-			String adminBoardId = adminBoard.getString(JsonConstants.ID);
+			final String adminBoardId = adminBoard.getString(JsonConstants.ID);
 
-			Map<String, Object> ballotTextParams = new HashMap<>();
+			final Map<String, Object> ballotTextParams = new HashMap<>();
 			ballotTextParams.put(BALLOT_ID_FIELD, ballotId);
 
 			LOGGER.info("Loading the signed ballot");
-			JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
-			for (String signature : ballotTextRepository.listSignatures(ballotTextParams)) {
-				JsonObject object = Json.createObjectBuilder().add(JsonConstants.SIGNED_OBJECT, signature).build();
+			final JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
+			for (final String signature : ballotTextRepository.listSignatures(ballotTextParams)) {
+				final JsonObject object = Json.createObjectBuilder().add(JsonConstants.SIGNED_OBJECT, signature).build();
 				arrayBuilder.add(object);
 			}
-			JsonArray signedBallotTexts = arrayBuilder.build();
+			final JsonArray signedBallotTexts = arrayBuilder.build();
 			LOGGER.info("Loading the signed ballot texts");
-			JsonObject jsonInput = Json.createObjectBuilder().add(JsonConstants.BALLOT, signedBallot)
+			final JsonObject jsonInput = Json.createObjectBuilder().add(JsonConstants.BALLOT, signedBallot)
 					.add(JsonConstants.BALLOTTEXT, signedBallotTexts.toString()).build();
 
 			LOGGER.info("Uploading the signed ballot and ballot texts");
-			boolean result = ballotUploadRepository.uploadBallot(jsonInput, electionEventId, ballotId, adminBoardId);
-			JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
+			final boolean result = ballotUploadRepository.uploadBallot(jsonInput, electionEventId, ballotId, adminBoardId);
+			final JsonObjectBuilder jsonObjectBuilder = Json.createObjectBuilder();
 			if (result) {
 
 				LOGGER.info("Changing the state of the ballot");
@@ -107,7 +107,7 @@ public class BallotUploadService {
 				LOGGER.info("The signed ballot was uploaded successfully");
 
 			} else {
-				String error = "An error occurred while uploading the signed ballot";
+				final String error = "An error occurred while uploading the signed ballot";
 				LOGGER.error(error);
 				jsonObjectBuilder.add(JsonConstants.ID, ballotId);
 				jsonObjectBuilder.add(JsonConstants.DETAILS, SynchronizeStatus.FAILED.getStatus());
@@ -116,7 +116,7 @@ public class BallotUploadService {
 
 			try {
 				ballotRepository.update(jsonObjectBuilder.build().toString());
-			} catch (DatabaseException ex) {
+			} catch (final DatabaseException ex) {
 				LOGGER.error("An error occurred while updating the signed ballot", ex);
 			}
 

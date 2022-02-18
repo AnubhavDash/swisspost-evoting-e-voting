@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
@@ -41,15 +41,15 @@ public class BallotBoxGeneratorTestSpringConfig {
 	@Bean
 	public ElectionCredentialDataPackGenerator electionCredentialDataPackGenerator() throws GeneralCryptoLibException {
 
-		ElectionCredentialDataPackGenerator electionCredentialDataPackGeneratorMock = mock(ElectionCredentialDataPackGenerator.class);
-		ElectionCredentialDataPack dataPackMock = mock(ElectionCredentialDataPack.class);
-		CryptoAPIExtendedKeyStore ballotBoxKeystore = mock(CryptoAPIExtendedKeyStore.class);
+		final ElectionCredentialDataPackGenerator electionCredentialDataPackGeneratorMock = mock(ElectionCredentialDataPackGenerator.class);
+		final ElectionCredentialDataPack dataPackMock = mock(ElectionCredentialDataPack.class);
+		final CryptoAPIExtendedKeyStore ballotBoxKeystore = mock(CryptoAPIExtendedKeyStore.class);
 
 		when(ballotBoxKeystore.toJSON("keystorePassword".toCharArray())).thenReturn("mockedKeystoreString");
 
-		CryptoAPIX509Certificate certificate = createCryptoAPIX509CertificateTest();
-		ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		ZonedDateTime end = now.plusYears(1);
+		final CryptoAPIX509Certificate certificate = createCryptoAPIX509CertificateTest();
+		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+		final ZonedDateTime end = now.plusYears(1);
 
 		when(dataPackMock.getCertificate()).thenReturn(certificate);
 		when(dataPackMock.getStartDate()).thenReturn(now);
@@ -65,7 +65,7 @@ public class BallotBoxGeneratorTestSpringConfig {
 
 	@Bean
 	public LoggingFactory loggingFactory() {
-		PipeSeparatedFormatter pipeSeparatedFormatterMock = mock(PipeSeparatedFormatter.class);
+		final PipeSeparatedFormatter pipeSeparatedFormatterMock = mock(PipeSeparatedFormatter.class);
 
 		when(pipeSeparatedFormatterMock.buildMessage(any())).thenReturn("splunkFormatterMock buildMessage call");
 
@@ -73,17 +73,17 @@ public class BallotBoxGeneratorTestSpringConfig {
 	}
 
 	private CryptoAPIX509Certificate createCryptoAPIX509CertificateTest() throws GeneralCryptoLibException {
-		KeyPair keyPair = new AsymmetricService().getKeyPairForSigning();
+		final KeyPair keyPair = new AsymmetricService().getKeyPairForSigning();
 
-		ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		ZonedDateTime end = now.plusYears(1);
-		ValidityDates validityDates = new ValidityDates(Date.from(now.toInstant()), Date.from(end.toInstant()));
+		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+		final ZonedDateTime end = now.plusYears(1);
+		final ValidityDates validityDates = new ValidityDates(Date.from(now.toInstant()), Date.from(end.toInstant()));
 
-		CertificateData certificateData = new CertificateData();
+		final CertificateData certificateData = new CertificateData();
 		certificateData.setSubjectPublicKey(keyPair.getPublic());
 		certificateData.setValidityDates(validityDates);
 
-		X509DistinguishedName distinguishedName = new X509DistinguishedName.Builder("commonName", "CH").build();
+		final X509DistinguishedName distinguishedName = new X509DistinguishedName.Builder("commonName", "CH").build();
 		certificateData.setSubjectDn(distinguishedName);
 		certificateData.setIssuerDn(distinguishedName);
 

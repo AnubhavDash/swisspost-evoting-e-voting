@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.model.operation;
 
@@ -20,7 +20,7 @@ public enum OperationsOutputCode {
 	private final int value;
 	private final String reasonPhrase;
 
-	OperationsOutputCode(int value, String reasonPhrase) {
+	OperationsOutputCode(final int value, final String reasonPhrase) {
 		this.value = value;
 		this.reasonPhrase = reasonPhrase;
 	}

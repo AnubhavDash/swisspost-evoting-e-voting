@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.utils;
 
@@ -42,13 +42,13 @@ public class SystemTenantPublicKeyLoader {
 	 */
 	public String load(final String tenantID, final String serviceName, final CertificateParameters.Type type) throws IOException {
 
-		Path path = buildSystemTenantCertificatePath(tenantID, serviceName, type);
+		final Path path = buildSystemTenantCertificatePath(tenantID, serviceName, type);
 		return publicKeyLoader.getPublicKeyAsStringFromCertificate(path);
 	}
 
 	private Path buildSystemTenantCertificatePath(final String tenantID, final String serviceName, final CertificateParameters.Type type) {
 
-		String certificateFilename = tenantID + FILENAME_PARTS_SEPARATOR + serviceName + FILENAME_PARTS_SEPARATOR + type.name() + Constants.PEM;
+		final String certificateFilename = tenantID + FILENAME_PARTS_SEPARATOR + serviceName + FILENAME_PARTS_SEPARATOR + type.name() + Constants.PEM;
 		return pathResolver.resolve(Constants.SYSTEM_TENANT_KEYS).resolve(certificateFilename);
 	}
 }

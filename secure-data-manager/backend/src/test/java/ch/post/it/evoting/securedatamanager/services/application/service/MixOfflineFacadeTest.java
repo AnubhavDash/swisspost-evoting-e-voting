@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -35,7 +35,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
@@ -44,6 +43,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
@@ -63,16 +63,13 @@ class MixOfflineFacadeTest {
 
 	private static final int NUM_VOTES = 10;
 	private static final int UUID_LENGTH = 32;
-
+	private static final RandomService randomService = new RandomService();
 	private static String electionEventId;
 	private static String ballotBoxId = "ballotBoxId";
 	private static String administrationBoardPrivateKey;
 	private static Ballot ballot;
 	private static String ballotId;
-
 	private final Random random = new SecureRandom();
-	private static final RandomService randomService = new RandomService();
-
 	private MixnetShufflePayload lastMixnetShufflePayload;
 	private BallotBoxService ballotBoxService;
 	private MixnetShufflePayloadFileRepository shufflepayloadFileRepository;
@@ -110,10 +107,10 @@ class MixOfflineFacadeTest {
 	@BeforeEach
 	void setUp() throws GeneralCryptoLibException, IOException {
 		ballotBoxService = mock(BallotBoxService.class);
-		BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
+		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		shufflepayloadFileRepository = mock(MixnetShufflePayloadFileRepository.class);
-		MixnetFinalPayloadFileRepository finalPayloadFileRepository = mock(MixnetFinalPayloadFileRepository.class);
-		ConfigurationEntityStatusService configurationEntityStatusService = mock(ConfigurationEntityStatusService.class);
+		final MixnetFinalPayloadFileRepository finalPayloadFileRepository = mock(MixnetFinalPayloadFileRepository.class);
+		final ConfigurationEntityStatusService configurationEntityStatusService = mock(ConfigurationEntityStatusService.class);
 		factorizeService = mock(FactorizeService.class);
 		votePrimeFactorsFileRepository = mock(VotePrimeFactorsFileRepository.class);
 		ballotService = mock(BallotService.class);
@@ -121,34 +118,34 @@ class MixOfflineFacadeTest {
 		mixnetShufflePayloadService = mock(MixnetShufflePayloadService.class);
 
 		//Have to use real group because of cryptolib properties
-		GqGroup group = GroupTestData.getLargeGqGroup();
-		int numVotes = random.nextInt(10) + 2;
-		int voteSize = random.nextInt(10) + 1;
-		int nodeId = random.nextInt(3) + 1;
+		final GqGroup group = GroupTestData.getLargeGqGroup();
+		final int numVotes = random.nextInt(10) + 2;
+		final int voteSize = random.nextInt(10) + 1;
+		final int nodeId = random.nextInt(3) + 1;
 		lastMixnetShufflePayload = new MixnetShufflePayloadGenerator(group).genPayload(numVotes, voteSize, nodeId);
 		result = new MixDecryptResultGenerator(group).genMixDecryptResult(numVotes, voteSize);
 
-		ElGamalEncryptionParameters encryptionParameters = new ElGamalEncryptionParameters(group.getP(), group.getQ(),
+		final ElGamalEncryptionParameters encryptionParameters = new ElGamalEncryptionParameters(group.getP(), group.getQ(),
 				group.getGenerator().getValue());
-		String encodedelectoralBoardPrivateKey = generateEncodedElGamalPrivateKey(encryptionParameters);
+		final String encodedelectoralBoardPrivateKey = generateEncodedElGamalPrivateKey(encryptionParameters);
 
 		mixingKeys = new MixingKeys(administrationBoardPrivateKey, encodedelectoralBoardPrivateKey, "");
 
-		HashService hashService = HashService.getInstance();
+		final HashService hashService = HashService.getInstance();
 		signatureService = mock(CryptolibPayloadSignatureService.class);
-		AdminBoardService adminBoardService = mock(AdminBoardService.class);
+		final AdminBoardService adminBoardService = mock(AdminBoardService.class);
 
 		mixFacade = new MixOfflineFacade(ballotBoxService, ballotBoxRepository, shufflepayloadFileRepository, finalPayloadFileRepository,
 				configurationEntityStatusService, factorizeService, votePrimeFactorsFileRepository, ballotService, mixDecryptService, hashService,
 				signatureService, adminBoardService, mixnetShufflePayloadService);
 	}
 
-	private String generateEncodedElGamalPrivateKey(ElGamalEncryptionParameters encryptionParameters) throws GeneralCryptoLibException {
-		ElGamalService elGamalService = new ElGamalService();
-		ElGamalKeyPair electoralBoardKeyPair = elGamalService.generateKeyPair(encryptionParameters, NUM_VOTES);
-		String electoralBoardPrivateKeyJson = electoralBoardKeyPair.getPrivateKeys().toJson();
-		byte[] electoralBoardPrivateKeyJsonBytes = electoralBoardPrivateKeyJson.getBytes(StandardCharsets.UTF_8);
-		byte[] electoralBoardPrivateKeyJsonBytesBase64Encoded = Base64.getEncoder().encode(electoralBoardPrivateKeyJsonBytes);
+	private String generateEncodedElGamalPrivateKey(final ElGamalEncryptionParameters encryptionParameters) throws GeneralCryptoLibException {
+		final ElGamalService elGamalService = new ElGamalService();
+		final ElGamalKeyPair electoralBoardKeyPair = elGamalService.generateKeyPair(encryptionParameters, NUM_VOTES);
+		final String electoralBoardPrivateKeyJson = electoralBoardKeyPair.getPrivateKeys().toJson();
+		final byte[] electoralBoardPrivateKeyJsonBytes = electoralBoardPrivateKeyJson.getBytes(StandardCharsets.UTF_8);
+		final byte[] electoralBoardPrivateKeyJsonBytesBase64Encoded = Base64.getEncoder().encode(electoralBoardPrivateKeyJsonBytes);
 		return new String(electoralBoardPrivateKeyJsonBytesBase64Encoded, StandardCharsets.ISO_8859_1);
 	}
 
@@ -162,7 +159,7 @@ class MixOfflineFacadeTest {
 		when(mixDecryptService.mixDecryptOffline(any(), any(), any(), any(), any())).thenReturn(result);
 		when(ballotService.getBallot(electionEventId, ballotId)).thenReturn(ballot);
 		when(mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(any(), any(), any())).thenReturn(true);
-		CryptoPrimitivesPayloadSignature signature = mock(CryptoPrimitivesPayloadSignature.class);
+		final CryptoPrimitivesPayloadSignature signature = mock(CryptoPrimitivesPayloadSignature.class);
 		when(signatureService.sign(any(), any(), any())).thenReturn(signature);
 
 		assertDoesNotThrow(() -> mixFacade.mixOffline(electionEventId, ballotBoxId, mixingKeys));

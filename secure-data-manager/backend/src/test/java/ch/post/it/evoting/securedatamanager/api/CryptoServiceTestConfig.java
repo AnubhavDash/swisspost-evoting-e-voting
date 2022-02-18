@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.api;
 
@@ -34,7 +34,7 @@ class CryptoServiceTestConfig {
 	}
 
 	@Bean
-	PayloadVerifier payloadVerifier(AsymmetricServiceAPI asymmetricService, PayloadSigningCertificateValidator certificateValidator) {
+	PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService, final PayloadSigningCertificateValidator certificateValidator) {
 		return new CryptolibPayloadVerifier(asymmetricService, certificateValidator);
 	}
 

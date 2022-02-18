@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.multishare;
 
@@ -61,85 +61,85 @@ class ElGamalPrivateKeySharesServiceTest {
 	@ParameterizedTest
 	@MethodSource("splitAndRecoverArgumentProvider")
 	void whenSplitAndRecoverKeyThenOk(final int subkeyCount, final int numberShares, final int threshold) throws Exception {
-		ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
+		final ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
 
-		KeyPair keyPair = elGamalKeyPairGenerator.generate();
-		ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
-		ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
+		final KeyPair keyPair = elGamalKeyPairGenerator.generate();
+		final ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
+		final ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
 
-		List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
+		final List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
 		assertEquals(numberShares, containers.size());
 
-		ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
+		final ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
 		assertEquals(recovered, elGamalPrivateKey);
 	}
 
 	@Test
 	void whenSplitAndRecoverKeyThenOk_numSubKeys10_numShares6_threshold4() throws GeneralCryptoLibException, KeyException, SharesException {
 
-		int subkeyCount = 10;
-		int numberShares = 6;
-		int threshold = 4;
+		final int subkeyCount = 10;
+		final int numberShares = 6;
+		final int threshold = 4;
 
-		ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
+		final ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
 
-		KeyPair keyPair = elGamalKeyPairGenerator.generate();
-		ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
-		ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
+		final KeyPair keyPair = elGamalKeyPairGenerator.generate();
+		final ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
+		final ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
 
-		List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
+		final List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
 		assertEquals(numberShares, containers.size());
 
 		containers.remove(0);
 
-		ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
+		final ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
 		assertEquals(recovered, elGamalPrivateKey);
 	}
 
 	@Test
 	void whenChangeOrderAndRecoverKeyThenOk_numSubKeys10_numShares6_threshold4() throws GeneralCryptoLibException, KeyException, SharesException {
 
-		int subkeyCount = 10;
-		int numberShares = 6;
-		int threshold = 4;
+		final int subkeyCount = 10;
+		final int numberShares = 6;
+		final int threshold = 4;
 
-		ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
+		final ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
 
-		KeyPair keyPair = elGamalKeyPairGenerator.generate();
-		ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
-		ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
+		final KeyPair keyPair = elGamalKeyPairGenerator.generate();
+		final ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
+		final ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
 
-		List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
+		final List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
 		assertEquals(numberShares, containers.size());
 
 		Collections.reverse(containers);
 
-		ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
+		final ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
 		assertEquals(recovered, elGamalPrivateKey);
 	}
 
 	@Test
 	void whenThresholdNotMetThenException_numSubKeys3_numShares5_threshold5() throws GeneralCryptoLibException, KeyException, SharesException {
 
-		int subkeyCount = 3;
-		int numberShares = 5;
-		int threshold = 5;
+		final int subkeyCount = 3;
+		final int numberShares = 5;
+		final int threshold = 5;
 
-		ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
+		final ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
 
-		KeyPair keyPair = elGamalKeyPairGenerator.generate();
-		ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
-		ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
+		final KeyPair keyPair = elGamalKeyPairGenerator.generate();
+		final ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
+		final ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
 
-		List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
+		final List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
 		assertEquals(numberShares, containers.size());
 
 		containers.remove(4);
@@ -152,19 +152,19 @@ class ElGamalPrivateKeySharesServiceTest {
 	void whenSplitAndRecoverKeyWithExactlyThresholdThenOk_numSubKeys3_numShares5_threshold3()
 			throws GeneralCryptoLibException, KeyException, SharesException {
 
-		int subkeyCount = 3;
-		int numberShares = 5;
-		int threshold = 3;
+		final int subkeyCount = 3;
+		final int numberShares = 5;
+		final int threshold = 3;
 
-		ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
+		final ElGamalEncryptionParameters elGamalEncryptionParameters = new ElGamalEncryptionParameters(p, q, g);
 
-		ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
+		final ElGamalKeyPairGenerator elGamalKeyPairGenerator = new ElGamalKeyPairGenerator(elGamalEncryptionParameters, subkeyCount, elgamalServiceAPI);
 
-		KeyPair keyPair = elGamalKeyPairGenerator.generate();
-		ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
-		ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
+		final KeyPair keyPair = elGamalKeyPairGenerator.generate();
+		final ElGamalPrivateKey elGamalPrivateKey = getElGamalPrivateKey(keyPair);
+		final ElGamalPublicKey elGamalPublicKey = getElGamalPublicKey(keyPair);
 
-		List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
+		final List<MultipleSharesContainer> containers = target.split(elGamalPrivateKey, numberShares, threshold);
 		assertEquals(numberShares, containers.size());
 
 		// remove two containers to represents some cards not being present at the
@@ -173,13 +173,13 @@ class ElGamalPrivateKeySharesServiceTest {
 		containers.remove(3);
 		assertEquals(threshold, containers.size());
 
-		ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
+		final ElGamalPrivateKey recovered = target.recover(containers, elGamalPublicKey);
 		assertEquals(recovered, elGamalPrivateKey);
 	}
 
-	private ElGamalPublicKey getElGamalPublicKey(KeyPair keyPair) {
+	private ElGamalPublicKey getElGamalPublicKey(final KeyPair keyPair) {
 
-		PublicKey publicKey = keyPair.getPublic();
+		final PublicKey publicKey = keyPair.getPublic();
 
 		ElGamalPublicKeyAdapter elGamalPublicKeyAdapter = null;
 		if (publicKey instanceof ElGamalPublicKeyAdapter) {
@@ -189,9 +189,9 @@ class ElGamalPrivateKeySharesServiceTest {
 		return elGamalPublicKeyAdapter.getPublicKey();
 	}
 
-	private ElGamalPrivateKey getElGamalPrivateKey(KeyPair keyPair) {
+	private ElGamalPrivateKey getElGamalPrivateKey(final KeyPair keyPair) {
 
-		PrivateKey privateKey = keyPair.getPrivate();
+		final PrivateKey privateKey = keyPair.getPrivate();
 
 		ElGamalPrivateKeyAdapter elGamalPrivateKeyAdapter = null;
 		if (privateKey instanceof ElGamalPrivateKeyAdapter) {

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.cryptolib.keystore;
 
@@ -41,7 +41,7 @@ public class KeyStoreReader {
 			final byte[] keyStoreJSONBytes = keyStore.toJSON(password).getBytes(StandardCharsets.UTF_8);
 			return Base64.getEncoder().encodeToString(keyStoreJSONBytes);
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CryptoLibException("Exception while obtaining string representation of keystore: " + e.getMessage(), e);
 		}
 	}
@@ -64,7 +64,7 @@ public class KeyStoreReader {
 			final char[] password = getPasswordFromFile(pathAndFilenameOfPasswordFile, passwordTag);
 			final CryptoAPIExtendedKeyStore ks = keyStoresService.loadKeyStore(in, new PasswordProtection(password));
 			return ks.getPrivateKeyEntry(alias, password);
-		} catch (IOException | GeneralCryptoLibException e) {
+		} catch (final IOException | GeneralCryptoLibException e) {
 			throw new CryptoLibException(e);
 		}
 

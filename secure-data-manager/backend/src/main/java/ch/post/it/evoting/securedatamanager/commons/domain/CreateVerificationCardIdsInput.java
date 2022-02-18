@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.commons.domain;
 
@@ -15,7 +15,7 @@ public class CreateVerificationCardIdsInput {
 		return verificationCardSetId;
 	}
 
-	public void setVerificationCardSetId(String verificationCardSetId) {
+	public void setVerificationCardSetId(final String verificationCardSetId) {
 		this.verificationCardSetId = verificationCardSetId;
 	}
 
@@ -23,7 +23,7 @@ public class CreateVerificationCardIdsInput {
 		return numberOfVerificationCardIds;
 	}
 
-	public void setNumberOfVerificationCardIds(int numberOfVerificationCardIds) {
+	public void setNumberOfVerificationCardIds(final int numberOfVerificationCardIds) {
 		this.numberOfVerificationCardIds = numberOfVerificationCardIds;
 	}
 
@@ -31,7 +31,7 @@ public class CreateVerificationCardIdsInput {
 		return electionEventId;
 	}
 
-	public void setElectionEventId(String electionEventId) {
+	public void setElectionEventId(final String electionEventId) {
 		this.electionEventId = electionEventId;
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -44,9 +44,9 @@ public class SignatureService {
 	 * @throws GeneralCryptoLibException
 	 */
 	public String signCSV(final PrivateKey privateKey, final File csvFile) throws IOException, GeneralCryptoLibException {
-		try (FileInputStream csvFileIn = new FileInputStream(csvFile)) {
+		try (final FileInputStream csvFileIn = new FileInputStream(csvFile)) {
 
-			AsymmetricService asymmetricService = new AsymmetricService();
+			final AsymmetricService asymmetricService = new AsymmetricService();
 			final byte[] signature = asymmetricService.sign(privateKey, csvFileIn);
 
 			return Base64.getEncoder().encodeToString(signature);
@@ -61,7 +61,7 @@ public class SignatureService {
 	 * @throws IOException
 	 */
 	public void saveCSVSignature(final String signatureB64, final Path csvPath) throws IOException {
-		try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvPath.toString() + Constants.SIGN))) {
+		try (final BufferedWriter writer = new BufferedWriter(new FileWriter(csvPath.toString() + Constants.SIGN))) {
 			writer.write(signatureB64);
 			writer.flush();
 		}
@@ -73,16 +73,16 @@ public class SignatureService {
 	 * @param rootPath
 	 * @throws IOException
 	 */
-	public void deleteSignaturesFromCSVs(Path rootPath) throws IOException {
-		try (Stream<Path> pathStream = Files.walk(rootPath, MAX_DIRECTORY_LEVELS_TO_VISIT)) {
-			List<Path> filePaths = pathStream.collect(Collectors.toList());
+	public void deleteSignaturesFromCSVs(final Path rootPath) throws IOException {
+		try (final Stream<Path> pathStream = Files.walk(rootPath, MAX_DIRECTORY_LEVELS_TO_VISIT)) {
+			final List<Path> filePaths = pathStream.collect(Collectors.toList());
 
-			for (Path filePath : filePaths) {
-				Path fileName = filePath.getFileName();
+			for (final Path filePath : filePaths) {
+				final Path fileName = filePath.getFileName();
 				if (fileName == null) {
 					throw new IOException("Invalid file name");
 				}
-				String name = fileName.toString();
+				final String name = fileName.toString();
 				if (name.endsWith(Constants.SIGN)) {
 					Files.deleteIfExists(filePath);
 				}
@@ -94,7 +94,7 @@ public class SignatureService {
 	// Ignore 'Resources should be closed' Sonar's rule since the closing is handled by closing the returned CompositeInputStream.
 	@SuppressWarnings("squid:S2095")
 	public InputStream newCSVAndSignatureInputStream(final Path csvFile) throws IOException {
-		Path signatureFile = csvFile.resolveSibling(csvFile.getFileName() + Constants.SIGN);
+		final Path signatureFile = csvFile.resolveSibling(csvFile.getFileName() + Constants.SIGN);
 
 		InputStream separator = null;
 		InputStream csv = null;
@@ -103,10 +103,10 @@ public class SignatureService {
 			csv = newInputStream(csvFile);
 
 			separator = new ByteArrayInputStream(LINE_SEPARATOR);
-			InputStream signature = newInputStream(signatureFile);
+			final InputStream signature = newInputStream(signatureFile);
 
 			return new CompositeInputStream(csv, separator, signature);
-		} catch (IOException | RuntimeException e) {
+		} catch (final IOException | RuntimeException e) {
 			try {
 				if (csv != null) {
 					csv.close();
@@ -114,7 +114,7 @@ public class SignatureService {
 				if (separator != null) {
 					separator.close();
 				}
-			} catch (IOException e1) {
+			} catch (final IOException e1) {
 				e.addSuppressed(e1);
 			}
 			throw e;

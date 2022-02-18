@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.shares.shares.keys.elgamal;
 
@@ -20,7 +20,7 @@ public final class ElGamalKeyPairGenerator implements KeyPairGenerator {
 
 	private final int subkeyCount;
 
-	public ElGamalKeyPairGenerator(final ElGamalEncryptionParameters encyptionParameters, int subkeyCount, ElGamalServiceAPI elGamalServiceAPI) {
+	public ElGamalKeyPairGenerator(final ElGamalEncryptionParameters encyptionParameters, final int subkeyCount, final ElGamalServiceAPI elGamalServiceAPI) {
 		this.encryptionParameters = encyptionParameters;
 		this.subkeyCount = subkeyCount;
 		this.elGamalServiceAPI = elGamalServiceAPI;
@@ -29,10 +29,10 @@ public final class ElGamalKeyPairGenerator implements KeyPairGenerator {
 	@Override
 	public KeyPair generate() throws KeyException {
 
-		ElGamalKeyPair generatedKeyPair;
+		final ElGamalKeyPair generatedKeyPair;
 		try {
 			generatedKeyPair = elGamalServiceAPI.generateKeyPair(encryptionParameters, subkeyCount);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new KeyException("An error occurred while generating the ElGamal key pair", e);
 		}
 		return new KeyPair(new ElGamalPublicKeyAdapter(generatedKeyPair.getPublicKeys()),

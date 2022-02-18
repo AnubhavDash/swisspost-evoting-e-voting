@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.config.commons.utils;
 
@@ -28,9 +28,9 @@ public class JsonUtils {
 	 * @param json - the json in string format.
 	 * @return the JsonObject corresponding to json string.
 	 */
-	public static JsonObject getJsonObject(String json) {
-		JsonReader jsonReader = Json.createReader(new StringReader(json));
-		JsonObject jsonObject = jsonReader.readObject();
+	public static JsonObject getJsonObject(final String json) {
+		final JsonReader jsonReader = Json.createReader(new StringReader(json));
+		final JsonObject jsonObject = jsonReader.readObject();
 		jsonReader.close();
 		return jsonObject;
 	}
@@ -41,9 +41,9 @@ public class JsonUtils {
 	 * @param json - the json in string format.
 	 * @return the JsonObject corresponding to json string.
 	 */
-	public static JsonArray getJsonArray(String json) {
-		JsonReader jsonReader = Json.createReader(new StringReader(json));
-		JsonArray jsonObject = jsonReader.readArray();
+	public static JsonArray getJsonArray(final String json) {
+		final JsonReader jsonReader = Json.createReader(new StringReader(json));
+		final JsonArray jsonObject = jsonReader.readArray();
 		jsonReader.close();
 		return jsonObject;
 	}
@@ -54,9 +54,9 @@ public class JsonUtils {
 	 * @param jo - json object.
 	 * @return - json object builder with the properties of the original object
 	 */
-	public static JsonObjectBuilder jsonObjectToBuilder(JsonObject jo) {
-		JsonObjectBuilder job = Json.createObjectBuilder();
-		for (Map.Entry<String, JsonValue> entry : jo.entrySet()) {
+	public static JsonObjectBuilder jsonObjectToBuilder(final JsonObject jo) {
+		final JsonObjectBuilder job = Json.createObjectBuilder();
+		for (final Map.Entry<String, JsonValue> entry : jo.entrySet()) {
 			job.add(entry.getKey(), entry.getValue());
 		}
 		return job;

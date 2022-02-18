@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.integration.plugin;
 
@@ -24,14 +24,14 @@ public class SequentialExecutor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(SequentialExecutor.class);
 
-	public void execute(List<String> commands, Parameters parameters, ExecutionListener listener) {
+	public void execute(final List<String> commands, final Parameters parameters, final ExecutionListener listener) {
 
-		for (String command : commands) {
+		for (final String command : commands) {
 			String mockCommand = command;
 			try {
 				// Replace the parameters.
-				String[] partialCommands = replaceParameters(command, parameters);
-				String fullCommand = partialCommands[0];
+				final String[] partialCommands = replaceParameters(command, parameters);
+				final String fullCommand = partialCommands[0];
 				mockCommand = partialCommands[1];
 
 				// Tokenize the command while ignoring quoted parameters. Needed for example for the PRIVATE_KEY, which contains spaces and carriage
@@ -46,27 +46,27 @@ public class SequentialExecutor {
 				final String[] envp = buildCommandEnv();
 
 				// Execute the command.
-				Process proc = Runtime.getRuntime().exec(cmdarray, envp);
+				final Process proc = Runtime.getRuntime().exec(cmdarray, envp);
 
-				InputStream isIn = proc.getInputStream();
+				final InputStream isIn = proc.getInputStream();
 				consumeProcessStream(isIn, listener);
 
-				StringBuilder stringBuilder = new StringBuilder();
-				InputStream isError = proc.getErrorStream();
+				final StringBuilder stringBuilder = new StringBuilder();
+				final InputStream isError = proc.getErrorStream();
 				consumeProcessStream(isError, stringBuilder);
 
 				final int exitValue = proc.waitFor();
 				detectError(exitValue, stringBuilder, mockCommand, listener);
 
-			} catch (IllegalArgumentException e) {
+			} catch (final IllegalArgumentException e) {
 				listener.onError(ResultCode.UNEXPECTED_ERROR.value());
 				listener.onMessage(e.getMessage());
 				LOGGER.error("Error '{}' when executing command: {} : {}", ResultCode.UNEXPECTED_ERROR.value(), mockCommand, e);
-			} catch (RuntimeException | IOException e) {
+			} catch (final RuntimeException | IOException e) {
 				listener.onError(ResultCode.GENERAL_ERROR.value());
 				listener.onMessage(e.getMessage());
 				LOGGER.error("Error '{}' when executing command: {} : {}", ResultCode.GENERAL_ERROR.value(), mockCommand, e);
-			} catch (InterruptedException e) {
+			} catch (final InterruptedException e) {
 				LOGGER.warn("Got interrupted when executing command: {}", mockCommand);
 				Thread.currentThread().interrupt();
 			}
@@ -86,14 +86,14 @@ public class SequentialExecutor {
 	}
 
 	private void consumeProcessStream(final InputStream is, final StringBuilder sb) throws IOException {
-		String error = IOUtils.toString(is, StandardCharsets.UTF_8);
+		final String error = IOUtils.toString(is, StandardCharsets.UTF_8);
 		sb.append(error);
 	}
 
 	private void consumeProcessStream(final InputStream is, final ExecutionListener listener) {
 		try {
-			InputStreamReader isr = new InputStreamReader(is);
-			BufferedReader br = new BufferedReader(isr);
+			final InputStreamReader isr = new InputStreamReader(is);
+			final BufferedReader br = new BufferedReader(isr);
 			String line;
 			LOGGER.debug("Plugin Output ----->>");
 			while ((line = br.readLine()) != null) {
@@ -107,18 +107,18 @@ public class SequentialExecutor {
 				}
 			}
 			LOGGER.debug("<<----- Plugin Output");
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.warn("Failed to read plugin execution output", e);
 		}
 	}
 
-	private String[] replaceParameters(String command, Parameters parameters) {
+	private String[] replaceParameters(final String command, final Parameters parameters) {
 		String partialCommand = command;
 		String replacedCommand = command;
 
-		for (KeyParameter key : KeyParameter.values()) {
+		for (final KeyParameter key : KeyParameter.values()) {
 			if (replacedCommand.contains(key.toString())) {
-				String value = parameters.getParam(key.name());
+				final String value = parameters.getParam(key.name());
 				if (value == null || value.isEmpty()) {
 					throw new IllegalArgumentException("Parameter #" + key.name() + "# is null or empty");
 				} else {
@@ -139,18 +139,18 @@ public class SequentialExecutor {
 	 * In our plugin the error code is always '0' even if it fails internally (unless it throws an uncaught exception). Therefore, we have to infer
 	 * the real exit value from the process outputstream and return it in the 'listener' object
 	 */
-	private void detectError(int exitValue, StringBuilder stringBuilder, String mockCommand, ExecutionListener listener) {
+	private void detectError(final int exitValue, final StringBuilder stringBuilder, final String mockCommand, final ExecutionListener listener) {
 
-		String errorOutput = stringBuilder.toString().trim();
+		final String errorOutput = stringBuilder.toString().trim();
 
 		if (exitValue != 0 || errorOutput.length() > 0) {
 			if (exitValue != 0) {
 				listener.onError(exitValue);
 			} else {
 				try {
-					int actualError = Integer.parseInt(errorOutput);
+					final int actualError = Integer.parseInt(errorOutput);
 					listener.onError(actualError);
-				} catch (NumberFormatException e) {
+				} catch (final NumberFormatException e) {
 					listener.onError(ResultCode.GENERAL_ERROR.value());
 				}
 			}

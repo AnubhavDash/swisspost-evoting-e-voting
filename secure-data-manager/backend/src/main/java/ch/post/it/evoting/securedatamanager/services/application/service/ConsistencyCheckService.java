@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
@@ -41,10 +41,10 @@ public class ConsistencyCheckService {
 	 * @param verifiedGroup
 	 * @return
 	 */
-	public boolean encryptionParamsConsistent(JsonObject encryptionParameters, MathematicalGroup verifiedGroup) {
-		String pAttribute = encryptionParameters.getString(JsonConstants.P);
-		String qAttribute = encryptionParameters.getString(JsonConstants.Q);
-		String gAttribute = encryptionParameters.getString(JsonConstants.G);
+	public boolean encryptionParamsConsistent(final JsonObject encryptionParameters, final MathematicalGroup verifiedGroup) {
+		final String pAttribute = encryptionParameters.getString(JsonConstants.P);
+		final String qAttribute = encryptionParameters.getString(JsonConstants.Q);
+		final String gAttribute = encryptionParameters.getString(JsonConstants.G);
 
 		return verifiedGroup.getP().equals(new BigInteger(pAttribute)) && verifiedGroup.getQ().equals(new BigInteger(qAttribute)) && verifiedGroup
 				.getG().equals(new BigInteger(gAttribute));
@@ -58,22 +58,22 @@ public class ConsistencyCheckService {
 	 * @return
 	 * @throws IOException
 	 */
-	public boolean representationsConsistent(String json, Path verifiedRepresentationsFilePath) throws IOException {
+	public boolean representationsConsistent(final String json, final Path verifiedRepresentationsFilePath) throws IOException {
 
 		boolean consistent = true;
-		Stream<String> representations;
-		try (InputStream streamRepresentations = newInputStream(verifiedRepresentationsFilePath)) {
+		final Stream<String> representations;
+		try (final InputStream streamRepresentations = newInputStream(verifiedRepresentationsFilePath)) {
 
 			// Get the set of representations
 			representations = new BufferedReader(new InputStreamReader(streamRepresentations)).lines();
-			Set<String> representationsSet = representations.collect(Collectors.toSet());
+			final Set<String> representationsSet = representations.collect(Collectors.toSet());
 
 			// Extract the representations used on the Ballot
-			Ballot ballotObject = new ObjectMapper().readValue(json, Ballot.class);
+			final Ballot ballotObject = new ObjectMapper().readValue(json, Ballot.class);
 
 			// Validate the representations used are assigned to the electionEvent
 			if (ballotObject.getContests() != null && !ballotObject.getContests().isEmpty()) {
-				Set<String> representationsUsedForElectionEvent = ballotObject.getContests().stream().map(Contest::getOptions)
+				final Set<String> representationsUsedForElectionEvent = ballotObject.getContests().stream().map(Contest::getOptions)
 						.flatMap(Collection::stream).map(ElectionOption::getRepresentation).collect(Collectors.toSet());
 
 				consistent = representationsSet.containsAll(representationsUsedForElectionEvent);
