@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.io;
 
@@ -10,8 +10,9 @@ import java.io.IOException;
 
 import org.junit.Test;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters.Type;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 
 public class ServicesInputTest {
 
@@ -19,8 +20,7 @@ public class ServicesInputTest {
 
 	@Test
 	public void testDeserialization() throws IOException {
-		ConfigObjectMapper com = new ConfigObjectMapper();
-		ServicesInput sut = com.fromJSONToJava(JSON, ServicesInput.class);
+		ServicesInput sut = new ObjectMapper().readValue(JSON, ServicesInput.class);
 
 		assertTrue(sut.getServiceNames().contains("AU"));
 		assertTrue(sut.getServiceNames().contains("EA"));

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -191,7 +191,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setVn(Long value) {
+	public void setVn(final Long value) {
 		this.vn = value;
 	}
 
@@ -209,7 +209,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCandidateIdentification(String value) {
+	public void setCandidateIdentification(final String value) {
 		this.candidateIdentification = value;
 	}
 
@@ -227,7 +227,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Integer }
 	 */
-	public void setBfSNumberCanton(Integer value) {
+	public void setBfSNumberCanton(final Integer value) {
 		this.bfSNumberCanton = value;
 	}
 
@@ -245,7 +245,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFamilyName(String value) {
+	public void setFamilyName(final String value) {
 		this.familyName = value;
 	}
 
@@ -263,7 +263,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -281,7 +281,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCallName(String value) {
+	public void setCallName(final String value) {
 		this.callName = value;
 	}
 
@@ -299,7 +299,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CandidateTextInformationType }
 	 */
-	public void setCandidateText(CandidateTextInformationType value) {
+	public void setCandidateText(final CandidateTextInformationType value) {
 		this.candidateText = value;
 	}
 
@@ -317,7 +317,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setDateOfBirth(XMLGregorianCalendar value) {
+	public void setDateOfBirth(final XMLGregorianCalendar value) {
 		this.dateOfBirth = value;
 	}
 
@@ -335,7 +335,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSex(String value) {
+	public void setSex(final String value) {
 		this.sex = value;
 	}
 
@@ -353,7 +353,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link OccupationalTitleInformationType }
 	 */
-	public void setOccupationalTitle(OccupationalTitleInformationType value) {
+	public void setOccupationalTitle(final OccupationalTitleInformationType value) {
 		this.occupationalTitle = value;
 	}
 
@@ -371,7 +371,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link PersonMailAddressType }
 	 */
-	public void setContactAddress(PersonMailAddressType value) {
+	public void setContactAddress(final PersonMailAddressType value) {
 		this.contactAddress = value;
 	}
 
@@ -389,7 +389,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link SwissAddressInformationType }
 	 */
-	public void setPoliticalAddress(SwissAddressInformationType value) {
+	public void setPoliticalAddress(final SwissAddressInformationType value) {
 		this.politicalAddress = value;
 	}
 
@@ -407,7 +407,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link AddressInformationType }
 	 */
-	public void setDwellingAddress(AddressInformationType value) {
+	public void setDwellingAddress(final AddressInformationType value) {
 		this.dwellingAddress = value;
 	}
 
@@ -425,7 +425,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Swiss }
 	 */
-	public void setSwiss(Swiss value) {
+	public void setSwiss(final Swiss value) {
 		this.swiss = value;
 	}
 
@@ -443,7 +443,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Foreigner }
 	 */
-	public void setForeigner(Foreigner value) {
+	public void setForeigner(final Foreigner value) {
 		this.foreigner = value;
 	}
 
@@ -461,7 +461,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMrMrs(String value) {
+	public void setMrMrs(final String value) {
 		this.mrMrs = value;
 	}
 
@@ -479,7 +479,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTitle(String value) {
+	public void setTitle(final String value) {
 		this.title = value;
 	}
 
@@ -497,7 +497,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link LanguageType }
 	 */
-	public void setLanguageOfCorrespondence(LanguageType value) {
+	public void setLanguageOfCorrespondence(final LanguageType value) {
 		this.languageOfCorrespondence = value;
 	}
 
@@ -515,7 +515,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setIncumbentYesNo(Boolean value) {
+	public void setIncumbentYesNo(final Boolean value) {
 		this.incumbentYesNo = value;
 	}
 
@@ -533,7 +533,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCandidateReference(String value) {
+	public void setCandidateReference(final String value) {
 		this.candidateReference = value;
 	}
 
@@ -551,7 +551,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link RoleInformationType }
 	 */
-	public void setRole(RoleInformationType value) {
+	public void setRole(final RoleInformationType value) {
 		this.role = value;
 	}
 
@@ -569,7 +569,7 @@ public class CandidateType implements Serializable {
 	 *
 	 * @param value allowed object is {@link PartyAffiliationformationType }
 	 */
-	public void setPartyAffiliation(PartyAffiliationformationType value) {
+	public void setPartyAffiliation(final PartyAffiliationformationType value) {
 		this.partyAffiliation = value;
 	}
 
@@ -627,7 +627,7 @@ public class CandidateType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setResidencePermit(String value) {
+		public void setResidencePermit(final String value) {
 			this.residencePermit = value;
 		}
 
@@ -645,7 +645,7 @@ public class CandidateType implements Serializable {
 		 *
 		 * @param value allowed object is {@link SwissAddressInformationType }
 		 */
-		public void setDwellingAddress(SwissAddressInformationType value) {
+		public void setDwellingAddress(final SwissAddressInformationType value) {
 			this.dwellingAddress = value;
 		}
 
@@ -663,7 +663,7 @@ public class CandidateType implements Serializable {
 		 *
 		 * @param value allowed object is {@link XMLGregorianCalendar }
 		 */
-		public void setInCantonSince(XMLGregorianCalendar value) {
+		public void setInCantonSince(final XMLGregorianCalendar value) {
 			this.inCantonSince = value;
 		}
 
@@ -681,7 +681,7 @@ public class CandidateType implements Serializable {
 		 *
 		 * @param value allowed object is {@link CountryType }
 		 */
-		public void setNationality(CountryType value) {
+		public void setNationality(final CountryType value) {
 			this.nationality = value;
 		}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -189,7 +189,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMrMrs(String value) {
+	public void setMrMrs(final String value) {
 		this.mrMrs = value;
 	}
 
@@ -207,7 +207,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTitle(String value) {
+	public void setTitle(final String value) {
 		this.title = value;
 	}
 
@@ -225,7 +225,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -243,7 +243,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLastName(String value) {
+	public void setLastName(final String value) {
 		this.lastName = value;
 	}
 
@@ -261,7 +261,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setStreet(String value) {
+	public void setStreet(final String value) {
 		this.street = value;
 	}
 
@@ -279,7 +279,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setHouseNumber(String value) {
+	public void setHouseNumber(final String value) {
 		this.houseNumber = value;
 	}
 
@@ -297,7 +297,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDwellingNumber(String value) {
+	public void setDwellingNumber(final String value) {
 		this.dwellingNumber = value;
 	}
 
@@ -315,7 +315,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setPostOfficeBoxText(String value) {
+	public void setPostOfficeBoxText(final String value) {
 		this.postOfficeBoxText = value;
 	}
 
@@ -333,7 +333,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setPostOfficeBoxNumber(Long value) {
+	public void setPostOfficeBoxNumber(final Long value) {
 		this.postOfficeBoxNumber = value;
 	}
 
@@ -351,7 +351,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setZipCode(String value) {
+	public void setZipCode(final String value) {
 		this.zipCode = value;
 	}
 
@@ -369,7 +369,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTown(String value) {
+	public void setTown(final String value) {
 		this.town = value;
 	}
 
@@ -387,7 +387,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCountry(String value) {
+	public void setCountry(final String value) {
 		this.country = value;
 	}
 
@@ -549,7 +549,7 @@ public class PhysicalAddressType {
 	 *
 	 * @param value allowed object is {@link FrankingAreaType }
 	 */
-	public void setFrankingArea(FrankingAreaType value) {
+	public void setFrankingArea(final FrankingAreaType value) {
 		this.frankingArea = value;
 	}
 

@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;

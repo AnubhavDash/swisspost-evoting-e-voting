@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -104,7 +104,7 @@ public class DwellingAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setStreet(String value) {
+	public void setStreet(final String value) {
 		this.street = value;
 	}
 
@@ -122,7 +122,7 @@ public class DwellingAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setHouseNumber(String value) {
+	public void setHouseNumber(final String value) {
 		this.houseNumber = value;
 	}
 
@@ -140,7 +140,7 @@ public class DwellingAddressType {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setSwissZipCode(Long value) {
+	public void setSwissZipCode(final Long value) {
 		this.swissZipCode = value;
 	}
 
@@ -158,7 +158,7 @@ public class DwellingAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setForeignZipCode(String value) {
+	public void setForeignZipCode(final String value) {
 		this.foreignZipCode = value;
 	}
 
@@ -176,7 +176,7 @@ public class DwellingAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTown(String value) {
+	public void setTown(final String value) {
 		this.town = value;
 	}
 

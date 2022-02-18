@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.tenant.service;
 
@@ -22,7 +22,6 @@ import org.bouncycastle.pkcs.PKCS10CertificationRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.config.tenant.CertificatePropertiesConstants;
 import ch.post.it.evoting.config.tenant.exception.CertificateServiceException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
@@ -33,6 +32,7 @@ import ch.post.it.evoting.cryptolib.certificates.factory.X509CertificateGenerato
 import ch.post.it.evoting.cryptolib.certificates.factory.builders.CertificateDataBuilder;
 import ch.post.it.evoting.cryptolib.certificates.service.CertificatesService;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 
 @Service
 public class CertificateService {

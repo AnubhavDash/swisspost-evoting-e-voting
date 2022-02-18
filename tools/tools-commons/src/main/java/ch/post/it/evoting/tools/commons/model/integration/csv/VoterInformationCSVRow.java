@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.csv;
 
@@ -43,7 +43,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param fields the fields
 	 */
-	public VoterInformationCSVRow(String[] fields) {
+	public VoterInformationCSVRow(final String[] fields) {
 		setVotingCardId(fields[0].trim());
 		setBallotId(fields[1].trim());
 		setCredentialId(fields[2].trim());
@@ -68,7 +68,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param verificationCardId the verification card id
 	 */
-	public void setVerificationCardId(String verificationCardId) {
+	public void setVerificationCardId(final String verificationCardId) {
 		verificationCardID = verificationCardId;
 	}
 
@@ -86,7 +86,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param electionEventId the election event id
 	 */
-	public void setElectionEventId(String electionEventId) {
+	public void setElectionEventId(final String electionEventId) {
 		electionEventID = electionEventId;
 	}
 
@@ -104,7 +104,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param credentialId the credential id
 	 */
-	public void setCredentialId(String credentialId) {
+	public void setCredentialId(final String credentialId) {
 		this.credentialId = credentialId;
 	}
 
@@ -122,7 +122,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param ballotId the ballot id
 	 */
-	public void setBallotId(String ballotId) {
+	public void setBallotId(final String ballotId) {
 		this.ballotId = ballotId;
 	}
 
@@ -140,7 +140,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param votingCardId the voting card id
 	 */
-	public void setVotingCardId(String votingCardId) {
+	public void setVotingCardId(final String votingCardId) {
 		this.votingCardId = votingCardId;
 	}
 
@@ -158,7 +158,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param voterInformationColumn4 the voter information column 4
 	 */
-	public void setVoterInformationColumn4(String voterInformationColumn4) {
+	public void setVoterInformationColumn4(final String voterInformationColumn4) {
 		this.voterInformationColumn4 = voterInformationColumn4;
 	}
 
@@ -176,7 +176,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param votingCardSetID the voting card set id
 	 */
-	public void setVotingCardSetID(String votingCardSetID) {
+	public void setVotingCardSetID(final String votingCardSetID) {
 		this.votingCardSetID = votingCardSetID;
 	}
 
@@ -194,7 +194,7 @@ public class VoterInformationCSVRow implements Serializable {
 	 *
 	 * @param verificationCardSetID the verification card set id
 	 */
-	public void setVerificationCardSetID(String verificationCardSetID) {
+	public void setVerificationCardSetID(final String verificationCardSetID) {
 		this.verificationCardSetID = verificationCardSetID;
 	}
 }

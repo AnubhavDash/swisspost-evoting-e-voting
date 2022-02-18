@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -132,7 +132,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAddressLine1(String value) {
+	public void setAddressLine1(final String value) {
 		this.addressLine1 = value;
 	}
 
@@ -150,7 +150,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAddressLine2(String value) {
+	public void setAddressLine2(final String value) {
 		this.addressLine2 = value;
 	}
 
@@ -168,7 +168,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setStreet(String value) {
+	public void setStreet(final String value) {
 		this.street = value;
 	}
 
@@ -186,7 +186,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setHouseNumber(String value) {
+	public void setHouseNumber(final String value) {
 		this.houseNumber = value;
 	}
 
@@ -204,7 +204,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDwellingNumber(String value) {
+	public void setDwellingNumber(final String value) {
 		this.dwellingNumber = value;
 	}
 
@@ -222,7 +222,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setPostOfficeBoxNumber(Long value) {
+	public void setPostOfficeBoxNumber(final Long value) {
 		this.postOfficeBoxNumber = value;
 	}
 
@@ -240,7 +240,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setPostOfficeBoxText(String value) {
+	public void setPostOfficeBoxText(final String value) {
 		this.postOfficeBoxText = value;
 	}
 
@@ -258,7 +258,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLocality(String value) {
+	public void setLocality(final String value) {
 		this.locality = value;
 	}
 
@@ -276,7 +276,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTown(String value) {
+	public void setTown(final String value) {
 		this.town = value;
 	}
 
@@ -294,7 +294,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setSwissZipCode(Long value) {
+	public void setSwissZipCode(final Long value) {
 		this.swissZipCode = value;
 	}
 
@@ -312,7 +312,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSwissZipCodeAddOn(String value) {
+	public void setSwissZipCodeAddOn(final String value) {
 		this.swissZipCodeAddOn = value;
 	}
 
@@ -330,7 +330,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Integer }
 	 */
-	public void setSwissZipCodeId(Integer value) {
+	public void setSwissZipCodeId(final Integer value) {
 		this.swissZipCodeId = value;
 	}
 
@@ -348,7 +348,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setForeignZipCode(String value) {
+	public void setForeignZipCode(final String value) {
 		this.foreignZipCode = value;
 	}
 
@@ -366,7 +366,7 @@ public class AddressInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CountryType }
 	 */
-	public void setCountry(CountryType value) {
+	public void setCountry(final CountryType value) {
 		this.country = value;
 	}
 

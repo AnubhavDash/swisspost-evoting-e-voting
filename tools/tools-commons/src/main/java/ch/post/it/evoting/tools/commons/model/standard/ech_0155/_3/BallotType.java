@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -121,7 +121,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotIdentification(String value) {
+	public void setBallotIdentification(final String value) {
 		this.ballotIdentification = value;
 	}
 
@@ -139,7 +139,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setBallotPosition(BigInteger value) {
+	public void setBallotPosition(final BigInteger value) {
 		this.ballotPosition = value;
 	}
 
@@ -157,7 +157,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BallotDescriptionInformationType }
 	 */
-	public void setBallotDescription(BallotDescriptionInformationType value) {
+	public void setBallotDescription(final BallotDescriptionInformationType value) {
 		this.ballotDescription = value;
 	}
 
@@ -175,7 +175,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotGroup(String value) {
+	public void setBallotGroup(final String value) {
 		this.ballotGroup = value;
 	}
 
@@ -193,7 +193,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link StandardBallot }
 	 */
-	public void setStandardBallot(StandardBallot value) {
+	public void setStandardBallot(final StandardBallot value) {
 		this.standardBallot = value;
 	}
 
@@ -211,7 +211,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link VariantBallot }
 	 */
-	public void setVariantBallot(VariantBallot value) {
+	public void setVariantBallot(final VariantBallot value) {
 		this.variantBallot = value;
 	}
 
@@ -229,7 +229,7 @@ public class BallotType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ExtensionType }
 	 */
-	public void setExtension(ExtensionType value) {
+	public void setExtension(final ExtensionType value) {
 		this.extension = value;
 	}
 
@@ -291,7 +291,7 @@ public class BallotType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setQuestionIdentification(String value) {
+		public void setQuestionIdentification(final String value) {
 			this.questionIdentification = value;
 		}
 
@@ -309,7 +309,7 @@ public class BallotType implements Serializable {
 		 *
 		 * @param value allowed object is {@link AnswerInformationType }
 		 */
-		public void setAnswerType(AnswerInformationType value) {
+		public void setAnswerType(final AnswerInformationType value) {
 			this.answerType = value;
 		}
 
@@ -327,7 +327,7 @@ public class BallotType implements Serializable {
 		 *
 		 * @param value allowed object is {@link BallotQuestionType }
 		 */
-		public void setBallotQuestion(BallotQuestionType value) {
+		public void setBallotQuestion(final BallotQuestionType value) {
 			this.ballotQuestion = value;
 		}
 

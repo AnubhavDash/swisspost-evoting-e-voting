@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.tenant.service;
 
@@ -17,7 +17,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.config.tenant.CertificatePropertiesConstants;
 import ch.post.it.evoting.config.tenant.ValidationException;
 import ch.post.it.evoting.config.tenant.commands.GenerateTenantParametersHolder;
 import ch.post.it.evoting.config.tenant.commands.UpdateTenantParametersHolder;
@@ -27,6 +26,7 @@ import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certific
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.factory.CryptoExtendedKeyStoreWithPBKDF;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.tools.commons.utils.PasswordCleaner;
 
 @Service

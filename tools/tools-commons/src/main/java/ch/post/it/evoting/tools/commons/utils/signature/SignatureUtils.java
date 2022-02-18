@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.utils.signature;
@@ -57,11 +57,11 @@ public class SignatureUtils {
 		if (electionExportPath != null && !electionExportPath.isEmpty() && electionEventId != null && !electionEventId.isEmpty()) {
 
 			// Read electionExport
-			JsonFileUtils jsonFileUtils = new JsonFileUtils();
-			ElectionExport electionExport = jsonFileUtils.readFromFile(Paths.get(electionExportPath), ElectionExport.class);
+			final JsonFileUtils jsonFileUtils = new JsonFileUtils();
+			final ElectionExport electionExport = jsonFileUtils.readFromFile(Paths.get(electionExportPath), ElectionExport.class);
 
 			// Search the election event in electionExport
-			Optional<ElectionEvent> opEE = electionExport.getElectionEvents().stream()
+			final Optional<ElectionEvent> opEE = electionExport.getElectionEvents().stream()
 					.filter(ee -> ee.getId() != null && ee.getId().equals(electionEventId)).findFirst();
 
 			String filename = null;
@@ -85,25 +85,25 @@ public class SignatureUtils {
 	 * @return
 	 * @throws GeneralCryptoLibException
 	 */
-	public static boolean chainVerifier(X509Certificate leafCertificate, X509Certificate[] chain, X509Certificate trustedCaCertificate)
+	public static boolean chainVerifier(final X509Certificate leafCertificate, X509Certificate[] chain, final X509Certificate trustedCaCertificate)
 			throws GeneralCryptoLibException, ValidationException {
 
-		boolean validChain;
+		final boolean validChain;
 
 		chain = cleanChainOfTrustedCA(chain, trustedCaCertificate);
 
 		// To get subject dn
-		CryptoX509Certificate wrappedCertificate = new CryptoX509Certificate(leafCertificate);
+		final CryptoX509Certificate wrappedCertificate = new CryptoX509Certificate(leafCertificate);
 
-		X509DistinguishedName[] subjectDns = Arrays.stream(chain).map(c -> {
+		final X509DistinguishedName[] subjectDns = Arrays.stream(chain).map(c -> {
 			try {
 				return new CryptoX509Certificate(c).getSubjectDn();
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new RuntimeException(e);
 			}
 		}).toArray(size -> new X509DistinguishedName[size]);
 
-		X509CertificateChainValidator chainValidator = new X509CertificateChainValidator(leafCertificate, X509CertificateType.SIGN,
+		final X509CertificateChainValidator chainValidator = new X509CertificateChainValidator(leafCertificate, X509CertificateType.SIGN,
 				wrappedCertificate.getSubjectDn(), chain, subjectDns, trustedCaCertificate);
 
 		validChain = chainValidator.validate().isEmpty();
@@ -117,18 +117,18 @@ public class SignatureUtils {
 	 * @param chain
 	 * @param trustedCaCertificate
 	 */
-	private static X509Certificate[] cleanChainOfTrustedCA(X509Certificate[] chain, X509Certificate trustedCaCertificate) {
+	private static X509Certificate[] cleanChainOfTrustedCA(final X509Certificate[] chain, final X509Certificate trustedCaCertificate) {
 
 		X509Certificate[] cleanedChain = new X509Certificate[0];
 
 		if (chain != null && chain.length > 0) {
-			List<X509Certificate> chainList = new ArrayList<>(Arrays.asList(chain));
-			Iterator<X509Certificate> it = chainList.iterator();
+			final List<X509Certificate> chainList = new ArrayList<>(Arrays.asList(chain));
+			final Iterator<X509Certificate> it = chainList.iterator();
 			int i = 0;
 			int trustedCA = -1;
 			while (it.hasNext()) {
 				i++;
-				X509Certificate cert = it.next();
+				final X509Certificate cert = it.next();
 				if (cert.equals(trustedCaCertificate)) {
 					trustedCA = i;
 				}
@@ -150,7 +150,7 @@ public class SignatureUtils {
 	 * @return the certificate
 	 * @throws BaseException
 	 */
-	public static Certificate extractPublicKeyFromCertificate(String certificateString) throws BaseException {
+	public static Certificate extractPublicKeyFromCertificate(final String certificateString) throws BaseException {
 
 		Certificate certificate = null;
 
@@ -160,7 +160,7 @@ public class SignatureUtils {
 
 		try {
 			certificate = PemUtils.certificateFromPem(certificateString);
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			LogHelper.log(LogAction.APP, e.getMessage(), ErrorCode.UNEXPECTED_ERROR, LogSeverity.ERROR);
 			throw new BaseException("Unable to get certificate from String. Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, e);
 		}
@@ -175,7 +175,7 @@ public class SignatureUtils {
 	 * @return the Certificate
 	 * @throws BaseException
 	 */
-	public static Certificate getCertificateFromPath(String certificatePath) throws BaseException {
+	public static Certificate getCertificateFromPath(final String certificatePath) throws BaseException {
 
 		Certificate certificate = null;
 
@@ -183,16 +183,16 @@ public class SignatureUtils {
 			throw new BaseException("Path to certificate not found", ErrorCode.FILE_NOT_FOUND);
 		}
 
-		byte[] encoded;
+		final byte[] encoded;
 		try {
 			encoded = Files.readAllBytes(Paths.get(certificatePath));
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new BaseException("Error reading " + certificatePath + ". Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, e);
 		}
 
 		try {
 			certificate = PemUtils.certificateFromPem(new String(encoded, StandardCharsets.UTF_8));
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new BaseException("Error getting " + certificatePath + ". Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, e);
 		}
 
@@ -206,7 +206,7 @@ public class SignatureUtils {
 	 * @return the top CA certificate
 	 * @throws ValidationException
 	 */
-	public static X509Certificate getTopCAFromChain(List<X509Certificate> chainCertificates) throws ValidationException {
+	public static X509Certificate getTopCAFromChain(final List<X509Certificate> chainCertificates) throws ValidationException {
 
 		X509Certificate caCertificate = null;
 
@@ -216,8 +216,8 @@ public class SignatureUtils {
 			// intermediate or subordinate CA which issuer certificate is not in
 			// chain.
 
-			List<String> subjectDN = chainCertificates.stream().map(c -> c.getSubjectDN().getName()).collect(Collectors.toList());
-			for (X509Certificate cert : chainCertificates) {
+			final List<String> subjectDN = chainCertificates.stream().map(c -> c.getSubjectDN().getName()).collect(Collectors.toList());
+			for (final X509Certificate cert : chainCertificates) {
 				if (cert != null && cert.getIssuerDN() != null && cert.getIssuerDN().getName() != null && !cert.getIssuerDN().getName().isEmpty() && (
 						!subjectDN.contains(cert.getIssuerDN().getName()) || cert.getIssuerDN().getName().equals(cert.getSubjectDN().getName()))) {
 					caCertificate = cert;
@@ -244,18 +244,18 @@ public class SignatureUtils {
 		String caPath = null;
 
 		if (chainPath != null && !chainPath.isEmpty()) {
-			Map<X509Certificate, String> certificatePathMap = new HashMap<>();
-			List<X509Certificate> x509Certificates = chainPath.stream().map(c -> {
+			final Map<X509Certificate, String> certificatePathMap = new HashMap<>();
+			final List<X509Certificate> x509Certificates = chainPath.stream().map(c -> {
 				try {
-					X509Certificate cert = (X509Certificate) getCertificateFromPath(c);
+					final X509Certificate cert = (X509Certificate) getCertificateFromPath(c);
 					certificatePathMap.put(cert, c);
 					return cert;
-				} catch (BaseException e) {
+				} catch (final BaseException e) {
 					throw new RuntimeException(e);
 				}
 			}).collect(Collectors.toList());
 
-			X509Certificate topCa = getTopCAFromChain(x509Certificates);
+			final X509Certificate topCa = getTopCAFromChain(x509Certificates);
 			if (topCa != null) {
 				caPath = certificatePathMap.get(topCa);
 			}
@@ -271,7 +271,7 @@ public class SignatureUtils {
 	 * @return lfCert
 	 * @throws BaseException
 	 */
-	public static X509Certificate removeLeafCertificateFromChain(List<X509Certificate> certChain) throws BaseException {
+	public static X509Certificate removeLeafCertificateFromChain(final List<X509Certificate> certChain) throws BaseException {
 
 		X509Certificate lfCert = null;
 
@@ -281,12 +281,12 @@ public class SignatureUtils {
 
 		} else if (certChain != null && !certChain.isEmpty()) {
 
-			List<String> issuers = certChain.stream().map(c -> c.getIssuerDN().getName()).collect(Collectors.toList());
+			final List<String> issuers = certChain.stream().map(c -> c.getIssuerDN().getName()).collect(Collectors.toList());
 
-			Iterator<X509Certificate> it = certChain.iterator();
+			final Iterator<X509Certificate> it = certChain.iterator();
 			boolean alreadyRemoved = false;
 			while (it.hasNext()) {
-				X509Certificate cert = it.next();
+				final X509Certificate cert = it.next();
 				if (cert.getSubjectDN() != null && cert.getSubjectDN().getName() != null && !issuers.contains(cert.getSubjectDN().getName())) {
 					if (alreadyRemoved) {
 						throw new BaseException("Found more than one client certificate in chain", ErrorCode.CONTENT_NOT_VALID);

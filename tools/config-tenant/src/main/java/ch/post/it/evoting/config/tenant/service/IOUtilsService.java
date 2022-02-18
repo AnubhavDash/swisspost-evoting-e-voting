@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.tenant.service;
 
@@ -12,10 +12,11 @@ import java.nio.file.Path;
 
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.tenant.ConfigurationInput;
 import ch.post.it.evoting.config.tenant.exception.IOUtilsServiceException;
 import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 
 @Service
 public class IOUtilsService {
@@ -24,10 +25,9 @@ public class IOUtilsService {
 	public CredentialProperties getCredentialProperties() {
 		URL url = this.getClass().getResource("/" + KEYS_CONFIG_FILENAME);
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
 		ConfigurationInput configurationInput;
 		try {
-			configurationInput = configObjectMapper.fromJSONFileToJava(new File(url.toURI()), ConfigurationInput.class);
+			configurationInput = new ObjectMapper().readValue(new File(url.toURI()), ConfigurationInput.class);
 		} catch (IOException | URISyntaxException e) {
 			throw new IOUtilsServiceException("Error reading the keys_config.json file", e);
 		}

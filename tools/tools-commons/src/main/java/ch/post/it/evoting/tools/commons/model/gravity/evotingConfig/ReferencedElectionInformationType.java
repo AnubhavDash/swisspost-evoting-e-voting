@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -71,7 +71,7 @@ public class ReferencedElectionInformationType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReferencedElection(String value) {
+	public void setReferencedElection(final String value) {
 		this.referencedElection = value;
 	}
 
@@ -89,7 +89,7 @@ public class ReferencedElectionInformationType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setElectionRelation(BigInteger value) {
+	public void setElectionRelation(final BigInteger value) {
 		this.electionRelation = value;
 	}
 

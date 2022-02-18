@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.utils;
 
@@ -19,15 +19,16 @@ public class ChainValidator {
 		// Intentionally left blank.
 	}
 
-	public static void validateChain(Certificate trustedCertificate, Certificate[] chain, Certificate subjectCertificate, X509CertificateType type)
+	public static void validateChain(
+			final Certificate trustedCertificate, final Certificate[] chain, final Certificate subjectCertificate, final X509CertificateType type)
 			throws GeneralCryptoLibException {
 		// Trusted certificate
 		// Get X509 certificate
-		X509Certificate rootCA = (X509Certificate) trustedCertificate;
+		final X509Certificate rootCA = (X509Certificate) trustedCertificate;
 
 		// Get X509 certificate
-		X509Certificate signerCertificate = (X509Certificate) subjectCertificate;
-		X509DistinguishedName subjectDnTenantCA = getDistinguishName(signerCertificate);
+		final X509Certificate signerCertificate = (X509Certificate) subjectCertificate;
+		final X509DistinguishedName subjectDnTenantCA = getDistinguishName(signerCertificate);
 
 		X509Certificate[] certificateChain = {};
 		X509DistinguishedName[] subjectDns = {};
@@ -47,29 +48,29 @@ public class ChainValidator {
 		validateCert(signerCertificate, subjectDnTenantCA, type, certificateChain, subjectDns, rootCA);
 	}
 
-	public static void validateChain(Certificate rootCertificate, Certificate subjectCertificate, X509CertificateType type)
+	public static void validateChain(final Certificate rootCertificate, final Certificate subjectCertificate, final X509CertificateType type)
 			throws GeneralCryptoLibException {
-		Certificate[] nullChain = new Certificate[] {};
+		final Certificate[] nullChain = new Certificate[] {};
 		validateChain(rootCertificate, nullChain, subjectCertificate, type);
 	}
 
-	private static X509DistinguishedName getDistinguishName(X509Certificate x509Cert) throws GeneralCryptoLibException {
-		CryptoX509Certificate wrappedCertificate = new CryptoX509Certificate(x509Cert);
+	private static X509DistinguishedName getDistinguishName(final X509Certificate x509Cert) throws GeneralCryptoLibException {
+		final CryptoX509Certificate wrappedCertificate = new CryptoX509Certificate(x509Cert);
 		return wrappedCertificate.getSubjectDn();
 	}
 
-	private static void validateCert(X509Certificate certLeaf, X509DistinguishedName subjectDnsLeaf, X509CertificateType certType,
-			X509Certificate[] certChain, X509DistinguishedName[] subjectDns, X509Certificate certTrusted) throws GeneralCryptoLibException {
-		X509CertificateChainValidator certificateChainValidator = createCertificateChainValidator(certLeaf, subjectDnsLeaf, certType, certChain,
+	private static void validateCert(final X509Certificate certLeaf, final X509DistinguishedName subjectDnsLeaf, final X509CertificateType certType,
+			final X509Certificate[] certChain, final X509DistinguishedName[] subjectDns, final X509Certificate certTrusted) throws GeneralCryptoLibException {
+		final X509CertificateChainValidator certificateChainValidator = createCertificateChainValidator(certLeaf, subjectDnsLeaf, certType, certChain,
 				subjectDns, certTrusted);
-		List<String> failedValidations = certificateChainValidator.validate();
+		final List<String> failedValidations = certificateChainValidator.validate();
 		if (!(failedValidations == null || failedValidations.isEmpty())) {
 			throw new GeneralCryptoLibException("Failed validation of chain:\n" + String.join("\n", failedValidations));
 		}
 	}
 
-	private static X509CertificateChainValidator createCertificateChainValidator(X509Certificate certLeaf, X509DistinguishedName subjectDnsLeaf,
-			X509CertificateType certType, X509Certificate[] certChain, X509DistinguishedName[] subjectDns, X509Certificate certTrusted)
+	private static X509CertificateChainValidator createCertificateChainValidator(final X509Certificate certLeaf, final X509DistinguishedName subjectDnsLeaf,
+			final X509CertificateType certType, final X509Certificate[] certChain, final X509DistinguishedName[] subjectDns, final X509Certificate certTrusted)
 			throws GeneralCryptoLibException {
 
 		return new X509CertificateChainValidator(certLeaf, certType, subjectDnsLeaf, certChain, subjectDns, certTrusted);

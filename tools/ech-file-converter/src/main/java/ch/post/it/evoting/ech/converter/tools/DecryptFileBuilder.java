@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.ech.converter.tools;
 
@@ -71,7 +71,7 @@ public class DecryptFileBuilder {
 	 * @return the result
 	 * @throws BaseException
 	 */
-	public Results buildDecryptFile(String ballotsPath, String decryptedOutputName, DataConfig dataConfig, final String csrPath,
+	public Results buildDecryptFile(final String ballotsPath, final String decryptedOutputName, final DataConfig dataConfig, final String csrPath,
 			final String electionExportPath, final String electionEventId, final List<String> abCaChainPath, final boolean verifySign)
 			throws BaseException {
 		LogHelper.log(LogAction.SDF, "Starting creation of evoting-decrypt file", LogSeverity.DEBUG);
@@ -81,7 +81,7 @@ public class DecryptFileBuilder {
 			throw new ValidationException("Data config file is not valid", ErrorCode.CONTENT_NOT_VALID);
 		}
 
-		Results result = new Results();
+		final Results result = new Results();
 		result.setContestIdentification(dataConfig.getElectionEvent().getAlias());
 		result.setBallotsBox(
 				getBallotBoxList(ballotsPath, decryptedOutputName, dataConfig, csrPath, electionExportPath, electionEventId, abCaChainPath,
@@ -106,43 +106,43 @@ public class DecryptFileBuilder {
 	 * @return the list of ballot boxes
 	 * @throws BaseException
 	 */
-	private List<BallotBoxType> getBallotBoxList(String ballotsPath, String decryptedOutputName, DataConfig dataConfig, final String csrPath,
+	private List<BallotBoxType> getBallotBoxList(final String ballotsPath, final String decryptedOutputName, final DataConfig dataConfig, final String csrPath,
 			final String electionExportPath, final String electionEventId, final List<String> abCaChainPath, final boolean verifySign)
 			throws BaseException {
 
-		List<BallotBoxType> ballotBoxList;
+		final List<BallotBoxType> ballotBoxList;
 
-		File[] ballotFiles = getBallotFiles(ballotsPath);
+		final File[] ballotFiles = getBallotFiles(ballotsPath);
 		ballotBoxList = new ArrayList<>();
 		// Check in ballot folders
-		for (File ballotDirectory : ballotFiles) {
+		for (final File ballotDirectory : ballotFiles) {
 
-			File[] ballotboxesFiles = getBallotBoxFiles(ballotDirectory);
+			final File[] ballotboxesFiles = getBallotBoxFiles(ballotDirectory);
 
 			// Check in ballot box folders
-			for (File ballotBoxDirectory : ballotboxesFiles) {
+			for (final File ballotBoxDirectory : ballotboxesFiles) {
 
 				LogHelper.log(LogAction.SDF, "Searching for decryptedOutput file in folder " + ballotBoxDirectory.getAbsolutePath(),
 						LogSeverity.DEBUG);
 
-				String decryptedFilePath = ballotBoxDirectory.getPath() + File.separator + decryptedOutputName;
-				File decryptedFile = new File(decryptedFilePath);
+				final String decryptedFilePath = ballotBoxDirectory.getPath() + File.separator + decryptedOutputName;
+				final File decryptedFile = new File(decryptedFilePath);
 
 				if (decryptedFile.exists()) {
 					if (verifySign) {
 						LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
-						VerifierMetadata verifier = new VerifierMetadata();
+						final VerifierMetadata verifier = new VerifierMetadata();
 						verifier.verifySignatureOfFiles(electionExportPath, csrPath, electionEventId, abCaChainPath, decryptedFilePath);
 					}
 
 					LogHelper.log(LogAction.SDF, "Reading " + decryptedFile.getAbsolutePath() + " file", LogSeverity.DEBUG);
 
 					// Get data from decrypted csv
-					List<String[]> decryptedContent = CsvFileUtils.readCsv(decryptedFilePath, null, false);
+					final List<String[]> decryptedContent = CsvFileUtils.readCsv(decryptedFilePath, null, false);
 
 					// Create ballot box for sdf
-					BallotBoxType ballotBox = new BallotBoxType();
-					DCBallotBox bbFromDataConfig = dataConfig.getElectionEvent().getBallotBoxes().stream()
+					final BallotBoxType ballotBox = new BallotBoxType();
+					final DCBallotBox bbFromDataConfig = dataConfig.getElectionEvent().getBallotBoxes().stream()
 							.filter(o -> ballotBoxDirectory.getAbsolutePath().contains(o.getId())).findFirst().get();
 
 					ballotBox.setBallotBoxIdentification(bbFromDataConfig.getAuthId());
@@ -166,14 +166,14 @@ public class DecryptFileBuilder {
 	 * @return the list of files
 	 * @throws BaseException
 	 */
-	private File[] getBallotFiles(String ballotsPath) throws BaseException {
+	private File[] getBallotFiles(final String ballotsPath) throws BaseException {
 
-		File ballotsDirectory = new File(ballotsPath);
+		final File ballotsDirectory = new File(ballotsPath);
 		if (!ballotsDirectory.exists()) {
 			throw new DirectoryException("Folder containing ballots does not exist", ErrorCode.FILE_NOT_FOUND);
 		}
 
-		File[] ballotFiles = ballotsDirectory.listFiles();
+		final File[] ballotFiles = ballotsDirectory.listFiles();
 
 		if (ballotFiles == null) {
 			throw new DirectoryException("Folder containing ballots is empty", ErrorCode.FILE_NOT_FOUND);
@@ -189,19 +189,19 @@ public class DecryptFileBuilder {
 	 * @return the lits of files
 	 * @throws BaseException
 	 */
-	private File[] getBallotBoxFiles(File ballotDirectory) throws BaseException {
+	private File[] getBallotBoxFiles(final File ballotDirectory) throws BaseException {
 
 		LogHelper.log(LogAction.SDF, "Searching in folder " + ballotDirectory.getAbsolutePath(), LogSeverity.DEBUG);
 
-		String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
-		File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
+		final String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
+		final File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
 
 		if (!ballotBoxesDirectory.exists()) {
 			throw new DirectoryException("There is not a folder called ballotBoxes in " + ballotDirectory.getName() + " folder",
 					ErrorCode.FILE_NOT_FOUND);
 		}
 
-		File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
+		final File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
 		if (ballotboxesFiles == null) {
 			throw new DirectoryException("Folder containing ballot boxes is empty", ErrorCode.FILE_NOT_FOUND);
 		}
@@ -218,7 +218,7 @@ public class DecryptFileBuilder {
 	 * @return the list of counting circles
 	 * @throws ValidationException
 	 */
-	private List<CountingCircleType> getCountingCircleList(List<DCCountingCircle> ccFromDataConfig, List<String[]> decryptedContent, String auth)
+	private List<CountingCircleType> getCountingCircleList(final List<DCCountingCircle> ccFromDataConfig, final List<String[]> decryptedContent, final String auth)
 			throws ValidationException {
 
 		LogHelper.log(LogAction.SDF, "Getting counting circle", LogSeverity.DEBUG);
@@ -227,10 +227,10 @@ public class DecryptFileBuilder {
 			throw new ValidationException("Counting circle is empty for data config", ErrorCode.CONTENT_NOT_VALID);
 		}
 
-		List<CountingCircleType> ccList = new ArrayList<>();
+		final List<CountingCircleType> ccList = new ArrayList<>();
 
-		for (DCCountingCircle cc : ccFromDataConfig) {
-			CountingCircleType countingCircle = new CountingCircleType();
+		for (final DCCountingCircle cc : ccFromDataConfig) {
+			final CountingCircleType countingCircle = new CountingCircleType();
 			countingCircle.setCountingCircleIdentification(cc.getId());
 			countingCircle.setDomainOfInfluence(getDomainOfInfluenceList(cc.getDomainOfInfluence(), decryptedContent, auth));
 			ccList.add(countingCircle);
@@ -247,8 +247,8 @@ public class DecryptFileBuilder {
 	 * @return the list of dois
 	 * @throws ValidationException
 	 */
-	private List<DomainOfInfluenceType> getDomainOfInfluenceList(List<DCDomainOfInfluence> doiListFromDataConfig, List<String[]> decryptedContent,
-			String auth) throws ValidationException {
+	private List<DomainOfInfluenceType> getDomainOfInfluenceList(final List<DCDomainOfInfluence> doiListFromDataConfig, final List<String[]> decryptedContent,
+			final String auth) throws ValidationException {
 
 		LogHelper.log(LogAction.SDF, "Getting domain of influence", LogSeverity.DEBUG);
 
@@ -256,8 +256,8 @@ public class DecryptFileBuilder {
 			throw new ValidationException("Domain of influence is empty for data config", ErrorCode.CONTENT_NOT_VALID);
 		}
 
-		List<DomainOfInfluenceType> doiList = new ArrayList<>();
-		for (DCDomainOfInfluence doi : doiListFromDataConfig) {
+		final List<DomainOfInfluenceType> doiList = new ArrayList<>();
+		for (final DCDomainOfInfluence doi : doiListFromDataConfig) {
 			doiList.add(getDoi(doi, decryptedContent, auth));
 		}
 
@@ -272,16 +272,16 @@ public class DecryptFileBuilder {
 	 * @param auth
 	 * @return the domain of influence
 	 */
-	private DomainOfInfluenceType getDoi(DCDomainOfInfluence doiListFromDataConfig, List<String[]> decryptedContent, String auth) {
-		DomainOfInfluenceType doi = new DomainOfInfluenceType();
+	private DomainOfInfluenceType getDoi(final DCDomainOfInfluence doiListFromDataConfig, final List<String[]> decryptedContent, final String auth) {
+		final DomainOfInfluenceType doi = new DomainOfInfluenceType();
 		doi.setDomainOfInfluenceIdentification(doiListFromDataConfig.getId());
 		// Vote
-		List<VoteType> voteList = getVoteList(doiListFromDataConfig.getVotes(), decryptedContent, auth);
+		final List<VoteType> voteList = getVoteList(doiListFromDataConfig.getVotes(), decryptedContent, auth);
 		if (voteList != null && !voteList.isEmpty()) {
 			doi.setVote(voteList);
 		}
 		// Election
-		List<ElectionType> electionList = getElectionList(doiListFromDataConfig.getElections(), decryptedContent, auth);
+		final List<ElectionType> electionList = getElectionList(doiListFromDataConfig.getElections(), decryptedContent, auth);
 		if (electionList != null && !electionList.isEmpty()) {
 			doi.setElection(electionList);
 		}
@@ -296,7 +296,7 @@ public class DecryptFileBuilder {
 	 * @param decryptedContent
 	 * @return the list of votes
 	 */
-	private List<VoteType> getVoteList(List<DCVote> votes, List<String[]> decryptedContent, String auth) {
+	private List<VoteType> getVoteList(final List<DCVote> votes, final List<String[]> decryptedContent, final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting vote list", LogSeverity.DEBUG);
 
@@ -304,13 +304,13 @@ public class DecryptFileBuilder {
 
 		if (votes != null && !votes.isEmpty()) {
 			voteList = new ArrayList<>();
-			for (DCVote v : votes) {
-				VoteType vote = new VoteType();
+			for (final DCVote v : votes) {
+				final VoteType vote = new VoteType();
 				vote.setVoteIdentification(v.getAlias());
 				// Get a map with identifier by prime number
-				Map<String, String> answerByPrimeNumberMap = getAnswerByPrimeNumberMap(v.getQuestions());
+				final Map<String, String> answerByPrimeNumberMap = getAnswerByPrimeNumberMap(v.getQuestions());
 				// Get a list of ballot with chosen answers
-				List<BallotVoteType> ballotList = getBallotVoteList(answerByPrimeNumberMap, decryptedContent, auth);
+				final List<BallotVoteType> ballotList = getBallotVoteList(answerByPrimeNumberMap, decryptedContent, auth);
 				vote.setBallot(ballotList);
 				voteList.add(vote);
 			}
@@ -325,18 +325,18 @@ public class DecryptFileBuilder {
 	 * @param questions
 	 * @return the map
 	 */
-	private Map<String, String> getAnswerByPrimeNumberMap(List<DCQuestion> questions) {
+	private Map<String, String> getAnswerByPrimeNumberMap(final List<DCQuestion> questions) {
 
 		LogHelper.log(LogAction.SDF, "Getting answers by prime number map", LogSeverity.DEBUG);
 
-		Map<String, String> answerByPrimeNumberMap = new HashMap<>();
+		final Map<String, String> answerByPrimeNumberMap = new HashMap<>();
 
 		if (questions != null && !questions.isEmpty()) {
 			// Search in data config to get a map of answer's
 			// alias by prime number.
-			for (DCQuestion q : questions) {
+			for (final DCQuestion q : questions) {
 				if (q.getOptions() != null) {
-					for (DCAnswer answer : q.getOptions()) {
+					for (final DCAnswer answer : q.getOptions()) {
 						if (answer != null && answer.getAlias() != null && !answer.getAlias().isEmpty()) {
 							answerByPrimeNumberMap.put(answer.getPrimeNumber().toString(), answer.getAlias());
 						}
@@ -355,7 +355,7 @@ public class DecryptFileBuilder {
 	 * @param decryptedContent
 	 * @return the list of votes
 	 */
-	private List<BallotVoteType> getBallotVoteList(Map<String, String> answerByPrimeNumberMap, List<String[]> decryptedContent, String auth) {
+	private List<BallotVoteType> getBallotVoteList(final Map<String, String> answerByPrimeNumberMap, final List<String[]> decryptedContent, final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting list of answers", LogSeverity.DEBUG);
 
@@ -363,19 +363,19 @@ public class DecryptFileBuilder {
 
 		if (decryptedContent != null && !decryptedContent.isEmpty() && answerByPrimeNumberMap != null && !answerByPrimeNumberMap.isEmpty()) {
 			ballotList = new ArrayList<>();
-			for (String[] row : decryptedContent) {
+			for (final String[] row : decryptedContent) {
 				// In each change of authorization, a ballot is added
 				if (usedAuth.isEmpty() || !usedAuth.equals(auth)) {
 					castedBallot++;
 				}
 				// Get chosen answers for ballot
-				List<String> chosenAnswerIdentificationList = new ArrayList<>();
-				for (String s : row) {
+				final List<String> chosenAnswerIdentificationList = new ArrayList<>();
+				for (final String s : row) {
 					if (answerByPrimeNumberMap.get(s) != null) {
 						chosenAnswerIdentificationList.add(answerByPrimeNumberMap.get(s));
 					}
 				}
-				BallotVoteType ballot = new BallotVoteType();
+				final BallotVoteType ballot = new BallotVoteType();
 				ballot.setChosenAnswerIdentification(chosenAnswerIdentificationList);
 				ballotList.add(ballot);
 			}
@@ -386,15 +386,14 @@ public class DecryptFileBuilder {
 	}
 
 	/**
-	 * This method returns a list of election with the chosen candidates and
-	 * lists.
+	 * This method returns a list of election with the chosen candidates and lists.
 	 *
 	 * @param elections
 	 * @param decryptedContent
 	 * @param auth
 	 * @return the list of elections
 	 */
-	private List<ElectionType> getElectionList(List<DCElection> elections, List<String[]> decryptedContent, String auth) {
+	private List<ElectionType> getElectionList(final List<DCElection> elections, final List<String[]> decryptedContent, final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting election list", LogSeverity.DEBUG);
 
@@ -402,7 +401,7 @@ public class DecryptFileBuilder {
 
 		if (elections != null && !elections.isEmpty()) {
 			electionList = new ArrayList<>();
-			for (DCElection dcElection : elections) {
+			for (final DCElection dcElection : elections) {
 
 				// Maps of identification by prime number
 				Map<String, String> listsByPrimeNumberMap = null;
@@ -419,11 +418,11 @@ public class DecryptFileBuilder {
 				}
 
 				// Get ballots with chosen lists and candidates
-				List<BallotElectionType> ballotElectionList = getBallotElectionList(listsByPrimeNumberMap, candidatesByPrimeNumberMap,
+				final List<BallotElectionType> ballotElectionList = getBallotElectionList(listsByPrimeNumberMap, candidatesByPrimeNumberMap,
 						candidatesListByPrimeNumberMap, dcElection.getWriteIns(), decryptedContent, auth);
 
 				// Create election
-				ElectionType election = new ElectionType();
+				final ElectionType election = new ElectionType();
 				election.setElectionIdentification(dcElection.getAlias());
 				election.setBallot(ballotElectionList);
 				electionList.add(election);
@@ -439,14 +438,14 @@ public class DecryptFileBuilder {
 	 * @param lists
 	 * @return the map
 	 */
-	private Map<String, String> getOptionByPrimeNumberMapList(List<DCList> lists) {
+	private Map<String, String> getOptionByPrimeNumberMapList(final List<DCList> lists) {
 
 		LogHelper.log(LogAction.SDF, "Getting list by prime number map", LogSeverity.DEBUG);
 
-		Map<String, String> optionByPrimeNumberMap = new HashMap<>();
+		final Map<String, String> optionByPrimeNumberMap = new HashMap<>();
 
 		if (lists != null && !lists.isEmpty()) {
-			for (DCList list : lists) {
+			for (final DCList list : lists) {
 				if (list.getAlias() != null && list.getPrimeNumber() != null) {
 					optionByPrimeNumberMap.put(list.getPrimeNumber().toString(), list.getAlias());
 				}
@@ -462,16 +461,16 @@ public class DecryptFileBuilder {
 	 * @param lists
 	 * @return the map
 	 */
-	private Map<String, String> getOptionByPrimeNumberMapCandidateList(List<DCList> lists, List<DCCandidate> candidates) {
+	private Map<String, String> getOptionByPrimeNumberMapCandidateList(final List<DCList> lists, final List<DCCandidate> candidates) {
 
-		Map<String, String> optionByPrimeNumberMapCandidateList = new HashMap<>();
+		final Map<String, String> optionByPrimeNumberMapCandidateList = new HashMap<>();
 
 		if (lists != null && !lists.isEmpty()) {
-			for (DCList list : lists) {
+			for (final DCList list : lists) {
 				if (list.getCandidatePositions() != null && !list.getCandidatePositions().isEmpty()) {
-					for (DCCandidatePosition candidatePosition : list.getCandidatePositions()) {
+					for (final DCCandidatePosition candidatePosition : list.getCandidatePositions()) {
 						if (candidatePosition.getPrimeNumber() != null && !candidatePosition.getPrimeNumber().isEmpty()) {
-							for (BigInteger primeNumber : candidatePosition.getPrimeNumber()) {
+							for (final BigInteger primeNumber : candidatePosition.getPrimeNumber()) {
 								optionByPrimeNumberMapCandidateList.put(primeNumber.toString(), candidatePosition.getCandidateListId());
 							}
 						}
@@ -479,9 +478,9 @@ public class DecryptFileBuilder {
 				}
 			}
 		} else if (candidates != null && !candidates.isEmpty()) {
-			for (DCCandidate candidate : candidates) {
+			for (final DCCandidate candidate : candidates) {
 				if (candidate.isBlank() && candidate.getPrimeNumber() != null && !candidate.getPrimeNumber().isEmpty()) {
-					for (BigInteger primeNumber : candidate.getPrimeNumber()) {
+					for (final BigInteger primeNumber : candidate.getPrimeNumber()) {
 						optionByPrimeNumberMapCandidateList.put(primeNumber.toString(), candidate.getAlias());
 					}
 				}
@@ -498,18 +497,18 @@ public class DecryptFileBuilder {
 	 * @param candidates
 	 * @return the map
 	 */
-	private Map<String, String> getOptionByPrimeNumberMapCandidateId(List<DCList> lists, List<DCCandidate> candidates) {
+	private Map<String, String> getOptionByPrimeNumberMapCandidateId(final List<DCList> lists, final List<DCCandidate> candidates) {
 
-		Map<String, String> optionByPrimeNumberMapCandidate = new HashMap<>();
+		final Map<String, String> optionByPrimeNumberMapCandidate = new HashMap<>();
 
 		if (lists != null && !lists.isEmpty()) {
 			// Map for blank candidates when list & candidates
-			for (DCList list : lists) {
+			for (final DCList list : lists) {
 				if (list.getCandidatePositions() != null && !list.getCandidatePositions().isEmpty()) {
-					for (DCCandidatePosition candidatePosition : list.getCandidatePositions()) {
+					for (final DCCandidatePosition candidatePosition : list.getCandidatePositions()) {
 						if (candidatePosition.getPrimeNumber() != null && !candidatePosition.getPrimeNumber().isEmpty() && candidatePosition
 								.isBlank()) {
-							for (BigInteger primeNumber : candidatePosition.getPrimeNumber()) {
+							for (final BigInteger primeNumber : candidatePosition.getPrimeNumber()) {
 								if (candidatePosition.isBlank()) {
 									optionByPrimeNumberMapCandidate.put(primeNumber.toString(), null);
 								}
@@ -520,9 +519,9 @@ public class DecryptFileBuilder {
 			}
 		} else if (candidates != null && !candidates.isEmpty()) {
 			// Map for candidates when only candidates
-			for (DCCandidate candidate : candidates) {
+			for (final DCCandidate candidate : candidates) {
 				if (!candidate.isBlank() && candidate.getPrimeNumber() != null && !candidate.getPrimeNumber().isEmpty()) {
-					for (BigInteger primeNumber : candidate.getPrimeNumber()) {
+					for (final BigInteger primeNumber : candidate.getPrimeNumber()) {
 						optionByPrimeNumberMapCandidate.put(primeNumber.toString(), candidate.getAlias());
 					}
 				}
@@ -542,8 +541,8 @@ public class DecryptFileBuilder {
 	 * @param auth
 	 * @return the list of ballot election
 	 */
-	private List<BallotElectionType> getBallotElectionList(Map<String, String> listsByPrimeNumberMap, Map<String, String> candidatesByPrimeNumberMap,
-			Map<String, String> candidatesListByPrimeNumberMap, List<String> writeInsOfElection, List<String[]> decryptedContent, String auth) {
+	private List<BallotElectionType> getBallotElectionList(final Map<String, String> listsByPrimeNumberMap, final Map<String, String> candidatesByPrimeNumberMap,
+			final Map<String, String> candidatesListByPrimeNumberMap, final List<String> writeInsOfElection, final List<String[]> decryptedContent, final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting list of ballot election", LogSeverity.DEBUG);
 
@@ -551,13 +550,13 @@ public class DecryptFileBuilder {
 
 		if (decryptedContent != null && !decryptedContent.isEmpty()) {
 			ballotElectionList = new ArrayList<>();
-			for (String[] pnRow : decryptedContent) {
+			for (final String[] pnRow : decryptedContent) {
 				// In each change of authorization, a ballot is added
 				if (usedAuth.isEmpty() || !usedAuth.equals(auth)) {
 					castedBallot++;
 				}
 
-				BallotElectionType ballot = new BallotElectionType();
+				final BallotElectionType ballot = new BallotElectionType();
 				fillBallot(pnRow, listsByPrimeNumberMap, candidatesByPrimeNumberMap, candidatesListByPrimeNumberMap, writeInsOfElection, ballot);
 				ballotElectionList.add(ballot);
 			}
@@ -577,15 +576,15 @@ public class DecryptFileBuilder {
 	 * @param writeInsOfElection
 	 * @param ballot
 	 */
-	private void fillBallot(String[] pnRow, Map<String, String> listsByPrimeNumberMap, Map<String, String> candidatesByPrimeNumberMap,
-			Map<String, String> candidatesListByPrimeNumberMap, List<String> writeInsOfElection, BallotElectionType ballot) {
+	private void fillBallot(final String[] pnRow, final Map<String, String> listsByPrimeNumberMap, final Map<String, String> candidatesByPrimeNumberMap,
+			final Map<String, String> candidatesListByPrimeNumberMap, final List<String> writeInsOfElection, final BallotElectionType ballot) {
 
 		if (pnRow != null) {
-			List<String> chosenCandidateIdentificationList = new ArrayList<>();
-			List<String> chosenCandidateListIdentificationList = new ArrayList<>();
-			List<String> chosenWriteInsCandidateValueList = new ArrayList<>();
+			final List<String> chosenCandidateIdentificationList = new ArrayList<>();
+			final List<String> chosenCandidateListIdentificationList = new ArrayList<>();
+			final List<String> chosenWriteInsCandidateValueList = new ArrayList<>();
 
-			for (String primeNumber : pnRow) {
+			for (final String primeNumber : pnRow) {
 				// Set chosen list id
 				if (listsByPrimeNumberMap != null && !listsByPrimeNumberMap.isEmpty() && listsByPrimeNumberMap.get(primeNumber) != null) {
 					ballot.setChosenListIdentification(listsByPrimeNumberMap.get(primeNumber));
@@ -605,7 +604,7 @@ public class DecryptFileBuilder {
 					chosenCandidateIdentificationList.add(candidatesByPrimeNumberMap.get(primeNumber));
 					// Chosen options for writeIns
 				} else if (primeNumber.contains(ConverterConstants.PATTERN_SPLIT_WRITE_INS)) {
-					String[] splitedString = primeNumber.split(ConverterConstants.PATTERN_SPLIT_WRITE_INS);
+					final String[] splitedString = primeNumber.split(ConverterConstants.PATTERN_SPLIT_WRITE_INS);
 					if (splitedString != null && splitedString.length == 2 && writeInsOfElection != null && writeInsOfElection
 							.contains(splitedString[0])) {
 						chosenWriteInsCandidateValueList.add(splitedString[1]);

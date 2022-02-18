@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -104,7 +104,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAuthorizationIdentification(String value) {
+	public void setAuthorizationIdentification(final String value) {
 		this.authorizationIdentification = value;
 	}
 
@@ -122,7 +122,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAuthorizationName(String value) {
+	public void setAuthorizationName(final String value) {
 		this.authorizationName = value;
 	}
 
@@ -140,7 +140,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAuthorizationAlias(String value) {
+	public void setAuthorizationAlias(final String value) {
 		this.authorizationAlias = value;
 	}
 
@@ -154,7 +154,7 @@ public class AuthorizationType {
 	/**
 	 * Sets the value of the authorizationTest property.
 	 */
-	public void setAuthorizationTest(boolean value) {
+	public void setAuthorizationTest(final boolean value) {
 		this.authorizationTest = value;
 	}
 
@@ -172,7 +172,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setAuthorizationFromDate(XMLGregorianCalendar value) {
+	public void setAuthorizationFromDate(final XMLGregorianCalendar value) {
 		this.authorizationFromDate = value;
 	}
 
@@ -190,7 +190,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setAuthorizationToDate(XMLGregorianCalendar value) {
+	public void setAuthorizationToDate(final XMLGregorianCalendar value) {
 		this.authorizationToDate = value;
 	}
 
@@ -208,7 +208,7 @@ public class AuthorizationType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setAuthorizationGracePeriod(BigInteger value) {
+	public void setAuthorizationGracePeriod(final BigInteger value) {
 		this.authorizationGracePeriod = value;
 	}
 

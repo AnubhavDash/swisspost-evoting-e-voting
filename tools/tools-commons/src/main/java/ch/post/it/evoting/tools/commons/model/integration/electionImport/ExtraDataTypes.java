@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -35,7 +35,7 @@ public class ExtraDataTypes implements Serializable {
 	@JsonProperty("candidateType")
 	private List<Type1> candidateType = null;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<>();
+	private final Map<String, Object> additionalProperties = new HashMap<>();
 
 	@JsonProperty("questionType")
 	public List<Type1> getQuestionType() {
@@ -43,7 +43,7 @@ public class ExtraDataTypes implements Serializable {
 	}
 
 	@JsonProperty("questionType")
-	public void setQuestionType(List<Type1> question) {
+	public void setQuestionType(final List<Type1> question) {
 		this.questionType = question;
 	}
 
@@ -53,7 +53,7 @@ public class ExtraDataTypes implements Serializable {
 	}
 
 	@JsonProperty("answerType")
-	public void setAnswerType(List<Type1> answer) {
+	public void setAnswerType(final List<Type1> answer) {
 		this.answerType = answer;
 	}
 
@@ -63,7 +63,7 @@ public class ExtraDataTypes implements Serializable {
 	}
 
 	@JsonProperty("listType")
-	public void setListType(List<Type1> listType) {
+	public void setListType(final List<Type1> listType) {
 		this.listType = listType;
 	}
 
@@ -73,7 +73,7 @@ public class ExtraDataTypes implements Serializable {
 	}
 
 	@JsonProperty("candidateType")
-	public void setCandidateType(List<Type1> candidateType) {
+	public void setCandidateType(final List<Type1> candidateType) {
 		this.candidateType = candidateType;
 	}
 
@@ -83,7 +83,7 @@ public class ExtraDataTypes implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 

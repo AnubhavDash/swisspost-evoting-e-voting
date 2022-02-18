@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -50,7 +50,7 @@ public class IncumbentType {
 	/**
 	 * Sets the value of the incumbent property.
 	 */
-	public void setIncumbent(boolean value) {
+	public void setIncumbent(final boolean value) {
 		this.incumbent = value;
 	}
 
@@ -68,7 +68,7 @@ public class IncumbentType {
 	 *
 	 * @param value allowed object is {@link IncumbentTextType }
 	 */
-	public void setIncumbentText(IncumbentTextType value) {
+	public void setIncumbentText(final IncumbentTextType value) {
 		this.incumbentText = value;
 	}
 

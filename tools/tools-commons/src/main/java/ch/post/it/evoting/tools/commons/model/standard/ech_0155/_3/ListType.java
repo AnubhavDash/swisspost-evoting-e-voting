@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -98,7 +98,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setListIdentification(String value) {
+	public void setListIdentification(final String value) {
 		this.listIdentification = value;
 	}
 
@@ -116,7 +116,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setListIndentureNumber(String value) {
+	public void setListIndentureNumber(final String value) {
 		this.listIndentureNumber = value;
 	}
 
@@ -134,7 +134,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ListDescriptionInformationType }
 	 */
-	public void setListDescription(ListDescriptionInformationType value) {
+	public void setListDescription(final ListDescriptionInformationType value) {
 		this.listDescription = value;
 	}
 
@@ -152,7 +152,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setListOrderOfPrecedence(BigInteger value) {
+	public void setListOrderOfPrecedence(final BigInteger value) {
 		this.listOrderOfPrecedence = value;
 	}
 
@@ -170,7 +170,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setTotalPositionsOnList(BigInteger value) {
+	public void setTotalPositionsOnList(final BigInteger value) {
 		this.totalPositionsOnList = value;
 	}
 
@@ -204,7 +204,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setEmptyListPositions(BigInteger value) {
+	public void setEmptyListPositions(final BigInteger value) {
 		this.emptyListPositions = value;
 	}
 
@@ -222,7 +222,7 @@ public class ListType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setRefListInfo(String value) {
+	public void setRefListInfo(final String value) {
 		this.refListInfo = value;
 	}
 

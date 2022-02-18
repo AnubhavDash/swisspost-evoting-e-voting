@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -48,7 +48,7 @@ public class EIContest implements Serializable {
 	@JsonProperty("questions")
 	private List<Question> questions = null;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
+	private final Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
 	@JsonProperty("entityId")
 	public String getEntityId() {
@@ -56,7 +56,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("entityId")
-	public void setEntityId(String entityId) {
+	public void setEntityId(final String entityId) {
 		this.entityId = entityId;
 	}
 
@@ -66,7 +66,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("title")
-	public void setTitle(String title) {
+	public void setTitle(final String title) {
 		this.title = title;
 	}
 
@@ -76,7 +76,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("alias")
-	public void setAlias(String alias) {
+	public void setAlias(final String alias) {
 		this.alias = alias;
 	}
 
@@ -86,7 +86,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("description")
-	public void setDescription(String description) {
+	public void setDescription(final String description) {
 		this.description = description;
 	}
 
@@ -96,7 +96,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("explanationText")
-	public void setExplanationText(String explanationText) {
+	public void setExplanationText(final String explanationText) {
 		this.explanationText = explanationText;
 	}
 
@@ -106,7 +106,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("template")
-	public void setTemplate(String template) {
+	public void setTemplate(final String template) {
 		this.template = template;
 	}
 
@@ -116,7 +116,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("fullBlank")
-	public void setFullBlank(String fullBlank) {
+	public void setFullBlank(final String fullBlank) {
 		this.fullBlank = fullBlank;
 	}
 
@@ -126,7 +126,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("extraDataTypes")
-	public void setExtraDataTypes(ExtraDataTypes extraDataTypes) {
+	public void setExtraDataTypes(final ExtraDataTypes extraDataTypes) {
 		this.extraDataTypes = extraDataTypes;
 	}
 
@@ -136,7 +136,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("attributes")
-	public void setAttributes(List<Attribute> attributes) {
+	public void setAttributes(final List<Attribute> attributes) {
 		this.attributes = attributes;
 	}
 
@@ -146,7 +146,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonProperty("questions")
-	public void setQuestions(List<Question> questions) {
+	public void setQuestions(final List<Question> questions) {
 		this.questions = questions;
 	}
 
@@ -156,7 +156,7 @@ public class EIContest implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 

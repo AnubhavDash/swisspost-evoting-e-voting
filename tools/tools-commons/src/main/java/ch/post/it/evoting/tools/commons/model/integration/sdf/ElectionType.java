@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -70,7 +70,7 @@ public class ElectionType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setElectionIdentification(String value) {
+	public void setElectionIdentification(final String value) {
 		this.electionIdentification = value;
 	}
 
@@ -101,7 +101,7 @@ public class ElectionType implements Serializable {
 	/**
 	 * @param ballot the ballot to set
 	 */
-	public void setBallot(List<BallotElectionType> ballot) {
+	public void setBallot(final List<BallotElectionType> ballot) {
 		this.ballot = ballot;
 	}
 

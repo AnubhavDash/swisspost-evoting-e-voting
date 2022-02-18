@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.constants;
@@ -10,9 +10,9 @@ public enum EaTypesEnum {
 
 	DATE_OF_BIRTH("birthDate");
 
-	private String value;
+	private final String value;
 
-	EaTypesEnum(String value) {
+	EaTypesEnum(final String value) {
 		this.value = value;
 	}
 
@@ -20,8 +20,8 @@ public enum EaTypesEnum {
 	 * @param v
 	 * @return
 	 */
-	public static EaTypesEnum fromValue(String v) {
-		for (EaTypesEnum c : EaTypesEnum.values()) {
+	public static EaTypesEnum fromValue(final String v) {
+		for (final EaTypesEnum c : EaTypesEnum.values()) {
 			if (c.value.equals(v)) {
 				return c;
 			}

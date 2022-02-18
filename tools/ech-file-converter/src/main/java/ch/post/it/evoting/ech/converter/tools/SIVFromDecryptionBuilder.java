@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.ech.converter.tools;
 
@@ -48,46 +48,46 @@ public class SIVFromDecryptionBuilder {
 	public static List<SIVDecryptionCSVRow> buildSIVDecryptionCsvRows(final String ballotSourcePath, final String decryptionFileNamePrefix,
 			final String csrPath, final String electionExportPath, final String electionEventId, final List<String> abCaChainPath,
 			final Boolean verifySign) throws BaseException {
-		List<SIVDecryptionCSVRow> sivDecryptionCSVRowList = new ArrayList<>();
+		final List<SIVDecryptionCSVRow> sivDecryptionCSVRowList = new ArrayList<>();
 		LogHelper.log(LogAction.SIV_FROM_DECRYPTION, "Starting creation of SIV from decryption file", LogSeverity.DEBUG);
 		sivDecryptionCSVRowList.add(createHeaders());
 
-		File ballotsDirectory = new File(ballotSourcePath);
+		final File ballotsDirectory = new File(ballotSourcePath);
 
 		if (!ballotsDirectory.exists()) {
 			throw new DirectoryException("Folder containing ballots does not exist", ErrorCode.FILE_NOT_FOUND);
 		}
 
-		File[] ballotFiles = ballotsDirectory.listFiles();
+		final File[] ballotFiles = ballotsDirectory.listFiles();
 
 		if (ballotFiles == null) {
 			throw new DirectoryException("Folder containing ballots is empty", ErrorCode.FILE_NOT_FOUND);
 		}
 
-		for (File ballotDirectory : ballotFiles) {
+		for (final File ballotDirectory : ballotFiles) {
 
 			LogHelper.log(LogAction.SIV_FROM_DECRYPTION, "Searching in folder " + ballotDirectory.getAbsolutePath(), LogSeverity.DEBUG);
-			String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
+			final String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
 
-			File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
+			final File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
 
 			if (!ballotBoxesDirectory.exists()) {
 				throw new DirectoryException("There is not a folder called ballotBoxes in " + ballotDirectory.getName() + " folder",
 						ErrorCode.FILE_NOT_FOUND);
 			}
 
-			File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
+			final File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
 
 			if (ballotboxesFiles == null) {
 				throw new DirectoryException("Folder containing ballotboxes is empty", ErrorCode.FILE_NOT_FOUND);
 			}
 
-			for (File ballotBoxDirectory : ballotboxesFiles) {
+			for (final File ballotBoxDirectory : ballotboxesFiles) {
 
 				LogHelper.log(LogAction.SIV_FROM_DECRYPTION,
 						"Searching for file pattern " + decryptionFileNamePrefix + " in folder " + ballotBoxDirectory.getAbsolutePath(),
 						LogSeverity.DEBUG);
-				File[] ballotBoxFiles = ballotBoxDirectory.listFiles(new FilenameFilter() {
+				final File[] ballotBoxFiles = ballotBoxDirectory.listFiles(new FilenameFilter() {
 					@Override
 					public boolean accept(final File dir, final String name) {
 						return name.startsWith(decryptionFileNamePrefix) && name.endsWith(".csv");
@@ -98,16 +98,16 @@ public class SIVFromDecryptionBuilder {
 					throw new DirectoryException("Folder containing ballotboxes is empty", ErrorCode.FILE_NOT_FOUND);
 				}
 
-				for (File ballotBoxFile : ballotBoxFiles) {
+				for (final File ballotBoxFile : ballotBoxFiles) {
 					if (verifySign) {
 						LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
-						VerifierMetadata verifier = new VerifierMetadata();
+						final VerifierMetadata verifier = new VerifierMetadata();
 						verifier.verifySignatureOfFiles(electionExportPath, csrPath, electionEventId, abCaChainPath, ballotBoxFile.getAbsolutePath());
 					}
 
-					List<String[]> rows = CsvFileUtils.readCsv(ballotBoxFile.getPath(), null, false);
+					final List<String[]> rows = CsvFileUtils.readCsv(ballotBoxFile.getPath(), null, false);
 
-					for (String[] row : rows) {
+					for (final String[] row : rows) {
 						sivDecryptionCSVRowList.add(new SIVDecryptionCSVRow(row));
 					}
 				}

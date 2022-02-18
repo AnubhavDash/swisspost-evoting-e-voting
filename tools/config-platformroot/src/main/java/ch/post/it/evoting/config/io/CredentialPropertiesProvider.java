@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.io;
 
@@ -8,10 +8,11 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.commons.exception.CredentialPropertiesProviderException;
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
 import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 
 public class CredentialPropertiesProvider {
 	private static final String KEYS_CONFIG_FILENAME = "keys_config.json";
@@ -21,9 +22,8 @@ public class CredentialPropertiesProvider {
 	public CredentialPropertiesProvider() {
 		URL url = this.getClass().getResource("/" + KEYS_CONFIG_FILENAME);
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
 		try {
-			configurationInput = configObjectMapper.fromJSONFileToJava(new File(url.toURI()), ConfigurationInput.class);
+			configurationInput = new ObjectMapper().readValue(new File(url.toURI()), ConfigurationInput.class);
 		} catch (IOException | URISyntaxException e) {
 			throw new CredentialPropertiesProviderException("An error occurred while reading the internal configuration file", e);
 		}

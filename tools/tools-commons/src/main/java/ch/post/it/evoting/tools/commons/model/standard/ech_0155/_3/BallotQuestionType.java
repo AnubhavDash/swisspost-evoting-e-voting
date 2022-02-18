@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -95,7 +95,7 @@ public class BallotQuestionType implements Serializable {
 	/**
 	 * @param ballotQuestionInfo the ballotQuestionInfo to set
 	 */
-	public void setBallotQuestionInfo(List<BallotQuestionInfo> ballotQuestionInfo) {
+	public void setBallotQuestionInfo(final List<BallotQuestionInfo> ballotQuestionInfo) {
 		this.ballotQuestionInfo = ballotQuestionInfo;
 	}
 
@@ -164,7 +164,7 @@ public class BallotQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -182,7 +182,7 @@ public class BallotQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setBallotQuestionTitle(String value) {
+		public void setBallotQuestionTitle(final String value) {
 			this.ballotQuestionTitle = value;
 		}
 
@@ -200,7 +200,7 @@ public class BallotQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setBallotQuestion(String value) {
+		public void setBallotQuestion(final String value) {
 			this.ballotQuestion = value;
 		}
 

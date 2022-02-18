@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -80,7 +80,7 @@ public class CountingCircleResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CountingCircleType }
 	 */
-	public void setCountingCircle(CountingCircleType value) {
+	public void setCountingCircle(final CountingCircleType value) {
 		this.countingCircle = value;
 	}
 
@@ -98,7 +98,7 @@ public class CountingCircleResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link VotingCardsInformationType }
 	 */
-	public void setVotingCardsInformation(VotingCardsInformationType value) {
+	public void setVotingCardsInformation(final VotingCardsInformationType value) {
 		this.votingCardsInformation = value;
 	}
 
@@ -121,7 +121,7 @@ public class CountingCircleResultsType implements Serializable {
 	/**
 	 * @param voteResults the voteResults to set
 	 */
-	public void setVoteResults(List<VoteResultType> voteResults) {
+	public void setVoteResults(final List<VoteResultType> voteResults) {
 		this.voteResults = voteResults;
 	}
 
@@ -144,7 +144,7 @@ public class CountingCircleResultsType implements Serializable {
 	/**
 	 * @param electionResults the electionResults to set
 	 */
-	public void setElectionResults(List<ElectionResultType> electionResults) {
+	public void setElectionResults(final List<ElectionResultType> electionResults) {
 		this.electionResults = electionResults;
 	}
 
@@ -162,7 +162,7 @@ public class CountingCircleResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ExtensionType }
 	 */
-	public void setExtension(ExtensionType value) {
+	public void setExtension(final ExtensionType value) {
 		this.extension = value;
 	}
 

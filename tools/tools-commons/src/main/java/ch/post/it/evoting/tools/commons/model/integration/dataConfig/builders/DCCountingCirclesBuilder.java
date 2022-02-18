@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig.builders;
 
@@ -23,7 +23,7 @@ public class DCCountingCirclesBuilder {
 	/**
 	 * Domain of influence builder
 	 */
-	private DCDomainOfInfluenceBuilder doiBuilder = new DCDomainOfInfluenceBuilder();
+	private final DCDomainOfInfluenceBuilder doiBuilder = new DCDomainOfInfluenceBuilder();
 
 	/**
 	 * Build counting circles list.
@@ -31,11 +31,11 @@ public class DCCountingCirclesBuilder {
 	 * @param countingCircles the counting circles
 	 * @return the list
 	 */
-	public List<DCCountingCircle> buildCountingCircles(List<BallotBoxCCWrapper> countingCircles) {
+	public List<DCCountingCircle> buildCountingCircles(final List<BallotBoxCCWrapper> countingCircles) {
 
-		List<DCCountingCircle> ccList = new ArrayList<>();
+		final List<DCCountingCircle> ccList = new ArrayList<>();
 
-		for (BallotBoxCCWrapper ccWrapper : countingCircles) {
+		for (final BallotBoxCCWrapper ccWrapper : countingCircles) {
 			ccList.add(buildCountingCircle(ccWrapper));
 		}
 
@@ -48,12 +48,12 @@ public class DCCountingCirclesBuilder {
 	 * @param entry ballotbox wrapper
 	 * @return the counting circle
 	 */
-	private DCCountingCircle buildCountingCircle(BallotBoxCCWrapper entry) {
+	private DCCountingCircle buildCountingCircle(final BallotBoxCCWrapper entry) {
 		LogHelper.log(LogAction.DATA_CONFIG, "Building DC for Counting Circle " + entry.getCountingCircleId(), LogSeverity.DEBUG);
 
-		DCCountingCircle dcCountingCircle = new DCCountingCircle().withId(entry.getCountingCircleId());
-		DCDomainOfInfluence doi = doiBuilder.buildDomainOfInfluence(entry);
-		List<DCDomainOfInfluence> doiList = new ArrayList<DCDomainOfInfluence>();
+		final DCCountingCircle dcCountingCircle = new DCCountingCircle().withId(entry.getCountingCircleId());
+		final DCDomainOfInfluence doi = doiBuilder.buildDomainOfInfluence(entry);
+		final List<DCDomainOfInfluence> doiList = new ArrayList<DCDomainOfInfluence>();
 		doiList.add(doi);
 		dcCountingCircle.setDomainOfInfluence(doiList);
 
@@ -68,7 +68,7 @@ public class DCCountingCirclesBuilder {
 	 * @param electionExportContests the election export contests
 	 * @return the list
 	 */
-	public List<DCCountingCircle> updateCountingCircles(List<DCCountingCircle> targetCountingCircles, List<Contest> electionExportContests) {
+	public List<DCCountingCircle> updateCountingCircles(final List<DCCountingCircle> targetCountingCircles, final List<Contest> electionExportContests) {
 		return targetCountingCircles.stream().map(target -> updateCountingCircle(target, electionExportContests)).collect(Collectors.toList());
 	}
 
@@ -79,7 +79,7 @@ public class DCCountingCirclesBuilder {
 	 * @param electionExportContests list of contests
 	 * @return the updated counting circle
 	 */
-	private DCCountingCircle updateCountingCircle(DCCountingCircle target, List<Contest> electionExportContests) {
+	private DCCountingCircle updateCountingCircle(final DCCountingCircle target, final List<Contest> electionExportContests) {
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating DC for Counting Circle " + target.getId(), LogSeverity.DEBUG);
 		return target.withDomainOfInfluence(doiBuilder.updateDoiList(target.getDomainOfInfluence(), electionExportContests));
 	}

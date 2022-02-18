@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.constants;
@@ -14,9 +14,9 @@ public enum ExtraDataTypesEnum {
 
 	ANSWER("answerType");
 
-	private String value;
+	private final String value;
 
-	ExtraDataTypesEnum(String value) {
+	ExtraDataTypesEnum(final String value) {
 		this.value = value;
 	}
 
@@ -24,8 +24,8 @@ public enum ExtraDataTypesEnum {
 	 * @param v
 	 * @return
 	 */
-	public static ExtraDataTypesEnum fromValue(String v) {
-		for (ExtraDataTypesEnum c : ExtraDataTypesEnum.values()) {
+	public static ExtraDataTypesEnum fromValue(final String v) {
+		for (final ExtraDataTypesEnum c : ExtraDataTypesEnum.values()) {
 			if (c.value.equals(v)) {
 				return c;
 			}

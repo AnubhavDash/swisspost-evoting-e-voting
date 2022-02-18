@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class VotingCardsResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setCountOfReceivedVotingCards(BigInteger value) {
+	public void setCountOfReceivedVotingCards(final BigInteger value) {
 		this.countOfReceivedVotingCards = value;
 	}
 
@@ -94,7 +94,7 @@ public class VotingCardsResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setVoterType(BigInteger value) {
+	public void setVoterType(final BigInteger value) {
 		this.voterType = value;
 	}
 
@@ -112,7 +112,7 @@ public class VotingCardsResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setAllowsEvoting(Boolean value) {
+	public void setAllowsEvoting(final Boolean value) {
 		this.allowsEvoting = value;
 	}
 
@@ -130,7 +130,7 @@ public class VotingCardsResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setValid(Boolean value) {
+	public void setValid(final Boolean value) {
 		this.valid = value;
 	}
 
@@ -148,7 +148,7 @@ public class VotingCardsResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setChannel(BigInteger value) {
+	public void setChannel(final BigInteger value) {
 		this.channel = value;
 	}
 

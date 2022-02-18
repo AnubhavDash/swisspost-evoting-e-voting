@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -86,7 +86,7 @@ public class AnswerInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setAnswerType(BigInteger value) {
+	public void setAnswerType(final BigInteger value) {
 		this.answerType = value;
 	}
 
@@ -160,7 +160,7 @@ public class AnswerInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -178,7 +178,7 @@ public class AnswerInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setAcceptableAnswers(String value) {
+		public void setAcceptableAnswers(final String value) {
 			this.acceptableAnswers = value;
 		}
 

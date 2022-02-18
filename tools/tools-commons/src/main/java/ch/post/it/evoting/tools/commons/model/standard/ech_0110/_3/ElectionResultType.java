@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -129,7 +129,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ElectionType }
 	 */
-	public void setElection(ElectionType value) {
+	public void setElection(final ElectionType value) {
 		this.election = value;
 	}
 
@@ -147,7 +147,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CountOfVotersInformationType }
 	 */
-	public void setCountOfVotersInformation(CountOfVotersInformationType value) {
+	public void setCountOfVotersInformation(final CountOfVotersInformationType value) {
 		this.countOfVotersInformation = value;
 	}
 
@@ -165,7 +165,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfReceivedBallotsTotal(ResultDetailType value) {
+	public void setCountOfReceivedBallotsTotal(final ResultDetailType value) {
 		this.countOfReceivedBallotsTotal = value;
 	}
 
@@ -183,7 +183,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfAccountedBallots(ResultDetailType value) {
+	public void setCountOfAccountedBallots(final ResultDetailType value) {
 		this.countOfAccountedBallots = value;
 	}
 
@@ -201,7 +201,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedBallots(ResultDetailType value) {
+	public void setCountOfUnaccountedBallots(final ResultDetailType value) {
 		this.countOfUnaccountedBallots = value;
 	}
 
@@ -219,7 +219,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedBlankBallots(ResultDetailType value) {
+	public void setCountOfUnaccountedBlankBallots(final ResultDetailType value) {
 		this.countOfUnaccountedBlankBallots = value;
 	}
 
@@ -237,7 +237,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedInvalidBallots(ResultDetailType value) {
+	public void setCountOfUnaccountedInvalidBallots(final ResultDetailType value) {
 		this.countOfUnaccountedInvalidBallots = value;
 	}
 
@@ -255,7 +255,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link MajoralElection }
 	 */
-	public void setMajoralElection(MajoralElection value) {
+	public void setMajoralElection(final MajoralElection value) {
 		this.majoralElection = value;
 	}
 
@@ -273,7 +273,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ProportionalElection }
 	 */
-	public void setProportionalElection(ProportionalElection value) {
+	public void setProportionalElection(final ProportionalElection value) {
 		this.proportionalElection = value;
 	}
 
@@ -307,7 +307,7 @@ public class ElectionResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ExtensionType }
 	 */
-	public void setExtension(ExtensionType value) {
+	public void setExtension(final ExtensionType value) {
 		this.extension = value;
 	}
 
@@ -357,7 +357,7 @@ public class ElectionResultType implements Serializable {
 		/**
 		 * @param candidate the candidate to set
 		 */
-		public void setCandidate(List<CandidateResultType> candidate) {
+		public void setCandidate(final List<CandidateResultType> candidate) {
 			this.candidate = candidate;
 		}
 
@@ -421,7 +421,7 @@ public class ElectionResultType implements Serializable {
 		 *
 		 * @param value allowed object is {@link ResultDetailType }
 		 */
-		public void setCountOfChangedBallotsWithPartyAffiliation(ResultDetailType value) {
+		public void setCountOfChangedBallotsWithPartyAffiliation(final ResultDetailType value) {
 			this.countOfChangedBallotsWithPartyAffiliation = value;
 		}
 
@@ -439,7 +439,7 @@ public class ElectionResultType implements Serializable {
 		 *
 		 * @param value allowed object is {@link ResultDetailType }
 		 */
-		public void setCountOfChangedBallotsWithoutPartyAffiliation(ResultDetailType value) {
+		public void setCountOfChangedBallotsWithoutPartyAffiliation(final ResultDetailType value) {
 			this.countOfChangedBallotsWithoutPartyAffiliation = value;
 		}
 
@@ -457,7 +457,7 @@ public class ElectionResultType implements Serializable {
 		 *
 		 * @param value allowed object is {@link ResultDetailType }
 		 */
-		public void setCountOfEmptyVotesOfChangedBallotsWithoutPartyAffiliation(ResultDetailType value) {
+		public void setCountOfEmptyVotesOfChangedBallotsWithoutPartyAffiliation(final ResultDetailType value) {
 			this.countOfEmptyVotesOfChangedBallotsWithoutPartyAffiliation = value;
 		}
 
@@ -480,7 +480,7 @@ public class ElectionResultType implements Serializable {
 		/**
 		 * @param list the list to set
 		 */
-		public void setList(List<ListResultsType> list) {
+		public void setList(final List<ListResultsType> list) {
 			this.list = list;
 		}
 
@@ -503,7 +503,7 @@ public class ElectionResultType implements Serializable {
 		/**
 		 * @param candidate the candidate to set
 		 */
-		public void setCandidate(List<CandidateResultType> candidate) {
+		public void setCandidate(final List<CandidateResultType> candidate) {
 			this.candidate = candidate;
 		}
 

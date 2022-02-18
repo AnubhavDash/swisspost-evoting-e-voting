@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.exception;
 
@@ -16,7 +16,7 @@ public class DuplicateElementException extends BaseRuntimeException {
 	/**
 	 * Instantiates a new duplicate element exception.
 	 */
-	public DuplicateElementException(ErrorCode errorCode) {
+	public DuplicateElementException(final ErrorCode errorCode) {
 		super(errorCode);
 	}
 

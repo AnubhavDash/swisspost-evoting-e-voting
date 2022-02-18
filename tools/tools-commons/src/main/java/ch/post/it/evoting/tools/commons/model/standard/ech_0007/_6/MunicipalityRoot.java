@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -62,7 +62,7 @@ public class MunicipalityRoot implements Serializable {
 	 *
 	 * @param value allowed object is {@link SwissMunicipalityType }
 	 */
-	public void setSwissMunicipality(SwissMunicipalityType value) {
+	public void setSwissMunicipality(final SwissMunicipalityType value) {
 		this.swissMunicipality = value;
 	}
 
@@ -80,7 +80,7 @@ public class MunicipalityRoot implements Serializable {
 	 *
 	 * @param value allowed object is {@link SwissAndFlMunicipalityType }
 	 */
-	public void setSwissAndFlMunicipality(SwissAndFlMunicipalityType value) {
+	public void setSwissAndFlMunicipality(final SwissAndFlMunicipalityType value) {
 		this.swissAndFlMunicipality = value;
 	}
 

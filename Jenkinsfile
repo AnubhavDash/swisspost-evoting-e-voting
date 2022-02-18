@@ -1,6 +1,6 @@
 #!groovy
 /*
- * Copyright 2021 by Swiss Post, Information Technology Services
+ * Copyright 2022 by Swiss Post, Information Technology Services
 *
 */
 
@@ -80,7 +80,7 @@ pipeline {
 		stage('Build and deploy') {
 			environment {
 				BUILD_NAME = getDefaultBuildName(projectName: PROJECT_NAME)
-			}												   
+			}
 			when {
 				anyOf {
 					branch 'develop'
@@ -96,19 +96,19 @@ pipeline {
 		}
 
 		stage('Build and push docker services on artifactory [ evoting_docker-service-images : job ]') {
-            when {
+			when {
 				anyOf {
 					branch 'develop'
 					branch 'master'
 				}
 			}
-            steps {
-                build job: "evoting/evoting_docker-service-images/develop",
-                    parameters: [
-                        [$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest" ]
-                    ]
-            }
-        }
+			steps {
+				build job: "evoting/evoting_docker-service-images/develop",
+						parameters: [
+								[$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest"]
+						], wait: false
+			}
+		}
 
 		stage('Sonar') {
 			steps {
@@ -149,14 +149,19 @@ pipeline {
 	}
 
 	post {
-        cleanup {
-            step([$class: 'StashNotifier'])
-        }
+		cleanup {
+			step([$class: 'StashNotifier'])
+		}
 		always {
 			step([$class: 'StashNotifier'])
 		}
 		failure {
 			sendBuildMail(projectName: PROJECT_NAME, message: 'Hi, the e-Voting build has failed', onError: true, toCommitters: true)
+
+			script {
+				if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'develop')
+					office365ConnectorSend message: "**Jenkins build is broken:**<br> Check console output at $BUILD_URL to view the results.", webhookUrl: 'https://postchag.webhook.office.com/webhookb2/1b25b8a0-5358-4a0d-85a6-c619f1c215e0@3ae7c479-0cf1-47f4-8f84-929f364eff67/IncomingWebhook/b2af48935ba44042a6bd2b3d35444826/931ef1e6-141f-407b-bb51-90169ca9c9bf'
+			}
 		}
 	}
 }

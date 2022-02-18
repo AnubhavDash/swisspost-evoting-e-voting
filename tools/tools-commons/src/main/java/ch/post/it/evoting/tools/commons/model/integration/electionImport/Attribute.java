@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -36,7 +36,7 @@ public class Attribute implements Serializable {
 	@JsonProperty("children")
 	private List<Attribute> children = null;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<>();
+	private final Map<String, Object> additionalProperties = new HashMap<>();
 	@JsonIgnore
 	private String questionReferenced;
 	@JsonIgnore
@@ -52,7 +52,7 @@ public class Attribute implements Serializable {
 	}
 
 	@JsonProperty("alias")
-	public void setAlias(String alias) {
+	public void setAlias(final String alias) {
 		this.alias = alias;
 	}
 
@@ -62,7 +62,7 @@ public class Attribute implements Serializable {
 	}
 
 	@JsonProperty("extraDataType")
-	public void setExtraDataType(String extraDataType) {
+	public void setExtraDataType(final String extraDataType) {
 		this.extraDataType = extraDataType;
 	}
 
@@ -72,7 +72,7 @@ public class Attribute implements Serializable {
 	}
 
 	@JsonProperty("extraDataValues")
-	public void setExtraDataValues(List<ExtraDataValues> extraDataValues) {
+	public void setExtraDataValues(final List<ExtraDataValues> extraDataValues) {
 		this.extraDataValues = extraDataValues;
 	}
 
@@ -82,7 +82,7 @@ public class Attribute implements Serializable {
 	}
 
 	@JsonProperty("children")
-	public void setChildren(List<Attribute> children) {
+	public void setChildren(final List<Attribute> children) {
 		this.children = children;
 	}
 
@@ -92,7 +92,7 @@ public class Attribute implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 
@@ -100,7 +100,7 @@ public class Attribute implements Serializable {
 		return questionReferenced;
 	}
 
-	public void setQuestionReferenced(String questionReferenced) {
+	public void setQuestionReferenced(final String questionReferenced) {
 		this.questionReferenced = questionReferenced;
 	}
 
@@ -108,7 +108,7 @@ public class Attribute implements Serializable {
 		return answerType;
 	}
 
-	public void setAnswerType(BigInteger answerType) {
+	public void setAnswerType(final BigInteger answerType) {
 		this.answerType = answerType;
 	}
 
@@ -122,7 +122,7 @@ public class Attribute implements Serializable {
 	/**
 	 * @param candidateId the candidateId to set
 	 */
-	public void setCandidateId(String candidateId) {
+	public void setCandidateId(final String candidateId) {
 		this.candidateId = candidateId;
 	}
 

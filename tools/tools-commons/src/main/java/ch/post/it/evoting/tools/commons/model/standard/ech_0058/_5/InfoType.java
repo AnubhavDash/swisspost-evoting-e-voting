@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -83,7 +83,7 @@ public class InfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link PositiveReport }
 	 */
-	public void setPositiveReport(PositiveReport value) {
+	public void setPositiveReport(final PositiveReport value) {
 		this.positiveReport = value;
 	}
 
@@ -101,7 +101,7 @@ public class InfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link NegativeReport }
 	 */
-	public void setNegativeReport(NegativeReport value) {
+	public void setNegativeReport(final NegativeReport value) {
 		this.negativeReport = value;
 	}
 
@@ -149,7 +149,7 @@ public class InfoType implements Serializable {
 		 *
 		 * @param value allowed object is {@link Object }
 		 */
-		public void setNotice(Object value) {
+		public void setNotice(final Object value) {
 			this.notice = value;
 		}
 
@@ -167,7 +167,7 @@ public class InfoType implements Serializable {
 		 *
 		 * @param value allowed object is {@link Object }
 		 */
-		public void setData(Object value) {
+		public void setData(final Object value) {
 			this.data = value;
 		}
 
@@ -217,7 +217,7 @@ public class InfoType implements Serializable {
 		 *
 		 * @param value allowed object is {@link Object }
 		 */
-		public void setNotice(Object value) {
+		public void setNotice(final Object value) {
 			this.notice = value;
 		}
 
@@ -235,7 +235,7 @@ public class InfoType implements Serializable {
 		 *
 		 * @param value allowed object is {@link Object }
 		 */
-		public void setData(Object value) {
+		public void setData(final Object value) {
 			this.data = value;
 		}
 

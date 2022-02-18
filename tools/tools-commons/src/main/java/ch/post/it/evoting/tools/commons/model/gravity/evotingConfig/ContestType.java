@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -94,7 +94,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setContestIdentification(String value) {
+	public void setContestIdentification(final String value) {
 		this.contestIdentification = value;
 	}
 
@@ -112,7 +112,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link LanguageType }
 	 */
-	public void setContestDefaultLanguage(LanguageType value) {
+	public void setContestDefaultLanguage(final LanguageType value) {
 		this.contestDefaultLanguage = value;
 	}
 
@@ -130,7 +130,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setContestDate(XMLGregorianCalendar value) {
+	public void setContestDate(final XMLGregorianCalendar value) {
 		this.contestDate = value;
 	}
 
@@ -148,7 +148,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link ContestDescriptionInformationType }
 	 */
-	public void setContestDescription(ContestDescriptionInformationType value) {
+	public void setContestDescription(final ContestDescriptionInformationType value) {
 		this.contestDescription = value;
 	}
 
@@ -166,7 +166,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setEvotingFromDate(XMLGregorianCalendar value) {
+	public void setEvotingFromDate(final XMLGregorianCalendar value) {
 		this.evotingFromDate = value;
 	}
 
@@ -184,7 +184,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setEvotingToDate(XMLGregorianCalendar value) {
+	public void setEvotingToDate(final XMLGregorianCalendar value) {
 		this.evotingToDate = value;
 	}
 
@@ -202,7 +202,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link ElectoralAuthorityType }
 	 */
-	public void setElectoralAuthority(ElectoralAuthorityType value) {
+	public void setElectoralAuthority(final ElectoralAuthorityType value) {
 		this.electoralAuthority = value;
 	}
 
@@ -220,7 +220,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link ExtendedAuthenticationKeysDefinitionType }
 	 */
-	public void setExtendedAuthenticationKeys(ExtendedAuthenticationKeysDefinitionType value) {
+	public void setExtendedAuthenticationKeys(final ExtendedAuthenticationKeysDefinitionType value) {
 		this.extendedAuthenticationKeys = value;
 	}
 
@@ -286,7 +286,7 @@ public class ContestType {
 	 *
 	 * @param value allowed object is {@link UiPropertiesType }
 	 */
-	public void setUiProperties(UiPropertiesType value) {
+	public void setUiProperties(final UiPropertiesType value) {
 		this.uiProperties = value;
 	}
 

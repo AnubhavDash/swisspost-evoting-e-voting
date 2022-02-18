@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.cli;
 
@@ -19,6 +19,8 @@ import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.commons.ConfigPlatformRootKeyLoader;
 import ch.post.it.evoting.config.commons.exception.ConfigPlatformRootException;
 import ch.post.it.evoting.config.commons.exception.InstallTenantPerServiceCommandException;
@@ -31,7 +33,6 @@ import ch.post.it.evoting.cryptolib.api.securerandom.CryptoAPIRandomString;
 import ch.post.it.evoting.cryptolib.primitives.service.PrimitivesService;
 import ch.post.it.evoting.cryptolib.stores.keystore.configuration.NodeIdentifier;
 import ch.post.it.evoting.domain.election.model.tenant.TenantInstallationData;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RestClientConnectionManager;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitException;
@@ -44,18 +45,14 @@ import retrofit2.Retrofit;
  * performed the tenant activation using a hardcoded set of services.
  */
 public class InstallTenantPerServiceCommand implements Command {
-
-	private static final int TRACKING_ID_LENGTH = 16;
-
 	private static final Logger LOGGER = LoggerFactory.getLogger(InstallTenantPerServiceCommand.class);
 
+	private static final int TRACKING_ID_LENGTH = 16;
 	private static final NodeIdentifier THIS_NODE = NodeIdentifier.CONFIG_PLATFORM_ROOT;
-
 	private static final String PATH_OF_TENANT_INSTALLATION_PROPERTIES_FILE = "tenantInstallationPerService.properties";
-
 	private static final String CERTIFICATE_REGISTRY = "CR";
-
 	private static final String CONTEXT_URL = "CONTEXT_URL";
+	private static final ObjectMapper objectMapper = new ObjectMapper();
 
 	private static String getTenantCertAsPem(final Path path) throws IOException {
 
@@ -105,10 +102,9 @@ public class InstallTenantPerServiceCommand implements Command {
 
 	private static ServiceNamesInput getServicesNameFromJson(final Path pathToJson) {
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
 		ServiceNamesInput serviceNamesInput;
 		try {
-			serviceNamesInput = configObjectMapper.fromJSONFileToJava(pathToJson.toFile(), ServiceNamesInput.class);
+			serviceNamesInput = objectMapper.readValue(pathToJson.toFile(), ServiceNamesInput.class);
 		} catch (IOException e) {
 			throw new InstallTenantPerServiceCommandException("An error occurred while loading the services file", e);
 		}

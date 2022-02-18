@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.ech.converter.tools;
 
@@ -57,15 +57,15 @@ public class SIVBuilder {
 	 * @param abCaChainPath
 	 * @return
 	 */
-	public static List<SIVOutputCSVRow> buildSIVOutputCSVRows(String votingCardAliasToIdPath, String ballotsSourcePath, String sivFileName,
+	public static List<SIVOutputCSVRow> buildSIVOutputCSVRows(final String votingCardAliasToIdPath, final String ballotsSourcePath, final String sivFileName,
 			final String csrPath, final String electionExportPath, final String electionEventId, final String ballotBoxFilename,
 			final String electionInformationContentPath, final List<String> abCaChainPath, final boolean verifySign) throws BaseException {
 		LogHelper.log(LogAction.SIV, "Starting creation SIV file", LogSeverity.DEBUG);
 
-		List<SIVOutputCSVRow> sivOutput = new ArrayList<>();
+		final List<SIVOutputCSVRow> sivOutput = new ArrayList<>();
 		sivOutput.add(generateHeaders());
 
-		HashMap<String, String> mapIdAlias = getVotingCardMapIdToAlias(votingCardAliasToIdPath);
+		final HashMap<String, String> mapIdAlias = getVotingCardMapIdToAlias(votingCardAliasToIdPath);
 
 		LogHelper.log(LogAction.SIV, "Searching for SIV files in directory " + ballotsSourcePath, LogSeverity.DEBUG);
 		searchInBallotsDirectory(ballotsSourcePath, sivFileName, sivOutput, mapIdAlias, csrPath, electionExportPath, electionEventId,
@@ -84,21 +84,21 @@ public class SIVBuilder {
 	 * @param verifySign
 	 * @throws BaseException
 	 */
-	private static void searchInBallotsDirectory(String ballotsSourcePath, String sivFileName, List<SIVOutputCSVRow> sivOutput,
-			HashMap<String, String> mapIdAlias, final String csrPath, final String electionExportPath, final String electionEventId,
+	private static void searchInBallotsDirectory(final String ballotsSourcePath, final String sivFileName, final List<SIVOutputCSVRow> sivOutput,
+			final HashMap<String, String> mapIdAlias, final String csrPath, final String electionExportPath, final String electionEventId,
 			final String ballotBoxFilename, final String electionInformationContentPath, final List<String> abCaChainPath, final boolean verifySign)
 			throws BaseException {
-		File ballotsDirectory = new File(ballotsSourcePath);
+		final File ballotsDirectory = new File(ballotsSourcePath);
 		if (ballotsDirectory.exists()) {
-			File[] ballotFiles = ballotsDirectory.listFiles();
+			final File[] ballotFiles = ballotsDirectory.listFiles();
 
 			if (ballotFiles == null) {
 				throw new DirectoryException("Folder containing ballots is empty", ErrorCode.FILE_NOT_FOUND);
 			}
 
-			for (File ballotDirectory : ballotFiles) {
+			for (final File ballotDirectory : ballotFiles) {
 
-				String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
+				final String ballotBoxesDirectoryPath = ballotDirectory.getPath() + File.separator + ConverterConstants.BALLOT_BOXES_DIRECTORY;
 
 				searchInBallotBoxesDirectory(sivFileName, sivOutput, mapIdAlias, ballotBoxesDirectoryPath, csrPath, electionExportPath,
 						electionEventId, ballotBoxFilename, electionInformationContentPath, abCaChainPath, verifySign);
@@ -124,39 +124,39 @@ public class SIVBuilder {
 	 * @param verifySign
 	 * @throws BaseException
 	 */
-	private static void searchInBallotBoxesDirectory(String sivFileName, List<SIVOutputCSVRow> sivOutput, HashMap<String, String> mapIdAlias,
-			String ballotBoxesDirectoryPath, final String csrPath, final String electionExportPath, final String electionEventId,
+	private static void searchInBallotBoxesDirectory(final String sivFileName, final List<SIVOutputCSVRow> sivOutput, final HashMap<String, String> mapIdAlias,
+			final String ballotBoxesDirectoryPath, final String csrPath, final String electionExportPath, final String electionEventId,
 			final String ballotBoxFilename, final String electionInformationContentPath, final List<String> abCaChainPath, final boolean verifySign)
 			throws BaseException {
-		File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
+		final File ballotBoxesDirectory = new File(ballotBoxesDirectoryPath);
 		if (ballotBoxesDirectory.exists()) {
 
-			File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
+			final File[] ballotboxesFiles = ballotBoxesDirectory.listFiles();
 			if (ballotboxesFiles == null) {
 				throw new DirectoryException("Folder containig ballotboxes is empty", ErrorCode.FILE_NOT_FOUND);
 			}
 
-			for (File ballotBoxDirectory : ballotboxesFiles) {
+			for (final File ballotBoxDirectory : ballotboxesFiles) {
 
-				String filePath = ballotBoxDirectory.getPath() + File.separator + sivFileName;
-				File sivFile = new File(filePath);
+				final String filePath = ballotBoxDirectory.getPath() + File.separator + sivFileName;
+				final File sivFile = new File(filePath);
 
 				if (sivFile.exists()) {
 					// Copy the file to verify sign and delete the sign
-					Path copyPath = Paths.get(ballotBoxDirectory.getPath() + File.separator + ConverterConstants.TEMPORARY_SIV);
+					final Path copyPath = Paths.get(ballotBoxDirectory.getPath() + File.separator + ConverterConstants.TEMPORARY_SIV);
 					try {
 						FileUtils.copyFile(sivFile, copyPath.toFile());
-					} catch (IOException e) {
+					} catch (final IOException e) {
 						throw new DirectoryException("Error copying file to verify sign", ErrorCode.GENERAL_ERROR);
 					}
 
 					// Verify siv file
 					if (verifySign) {
 						LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
-						Map<String, String[]> certificateMap = BuildersUtils
+						final Map<String, String[]> certificateMap = BuildersUtils
 								.getCertificateFromBallotBox(ballotBoxDirectory.getPath(), csrPath, electionExportPath, electionEventId,
 										ballotBoxFilename, electionInformationContentPath, abCaChainPath);
-						VerifierCsv verifier = new VerifierCsv();
+						final VerifierCsv verifier = new VerifierCsv();
 						verifier.verifyCsvSign(certificateMap.get(ConverterConstants.SIGNER_CERTIFICATE)[0], copyPath,
 								certificateMap.get(ConverterConstants.CHAIN_CERTIFICATES), sivFile.getAbsolutePath());
 					}
@@ -180,12 +180,12 @@ public class SIVBuilder {
 	 * @throws FileHandlingException
 	 * @throws ValidationException
 	 */
-	private static void processSIVInputFile(List<SIVOutputCSVRow> sivOutput, HashMap<String, String> mapIdAlias, String filePath)
+	private static void processSIVInputFile(final List<SIVOutputCSVRow> sivOutput, final HashMap<String, String> mapIdAlias, final String filePath)
 			throws FileHandlingException, ValidationException {
-		List<String[]> sivRows = CsvFileUtils.readCsv(filePath, null, false);
+		final List<String[]> sivRows = CsvFileUtils.readCsv(filePath, null, false);
 
-		List<SIVCSVRow> siv = new ArrayList<>();
-		for (String[] row : sivRows) {
+		final List<SIVCSVRow> siv = new ArrayList<>();
+		for (final String[] row : sivRows) {
 			siv.add(new SIVCSVRow(row));
 		}
 
@@ -200,10 +200,10 @@ public class SIVBuilder {
 	 * @param sivOutput           siv to generate
 	 * @throws ValidationException
 	 */
-	private static void build(HashMap<String, String> votingCardAliasToId, List<SIVCSVRow> siv, List<SIVOutputCSVRow> sivOutput)
+	private static void build(final HashMap<String, String> votingCardAliasToId, final List<SIVCSVRow> siv, final List<SIVOutputCSVRow> sivOutput)
 			throws ValidationException {
 		SIVOutputCSVRow sivOutputCSVRow;
-		for (SIVCSVRow row : siv) {
+		for (final SIVCSVRow row : siv) {
 			sivOutputCSVRow = new SIVOutputCSVRow();
 			sivOutputCSVRow.setVoterId(votingCardAliasToId.get(row.getVotingCredentialId()));
 			if (sivOutputCSVRow.getVoterId() == null) {
@@ -224,7 +224,7 @@ public class SIVBuilder {
 	 */
 	private static SIVOutputCSVRow generateHeaders() {
 		LogHelper.log(LogAction.SIV, "Loading file headers", LogSeverity.DEBUG);
-		SIVOutputCSVRow sivOutputCSVRow = new SIVOutputCSVRow();
+		final SIVOutputCSVRow sivOutputCSVRow = new SIVOutputCSVRow();
 		sivOutputCSVRow.setVoterId(CSVHeaders.SIV_VOTER_ID);
 		sivOutputCSVRow.setTimeStamp(CSVHeaders.SIV_TIMESTAMP);
 		sivOutputCSVRow.setErrorCode(CSVHeaders.SIV_REASON);
@@ -233,20 +233,19 @@ public class SIVBuilder {
 	}
 
 	/**
-	 * Method to read the file votingCardAliasToIdPathand create a map of
-	 * votingCards alias and id
+	 * Method to read the file votingCardAliasToIdPathand create a map of votingCards alias and id
 	 *
 	 * @param votingCardAliasToIdPath - file to read
 	 * @return map of votingcards
 	 * @throws FileHandlingException
 	 */
-	private static HashMap<String, String> getVotingCardMapIdToAlias(String votingCardAliasToIdPath) throws FileHandlingException {
+	private static HashMap<String, String> getVotingCardMapIdToAlias(final String votingCardAliasToIdPath) throws FileHandlingException {
 		LogHelper.log(LogAction.SIV, "Loading voting card alias to id file", LogSeverity.DEBUG);
-		HashMap<String, String> votingCardAliasToId = new HashMap<>();
-		List<String[]> votingCardAliasToIdRows = CsvFileUtils.readCsv(votingCardAliasToIdPath, ",", true);
+		final HashMap<String, String> votingCardAliasToId = new HashMap<>();
+		final List<String[]> votingCardAliasToIdRows = CsvFileUtils.readCsv(votingCardAliasToIdPath, ",", true);
 
 		VotingCardAliasToIdCSVRow votingCardAliasToIdRow;
-		for (String[] row : votingCardAliasToIdRows) {
+		for (final String[] row : votingCardAliasToIdRows) {
 			votingCardAliasToIdRow = new VotingCardAliasToIdCSVRow(row);
 			votingCardAliasToId.put(votingCardAliasToIdRow.getVotingCardId(), votingCardAliasToIdRow.getVotingCardAlias());
 		}

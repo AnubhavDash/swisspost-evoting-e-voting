@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -61,7 +61,7 @@ public class PersonIdentificationRoot implements Serializable {
 	 *
 	 * @param value allowed object is {@link PersonIdentificationType }
 	 */
-	public void setPersonIdentification(PersonIdentificationType value) {
+	public void setPersonIdentification(final PersonIdentificationType value) {
 		this.personIdentification = value;
 	}
 

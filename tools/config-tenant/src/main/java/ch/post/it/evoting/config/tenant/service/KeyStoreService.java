@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.tenant.service;
 
@@ -16,7 +16,6 @@ import java.security.cert.Certificate;
 
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.config.tenant.CertificatePropertiesConstants;
 import ch.post.it.evoting.config.tenant.exception.KeyStoreServiceException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
@@ -25,6 +24,7 @@ import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.factory.CryptoExtendedKeyStoreWithPBKDF;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 
 @Service
 public class KeyStoreService {

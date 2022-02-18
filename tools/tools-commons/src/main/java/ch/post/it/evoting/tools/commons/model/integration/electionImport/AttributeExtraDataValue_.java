@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -28,7 +28,7 @@ public class AttributeExtraDataValue_ implements Serializable {
 	@JsonProperty("text")
 	private String text;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
+	private final Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
 	@JsonProperty("text")
 	public String getText() {
@@ -36,7 +36,7 @@ public class AttributeExtraDataValue_ implements Serializable {
 	}
 
 	@JsonProperty("text")
-	public void setText(String text) {
+	public void setText(final String text) {
 		this.text = text;
 	}
 
@@ -46,7 +46,7 @@ public class AttributeExtraDataValue_ implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -67,7 +67,7 @@ public class MailAddressType implements Serializable {
 	 *
 	 * @param value allowed object is {@link OrganisationMailAddressInfoType }
 	 */
-	public void setOrganisation(OrganisationMailAddressInfoType value) {
+	public void setOrganisation(final OrganisationMailAddressInfoType value) {
 		this.organisation = value;
 	}
 
@@ -85,7 +85,7 @@ public class MailAddressType implements Serializable {
 	 *
 	 * @param value allowed object is {@link PersonMailAddressInfoType }
 	 */
-	public void setPerson(PersonMailAddressInfoType value) {
+	public void setPerson(final PersonMailAddressInfoType value) {
 		this.person = value;
 	}
 
@@ -103,7 +103,7 @@ public class MailAddressType implements Serializable {
 	 *
 	 * @param value allowed object is {@link AddressInformationType }
 	 */
-	public void setAddressInformation(AddressInformationType value) {
+	public void setAddressInformation(final AddressInformationType value) {
 		this.addressInformation = value;
 	}
 

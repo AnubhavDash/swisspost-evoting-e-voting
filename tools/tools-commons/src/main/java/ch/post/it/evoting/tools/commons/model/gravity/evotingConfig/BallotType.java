@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -73,7 +73,7 @@ public class BallotType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotIdentification(String value) {
+	public void setBallotIdentification(final String value) {
 		this.ballotIdentification = value;
 	}
 
@@ -91,7 +91,7 @@ public class BallotType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setBallotPosition(BigInteger value) {
+	public void setBallotPosition(final BigInteger value) {
 		this.ballotPosition = value;
 	}
 
@@ -109,7 +109,7 @@ public class BallotType {
 	 *
 	 * @param value allowed object is {@link BallotDescriptionInformationType }
 	 */
-	public void setBallotDescription(BallotDescriptionInformationType value) {
+	public void setBallotDescription(final BallotDescriptionInformationType value) {
 		this.ballotDescription = value;
 	}
 
@@ -127,7 +127,7 @@ public class BallotType {
 	 *
 	 * @param value allowed object is {@link StandardBallotType }
 	 */
-	public void setStandardBallot(StandardBallotType value) {
+	public void setStandardBallot(final StandardBallotType value) {
 		this.standardBallot = value;
 	}
 
@@ -145,7 +145,7 @@ public class BallotType {
 	 *
 	 * @param value allowed object is {@link VariantBallotType }
 	 */
-	public void setVariantBallot(VariantBallotType value) {
+	public void setVariantBallot(final VariantBallotType value) {
 		this.variantBallot = value;
 	}
 

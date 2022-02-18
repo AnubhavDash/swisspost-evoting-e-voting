@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.utils.signature;
@@ -35,7 +35,7 @@ public class SignerP7 {
 	/**
 	 * Sign a file with a given p12 file.
 	 */
-	public void signP7(final String p12Path, char[] p12Password, final InputStream dataToSign, final String pathOfFile, final String caPath)
+	public void signP7(final String p12Path, final char[] p12Password, final InputStream dataToSign, final String pathOfFile, final String caPath)
 			throws BaseException {
 
 		LogHelper.log(LogAction.APP, "Sign P7", LogSeverity.DEBUG);
@@ -44,17 +44,17 @@ public class SignerP7 {
 		validateParametersP12(p12Path, p12Password, dataToSign, pathOfFile, caPath);
 
 		// p12
-		FileSignerCertificateHolder signerCertHolder = getSignerCertHolder(p12Path, p12Password);
+		final FileSignerCertificateHolder signerCertHolder = getSignerCertHolder(p12Path, p12Password);
 
 		// Get signer
-		X509Certificate userCertificate = signerCertHolder.getUserCertificate();
+		final X509Certificate userCertificate = signerCertHolder.getUserCertificate();
 		// Get chain
-		List<X509Certificate> chain = signerCertHolder.getUserCertificateChain();
+		final List<X509Certificate> chain = signerCertHolder.getUserCertificateChain();
 		removeSignerFromChain(chain);
 		// Get trusted CA
-		X509Certificate caCertificate = (X509Certificate) SignatureUtils.getCertificateFromPath(caPath);
+		final X509Certificate caCertificate = (X509Certificate) SignatureUtils.getCertificateFromPath(caPath);
 		// Get private key
-		PrivateKey pKey = signerCertHolder.getUserPrivateKey(p12Password);
+		final PrivateKey pKey = signerCertHolder.getUserPrivateKey(p12Password);
 
 		verifyChainAndSign(dataToSign, pathOfFile, userCertificate, chain, caCertificate, pKey);
 	}
@@ -64,9 +64,9 @@ public class SignerP7 {
 	 */
 	public void signFileP7(final String p12Path, final char[] p12Password, final String pathOfFileToSign, final String caPath) throws BaseException {
 
-		try (FileInputStream fileInputStream = new FileInputStream(new File(pathOfFileToSign))) {
+		try (final FileInputStream fileInputStream = new FileInputStream(new File(pathOfFileToSign))) {
 			signP7(p12Path, p12Password, fileInputStream, pathOfFileToSign, caPath);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new BaseException("Error opening file to sign: " + pathOfFileToSign, ErrorCode.UNEXPECTED_ERROR, e);
 		}
 
@@ -84,11 +84,11 @@ public class SignerP7 {
 	 * @throws BaseException
 	 */
 	public void signFileP7(final String fileToSign, final String privateKey, final List<String> chainCaCertificatePath, final String csrPath,
-			String electionExportPath, final String electionEventId) throws BaseException {
+			final String electionExportPath, final String electionEventId) throws BaseException {
 
-		try (FileInputStream fileInputStream = new FileInputStream(new File(fileToSign))) {
+		try (final FileInputStream fileInputStream = new FileInputStream(new File(fileToSign))) {
 			signP7(fileInputStream, fileToSign, privateKey, chainCaCertificatePath, csrPath, electionExportPath, electionEventId);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new BaseException("Error opening file to sign: " + fileToSign, ErrorCode.UNEXPECTED_ERROR, e);
 		}
 
@@ -106,22 +106,22 @@ public class SignerP7 {
 	 * @param electionEventId
 	 * @throws BaseException
 	 */
-	public void signP7(InputStream dataToSign, final String pathOfFile, final String privateKey, final List<String> chainCaCertificatePath,
-			final String csrPath, String electionExportPath, final String electionEventId) throws BaseException {
+	public void signP7(final InputStream dataToSign, final String pathOfFile, final String privateKey, final List<String> chainCaCertificatePath,
+			final String csrPath, final String electionExportPath, final String electionEventId) throws BaseException {
 
 		LogHelper.log(LogAction.APP, "Sign P7", LogSeverity.DEBUG);
 
-		String signerPath = SignatureUtils.getCertificatePath(electionExportPath, electionEventId, csrPath);
+		final String signerPath = SignatureUtils.getCertificatePath(electionExportPath, electionEventId, csrPath);
 
 		// Validate parameters
 		validateParameters(privateKey, signerPath, dataToSign, pathOfFile);
 
 		// Get signer
-		X509Certificate signer = (X509Certificate) SignatureUtils.getCertificateFromPath(signerPath);
+		final X509Certificate signer = (X509Certificate) SignatureUtils.getCertificateFromPath(signerPath);
 		// Get chain
-		List<X509Certificate> chainCertificates = new ArrayList<>();
+		final List<X509Certificate> chainCertificates = new ArrayList<>();
 		if (chainCaCertificatePath != null && !chainCaCertificatePath.isEmpty()) {
-			for (String certificateCA : chainCaCertificatePath) {
+			for (final String certificateCA : chainCaCertificatePath) {
 				chainCertificates.add((X509Certificate) SignatureUtils.getCertificateFromPath(certificateCA));
 			}
 		}
@@ -134,7 +134,7 @@ public class SignerP7 {
 		PrivateKey pKey = null;
 		try {
 			pKey = PemUtils.privateKeyFromPem(privateKey);
-		} catch (GeneralCryptoLibException crypE) {
+		} catch (final GeneralCryptoLibException crypE) {
 			throw new BaseException("Error in private key " + privateKey + ". Cause: " + crypE.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, crypE);
 		}
 
@@ -152,22 +152,22 @@ public class SignerP7 {
 	 * @param pKey
 	 * @throws BaseException
 	 */
-	private void verifyChainAndSign(InputStream dataToSign, final String pathOfFile, final X509Certificate signer,
+	private void verifyChainAndSign(final InputStream dataToSign, final String pathOfFile, final X509Certificate signer,
 			final List<X509Certificate> chainCertificates, final X509Certificate caCertificate, final PrivateKey pKey) throws BaseException {
 
 		// signature
-		FileOutputStream signature = getSignatureFileOutputStream(pathOfFile);
+		final FileOutputStream signature = getSignatureFileOutputStream(pathOfFile);
 
 		if (chainCertificates != null && !chainCertificates.isEmpty()) {
 			verifyChain(signer, chainCertificates, caCertificate);
 		}
 
 		try {
-			List<Certificate> chain = chainCertificates.stream().map(c -> (Certificate) c).collect(Collectors.toList());
+			final List<Certificate> chain = chainCertificates.stream().map(c -> (Certificate) c).collect(Collectors.toList());
 			CMSSigner.sign(dataToSign, signature, signer, chain, pKey);
 
 			LogHelper.log(LogAction.APP, "Sign P7 OK", LogSeverity.DEBUG);
-		} catch (IOException | CMSException e) {
+		} catch (final IOException | CMSException e) {
 			throw new BaseException("Error signing " + pathOfFile + ". Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, e);
 		}
 	}
@@ -249,7 +249,7 @@ public class SignerP7 {
 
 		try {
 			signerCertHolder = new FileSignerCertificateHolder(p12Path, p12Password);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new BaseException("Error loading p12 file: " + p12Path + ". Cause: " + e.getLocalizedMessage(), ErrorCode.ERROR_PARSING_FILE, e);
 		}
 
@@ -265,11 +265,11 @@ public class SignerP7 {
 	 */
 	private FileOutputStream getSignatureFileOutputStream(final String pathOfFile) throws BaseException {
 
-		String p7Path = pathOfFile + Constants.P7_EXTENSION;
+		final String p7Path = pathOfFile + Constants.P7_EXTENSION;
 
 		try {
 			return new FileOutputStream(p7Path);
-		} catch (FileNotFoundException e) {
+		} catch (final FileNotFoundException e) {
 			throw new BaseException("File not found " + p7Path + ". Cause: " + e.getLocalizedMessage(), ErrorCode.FILE_NOT_FOUND, e);
 		}
 	}
@@ -279,7 +279,7 @@ public class SignerP7 {
 	 *
 	 * @param chain
 	 */
-	private void removeSignerFromChain(List<X509Certificate> chain) {
+	private void removeSignerFromChain(final List<X509Certificate> chain) {
 
 		if (chain != null && !chain.isEmpty()) {
 			chain.removeIf(cert -> cert.getBasicConstraints() == -1);
@@ -302,15 +302,15 @@ public class SignerP7 {
 		if (chain != null && !chain.isEmpty()) {
 
 			// Transform to array
-			X509Certificate[] arrayChain = chain.stream().toArray(size -> new X509Certificate[size]);
+			final X509Certificate[] arrayChain = chain.stream().toArray(size -> new X509Certificate[size]);
 
 			try {
-				boolean valid = SignatureUtils.chainVerifier(userCertificate, arrayChain, caCertificate);
+				final boolean valid = SignatureUtils.chainVerifier(userCertificate, arrayChain, caCertificate);
 
 				if (!valid) {
 					throw new BaseException("Chain is not valid.", ErrorCode.CONTENT_NOT_VALID);
 				}
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new BaseException("Error verifying chain. Cause: " + e.getLocalizedMessage(), ErrorCode.CONTENT_NOT_VALID, e);
 			}
 		}

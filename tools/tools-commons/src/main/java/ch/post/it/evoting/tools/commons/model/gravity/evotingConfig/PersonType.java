@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -141,7 +141,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOfficialName(String value) {
+	public void setOfficialName(final String value) {
 		this.officialName = value;
 	}
 
@@ -159,7 +159,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -177,7 +177,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSex(String value) {
+	public void setSex(final String value) {
 		this.sex = value;
 	}
 
@@ -195,7 +195,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setDateOfBirth(XMLGregorianCalendar value) {
+	public void setDateOfBirth(final XMLGregorianCalendar value) {
 		this.dateOfBirth = value;
 	}
 
@@ -213,7 +213,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link LanguageType }
 	 */
-	public void setLanguageOfCorrespondance(LanguageType value) {
+	public void setLanguageOfCorrespondance(final LanguageType value) {
 		this.languageOfCorrespondance = value;
 	}
 
@@ -231,7 +231,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setResidenceCountryId(String value) {
+	public void setResidenceCountryId(final String value) {
 		this.residenceCountryId = value;
 	}
 
@@ -249,7 +249,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link PersonType.Municipality }
 	 */
-	public void setMunicipality(PersonType.Municipality value) {
+	public void setMunicipality(final PersonType.Municipality value) {
 		this.municipality = value;
 	}
 
@@ -267,7 +267,7 @@ public class PersonType {
 	 *
 	 * @param value allowed object is {@link PhysicalAddressType }
 	 */
-	public void setPhysicalAddress(PhysicalAddressType value) {
+	public void setPhysicalAddress(final PhysicalAddressType value) {
 		this.physicalAddress = value;
 	}
 
@@ -346,7 +346,7 @@ public class PersonType {
 		/**
 		 * Sets the value of the municipalityId property.
 		 */
-		public void setMunicipalityId(int value) {
+		public void setMunicipalityId(final int value) {
 			this.municipalityId = value;
 		}
 
@@ -364,7 +364,7 @@ public class PersonType {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setMunicipalityName(String value) {
+		public void setMunicipalityName(final String value) {
 			this.municipalityName = value;
 		}
 

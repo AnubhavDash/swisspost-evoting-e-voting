@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -89,7 +89,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link AnswerInformationType }
 	 */
-	public void setAnswerType(AnswerInformationType value) {
+	public void setAnswerType(final AnswerInformationType value) {
 		this.answerType = value;
 	}
 
@@ -107,7 +107,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setQuestionIdentification(String value) {
+	public void setQuestionIdentification(final String value) {
 		this.questionIdentification = value;
 	}
 
@@ -125,7 +125,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setQuestionPosition(BigInteger value) {
+	public void setQuestionPosition(final BigInteger value) {
 		this.questionPosition = value;
 	}
 
@@ -143,7 +143,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link TieBreakQuestionType }
 	 */
-	public void setTieBreakQuestion(TieBreakQuestionType value) {
+	public void setTieBreakQuestion(final TieBreakQuestionType value) {
 		this.tieBreakQuestion = value;
 	}
 
@@ -161,7 +161,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReferencedQuestion1(String value) {
+	public void setReferencedQuestion1(final String value) {
 		this.referencedQuestion1 = value;
 	}
 
@@ -179,7 +179,7 @@ public class TieBreakInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReferencedQuestion2(String value) {
+	public void setReferencedQuestion2(final String value) {
 		this.referencedQuestion2 = value;
 	}
 

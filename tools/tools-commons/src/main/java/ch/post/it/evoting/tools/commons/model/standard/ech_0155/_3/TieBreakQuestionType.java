@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -103,7 +103,7 @@ public class TieBreakQuestionType implements Serializable {
 	/**
 	 * @param tieBreakQuestionInfo the tieBreakQuestionInfo to set
 	 */
-	public void setTieBreakQuestionInfo(List<TieBreakQuestionInfo> tieBreakQuestionInfo) {
+	public void setTieBreakQuestionInfo(final List<TieBreakQuestionInfo> tieBreakQuestionInfo) {
 		this.tieBreakQuestionInfo = tieBreakQuestionInfo;
 	}
 
@@ -183,7 +183,7 @@ public class TieBreakQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -201,7 +201,7 @@ public class TieBreakQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setTieBreakQuestionTitle(String value) {
+		public void setTieBreakQuestionTitle(final String value) {
 			this.tieBreakQuestionTitle = value;
 		}
 
@@ -219,7 +219,7 @@ public class TieBreakQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setTieBreakQuestion(String value) {
+		public void setTieBreakQuestion(final String value) {
 			this.tieBreakQuestion = value;
 		}
 
@@ -237,7 +237,7 @@ public class TieBreakQuestionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setTieBreakQuestion2(String value) {
+		public void setTieBreakQuestion2(final String value) {
 			this.tieBreakQuestion2 = value;
 		}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -54,7 +54,7 @@ public class VoteInformationType {
 	 *
 	 * @param value allowed object is {@link VoteType }
 	 */
-	public void setVote(VoteType value) {
+	public void setVote(final VoteType value) {
 		this.vote = value;
 	}
 

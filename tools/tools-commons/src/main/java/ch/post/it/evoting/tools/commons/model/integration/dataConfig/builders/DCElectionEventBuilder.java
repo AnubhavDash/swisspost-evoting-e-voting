@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig.builders;
 
@@ -19,7 +19,7 @@ public class DCElectionEventBuilder {
 	/**
 	 * Ballot box builder
 	 */
-	private DCBallotBoxesBuilder ballotBoxesBuilder = new DCBallotBoxesBuilder();
+	private final DCBallotBoxesBuilder ballotBoxesBuilder = new DCBallotBoxesBuilder();
 
 	/**
 	 * Build election event
@@ -27,7 +27,7 @@ public class DCElectionEventBuilder {
 	 * @param electionEvent the election event
 	 * @return the list
 	 */
-	public DCElectionEvent buildElectionEvent(ElectionEvent electionEvent) {
+	public DCElectionEvent buildElectionEvent(final ElectionEvent electionEvent) {
 		LogHelper.log(LogAction.DATA_CONFIG, "Building DataConfig for Election Event " + electionEvent.getAlias(), LogSeverity.DEBUG);
 		return new DCElectionEvent().withAlias(electionEvent.getAlias())
 				.withBallotBoxes(ballotBoxesBuilder.buildBallotBoxes(electionEvent.getBallotBoxes(), electionEvent.getVotingCardSets()));
@@ -40,11 +40,11 @@ public class DCElectionEventBuilder {
 	 * @param electionExport the election export
 	 * @return the list
 	 */
-	public DCElectionEvent updateElectionEvent(DCElectionEvent target, ElectionExport electionExport) {
+	public DCElectionEvent updateElectionEvent(final DCElectionEvent target, final ElectionExport electionExport) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating DataConfig for Election Event " + target.getAlias(), LogSeverity.DEBUG);
 
-		ch.post.it.evoting.tools.commons.model.integration.electionExport.ElectionEvent electionEvent;
+		final ch.post.it.evoting.tools.commons.model.integration.electionExport.ElectionEvent electionEvent;
 		electionEvent = CollectionsUtils
 				.findSingle(ee -> ee.getAlias() != null && ee.getAlias().equals(target.getAlias()), electionExport.getElectionEvents(),
 						String.format("Election Event with alias %s not found in Election Export", target.getAlias()),

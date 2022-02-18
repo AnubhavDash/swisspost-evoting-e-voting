@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -71,7 +71,7 @@ public class VoteResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link VoteType }
 	 */
-	public void setVote(VoteType value) {
+	public void setVote(final VoteType value) {
 		this.vote = value;
 	}
 
@@ -89,7 +89,7 @@ public class VoteResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CountOfVotersInformationType }
 	 */
-	public void setCountOfVotersInformation(CountOfVotersInformationType value) {
+	public void setCountOfVotersInformation(final CountOfVotersInformationType value) {
 		this.countOfVotersInformation = value;
 	}
 
@@ -112,7 +112,7 @@ public class VoteResultType implements Serializable {
 	/**
 	 * @param ballotResult the ballotResult to set
 	 */
-	public void setBallotResult(List<BallotResultType> ballotResult) {
+	public void setBallotResult(final List<BallotResultType> ballotResult) {
 		this.ballotResult = ballotResult;
 	}
 

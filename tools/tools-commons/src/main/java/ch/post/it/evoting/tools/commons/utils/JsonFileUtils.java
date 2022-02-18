@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.utils;
 
@@ -40,14 +40,14 @@ public class JsonFileUtils {
 	 */
 	public <T> T readFromFile(final Path path, final Class<T> objectClass) throws FileHandlingException {
 
-		T result;
+		final T result;
 
-		try (InputStream is = Files.newInputStream(path)) {
+		try (final InputStream is = Files.newInputStream(path)) {
 
-			ObjectMapper mapper = new ObjectMapper();
+			final ObjectMapper mapper = new ObjectMapper();
 			result = mapper.readValue(is, objectClass);
 
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new FileHandlingException(String.format("standard file %s is a not a valid json: %s", path.toString(), e.getMessage()),
 					ErrorCode.ERROR_PARSING_FILE, e);
 		}
@@ -68,14 +68,14 @@ public class JsonFileUtils {
 		try {
 			jsonOs = new ByteArrayOutputStream();
 
-			ObjectMapper mapper = new ObjectMapper();
-			ObjectWriter writer = mapper.writer(new DefaultPrettyPrinter());
+			final ObjectMapper mapper = new ObjectMapper();
+			final ObjectWriter writer = mapper.writer(new DefaultPrettyPrinter());
 			// jsonFile.getParentFile().mkdirs();
 			writer.writeValue(jsonOs, jsonObject);
-		} catch (JsonGenerationException | JsonMappingException e) {
+		} catch (final JsonGenerationException | JsonMappingException e) {
 			throw new FileHandlingException("Unable to generate json file. Problem mapping json structure" + e.getMessage(),
 					ErrorCode.ERROR_PARSING_FILE, e);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new DirectoryException("Unable to write json. Cause: " + e.getLocalizedMessage(), ErrorCode.FILE_NOT_FOUND, e);
 		}
 
@@ -92,14 +92,14 @@ public class JsonFileUtils {
 	 */
 	public void writeToFile(final Object jsonObject, final String filePath) throws BaseException {
 
-		try (OutputStreamWriter fileWriter = new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8)) {
-			ObjectMapper mapper = new ObjectMapper();
-			ObjectWriter writer = mapper.writer(new DefaultPrettyPrinter());
+		try (final OutputStreamWriter fileWriter = new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8)) {
+			final ObjectMapper mapper = new ObjectMapper();
+			final ObjectWriter writer = mapper.writer(new DefaultPrettyPrinter());
 			writer.writeValue(fileWriter, jsonObject);
-		} catch (JsonGenerationException | JsonMappingException e) {
+		} catch (final JsonGenerationException | JsonMappingException e) {
 			throw new FileHandlingException("Unable to generate json file. Problem mapping json structure" + e.getMessage(),
 					ErrorCode.ERROR_PARSING_FILE, e);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new DirectoryException("Unable to write json. Cause: " + e.getLocalizedMessage(), ErrorCode.FILE_NOT_FOUND, e);
 		}
 	}
@@ -111,7 +111,7 @@ public class JsonFileUtils {
 	 * @return the boolean
 	 */
 	public boolean validateFile(final String path) {
-		File file = new File(path);
+		final File file = new File(path);
 		return file.exists();
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -92,7 +92,7 @@ public class DomainOfInfluenceType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setId(String value) {
+	public void setId(final String value) {
 		this.id = value;
 	}
 
@@ -110,7 +110,7 @@ public class DomainOfInfluenceType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCantonCode(String value) {
+	public void setCantonCode(final String value) {
 		this.cantonCode = value;
 	}
 
@@ -128,7 +128,7 @@ public class DomainOfInfluenceType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setType(String value) {
+	public void setType(final String value) {
 		this.type = value;
 	}
 
@@ -146,7 +146,7 @@ public class DomainOfInfluenceType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLocalId(String value) {
+	public void setLocalId(final String value) {
 		this.localId = value;
 	}
 

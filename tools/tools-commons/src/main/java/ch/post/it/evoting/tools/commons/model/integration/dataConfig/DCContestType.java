@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig;
 
@@ -20,14 +20,14 @@ public enum DCContestType {
 	 */
 	pf_contest("Prefet Election");
 
-	private String name;
+	private final String name;
 
 	/**
 	 * Instantiates a new Rcc contest type.
 	 *
 	 * @param name the name
 	 */
-	DCContestType(String name) {
+	DCContestType(final String name) {
 		this.name = name;
 	}
 

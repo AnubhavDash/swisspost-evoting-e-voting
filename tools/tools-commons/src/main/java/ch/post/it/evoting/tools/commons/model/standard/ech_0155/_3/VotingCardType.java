@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -103,7 +103,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setVotingCardNumber(String value) {
+	public void setVotingCardNumber(final String value) {
 		this.votingCardNumber = value;
 	}
 
@@ -121,7 +121,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link VotingPersonIdentificationType }
 	 */
-	public void setVotingPersonIdentification(VotingPersonIdentificationType value) {
+	public void setVotingPersonIdentification(final VotingPersonIdentificationType value) {
 		this.votingPersonIdentification = value;
 	}
 
@@ -155,7 +155,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setVoterType(BigInteger value) {
+	public void setVoterType(final BigInteger value) {
 		this.voterType = value;
 	}
 
@@ -173,7 +173,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setVotingChannel(BigInteger value) {
+	public void setVotingChannel(final BigInteger value) {
 		this.votingChannel = value;
 	}
 
@@ -191,7 +191,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setDateOfVoting(XMLGregorianCalendar value) {
+	public void setDateOfVoting(final XMLGregorianCalendar value) {
 		this.dateOfVoting = value;
 	}
 
@@ -209,7 +209,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setTimeOfVoting(XMLGregorianCalendar value) {
+	public void setTimeOfVoting(final XMLGregorianCalendar value) {
 		this.timeOfVoting = value;
 	}
 
@@ -227,7 +227,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setPlaceOfVoting(String value) {
+	public void setPlaceOfVoting(final String value) {
 		this.placeOfVoting = value;
 	}
 
@@ -245,7 +245,7 @@ public class VotingCardType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setElectronicVotingCardYesNo(Boolean value) {
+	public void setElectronicVotingCardYesNo(final Boolean value) {
 		this.electronicVotingCardYesNo = value;
 	}
 

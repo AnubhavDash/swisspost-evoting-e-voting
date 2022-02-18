@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -77,7 +77,7 @@ public class BallotElectionType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setChosenListIdentification(String value) {
+	public void setChosenListIdentification(final String value) {
 		this.chosenListIdentification = value;
 	}
 
@@ -108,7 +108,7 @@ public class BallotElectionType implements Serializable {
 	/**
 	 * @param chosenCandidateListIdentification the chosenCandidateListIdentification to set
 	 */
-	public void setChosenCandidateListIdentification(List<String> chosenCandidateListIdentification) {
+	public void setChosenCandidateListIdentification(final List<String> chosenCandidateListIdentification) {
 		this.chosenCandidateListIdentification = chosenCandidateListIdentification;
 	}
 
@@ -139,7 +139,7 @@ public class BallotElectionType implements Serializable {
 	/**
 	 * @param chosenCandidateIdentification the chosenCandidateIdentification to set
 	 */
-	public void setChosenCandidateIdentification(List<String> chosenCandidateIdentification) {
+	public void setChosenCandidateIdentification(final List<String> chosenCandidateIdentification) {
 		this.chosenCandidateIdentification = chosenCandidateIdentification;
 	}
 
@@ -170,7 +170,7 @@ public class BallotElectionType implements Serializable {
 	/**
 	 * @param chosenWriteInsCandidateValue the chosenWriteInsCandidateValue to set
 	 */
-	public void setChosenWriteInsCandidateValue(List<String> chosenWriteInsCandidateValue) {
+	public void setChosenWriteInsCandidateValue(final List<String> chosenWriteInsCandidateValue) {
 		this.chosenWriteInsCandidateValue = chosenWriteInsCandidateValue;
 	}
 

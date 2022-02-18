@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class ListResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ListInformationType }
 	 */
-	public void setListInformation(ListInformationType value) {
+	public void setListInformation(final ListInformationType value) {
 		this.listInformation = value;
 	}
 
@@ -94,7 +94,7 @@ public class ListResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfChangedBallots(ResultDetailType value) {
+	public void setCountOfChangedBallots(final ResultDetailType value) {
 		this.countOfChangedBallots = value;
 	}
 
@@ -112,7 +112,7 @@ public class ListResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfCandidateVotes(ResultDetailType value) {
+	public void setCountOfCandidateVotes(final ResultDetailType value) {
 		this.countOfCandidateVotes = value;
 	}
 
@@ -130,7 +130,7 @@ public class ListResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfAdditionalVotes(ResultDetailType value) {
+	public void setCountOfAdditionalVotes(final ResultDetailType value) {
 		this.countOfAdditionalVotes = value;
 	}
 
@@ -148,7 +148,7 @@ public class ListResultsType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfPartyVotes(ResultDetailType value) {
+	public void setCountOfPartyVotes(final ResultDetailType value) {
 		this.countOfPartyVotes = value;
 	}
 

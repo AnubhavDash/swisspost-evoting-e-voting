@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.cli;
 
@@ -30,7 +30,7 @@ import ch.post.it.evoting.cryptolib.certificates.csr.CertificateRequestSigner;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
-import ch.post.it.evoting.sdm.constants.CertificatePropertiesConstants;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.tools.commons.utils.CSRLoader;
 import ch.post.it.evoting.tools.commons.utils.PasswordCleaner;
 import ch.post.it.evoting.tools.commons.utils.PasswordReaderUtils;

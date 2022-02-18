@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.exception;
 
@@ -17,7 +17,7 @@ public class BaseRuntimeException extends RuntimeException {
 	/**
 	 * Instantiates a new base runtime exception.
 	 */
-	public BaseRuntimeException(ErrorCode errorCode) {
+	public BaseRuntimeException(final ErrorCode errorCode) {
 		this.errorCode = errorCode;
 	}
 

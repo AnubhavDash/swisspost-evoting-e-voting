@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig.builders;
@@ -30,20 +30,20 @@ public class DCCandidatesBuilder {
 	 * @param contest
 	 * @return
 	 */
-	public List<DCCandidate> buildDCCandidates(EIContest contest) {
+	public List<DCCandidate> buildDCCandidates(final EIContest contest) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Building DC Candidates for only candidates", LogSeverity.DEBUG);
 
-		List<DCCandidate> dcCandidates = new ArrayList<>();
+		final List<DCCandidate> dcCandidates = new ArrayList<>();
 
 		if (contest != null && contest.getAttributes() != null && !contest.getAttributes().isEmpty()) {
 
 			contest.getAttributes().forEach(att -> {
-				DCCandidate dcCandidate = buildCandidate(att);
+				final DCCandidate dcCandidate = buildCandidate(att);
 				dcCandidates.add(dcCandidate);
 			});
 
-			List<DCCandidate> blankList = buildBlankCandidates(contest.getQuestions());
+			final List<DCCandidate> blankList = buildBlankCandidates(contest.getQuestions());
 			if (!blankList.isEmpty()) {
 				dcCandidates.addAll(blankList);
 			}
@@ -58,16 +58,16 @@ public class DCCandidatesBuilder {
 	 * @param attribute
 	 * @return
 	 */
-	public DCCandidate buildCandidate(Attribute attribute) {
+	public DCCandidate buildCandidate(final Attribute attribute) {
 		LogHelper.log(LogAction.DATA_CONFIG, "Building DC Candidate: " + attribute.getAlias(), LogSeverity.DEBUG);
 
-		DCCandidate dcCandidate = new DCCandidate();
+		final DCCandidate dcCandidate = new DCCandidate();
 
 		// Check if the attribute is a created list for only candidates
 		if (attribute != null && attribute.getAlias() != null && attribute.getAlias().startsWith(Constants.PREFIX_ONLY_CAND_LIST)) {
 
 			// Get the unique candidate in list
-			Optional<Attribute> opAtt = attribute.getChildren().stream().findFirst();
+			final Optional<Attribute> opAtt = attribute.getChildren().stream().findFirst();
 			if (opAtt.isPresent()) {
 				dcCandidate.setAlias(opAtt.get().getAlias());
 				dcCandidate.setBlank(false);
@@ -82,19 +82,19 @@ public class DCCandidatesBuilder {
 	 * @param questions
 	 * @return
 	 */
-	private List<DCCandidate> buildBlankCandidates(List<Question> questions) {
+	private List<DCCandidate> buildBlankCandidates(final List<Question> questions) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Building blank DC Candidates for only candidates", LogSeverity.DEBUG);
 
-		List<DCCandidate> blankCandidates = new ArrayList<>();
+		final List<DCCandidate> blankCandidates = new ArrayList<>();
 
 		if (questions != null && !questions.isEmpty()) {
-			Optional<Question> opQ = questions.stream()
+			final Optional<Question> opQ = questions.stream()
 					.filter(q -> q.getAlias() != null && q.getAlias().equals(Constants.QUESTION_CANDIDATE) && q.getBlankAliasCandidateList() != null)
 					.findFirst();
 			if (opQ.isPresent()) {
 				opQ.get().getBlankAliasCandidateList().stream().forEach(blankAlias -> {
-					DCCandidate blankCandidate = new DCCandidate();
+					final DCCandidate blankCandidate = new DCCandidate();
 					blankCandidate.setAlias(blankAlias);
 					blankCandidate.setBlank(true);
 					blankCandidates.add(blankCandidate);
@@ -105,11 +105,11 @@ public class DCCandidatesBuilder {
 		return blankCandidates;
 	}
 
-	public List<DCCandidate> updateDCCandidates(List<DCCandidate> targetList, Contest electionExpContest) {
+	public List<DCCandidate> updateDCCandidates(final List<DCCandidate> targetList, final Contest electionExpContest) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating DC Candidates for only candidates", LogSeverity.DEBUG);
 
-		List<DCCandidate> updatedDcCandidate = new ArrayList<>();
+		final List<DCCandidate> updatedDcCandidate = new ArrayList<>();
 
 		if (targetList != null && !targetList.isEmpty()) {
 			targetList.stream().filter(target -> !target.isBlank()).forEach(target -> {
@@ -117,7 +117,7 @@ public class DCCandidatesBuilder {
 			});
 
 			// Blank Candidates
-			List<DCCandidate> blankCandidates = targetList.stream().filter(target -> target.isBlank()).collect(Collectors.toList());
+			final List<DCCandidate> blankCandidates = targetList.stream().filter(target -> target.isBlank()).collect(Collectors.toList());
 			updatedDcCandidate.addAll(updateBlankCandidates(blankCandidates, electionExpContest));
 		}
 
@@ -131,19 +131,19 @@ public class DCCandidatesBuilder {
 	 * @param electionExpContest
 	 * @return
 	 */
-	private List<DCCandidate> updateBlankCandidates(List<DCCandidate> blankTargets, Contest electionExpContest) {
+	private List<DCCandidate> updateBlankCandidates(final List<DCCandidate> blankTargets, final Contest electionExpContest) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating blank DC Candidates for only candidates", LogSeverity.DEBUG);
 
-		List<DCCandidate> updatedCandidate = new ArrayList<>();
+		final List<DCCandidate> updatedCandidate = new ArrayList<>();
 
 		if (blankTargets != null && !blankTargets.isEmpty()) {
-			List<Option> blankOptions = CandidateUtils.getBlankCandidateOptions(electionExpContest);
+			final List<Option> blankOptions = CandidateUtils.getBlankCandidateOptions(electionExpContest);
 
 			if (blankOptions != null && !blankOptions.isEmpty()) {
 				int i = 0;
-				for (DCCandidate blankCandidate : blankTargets) {
-					List<BigInteger> primeNumbers = new ArrayList<>();
+				for (final DCCandidate blankCandidate : blankTargets) {
+					final List<BigInteger> primeNumbers = new ArrayList<>();
 					primeNumbers.add(new BigInteger(blankOptions.get(i).getRepresentation()));
 					updatedCandidate.add(blankCandidate.withPrimeNumber(primeNumbers));
 					i++;
@@ -160,21 +160,21 @@ public class DCCandidatesBuilder {
 	 * @param electionExpContest
 	 * @return
 	 */
-	private DCCandidate updateCandidate(DCCandidate target, Contest electionExpContest) {
+	private DCCandidate updateCandidate(final DCCandidate target, final Contest electionExpContest) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating DC Candidate: " + target.getAlias(), LogSeverity.DEBUG);
 
 		// Searching for attributes
-		Optional<ch.post.it.evoting.tools.commons.model.integration.electionExport.Attribute> opAtt = electionExpContest.getAttributes().stream()
+		final Optional<ch.post.it.evoting.tools.commons.model.integration.electionExport.Attribute> opAtt = electionExpContest.getAttributes().stream()
 				.filter(att -> att.getAlias() != null && att.getAlias().equals(target.getAlias())).findFirst();
 
 		if (opAtt.isPresent()) {
 			// Searching in options
-			List<Option> optionList = electionExpContest.getOptions().stream()
+			final List<Option> optionList = electionExpContest.getOptions().stream()
 					.filter(op -> op.getAttribute() != null && op.getAttribute().equals(opAtt.get().getId())).collect(Collectors.toList());
 			if (optionList != null && !optionList.isEmpty()) {
-				List<BigInteger> primeNumberList = new ArrayList<>();
-				for (Option op : optionList) {
+				final List<BigInteger> primeNumberList = new ArrayList<>();
+				for (final Option op : optionList) {
 					primeNumberList.add(new BigInteger(op.getRepresentation()));
 				}
 				return target.withPrimeNumber(primeNumberList);

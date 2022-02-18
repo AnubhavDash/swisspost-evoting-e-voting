@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.product;
 
@@ -11,7 +11,7 @@ public class SignedObject {
 		return signature;
 	}
 
-	public void setSignature(String signature) {
+	public void setSignature(final String signature) {
 		this.signature = signature;
 	}
 }

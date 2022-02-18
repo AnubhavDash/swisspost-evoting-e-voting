@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -74,7 +74,7 @@ public class SwissMunicipalityType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Integer }
 	 */
-	public void setMunicipalityId(Integer value) {
+	public void setMunicipalityId(final Integer value) {
 		this.municipalityId = value;
 	}
 
@@ -92,7 +92,7 @@ public class SwissMunicipalityType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMunicipalityName(String value) {
+	public void setMunicipalityName(final String value) {
 		this.municipalityName = value;
 	}
 
@@ -110,7 +110,7 @@ public class SwissMunicipalityType implements Serializable {
 	 *
 	 * @param value allowed object is {@link CantonAbbreviationType }
 	 */
-	public void setCantonAbbreviation(CantonAbbreviationType value) {
+	public void setCantonAbbreviation(final CantonAbbreviationType value) {
 		this.cantonAbbreviation = value;
 	}
 
@@ -128,7 +128,7 @@ public class SwissMunicipalityType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Integer }
 	 */
-	public void setHistoryMunicipalityId(Integer value) {
+	public void setHistoryMunicipalityId(final Integer value) {
 		this.historyMunicipalityId = value;
 	}
 

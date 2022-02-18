@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -100,7 +100,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setVn(Long value) {
+	public void setVn(final Long value) {
 		this.vn = value;
 	}
 
@@ -118,7 +118,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link NamedPersonIdType }
 	 */
-	public void setLocalPersonId(NamedPersonIdType value) {
+	public void setLocalPersonId(final NamedPersonIdType value) {
 		this.localPersonId = value;
 	}
 
@@ -168,7 +168,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOfficialName(String value) {
+	public void setOfficialName(final String value) {
 		this.officialName = value;
 	}
 
@@ -186,7 +186,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -204,7 +204,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOriginalName(String value) {
+	public void setOriginalName(final String value) {
 		this.originalName = value;
 	}
 
@@ -222,7 +222,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSex(String value) {
+	public void setSex(final String value) {
 		this.sex = value;
 	}
 
@@ -240,7 +240,7 @@ public class PersonIdentificationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link DatePartiallyKnownType }
 	 */
-	public void setDateOfBirth(DatePartiallyKnownType value) {
+	public void setDateOfBirth(final DatePartiallyKnownType value) {
 		this.dateOfBirth = value;
 	}
 

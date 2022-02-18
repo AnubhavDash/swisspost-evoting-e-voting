@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.tenant;
 
@@ -51,6 +51,7 @@ import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.primitives.service.PrimitivesService;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.tools.commons.utils.CSRLoader;
 
 @RunWith(SpringJUnit4ClassRunner.class)

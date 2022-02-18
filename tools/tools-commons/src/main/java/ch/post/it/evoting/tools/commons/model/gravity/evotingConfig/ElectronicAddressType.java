@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -71,7 +71,7 @@ public class ElectronicAddressType {
 	/**
 	 * Sets the value of the electronicAddressType property.
 	 */
-	public void setElectronicAddressType(int value) {
+	public void setElectronicAddressType(final int value) {
 		this.electronicAddressType = value;
 	}
 
@@ -89,7 +89,7 @@ public class ElectronicAddressType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setElectronicAddressValue(String value) {
+	public void setElectronicAddressValue(final String value) {
 		this.electronicAddressValue = value;
 	}
 

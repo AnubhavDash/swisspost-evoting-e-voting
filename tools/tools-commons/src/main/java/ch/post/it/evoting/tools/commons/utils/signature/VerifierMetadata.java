@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.utils.signature;
 
@@ -57,11 +57,11 @@ public class VerifierMetadata {
 
 		if (fileToVerify != null) {
 			// Get certificate path
-			String certificatePath = SignatureUtils.getCertificatePath(electionExportPath, electionEventId, csrPath);
-			Certificate abSigner = SignatureUtils.getCertificateFromPath(certificatePath);
+			final String certificatePath = SignatureUtils.getCertificatePath(electionExportPath, electionEventId, csrPath);
+			final Certificate abSigner = SignatureUtils.getCertificateFromPath(certificatePath);
 
 			// Verify sign of each file
-			for (String filePath : fileToVerify) {
+			for (final String filePath : fileToVerify) {
 				result = verifySignatureFromMetadata(abSigner, filePath.concat(Constants.METADATA_EXTENSION), filePath);
 				if (!result) {
 					throw new ValidationException("Failed verification of signature for file:" + filePath, ErrorCode.CONTENT_NOT_VALID);
@@ -92,14 +92,14 @@ public class VerifierMetadata {
 
 		if (abSigner != null && FileUtils.validatePaths(signedFilePath) && FileUtils.validatePaths(sourceFilePath)) {
 
-			try (InputStream fisSigned = FileUtils.loadFile(signedFilePath); InputStream fisSource = FileUtils.loadFile(sourceFilePath)) {
+			try (final InputStream fisSigned = FileUtils.loadFile(signedFilePath); final InputStream fisSource = FileUtils.loadFile(sourceFilePath)) {
 
-				AsymmetricServiceAPI asymmetricService = new AsymmetricService();
-				MetadataFileVerifier metadataFileVerifier = new MetadataFileVerifier(asymmetricService);
-				PublicKey pubKey = abSigner.getPublicKey();
+				final AsymmetricServiceAPI asymmetricService = new AsymmetricService();
+				final MetadataFileVerifier metadataFileVerifier = new MetadataFileVerifier(asymmetricService);
+				final PublicKey pubKey = abSigner.getPublicKey();
 				out = metadataFileVerifier.verifySignature(pubKey, fisSigned, fisSource);
 
-			} catch (Exception e) {
+			} catch (final Exception e) {
 				throw new BaseException("There was an error verifying file. Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR, e);
 			}
 		}
@@ -121,28 +121,28 @@ public class VerifierMetadata {
 
 		if (chainCaCertificatePath != null && !chainCaCertificatePath.isEmpty() && abSigner != null) {
 			// Cast signer
-			X509Certificate lfCertificate = (X509Certificate) abSigner;
+			final X509Certificate lfCertificate = (X509Certificate) abSigner;
 
 			// Get certificates from path
-			List<X509Certificate> chainCertificates = new ArrayList<>();
+			final List<X509Certificate> chainCertificates = new ArrayList<>();
 			chainCaCertificatePath.stream().forEach(ca -> {
 				try {
 					chainCertificates.add((X509Certificate) SignatureUtils.getCertificateFromPath(ca));
-				} catch (BaseException e) {
+				} catch (final BaseException e) {
 					throw new RuntimeException(e);
 				}
 			});
 
 			// Get trusted CA
-			X509Certificate topCaCertificate = SignatureUtils.getTopCAFromChain(chainCertificates);
+			final X509Certificate topCaCertificate = SignatureUtils.getTopCAFromChain(chainCertificates);
 
 			// Transform to array
-			X509Certificate[] chain = chainCertificates.stream().toArray(size -> new X509Certificate[size]);
+			final X509Certificate[] chain = chainCertificates.stream().toArray(size -> new X509Certificate[size]);
 
 			// Validate chain
 			try {
 				valid = SignatureUtils.chainVerifier(lfCertificate, chain, topCaCertificate);
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new BaseException("Error verifying chain of Admin Board. Cause: " + e.getLocalizedMessage(), ErrorCode.CONTENT_NOT_VALID, e);
 			}
 		}

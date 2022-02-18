@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -82,7 +82,7 @@ public class ListUnionType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setListUnionIdentification(String value) {
+	public void setListUnionIdentification(final String value) {
 		this.listUnionIdentification = value;
 	}
 
@@ -100,7 +100,7 @@ public class ListUnionType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ListUnionDescriptionType }
 	 */
-	public void setListUnionDescription(ListUnionDescriptionType value) {
+	public void setListUnionDescription(final ListUnionDescriptionType value) {
 		this.listUnionDescription = value;
 	}
 
@@ -118,7 +118,7 @@ public class ListUnionType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setListUnionType(BigInteger value) {
+	public void setListUnionType(final BigInteger value) {
 		this.listUnionType = value;
 	}
 

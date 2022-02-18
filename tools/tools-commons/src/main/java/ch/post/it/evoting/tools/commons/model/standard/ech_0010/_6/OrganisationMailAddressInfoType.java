@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -95,7 +95,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOrganisationName(String value) {
+	public void setOrganisationName(final String value) {
 		this.organisationName = value;
 	}
 
@@ -113,7 +113,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOrganisationNameAddOn1(String value) {
+	public void setOrganisationNameAddOn1(final String value) {
 		this.organisationNameAddOn1 = value;
 	}
 
@@ -131,7 +131,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOrganisationNameAddOn2(String value) {
+	public void setOrganisationNameAddOn2(final String value) {
 		this.organisationNameAddOn2 = value;
 	}
 
@@ -149,7 +149,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMrMrs(String value) {
+	public void setMrMrs(final String value) {
 		this.mrMrs = value;
 	}
 
@@ -167,7 +167,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTitle(String value) {
+	public void setTitle(final String value) {
 		this.title = value;
 	}
 
@@ -185,7 +185,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -203,7 +203,7 @@ public class OrganisationMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLastName(String value) {
+	public void setLastName(final String value) {
 		this.lastName = value;
 	}
 

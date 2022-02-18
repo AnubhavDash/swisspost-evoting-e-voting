@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -69,7 +69,7 @@ public class VarListTextInfoType {
 	 *
 	 * @param value allowed object is {@link LanguageType }
 	 */
-	public void setLanguage(LanguageType value) {
+	public void setLanguage(final LanguageType value) {
 		this.language = value;
 	}
 
@@ -87,7 +87,7 @@ public class VarListTextInfoType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setVarListText(String value) {
+	public void setVarListText(final String value) {
 		this.varListText = value;
 	}
 

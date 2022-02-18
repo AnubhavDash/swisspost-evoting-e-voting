@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -72,7 +72,7 @@ public class PersonIdentificationKeyOnlyType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Long }
 	 */
-	public void setVn(Long value) {
+	public void setVn(final Long value) {
 		this.vn = value;
 	}
 
@@ -90,7 +90,7 @@ public class PersonIdentificationKeyOnlyType implements Serializable {
 	 *
 	 * @param value allowed object is {@link NamedPersonIdType }
 	 */
-	public void setLocalPersonId(NamedPersonIdType value) {
+	public void setLocalPersonId(final NamedPersonIdType value) {
 		this.localPersonId = value;
 	}
 

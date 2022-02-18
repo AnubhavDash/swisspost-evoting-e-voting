@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -61,7 +61,7 @@ public class CountryRoot implements Serializable {
 	 *
 	 * @param value allowed object is {@link CountryType }
 	 */
-	public void setCountry(CountryType value) {
+	public void setCountry(final CountryType value) {
 		this.country = value;
 	}
 

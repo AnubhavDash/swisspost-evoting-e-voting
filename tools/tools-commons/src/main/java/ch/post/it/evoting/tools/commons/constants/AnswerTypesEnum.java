@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.constants;
 
@@ -39,11 +39,11 @@ public enum AnswerTypesEnum {
 	 */
 	ANSWER_MAIN_SUB_PROPOSAL(7, true, true);
 
-	private int type;
+	private final int type;
 
-	private boolean requiresBlank;
+	private final boolean requiresBlank;
 
-	private boolean tiebreakType;
+	private final boolean tiebreakType;
 
 	/**
 	 * Instantiates a new Answer types enum.
@@ -52,7 +52,7 @@ public enum AnswerTypesEnum {
 	 * @param requiresBlank the requires blank
 	 * @param tiebreakType  the tiebreak type
 	 */
-	AnswerTypesEnum(int type, boolean requiresBlank, boolean tiebreakType) {
+	AnswerTypesEnum(final int type, final boolean requiresBlank, final boolean tiebreakType) {
 		this.type = type;
 		this.requiresBlank = requiresBlank;
 		this.tiebreakType = tiebreakType;
@@ -64,7 +64,7 @@ public enum AnswerTypesEnum {
 	 * @param type the type
 	 * @return the answer types enum
 	 */
-	public static AnswerTypesEnum valueOf(int type) {
+	public static AnswerTypesEnum valueOf(final int type) {
 		return Arrays.asList(AnswerTypesEnum.values()).stream().filter(x -> x.getType() == type).findFirst().get();
 	}
 

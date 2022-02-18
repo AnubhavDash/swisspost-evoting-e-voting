@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -73,7 +73,7 @@ public class ContestType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setContestIdentification(String value) {
+	public void setContestIdentification(final String value) {
 		this.contestIdentification = value;
 	}
 
@@ -91,7 +91,7 @@ public class ContestType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setContestDate(XMLGregorianCalendar value) {
+	public void setContestDate(final XMLGregorianCalendar value) {
 		this.contestDate = value;
 	}
 
@@ -109,7 +109,7 @@ public class ContestType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ContestDescriptionInformationType }
 	 */
-	public void setContestDescription(ContestDescriptionInformationType value) {
+	public void setContestDescription(final ContestDescriptionInformationType value) {
 		this.contestDescription = value;
 	}
 

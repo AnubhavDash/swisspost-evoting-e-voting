@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -78,7 +78,7 @@ public class Results implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setContestIdentification(String value) {
+	public void setContestIdentification(final String value) {
 		this.contestIdentification = value;
 	}
 
@@ -96,7 +96,7 @@ public class Results implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setCastBallots(BigInteger value) {
+	public void setCastBallots(final BigInteger value) {
 		this.castBallots = value;
 	}
 
@@ -127,7 +127,7 @@ public class Results implements Serializable {
 	/**
 	 * @param ballotsBox the ballotsBox to set
 	 */
-	public void setBallotsBox(List<BallotBoxType> ballotsBox) {
+	public void setBallotsBox(final List<BallotBoxType> ballotsBox) {
 		this.ballotsBox = ballotsBox;
 	}
 }

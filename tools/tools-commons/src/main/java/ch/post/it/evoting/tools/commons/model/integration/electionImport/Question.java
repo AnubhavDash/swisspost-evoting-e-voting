@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -43,7 +43,7 @@ public class Question implements Serializable {
 	@JsonProperty("blankText")
 	private String blankText;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
+	private final Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
 	@JsonIgnore
 	private String blankAlias;
@@ -62,7 +62,7 @@ public class Question implements Serializable {
 	 * @param alias the alias to set
 	 */
 	@JsonProperty("alias")
-	public void setAlias(String alias) {
+	public void setAlias(final String alias) {
 		this.alias = alias;
 	}
 
@@ -72,7 +72,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("max")
-	public void setMax(String max) {
+	public void setMax(final String max) {
 		this.max = max;
 	}
 
@@ -82,7 +82,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("min")
-	public void setMin(String min) {
+	public void setMin(final String min) {
 		this.min = min;
 	}
 
@@ -92,7 +92,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("accumulation")
-	public void setAccumulation(String accumulation) {
+	public void setAccumulation(final String accumulation) {
 		this.accumulation = accumulation;
 	}
 
@@ -102,7 +102,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("writeIn")
-	public void setWriteIn(String writeIn) {
+	public void setWriteIn(final String writeIn) {
 		this.writeIn = writeIn;
 	}
 
@@ -118,7 +118,7 @@ public class Question implements Serializable {
 	 * @param fusions the fusions to set
 	 */
 	@JsonProperty("fusions")
-	public void setFusions(List<List<String>> fusions) {
+	public void setFusions(final List<List<String>> fusions) {
 		this.fusions = fusions;
 	}
 
@@ -128,7 +128,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("blankText")
-	public void setBlankText(String blankText) {
+	public void setBlankText(final String blankText) {
 		this.blankText = blankText;
 	}
 
@@ -138,7 +138,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonProperty("choices")
-	public void setChoices(List<String> choices) {
+	public void setChoices(final List<String> choices) {
 		this.choices = choices;
 	}
 
@@ -148,7 +148,7 @@ public class Question implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 
@@ -162,7 +162,7 @@ public class Question implements Serializable {
 	/**
 	 * @param blankAlias the blankAlias to set
 	 */
-	public void setBlankAlias(String blankAlias) {
+	public void setBlankAlias(final String blankAlias) {
 		this.blankAlias = blankAlias;
 	}
 
@@ -176,7 +176,7 @@ public class Question implements Serializable {
 	/**
 	 * @param blankAliasCandidateList the blankAliasCandidateList to set
 	 */
-	public void setBlankAliasCandidateList(List<String> blankAliasCandidateList) {
+	public void setBlankAliasCandidateList(final List<String> blankAliasCandidateList) {
 		this.blankAliasCandidateList = blankAliasCandidateList;
 	}
 

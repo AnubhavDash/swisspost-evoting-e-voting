@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.utils.signature;
 
@@ -53,7 +53,7 @@ public class VerifierCsv {
 
 		validateParameters(certificate, csvSignedFile);
 
-		Certificate signerCert = SignatureUtils.extractPublicKeyFromCertificate(certificate);
+		final Certificate signerCert = SignatureUtils.extractPublicKeyFromCertificate(certificate);
 
 		// Verify signature
 		valid = verifySignature(signerCert, csvSignedFile);
@@ -115,10 +115,10 @@ public class VerifierCsv {
 		boolean valid = false;
 
 		if (signerCert != null && csvSignedFile != null) {
-			CSVVerifier csvVerifier = new CSVVerifier();
+			final CSVVerifier csvVerifier = new CSVVerifier();
 			try {
 				valid = csvVerifier.verify(signerCert.getPublicKey(), csvSignedFile);
-			} catch (BaseRuntimeException | IOException | GeneralCryptoLibException e) {
+			} catch (final BaseRuntimeException | IOException | GeneralCryptoLibException e) {
 				throw new ValidationException("Failed verification of signature for file:" + csvSignedFile + ". Cause: " + e.getLocalizedMessage(),
 						ErrorCode.CONTENT_NOT_VALID);
 			}
@@ -141,20 +141,20 @@ public class VerifierCsv {
 		boolean valid = false;
 
 		if (signerCert != null) {
-			X509Certificate leafCert = (X509Certificate) signerCert;
-			X509Certificate[] x509chain = Arrays.stream(chain).map(c -> {
+			final X509Certificate leafCert = (X509Certificate) signerCert;
+			final X509Certificate[] x509chain = Arrays.stream(chain).map(c -> {
 				try {
 					return (X509Certificate) SignatureUtils.extractPublicKeyFromCertificate(c);
-				} catch (BaseException e) {
+				} catch (final BaseException e) {
 					throw new RuntimeException(e);
 				}
 			}).toArray(size -> new X509Certificate[size]);
 
-			X509Certificate topCa = SignatureUtils.getTopCAFromChain(Arrays.asList(x509chain));
+			final X509Certificate topCa = SignatureUtils.getTopCAFromChain(Arrays.asList(x509chain));
 
 			try {
 				valid = SignatureUtils.chainVerifier(leafCert, x509chain, topCa);
-			} catch (GeneralCryptoLibException e) {
+			} catch (final GeneralCryptoLibException e) {
 				throw new ValidationException("Failed verification of chain for file: " + csvSignedFile + ". Cause: " + e.getLocalizedMessage(),
 						ErrorCode.CONTENT_NOT_VALID, e);
 			}

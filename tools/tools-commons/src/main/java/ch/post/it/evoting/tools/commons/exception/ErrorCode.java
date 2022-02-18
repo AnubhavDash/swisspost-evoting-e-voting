@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.exception;
 
@@ -55,7 +55,7 @@ public enum ErrorCode {
 	 *
 	 * @param number the number
 	 */
-	ErrorCode(int number) {
+	ErrorCode(final int number) {
 		this.number = number;
 	}
 

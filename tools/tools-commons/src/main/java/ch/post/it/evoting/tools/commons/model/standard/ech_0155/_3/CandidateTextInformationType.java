@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -87,7 +87,7 @@ public class CandidateTextInformationType implements Serializable {
 	/**
 	 * @param candidateTextInfo the candidateTextInfo to set
 	 */
-	public void setCandidateTextInfo(List<CandidateTextInfo> candidateTextInfo) {
+	public void setCandidateTextInfo(final List<CandidateTextInfo> candidateTextInfo) {
 		this.candidateTextInfo = candidateTextInfo;
 	}
 
@@ -145,7 +145,7 @@ public class CandidateTextInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -163,7 +163,7 @@ public class CandidateTextInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setCandidateText(String value) {
+		public void setCandidateText(final String value) {
 			this.candidateText = value;
 		}
 

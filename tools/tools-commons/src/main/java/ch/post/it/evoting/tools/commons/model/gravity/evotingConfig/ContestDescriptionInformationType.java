@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -138,7 +138,7 @@ public class ContestDescriptionInformationType {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -156,7 +156,7 @@ public class ContestDescriptionInformationType {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setContestDescription(String value) {
+		public void setContestDescription(final String value) {
 			this.contestDescription = value;
 		}
 

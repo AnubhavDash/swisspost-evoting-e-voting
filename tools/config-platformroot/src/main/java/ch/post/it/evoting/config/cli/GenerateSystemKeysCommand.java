@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.cli;
 
@@ -27,6 +27,8 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.commons.exception.GenerateSystemKeysCommandException;
 import ch.post.it.evoting.config.io.CredentialPropertiesProvider;
 import ch.post.it.evoting.config.io.ServicesInput;
@@ -46,29 +48,24 @@ import ch.post.it.evoting.cryptolib.certificates.factory.X509CertificateGenerato
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
 import ch.post.it.evoting.cryptolib.extendedkeystore.factory.CryptoExtendedKeyStoreWithPBKDF;
-import ch.post.it.evoting.sdm.constants.CertificatePropertiesConstants;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
-import ch.post.it.evoting.sdm.utils.KeyStorePersister;
+import ch.post.it.evoting.cryptolib.keystore.KeyStorePersister;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.tools.commons.utils.PasswordCleaner;
 import ch.post.it.evoting.tools.commons.utils.PasswordReaderUtils;
 
 public class GenerateSystemKeysCommand implements Command {
-
-	public static final int RANDOM_STRING_LENGTH = 26;
-
-	public static final String SEPARATOR = "_";
-
-	public static final String TENANT_NAME = "${tenantName}";
-
-	public static final String SERVICE_NAME = "${serviceName}";
-
-	public static final String ENCRYPTION = "_log_encryption";
-
 	private static final Logger LOGGER = LoggerFactory.getLogger(GenerateSystemKeysCommand.class);
+
+	private static final int RANDOM_STRING_LENGTH = 26;
+	private static final String SEPARATOR = "_";
+	private static final String TENANT_NAME = "${tenantName}";
+	private static final String SERVICE_NAME = "${serviceName}";
 	private static final CredentialPropertiesProvider credPropsProvider = new CredentialPropertiesProvider();
-	private static final Map<CertificateParameters.Type, CredentialProperties> credentialPropertiesMap = new EnumMap<>(
-			CertificateParameters.Type.class);
+	private static final Map<CertificateParameters.Type, CredentialProperties> credentialPropertiesMap =
+			new EnumMap<>(CertificateParameters.Type.class);
 	private static final Map<CertificateParameters.Type, Properties> subjectPropertiesMap = new EnumMap<>(CertificateParameters.Type.class);
+	private static final ObjectMapper objectMapper = new ObjectMapper();
+
 	private final PrimitivesServiceAPI primitivesServiceAPI;
 	private final PasswordCleaner passwordCleaner = new PasswordCleaner();
 	private final KeyStoreService keyStoreService;
@@ -179,10 +176,9 @@ public class GenerateSystemKeysCommand implements Command {
 
 	private static ServicesInput getServicesNameFromJson(final Path pathToJson) {
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
-		ServicesInput servicesInput;
+		final ServicesInput servicesInput;
 		try {
-			servicesInput = configObjectMapper.fromJSONFileToJava(pathToJson.toFile(), ServicesInput.class);
+			servicesInput = objectMapper.readValue(pathToJson.toFile(), ServicesInput.class);
 		} catch (IOException e) {
 			throw new GenerateSystemKeysCommandException("An error occurred while loading the services file", e);
 		}

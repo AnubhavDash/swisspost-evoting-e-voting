@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -73,7 +73,7 @@ public class CountingCircleType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setId(String value) {
+	public void setId(final String value) {
 		this.id = value;
 	}
 
@@ -91,7 +91,7 @@ public class CountingCircleType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setName(String value) {
+	public void setName(final String value) {
 		this.name = value;
 	}
 

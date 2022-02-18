@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.exception;
 
@@ -16,7 +16,7 @@ public class ElementNotFoundException extends BaseRuntimeException {
 	/**
 	 * Instantiates a new element not found exception.
 	 */
-	public ElementNotFoundException(ErrorCode errorCode) {
+	public ElementNotFoundException(final ErrorCode errorCode) {
 		super(errorCode);
 	}
 

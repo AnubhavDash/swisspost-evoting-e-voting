@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -57,7 +57,7 @@ public class AuthorizationObjectType {
 	 *
 	 * @param value allowed object is {@link DomainOfInfluenceType }
 	 */
-	public void setDomainOfInfluence(DomainOfInfluenceType value) {
+	public void setDomainOfInfluence(final DomainOfInfluenceType value) {
 		this.domainOfInfluence = value;
 	}
 
@@ -75,7 +75,7 @@ public class AuthorizationObjectType {
 	 *
 	 * @param value allowed object is {@link CountingCircleType }
 	 */
-	public void setCountingCircle(CountingCircleType value) {
+	public void setCountingCircle(final CountingCircleType value) {
 		this.countingCircle = value;
 	}
 

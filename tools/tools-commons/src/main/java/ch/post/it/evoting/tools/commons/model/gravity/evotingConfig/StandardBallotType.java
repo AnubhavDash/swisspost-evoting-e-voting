@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -83,7 +83,7 @@ public class StandardBallotType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setQuestionIdentification(String value) {
+	public void setQuestionIdentification(final String value) {
 		this.questionIdentification = value;
 	}
 
@@ -101,7 +101,7 @@ public class StandardBallotType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setAnswerType(BigInteger value) {
+	public void setAnswerType(final BigInteger value) {
 		this.answerType = value;
 	}
 
@@ -119,7 +119,7 @@ public class StandardBallotType {
 	 *
 	 * @param value allowed object is {@link BallotQuestionType }
 	 */
-	public void setBallotQuestion(BallotQuestionType value) {
+	public void setBallotQuestion(final BallotQuestionType value) {
 		this.ballotQuestion = value;
 	}
 

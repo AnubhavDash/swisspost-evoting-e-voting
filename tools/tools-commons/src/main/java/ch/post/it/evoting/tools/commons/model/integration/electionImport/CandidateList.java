@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -26,7 +26,7 @@ public class CandidateList implements Serializable {
 		return type;
 	}
 
-	public void setType(String type) {
+	public void setType(final String type) {
 		this.type = type;
 	}
 
@@ -40,7 +40,7 @@ public class CandidateList implements Serializable {
 	/**
 	 * @param key the key to set
 	 */
-	public void setKey(String key) {
+	public void setKey(final String key) {
 		this.key = key;
 	}
 
@@ -48,7 +48,7 @@ public class CandidateList implements Serializable {
 		return translation;
 	}
 
-	public void setTranslation(Map<String, String> translation) {
+	public void setTranslation(final Map<String, String> translation) {
 		this.translation = translation;
 	}
 
@@ -56,7 +56,7 @@ public class CandidateList implements Serializable {
 		return header;
 	}
 
-	public void setHeader(Map<String, String> header) {
+	public void setHeader(final Map<String, String> header) {
 		this.header = header;
 	}
 

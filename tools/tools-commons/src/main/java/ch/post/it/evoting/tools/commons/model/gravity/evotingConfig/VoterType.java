@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setVoterIdentification(String value) {
+	public void setVoterIdentification(final String value) {
 		this.voterIdentification = value;
 	}
 
@@ -94,7 +94,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAuthorization(String value) {
+	public void setAuthorization(final String value) {
 		this.authorization = value;
 	}
 
@@ -112,7 +112,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link ExtendedAuthenticationKeysType }
 	 */
-	public void setExtendedAuthenticationKeys(ExtendedAuthenticationKeysType value) {
+	public void setExtendedAuthenticationKeys(final ExtendedAuthenticationKeysType value) {
 		this.extendedAuthenticationKeys = value;
 	}
 
@@ -130,7 +130,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link SexType }
 	 */
-	public void setSex(SexType value) {
+	public void setSex(final SexType value) {
 		this.sex = value;
 	}
 
@@ -148,7 +148,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link VoterTypeType }
 	 */
-	public void setVoterType(VoterTypeType value) {
+	public void setVoterType(final VoterTypeType value) {
 		this.voterType = value;
 	}
 
@@ -166,7 +166,7 @@ public class VoterType {
 	 *
 	 * @param value allowed object is {@link PersonType }
 	 */
-	public void setPerson(PersonType value) {
+	public void setPerson(final PersonType value) {
 		this.person = value;
 	}
 

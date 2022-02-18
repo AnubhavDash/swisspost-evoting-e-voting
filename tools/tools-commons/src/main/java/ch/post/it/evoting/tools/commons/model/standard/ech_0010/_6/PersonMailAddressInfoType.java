@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -79,7 +79,7 @@ public class PersonMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMrMrs(String value) {
+	public void setMrMrs(final String value) {
 		this.mrMrs = value;
 	}
 
@@ -97,7 +97,7 @@ public class PersonMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTitle(String value) {
+	public void setTitle(final String value) {
 		this.title = value;
 	}
 
@@ -115,7 +115,7 @@ public class PersonMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -133,7 +133,7 @@ public class PersonMailAddressInfoType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLastName(String value) {
+	public void setLastName(final String value) {
 		this.lastName = value;
 	}
 

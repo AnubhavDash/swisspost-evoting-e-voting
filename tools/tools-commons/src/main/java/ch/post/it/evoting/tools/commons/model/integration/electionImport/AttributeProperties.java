@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -29,7 +29,7 @@ public class AttributeProperties implements Serializable {
 		return attributeList;
 	}
 
-	public void setAttributeList(java.util.LinkedList<AttributeList> attributeList) {
+	public void setAttributeList(final java.util.LinkedList<AttributeList> attributeList) {
 		this.attributeList = attributeList;
 	}
 
@@ -37,7 +37,7 @@ public class AttributeProperties implements Serializable {
 		return candidateList;
 	}
 
-	public void setCandidateList(java.util.LinkedList<CandidateList> candidateList) {
+	public void setCandidateList(final java.util.LinkedList<CandidateList> candidateList) {
 		this.candidateList = candidateList;
 	}
 
@@ -51,7 +51,7 @@ public class AttributeProperties implements Serializable {
 	/**
 	 * @param apparentmentList the apparentmentList to set
 	 */
-	public void setApparentmentList(java.util.LinkedList<AttributeList> apparentmentList) {
+	public void setApparentmentList(final java.util.LinkedList<AttributeList> apparentmentList) {
 		this.apparentmentList = apparentmentList;
 	}
 
@@ -65,7 +65,7 @@ public class AttributeProperties implements Serializable {
 	/**
 	 * @param sousApparentmentList the sousApparentmentList to set
 	 */
-	public void setSousApparentmentList(java.util.LinkedList<AttributeList> sousApparentmentList) {
+	public void setSousApparentmentList(final java.util.LinkedList<AttributeList> sousApparentmentList) {
 		this.sousApparentmentList = sousApparentmentList;
 	}
 
@@ -79,7 +79,7 @@ public class AttributeProperties implements Serializable {
 	/**
 	 * @param initialAccumulationList the initialAccumulationList to set
 	 */
-	public void setInitialAccumulationList(java.util.LinkedList<AttributeList> initialAccumulationList) {
+	public void setInitialAccumulationList(final java.util.LinkedList<AttributeList> initialAccumulationList) {
 		this.initialAccumulationList = initialAccumulationList;
 	}
 
@@ -93,7 +93,7 @@ public class AttributeProperties implements Serializable {
 	/**
 	 * @param positionOnListList the positionOnListList to set
 	 */
-	public void setPositionOnListList(java.util.LinkedList<AttributeList> positionOnListList) {
+	public void setPositionOnListList(final java.util.LinkedList<AttributeList> positionOnListList) {
 		this.positionOnListList = positionOnListList;
 	}
 

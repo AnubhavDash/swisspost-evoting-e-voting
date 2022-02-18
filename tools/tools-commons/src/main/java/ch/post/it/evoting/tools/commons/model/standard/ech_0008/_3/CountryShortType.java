@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -64,7 +64,7 @@ public class CountryShortType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCountryNameShort(String value) {
+	public void setCountryNameShort(final String value) {
 		this.countryNameShort = value;
 	}
 

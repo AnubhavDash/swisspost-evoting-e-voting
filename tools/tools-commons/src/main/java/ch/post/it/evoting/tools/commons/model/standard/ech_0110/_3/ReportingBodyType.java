@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -75,7 +75,7 @@ public class ReportingBodyType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReportingBodyIdentification(String value) {
+	public void setReportingBodyIdentification(final String value) {
 		this.reportingBodyIdentification = value;
 	}
 
@@ -93,7 +93,7 @@ public class ReportingBodyType implements Serializable {
 	 *
 	 * @param value allowed object is {@link DomainOfInfluenceType }
 	 */
-	public void setDomainOfInfluence(DomainOfInfluenceType value) {
+	public void setDomainOfInfluence(final DomainOfInfluenceType value) {
 		this.domainOfInfluence = value;
 	}
 
@@ -111,7 +111,7 @@ public class ReportingBodyType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setCreationDateTime(XMLGregorianCalendar value) {
+	public void setCreationDateTime(final XMLGregorianCalendar value) {
 		this.creationDateTime = value;
 	}
 

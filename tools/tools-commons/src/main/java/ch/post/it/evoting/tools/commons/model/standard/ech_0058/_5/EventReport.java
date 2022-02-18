@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -65,7 +65,7 @@ public class EventReport implements Serializable {
 	 *
 	 * @param value allowed object is {@link HeaderType }
 	 */
-	public void setHeader(HeaderType value) {
+	public void setHeader(final HeaderType value) {
 		this.header = value;
 	}
 
@@ -83,7 +83,7 @@ public class EventReport implements Serializable {
 	 *
 	 * @param value allowed object is {@link InfoType }
 	 */
-	public void setInfo(InfoType value) {
+	public void setInfo(final InfoType value) {
 		this.info = value;
 	}
 

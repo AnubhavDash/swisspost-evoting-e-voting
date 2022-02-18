@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -42,12 +42,12 @@ public enum LanguageType {
 	@XmlEnumValue("rm") RM("rm");
 	private final String value;
 
-	LanguageType(String v) {
+	LanguageType(final String v) {
 		value = v;
 	}
 
-	public static LanguageType fromValue(String v) {
-		for (LanguageType c : LanguageType.values()) {
+	public static LanguageType fromValue(final String v) {
+		for (final LanguageType c : LanguageType.values()) {
 			if (c.value.equals(v)) {
 				return c;
 			}

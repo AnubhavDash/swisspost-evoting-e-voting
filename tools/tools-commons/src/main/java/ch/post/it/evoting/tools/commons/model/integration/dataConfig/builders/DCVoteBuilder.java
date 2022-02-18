@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig.builders;
 
@@ -19,24 +19,24 @@ import ch.post.it.evoting.tools.commons.utils.CollectionsUtils;
  */
 public class DCVoteBuilder {
 
-	private DCQuestionsBuilder questionsBuilder = new DCQuestionsBuilder();
+	private final DCQuestionsBuilder questionsBuilder = new DCQuestionsBuilder();
 
-	public DCVote buildVote(EIContest contest) {
+	public DCVote buildVote(final EIContest contest) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Building configuration for contest " + contest.getAlias(), LogSeverity.DEBUG);
 
-		DCVote vote = new DCVote();
+		final DCVote vote = new DCVote();
 		vote.setAlias(contest.getAlias());
 		vote.setQuestions(questionsBuilder.buildQuestions(contest.getAttributes(), contest.getQuestions()));
 
 		return vote;
 	}
 
-	public DCVote updateVote(DCVote target, List<Contest> electionExportContests) {
+	public DCVote updateVote(final DCVote target, final List<Contest> electionExportContests) {
 
 		LogHelper.log(LogAction.DATA_CONFIG, "Updating DC for contest " + target.getAlias(), LogSeverity.DEBUG);
 
-		Contest electionExpContest;
+		final Contest electionExpContest;
 
 		try {
 			electionExpContest = CollectionsUtils
@@ -47,7 +47,7 @@ public class DCVoteBuilder {
 			return new DCVote().withId(electionExpContest.getId()).withAlias(target.getAlias())
 					.withQuestions(questionsBuilder.updateQuestions(target.getQuestions(), electionExpContest));
 
-		} catch (ElementNotFoundException e) {
+		} catch (final ElementNotFoundException e) {
 			LogHelper.log(LogAction.APP, e, LogSeverity.WARNING);
 			return target;
 		}

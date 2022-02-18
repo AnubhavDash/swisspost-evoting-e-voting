@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -120,7 +120,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotIdentification(String value) {
+	public void setBallotIdentification(final String value) {
 		this.ballotIdentification = value;
 	}
 
@@ -138,7 +138,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotGroup(String value) {
+	public void setBallotGroup(final String value) {
 		this.ballotGroup = value;
 	}
 
@@ -156,7 +156,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setBallotPosition(BigInteger value) {
+	public void setBallotPosition(final BigInteger value) {
 		this.ballotPosition = value;
 	}
 
@@ -174,7 +174,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BallotDescriptionInformationType }
 	 */
-	public void setBallotDescription(BallotDescriptionInformationType value) {
+	public void setBallotDescription(final BallotDescriptionInformationType value) {
 		this.ballotDescription = value;
 	}
 
@@ -192,7 +192,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfReceivedBallotsTotal(ResultDetailType value) {
+	public void setCountOfReceivedBallotsTotal(final ResultDetailType value) {
 		this.countOfReceivedBallotsTotal = value;
 	}
 
@@ -210,7 +210,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfAccountedBallotsTotal(ResultDetailType value) {
+	public void setCountOfAccountedBallotsTotal(final ResultDetailType value) {
 		this.countOfAccountedBallotsTotal = value;
 	}
 
@@ -228,7 +228,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedBallotsTotal(ResultDetailType value) {
+	public void setCountOfUnaccountedBallotsTotal(final ResultDetailType value) {
 		this.countOfUnaccountedBallotsTotal = value;
 	}
 
@@ -246,7 +246,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedBlankBallots(ResultDetailType value) {
+	public void setCountOfUnaccountedBlankBallots(final ResultDetailType value) {
 		this.countOfUnaccountedBlankBallots = value;
 	}
 
@@ -264,7 +264,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ResultDetailType }
 	 */
-	public void setCountOfUnaccountedInvalidBallots(ResultDetailType value) {
+	public void setCountOfUnaccountedInvalidBallots(final ResultDetailType value) {
 		this.countOfUnaccountedInvalidBallots = value;
 	}
 
@@ -282,7 +282,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link StandardBallotResultType }
 	 */
-	public void setStandardBallot(StandardBallotResultType value) {
+	public void setStandardBallot(final StandardBallotResultType value) {
 		this.standardBallot = value;
 	}
 
@@ -300,7 +300,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link VariantBallotResultType }
 	 */
-	public void setVariantBallot(VariantBallotResultType value) {
+	public void setVariantBallot(final VariantBallotResultType value) {
 		this.variantBallot = value;
 	}
 
@@ -318,7 +318,7 @@ public class BallotResultType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ExtensionType }
 	 */
-	public void setExtension(ExtensionType value) {
+	public void setExtension(final ExtensionType value) {
 		this.extension = value;
 	}
 

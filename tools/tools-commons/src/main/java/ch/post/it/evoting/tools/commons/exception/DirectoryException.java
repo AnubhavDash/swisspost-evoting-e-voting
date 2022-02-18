@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.exception;
 
@@ -16,7 +16,7 @@ public class DirectoryException extends BaseException {
 	/**
 	 * Instantiates a new directory exception.
 	 */
-	public DirectoryException(ErrorCode errorCode) {
+	public DirectoryException(final ErrorCode errorCode) {
 		super(errorCode);
 	}
 
@@ -26,7 +26,7 @@ public class DirectoryException extends BaseException {
 	 * @param message   the message
 	 * @param errorCode the error code
 	 */
-	public DirectoryException(final String message, ErrorCode errorCode) {
+	public DirectoryException(final String message, final ErrorCode errorCode) {
 		super(message, errorCode);
 	}
 
@@ -37,7 +37,7 @@ public class DirectoryException extends BaseException {
 	 * @param errorCode the error code
 	 * @param cause     the cause
 	 */
-	public DirectoryException(final String message, ErrorCode errorCode, final Throwable cause) {
+	public DirectoryException(final String message, final ErrorCode errorCode, final Throwable cause) {
 		super(message, errorCode, cause);
 	}
 }

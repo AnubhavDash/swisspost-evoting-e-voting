@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.cli;
 
@@ -25,6 +25,8 @@ import java.util.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.commons.exception.GenerateControlComponentNodeCertsAndKeysException;
 import ch.post.it.evoting.config.io.ControlComponentNodes;
 import ch.post.it.evoting.config.io.CredentialPropertiesProvider;
@@ -41,35 +43,29 @@ import ch.post.it.evoting.cryptolib.certificates.factory.CryptoX509Certificate;
 import ch.post.it.evoting.cryptolib.certificates.factory.X509CertificateGenerator;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
-import ch.post.it.evoting.sdm.constants.CertificatePropertiesConstants;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
-import ch.post.it.evoting.sdm.utils.KeyStorePersister;
+import ch.post.it.evoting.cryptolib.keystore.KeyStorePersister;
+import ch.post.it.evoting.domain.election.helpers.CertificatePropertiesConstants;
 import ch.post.it.evoting.tools.commons.utils.PasswordCleaner;
 import ch.post.it.evoting.tools.commons.utils.PasswordReaderUtils;
 
 public class GenerateControlComponentNodeCertsAndKeys implements Command {
-
-	public static final int RANDOM_STRING_LENGTH = 26;
-
-	public static final String ENCRYPTION = "_log_encryption";
-
-	public static final String P12_SUFFIX = ".p12";
-
-	public static final String SERVICE_NAME = "${serviceName}";
-
 	private static final Logger LOGGER = LoggerFactory.getLogger(GenerateControlComponentNodeCertsAndKeys.class);
 
+	private static final int RANDOM_STRING_LENGTH = 26;
+	private static final String P12_SUFFIX = ".p12";
+	private static final String SERVICE_NAME = "${serviceName}";
+
 	private final PasswordCleaner passwordCleaner;
-
 	private final PrimitivesServiceAPI primitivesServiceAPI;
-
 	private final KeyStoreService keyStoreService;
+	private final ObjectMapper objectMapper;
 
 	public GenerateControlComponentNodeCertsAndKeys(PrimitivesServiceAPI primitivesService, KeyStoreService keyStoreService) {
 
 		this.passwordCleaner = new PasswordCleaner();
 		this.primitivesServiceAPI = primitivesService;
 		this.keyStoreService = keyStoreService;
+		this.objectMapper = new ObjectMapper();
 	}
 
 	@Override
@@ -247,10 +243,9 @@ public class GenerateControlComponentNodeCertsAndKeys implements Command {
 					e);
 		}
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
-		ControlComponentNodes controlComponentNodes;
+		final ControlComponentNodes controlComponentNodes;
 		try {
-			controlComponentNodes = configObjectMapper.fromJSONFileToJava(ccNodeListFilePath.toFile(), ControlComponentNodes.class);
+			controlComponentNodes = objectMapper.readValue(ccNodeListFilePath.toFile(), ControlComponentNodes.class);
 		} catch (IOException e) {
 			throw new GenerateControlComponentNodeCertsAndKeysException("An error occurred while loading the control component nodes list file", e);
 		}

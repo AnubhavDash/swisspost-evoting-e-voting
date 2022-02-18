@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class NamedPersonIdType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setPersonIdCategory(String value) {
+	public void setPersonIdCategory(final String value) {
 		this.personIdCategory = value;
 	}
 
@@ -94,7 +94,7 @@ public class NamedPersonIdType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setPersonId(String value) {
+	public void setPersonId(final String value) {
 		this.personId = value;
 	}
 

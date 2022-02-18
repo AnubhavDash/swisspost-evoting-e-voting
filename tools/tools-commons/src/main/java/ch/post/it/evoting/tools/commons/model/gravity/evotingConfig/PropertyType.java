@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -73,7 +73,7 @@ public class PropertyType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setKey(String value) {
+	public void setKey(final String value) {
 		this.key = value;
 	}
 
@@ -91,7 +91,7 @@ public class PropertyType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setValue(String value) {
+	public void setValue(final String value) {
 		this.value = value;
 	}
 

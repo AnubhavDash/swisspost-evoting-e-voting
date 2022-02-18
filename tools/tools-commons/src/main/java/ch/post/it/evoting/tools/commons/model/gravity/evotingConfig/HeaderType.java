@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class HeaderType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setFileDate(XMLGregorianCalendar value) {
+	public void setFileDate(final XMLGregorianCalendar value) {
 		this.fileDate = value;
 	}
 
@@ -94,7 +94,7 @@ public class HeaderType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setVoterTotal(BigInteger value) {
+	public void setVoterTotal(final BigInteger value) {
 		this.voterTotal = value;
 	}
 
@@ -112,7 +112,7 @@ public class HeaderType {
 	 *
 	 * @param value allowed object is {@link HeaderType.PartialDelivery }
 	 */
-	public void setPartialDelivery(HeaderType.PartialDelivery value) {
+	public void setPartialDelivery(final HeaderType.PartialDelivery value) {
 		this.partialDelivery = value;
 	}
 
@@ -159,7 +159,7 @@ public class HeaderType {
 		 *
 		 * @param value allowed object is {@link BigInteger }
 		 */
-		public void setVoterFrom(BigInteger value) {
+		public void setVoterFrom(final BigInteger value) {
 			this.voterFrom = value;
 		}
 
@@ -177,7 +177,7 @@ public class HeaderType {
 		 *
 		 * @param value allowed object is {@link BigInteger }
 		 */
-		public void setVoterTo(BigInteger value) {
+		public void setVoterTo(final BigInteger value) {
 			this.voterTo = value;
 		}
 

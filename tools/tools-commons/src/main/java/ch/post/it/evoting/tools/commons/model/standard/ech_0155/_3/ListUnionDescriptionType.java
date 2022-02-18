@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -138,7 +138,7 @@ public class ListUnionDescriptionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -156,7 +156,7 @@ public class ListUnionDescriptionType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setListUnionDescription(String value) {
+		public void setListUnionDescription(final String value) {
 			this.listUnionDescription = value;
 		}
 

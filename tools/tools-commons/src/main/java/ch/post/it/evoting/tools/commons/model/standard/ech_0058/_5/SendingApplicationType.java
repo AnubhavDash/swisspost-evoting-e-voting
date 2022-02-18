@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -93,7 +93,7 @@ public class SendingApplicationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setManufacturer(String value) {
+	public void setManufacturer(final String value) {
 		this.manufacturer = value;
 	}
 
@@ -111,7 +111,7 @@ public class SendingApplicationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setProduct(String value) {
+	public void setProduct(final String value) {
 		this.product = value;
 	}
 
@@ -129,7 +129,7 @@ public class SendingApplicationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setProductVersion(String value) {
+	public void setProductVersion(final String value) {
 		this.productVersion = value;
 	}
 

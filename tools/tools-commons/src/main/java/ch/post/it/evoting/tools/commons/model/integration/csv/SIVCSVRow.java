@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.csv;
 
@@ -30,7 +30,7 @@ public class SIVCSVRow implements CSVRow, Serializable {
 	 *
 	 * @param fields the fields
 	 */
-	public SIVCSVRow(String[] fields) {
+	public SIVCSVRow(final String[] fields) {
 		votingCredentialId = fields[0].trim();
 		timeStamp = fields[1].trim();
 		errorCode = fields[2].trim();
@@ -51,7 +51,7 @@ public class SIVCSVRow implements CSVRow, Serializable {
 	 *
 	 * @param votingCredentialId the voting credential id
 	 */
-	public void setVotingCredentialId(String votingCredentialId) {
+	public void setVotingCredentialId(final String votingCredentialId) {
 		this.votingCredentialId = votingCredentialId;
 	}
 
@@ -69,7 +69,7 @@ public class SIVCSVRow implements CSVRow, Serializable {
 	 *
 	 * @param timeStamp the time stamp
 	 */
-	public void setTimeStamp(String timeStamp) {
+	public void setTimeStamp(final String timeStamp) {
 		this.timeStamp = timeStamp;
 	}
 
@@ -87,7 +87,7 @@ public class SIVCSVRow implements CSVRow, Serializable {
 	 *
 	 * @param errorCode the error code
 	 */
-	public void setErrorCode(String errorCode) {
+	public void setErrorCode(final String errorCode) {
 		this.errorCode = errorCode;
 	}
 
@@ -105,7 +105,7 @@ public class SIVCSVRow implements CSVRow, Serializable {
 	 *
 	 * @param content the content
 	 */
-	public void setContent(String content) {
+	public void setContent(final String content) {
 		this.content = content;
 	}
 

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -78,7 +78,7 @@ public class ResultDetailType implements Serializable {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setTotal(BigInteger value) {
+	public void setTotal(final BigInteger value) {
 		this.total = value;
 	}
 
@@ -145,7 +145,7 @@ public class ResultDetailType implements Serializable {
 		 *
 		 * @param value allowed object is {@link BigInteger }
 		 */
-		public void setSubTotal(BigInteger value) {
+		public void setSubTotal(final BigInteger value) {
 			this.subTotal = value;
 		}
 
@@ -163,7 +163,7 @@ public class ResultDetailType implements Serializable {
 		 *
 		 * @param value allowed object is {@link BigInteger }
 		 */
-		public void setChannel(BigInteger value) {
+		public void setChannel(final BigInteger value) {
 			this.channel = value;
 		}
 

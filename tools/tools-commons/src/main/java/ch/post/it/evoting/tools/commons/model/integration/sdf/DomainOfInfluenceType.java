@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -71,7 +71,7 @@ public class DomainOfInfluenceType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDomainOfInfluenceIdentification(String value) {
+	public void setDomainOfInfluenceIdentification(final String value) {
 		this.domainOfInfluenceIdentification = value;
 	}
 
@@ -102,7 +102,7 @@ public class DomainOfInfluenceType implements Serializable {
 	/**
 	 * @param vote the vote to set
 	 */
-	public void setVote(List<VoteType> vote) {
+	public void setVote(final List<VoteType> vote) {
 		this.vote = vote;
 	}
 
@@ -133,7 +133,7 @@ public class DomainOfInfluenceType implements Serializable {
 	/**
 	 * @param election the election to set
 	 */
-	public void setElection(List<ElectionType> election) {
+	public void setElection(final List<ElectionType> election) {
 		this.election = election;
 	}
 

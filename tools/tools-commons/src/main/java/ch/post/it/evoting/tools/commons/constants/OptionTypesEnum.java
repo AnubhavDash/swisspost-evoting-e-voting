@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.constants;
 
@@ -24,14 +24,14 @@ public enum OptionTypesEnum {
 	 */
 	BLANK(3);
 
-	private int type;
+	private final int type;
 
 	/**
 	 * Instantiates a new Option types enum.
 	 *
 	 * @param type the type
 	 */
-	OptionTypesEnum(int type) {
+	OptionTypesEnum(final int type) {
 		this.type = type;
 	}
 
@@ -40,7 +40,7 @@ public enum OptionTypesEnum {
 	 *
 	 * @param type the type
 	 */
-	OptionTypesEnum(BigInteger type) {
+	OptionTypesEnum(final BigInteger type) {
 		this.type = type.intValue();
 	}
 
@@ -50,7 +50,7 @@ public enum OptionTypesEnum {
 	 * @param type the type
 	 * @return the option types enum
 	 */
-	public static OptionTypesEnum valueOf(int type) {
+	public static OptionTypesEnum valueOf(final int type) {
 		return Arrays.asList(OptionTypesEnum.values()).stream().filter(x -> x.getType() == type).findFirst().get();
 	}
 

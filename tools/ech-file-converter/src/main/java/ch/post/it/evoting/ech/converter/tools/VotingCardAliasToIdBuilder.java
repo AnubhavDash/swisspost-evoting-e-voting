@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.ech.converter.tools;
 
@@ -61,16 +61,16 @@ public class VotingCardAliasToIdBuilder {
 	public static List<VotingCardAliasToIdCSVRow> buildVotingCardAliasToId(final String votingCardAliasPath, final ElectionExport electionExport,
 			final String printingDataDirectoryPath, final String printingDataPattern) throws BaseException {
 
-		List<VotingCardAliasToIdCSVRow> vcaToIdRows = new ArrayList<>();
+		final List<VotingCardAliasToIdCSVRow> vcaToIdRows = new ArrayList<>();
 		LogHelper.log(LogAction.VOTING_CARD_ALIAS_TO_ID, "Starting creation of voting card alias to id file", LogSeverity.DEBUG);
 		vcaToIdRows.add(createHeaders());
 
-		File printingDataDirectory = new File(printingDataDirectoryPath);
+		final File printingDataDirectory = new File(printingDataDirectoryPath);
 		// validate printing folder exists
 		Validator.validateDirectory(printingDataDirectory);
 
 		try {
-			List<Path> vcsFolders = Files.list(Paths.get(printingDataDirectory.toString())).filter(Files::isDirectory).collect(Collectors.toList());
+			final List<Path> vcsFolders = Files.list(Paths.get(printingDataDirectory.toString())).filter(Files::isDirectory).collect(Collectors.toList());
 
 			mapVotingCardAliasTaken = new HashSet<>();
 
@@ -79,15 +79,15 @@ public class VotingCardAliasToIdBuilder {
 			}
 
 			// For each votingCardSet folder
-			for (Path vcs : vcsFolders) {
+			for (final Path vcs : vcsFolders) {
 
 				// Path where to find the printing data files
 				LogHelper.log(LogAction.VOTING_CARD_ALIAS_TO_ID, "Searching in folder " + vcs.toString(), LogSeverity.DEBUG);
 
-				File filesDirectory = vcs.toFile();
+				final File filesDirectory = vcs.toFile();
 
 				// Get all files that match the given pattern
-				File[] printingDataFiles = filesDirectory.listFiles(new FilenameFilter() {
+				final File[] printingDataFiles = filesDirectory.listFiles(new FilenameFilter() {
 					@Override
 					public boolean accept(final File dir, final String name) {
 						return name.startsWith(printingDataPattern) && name.endsWith(CSV_SUFFIX);
@@ -99,21 +99,21 @@ public class VotingCardAliasToIdBuilder {
 				}
 
 				// Find votingCardSet alias from votingCardSetId in election_export
-				String votingCardSetAlias = getVotingCardSetAlias(vcs.getFileName().toString(), electionExport.getVotingCardSets());
+				final String votingCardSetAlias = getVotingCardSetAlias(vcs.getFileName().toString(), electionExport.getVotingCardSets());
 
 				// For each file we find, we will get voter card id (first column) and voter card alias if exists (9th column)
 				// if printing file does not have 9 columns, then we will do the mapping with the voting_card_alias.cvs and election_export.json
-				for (File printingDataFile : printingDataFiles) {
+				for (final File printingDataFile : printingDataFiles) {
 
 					// We read the printing data CSV file found
-					List<String[]> printingDataRows = CsvFileUtils.readCsv(printingDataFile.getPath(), null, false);
+					final List<String[]> printingDataRows = CsvFileUtils.readCsv(printingDataFile.getPath(), null, false);
 
 					// For each row of the file we create a row in the voting card alias to id
-					for (String[] row : printingDataRows) {
+					for (final String[] row : printingDataRows) {
 
-						PrintingDataCSVRow printingDataCSVRow = new PrintingDataCSVRow(row);
+						final PrintingDataCSVRow printingDataCSVRow = new PrintingDataCSVRow(row);
 
-						VotingCardAliasToIdCSVRow vcaToId = new VotingCardAliasToIdCSVRow();
+						final VotingCardAliasToIdCSVRow vcaToId = new VotingCardAliasToIdCSVRow();
 						vcaToId.setElectionEventId(printingDataCSVRow.getElectionEventId());
 						vcaToId.setVerificationCardId(printingDataCSVRow.getVerificationCardId());
 						vcaToId.setVotingCardId(printingDataCSVRow.getVotingCardId());
@@ -128,8 +128,8 @@ public class VotingCardAliasToIdBuilder {
 							// voting card alias info is in voting_card_alias file
 
 							// Read the voting_card_alias file
-							List<VotingCardsCSVRow> votingCardsCSVRowList = new ArrayList<>();
-							for (String[] vcaRow : CsvFileUtils.readCsv(votingCardAliasPath, COMMA_DELIMITER, true)) {
+							final List<VotingCardsCSVRow> votingCardsCSVRowList = new ArrayList<>();
+							for (final String[] vcaRow : CsvFileUtils.readCsv(votingCardAliasPath, COMMA_DELIMITER, true)) {
 								votingCardsCSVRowList.add(new VotingCardsCSVRow(vcaRow));
 							}
 
@@ -141,7 +141,7 @@ public class VotingCardAliasToIdBuilder {
 					}
 				}
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new DirectoryException("Directory " + printingDataDirectory.toString() + " not found", ErrorCode.FILE_NOT_FOUND, e);
 		}
 		return vcaToIdRows;
@@ -153,7 +153,7 @@ public class VotingCardAliasToIdBuilder {
 	 * @return the voting card alias
 	 */
 	private static VotingCardAliasToIdCSVRow createHeaders() {
-		VotingCardAliasToIdCSVRow headers = new VotingCardAliasToIdCSVRow();
+		final VotingCardAliasToIdCSVRow headers = new VotingCardAliasToIdCSVRow();
 
 		headers.setElectionEventId(CSVHeaders.VCA2ID_ELECTION_EVENT_ID);
 		headers.setVotingCardSetAlias(CSVHeaders.VCA2ID_VOTING_CARD_SET_ALIAS);
@@ -174,7 +174,7 @@ public class VotingCardAliasToIdBuilder {
 	 */
 	private static String getVotingCardSetAlias(final String votingCardSetId, final List<VotingCardSet> votingCardSetList)
 			throws ValidationException {
-		for (VotingCardSet votingCardSet : votingCardSetList) {
+		for (final VotingCardSet votingCardSet : votingCardSetList) {
 			if (votingCardSet.getId().equals(votingCardSetId)) {
 				return votingCardSet.getAlias();
 			}
@@ -191,11 +191,11 @@ public class VotingCardAliasToIdBuilder {
 	 * @return the string
 	 * @throws ValidationException
 	 */
-	private static String getVotingCardAliasInfo(String votingCardSetAlias, List<VotingCardsCSVRow> votingCardAliasRows) throws ValidationException {
+	private static String getVotingCardAliasInfo(final String votingCardSetAlias, final List<VotingCardsCSVRow> votingCardAliasRows) throws ValidationException {
 
-		String votingCardAlias;
+		final String votingCardAlias;
 
-		for (VotingCardsCSVRow vcaRow : votingCardAliasRows) {
+		for (final VotingCardsCSVRow vcaRow : votingCardAliasRows) {
 
 			// If voting card set alias matches and voting card alias is not already taken, then assign
 			if (vcaRow.getVotingCardSetAlias().equals(votingCardSetAlias) && !mapVotingCardAliasTaken.contains(vcaRow.getVotingCardAlias())) {

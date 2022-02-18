@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.utils.signature;
@@ -25,26 +25,26 @@ import ch.post.it.evoting.cryptolib.stores.service.StoresService;
 
 public class FileSignerCertificateHolder {
 
-	private KeyStore signerKeyStore;
+	private final KeyStore signerKeyStore;
 
-	private String keyStoreAlias;
+	private final String keyStoreAlias;
 
 	public FileSignerCertificateHolder(final String signerP12Path, final char[] password) throws IOException {
 		try {
 			// Load keyStore
-			StoresService storesService = new StoresService();
+			final StoresService storesService = new StoresService();
 			signerKeyStore = storesService.loadKeyStore(KeyStoreType.PKCS12, new FileInputStream(signerP12Path), password);
 
 			// Get keyStore alias
-			Enumeration<String> keyAliases = signerKeyStore.aliases();
+			final Enumeration<String> keyAliases = signerKeyStore.aliases();
 			keyStoreAlias = keyAliases.nextElement(); // NoSuchElement exception is thrown if there is no alias in the KeyStore
 			if (keyAliases.hasMoreElements()) {
 				throw new IllegalArgumentException("There should be exactly one private key in the keystore");
 			}
 
-		} catch (GeneralCryptoLibException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new CryptoLibException("Error, cannot load the KeyStore from StoresService()");
-		} catch (KeyStoreException e) {
+		} catch (final KeyStoreException e) {
 			throw new IllegalStateException("Error getting keyStore aliases", e);
 		}
 
@@ -53,7 +53,7 @@ public class FileSignerCertificateHolder {
 	public X509Certificate getUserCertificate() {
 		try {
 			return (X509Certificate) signerKeyStore.getCertificate(keyStoreAlias);
-		} catch (KeyStoreException e) {
+		} catch (final KeyStoreException e) {
 			throw new IllegalStateException("Error getting certificate", e);
 		}
 	}
@@ -61,20 +61,20 @@ public class FileSignerCertificateHolder {
 	public PrivateKey getUserPrivateKey(final char[] password) {
 		try {
 			return (PrivateKey) signerKeyStore.getKey(keyStoreAlias, password);
-		} catch (KeyStoreException e) {
+		} catch (final KeyStoreException e) {
 			throw new IllegalStateException("Error, the keystore has not been initialized", e);
-		} catch (NoSuchAlgorithmException e) {
+		} catch (final NoSuchAlgorithmException e) {
 			throw new IllegalStateException("Error, the algorithm for recovering the key cannot be found", e);
-		} catch (UnrecoverableKeyException e) {
+		} catch (final UnrecoverableKeyException e) {
 			throw new IllegalStateException("Error, the key cannot be recovered", e);
 		}
 	}
 
 	public List<X509Certificate> getUserCertificateChain() {
 		try {
-			List<Certificate> certificateChain = Arrays.asList(signerKeyStore.getCertificateChain(keyStoreAlias));
+			final List<Certificate> certificateChain = Arrays.asList(signerKeyStore.getCertificateChain(keyStoreAlias));
 			return certificateChain.stream().map(certificate -> (X509Certificate) certificate).collect(Collectors.toList());
-		} catch (KeyStoreException e) {
+		} catch (final KeyStoreException e) {
 			throw new IllegalStateException("Error getting certificate chain", e);
 		}
 	}

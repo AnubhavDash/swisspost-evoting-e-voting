@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -69,7 +69,7 @@ public class Delivery implements Serializable {
 	 *
 	 * @param value allowed object is {@link HeaderType }
 	 */
-	public void setDeliveryHeader(HeaderType value) {
+	public void setDeliveryHeader(final HeaderType value) {
 		this.deliveryHeader = value;
 	}
 
@@ -87,7 +87,7 @@ public class Delivery implements Serializable {
 	 *
 	 * @param value allowed object is {@link EventResultDelivery }
 	 */
-	public void setResultDelivery(EventResultDelivery value) {
+	public void setResultDelivery(final EventResultDelivery value) {
 		this.resultDelivery = value;
 	}
 

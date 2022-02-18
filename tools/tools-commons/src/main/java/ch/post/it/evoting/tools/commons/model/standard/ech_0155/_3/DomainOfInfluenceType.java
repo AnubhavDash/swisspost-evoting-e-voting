@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -81,7 +81,7 @@ public class DomainOfInfluenceType implements Serializable {
 	 *
 	 * @param value allowed object is {@link DomainOfInfluenceTypeType }
 	 */
-	public void setDomainOfInfluenceType(DomainOfInfluenceTypeType value) {
+	public void setDomainOfInfluenceType(final DomainOfInfluenceTypeType value) {
 		this.domainOfInfluenceType = value;
 	}
 
@@ -99,7 +99,7 @@ public class DomainOfInfluenceType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setLocalDomainOfInfluencetId(String value) {
+	public void setLocalDomainOfInfluencetId(final String value) {
 		this.localDomainOfInfluencetId = value;
 	}
 
@@ -117,7 +117,7 @@ public class DomainOfInfluenceType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDomainOfInfluenceName(String value) {
+	public void setDomainOfInfluenceName(final String value) {
 		this.domainOfInfluenceName = value;
 	}
 
@@ -135,7 +135,7 @@ public class DomainOfInfluenceType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDomainOfInfluenceShortname(String value) {
+	public void setDomainOfInfluenceShortname(final String value) {
 		this.domainOfInfluenceShortname = value;
 	}
 

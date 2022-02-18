@@ -6,12 +6,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.12.3.0</version>
+		<version>0.13.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-tenant</artifactId>
-	<version>0.12.3.0</version>
+	<version>0.13.0.0</version>
 	<name>Configuration - Tenant</name>
 
 	<properties>
@@ -25,15 +25,10 @@
 	</properties>
 
 	<dependencies>
-		<!-- Dependencies managed by evoting dependencies -->
+		<!-- Internal dependencies -->
 		<dependency>
 			<groupId>ch.post.it.evoting.cryptolib</groupId>
 			<artifactId>cryptolib</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>ch.post.it.evoting.securedatamanager</groupId>
-			<artifactId>config-commons</artifactId>
-			<version>${secure-data-manager.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>ch.post.it.evoting.integration</groupId>
@@ -46,6 +41,18 @@
 			<artifactId>commons-cli</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-pool2</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.bouncycastle</groupId>
 			<artifactId>bcprov-jdk15on</artifactId>
 		</dependency>
@@ -53,15 +60,33 @@
 			<groupId>org.bouncycastle</groupId>
 			<artifactId>bcpkix-jdk15on</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-beans</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
 
-		<!-- Testing dependencies managed by evoting dependencies -->
+		<!-- Test dependencies -->
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
 			<scope>test</scope>
 		</dependency>
-
-		<!-- Testing dependencies with specific versions -->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-test</artifactId>

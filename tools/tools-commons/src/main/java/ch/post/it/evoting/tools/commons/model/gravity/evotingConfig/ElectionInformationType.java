@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -63,7 +63,7 @@ public class ElectionInformationType {
 	 *
 	 * @param value allowed object is {@link ElectionType }
 	 */
-	public void setElection(ElectionType value) {
+	public void setElection(final ElectionType value) {
 		this.election = value;
 	}
 

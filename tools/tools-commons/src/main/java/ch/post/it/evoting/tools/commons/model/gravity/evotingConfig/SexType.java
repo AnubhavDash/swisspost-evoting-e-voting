@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -37,7 +37,7 @@ public enum SexType {
 	FEMALE,
 	UNDEFINED;
 
-	public static SexType fromValue(String v) {
+	public static SexType fromValue(final String v) {
 		return valueOf(v);
 	}
 

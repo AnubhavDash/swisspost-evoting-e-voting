@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -71,7 +71,7 @@ public class BallotBoxType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBallotBoxIdentification(String value) {
+	public void setBallotBoxIdentification(final String value) {
 		this.ballotBoxIdentification = value;
 	}
 
@@ -102,7 +102,7 @@ public class BallotBoxType implements Serializable {
 	/**
 	 * @param countingCircle the countingCircle to set
 	 */
-	public void setCountingCircle(List<CountingCircleType> countingCircle) {
+	public void setCountingCircle(final List<CountingCircleType> countingCircle) {
 		this.countingCircle = countingCircle;
 	}
 

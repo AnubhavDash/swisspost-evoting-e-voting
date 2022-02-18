@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.utils;
 
@@ -38,15 +38,15 @@ public class FileUtils {
 	 * @param pathToValidate Path to validate
 	 * @return True ok||False nok
 	 */
-	public static Boolean validatePaths(String pathToValidate) {
-		Boolean out = true;
-		File file = new File(pathToValidate);
+	public static Boolean validatePaths(final String pathToValidate) {
+		final Boolean out = true;
+		final File file = new File(pathToValidate);
 		try {
 			if (!file.canRead()) {
 				throw new FileNotFoundException();
 			}
 			return out;
-		} catch (FileNotFoundException e) {
+		} catch (final FileNotFoundException e) {
 			LogHelper.log(LogAction.APP, e.getMessage(), ErrorCode.UNEXPECTED_ERROR, LogSeverity.ERROR);
 			throw new BaseRuntimeException("Invalid path:  " + pathToValidate, ErrorCode.GENERAL_ERROR, e);
 		}
@@ -58,9 +58,9 @@ public class FileUtils {
 	 * @throws FileNotFoundException
 	 */
 
-	public static InputStream loadFile(String file) throws FileNotFoundException {
-		Path pathSourceFilePath = Paths.get(file);
-		File sourcePath = pathSourceFilePath.toFile();
+	public static InputStream loadFile(final String file) throws FileNotFoundException {
+		final Path pathSourceFilePath = Paths.get(file);
+		final File sourcePath = pathSourceFilePath.toFile();
 		return new FileInputStream(sourcePath);
 	}
 
@@ -81,9 +81,9 @@ public class FileUtils {
 			throw new ValidationException("Path of file to write it is empty", ErrorCode.CONTENT_NOT_VALID);
 		}
 
-		try (OutputStream outputStream = new FileOutputStream(path)) {
+		try (final OutputStream outputStream = new FileOutputStream(path)) {
 			bos.writeTo(outputStream);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new ValidationException("Error writing file. Cause: " + e.getLocalizedMessage(), ErrorCode.GENERAL_ERROR);
 		}
 	}

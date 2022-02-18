@@ -1,6 +1,6 @@
 #!groovy
 /*
- * Copyright 2021 by Swiss Post, Information Technology Services
+ * Copyright 2022 by Swiss Post, Information Technology Services
 *
 */
 
@@ -39,7 +39,7 @@ pipeline {
 		stage('ReworkPom') {
 			steps {
 				removeSubModules(
-						modules: ['online-voting-admin','tools\\/ech-counter','tools\\/spf-generator','tools\\/integration-tools-packager','tools\\/ech-file-converter','tools\\/tools-commons','tools\\/config-tenant','tools\\/config-platformroot','packaging','database'],
+						modules: ['online-voting-admin', 'tools\\/ech-counter', 'tools\\/spf-generator', 'tools\\/integration-tools-packager', 'tools\\/ech-file-converter', 'tools\\/tools-commons', 'tools\\/config-tenant', 'tools\\/config-platformroot', 'packaging', 'database'],
 						masterBranchName: 'develop')
 			}
 		}

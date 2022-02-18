@@ -1,6 +1,6 @@
 
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
@@ -30,7 +30,7 @@ public class Type1 implements Serializable {
 	@JsonProperty("key")
 	private String key;
 	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<>();
+	private final Map<String, Object> additionalProperties = new HashMap<>();
 
 	@JsonProperty("name")
 	public String getName() {
@@ -38,7 +38,7 @@ public class Type1 implements Serializable {
 	}
 
 	@JsonProperty("name")
-	public void setName(String name) {
+	public void setName(final String name) {
 		this.name = name;
 	}
 
@@ -54,7 +54,7 @@ public class Type1 implements Serializable {
 	 * @param key the key to set
 	 */
 	@JsonProperty("key")
-	public void setKey(String key) {
+	public void setKey(final String key) {
 		this.key = key;
 	}
 
@@ -64,7 +64,7 @@ public class Type1 implements Serializable {
 	}
 
 	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
+	public void setAdditionalProperty(final String name, final Object value) {
 		this.additionalProperties.put(name, value);
 	}
 

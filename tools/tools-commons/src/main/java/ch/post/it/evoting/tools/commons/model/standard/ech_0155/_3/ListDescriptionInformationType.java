@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -95,7 +95,7 @@ public class ListDescriptionInformationType implements Serializable {
 	/**
 	 * @param listDescriptionInfo the listDescriptionInfo to set
 	 */
-	public void setListDescriptionInfo(List<ListDescriptionInfo> listDescriptionInfo) {
+	public void setListDescriptionInfo(final List<ListDescriptionInfo> listDescriptionInfo) {
 		this.listDescriptionInfo = listDescriptionInfo;
 	}
 
@@ -164,7 +164,7 @@ public class ListDescriptionInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link LanguageType }
 		 */
-		public void setLanguage(LanguageType value) {
+		public void setLanguage(final LanguageType value) {
 			this.language = value;
 		}
 
@@ -182,7 +182,7 @@ public class ListDescriptionInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setListDescriptionShort(String value) {
+		public void setListDescriptionShort(final String value) {
 			this.listDescriptionShort = value;
 		}
 
@@ -200,7 +200,7 @@ public class ListDescriptionInformationType implements Serializable {
 		 *
 		 * @param value allowed object is {@link String }
 		 */
-		public void setListDescription(String value) {
+		public void setListDescription(final String value) {
 			this.listDescription = value;
 		}
 

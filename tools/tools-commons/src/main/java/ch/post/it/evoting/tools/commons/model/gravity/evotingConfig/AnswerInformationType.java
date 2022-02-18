@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -69,7 +69,7 @@ public class AnswerInformationType {
 	 *
 	 * @param value allowed object is {@link LanguageType }
 	 */
-	public void setLanguage(LanguageType value) {
+	public void setLanguage(final LanguageType value) {
 		this.language = value;
 	}
 
@@ -87,7 +87,7 @@ public class AnswerInformationType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAnswer(String value) {
+	public void setAnswer(final String value) {
 		this.answer = value;
 	}
 

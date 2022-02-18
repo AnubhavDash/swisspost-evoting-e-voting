@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.tools.commons.model.integration.electionImport;
 
@@ -39,29 +39,29 @@ public class BallotBoxCCWrapper implements Serializable {
 		return domainOfInfluenceId;
 	}
 
-	public BallotBoxCCWrapper withCountingCircleID(String countingCircleId) {
+	public BallotBoxCCWrapper withCountingCircleID(final String countingCircleId) {
 		this.countingCircleId = countingCircleId;
 		return this;
 	}
 
-	public BallotBoxCCWrapper withContestsList(List<EIContest> contestsList) {
+	public BallotBoxCCWrapper withContestsList(final List<EIContest> contestsList) {
 		this.contestsList = contestsList;
 		return this;
 	}
 
-	public BallotBoxCCWrapper withNumberOfVoters(BigInteger numberOfVoters) {
+	public BallotBoxCCWrapper withNumberOfVoters(final BigInteger numberOfVoters) {
 		this.numberOfVoters = numberOfVoters;
 		return this;
 	}
 
-	public BallotBoxCCWrapper withDomainOfInfluenceId(String domainOfInfluenceId) {
+	public BallotBoxCCWrapper withDomainOfInfluenceId(final String domainOfInfluenceId) {
 		this.domainOfInfluenceId = domainOfInfluenceId;
 		return this;
 	}
 
-	public void insertContests(List<EIContest> newContests) {
+	public void insertContests(final List<EIContest> newContests) {
 		newContests.stream().forEach(nc -> {
-			Optional<EIContest> opCotest = this.contestsList.stream().filter(c -> c.getAlias().equals(nc.getAlias())).findFirst();
+			final Optional<EIContest> opCotest = this.contestsList.stream().filter(c -> c.getAlias().equals(nc.getAlias())).findFirst();
 			if (opCotest.isPresent()) {
 				contestsList.add(nc);
 			}

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.tools.commons.model.integration.dataConfig.builders;
@@ -21,9 +21,9 @@ import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIConte
  */
 public class DCDomainOfInfluenceBuilder {
 
-	private DCElectionBuilder electionBuilder = new DCElectionBuilder();
+	private final DCElectionBuilder electionBuilder = new DCElectionBuilder();
 
-	private DCVoteBuilder voteBuilder = new DCVoteBuilder();
+	private final DCVoteBuilder voteBuilder = new DCVoteBuilder();
 
 	/**
 	 * Build doi.
@@ -31,13 +31,13 @@ public class DCDomainOfInfluenceBuilder {
 	 * @param ballotBoxCCWrapper the ballot box cc wrapper
 	 * @return the list
 	 */
-	public DCDomainOfInfluence buildDomainOfInfluence(BallotBoxCCWrapper ballotBoxCCWrapper) {
+	public DCDomainOfInfluence buildDomainOfInfluence(final BallotBoxCCWrapper ballotBoxCCWrapper) {
 
-		DCDomainOfInfluence doi = new DCDomainOfInfluence();
+		final DCDomainOfInfluence doi = new DCDomainOfInfluence();
 		doi.setId(ballotBoxCCWrapper.getDomainOfInfluenceId());
 
 		// For each contest, add contest to doi
-		for (EIContest contest : ballotBoxCCWrapper.getContestsList()) {
+		for (final EIContest contest : ballotBoxCCWrapper.getContestsList()) {
 			if (contest.getTemplate().equals(Constants.VOTATION)) {
 				doi.addVote(voteBuilder.buildVote(contest));
 			} else if (contest.getTemplate().equals(Constants.LIST_AND_CANDIDATES)) {
@@ -56,7 +56,7 @@ public class DCDomainOfInfluenceBuilder {
 	 * @param electionExportContests
 	 * @return
 	 */
-	public List<DCDomainOfInfluence> updateDoiList(List<DCDomainOfInfluence> targetDOIList, List<Contest> electionExportContests) {
+	public List<DCDomainOfInfluence> updateDoiList(final List<DCDomainOfInfluence> targetDOIList, final List<Contest> electionExportContests) {
 
 		return targetDOIList.stream().map(target -> updateDoi(target, electionExportContests)).collect(Collectors.toList());
 	}
@@ -68,18 +68,18 @@ public class DCDomainOfInfluenceBuilder {
 	 * @param electionExportContests the election export contests
 	 * @return the doi
 	 */
-	private DCDomainOfInfluence updateDoi(DCDomainOfInfluence targetDOI, List<Contest> electionExportContests) {
+	private DCDomainOfInfluence updateDoi(final DCDomainOfInfluence targetDOI, final List<Contest> electionExportContests) {
 
-		List<DCElection> elections = new ArrayList<>();
-		List<DCVote> votes = new ArrayList<>();
+		final List<DCElection> elections = new ArrayList<>();
+		final List<DCVote> votes = new ArrayList<>();
 
 		// Update all votes
-		for (DCVote vote : targetDOI.getVotes()) {
+		for (final DCVote vote : targetDOI.getVotes()) {
 			votes.add(voteBuilder.updateVote(vote, electionExportContests));
 		}
 
 		// Update all elections
-		for (DCElection election : targetDOI.getElections()) {
+		for (final DCElection election : targetDOI.getElections()) {
 			elections.add(electionBuilder.updateContest(election, electionExportContests));
 		}
 

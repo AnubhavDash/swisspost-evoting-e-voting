@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -76,7 +76,7 @@ public class ListInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setListIdentification(String value) {
+	public void setListIdentification(final String value) {
 		this.listIdentification = value;
 	}
 
@@ -94,7 +94,7 @@ public class ListInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setListIndentureNumber(String value) {
+	public void setListIndentureNumber(final String value) {
 		this.listIndentureNumber = value;
 	}
 
@@ -112,7 +112,7 @@ public class ListInformationType implements Serializable {
 	 *
 	 * @param value allowed object is {@link ListDescriptionInformationType }
 	 */
-	public void setListDescription(ListDescriptionInformationType value) {
+	public void setListDescription(final ListDescriptionInformationType value) {
 		this.listDescription = value;
 	}
 

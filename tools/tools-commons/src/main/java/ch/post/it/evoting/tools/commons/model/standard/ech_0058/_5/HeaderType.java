@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -179,7 +179,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSenderId(String value) {
+	public void setSenderId(final String value) {
 		this.senderId = value;
 	}
 
@@ -197,7 +197,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOriginalSenderId(String value) {
+	public void setOriginalSenderId(final String value) {
 		this.originalSenderId = value;
 	}
 
@@ -215,7 +215,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDeclarationLocalReference(String value) {
+	public void setDeclarationLocalReference(final String value) {
 		this.declarationLocalReference = value;
 	}
 
@@ -249,7 +249,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMessageId(String value) {
+	public void setMessageId(final String value) {
 		this.messageId = value;
 	}
 
@@ -267,7 +267,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReferenceMessageId(String value) {
+	public void setReferenceMessageId(final String value) {
 		this.referenceMessageId = value;
 	}
 
@@ -285,7 +285,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setBusinessProcessId(String value) {
+	public void setBusinessProcessId(final String value) {
 		this.businessProcessId = value;
 	}
 
@@ -303,7 +303,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setOurBusinessReferenceId(String value) {
+	public void setOurBusinessReferenceId(final String value) {
 		this.ourBusinessReferenceId = value;
 	}
 
@@ -321,7 +321,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setYourBusinessReferenceId(String value) {
+	public void setYourBusinessReferenceId(final String value) {
 		this.yourBusinessReferenceId = value;
 	}
 
@@ -339,7 +339,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setUniqueIdBusinessTransaction(String value) {
+	public void setUniqueIdBusinessTransaction(final String value) {
 		this.uniqueIdBusinessTransaction = value;
 	}
 
@@ -357,7 +357,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMessageType(String value) {
+	public void setMessageType(final String value) {
 		this.messageType = value;
 	}
 
@@ -375,7 +375,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSubMessageType(String value) {
+	public void setSubMessageType(final String value) {
 		this.subMessageType = value;
 	}
 
@@ -393,7 +393,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link SendingApplicationType }
 	 */
-	public void setSendingApplication(SendingApplicationType value) {
+	public void setSendingApplication(final SendingApplicationType value) {
 		this.sendingApplication = value;
 	}
 
@@ -411,7 +411,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link PartialDeliveryType }
 	 */
-	public void setPartialDelivery(PartialDeliveryType value) {
+	public void setPartialDelivery(final PartialDeliveryType value) {
 		this.partialDelivery = value;
 	}
 
@@ -429,7 +429,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSubject(String value) {
+	public void setSubject(final String value) {
 		this.subject = value;
 	}
 
@@ -447,7 +447,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setComment(String value) {
+	public void setComment(final String value) {
 		this.comment = value;
 	}
 
@@ -465,7 +465,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setMessageDate(XMLGregorianCalendar value) {
+	public void setMessageDate(final XMLGregorianCalendar value) {
 		this.messageDate = value;
 	}
 
@@ -483,7 +483,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setInitialMessageDate(XMLGregorianCalendar value) {
+	public void setInitialMessageDate(final XMLGregorianCalendar value) {
 		this.initialMessageDate = value;
 	}
 
@@ -501,7 +501,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setEventDate(XMLGregorianCalendar value) {
+	public void setEventDate(final XMLGregorianCalendar value) {
 		this.eventDate = value;
 	}
 
@@ -519,7 +519,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setModificationDate(XMLGregorianCalendar value) {
+	public void setModificationDate(final XMLGregorianCalendar value) {
 		this.modificationDate = value;
 	}
 
@@ -537,7 +537,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setAction(String value) {
+	public void setAction(final String value) {
 		this.action = value;
 	}
 
@@ -567,7 +567,7 @@ public class HeaderType implements Serializable {
 	/**
 	 * Sets the value of the testDeliveryFlag property.
 	 */
-	public void setTestDeliveryFlag(boolean value) {
+	public void setTestDeliveryFlag(final boolean value) {
 		this.testDeliveryFlag = value;
 	}
 
@@ -585,7 +585,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setResponseExpected(Boolean value) {
+	public void setResponseExpected(final Boolean value) {
 		this.responseExpected = value;
 	}
 
@@ -603,7 +603,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Boolean }
 	 */
-	public void setBusinessCaseClosed(Boolean value) {
+	public void setBusinessCaseClosed(final Boolean value) {
 		this.businessCaseClosed = value;
 	}
 
@@ -637,7 +637,7 @@ public class HeaderType implements Serializable {
 	 *
 	 * @param value allowed object is {@link Object }
 	 */
-	public void setExtension(Object value) {
+	public void setExtension(final Object value) {
 		this.extension = value;
 	}
 

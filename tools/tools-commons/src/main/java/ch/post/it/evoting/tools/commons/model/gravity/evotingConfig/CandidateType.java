@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -170,7 +170,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCandidateIdentification(String value) {
+	public void setCandidateIdentification(final String value) {
 		this.candidateIdentification = value;
 	}
 
@@ -188,7 +188,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setMrMrs(String value) {
+	public void setMrMrs(final String value) {
 		this.mrMrs = value;
 	}
 
@@ -206,7 +206,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setTitle(String value) {
+	public void setTitle(final String value) {
 		this.title = value;
 	}
 
@@ -224,7 +224,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFamilyName(String value) {
+	public void setFamilyName(final String value) {
 		this.familyName = value;
 	}
 
@@ -242,7 +242,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setFirstName(String value) {
+	public void setFirstName(final String value) {
 		this.firstName = value;
 	}
 
@@ -260,7 +260,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setCallName(String value) {
+	public void setCallName(final String value) {
 		this.callName = value;
 	}
 
@@ -278,7 +278,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link CandidateTextInformationType }
 	 */
-	public void setCandidateText(CandidateTextInformationType value) {
+	public void setCandidateText(final CandidateTextInformationType value) {
 		this.candidateText = value;
 	}
 
@@ -296,7 +296,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link XMLGregorianCalendar }
 	 */
-	public void setDateOfBirth(XMLGregorianCalendar value) {
+	public void setDateOfBirth(final XMLGregorianCalendar value) {
 		this.dateOfBirth = value;
 	}
 
@@ -314,7 +314,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setSex(String value) {
+	public void setSex(final String value) {
 		this.sex = value;
 	}
 
@@ -332,7 +332,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link IncumbentType }
 	 */
-	public void setIncumbent(IncumbentType value) {
+	public void setIncumbent(final IncumbentType value) {
 		this.incumbent = value;
 	}
 
@@ -350,7 +350,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link DwellingAddressType }
 	 */
-	public void setDwellingAddress(DwellingAddressType value) {
+	public void setDwellingAddress(final DwellingAddressType value) {
 		this.dwellingAddress = value;
 	}
 
@@ -368,7 +368,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link CandidateType.Swiss }
 	 */
-	public void setSwiss(CandidateType.Swiss value) {
+	public void setSwiss(final CandidateType.Swiss value) {
 		this.swiss = value;
 	}
 
@@ -386,7 +386,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link OccupationalTitleInformationType }
 	 */
-	public void setOccupationalTitle(OccupationalTitleInformationType value) {
+	public void setOccupationalTitle(final OccupationalTitleInformationType value) {
 		this.occupationalTitle = value;
 	}
 
@@ -404,7 +404,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setPosition(BigInteger value) {
+	public void setPosition(final BigInteger value) {
 		this.position = value;
 	}
 
@@ -422,7 +422,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setReferenceOnPosition(String value) {
+	public void setReferenceOnPosition(final String value) {
 		this.referenceOnPosition = value;
 	}
 
@@ -440,7 +440,7 @@ public class CandidateType {
 	 *
 	 * @param value allowed object is {@link PartyAffiliationformationType }
 	 */
-	public void setPartyAffiliation(PartyAffiliationformationType value) {
+	public void setPartyAffiliation(final PartyAffiliationformationType value) {
 		this.partyAffiliation = value;
 	}
 

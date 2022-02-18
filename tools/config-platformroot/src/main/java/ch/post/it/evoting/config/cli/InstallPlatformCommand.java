@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.config.cli;
 
@@ -14,11 +14,12 @@ import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.config.commons.exception.InstallPlatformCommandException;
 import ch.post.it.evoting.config.install.PlatformDataUploader;
 import ch.post.it.evoting.config.io.ServicesInput;
 import ch.post.it.evoting.domain.election.model.platform.PlatformInstallationData;
-import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 
 /**
  * Command that attempts to retrieve data from a number of files and then attempts to send that data
@@ -27,6 +28,8 @@ import ch.post.it.evoting.sdm.utils.ConfigObjectMapper;
 public class InstallPlatformCommand implements Command {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(InstallPlatformCommand.class);
+
+	private final ObjectMapper objectMapper = new ObjectMapper();
 
 	/**
 	 * Retrieve data from files, and then attempt to send that data to the appropriate endpoints.
@@ -129,10 +132,9 @@ public class InstallPlatformCommand implements Command {
 
 	private ServicesInput getServicesNameFromJson(final Path pathToJson) {
 
-		ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
 		ServicesInput servicesInput = null;
 		try {
-			servicesInput = configObjectMapper.fromJSONFileToJava(pathToJson.toFile(), ServicesInput.class);
+			servicesInput = objectMapper.readValue(pathToJson.toFile(), ServicesInput.class);
 		} catch (IOException e) {
 			throw new InstallPlatformCommandException("An error occurred while loading the services file", e);
 		}

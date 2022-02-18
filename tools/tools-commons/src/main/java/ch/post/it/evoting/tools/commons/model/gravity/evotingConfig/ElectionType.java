@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 //
@@ -103,7 +103,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setElectionIdentification(String value) {
+	public void setElectionIdentification(final String value) {
 		this.electionIdentification = value;
 	}
 
@@ -121,7 +121,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link String }
 	 */
-	public void setDomainOfInfluence(String value) {
+	public void setDomainOfInfluence(final String value) {
 		this.domainOfInfluence = value;
 	}
 
@@ -139,7 +139,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setTypeOfElection(BigInteger value) {
+	public void setTypeOfElection(final BigInteger value) {
 		this.typeOfElection = value;
 	}
 
@@ -157,7 +157,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link ElectionDescriptionInformationType }
 	 */
-	public void setElectionDescription(ElectionDescriptionInformationType value) {
+	public void setElectionDescription(final ElectionDescriptionInformationType value) {
 		this.electionDescription = value;
 	}
 
@@ -175,7 +175,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setNumberOfMandates(BigInteger value) {
+	public void setNumberOfMandates(final BigInteger value) {
 		this.numberOfMandates = value;
 	}
 
@@ -189,7 +189,7 @@ public class ElectionType {
 	/**
 	 * Sets the value of the writeInsAllowed property.
 	 */
-	public void setWriteInsAllowed(boolean value) {
+	public void setWriteInsAllowed(final boolean value) {
 		this.writeInsAllowed = value;
 	}
 
@@ -207,7 +207,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link BigInteger }
 	 */
-	public void setCandidateAccumulation(BigInteger value) {
+	public void setCandidateAccumulation(final BigInteger value) {
 		this.candidateAccumulation = value;
 	}
 
@@ -249,7 +249,7 @@ public class ElectionType {
 	 *
 	 * @param value allowed object is {@link UiPropertiesType }
 	 */
-	public void setUiProperties(UiPropertiesType value) {
+	public void setUiProperties(final UiPropertiesType value) {
 		this.uiProperties = value;
 	}
 
