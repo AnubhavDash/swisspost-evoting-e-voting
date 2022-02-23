@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
-				 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
 	<modelVersion>4.0.0</modelVersion>
 
@@ -9,6 +8,25 @@
 	<version>0.13.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>evoting</name>
+
+	<modules>
+		<module>evoting-dependencies</module>
+		<module>cryptolib</module>
+		<module>domain</module>
+		<module>distributed-processing</module>
+		<module>logger</module>
+		<module>voting-server</module>
+		<module>control-components</module>
+		<module>secure-data-manager</module>
+		<module>online-voting-admin</module>
+		<module>cryptolib-js</module>
+		<module>voting-client-js</module>
+		<module>voter-portal</module>
+		<module>tools/tools-commons</module>
+		<module>tools/spf-generator</module>
+		<module>tools/config-encryption-parameters-tool</module>
+		<module>database</module>
+	</modules>
 
 	<properties>
 		<jacoco.version>0.8.7</jacoco.version>
@@ -34,25 +52,6 @@
 		<sonar.java.source>${maven.compiler.source}</sonar.java.source>
 		<sonar.java.target>${maven.compiler.target}</sonar.java.target>
 	</properties>
-
-	<modules>
-		<module>evoting-dependencies</module>
-		<module>cryptolib</module>
-		<module>domain</module>
-		<module>distributed-processing</module>
-		<module>logger</module>
-		<module>voting-server</module>
-		<module>control-components</module>
-		<module>secure-data-manager</module>
-		<module>online-voting-admin</module>
-		<module>cryptolib-js</module>
-		<module>voting-client-js</module>
-		<module>voter-portal</module>
-		<module>tools/tools-commons</module>
-		<module>tools/spf-generator</module>
-		<module>tools/config-encryption-parameters-tool</module>
-		<module>database</module>
-	</modules>
 
 	<build>
 		<plugins>
@@ -110,10 +109,10 @@
 					</execution>
 					<execution>
 						<id>report</id>
-						<phase>prepare-package</phase>
 						<goals>
 							<goal>report</goal>
 						</goals>
+						<phase>prepare-package</phase>
 					</execution>
 				</executions>
 			</plugin>
