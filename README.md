@@ -170,7 +170,6 @@ highlights limitations regarding quantum-resistance, attacks against vote privac
 We tested the build with the following operating systems and configurations:
 
 * Windows (Microsoft Windows 10 Enterprise, 10.0.18363, Java 1.8.0_312 (Temurin OpenJDK), Apache Maven 3.8.4)
-* macOS (Mojave 10.14.6, Java 1.8.0_252 (AdoptOpenJDK), Apache Maven 3.6.3)
 * Linux (debian 4.19.0-17-amd64, OpenJDK Runtime Environment 1.8.0_282-b08, Apache Maven 3.6.0)
 
 Please note that you might have to adapt specific steps if you use a different distribution or configuration.
@@ -201,13 +200,14 @@ You must install the following tools to build the e-voting solution. We recommen
 \work\jrepo-local\tools). Due to a [bug in java-jdk1.8.0_292](https://bugs.openjdk.java.net/browse/JDK-8266929) - fixed in version 302 - the build
 under Linux fails with version 292.
 
-| Name     | Version    | Source    | Install Location (if installed under C:\work\jrepo-local\tools)    |
-| --------|---------|---------|---------|
-| **Java**  | Temurin OpenJDK 1.8.0_312b07    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 |
-| **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default |
-| **Node** | 14.17.3  | [https://nodejs.org/dist/v14.17.3/](https://nodejs.org/dist/v14.17.3/) | C:\work\jrepo-local\tools\node\node-v14.17.3-x64 |
-| **Maven** | 3.8.4  | [https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.4 |
-| **PhantomJS** | 2.1.1 | [https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip](https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip) | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
+| Name     | Version    | Source    | Install Location (if installed under C:\work\jrepo-local\tools)    | Remarks |
+| --------|---------|---------|---------|---------|
+| **Java**  | Temurin OpenJDK 1.8.0_312b07    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 ||
+| **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default ||
+| **Node** | 14.17.5  | [https://nodejs.org/dist/v14.17.5/](https://nodejs.org/dist/v14.17.5/) | C:\work\jrepo-local\tools\node\node-v14.17.5-x64 ||
+| **Maven** | 3.8.4  | [https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.4 ||
+| **PhantomJS** | 2.1.1 | [https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip](https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip) | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows ||
+| **Docker** | 4.5.1 | [https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe](https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe) | Default | Docker is only needed if you want to execute the integration tests. You can also disable them by adding `-DskipITs` to mvn build command
 
 #### Prepare Environment Variables
 
@@ -219,7 +219,7 @@ Create the following system environment variables (adapt them to the location yo
 | **EVOTING_HOME**  | C:\work\projects\e-voting (it should point to the directory where this repository was cloned)    |
 | **JAVA_HOME** | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 |
 | **MAVEN_HOME** | C:\work\jrepo-local\tools\maven\maven-3.8.4  |
-| **NODE_HOME** | C:\work\jrepo-local\tools\node\node-v14.17.3-x64  |
+| **NODE_HOME** | C:\work\jrepo-local\tools\node\node-v14.17.5-x64  |
 | **NPM_ROAMING_HOME** | C:\Users\\${username}\AppData\Roaming\npm  |
 | **PHANTOMJS_HOME** | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
 
@@ -280,23 +280,25 @@ If you want to avoid preparing your own environment for the build, we provide a 
 already installed. The Docker image is located in the `scripts` directory, in a file
 named [evoting-build.Dockerfile](./scripts/evoting-build-linux.Dockerfile). All the steps that will then remain are:
 
-* Build the Docker image
+Our integration tests use Docker and a link between the Docker daemon host and the container is needed. If you're ok with this security-relevant action, then set the build argument USE_DOCKER_HOST to true. 
+Otherwise, the image will simply not contain Docker and you will have to skip the integration tests by adding the following parameter `-DskipITs` to the maven build command.
+
+* Build the Docker image.
 
   ```sh
-  docker build -f evoting-build-linux.Dockerfile -t evoting-build .
+  docker build --build-arg USE_DOCKER_HOST=true -f evoting-build-linux.Dockerfile -t evoting-build .
   ```
 
 * Run a container based on the previous image. Give at least 4Go of memory to the Docker daemon
 
   ```sh
-  docker run -v <static-path-directory-to-exchange-data>:/home/baseuser/data -it -t evoting-build
+  docker run -v <static-path-directory-to-exchange-data>:/home/baseuser/data -v //var/run/docker.sock:/var/run/docker.sock -it -t evoting-build
   ```
 
 * Clone the project
 
   ```sh
-  git clone https://gitlab.com/swisspost-evoting/e-voting/e-voting.git
-  cd e-voting
+  git clone -b <branchOrTagName> https://gitlab.com/swisspost-evoting/e-voting/e-voting.git
   ```
 
 * [Install the third-party dependencies](#install-manual-third-party-dependencies) as described above
@@ -306,16 +308,19 @@ named [evoting-build.Dockerfile](./scripts/evoting-build-linux.Dockerfile). All 
 
 ### Full Build
 
-1. Clone the crypto-primitives and crypto-primitives-domain
-2. Build the crypto-primitives and crypto-primitives-domain
-3. Build the e-voting solution:
+1. Check the versions used for crypto-primitives, crypto-primitives-domain and crypto-primitives-ts in ./e-voting/evoting-dependencies/pom.xml
+2. Clone the related versions of crypto-primitives, crypto-primitives-domain and crypto-primitives-ts
+3. Build the crypto-primitives, crypto-primitives-domain and crypto-primitives-ts
+4. Build the e-voting solution:
 
 ```sh
- git clone https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives.git
+ git clone -b <branchOrTagName> https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives.git
  cd crypto-primitives && mvn clean install && cd ..
- git clone https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain.git
+ git clone -b <branchOrTagName> https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain.git
  cd crypto-primitives-domain && mvn clean install && cd ..
- cd evoting && mvn clean install
+ git clone -b <branchOrTagName> https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts.git
+ cd crypto-primitives-ts && mvn clean install && cd ..
+ cd e-voting && mvn clean install
 ```
 
 ### Partial Build
