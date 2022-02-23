@@ -6,12 +6,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.13.0.1-SNAPSHOT</version>
+		<version>0.13.0.2-SNAPSHOT</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-encryption-parameters-tool</artifactId>
-	<version>0.13.0.1-SNAPSHOT</version>
+	<version>0.13.0.2-SNAPSHOT</version>
 	<name>Config Encryption Parameter Tool</name>
 	<description>Command Line Tool for generating verifiable encryption parameters and selecting primes to encode voting options</description>
 
