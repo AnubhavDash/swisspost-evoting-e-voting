@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
-				 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.13.0.0</version>
+		<version>0.13.0.1</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>integration-tools-packager</artifactId>
+	<version>0.13.0.1</version>
 	<packaging>pom</packaging>
-	<version>0.13.0.0</version>
 
 	<name>Integration Tools</name>
 
@@ -50,11 +49,11 @@
 				<executions>
 					<execution>
 						<id>copy-resources</id>
-						<!-- here the phase you need -->
-						<phase>package</phase>
 						<goals>
 							<goal>copy-resources</goal>
 						</goals>
+						<!-- here the phase you need -->
+						<phase>package</phase>
 						<configuration>
 							<outputDirectory>${basedir}/target/</outputDirectory>
 							<resources>
@@ -77,10 +76,10 @@
 				<executions>
 					<execution>
 						<id>copy</id>
-						<phase>package</phase>
 						<goals>
 							<goal>copy</goal>
 						</goals>
+						<phase>package</phase>
 						<configuration>
 							<artifactItems>
 								<artifactItem>
@@ -88,8 +87,7 @@
 									<artifactId>ech-file-converter</artifactId>
 									<version>${ech-file-converter.version}</version>
 									<type>jar</type>
-									<outputDirectory>${project.build.directory}/integration/file_converter_tool/
-									</outputDirectory>
+									<outputDirectory>${project.build.directory}/integration/file_converter_tool/</outputDirectory>
 									<destFileName>file-converter.jar</destFileName>
 								</artifactItem>
 								<artifactItem>
@@ -97,8 +95,7 @@
 									<artifactId>spf-generator</artifactId>
 									<version>${spf-generator.version}</version>
 									<type>jar</type>
-									<outputDirectory>${project.build.directory}/integration/spf_generator_tool/
-									</outputDirectory>
+									<outputDirectory>${project.build.directory}/integration/spf_generator_tool/</outputDirectory>
 									<destFileName>spf-generator.jar</destFileName>
 								</artifactItem>
 								<artifactItem>
@@ -119,20 +116,19 @@
 				<artifactId>maven-antrun-plugin</artifactId>
 				<executions>
 					<execution>
-						<phase>package</phase>
 						<goals>
 							<goal>run</goal>
 						</goals>
+						<phase>package</phase>
 						<configuration>
 							<target>
-								<copy todir="${project.build.directory}/integration" overwrite="true">
+								<copy overwrite="true" todir="${project.build.directory}/integration">
 									<fileset dir="src/main/resources" includes="**/*.*">
 										<exclude name="version.txt"/>
 										<exclude name="package/**"/>
 									</fileset>
 								</copy>
-								<copy file="src/main/resources/sampleFiles/challenge/plugin.xml"
-											tofile="${project.build.directory}/plugin.xml" overwrite="true"/>
+								<copy file="src/main/resources/sampleFiles/challenge/plugin.xml" overwrite="true" tofile="${project.build.directory}/plugin.xml"/>
 							</target>
 						</configuration>
 					</execution>
@@ -150,10 +146,10 @@
 				<executions>
 					<execution>
 						<id>create-archive</id>
-						<phase>package</phase>
 						<goals>
 							<goal>single</goal>
 						</goals>
+						<phase>package</phase>
 					</execution>
 				</executions>
 			</plugin>
@@ -164,10 +160,10 @@
 				<executions>
 					<execution>
 						<id>attach-distribution</id>
-						<phase>package</phase>
 						<goals>
 							<goal>attach-artifact</goal>
 						</goals>
+						<phase>package</phase>
 						<configuration>
 							<artifacts>
 								<artifact>
