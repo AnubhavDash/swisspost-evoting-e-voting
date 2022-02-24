@@ -27,9 +27,9 @@ import org.springframework.test.context.ActiveProfiles;
 
 import com.google.common.base.Strings;
 
-import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.returncodes.domain.ComputedVerificationCardRepository;
-import ch.post.it.evoting.controlcomponents.returncodes.domain.primarykey.ComputedVerificationCardPrimaryKey;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
 
 /**
  * These test are here to simulate multiple JVMs accessing the same shared resources on the database. This is the case when the control components are

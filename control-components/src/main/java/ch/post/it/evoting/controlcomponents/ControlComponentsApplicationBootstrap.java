@@ -24,7 +24,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
-import ch.post.it.evoting.controlcomponents.returncodes.securelogger.SecureLogAppender;
+import ch.post.it.evoting.controlcomponents.securelogger.SecureLogAppender;
 
 @Component
 public class ControlComponentsApplicationBootstrap {

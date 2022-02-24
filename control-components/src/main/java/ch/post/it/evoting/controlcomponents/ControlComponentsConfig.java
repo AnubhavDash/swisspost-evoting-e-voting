@@ -16,7 +16,7 @@ import org.springframework.integration.support.locks.LockRegistry;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.returncodes.securelogger.SecureLogAppender;
+import ch.post.it.evoting.controlcomponents.securelogger.SecureLogAppender;
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.certificates.CertificatesServiceAPI;
 import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
@@ -35,6 +35,7 @@ import ch.post.it.evoting.cryptolib.primitives.service.PollingPrimitivesServiceF
 import ch.post.it.evoting.cryptolib.stores.service.PollingStoresServiceFactory;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.MixnetService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
@@ -82,6 +83,11 @@ public class ControlComponentsConfig {
 	@Bean
 	public ZeroKnowledgeProof zeroKnowledgeProof() {
 		return new ZeroKnowledgeProofService();
+	}
+
+	@Bean
+	public RandomService randomService() {
+		return new RandomService();
 	}
 
 	@Bean
