@@ -17,8 +17,13 @@ import ch.post.it.evoting.securedatamanager.commons.Constants;
 @Service
 public class PathResolver {
 
-	@Value("${sdm.workspace}")
-	private String workspace;
+	private final String workspace;
+
+	public PathResolver(
+			@Value("${sdm.workspace}")
+			final String workspace) {
+		this.workspace = workspace;
+	}
 
 	/**
 	 * Provides the election information directory path in the SDM workspace for the given election event.
