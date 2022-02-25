@@ -16,11 +16,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
-import javax.persistence.EntityManager;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,9 +48,6 @@ public class ReturnCodesLCCShareContributionsController {
 
 	@Value("${controller.completable.future.timeout.seconds}")
 	private int controllerCompletableFutureTimeout;
-
-	@Autowired
-	private EntityManager entityManager;
 
 	public ReturnCodesLCCShareContributionsController(
 			final ObjectMapper objectMapper,
@@ -98,16 +92,10 @@ public class ReturnCodesLCCShareContributionsController {
 
 		LOGGER.info("All nodes have completed their LCC share calculations. [contextId: {}, correlationId: {}]", contextId, correlationId);
 
-		List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithResponsePayload(correlationId);
+		final List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithResponsePayload(correlationId);
 		if (allMessagesWithCorrelationId.size() != MessageBrokerOrchestratorApplication.NODE_IDS.size()) {
 			throw new IllegalStateException(String.format("The number of node response is invalid. [expected: %s, actual: %s]",
 					MessageBrokerOrchestratorApplication.NODE_IDS.size(), allMessagesWithCorrelationId.size()));
-		}
-
-		if (allMessagesWithCorrelationId.stream().anyMatch(command -> command.getResponsePayload() == null)) {
-			LOGGER.info("Response payloads null, clearing entity manager. [contextId: {}, correlationId: {}]", contextId, correlationId);
-			entityManager.clear();
-			allMessagesWithCorrelationId = commandService.findAllCommandsWithResponsePayload(correlationId);
 		}
 
 		return allMessagesWithCorrelationId.stream()
