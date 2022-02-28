@@ -56,6 +56,7 @@ import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.MixnetService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
@@ -166,7 +167,8 @@ public class SecureDataManagerConfig {
 	}
 
 	@Bean
-	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService, final PayloadSigningCertificateValidator certificateValidator) {
+	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService,
+			final PayloadSigningCertificateValidator certificateValidator) {
 		return new CryptolibPayloadVerifier(asymmetricService, certificateValidator);
 	}
 
@@ -340,4 +342,8 @@ public class SecureDataManagerConfig {
 		return HashService.getInstance();
 	}
 
+	@Bean
+	RandomService randomService() {
+		return new RandomService();
+	}
 }
