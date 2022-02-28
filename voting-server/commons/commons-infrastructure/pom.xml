@@ -14,13 +14,6 @@
 
 	<properties>
 		<httpclient.version>4.5.13</httpclient.version>
-		<maven-surefire-plugin.version>2.22.2</maven-surefire-plugin.version>
-		<surefire.extra.args>
-			@{argLine}
-			-Xmx2048m
-			-XX:CompileCommand="dontinline,java/lang/System.currentTimeMillis"
-			-javaagent:"${settings.localRepository}/org/jmockit/jmockit/${jmockit.version}/jmockit-${jmockit.version}.jar"
-		</surefire.extra.args>
 	</properties>
 
 	<dependencyManagement>
@@ -100,11 +93,6 @@
 
 		<!-- Test dependencies -->
 		<dependency>
-			<groupId>org.jmockit</groupId>
-			<artifactId>jmockit</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
 			<groupId>org.glassfish.jersey.containers</groupId>
 			<artifactId>jersey-container-servlet</artifactId>
 			<scope>test</scope>
@@ -130,11 +118,10 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.github.stefanbirkner</groupId>
-			<artifactId>system-rules</artifactId>
+			<groupId>uk.org.webcompere</groupId>
+			<artifactId>system-stubs-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
-
 	</dependencies>
 
 	<build>
@@ -142,12 +129,10 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
-				<version>${maven-surefire-plugin.version}</version>
 				<configuration>
 					<environmentVariables>
 						<keystore_location>${project.basedir}/src/test/resources/keystore</keystore_location>
 					</environmentVariables>
-					<argLine>${surefire.extra.args}</argLine>
 				</configuration>
 			</plugin>
 			<plugin>

@@ -102,6 +102,7 @@
 		<spring-boot.version>2.4.13</spring-boot.version>
 		<spring-integration.version>5.4.11</spring-integration.version>
 		<spring.version>5.3.15</spring.version>
+		<system-stubs-jupiter.version>2.0.1</system-stubs-jupiter.version>
 		<swagger-annotations.version>1.6.4</swagger-annotations.version>
 		<versions-maven-plugin.version>2.9.0</versions-maven-plugin.version>
 	</properties>
@@ -274,7 +275,6 @@
 				<version>${javax.ws.rs.version}</version>
 			</dependency>
 
-			<!-- junit, jmockit and mockito -->
 			<dependency>
 				<groupId>org.junit.jupiter</groupId>
 				<artifactId>junit-jupiter</artifactId>
@@ -310,6 +310,11 @@
 				<groupId>org.mockito</groupId>
 				<artifactId>mockito-inline</artifactId>
 				<version>${mockito.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>uk.org.webcompere</groupId>
+				<artifactId>system-stubs-jupiter</artifactId>
+				<version>${system-stubs-jupiter.version}</version>
 			</dependency>
 
 			<!-- org.apache -->

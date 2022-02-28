@@ -28,8 +28,6 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<!-- old 1.17 needed -->
-		<jmockit.version>1.17</jmockit.version>
 	</properties>
 
 	<dependencyManagement>
@@ -131,11 +129,6 @@
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.jmockit</groupId>
-			<artifactId>jmockit</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
