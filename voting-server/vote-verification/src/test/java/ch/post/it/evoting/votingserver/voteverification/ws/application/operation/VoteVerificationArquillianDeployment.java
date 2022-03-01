@@ -24,7 +24,6 @@ import ch.post.it.evoting.votingserver.filter.VvTenantFilter;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.health.HealthCheckRegistryProducer;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.VvRemoteCertificateServiceImpl;
 import ch.post.it.evoting.votingserver.voteverification.service.VoteCastReturnCodeService;
-import ch.post.it.evoting.votingserver.voteverification.service.crypto.CertificateChainValidatorProducer;
 import ch.post.it.evoting.votingserver.voteverification.service.crypto.PrimitivesServiceProducer;
 
 @ArquillianSuiteDeployment
@@ -48,7 +47,7 @@ public class VoteVerificationArquillianDeployment {
 				.deleteClass(VvRemoteCertificateServiceImpl.class)
 				.addClass(HideVvRemoteCertificateServiceImpl.class).addClass(VoteVerificationArquillianTest.PrimitivesServiceMock.class)
 				.deleteClass(HealthCheckRegistryProducer.class).addPackages(true, "com.fasterxml.jackson.jaxrs")
-				.deleteClass(CertificateChainValidatorProducer.class).addPackages(true, "org.bouncycastle.jce")
+				.addPackages(true, "org.bouncycastle.jce")
 				.addAsManifestResource("test-persistence.xml", "persistence.xml").addAsWebInfResource("beans.xml");
 	}
 }
