@@ -9,16 +9,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
 public class CommandService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(CommandService.class);
 
 	private final CommandRepository commandRepository;
 
@@ -80,17 +76,7 @@ public class CommandService {
 	public Optional<Command> findIdenticalCommand(final CommandId commandId) {
 		checkNotNull(commandId);
 
-		final String contextId = commandId.getContextId();
-		final String context = commandId.getContext();
-		final String correlationId = commandId.getCorrelationId();
-		final Integer nodeId = commandId.getNodeId();
-
-		final Optional<Command> identicalCommand = commandRepository.findById(commandId);
-		identicalCommand.ifPresent(
-				c -> LOGGER.warn("An identical command has already been processed. [contextId: {}, context: {}, correlationId: {}, nodeId: {}]",
-						contextId, context, correlationId, nodeId));
-
-		return identicalCommand;
+		return commandRepository.findById(commandId);
 	}
 
 	public Optional<Command> findSemanticallyIdenticalCommand(final CommandId commandId) {
@@ -98,15 +84,8 @@ public class CommandService {
 
 		final String contextId = commandId.getContextId();
 		final String context = commandId.getContext();
-		final String correlationId = commandId.getCorrelationId();
 		final Integer nodeId = commandId.getNodeId();
 
-		final Optional<Command> identicalCommand = commandRepository.findByContextIdAndContextAndNodeId(contextId, context, nodeId);
-		identicalCommand.ifPresent(
-				c -> LOGGER.warn(
-						"A semantically identical request has already been processed. [contextId: {}, context {}, original correlationId: {}, nodeId {}]",
-						contextId, context, correlationId, nodeId));
-
-		return identicalCommand;
+		return commandRepository.findByContextIdAndContextAndNodeId(contextId, context, nodeId);
 	}
 }
