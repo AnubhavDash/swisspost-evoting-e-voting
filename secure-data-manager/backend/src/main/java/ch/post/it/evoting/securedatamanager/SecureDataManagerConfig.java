@@ -41,8 +41,6 @@ import ch.post.it.evoting.cryptolib.certificates.factory.builders.CertificateDat
 import ch.post.it.evoting.cryptolib.certificates.service.CertificatesServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptolibPayloadSigningCertificateValidator;
 import ch.post.it.evoting.cryptolib.certificates.utils.PayloadSigningCertificateValidator;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodec;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodecImpl;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreServiceFactoryHelper;
@@ -132,11 +130,6 @@ public class SecureDataManagerConfig {
 	public KeyStoreService extendedKeyStoreServiceAPI(final ServiceFactory<KeyStoreService> extendedKeyStoreServiceAPIServiceFactory)
 			throws GeneralCryptoLibException {
 		return extendedKeyStoreServiceAPIServiceFactory.create();
-	}
-
-	@Bean
-	public ElGamalCiphertextCodec elGamalCiphertextCodec() {
-		return ElGamalCiphertextCodecImpl.getInstance();
 	}
 
 	@Bean

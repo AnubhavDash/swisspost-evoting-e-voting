@@ -187,7 +187,7 @@ public class ElectoralAuthorityService {
 		final PrivateKeySerializer elGamalPrivateKeySerializer = new ElGamalPrivateKeySerializer();
 
 		statelessReadSharesHandler = new StatelessReadSharesHandler(elGamalPrivateKeySerializer, smartcardService, asymmetricServiceAPI,
-				elGamalServiceAPI, thresholdSecretSharingServiceAPI);
+				thresholdSecretSharingServiceAPI);
 	}
 
 	/**

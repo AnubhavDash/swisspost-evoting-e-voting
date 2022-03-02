@@ -26,11 +26,7 @@ import ch.post.it.evoting.cryptolib.asymmetric.service.PollingAsymmetricServiceF
 import ch.post.it.evoting.cryptolib.certificates.service.PollingCertificatesServiceFactory;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptolibPayloadSigningCertificateValidator;
 import ch.post.it.evoting.cryptolib.certificates.utils.PayloadSigningCertificateValidator;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodec;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodecImpl;
 import ch.post.it.evoting.cryptolib.elgamal.service.PollingElGamalServiceFactory;
-import ch.post.it.evoting.cryptolib.mathematical.groups.activity.GroupElementsCompressor;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
 import ch.post.it.evoting.cryptolib.primitives.service.PollingPrimitivesServiceFactory;
 import ch.post.it.evoting.cryptolib.stores.service.PollingStoresServiceFactory;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
@@ -113,11 +109,6 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	public ElGamalCiphertextCodec elGamalCiphertextCodec() {
-		return ElGamalCiphertextCodecImpl.getInstance();
-	}
-
-	@Bean
 	public PayloadSigner payloadSigner(final AsymmetricServiceAPI asymmetricService) {
 		return new CryptolibPayloadSigner(asymmetricService);
 	}
@@ -128,13 +119,9 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService, final PayloadSigningCertificateValidator certificateChainValidator) {
+	public PayloadVerifier payloadVerifier(final AsymmetricServiceAPI asymmetricService,
+			final PayloadSigningCertificateValidator certificateChainValidator) {
 		return new CryptolibPayloadVerifier(asymmetricService, certificateChainValidator);
-	}
-
-	@Bean
-	public GroupElementsCompressor<ZpGroupElement> groupElementsCompressor() {
-		return new GroupElementsCompressor<>();
 	}
 
 	@Bean

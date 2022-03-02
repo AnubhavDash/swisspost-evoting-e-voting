@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.securedatamanager.batch.batch;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static java.util.Collections.singletonList;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -41,19 +42,20 @@ import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalCiphertext;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodec;
-import ch.post.it.evoting.cryptolib.elgamal.codec.ElGamalCiphertextCodecImpl;
-import ch.post.it.evoting.cryptolib.elgamal.cryptoapi.CryptoAPIElGamalEncrypter;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpGroupElement;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptolib.returncode.CodesMappingTableEntry;
 import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.math.GqElement;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.RandomService;
+import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.logging.api.factory.LoggingFactory;
@@ -93,7 +95,7 @@ class VotingCardGeneratorTest {
 	private ElGamalKeyPair secureDataManagerKeyPair;
 
 	@Autowired
-	private ElGamalServiceAPI elGamalService;
+	private RandomService randomService;
 
 	@Test
 	void generatesVotingCardOutput() throws Exception {
@@ -101,14 +103,16 @@ class VotingCardGeneratorTest {
 		final VcIdCombinedReturnCodesGenerationValues vcIdCombinedReturnCodesGenerationValuesMock =
 				mock(VcIdCombinedReturnCodesGenerationValues.class);
 
-		final ZpSubgroup group = secureDataManagerKeyPair.getPrivateKeys().getGroup();
-		final ZpGroupElement powerOfPrime = new ZpGroupElement(BigInteger.valueOf(4), group);
-		final CryptoAPIElGamalEncrypter encrypter = elGamalService.createEncrypter(secureDataManagerKeyPair.getPublicKeys());
-		final ElGamalCiphertext value = encrypter.encryptGroupElements(singletonList(powerOfPrime)).getElGamalCiphertext();
-		final ElGamalMultiRecipientCiphertext preChoiceReturnCodes = CryptoAdapters.convert(value, group);
-		final ZpGroupElement computedBck = new ZpGroupElement(BigInteger.valueOf(4), group);
-		final ElGamalCiphertext encryptedComputedBck = encrypter.encryptGroupElements(singletonList(computedBck)).getElGamalCiphertext();
-		final ElGamalMultiRecipientCiphertext castReturnCode = CryptoAdapters.convert(encryptedComputedBck, group);
+		final GqGroup group = new GqGroup(new BigInteger(P), new BigInteger(Q), new BigInteger(G));
+		final GqElement powerOfPrime = GqElementFactory.fromValue(BigInteger.valueOf(4), group);
+		final ZqElement r1 = ZqElement.create(randomService.genRandomInteger(group.getQ()), ZqGroup.sameOrderAs(group));
+		final ElGamalMultiRecipientPublicKey publicKey = CryptoAdapters.convert(secureDataManagerKeyPair.getPublicKeys());
+		final ElGamalMultiRecipientCiphertext preChoiceReturnCodes = ElGamalMultiRecipientCiphertext.getCiphertext(
+				new ElGamalMultiRecipientMessage(singletonList(powerOfPrime)), r1, publicKey);
+		final GqElement computedBck = GqElementFactory.fromValue(BigInteger.valueOf(4), group);
+		final ZqElement r2 = ZqElement.create(randomService.genRandomInteger(group.getQ()), ZqGroup.sameOrderAs(group));
+		final ElGamalMultiRecipientCiphertext castReturnCode = ElGamalMultiRecipientCiphertext.getCiphertext(
+				new ElGamalMultiRecipientMessage(singletonList(computedBck)), r2, publicKey);
 
 		when(vcIdCombinedReturnCodesGenerationValuesMock.getVerificationCardId()).thenReturn("1");
 		when(vcIdCombinedReturnCodesGenerationValuesMock.getEncryptedPreChoiceReturnCodes()).thenReturn(preChoiceReturnCodes);
@@ -270,11 +274,6 @@ class VotingCardGeneratorTest {
 		}
 
 		@Bean
-		ElGamalCiphertextCodec elGamalCiphertextCodec() {
-			return ElGamalCiphertextCodecImpl.getInstance();
-		}
-
-		@Bean
 		LoggingWriter loggingWriter() {
 			return mock(LoggingWriter.class);
 		}
@@ -343,6 +342,11 @@ class VotingCardGeneratorTest {
 					Constants.SETUP_SECRET_KEY_FILE_NAME)).thenReturn(setupKeyPath);
 
 			return pathResolverMock;
+		}
+
+		@Bean
+		RandomService randomService() {
+			return new RandomService();
 		}
 	}
 }
