@@ -29,14 +29,14 @@ class InfrastructureConfigTest {
 	@Test
 	@DisplayName("Given the correct setting of an environment variable then its value should be returned")
 	void shouldFindEnvironmentVariable() {
-		String var_one = InfrastructureConfig.getEnvWithDefaultOption("VAR_ONE", "123");
+		final String var_one = InfrastructureConfig.getEnvWithDefaultOption("VAR_ONE", "123");
 		assertEquals(Integer.valueOf(123), Integer.valueOf(var_one));
 	}
 
 	@Test
 	@DisplayName("Given no environment variable then the default value should be returned")
 	void shouldReturnDefault() {
-		String var_one = InfrastructureConfig.getEnvWithDefaultOption("VAR_TWO", "456");
+		final String var_one = InfrastructureConfig.getEnvWithDefaultOption("VAR_TWO", "456");
 		assertEquals(Integer.valueOf(456), Integer.valueOf(var_one));
 	}
 }
