@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 
 import ch.post.it.evoting.controlcomponents.domain.exception.VerificationCardPublicKeyExtendedRepositoryException;
+import ch.post.it.evoting.controlcomponents.domain.primarykey.VerificationCardPublicKeyExtendedRawPrimaryKey;
 import ch.post.it.evoting.controlcomponents.service.ReturnCodesKeyRepository;
 import ch.post.it.evoting.controlcomponents.service.exception.VerificationCardPublicKeyRepositoryException;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
@@ -41,8 +42,11 @@ public class VerificationCardPublicKeyExtendedRepository {
 				verificationCardPublicKeyExtendedRawRepository.save(toVerificationCardPublicKeyExtendedRaw(verificationCardPublicKeyExtended)));
 	}
 
-	public Optional<VerificationCardPublicKeyExtended> findById(final String verificationCardId) {
-		return verificationCardPublicKeyExtendedRawRepository.findById(verificationCardId).map(this::toVerificationCardPublicKeyExtended);
+	public Optional<VerificationCardPublicKeyExtended> findById(final String electionEventId, final String verificationCardId,
+			final String verificationCardSetId) {
+		return verificationCardPublicKeyExtendedRawRepository.findById(
+						new VerificationCardPublicKeyExtendedRawPrimaryKey(electionEventId, verificationCardSetId, verificationCardId))
+				.map(this::toVerificationCardPublicKeyExtended);
 	}
 
 	private VerificationCardPublicKeyExtendedRaw toVerificationCardPublicKeyExtendedRaw(

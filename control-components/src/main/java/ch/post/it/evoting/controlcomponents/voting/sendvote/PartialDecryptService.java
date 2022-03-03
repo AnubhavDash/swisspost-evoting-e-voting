@@ -22,16 +22,16 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
@@ -92,10 +92,13 @@ public class PartialDecryptService {
 		// Verify the encrypted vote's zero-knowledge proofs.
 		final ReturnCodesNodeContext context = new ReturnCodesNodeContext(nodeId, electionEventId, verificationCardSetId, gqGroup);
 
-		final GqElement verificationCardPublicKey = verificationCardPublicKeyExtendedRepository.findById(verificationCardId)
-				.orElseThrow(() -> new IllegalArgumentException(String.format("No key found for id. [verificationCardId: %s]", verificationCardId)))
-				.getVerificationCardPublicKey()
-				.get(0);
+		final GqElement verificationCardPublicKey =
+				verificationCardPublicKeyExtendedRepository.findById(electionEventId, verificationCardId, verificationCardSetId)
+						.orElseThrow(() -> new IllegalArgumentException(
+								String.format("No key found for id. [electionEventId: %s, verificationCardId: %s, verificationCardSetId: %s]",
+										electionEventId, verificationCardId, verificationCardSetId)))
+						.getVerificationCardPublicKey()
+						.get(0);
 
 		final VerifyBallotCCRInput input = new VerifyBallotCCRInputBuilder()
 				.setVerificationCardId(verificationCardId)

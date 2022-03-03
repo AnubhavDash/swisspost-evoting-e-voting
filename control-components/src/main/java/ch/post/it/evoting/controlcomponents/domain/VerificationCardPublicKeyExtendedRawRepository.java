@@ -5,5 +5,8 @@ package ch.post.it.evoting.controlcomponents.domain;
 
 import org.springframework.data.repository.CrudRepository;
 
-interface VerificationCardPublicKeyExtendedRawRepository extends CrudRepository<VerificationCardPublicKeyExtendedRaw, String> {
+import ch.post.it.evoting.controlcomponents.domain.primarykey.VerificationCardPublicKeyExtendedRawPrimaryKey;
+
+interface VerificationCardPublicKeyExtendedRawRepository
+		extends CrudRepository<VerificationCardPublicKeyExtendedRaw, VerificationCardPublicKeyExtendedRawPrimaryKey> {
 }

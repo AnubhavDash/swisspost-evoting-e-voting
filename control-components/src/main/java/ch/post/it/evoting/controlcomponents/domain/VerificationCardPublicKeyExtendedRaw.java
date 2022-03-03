@@ -9,17 +9,26 @@ import static org.msgpack.core.Preconditions.checkNotNull;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.IdClass;
 import javax.persistence.Table;
 import javax.persistence.Version;
 
+import ch.post.it.evoting.controlcomponents.domain.primarykey.VerificationCardPublicKeyExtendedRawPrimaryKey;
+
 @Entity
 @Table(name = "CC_VERIFICATION_CARD_PUBLIC_KEY")
+@IdClass(VerificationCardPublicKeyExtendedRawPrimaryKey.class)
 class VerificationCardPublicKeyExtendedRaw {
 
+	@Id
 	private String electionEventId;
+
+	@Id
+	private String verificationCardSetId;
+
 	@Id
 	private String verificationCardId;
-	private String verificationCardSetId;
+
 	private byte[] verificationCardPublicKey;
 
 	@Version
