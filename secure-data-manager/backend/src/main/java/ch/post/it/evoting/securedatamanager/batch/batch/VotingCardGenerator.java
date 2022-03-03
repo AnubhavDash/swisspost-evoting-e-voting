@@ -17,7 +17,6 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.PrivateKey;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -81,7 +80,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExe
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCodesDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCredentialDataPack;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardCredentialDataPackGenerator;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VotingCardCredentialDataPackGenerator;
@@ -192,15 +190,9 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			final VotingCardCredentialDataPack voterCredentialDataPack = generateVotersCredentialDataPack(keystoreSymmetricEncryptionKey,
 					credentialId);
 
-			final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = objectContext
-					.get(jobInstanceId, VerificationCardSetCredentialDataPack.class);
-
-			final PrivateKey verificationCardSetIssuerPrivateKey = verificationCardSetCredentialDataPack.getVerificationCardSetIssuerKeyPair()
-					.getPrivate();
-
 			final VerificationCardCredentialDataPack verificationCardCredentialDataPack = verificationCardCredentialDataPackGeneratorWithJobScope
 					.generate(holder.getVerificationCardInputDataPack(), electionEventId, verificationCardId, verificationCardSetId,
-							verificationCardSetIssuerPrivateKey, keystoreSymmetricEncryptionKey, holder.getAbsoluteBasePath());
+							keystoreSymmetricEncryptionKey, holder.getAbsoluteBasePath());
 
 			final GqGroup gqGroup = vcIdCombinedReturnCodesGenerationValues.getEncryptedPreChoiceReturnCodes().getGroup();
 			final ElGamalMultiRecipientPrivateKey setupPrivateKey = getSetupPrivateKey(gqGroup);

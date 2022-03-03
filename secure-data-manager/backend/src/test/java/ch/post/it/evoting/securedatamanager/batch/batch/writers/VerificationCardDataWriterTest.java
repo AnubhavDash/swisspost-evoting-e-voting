@@ -120,7 +120,6 @@ public class VerificationCardDataWriterTest {
 				final VerificationCardPublicKeyAndSignature deserialized = jsonMapper.readValue(json, VerificationCardPublicKeyAndSignature.class);
 
 				assertEquals(original.getPublicKey(), deserialized.getPublicKey());
-				assertEquals(original.getSignature(), deserialized.getSignature());
 
 			} catch (final IOException e) {
 				fail("invalid format");
@@ -135,7 +134,6 @@ public class VerificationCardDataWriterTest {
 
 		final VerificationCardCredentialDataPack verificationCardCredentialDataPack = mock(VerificationCardCredentialDataPack.class);
 		when(verificationCardCredentialDataPack.getSerializedKeyStore()).thenReturn("{}");
-		when(verificationCardCredentialDataPack.getSignatureVCardPubKeyEEIDVCID()).thenReturn(randomByteArray);
 		when(verificationCardCredentialDataPack.getVerificationCardKeyPair()).thenReturn(elGamalKeyPair);
 
 		return GeneratedVotingCardOutput.success(null, null, null, null, null, electionEventId, verificationCardId, verificationCardSetId, null, null,

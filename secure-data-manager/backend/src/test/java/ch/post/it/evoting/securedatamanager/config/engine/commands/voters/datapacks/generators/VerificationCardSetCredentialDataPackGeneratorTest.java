@@ -4,13 +4,9 @@
 package ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigInteger;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
@@ -30,7 +26,6 @@ import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
 import ch.post.it.evoting.cryptolib.certificates.bean.CredentialProperties;
 import ch.post.it.evoting.cryptolib.certificates.bean.X509DistinguishedName;
-import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.certificates.factory.X509CertificateGenerator;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
@@ -73,12 +68,6 @@ class VerificationCardSetCredentialDataPackGeneratorTest {
 
 		final X509DistinguishedName.Builder builder = new X509DistinguishedName.Builder("commonName", "CH");
 		final X509DistinguishedName x509DistinguishedName = builder.build();
-
-		final CryptoAPIX509Certificate certificate = mock(CryptoAPIX509Certificate.class);
-
-		when(certificate.getSubjectDn()).thenReturn(x509DistinguishedName);
-		when(certificate.getSerialNumber()).thenReturn(BigInteger.TEN);
-		when(certificateGenerator.generate(any(), any(), any())).thenReturn(certificate);
 
 		final String choiceCodesEncryptionKeyAsConcatenatedString = StringUtils
 				.join(new String[] { choiceCodesMessageKeyString, choiceCodesMessageKeyString, choiceCodesMessageKeyString,

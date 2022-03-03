@@ -17,7 +17,6 @@ import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.repeat.RepeatStatus;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
@@ -73,10 +72,6 @@ public class WriteVerificationDataTasklet implements Tasklet {
 			}
 			verificationCardSetData.setChoicesCodesEncryptionPublicKey(choiceCodesPublicKeyB64);
 
-			final String verificationCardSetIssuerCert = getPemEncodedCertificate(
-					verificationCardSetCredentialDataPack.getVerificationCardSetIssuerCert());
-			verificationCardSetData.setVerificationCardSetIssuerCert(verificationCardSetIssuerCert);
-
 			final ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
 
 			final Path verDataSetDataJSON = destProvider.getVerificationCardSetData();
@@ -115,10 +110,5 @@ public class WriteVerificationDataTasklet implements Tasklet {
 			throw e;
 		}
 		return RepeatStatus.FINISHED;
-	}
-
-	private String getPemEncodedCertificate(final CryptoAPIX509Certificate certificate) {
-		final byte[] certPEMArray = certificate.getPemEncoded();
-		return new String(certPEMArray, StandardCharsets.UTF_8);
 	}
 }

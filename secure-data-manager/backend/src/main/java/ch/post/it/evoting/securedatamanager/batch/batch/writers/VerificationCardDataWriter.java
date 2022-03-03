@@ -51,11 +51,8 @@ public class VerificationCardDataWriter extends MultiFileDataWriter<GeneratedVot
 					"Exception while trying to obtain a representation of the verification card publickey: " + e.getMessage(), e);
 		}
 
-		final byte[] signatureBytes = verificationCardCredentialDataPack.getSignatureVCardPubKeyEEIDVCID();
-		final String signatureBase64 = Base64.getEncoder().encodeToString(signatureBytes);
 		final VerificationCardPublicKeyAndSignature verCardBean = new VerificationCardPublicKeyAndSignature();
 		verCardBean.setPublicKey(verificationCardPublicKeyB64);
-		verCardBean.setSignature(signatureBase64);
 
 		try {
 			final String serializedVerCardBeanB64 = Base64.getEncoder().encodeToString(mapper.fromJavaToJSON(verCardBean).getBytes(StandardCharsets.UTF_8));

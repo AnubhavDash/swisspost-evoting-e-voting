@@ -9,8 +9,6 @@ public class VerificationCardSetData {
 
 	private String choicesCodesEncryptionPublicKey;
 
-	private String verificationCardSetIssuerCert;
-
 	private String electionEventId;
 
 	public String getVerificationCardSetId() {
@@ -27,14 +25,6 @@ public class VerificationCardSetData {
 
 	public void setChoicesCodesEncryptionPublicKey(final String choicesCodesEncryptionPublicKey) {
 		this.choicesCodesEncryptionPublicKey = choicesCodesEncryptionPublicKey;
-	}
-
-	public String getVerificationCardSetIssuerCert() {
-		return verificationCardSetIssuerCert;
-	}
-
-	public void setVerificationCardSetIssuerCert(final String verificationCardSetIssuerCert) {
-		this.verificationCardSetIssuerCert = verificationCardSetIssuerCert;
 	}
 
 	public String getElectionEventId() {

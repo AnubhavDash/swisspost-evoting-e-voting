@@ -28,10 +28,6 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.nio.file.Path;
-import java.security.KeyPair;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.util.Date;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -59,18 +55,10 @@ import org.springframework.test.context.support.AnnotationConfigContextLoader;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
-import ch.post.it.evoting.cryptolib.certificates.bean.CertificateData;
-import ch.post.it.evoting.cryptolib.certificates.bean.ValidityDates;
-import ch.post.it.evoting.cryptolib.certificates.bean.X509DistinguishedName;
-import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
-import ch.post.it.evoting.cryptolib.certificates.service.CertificatesService;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
-import ch.post.it.evoting.cryptolib.extendedkeystore.cryptoapi.CryptoAPIExtendedKeyStore;
-import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
@@ -174,36 +162,18 @@ class WriteVerificationDataTaskletTest {
 
 		final ElGamalEncryptionParameters params = new ElGamalEncryptionParameters(P, Q, G);
 		final ElGamalKeyPair elGamalKeyPair = new ElGamalService().generateKeyPair(params, 1);
-		final KeyPair certificateKeyPair = new AsymmetricService().getKeyPairForSigning();
-		final CryptoAPIExtendedKeyStore keyStore = new ExtendedKeyStoreService().createKeyStore();
 
 		final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = mock(VerificationCardSetCredentialDataPack.class);
 		when(verificationCardSetCredentialDataPack.getChoiceCodesEncryptionPublicKey()).thenReturn(elGamalKeyPair.getPublicKeys());
 		when(verificationCardSetCredentialDataPack.getNonCombinedChoiceCodesEncryptionPublicKeys()).thenReturn(
 				new ElGamalPublicKey[] { elGamalKeyPair.getPublicKeys(), elGamalKeyPair.getPublicKeys(), elGamalKeyPair.getPublicKeys(),
 						elGamalKeyPair.getPublicKeys() });
-		when(verificationCardSetCredentialDataPack.getVerificationCardSetIssuerCert()).thenReturn(generateCertificate(certificateKeyPair));
 		when(verificationCardSetCredentialDataPack.getSerializedKeyStore()).thenReturn("{}");
 		when(stepExecutionObjectContext.get(any(), eq(VerificationCardSetCredentialDataPack.class)))
 				.thenReturn(verificationCardSetCredentialDataPack);
 
 		when(destProviderMock.getVerificationCardSetData()).thenReturn(verificationCardSetDataExpectedFile.toPath());
 		when(destProviderMock.getVoteVerificationContextData()).thenReturn(voteVerificationContextDataExpectedFile.toPath());
-	}
-
-	private CryptoAPIX509Certificate generateCertificate(final KeyPair keyPair) throws Exception {
-
-		final CertificateData certificateData = new CertificateData();
-		certificateData.setSubjectPublicKey(keyPair.getPublic());
-		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		final ZonedDateTime end = now.plusYears(1);
-		final ValidityDates validityDates = new ValidityDates(Date.from(now.toInstant()), Date.from(end.toInstant()));
-		certificateData.setValidityDates(validityDates);
-		final X509DistinguishedName distinguishedName = new X509DistinguishedName.Builder("commonName", "ES").build();
-		certificateData.setSubjectDn(distinguishedName);
-		certificateData.setIssuerDn(distinguishedName);
-
-		return new CertificatesService().createSignX509Certificate(certificateData, keyPair.getPrivate());
 	}
 
 	@Configuration

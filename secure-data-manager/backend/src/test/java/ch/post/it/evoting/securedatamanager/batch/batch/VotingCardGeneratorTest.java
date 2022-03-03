@@ -129,7 +129,6 @@ class VotingCardGeneratorTest {
 		assertNotNull(output.getExtendedAuthInformation());
 		assertNotNull(output.getStartVotingKey());
 		assertNotNull(output.getVerificationCardCodesDataPack());
-		assertNotNull(output.getVerificationCardCredentialDataPack());
 		assertNotNull(output.getVerificationCardId());
 		assertNotNull(output.getVoterCredentialDataPack());
 		assertNotNull(output.getVotingCardId());
@@ -177,7 +176,6 @@ class VotingCardGeneratorTest {
 			when(jobExecutionObjectContextMock.get(anyString(), eq(VotersParametersHolder.class))).thenReturn(votersParametersHolderMock);
 
 			final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = mock(VerificationCardSetCredentialDataPack.class);
-			when(verificationCardSetCredentialDataPack.getVerificationCardSetIssuerKeyPair()).thenReturn(asymmetricServiceAPI.getKeyPairForSigning());
 			when(jobExecutionObjectContextMock.get(anyString(), eq(VerificationCardSetCredentialDataPack.class)))
 					.thenReturn(verificationCardSetCredentialDataPack);
 
@@ -237,8 +235,6 @@ class VotingCardGeneratorTest {
 			final VerificationCardCredentialDataPack verificationCardCredentialDataPack = mock(VerificationCardCredentialDataPack.class);
 
 			when(verificationCardCredentialDataPack.getVerificationCardKeyPair()).thenReturn(elGamalKeyPair);
-			when(verificationCardCredentialDataPackGeneratorMock.generate(any(), any(), any(), any(), any(), any(), any()))
-					.thenReturn(verificationCardCredentialDataPack);
 
 			return verificationCardCredentialDataPackGeneratorMock;
 		}
