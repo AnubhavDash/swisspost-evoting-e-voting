@@ -270,12 +270,6 @@
 			<artifactId>hamcrest</artifactId>
 		</dependency>
 
-		<!--JMOCKIT -->
-		<dependency>
-			<groupId>org.jmockit</groupId>
-			<artifactId>jmockit</artifactId>
-		</dependency>
-
 		<!-- DB JUnit -->
 		<dependency>
 			<groupId>org.dbunit</groupId>

@@ -38,17 +38,10 @@
 		<hsqldb.version>2.3.6</hsqldb.version>
 		<info.cukes.version>1.2.5</info.cukes.version>
 		<jbosscc-needle.version>2.2</jbosscc-needle.version>
-		<!-- Old 1.17 needed for some submodules -->
-		<jmockit.version>1.17</jmockit.version>
 		<org.apache.jcs.version>1.3</org.apache.jcs.version>
 		<qpid.version>8.0.5</qpid.version>
 		<rabbitmq.version>5.4.3</rabbitmq.version>
 		<surefire.version>2.22.2</surefire.version>
-		<surefire.extra.args>
-			@{argLine}
-			-Xmx2048m
-			-XX:CompileCommand="dontinline,java/lang/System.currentTimeMillis"
-		</surefire.extra.args>
 		<system-rules.version>1.19.0</system-rules.version>
 	</properties>
 

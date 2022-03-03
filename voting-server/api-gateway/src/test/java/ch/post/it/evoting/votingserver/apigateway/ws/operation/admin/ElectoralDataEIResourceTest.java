@@ -35,7 +35,6 @@ import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RestClientInterceptor;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdGenerator;
 
-import mockit.Deencapsulation;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Response;
@@ -73,10 +72,10 @@ public class ElectoralDataEIResourceTest extends JerseyTest {
 	@Test
 	public void saveElectionEventData() throws IOException {
 
-		int mockedInvocationStatus = 200;
+		final int mockedInvocationStatus = 200;
 
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
+		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0])));
 
 		commonPreparation();
@@ -84,9 +83,10 @@ public class ElectoralDataEIResourceTest extends JerseyTest {
 				.saveElectoralData(eq(ElectoralDataEIResource.ELECTORAL_DATA_PATH), eq(TENANT_ID), eq(ELECTION_EVENT_ID), eq(ELECTORAL_AUTHORITY_ID),
 						eq(ADMIN_BOARD_ID), eq(X_FORWARDER_VALUE), eq(TRACK_ID), any())).thenReturn(callMock);
 
-		int status = target(URL_SAVE_EE_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID).resolveTemplate("electionEventId", ELECTION_EVENT_ID)
+		final int status = target(URL_SAVE_EE_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
+				.resolveTemplate("electionEventId", ELECTION_EVENT_ID)
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).resolveTemplate("electoralAuthorityId", ELECTORAL_AUTHORITY_ID).request()
-				.post(Entity.entity(new ArrayList<Object>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
+				.post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
 		Assert.assertEquals(mockedInvocationStatus, status);
 	}
@@ -94,10 +94,10 @@ public class ElectoralDataEIResourceTest extends JerseyTest {
 	@Test
 	public void saveElectionEventDataUnsuccessful() throws IOException {
 
-		int mockedInvocationStatus = 500;
+		final int mockedInvocationStatus = 500;
 
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
+		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.error(mockedInvocationStatus, ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0])));
 
@@ -106,19 +106,17 @@ public class ElectoralDataEIResourceTest extends JerseyTest {
 				.saveElectoralData(eq(ElectoralDataEIResource.ELECTORAL_DATA_PATH), eq(TENANT_ID), eq(ELECTION_EVENT_ID), eq(ELECTORAL_AUTHORITY_ID),
 						eq(ADMIN_BOARD_ID), eq(X_FORWARDER_VALUE), eq(TRACK_ID), any())).thenReturn(callMock);
 
-		int status = target(URL_SAVE_EE_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID).resolveTemplate("electionEventId", ELECTION_EVENT_ID)
+		final int status = target(URL_SAVE_EE_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
+				.resolveTemplate("electionEventId", ELECTION_EVENT_ID)
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).resolveTemplate("electoralAuthorityId", ELECTORAL_AUTHORITY_ID).request()
-				.post(Entity.entity(new ArrayList<Object>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
+				.post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
 		Assert.assertEquals(mockedInvocationStatus, status);
 	}
 
 	private void commonPreparation() {
-
-		Deencapsulation.setField(sut, "trackIdGenerator", trackIdGenerator);
-
-		when(servletRequest.getHeader(eq(RestClientInterceptor.HEADER_ORIGINATOR))).thenReturn(ORIGINATOR);
-		when(servletRequest.getHeader(eq(RestClientInterceptor.HEADER_SIGNATURE))).thenReturn(SIGNATURE);
+		when(servletRequest.getHeader(RestClientInterceptor.HEADER_ORIGINATOR)).thenReturn(ORIGINATOR);
+		when(servletRequest.getHeader(RestClientInterceptor.HEADER_SIGNATURE)).thenReturn(SIGNATURE);
 		when(servletRequest.getRemoteAddr()).thenReturn("");
 		when(servletRequest.getLocalAddr()).thenReturn("");
 		when(trackIdGenerator.generate()).thenReturn(TRACK_ID);
@@ -131,9 +129,9 @@ public class ElectoralDataEIResourceTest extends JerseyTest {
 		// init the mocks before instantiating the SUT. We cannot have this and MockitoJrunner,
 		// otherwise the mocks will
 		// not be the ones that are used in the SUT constructor
-		MockitoAnnotations.initMocks(this);
+		MockitoAnnotations.openMocks(this);
 
-		AbstractBinder binder = new AbstractBinder() {
+		final AbstractBinder binder = new AbstractBinder() {
 			@Override
 			protected void configure() {
 				bind(logger).to(Logger.class);

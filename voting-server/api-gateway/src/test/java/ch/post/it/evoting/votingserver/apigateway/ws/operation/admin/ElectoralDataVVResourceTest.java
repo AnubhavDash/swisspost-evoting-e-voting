@@ -36,7 +36,6 @@ import ch.post.it.evoting.votingserver.apigateway.ws.proxy.XForwardedForFactoryI
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RestClientInterceptor;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdGenerator;
 
-import mockit.Deencapsulation;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Response;
@@ -74,10 +73,10 @@ public class ElectoralDataVVResourceTest extends JerseyTest {
 	@Test
 	public void saveElectionEventData() throws IOException {
 
-		int mockedInvocationStatus = 200;
+		final int mockedInvocationStatus = 200;
 
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
+		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
 		when(callMock.execute()).thenReturn(Response.success(ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0])));
 
 		commonPreparation();
@@ -85,9 +84,10 @@ public class ElectoralDataVVResourceTest extends JerseyTest {
 				.saveElectoralData(eq(ElectoralDataVVResource.ELECTORAL_DATA_PATH), eq(TENANT_ID), eq(ELECTION_EVENT_ID), eq(ELECTORAL_AUTHORITY_ID),
 						eq(ADMIN_BOARD_ID), eq(X_FORWARDER_VALUE), eq(TRACK_ID), any())).thenReturn(callMock);
 
-		int status = target(URL_SAVE_ED_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID).resolveTemplate("electionEventId", ELECTION_EVENT_ID)
+		final int status = target(URL_SAVE_ED_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
+				.resolveTemplate("electionEventId", ELECTION_EVENT_ID)
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).resolveTemplate("electoralAuthorityId", ELECTORAL_AUTHORITY_ID).request()
-				.header("X-Forwarded-For", "localhost").post(Entity.entity(new ArrayList<Object>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
+				.header("X-Forwarded-For", "localhost").post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
 		Assert.assertEquals(mockedInvocationStatus, status);
 	}
@@ -95,10 +95,10 @@ public class ElectoralDataVVResourceTest extends JerseyTest {
 	@Test
 	public void saveElectionEventDataUnsuccessful() throws IOException {
 
-		int mockedInvocationStatus = 500;
+		final int mockedInvocationStatus = 500;
 
 		@SuppressWarnings("unchecked")
-		Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
+		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
 		when(callMock.execute())
 				.thenReturn(Response.error(mockedInvocationStatus, ResponseBody.create(okhttp3.MediaType.parse("text/html"), new byte[0])));
 
@@ -107,19 +107,18 @@ public class ElectoralDataVVResourceTest extends JerseyTest {
 				.saveElectoralData(eq(ElectoralDataVVResource.ELECTORAL_DATA_PATH), eq(TENANT_ID), eq(ELECTION_EVENT_ID), eq(ELECTORAL_AUTHORITY_ID),
 						eq(ADMIN_BOARD_ID), eq(X_FORWARDER_VALUE), eq(TRACK_ID), any())).thenReturn(callMock);
 
-		int status = target(URL_SAVE_ED_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID).resolveTemplate("electionEventId", ELECTION_EVENT_ID)
+		final int status = target(URL_SAVE_ED_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
+				.resolveTemplate("electionEventId", ELECTION_EVENT_ID)
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).resolveTemplate("electoralAuthorityId", ELECTORAL_AUTHORITY_ID).request()
-				.header("X-Forwarded-For", "localhost").post(Entity.entity(new ArrayList<Object>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
+				.header("X-Forwarded-For", "localhost").post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
 		Assert.assertEquals(mockedInvocationStatus, status);
 	}
 
 	private void commonPreparation() {
-		Deencapsulation.setField(sut, "trackIdGenerator", trackIdGenerator);
-
-		when(servletRequest.getHeader(eq(RestClientInterceptor.HEADER_ORIGINATOR))).thenReturn(ORIGINATOR);
-		when(servletRequest.getHeader(eq(RestClientInterceptor.HEADER_SIGNATURE))).thenReturn(SIGNATURE);
-		when(servletRequest.getHeader(eq(XForwardedForFactoryImpl.HEADER))).thenReturn("localhost");
+		when(servletRequest.getHeader(RestClientInterceptor.HEADER_ORIGINATOR)).thenReturn(ORIGINATOR);
+		when(servletRequest.getHeader(RestClientInterceptor.HEADER_SIGNATURE)).thenReturn(SIGNATURE);
+		when(servletRequest.getHeader(XForwardedForFactoryImpl.HEADER)).thenReturn("localhost");
 
 		when(servletRequest.getRemoteAddr()).thenReturn("");
 		when(servletRequest.getLocalAddr()).thenReturn("");
@@ -130,9 +129,9 @@ public class ElectoralDataVVResourceTest extends JerseyTest {
 	protected Application configure() {
 
 		environmentVariables.set("VERIFICATION_CONTEXT_URL", "localhost");
-		MockitoAnnotations.initMocks(this);
+		MockitoAnnotations.openMocks(this);
 
-		AbstractBinder binder = new AbstractBinder() {
+		final AbstractBinder binder = new AbstractBinder() {
 			@Override
 			protected void configure() {
 				bind(logger).to(Logger.class);
