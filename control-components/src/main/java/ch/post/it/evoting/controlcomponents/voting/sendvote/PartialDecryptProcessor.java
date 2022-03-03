@@ -56,8 +56,8 @@ import ch.post.it.evoting.domain.returncodes.PartiallyDecryptedEncryptedPCCPaylo
 public class PartialDecryptProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PartialDecryptProcessor.class);
-	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCRequest";
-	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCResponse";
+	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCRequest.";
+	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCResponse.";
 
 	private final HashService hashService;
 	private final KeysManager keysManager;
@@ -69,7 +69,6 @@ public class PartialDecryptProcessor {
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
 
 	private String responseQueue;
-	private String requestQueue;
 
 	@Value("${nodeID}")
 	private int nodeId;
@@ -94,13 +93,12 @@ public class PartialDecryptProcessor {
 	}
 
 	@PostConstruct
-	public void initQueues() {
-		requestQueue = String.join(".", Arrays.asList(REQUEST_QUEUE_PATTERN, String.valueOf(nodeId)));
-		responseQueue = String.join(".", Arrays.asList(RESPONSE_QUEUE_PATTERN, String.valueOf(nodeId)));
+	public void initQueue() {
+		responseQueue = String.format("%s%s", RESPONSE_QUEUE_PATTERN, nodeId);
 	}
 
 	@Transactional
-	@RabbitListener(queues = "#{partialDecryptProcessor.requestQueue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+	@RabbitListener(queues = REQUEST_QUEUE_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".verification.decryption.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException, GeneralCryptoLibException {
 
@@ -162,14 +160,6 @@ public class PartialDecryptProcessor {
 		commandService.saveResponse(commandId, payloadBytes);
 		sendResponse(correlationId, payloadBytes, false);
 		LOGGER.info("Partial decryption response sent. [contextIds: {}]", contextIds);
-	}
-
-	/**
-	 * Used by Spring to inject the queues property in @RabbitListener on the {@link #onMessage} method. The injection does not work without getter
-	 * when the listener is also annotated with @Transactional.
-	 */
-	public String getRequestQueue() {
-		return requestQueue;
 	}
 
 	private void verifyPayload(final EncryptedVerifiableVotePayload encryptedVerifiableVotePayload) throws KeyManagementException {

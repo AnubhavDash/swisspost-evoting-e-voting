@@ -59,8 +59,8 @@ public class LCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareProcessor.class);
 
-	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareRequest";
-	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareResponse";
+	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareRequest.";
+	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareResponse.";
 
 	private final HashService hashService;
 	private final KeysManager keysManager;
@@ -72,7 +72,6 @@ public class LCCShareProcessor {
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
 
-	private String requestQueue;
 	private String responseQueue;
 
 	@Value("${nodeID}")
@@ -100,13 +99,12 @@ public class LCCShareProcessor {
 	}
 
 	@PostConstruct
-	public void initQueues() {
-		requestQueue = String.join(".", Arrays.asList(REQUEST_QUEUE_PATTERN, String.valueOf(nodeId)));
-		responseQueue = String.join(".", Arrays.asList(RESPONSE_QUEUE_PATTERN, String.valueOf(nodeId)));
+	public void initQueue() {
+		responseQueue = String.format("%s%s", RESPONSE_QUEUE_PATTERN, nodeId);
 	}
 
 	@Transactional
-	@RabbitListener(queues = "#{LCCShareProcessor.requestQueue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+	@RabbitListener(queues = REQUEST_QUEUE_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".voting.createLccShare.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException, PayloadVerificationException {
 
@@ -169,14 +167,6 @@ public class LCCShareProcessor {
 		commandService.saveResponse(commandId, payloadBytes);
 		sendResponse(correlationId, payloadBytes, false);
 		LOGGER.info("LCC share response sent. [contextIds: {}]", contextIds);
-	}
-
-	/**
-	 * Used by Spring to inject the queues property in @RabbitListener on the {@link #onMessage} method. The injection does not work without getter
-	 * when the listener is also annotated with @Transactional.
-	 */
-	public String getRequestQueue() {
-		return requestQueue;
 	}
 
 	private void verifyPayload(final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPartiallyDecryptedEncryptedPCCPayload)

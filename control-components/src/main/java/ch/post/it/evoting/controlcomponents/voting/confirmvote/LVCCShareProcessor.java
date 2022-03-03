@@ -55,8 +55,8 @@ public class LVCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LVCCShareProcessor.class);
 
-	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.CreateLVCCShareRequest";
-	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.CreateLVCCShareResponse";
+	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.CreateLVCCShareRequest.";
+	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.CreateLVCCShareResponse.";
 
 	private final ObjectMapper mapper;
 	private final KeysManager keysManager;
@@ -67,7 +67,6 @@ public class LVCCShareProcessor {
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 
-	private String requestQueue;
 	private String responseQueue;
 
 	@Value("${nodeID}")
@@ -93,12 +92,11 @@ public class LVCCShareProcessor {
 	}
 
 	@PostConstruct
-	public void initQueues() {
-		requestQueue = REQUEST_QUEUE_PATTERN.concat(".").concat(String.valueOf(nodeId));
-		responseQueue = RESPONSE_QUEUE_PATTERN.concat(".").concat(String.valueOf(nodeId));
+	public void initQueue() {
+		responseQueue = String.format("%s%s", RESPONSE_QUEUE_PATTERN, nodeId);
 	}
 
-	@RabbitListener(queues = "#{LVCCShareProcessor.requestQueue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+	@RabbitListener(queues = REQUEST_QUEUE_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".verification.computation.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException {
 		final String correlationId = message.getMessageProperties().getCorrelationId();
@@ -154,13 +152,6 @@ public class LVCCShareProcessor {
 		commandService.saveResponse(commandId, payloadBytes);
 		sendResponse(correlationId, payloadBytes, false);
 		LOGGER.debug("Create LVCC shares response sent. [contextIds: {}]", contextIds);
-	}
-
-	/**
-	 * Needed by Spring.
-	 */
-	public String getRequestQueue() {
-		return requestQueue;
 	}
 
 	private void verifyPayloadSignature(final ConfirmationKeyPayload confirmationKeyPayload) {

@@ -7,10 +7,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,20 +23,16 @@ import ch.post.it.evoting.domain.returncodes.Context;
 import ch.post.it.evoting.domain.returncodes.ContextIds;
 import ch.post.it.evoting.domain.returncodes.LongReturnCodesShare;
 import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
-import ch.post.it.evoting.votingserver.messagebrokerorchestrator.MessageBrokerOrchestratorApplication;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.aggregator.AggregatorService;
 
 @Component
 public class ReturnCodesLCCShareContributionsConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesLCCShareContributionsConsumer.class);
-	private static final String QUEUE_PATTERN = "voting.return-codes.CreateLCCShareResponse";
 
 	private final CommandService commandService;
 	private final ObjectMapper objectMapper;
 	private final AggregatorService aggregatorService;
-
-	private List<String> responseQueues;
 
 	public ReturnCodesLCCShareContributionsConsumer(final CommandService commandService, final ObjectMapper objectMapper,
 			final AggregatorService aggregatorService) {
@@ -49,15 +41,8 @@ public class ReturnCodesLCCShareContributionsConsumer {
 		this.aggregatorService = aggregatorService;
 	}
 
-	@PostConstruct
-	public void initQueues() {
-		responseQueues = MessageBrokerOrchestratorApplication.NODE_IDS.stream()
-				.map(nodeId -> String.join(".", Arrays.asList(QUEUE_PATTERN, String.valueOf(nodeId))))
-				.collect(Collectors.toList());
-	}
-
 	@Transactional
-	@RabbitListener(queues = "#{returnCodesLCCShareContributionsConsumer.responseQueues}")
+	@RabbitListener(queues = "#{queueNameResolver.get(\"CREATE_LCC_SHARE_RESPONSE\")}")
 	public void consumer(final Message message) throws IOException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();
@@ -89,12 +74,5 @@ public class ReturnCodesLCCShareContributionsConsumer {
 		commandService.saveResponse(commandId, encodedResponse);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, contextId);
-	}
-
-	/**
-	 * Used by Spring.
-	 */
-	public List<String> getResponseQueues() {
-		return responseQueues;
 	}
 }

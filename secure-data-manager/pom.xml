@@ -27,7 +27,6 @@
 		<args>-Xms256m -Xmx2048m</args>
 		<build.helper.maven.plugin.version>3.2.0</build.helper.maven.plugin.version>
 		<commons.codec.version>1.15</commons.codec.version>
-		<esapi.version>2.2.0.0</esapi.version>
 		<javax.xml.bind.version>2.2.11</javax.xml.bind.version>
 		<orientdb.version>3.1.12</orientdb.version>
 		<sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
@@ -95,47 +94,13 @@
 				<artifactId>converter-jackson</artifactId>
 				<version>${retrofit.version}</version>
 			</dependency>
-			<!-- Validation -->
-			<dependency>
-				<groupId>org.owasp.esapi</groupId>
-				<artifactId>esapi</artifactId>
-				<version>${esapi.version}</version>
-				<exclusions>
-					<exclusion>
-						<groupId>commons-io</groupId>
-						<artifactId>commons-io</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>commons-beanutils</groupId>
-						<artifactId>commons-beanutils-core</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>commons-fileupload</groupId>
-						<artifactId>commons-fileupload</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>xerces</groupId>
-						<artifactId>xercesImpl</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>org.owasp.antisamy</groupId>
-						<artifactId>antisamy</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>org.apache.xmlgraphics</groupId>
-						<artifactId>batik-css</artifactId>
-					</exclusion>
-					<exclusion>
-						<groupId>org.beanshell</groupId>
-						<artifactId>bsh-core</artifactId>
-					</exclusion>
-				</exclusions>
-			</dependency>
+
 			<dependency>
 				<groupId>ch.post.it.evoting.cryptolib</groupId>
 				<artifactId>cryptolib</artifactId>
 				<version>${cryptolib.version}</version>
 			</dependency>
+
 			<dependency>
 				<groupId>ch.post.it.evoting.cryptolib</groupId>
 				<artifactId>cryptolib</artifactId>
