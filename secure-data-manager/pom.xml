@@ -28,9 +28,7 @@
 		<build.helper.maven.plugin.version>3.2.0</build.helper.maven.plugin.version>
 		<commons.codec.version>1.15</commons.codec.version>
 		<esapi.version>2.2.0.0</esapi.version>
-		<javac.version>1.8</javac.version>
 		<javax.xml.bind.version>2.2.11</javax.xml.bind.version>
-		<maven.javadoc.failOnError>false</maven.javadoc.failOnError>
 		<orientdb.version>3.1.12</orientdb.version>
 		<sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
 		<sonar.language>java</sonar.language>
@@ -150,15 +148,6 @@
 	<build>
 		<pluginManagement>
 			<plugins>
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.2</version>
-					<configuration>
-						<source>${javac.version}</source>
-						<target>${javac.version}</target>
-					</configuration>
-				</plugin>
 				<plugin>
 					<groupId>org.codehaus.mojo</groupId>
 					<artifactId>build-helper-maven-plugin</artifactId>

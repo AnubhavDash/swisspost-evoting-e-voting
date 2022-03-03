@@ -12,10 +12,6 @@
 	<artifactId>commons-messaging</artifactId>
 	<name>Commons - Messaging</name>
 
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>com.rabbitmq</groupId>

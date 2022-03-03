@@ -37,7 +37,6 @@
 		<jmockit.version>1.20</jmockit.version>
 		<joda-time.version>2.9.1</joda-time.version>
 		<json.version>20151123</json.version>
-		<maven.javadoc.failOnError>false</maven.javadoc.failOnError>
 		<mockito-all.version>1.10.19</mockito-all.version>
 		<powermock.version>1.6.2</powermock.version>
 		<resteasy.version>3.0.14.Final</resteasy.version>
@@ -257,25 +256,6 @@
 	<build>
 		<pluginManagement>
 			<plugins>
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.2</version>
-					<configuration>
-						<source>1.8</source>
-						<target>1.8</target>
-						<encoding>UTF-8</encoding>
-						<debug>true</debug>
-						<optimize>true</optimize>
-						<compilerArgs>
-							<!-- Turn off warnings into errors because of the deprecated methods in Junit -->
-							<!-- <arg>-Werror</arg> -->
-							<arg>-Xlint:all</arg>
-						</compilerArgs>
-						<showWarnings>true</showWarnings>
-						<showDeprecation>true</showDeprecation>
-					</configuration>
-				</plugin>
 
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>

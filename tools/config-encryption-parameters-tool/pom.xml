@@ -15,10 +15,6 @@
 	<name>Config Encryption Parameter Tool</name>
 	<description>Command Line Tool for generating verifiable encryption parameters and selecting primes to encode voting options</description>
 
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
-
 	<dependencies>
 		<!-- Internal project dependencies -->
 		<dependency>

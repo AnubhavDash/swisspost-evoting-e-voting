@@ -17,7 +17,6 @@
 	<properties>
 		<skipTests>false</skipTests>
 		<jacoco.skip>true</jacoco.skip>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<sonar.sources>src,test</sonar.sources>
 	</properties>
 

@@ -13,10 +13,6 @@
 	<packaging>jar</packaging>
 	<name>Commons - Sign</name>
 
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
-
 	<dependencies>
 		<!-- com.fasterxml.jackson -->
 		<dependency>

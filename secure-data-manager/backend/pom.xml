@@ -15,11 +15,7 @@
 
 	<properties>
 		<build.finalName>sdm-${project.artifactId}</build.finalName>
-		<java.version>1.8</java.version>
 		<jaxb2-maven-plugin.version>2.5.0</jaxb2-maven-plugin.version>
-		<maven.compiler.plugin.version>3.2</maven.compiler.plugin.version>
-		<maven.javadoc.failOnError>false</maven.javadoc.failOnError>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<system-lambda.version>1.2.0</system-lambda.version>
 	</properties>
 
@@ -517,14 +513,6 @@
 						<phase>generate-sources</phase>
 					</execution>
 				</executions>
-			</plugin>
-			<plugin>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>${maven.compiler.plugin.version}</version>
-				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-				</configuration>
 			</plugin>
 		</plugins>
 
