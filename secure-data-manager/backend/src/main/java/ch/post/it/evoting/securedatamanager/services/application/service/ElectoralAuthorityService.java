@@ -7,7 +7,6 @@ import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ONLINE;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_VOTINGWORKFLOW;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILES_BASE_DIR;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_AUTH_CONTEXT_DATA;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_AUTH_VOTER_DATA;
@@ -19,8 +18,6 @@ import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTION_PUBLIC_KEY_JSON;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA_SIGNED;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -75,7 +72,6 @@ import ch.post.it.evoting.domain.election.AuthenticationVoterData;
 import ch.post.it.evoting.domain.election.ElectionInformationContents;
 import ch.post.it.evoting.domain.election.ElectionPublicKey;
 import ch.post.it.evoting.domain.election.ElectoralAuthorityPublicKey;
-import ch.post.it.evoting.domain.election.VotingWorkflowContextData;
 import ch.post.it.evoting.domain.election.exceptions.LambdaException;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
@@ -269,11 +265,10 @@ public class ElectoralAuthorityService {
 
 				LOGGER.info("Signing authentication context data");
 				signAuthenticationContextData(electionEventId, privateKey);
-				LOGGER.info("Signing voting workflow context data");
-				signVotingWorkflowContextData(electionEventId, privateKey);
 
 				LOGGER.info("Signing election information contents");
 				signElectionInformationContents(electionEventId, privateKey);
+
 				LOGGER.info("Signing electoral authority {}", electoralAuthorityId);
 				signElectoralAuthority(electionEventId, electoralAuthorityId, privateKey);
 
@@ -396,7 +391,8 @@ public class ElectoralAuthorityService {
 	 */
 	private void signElectionInformationContents(final String electionEventId, final PrivateKey privateKey) throws IOException {
 
-		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_ELECTIONINFORMATION);
+		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE,
+				CONFIG_DIR_NAME_ELECTIONINFORMATION);
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS,
 				CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS, ElectionInformationContents.class);
@@ -418,21 +414,6 @@ public class ElectoralAuthorityService {
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_AUTH_VOTER_DATA, CONFIG_FILE_NAME_SIGNED_AUTH_VOTER_DATA,
 				AuthenticationVoterData.class);
-	}
-
-	/**
-	 * Sign voting workflow context data.
-	 *
-	 * @param electionEventId the election event id
-	 * @param privateKey      the private key
-	 * @throws IOException Signals that an I/O exception has occurred.
-	 */
-	private void signVotingWorkflowContextData(final String electionEventId, final PrivateKey privateKey) throws IOException {
-
-		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE, CONFIG_DIR_NAME_VOTINGWORKFLOW);
-
-		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA, CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA_SIGNED,
-				VotingWorkflowContextData.class);
 	}
 
 	/**
@@ -545,7 +526,8 @@ public class ElectoralAuthorityService {
 		return combinedPublicKey;
 	}
 
-	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(final String electionEventId, final String electoralAuthorityId, final JsonArray mixingKeysJsonArray) {
+	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(final String electionEventId, final String electoralAuthorityId,
+			final JsonArray mixingKeysJsonArray) {
 		final List<ElGamalPublicKey> mixingPublicKeys = new ArrayList<>();
 		try {
 			final X509Certificate rootCACertificate = platformRootCAService.load();

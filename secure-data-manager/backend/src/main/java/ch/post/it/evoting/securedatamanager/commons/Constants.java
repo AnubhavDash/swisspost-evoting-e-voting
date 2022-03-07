@@ -126,10 +126,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_VERIFICATIONSET_DATA = "verificationCardSetData.json";
 
-	public static final String CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA = "votingWorkflowContextData.json";
-
-	public static final String CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA_SIGNED = CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA + SIGN;
-
 	public static final String CONFIG_VERIFICATION_CARDS_KEY_PAIR_DIRECTORY = "verificationCardsKeyPairs";
 
 	public static final String CONFIG_BALLOT_CASTING_KEYS_DIRECTORY = "ballotCastingKeys";
@@ -193,8 +189,6 @@ public final class Constants {
 	public static final String CONFIG_DIR_NAME_VOTERMATERIAL = "voterMaterial";
 
 	public static final String CONFIG_DIR_NAME_VOTERVERIFICATION = "voteVerification";
-
-	public static final String CONFIG_DIR_NAME_VOTINGWORKFLOW = "votingWorkflow";
 
 	public static final String CONFIG_FILE_EXTENDED_AUTHENTICATION_DATA = "extendedAuthentication";
 

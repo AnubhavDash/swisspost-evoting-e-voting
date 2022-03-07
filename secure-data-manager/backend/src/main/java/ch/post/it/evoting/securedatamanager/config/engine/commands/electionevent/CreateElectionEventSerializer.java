@@ -59,11 +59,7 @@ public class CreateElectionEventSerializer {
 			throws IOException {
 
 		saveOnAuthenticationFolder(holder, createElectionEventOutput);
-
 		saveOnElectionInformationFolder(holder, createElectionEventOutput);
-
-		saveOnVotingWorkflowFolder(holder);
-
 	}
 
 	private void saveOnOfflineFolder(final CreateElectionEventParametersHolder holder, final CreateElectionEventOutput createElectionEventOutput)
@@ -115,12 +111,6 @@ public class CreateElectionEventSerializer {
 		final File outputFile = new File(holder.getOnlineElectionInformationFolder().toFile(),
 				Constants.CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS);
 		configObjectMapper.fromJavaToJSONFile(electionInformationContents, outputFile);
-	}
-
-	private void saveOnVotingWorkflowFolder(final CreateElectionEventParametersHolder holder) throws IOException {
-
-		final File outputFile = new File(holder.getOnlineVotingWorkflowFolder().toFile(), Constants.CONFIG_FILE_NAME_VOTING_WORKFLOW_CONTEXT_DATA);
-		configObjectMapper.fromJavaToJSONFile(holder.getVotingWorkflowContextData(), outputFile);
 	}
 
 	private AuthenticationVoterData populateAuthenticationVoterData(final CreateElectionEventParametersHolder holder,
@@ -200,7 +190,6 @@ public class CreateElectionEventSerializer {
 		Files.createDirectories(holder.getOfflineFolder());
 		Files.createDirectories(holder.getOnlineAuthenticationFolder());
 		Files.createDirectories(holder.getOnlineElectionInformationFolder());
-		Files.createDirectories(holder.getOnlineVotingWorkflowFolder());
 	}
 
 	private void saveCertificate(final CryptoAPIX509Certificate certificate, final Path path) throws IOException {
