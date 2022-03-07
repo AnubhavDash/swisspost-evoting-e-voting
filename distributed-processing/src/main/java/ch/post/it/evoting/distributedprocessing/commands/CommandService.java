@@ -26,14 +26,11 @@ public class CommandService {
 		checkNotNull(commandId);
 		checkNotNull(payload);
 
-		final Command command = new Command()
-				.setContextId(commandId.getContextId())
-				.setContext(commandId.getContext())
-				.setCorrelationId(commandId.getCorrelationId())
-				.setNodeId(commandId.getNodeId())
-				.setRequestPayload(payload)
-				.setRequestDateTime(LocalDateTime.now())
-				.createCommand();
+		final Command command = new Command.Builder()
+				.commandId(commandId)
+				.requestPayload(payload)
+				.requestDateTime(LocalDateTime.now())
+				.build();
 		commandRepository.save(command);
 	}
 

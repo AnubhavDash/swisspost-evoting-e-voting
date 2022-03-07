@@ -30,9 +30,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
+import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -122,12 +122,13 @@ public class PartialDecryptProcessor {
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		LOGGER.info("Received partial decrypt request. [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId()
-				.setContextId(contextId)
-				.setContext(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
-				.setCorrelationId(correlationId)
-				.setNodeId(nodeId)
-				.createCommandId();
+		final CommandId commandId =
+				new CommandId.Builder()
+						.contextId(contextId)
+						.context(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
+						.correlationId(correlationId)
+						.nodeId(nodeId)
+						.build();
 
 		// Check if the partial decryption was already computed for this request.
 		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandId);

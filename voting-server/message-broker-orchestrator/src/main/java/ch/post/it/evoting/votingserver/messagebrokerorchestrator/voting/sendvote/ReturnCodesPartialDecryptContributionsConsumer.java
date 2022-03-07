@@ -62,12 +62,13 @@ public class ReturnCodesPartialDecryptContributionsConsumer {
 
 		LOGGER.info("Received calculation response [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId()
-				.setContextId(contextId)
-				.setContext(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
-				.setCorrelationId(correlationId)
-				.setNodeId(nodeId)
-				.createCommandId();
+		final CommandId commandId =
+				new CommandId.Builder()
+						.contextId(contextId)
+						.context(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
+						.correlationId(correlationId)
+						.nodeId(nodeId)
+						.build();
 		commandService.saveResponse(commandId, encodedResponse);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, contextId);

@@ -30,9 +30,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
+import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -129,12 +129,13 @@ public class LCCShareProcessor {
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		LOGGER.info("Received LCC share request. [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId()
-				.setContextId(contextId)
-				.setContext(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
-				.setCorrelationId(correlationId)
-				.setNodeId(nodeId)
-				.createCommandId();
+		final CommandId commandId =
+				new CommandId.Builder()
+						.contextId(contextId)
+						.context(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
+						.correlationId(correlationId)
+						.nodeId(nodeId)
+						.build();
 
 		// Check if the LCC shares were already computed for this request.
 		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandId);

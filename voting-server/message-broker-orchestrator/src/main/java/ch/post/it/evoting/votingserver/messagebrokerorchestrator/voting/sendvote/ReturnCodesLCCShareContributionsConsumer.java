@@ -65,12 +65,13 @@ public class ReturnCodesLCCShareContributionsConsumer {
 
 		LOGGER.info("Received LCC share calculation response [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId()
-				.setContextId(contextId)
-				.setContext(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
-				.setCorrelationId(correlationId)
-				.setNodeId(nodeId)
-				.createCommandId();
+		final CommandId commandId =
+				new CommandId.Builder()
+						.contextId(contextId)
+						.context(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
+						.correlationId(correlationId)
+						.nodeId(nodeId)
+						.build();
 		commandService.saveResponse(commandId, encodedResponse);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, contextId);

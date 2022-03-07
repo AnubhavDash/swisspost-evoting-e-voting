@@ -155,12 +155,13 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 		verify(partialDecryptService, times(1)).performPartialDecrypt(any());
 
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
-		final CommandId commandId = new CommandId()
-				.setContextId(contextId)
-				.setContext(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
-				.setCorrelationId(correlationId)
-				.setNodeId(nodeId)
-				.createCommandId();
+		final CommandId commandId =
+				new CommandId.Builder()
+						.contextId(contextId)
+						.context(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
+						.correlationId(correlationId)
+						.nodeId(nodeId)
+						.build();
 		final Optional<Command> command = commandService.findIdenticalCommand(commandId);
 		assertTrue(command.isPresent());
 		assertNotNull(command.get().getResponsePayload());

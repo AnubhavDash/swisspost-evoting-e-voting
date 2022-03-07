@@ -52,11 +52,12 @@ public class ReturnCodesPartialDecryptContributionsProducer {
 					try {
 						payload = objectMapper.writeValueAsBytes(encryptedVerifiableVotePayload);
 
-						CommandId commandId = new CommandId()
-								.setContextId(contextId)
-								.setContext(context.toString())
-								.setCorrelationId(correlationId)
-								.setNodeId(nodeId).createCommandId();
+						CommandId commandId = new CommandId.Builder()
+								.contextId(contextId)
+								.context(context.toString())
+								.correlationId(correlationId)
+								.nodeId(nodeId)
+								.build();
 
 						commandService.saveRequest(commandId, payload);
 					} catch (JsonProcessingException e) {
