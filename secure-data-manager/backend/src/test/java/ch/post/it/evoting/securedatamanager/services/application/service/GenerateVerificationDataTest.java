@@ -301,7 +301,6 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		when(ballotBoxRepositoryMock.getBallotId(any())).thenReturn(BALLOT_ID);
 		when(votingCardSetRepositoryMock.getVerificationCardSetId(VOTING_CARD_SET_ID)).thenReturn(VERIFICATION_CARD_SET_ID);
 		when(votingCardSetRepositoryMock.getNumberOfVotingCards(ELECTION_EVENT_ID, VOTING_CARD_SET_ID)).thenReturn(10);
-		when(voterCodesServiceMock.generateBallotCastingKey()).thenReturn("4");
 		when(ballotService.getBallot(ELECTION_EVENT_ID, BALLOT_ID)).thenReturn(getBallotFromResourceFolder());
 	}
 

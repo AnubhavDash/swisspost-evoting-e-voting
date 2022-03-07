@@ -43,7 +43,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
-import ch.post.it.evoting.cryptolib.returncode.VoterCodesService;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
@@ -92,7 +91,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	private final IdleStatusService idleStatusService;
 	private final BallotBoxRepository ballotBoxRepository;
 	private final ConfigurationEntityStatusService configurationEntityStatusService;
-	private final VoterCodesService voterCodesService;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 	private final AdminBoardService adminBoardService;
@@ -111,7 +109,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	@Autowired
 	public GenerateVerificationData(final CryptoPrimitives cryptoPrimitives, final IdleStatusService idleStatusService,
 			final BallotBoxRepository ballotBoxRepository, final ConfigurationEntityStatusService configurationEntityStatusService,
-			final VoterCodesService voterCodesService, final CryptolibPayloadSignatureService payloadSignatureService,
+			final CryptolibPayloadSignatureService payloadSignatureService,
 			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository,
 			final AdminBoardService adminBoardService, final BallotService ballotService, final EncryptionParametersLoader encryptionParametersLoader,
 			@Qualifier("cryptoPrimitivesHashService")
@@ -121,7 +119,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		this.idleStatusService = idleStatusService;
 		this.ballotBoxRepository = ballotBoxRepository;
 		this.configurationEntityStatusService = configurationEntityStatusService;
-		this.voterCodesService = voterCodesService;
 		this.payloadSignatureService = payloadSignatureService;
 		this.returnCodeGenerationRequestPayloadRepository = returnCodeGenerationRequestPayloadRepository;
 		this.adminBoardService = adminBoardService;
@@ -374,7 +371,12 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final ElGamalMultiRecipientCiphertext c_pCC_id = ElGamalMultiRecipientCiphertext.getCiphertext(hpCC_id, hpCC_id_exponent, pk_setup);
 
 			// Generate BCK_id.
-			final String BCK_id = voterCodesService.generateBallotCastingKey();
+			final int l_BCK = 9;
+			String BCK_id;
+
+			do {
+				BCK_id = cryptoPrimitives.genRandomBase10String(l_BCK);
+			} while(stringToInteger(BCK_id).equals(BigInteger.ZERO));
 
 			// Compute c_ck_id.
 			final GqElement hBCK_id = hashService.hashAndSquare(stringToInteger(BCK_id), gqGroup);
