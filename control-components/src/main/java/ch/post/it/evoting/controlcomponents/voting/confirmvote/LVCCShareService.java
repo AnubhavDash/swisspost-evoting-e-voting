@@ -12,17 +12,17 @@ import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.domain.ControlComponentContext;
 import ch.post.it.evoting.controlcomponents.domain.LongVoteCastReturnCodesShareExponentiationProof;
 import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessage;
 import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessageFactory;
+import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
-import ch.post.it.evoting.domain.returncodes.ConfirmationKey;
-import ch.post.it.evoting.domain.returncodes.ContextIds;
-import ch.post.it.evoting.domain.returncodes.LongVoteCastReturnCodesShare;
+import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKey;
+import ch.post.it.evoting.domain.voting.sendvote.LongVoteCastReturnCodesShare;
 
 @Service
 public class LVCCShareService {

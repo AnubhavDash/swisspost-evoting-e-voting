@@ -30,9 +30,9 @@ import com.github.benmanes.caffeine.cache.Cache;
 
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
-import ch.post.it.evoting.domain.returncodes.ConfirmationKeyPayload;
-import ch.post.it.evoting.domain.returncodes.Context;
-import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
+import ch.post.it.evoting.domain.Context;
+import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKeyPayload;
+import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.MessageBrokerOrchestratorApplication;
 
 @RestController

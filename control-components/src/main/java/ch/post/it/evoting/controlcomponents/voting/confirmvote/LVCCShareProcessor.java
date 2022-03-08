@@ -38,14 +38,14 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
+import ch.post.it.evoting.domain.Context;
+import ch.post.it.evoting.domain.ContextIds;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
-import ch.post.it.evoting.domain.returncodes.ConfirmationKey;
-import ch.post.it.evoting.domain.returncodes.ConfirmationKeyPayload;
-import ch.post.it.evoting.domain.returncodes.Context;
-import ch.post.it.evoting.domain.returncodes.ContextIds;
-import ch.post.it.evoting.domain.returncodes.InvalidPayloadSignatureException;
-import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
-import ch.post.it.evoting.domain.returncodes.LongVoteCastReturnCodesShare;
+import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKey;
+import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKeyPayload;
+import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
+import ch.post.it.evoting.domain.voting.sendvote.LongVoteCastReturnCodesShare;
 
 /**
  * Consumes the messages asking for the Long Vote Cast Return Codes Share.

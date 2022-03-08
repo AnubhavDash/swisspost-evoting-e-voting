@@ -19,10 +19,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
-import ch.post.it.evoting.domain.returncodes.Context;
-import ch.post.it.evoting.domain.returncodes.ContextIds;
-import ch.post.it.evoting.domain.returncodes.LongReturnCodesShare;
-import ch.post.it.evoting.domain.returncodes.LongReturnCodesSharePayload;
+import ch.post.it.evoting.domain.Context;
+import ch.post.it.evoting.domain.ContextIds;
+import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
+import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.aggregator.AggregatorService;
 
 @Component

@@ -34,10 +34,10 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
+import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
-import ch.post.it.evoting.domain.returncodes.ContextIds;
-import ch.post.it.evoting.domain.returncodes.EncryptedVerifiableVote;
-import ch.post.it.evoting.domain.returncodes.PartiallyDecryptedEncryptedPCC;
+import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
+import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
 
 /**
  * Verifies the encrypted vote's zero-knowledge proofs and partially decrypts the partial Choice Return Codes.

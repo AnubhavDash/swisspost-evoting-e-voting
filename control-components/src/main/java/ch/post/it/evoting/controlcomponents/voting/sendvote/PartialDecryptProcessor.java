@@ -41,13 +41,13 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
+import ch.post.it.evoting.domain.Context;
+import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
-import ch.post.it.evoting.domain.returncodes.Context;
-import ch.post.it.evoting.domain.returncodes.ContextIds;
-import ch.post.it.evoting.domain.returncodes.EncryptedVerifiableVote;
-import ch.post.it.evoting.domain.returncodes.EncryptedVerifiableVotePayload;
-import ch.post.it.evoting.domain.returncodes.PartiallyDecryptedEncryptedPCC;
-import ch.post.it.evoting.domain.returncodes.PartiallyDecryptedEncryptedPCCPayload;
+import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
+import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVotePayload;
+import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
+import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 
 /**
  * Consumes the messages asking for the partial decryption of the encrypted Partial Choice Return Codes.
