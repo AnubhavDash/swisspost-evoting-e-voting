@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-import ch.post.it.evoting.cryptolib.mathematical.MathematicalUtils;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegerOperationsService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupElement;
@@ -71,8 +71,7 @@ public class FactorizeService {
 		final HashSet<GqElement> distinctEncodingPrimes = new HashSet<>(encodingPrimes);
 		checkArgument(distinctEncodingPrimes.size() == encodingPrimes.size(), "The encoding primes must not contain duplicates.");
 
-		final int certaintyLevel = MathematicalUtils.getCertaintyForLength(gqGroup.getP().bitLength());
-		final boolean areAllPrimes = encodingPrimes.stream().map(GqElement::getValue).allMatch(p -> p.isProbablePrime(certaintyLevel));
+		final boolean areAllPrimes = encodingPrimes.stream().map(GqElement::getValue).allMatch(BigIntegerOperationsService::isSmallPrime);
 		checkArgument(areAllPrimes, "The encoding primes must contain only prime numbers.");
 
 		// Cross group checking.
