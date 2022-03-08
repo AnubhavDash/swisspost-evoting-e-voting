@@ -15,21 +15,31 @@
 
 	<properties>
 		<build.finalName>sdm-${project.artifactId}</build.finalName>
+		<httpcore.version>4.4.15</httpcore.version>
+		<javax.xml.bind.version>2.2.11</javax.xml.bind.version>
 		<jaxb2-maven-plugin.version>2.5.0</jaxb2-maven-plugin.version>
-		<system-lambda.version>1.2.0</system-lambda.version>
+		<orientdb.version>3.1.16</orientdb.version>
+		<swagger-maven-plugin.version>3.1.8</swagger-maven-plugin.version>
+		<system-lambda.version>1.2.1</system-lambda.version>
 	</properties>
 
 	<dependencyManagement>
 		<dependencies>
-			<!-- internal dependencies -->
 			<dependency>
-				<groupId>ch.post.it.evoting.domain</groupId>
-				<artifactId>domain</artifactId>
-				<version>${domain.version}</version>
-				<type>test-jar</type>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpcore</artifactId>
+				<version>${httpcore.version}</version>
 			</dependency>
-
-			<!-- other dependencies -->
+			<dependency>
+				<groupId>com.orientechnologies</groupId>
+				<artifactId>orientdb-core</artifactId>
+				<version>${orientdb.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.orientechnologies</groupId>
+				<artifactId>orientdb-graphdb</artifactId>
+				<version>${orientdb.version}</version>
+			</dependency>
 			<!-- Collection of functions for testing code which uses java.lang.System -->
 			<dependency>
 				<groupId>com.github.stefanbirkner</groupId>
@@ -445,7 +455,7 @@
 			<plugin>
 				<groupId>com.github.kongchen</groupId>
 				<artifactId>swagger-maven-plugin</artifactId>
-				<version>${swagger.mavenplugin.version}</version>
+				<version>${swagger-maven-plugin.version}</version>
 				<configuration>
 					<apiSources>
 						<apiSource>

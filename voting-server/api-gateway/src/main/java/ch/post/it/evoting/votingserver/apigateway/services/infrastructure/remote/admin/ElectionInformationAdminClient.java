@@ -28,30 +28,6 @@ import retrofit2.http.Streaming;
 public interface ElectionInformationAdminClient {
 
 	@GET("{pathBallotboxes}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}")
-	@Headers("Accept: text/csv")
-	Call<ResponseBody> getEncryptedBallotBoxAsString(
-			@Path(Constants.PARAMETER_PATH_BALLOTBOXES)
-					String pathBallotboxes,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.PARAMETER_VALUE_BALLOT_BOX_ID)
-					String ballotBoxId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_ORIGINATOR)
-					String originator,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_SIGNATURE)
-					String signature);
-
-	@GET("{pathBallotboxes}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}")
 	@Headers("Accept:" + MediaType.APPLICATION_OCTET_STREAM)
 	@Streaming
 	Call<ResponseBody> getEncryptedBallotBox(
@@ -211,84 +187,12 @@ public interface ElectionInformationAdminClient {
 			@Header(Constants.PARAMETER_X_REQUEST_ID)
 					String trackingId);
 
-	@GET("{pathElectioneventdata}/secured/tenant/{tenantId}/electionevent/{electionEventId}/used-voting-cards")
-	@Streaming
-	Call<ResponseBody> getCastedVotingCardsReport(
-			@Path(Constants.PARAMETER_PATH_ELECTIONEVENTDATA)
-					String pathElectioneventdata,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_ORIGINATOR)
-					String originator,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_SIGNATURE)
-					String signature);
-
 	@GET("{pathTenantData}/activatetenant/tenant/{tenantId}")
 	Call<JsonObject> checkTenantActivation(
 			@Path(Constants.PARAMETER_PATH_TENANT_DATA)
 					String pathTenantData,
 			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
 					String tenantId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId);
-
-	@GET("{pathCleansingOutputs}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/successfulvotes")
-	@Headers("Accept:" + MediaType.APPLICATION_OCTET_STREAM)
-	@Streaming
-	Call<ResponseBody> getSuccessfulVotes(
-			@Path(Constants.PARAMETER_PATH_CLEANSING_OUTPUTS)
-					String pathCleansingOutputs,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.PARAMETER_VALUE_BALLOT_BOX_ID)
-					String ballotBoxId,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_ORIGINATOR)
-					String originator,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_SIGNATURE)
-					String signature,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId);
-
-	@GET("{pathCleansingOutputs}/secured/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/failedvotes")
-	@Headers("Accept:" + MediaType.APPLICATION_OCTET_STREAM)
-	@Streaming
-	Call<ResponseBody> getFailedVotes(
-			@Path(Constants.PARAMETER_PATH_CLEANSING_OUTPUTS)
-					String pathCleansingOutputs,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.PARAMETER_VALUE_BALLOT_BOX_ID)
-					String ballotBoxId,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_ORIGINATOR)
-					String originator,
-			@NotNull
-			@Header(RestClientInterceptor.HEADER_SIGNATURE)
-					String signature,
 			@NotNull
 			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
 					String xForwardedFor,

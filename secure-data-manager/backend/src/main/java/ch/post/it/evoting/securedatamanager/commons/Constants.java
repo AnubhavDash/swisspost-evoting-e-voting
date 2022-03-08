@@ -83,8 +83,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_SIGN_JSON = "encryptionParameters.json.sign";
 
-	public static final String CONFIG_FILE_NAME_FAILED_VOTES = "failedVotes.csv";
-
 	public static final String CONFIG_FILE_NAME_PLATFORM_ROOT_CA = "platformRootCA.pem";
 
 	public static final String CONFIG_FILE_NAME_PREFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD = "choiceCodeGenerationRequestPayload.";
@@ -111,8 +109,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_SIGNED_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON =
 			CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON + SIGN;
-
-	public static final String CONFIG_FILE_NAME_SUCCESSFUL_VOTES = "successfulVotes.csv";
 
 	public static final String CONFIG_FILE_NAME_SUFFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD = ".json";
 

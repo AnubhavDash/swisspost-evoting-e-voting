@@ -12,30 +12,14 @@
 	<artifactId>commons-infrastructure</artifactId>
 	<name>Commons - Infrastructure</name>
 
-	<properties>
-		<httpclient.version>4.5.13</httpclient.version>
-	</properties>
-
-	<dependencyManagement>
-		<dependencies>
-			<!-- Apache HTTP Components -->
-			<dependency>
-				<groupId>org.apache.httpcomponents</groupId>
-				<artifactId>httpclient</artifactId>
-				<version>${httpclient.version}</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>ch.post.it.evoting.votingserver.commons</groupId>
 			<artifactId>commons-beans</artifactId>
-			<version>${project.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>ch.post.it.evoting.votingserver.commons</groupId>
 			<artifactId>commons-sign</artifactId>
-			<version>${project.version}</version>
 		</dependency>
 
 		<!-- CSV PARSER -->
@@ -58,7 +42,6 @@
 		<dependency>
 			<groupId>com.squareup.retrofit2</groupId>
 			<artifactId>converter-gson</artifactId>
-			<version>${retrofit.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.squareup.okhttp3</groupId>

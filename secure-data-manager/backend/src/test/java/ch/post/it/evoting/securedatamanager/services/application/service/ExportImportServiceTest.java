@@ -180,8 +180,6 @@ class ExportImportServiceTest {
 		exportImportService.exportElectionEventElectionInformation(USB_DRIVE, EE_ID, ALIAS);
 
 		assertTrue(checkIfExists(Constants.CONFIG_FILE_NAME_ELECTION_INFORMATION_DOWNLOADED_BALLOT_BOX, usbDrive));
-		assertTrue(checkIfExists(Constants.CONFIG_FILE_NAME_SUCCESSFUL_VOTES, usbDrive));
-		assertTrue(checkIfExists(Constants.CONFIG_FILE_NAME_FAILED_VOTES, usbDrive));
 		assertTrue(checkIfExists(mixingPayloadJson, usbDrive));
 
 	}

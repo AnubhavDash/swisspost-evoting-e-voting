@@ -12,8 +12,6 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
 import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -45,8 +43,6 @@ import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBo
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxServiceException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
-import ch.post.it.evoting.votingserver.commons.crypto.PrivateKeyForObjectRepository;
-import ch.post.it.evoting.votingserver.commons.signature.SignatureFactory;
 import ch.post.it.evoting.votingserver.commons.util.JsonUtils;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformationRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBox;
@@ -54,9 +50,7 @@ import ch.post.it.evoting.votingserver.electioninformation.services.domain.model
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKeyRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.tenant.EiTenantSystemKeys;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.vote.SuccessfulVote;
 import ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.CleansedBallotBoxAccess;
-import ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.SuccessfulVotesAccess;
 
 public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 
@@ -70,9 +64,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	private static final String G_JSON_FIELD = "g";
 
 	@Inject
-	private SignatureFactory signatureFactory;
-
-	@Inject
 	private CleansedBallotBoxRepository cleansedBallotBoxRepository;
 
 	@Inject
@@ -80,12 +71,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 
 	@Inject
 	private CleansedBallotBoxAccess cleansedBallotBoxAccess;
-
-	@Inject
-	private SuccessfulVotesAccess successfulVotesAccess;
-
-	@Inject
-	private PrivateKeyForObjectRepository privateKeyRepository;
 
 	@EJB
 	private EiTenantSystemKeys eiTenantSystemKeys;
@@ -226,26 +211,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	}
 
 	/**
-	 * Store an entry that represents a successful vote. A successful vote entry is composed by the concatenation of the voting card ID and a
-	 * timestamp.
-	 *
-	 * @param votingCardId the voting card ID
-	 * @throws DuplicateEntryException if the successful vote already exists in the DB
-	 */
-	@Override
-	@TransactionAttribute(TransactionAttributeType.REQUIRED)
-	public void storeSuccessfulVote(final String tenantId, final String electionEventId, final String ballotBoxId, final String votingCardId) throws DuplicateEntryException {
-		final ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
-		final SuccessfulVote successfulVote = new SuccessfulVote();
-		successfulVote.setTimestamp(now);
-		successfulVote.setTenantId(tenantId);
-		successfulVote.setElectionEventId(electionEventId);
-		successfulVote.setBallotBoxId(ballotBoxId);
-		successfulVote.setVotingCardId(votingCardId);
-		successfulVotesAccess.save(successfulVote);
-	}
-
-	/**
 	 * Gets the electoral authority public key.
 	 *
 	 * @param tenantId             the identifier of the tenant that ows the electoral authority key
@@ -261,7 +226,8 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 		final ElectionPublicKey entity = electionPublicKeyRepository
 				.findByTenantIdElectionEventIdElectoralAuthorityId(tenantId, electionEventId, electoralAuthorityId);
 
-		final String elGamalPublicKeyJson = new String(Base64.getDecoder().decode(new ObjectMapper().readTree(entity.getJson()).get("publicKey").asText()),
+		final String elGamalPublicKeyJson = new String(
+				Base64.getDecoder().decode(new ObjectMapper().readTree(entity.getJson()).get("publicKey").asText()),
 				StandardCharsets.UTF_8);
 
 		return ElGamalPublicKey.fromJson(elGamalPublicKeyJson);

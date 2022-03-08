@@ -58,6 +58,7 @@
 		<guava.version>31.0.1-jre</guava.version>
 		<h2.version>2.1.210</h2.version>
 		<hamcrest.version>2.2</hamcrest.version>
+		<httpclient.version>4.5.13</httpclient.version>
 		<iaik.version>1.6.2</iaik.version>
 		<jackson.version>2.13.1</jackson.version>
 		<javaee-api.version>6.0-6</javaee-api.version>
@@ -135,14 +136,36 @@
 				<version>${distributed-processing.version}</version>
 			</dependency>
 			<dependency>
+				<groupId>ch.post.it.evoting.logger</groupId>
+				<artifactId>logger</artifactId>
+				<version>${logger.version}</version>
+			</dependency>
+			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>
 				<artifactId>commons-infrastructure</artifactId>
 				<version>${voting-server.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>
+				<artifactId>commons-beans</artifactId>
+				<version>${voting-server.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.votingserver.commons</groupId>
 				<artifactId>commons-sign</artifactId>
 				<version>${voting-server.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.cryptolib</groupId>
+				<artifactId>cryptolib</artifactId>
+				<version>${cryptolib.version}</version>
+				<type>test-jar</type>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.domain</groupId>
+				<artifactId>domain</artifactId>
+				<version>${domain.version}</version>
+				<type>test-jar</type>
 			</dependency>
 			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>
@@ -340,6 +363,11 @@
 				<groupId>org.apache.logging.log4j</groupId>
 				<artifactId>log4j-slf4j-impl</artifactId>
 				<version>${log4j.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpclient</artifactId>
+				<version>${httpclient.version}</version>
 			</dependency>
 
 			<!-- org.bouncycastle -->
@@ -558,6 +586,16 @@
 			<dependency>
 				<groupId>com.squareup.retrofit2</groupId>
 				<artifactId>retrofit</artifactId>
+				<version>${retrofit.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.squareup.retrofit2</groupId>
+				<artifactId>adapter-rxjava</artifactId>
+				<version>${retrofit.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.squareup.retrofit2</groupId>
+				<artifactId>converter-gson</artifactId>
 				<version>${retrofit.version}</version>
 			</dependency>
 			<dependency>

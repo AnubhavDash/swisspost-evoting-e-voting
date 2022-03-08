@@ -14,7 +14,6 @@
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.tenant.TenantKeystore</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.platform.PlatformCertificate</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.vote.SuccessfulVote</class>
 		<properties>
 			<property name="hibernate.hbm2ddl.auto" value="create-drop"/>
 			<property name="hibernate.dialect" value="org.hibernate.dialect.HSQLDialect"/>

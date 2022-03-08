@@ -3,12 +3,12 @@
  */
 package ch.post.it.evoting.votingserver.apigateway.ws.operation.admin;
 
+import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 import javax.servlet.http.HttpServletRequest;
@@ -20,7 +20,6 @@ import org.glassfish.jersey.internal.inject.AbstractBinder;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.glassfish.jersey.test.TestProperties;
-import org.junit.Assert;
 import org.junit.ClassRule;
 import org.junit.Rule;
 import org.junit.Test;
@@ -38,7 +37,6 @@ import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RestClientInterceptor;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdGenerator;
 
-import okhttp3.Headers;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Response;
@@ -55,9 +53,10 @@ public class ElectionEventDataEIResourceTest extends JerseyTest {
 	private static final String BASE_URL = ElectionEventDataEIResource.RESOURCE_PATH + "/";
 	private static final String URL_SAVE_EE_CONTEXT_DATA = BASE_URL + ElectionEventDataEIResource.SAVE_ELECTION_EVENT_DATA;
 	private static final String URL_CHECK_EE_CONTEXT_DATA = BASE_URL + ElectionEventDataEIResource.CHECK_IF_ELECTION_EVENT_DATA_IS_EMPTY;
-	private static final String URL_CASTED_VC_CONTEXT_DATA = BASE_URL + ElectionEventDataEIResource.GET_CASTED_VOTING_CARDS;
+
 	@ClassRule
 	public static EnvironmentVariables environmentVariables = new EnvironmentVariables();
+
 	@Rule
 	public TestRule restoreSystemProperties = new RestoreSystemProperties();
 
@@ -94,7 +93,7 @@ public class ElectionEventDataEIResourceTest extends JerseyTest {
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).request()
 				.post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
-		Assert.assertEquals(mockedInvocationStatus, status);
+		assertEquals(mockedInvocationStatus, status);
 	}
 
 	@Test
@@ -117,7 +116,7 @@ public class ElectionEventDataEIResourceTest extends JerseyTest {
 				.resolveTemplate("adminBoardId", ADMIN_BOARD_ID).request()
 				.post(Entity.entity(new ArrayList<>(), MediaType.APPLICATION_JSON_TYPE)).getStatus();
 
-		Assert.assertEquals(mockedInvocationStatus, status);
+		assertEquals(mockedInvocationStatus, status);
 	}
 
 	@Test
@@ -138,74 +137,7 @@ public class ElectionEventDataEIResourceTest extends JerseyTest {
 				.resolveTemplate("electionEventId", ELECTION_EVENT_ID)
 				.request().get().getStatus();
 
-		Assert.assertEquals(mockedInvocationStatus, status);
-	}
-
-	@Test
-	public void getCastedVotingCards() throws IOException {
-
-		final int mockedInvocationStatus = 200;
-
-		@SuppressWarnings("unchecked")
-		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
-		final Headers headers = new Headers.Builder().add("header", "headerValue").build();
-		final Response<ResponseBody> mockedResponse = Response
-				.success(ResponseBody.create(okhttp3.MediaType.parse("text/html"), "OK".getBytes(StandardCharsets.UTF_8)), headers);
-		when(callMock.execute()).thenReturn(mockedResponse);
-
-		commonPreparation();
-		when(electionInformationAdminClient.getCastedVotingCardsReport(ElectionEventDataEIResource.ELECION_EVENT_DATA_PATH, TENANT_ID,
-				ELECTION_EVENT_ID, X_FORWARDER_VALUE, TRACK_ID, ORIGINATOR, SIGNATURE)).thenReturn(callMock);
-
-		final javax.ws.rs.core.Response actualresponse = target(URL_CASTED_VC_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
-				.resolveTemplate("electionEventId", ELECTION_EVENT_ID).request().header(RestClientInterceptor.HEADER_ORIGINATOR, ORIGINATOR)
-				.header(RestClientInterceptor.HEADER_SIGNATURE, SIGNATURE).get();
-		final int status = actualresponse.getStatus();
-		Assert.assertEquals("headerValue", actualresponse.getHeaderString("header"));
-		Assert.assertEquals(mockedInvocationStatus, status);
-	}
-
-	@Test
-	public void getEmptyCastedVotingCards() throws IOException {
-
-		final int mockedInvocationStatus = 200;
-
-		@SuppressWarnings("unchecked")
-		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
-		final Headers headers = new Headers.Builder().build();
-		final Response<ResponseBody> mockedResponse = Response
-				.success(ResponseBody.create(okhttp3.MediaType.parse("text/html"), "OK".getBytes(StandardCharsets.UTF_8)), headers);
-		when(callMock.execute()).thenReturn(mockedResponse);
-
-		commonPreparation();
-
-		when(electionInformationAdminClient.getCastedVotingCardsReport(ElectionEventDataEIResource.ELECION_EVENT_DATA_PATH, TENANT_ID,
-				ELECTION_EVENT_ID, X_FORWARDER_VALUE, TRACK_ID, ORIGINATOR, SIGNATURE)).thenReturn(callMock);
-
-		final javax.ws.rs.core.Response actualresponse = target(URL_CASTED_VC_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
-				.resolveTemplate("electionEventId", ELECTION_EVENT_ID).request().header(RestClientInterceptor.HEADER_ORIGINATOR, ORIGINATOR)
-				.header(RestClientInterceptor.HEADER_SIGNATURE, SIGNATURE).get();
-		final int status = actualresponse.getStatus();
-		Assert.assertEquals(mockedInvocationStatus, status);
-	}
-
-	@Test
-	public void getCastedVotingCardsWithException() throws IOException {
-
-		final int mockedInvocationStatus = 404;
-		@SuppressWarnings("unchecked")
-		final Call<ResponseBody> callMock = (Call<ResponseBody>) Mockito.mock(Call.class);
-		when(callMock.execute()).thenThrow(new IOException("error"));
-
-		commonPreparation();
-		when(electionInformationAdminClient.getCastedVotingCardsReport(ElectionEventDataEIResource.ELECION_EVENT_DATA_PATH, TENANT_ID,
-				ELECTION_EVENT_ID, X_FORWARDER_VALUE, TRACK_ID, ORIGINATOR, SIGNATURE)).thenReturn(callMock);
-
-		final javax.ws.rs.core.Response actualresponse = target(URL_CASTED_VC_CONTEXT_DATA).resolveTemplate("tenantId", TENANT_ID)
-				.resolveTemplate("electionEventId", ELECTION_EVENT_ID).request().header(RestClientInterceptor.HEADER_ORIGINATOR, ORIGINATOR)
-				.header(RestClientInterceptor.HEADER_SIGNATURE, SIGNATURE).get();
-		final int status = actualresponse.getStatus();
-		Assert.assertEquals(mockedInvocationStatus, status);
+		assertEquals(mockedInvocationStatus, status);
 	}
 
 	private void commonPreparation() {
