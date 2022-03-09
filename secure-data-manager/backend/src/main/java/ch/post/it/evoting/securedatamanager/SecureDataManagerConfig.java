@@ -53,10 +53,13 @@ import ch.post.it.evoting.cryptolib.symmetric.service.SymmetricServiceFactoryHel
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.MixnetService;
+import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricService;
+import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 import ch.post.it.evoting.domain.election.payload.sign.CryptolibPayloadSigner;
@@ -338,5 +341,20 @@ public class SecureDataManagerConfig {
 	@Bean
 	RandomService randomService() {
 		return new RandomService();
+	}
+
+	@Bean
+	ElGamalService elGamalService() {
+		return new ElGamalService();
+	}
+
+	@Bean
+	KDFService kdfService() {
+		return KDFService.getInstance();
+	}
+
+	@Bean
+	SymmetricService symmetricService() {
+		return new SymmetricService();
 	}
 }
