@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import java.io.StringReader;

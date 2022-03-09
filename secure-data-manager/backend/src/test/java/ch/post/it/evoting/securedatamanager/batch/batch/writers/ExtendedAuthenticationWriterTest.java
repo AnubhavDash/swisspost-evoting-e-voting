@@ -20,7 +20,7 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.batch.item.ExecutionContext;
 
 import ch.post.it.evoting.logging.api.writer.LoggingWriter;
@@ -74,7 +74,7 @@ public class ExtendedAuthenticationWriterTest {
 			final List<String> elemsFile = Files.readAllLines(tempPath);
 			strings.addAll(elemsFile);
 			if (i == numFiles - 1) {
-				assertEquals(numCredentials - (numFiles - 1) * maxNumCredsPerFile, elemsFile.size());
+				assertEquals(numCredentials - maxNumCredsPerFile, elemsFile.size());
 			} else {
 				assertEquals(maxNumCredsPerFile, elemsFile.size());
 			}
