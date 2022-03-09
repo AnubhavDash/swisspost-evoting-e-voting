@@ -3,8 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.sendvote;
 
+import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_REQUEST_PATTERN;
+
 import java.io.UncheckedIOException;
-import java.util.Arrays;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +29,6 @@ public class ReturnCodesPartialDecryptContributionsProducer {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesPartialDecryptContributionsProducer.class);
 
 	private static final String RABBITMQ_EXCHANGE = "evoting-exchange";
-	private static final String ROUTING_KEY_PREFIX = "voting.return-codes.PartialDecryptPCCRequest";
 
 	private final RabbitTemplate rabbitTemplate;
 	private final ObjectMapper objectMapper;
@@ -66,7 +66,7 @@ public class ReturnCodesPartialDecryptContributionsProducer {
 					MessageProperties messageProperties = new MessageProperties();
 					messageProperties.setCorrelationId(correlationId);
 					Message message = new Message(payload, messageProperties);
-					rabbitTemplate.send(RABBITMQ_EXCHANGE, String.join(".", Arrays.asList(ROUTING_KEY_PREFIX, String.valueOf(nodeId))), message);
+					rabbitTemplate.send(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + nodeId, message);
 					LOGGER.debug("Message sent. [contextId: {}, context: {}, nodeId: {}]", contextId, context, nodeId);
 				});
 	}

@@ -4,6 +4,8 @@
 package ch.post.it.evoting.controlcomponents.service;
 
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -24,7 +26,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.messaging.MessagingException;
 import org.springframework.stereotype.Service;
@@ -34,7 +35,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntity;
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntityPrimaryKey;
@@ -47,6 +47,7 @@ import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessageFactory;
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtended;
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.service.exception.MissingSignatureException;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
@@ -96,14 +97,13 @@ public class ReturnCodesGenerationConsumer {
 	private final ObjectMapper objectMapper;
 	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
 	private final AllowListRepository allowListRepository;
-
-	private final String computationOutputQueue;
-	private final String controlComponentId;
-	private final int nodeID;
 	private final ReturnCodesMessageFactory returnCodesMessageFactory;
 	private final ElectionSigningKeysService electionSigningKeysService;
+	@Value("${keys.nodeId:defCcxId}")
+	private String controlComponentId;
+	@Value("${nodeID}")
+	private int nodeID;
 
-	@Autowired
 	public ReturnCodesGenerationConsumer(final RabbitTemplate rabbitTemplate,
 			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService,
 			final ReturnCodesKeyRepository returnCodesKeyRepository,
@@ -114,12 +114,7 @@ public class ReturnCodesGenerationConsumer {
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
 			final AllowListRepository allowListRepository,
-			@Value("${generation.computation.response.queue}")
-			final String computationOutputQueue,
-			@Value("${keys.nodeId:defCcxId}")
-			final String controlComponentId,
-			@Value("${nodeID}")
-			final Integer nodeID, final ReturnCodesMessageFactory returnCodesMessageFactory,
+			final ReturnCodesMessageFactory returnCodesMessageFactory,
 			final ElectionSigningKeysService electionSigningKeysService) {
 
 		this.rabbitTemplate = rabbitTemplate;
@@ -133,15 +128,13 @@ public class ReturnCodesGenerationConsumer {
 		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
 		this.allowListRepository = allowListRepository;
 
-		this.computationOutputQueue = computationOutputQueue;
-		this.controlComponentId = controlComponentId;
-		this.nodeID = nodeID;
 		this.returnCodesMessageFactory = returnCodesMessageFactory;
 		this.electionSigningKeysService = electionSigningKeysService;
 	}
 
-	@RabbitListener(queues = "${generation.computation.request.queue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
-			+ ".generation.computation.request.queue", autoStartup = "false")
+	@RabbitListener(queues = GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN + "${nodeID}", id =
+			ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+					+ ".generation.computation.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException {
 		checkNotNull(message);
 
@@ -397,7 +390,8 @@ public class ReturnCodesGenerationConsumer {
 	private void logEncryptedConfirmationKeySuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
 			final String verificationCardId) {
 		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		final ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context, verificationCardId);
+		final ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context,
+				verificationCardId);
 
 		SECURE_LOGGER.info(message);
 	}
@@ -449,7 +443,7 @@ public class ReturnCodesGenerationConsumer {
 		byteContent[0] = 0;
 		System.arraycopy(serializedResponsePayloadBytes, 0, byteContent, 1, serializedResponsePayloadBytes.length);
 
-		rabbitTemplate.convertAndSend(computationOutputQueue, byteContent);
+		rabbitTemplate.convertAndSend(GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN + nodeID, byteContent);
 	}
 
 }

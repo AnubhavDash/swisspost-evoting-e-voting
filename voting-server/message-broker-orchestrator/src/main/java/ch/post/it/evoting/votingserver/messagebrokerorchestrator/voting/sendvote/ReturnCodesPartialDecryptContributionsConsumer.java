@@ -41,7 +41,7 @@ public class ReturnCodesPartialDecryptContributionsConsumer {
 	}
 
 	@Transactional
-	@RabbitListener(queues = "#{queueNameResolver.get(\"PARTIAL_DECRYPT_PCC_RESPONSE\")}")
+	@RabbitListener(queues = "#{queueNameResolver.get(\"PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) throws IOException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();

@@ -42,7 +42,7 @@ public class ReturnCodesLCCShareContributionsConsumer {
 	}
 
 	@Transactional
-	@RabbitListener(queues = "#{queueNameResolver.get(\"CREATE_LCC_SHARE_RESPONSE\")}")
+	@RabbitListener(queues = "#{queueNameResolver.get(\"CREATE_LCC_SHARE_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) throws IOException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();

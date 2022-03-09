@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.controlcomponents.tally.mixonline;
 
+import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
@@ -21,7 +23,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -61,18 +62,13 @@ public class MixDecryptMessageConsumer {
 	private final HashService hashService;
 	private final RabbitTemplate rabbitTemplate;
 
-	private final String mixingOutputQueue;
-	private final Integer nodeID;
+	@Value("${nodeID}")
+	private int nodeID;
 
-	@Autowired
 	public MixDecryptMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService,
 			final ObjectMapper objectMapper,
 			final MixDecryptOnlineService mixDecryptOnlineService, final CryptolibPayloadSignatureService signatureService,
-			final HashService hashService,
-			@Value("${partialMixingDecryptionResponseQueue}")
-			final String mixingOutputQueue,
-			@Value("${nodeID}")
-			final Integer nodeID) {
+			final HashService hashService) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.ccmjKeyService = ccmjKeyService;
@@ -80,9 +76,6 @@ public class MixDecryptMessageConsumer {
 		this.mixDecryptOnlineService = mixDecryptOnlineService;
 		this.signatureService = signatureService;
 		this.hashService = hashService;
-
-		this.mixingOutputQueue = mixingOutputQueue;
-		this.nodeID = nodeID;
 	}
 
 	/**
@@ -120,8 +113,8 @@ public class MixDecryptMessageConsumer {
 		}
 	}
 
-	@RabbitListener(queues = "${partialMixingDecryptionRequestQueue}", autoStartup = "false", id =
-			ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX + ".partialMixingDecryptionRequestQueue")
+	@RabbitListener(queues = MIX_DEC_ONLINE_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
+			+ ".partialMixingDecryptionRequestQueue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException {
 		final byte[] messageBody = message.getBody();
 		final byte[] mixnetStateBytes = new byte[messageBody.length - 1];
@@ -143,8 +136,8 @@ public class MixDecryptMessageConsumer {
 		final ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
 		final ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(decryptionKey);
 
-		LOGGER.info("Mixing and decryption of {} from control component node {} finished, sending results to {}", ballotBoxId,
-				mixnetState.getNodeToVisit(), mixingOutputQueue);
+		LOGGER.info("Mixing and decryption of {} from control component node {} finished, sending results to {}{}.", ballotBoxId,
+				mixnetState.getNodeToVisit(), MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
 
 		final MixDecryptOutput mixDecryptOutput;
 		try {
@@ -179,7 +172,7 @@ public class MixDecryptMessageConsumer {
 
 		payload.setSignature(signature);
 
-		LOGGER.info("Payload signed, sending mixnet state to queue {}", mixingOutputQueue);
+		LOGGER.info("Payload signed, sending mixnet state to queue {}{}.", MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
 
 		mixnetState = new MixnetState(mixnetState.getNodeToVisit(), payload, mixnetState.getRetryCount(), null);
 		send(mixnetState);
@@ -260,7 +253,7 @@ public class MixDecryptMessageConsumer {
 			byteContent[0] = 0;
 			System.arraycopy(serializedOutputMixnetState, 0, byteContent, 1, serializedOutputMixnetState.length);
 
-			rabbitTemplate.convertAndSend(mixingOutputQueue, byteContent);
+			rabbitTemplate.convertAndSend(MIX_DEC_ONLINE_RESPONSE_PATTERN + nodeID, byteContent);
 		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to send the mixing DTO", e);
 		}

@@ -23,7 +23,6 @@ import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
-import ch.post.it.evoting.votingserver.messagebrokerorchestrator.MessageBrokerOrchestratorApplication;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.aggregator.AggregatorService;
 
 @Component
@@ -43,7 +42,7 @@ public class ReturnCodesLVCCShareContributionsConsumer {
 	}
 
 	@Transactional
-	@RabbitListener(queues = "#{queueNameResolver.get(\"CREATE_LVCC_SHARE_RESPONSE\")}")
+	@RabbitListener(queues = "#{queueNameResolver.get(\"CREATE_LVCC_SHARE_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) throws IOException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();

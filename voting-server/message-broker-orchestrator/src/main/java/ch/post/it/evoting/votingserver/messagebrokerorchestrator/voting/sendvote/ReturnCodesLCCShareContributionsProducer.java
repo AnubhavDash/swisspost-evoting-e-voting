@@ -3,8 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.sendvote;
 
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_REQUEST_PATTERN;
+
 import java.io.UncheckedIOException;
-import java.util.Arrays;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +29,6 @@ public class ReturnCodesLCCShareContributionsProducer {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesLCCShareContributionsProducer.class);
 
 	private static final String RABBITMQ_EXCHANGE = "evoting-exchange";
-	private static final String ROUTING_KEY_PREFIX = "voting.return-codes.CreateLCCShareRequest";
 
 	private final RabbitTemplate rabbitTemplate;
 	private final ObjectMapper objectMapper;
@@ -69,7 +69,7 @@ public class ReturnCodesLCCShareContributionsProducer {
 					MessageProperties messageProperties = new MessageProperties();
 					messageProperties.setCorrelationId(correlationId);
 					Message message = new Message(payload, messageProperties);
-					rabbitTemplate.send(RABBITMQ_EXCHANGE, String.join(".", Arrays.asList(ROUTING_KEY_PREFIX, String.valueOf(nodeId))), message);
+					rabbitTemplate.send(RABBITMQ_EXCHANGE, CREATE_LCC_SHARE_REQUEST_PATTERN + nodeId, message);
 					LOGGER.debug("Message sent. [contextId: {}, context: {}, nodeId: {}]", contextId, context, nodeId);
 				});
 	}

@@ -3,6 +3,9 @@
  */
 package ch.post.it.evoting.controlcomponents.tally.mixonline;
 
+import static ch.post.it.evoting.domain.SharedQueue.SETUP_TALLY_CCM_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.SETUP_TALLY_CCM_RESPONSE_PATTERN;
+
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.util.concurrent.TimeoutException;
@@ -35,19 +38,16 @@ public class CcmjElectionKeyGenerationMessageConsumer {
 	private final RabbitTemplate rabbitTemplate;
 	private final CcmjKeyService ccmjKeyService;
 
-	private final String keyGenerationOutputQueue;
+	@Value("${nodeID}")
+	private int nodeID;
 
-	public CcmjElectionKeyGenerationMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService,
-			@Value("${keyGenerationResponseQueue}")
-			final String keyGenerationOutputQueue) {
-
-		this.keyGenerationOutputQueue = keyGenerationOutputQueue;
+	public CcmjElectionKeyGenerationMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService) {
 		this.rabbitTemplate = rabbitTemplate;
 		this.ccmjKeyService = ccmjKeyService;
 	}
 
-	@RabbitListener(id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
-			+ ".keyGenerationRequestQueue", queues = "${keyGenerationRequestQueue}", autoStartup = "false")
+	@RabbitListener(queues = SETUP_TALLY_CCM_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.MIXING_CONTAINER_PREFIX
+			+ ".keyGenerationRequestQueue", autoStartup = "false")
 	public void onMessage(final Message message) throws SafeStreamDeserializationException, InterruptedException {
 
 		final byte[] body = message.getBody();
@@ -67,7 +67,7 @@ public class CcmjElectionKeyGenerationMessageConsumer {
 			returnPayload[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
 
 			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
-			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
+			rabbitTemplate.convertAndSend(SETUP_TALLY_CCM_RESPONSE_PATTERN + nodeID, returnPayload, correlationData);
 		} catch (final GeneralCryptoLibException | KeyManagementException | IOException | TimeoutException e) {
 			LOGGER.error("Failed to send the CCM_j election key generation result.", e);
 		}

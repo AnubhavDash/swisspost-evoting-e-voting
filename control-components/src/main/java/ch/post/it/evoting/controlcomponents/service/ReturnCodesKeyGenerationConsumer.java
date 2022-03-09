@@ -3,6 +3,9 @@
  */
 package ch.post.it.evoting.controlcomponents.service;
 
+import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_RESPONSE_PATTERN;
+
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.util.concurrent.TimeoutException;
@@ -33,20 +36,19 @@ public class ReturnCodesKeyGenerationConsumer {
 	private static final byte CONTENT_TYPE_STREAM_SERIALIZABLE = 1;
 
 	private final RabbitTemplate rabbitTemplate;
-	private final String keyGenerationOutputQueue;
 	private final ReturnCodesKeyService returnCodesKeyService;
 
+	@Value("${nodeID}")
+	private int nodeID;
+
 	public ReturnCodesKeyGenerationConsumer(final RabbitTemplate rabbitTemplate,
-			@Value("${generation.keygen.response.queue}")
-			final String keyGenerationOutputQueue,
 			final ReturnCodesKeyService returnCodesKeyService) {
 
 		this.rabbitTemplate = rabbitTemplate;
-		this.keyGenerationOutputQueue = keyGenerationOutputQueue;
 		this.returnCodesKeyService = returnCodesKeyService;
 	}
 
-	@RabbitListener(queues = "${generation.keygen.request.queue}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+	@RabbitListener(queues = GEN_KEYS_CCR_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".generation.keygen.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws SafeStreamDeserializationException, InterruptedException {
 
@@ -68,7 +70,7 @@ public class ReturnCodesKeyGenerationConsumer {
 			returnPayload[0] = CONTENT_TYPE_STREAM_SERIALIZABLE;
 
 			final CorrelationData correlationData = new CorrelationData(keyCreationDTO.getCorrelationId().toString());
-			rabbitTemplate.convertAndSend(keyGenerationOutputQueue, returnPayload, correlationData);
+			rabbitTemplate.convertAndSend(GEN_KEYS_CCR_RESPONSE_PATTERN + nodeID, returnPayload, correlationData);
 			LOGGER.info("Sent CCR_j Return Codes keys generation result");
 		} catch (final GeneralCryptoLibException | KeyManagementException | IOException | TimeoutException e) {
 			LOGGER.error("Failed to send the CCR_j Return Codes keys generation result.", e);

@@ -3,6 +3,16 @@
  */
 package ch.post.it.evoting.controlcomponents.voting;
 
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LVCC_SHARE_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LVCC_SHARE_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 import static java.time.temporal.ChronoUnit.SECONDS;
 
 import java.io.IOException;
@@ -25,19 +35,19 @@ import org.testcontainers.containers.wait.strategy.Wait;
 public abstract class VotingIntegrationTestBase {
 
 	protected static final String RABBITMQ_EXCHANGE = "evoting-exchange";
-	protected static final String PARTIAL_DECRYPT_REQUEST_ROUTING_KEY = "voting.return-codes.PartialDecryptPCCRequest.1";
-	protected static final String PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY = "voting.return-codes.PartialDecryptPCCResponse.1";
+	protected static final String PARTIAL_DECRYPT_REQUEST_ROUTING_KEY = PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + "1";
+	protected static final String PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY = PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN + "1";
 	protected static final String DESTINATION_TYPE = "queue";
-	protected static final String PARTIAL_DECRYPT_REQUEST_QUEUE = "voting.return-codes.PartialDecryptPCCRequest.1";
-	protected static final String PARTIAL_DECRYPT_RESPONSE_QUEUE = "voting.return-codes.PartialDecryptPCCResponse.1";
-	protected static final String LCC_REQUEST_QUEUE = "voting.return-codes.CreateLCCShareRequest.1";
-	protected static final String LCC_RESPONSE_QUEUE = "voting.return-codes.CreateLCCShareResponse.1";
-	protected static final String LVCC_REQUEST_QUEUE = "voting.return-codes.CreateLVCCShareRequest.1";
-	protected static final String LVCC_RESPONSE_QUEUE = "voting.return-codes.CreateLVCCShareResponse.1";
-	protected static final String GEN_ENC_REQUEST_QUEUE = "configuration.return-codes.GenEncLongCodeSharesRequest.1";
-	protected static final String GEN_ENC_RESPONSE_QUEUE = "configuration.return-codes.GenEncLongCodeSharesResponse.1";
-	protected static final String GEN_KEYS_REQUEST_QUEUE = "configuration.return-codes.GenKeysCCRRequest.1";
-	protected static final String GEN_KEYS_RESPONSE_QUEUE = "configuration.return-codes.GenKeysCCRResponse.1";
+	protected static final String PARTIAL_DECRYPT_REQUEST_QUEUE = PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + "1";
+	protected static final String PARTIAL_DECRYPT_RESPONSE_QUEUE = PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN + "1";
+	protected static final String LCC_REQUEST_QUEUE = CREATE_LCC_SHARE_REQUEST_PATTERN + "1";
+	protected static final String LCC_RESPONSE_QUEUE = CREATE_LCC_SHARE_RESPONSE_PATTERN + "1";
+	protected static final String LVCC_REQUEST_QUEUE = CREATE_LVCC_SHARE_REQUEST_PATTERN + "1";
+	protected static final String LVCC_RESPONSE_QUEUE = CREATE_LVCC_SHARE_RESPONSE_PATTERN + "1";
+	protected static final String GEN_ENC_REQUEST_QUEUE = GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN + "1";
+	protected static final String GEN_ENC_RESPONSE_QUEUE = GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN + "1";
+	protected static final String GEN_KEYS_REQUEST_QUEUE = GEN_KEYS_CCR_REQUEST_PATTERN + "1";
+	protected static final String GEN_KEYS_RESPONSE_QUEUE = GEN_KEYS_CCR_RESPONSE_PATTERN + "1";
 
 	// These must match the ids in the test jsons.
 	protected static final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";

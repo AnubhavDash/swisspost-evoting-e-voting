@@ -4,6 +4,8 @@
 package ch.post.it.evoting.controlcomponents.voting.sendvote;
 
 import static ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap.RABBITMQ_EXCHANGE;
+import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
@@ -56,8 +58,6 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCP
 public class PartialDecryptProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PartialDecryptProcessor.class);
-	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCRequest.";
-	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.PartialDecryptPCCResponse.";
 
 	private final HashService hashService;
 	private final KeysManager keysManager;
@@ -94,12 +94,13 @@ public class PartialDecryptProcessor {
 
 	@PostConstruct
 	public void initQueue() {
-		responseQueue = String.format("%s%s", RESPONSE_QUEUE_PATTERN, nodeId);
+		responseQueue = String.format("%s%s", PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN, nodeId);
 	}
 
 	@Transactional
-	@RabbitListener(queues = REQUEST_QUEUE_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
-			+ ".verification.decryption.request.queue", autoStartup = "false")
+	@RabbitListener(queues = PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + "${nodeID}", id =
+			ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+					+ ".verification.decryption.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException, GeneralCryptoLibException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();

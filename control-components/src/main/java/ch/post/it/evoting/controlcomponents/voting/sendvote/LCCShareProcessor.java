@@ -4,6 +4,8 @@
 package ch.post.it.evoting.controlcomponents.voting.sendvote;
 
 import static ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap.RABBITMQ_EXCHANGE;
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
@@ -59,9 +61,6 @@ public class LCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareProcessor.class);
 
-	private static final String REQUEST_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareRequest.";
-	private static final String RESPONSE_QUEUE_PATTERN = "voting.return-codes.CreateLCCShareResponse.";
-
 	private final HashService hashService;
 	private final KeysManager keysManager;
 	private final ObjectMapper objectMapper;
@@ -100,11 +99,11 @@ public class LCCShareProcessor {
 
 	@PostConstruct
 	public void initQueue() {
-		responseQueue = String.format("%s%s", RESPONSE_QUEUE_PATTERN, nodeId);
+		responseQueue = String.format("%s%s", CREATE_LCC_SHARE_RESPONSE_PATTERN, nodeId);
 	}
 
 	@Transactional
-	@RabbitListener(queues = REQUEST_QUEUE_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
+	@RabbitListener(queues = CREATE_LCC_SHARE_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".voting.createLccShare.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException, PayloadVerificationException {
 
