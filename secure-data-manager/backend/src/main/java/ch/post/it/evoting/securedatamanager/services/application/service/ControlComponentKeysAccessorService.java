@@ -3,11 +3,6 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import javax.json.JsonArray;
 import javax.json.JsonObject;
 
@@ -17,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.securedatamanager.commons.Constants;
-import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
@@ -38,9 +32,6 @@ public class ControlComponentKeysAccessorService {
 
 	@Autowired
 	private VotingCardSetRepository votingCardSetRepository;
-
-	@Autowired
-	private PathResolver pathResolver;
 
 	/**
 	 * Downloads the control component mixing keys, for the provided electoral authority, from the secure data manager database.
@@ -66,30 +57,6 @@ public class ControlComponentKeysAccessorService {
 	}
 
 	/**
-	 * Writes the control component mixing keys, for the provided election event and electoral authority, to the secure data manager configuration
-	 * area.
-	 *
-	 * @param electionEventId      the electoral event ID.
-	 * @param electoralAuthorityId the electoral authority ID.
-	 * @param mixingKeysJsonArray  the JSON array containing the mixing keys.
-	 * @throws IOException if a file write operation fails.
-	 */
-	public void writeMixingKeys(final String electionEventId, final String electoralAuthorityId, final JsonArray mixingKeysJsonArray) throws IOException {
-		LOGGER.info("Writing control component mixing keys for election event {} and electoral authority {} to SDM configuration area.",
-				electionEventId, electoralAuthorityId);
-
-		final Path electoralAuthorityPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
-				Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY, electoralAuthorityId);
-		Files.createDirectories(electoralAuthorityPath);
-
-		final Path mixingKeysJsonArrayPath = pathResolver.resolve(electoralAuthorityPath.toString(), Constants.MIX_DEC_KEYS_JSON);
-
-		final String mixingKeysJsonArrayStr = mixingKeysJsonArray.toString();
-
-		Files.write(mixingKeysJsonArrayPath, mixingKeysJsonArrayStr.getBytes(StandardCharsets.UTF_8));
-	}
-
-	/**
 	 * Downloads the control component choice code keys, for the provided voting card set, from the secure data manager database.
 	 *
 	 * @param votingCardSetId the voting card set ID.
@@ -112,27 +79,4 @@ public class ControlComponentKeysAccessorService {
 		return JsonUtils.getJsonArray(choiceCodeKeysJsonArrayStr);
 	}
 
-	/**
-	 * Writes the control component choice code keys, for the provided election event and verification card set, to the secure data manager
-	 * configuration area.
-	 *
-	 * @param electionEventId         the electoral event ID.
-	 * @param verificationCardSetId   the verification card set ID.
-	 * @param choiceCodeKeysJsonArray the JSON array containing the choice code keys.
-	 * @throws IOException if a file write operation fails.
-	 */
-	public void writeChoiceCodeKeys(final String electionEventId, final String verificationCardSetId, final JsonArray choiceCodeKeysJsonArray) throws IOException {
-		LOGGER.info("Writing control component choice code keys for election event " + electionEventId + " and verification card set "
-				+ verificationCardSetId + " to SDM configuration area.");
-
-		final Path verificationCardSetPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
-				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION, verificationCardSetId);
-		Files.createDirectories(verificationCardSetPath);
-
-		final Path choiceCodeKeysJsonArrayPath = pathResolver.resolve(verificationCardSetPath.toString(), Constants.CHOICE_CODES_ENCRYPTION_KEYS_JSON);
-
-		final String choiceCodeKeysJsonArrayStr = choiceCodeKeysJsonArray.toString();
-
-		Files.write(choiceCodeKeysJsonArrayPath, choiceCodeKeysJsonArrayStr.getBytes(StandardCharsets.UTF_8));
-	}
 }

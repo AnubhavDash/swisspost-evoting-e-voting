@@ -29,7 +29,6 @@ import java.nio.file.Path;
 import java.security.KeyStore;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.SignatureException;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
@@ -47,7 +46,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.cms.CMSException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -100,7 +98,6 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCa
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAuthorityDataGeneratorService;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.ElGamalPublicKeyCombiner;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
@@ -112,54 +109,41 @@ public class ElectoralAuthorityService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectoralAuthorityService.class);
 
 	private final Map<String, CreateSharesHandler> createSharesHandlerElGamalMap = new HashMap<>();
-
 	private final CreateSharesOperationContext createSharesOperationContextElGamal = new CreateSharesOperationContext(SharesType.ELECTORAL_BOARD);
-
 	private final PrivateKeySharesService privateKeySharesServiceElGamal = new PrivateKeySharesService(new ElGamalPrivateKeySerializer());
 
-	@Autowired
-	SmartCardConfig smartCardConfig;
-
-	@Autowired
-	private ElectoralAuthorityRepository electoralAuthorityRepository;
-
-	@Autowired
-	private ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService;
-
-	@Autowired
-	private ConfigurationEntityStatusService statusService;
-
-	@Autowired
-	private PathResolver pathResolver;
-
-	@Autowired
-	private PlatformRootCAService platformRootCAService;
-
-	@Autowired
-	private CCPublicKeySignatureValidator keySignatureValidator;
-
-	@Autowired
-	private ControlComponentKeysAccessorService controlComponentKeysAccessorService;
-
-	@Autowired
-	private SignaturesVerifierService signaturesVerifierService;
-
-	@Autowired
-	private HashService hashService;
-
-	private SmartCardService smartcardService;
-	private CreateEBKeysSerializer createEBKeysSerializer;
+	private final SmartCardConfig smartCardConfig;
+	private final ElectoralAuthorityRepository electoralAuthorityRepository;
+	private final ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService;
+	private final ConfigurationEntityStatusService statusService;
+	private final PathResolver pathResolver;
+	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService;
+	private final SignaturesVerifierService signaturesVerifierService;
+	private final HashService hashService;
 
 	@Value("${smartcards.puk:222222}")
 	private String puk;
 
-	@Value("${tenantID}")
-	private String tenantId;
-
+	private SmartCardService smartcardService;
+	private CreateEBKeysSerializer createEBKeysSerializer;
 	private KeyStoreService keyStoreService;
 	private ElGamalServiceAPI elGamalServiceAPI;
 	private StatelessReadSharesHandler statelessReadSharesHandler;
 	private ConfigObjectMapper configObjectMapper;
+
+	public ElectoralAuthorityService(final SmartCardConfig smartCardConfig, final ElectoralAuthorityRepository electoralAuthorityRepository,
+			final ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService, final ConfigurationEntityStatusService statusService,
+			final PathResolver pathResolver, final ControlComponentKeysAccessorService controlComponentKeysAccessorService,
+			final SignaturesVerifierService signaturesVerifierService, final HashService hashService) {
+		this.smartCardConfig = smartCardConfig;
+		this.electoralAuthorityRepository = electoralAuthorityRepository;
+		this.electoralAuthorityDataGeneratorService = electoralAuthorityDataGeneratorService;
+		this.statusService = statusService;
+		this.pathResolver = pathResolver;
+		this.controlComponentKeysAccessorService = controlComponentKeysAccessorService;
+		this.signaturesVerifierService = signaturesVerifierService;
+		this.hashService = hashService;
+	}
 
 	/**
 	 * Inits the current instance.
@@ -308,16 +292,12 @@ public class ElectoralAuthorityService {
 		final Runnable serializePublicKey = () -> {
 
 			try {
-				final JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
-
-				controlComponentKeysAccessorService.writeMixingKeys(electionEventId, electoralAuthorityId, mixingKeysJsonArray);
-
 				serializePublicKeysAndVerifyThatTheyWereWritten(electionEventId, electoralAuthorityId, createSharesHandlerElGamal);
 
 				updateElectoralAuthorityStatus(electoralAuthorityId, electoralAuthority);
 
 				createSharesHandlerElGamalMap.remove(electionEventId);
-			} catch (final ResourceNotFoundException | SharesException | IOException e) {
+			} catch (final ResourceNotFoundException | SharesException e) {
 				throw new LambdaException(e);
 			}
 		};
@@ -501,7 +481,7 @@ public class ElectoralAuthorityService {
 
 		final JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(electoralAuthorityId);
 
-		final List<ElGamalPublicKey> mixingPublicKeys = getMixingElGamalPublicKeys(electionEventId, electoralAuthorityId, mixingKeysJsonArray);
+		final List<ElGamalPublicKey> mixingPublicKeys = getMixingElGamalPublicKeys(mixingKeysJsonArray);
 
 		final ElGamalPublicKey electionPublicKey = combinePublicKeys(electoralAuthorityPublicKey, mixingPublicKeys);
 
@@ -526,21 +506,14 @@ public class ElectoralAuthorityService {
 		return combinedPublicKey;
 	}
 
-	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(final String electionEventId, final String electoralAuthorityId,
-			final JsonArray mixingKeysJsonArray) {
+	private List<ElGamalPublicKey> getMixingElGamalPublicKeys(final JsonArray mixingKeysJsonArray) {
 		final List<ElGamalPublicKey> mixingPublicKeys = new ArrayList<>();
 		try {
-			final X509Certificate rootCACertificate = platformRootCAService.load();
 			for (final JsonObject jsonObject : jsonArrayToJsonObjects(mixingKeysJsonArray)) {
 				final ElGamalPublicKey publicKey = ElGamalPublicKey.fromJson(jsonObject.get("publicKey").toString());
-				final byte[] signature = Base64.getDecoder().decode(jsonObject.getString("signature"));
-				final X509Certificate signingCertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("signerCertificate"));
-				final X509Certificate nodeCACertificate = (X509Certificate) PemUtils.certificateFromPem(jsonObject.getString("nodeCACertificate"));
-				final X509Certificate[] chain = { signingCertificate, nodeCACertificate, rootCACertificate };
-				keySignatureValidator.checkMixingKeySignature(signature, chain, publicKey, electionEventId, electoralAuthorityId);
 				mixingPublicKeys.add(publicKey);
 			}
-		} catch (final SignatureException | GeneralCryptoLibException | CertificateManagementException e) {
+		} catch (final GeneralCryptoLibException e) {
 			throw new IllegalStateException("Failed to get mixing ElGamal public keys", e);
 		}
 		return mixingPublicKeys;

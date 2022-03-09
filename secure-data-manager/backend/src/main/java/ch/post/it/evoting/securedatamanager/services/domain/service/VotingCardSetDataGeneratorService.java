@@ -6,11 +6,7 @@ package ch.post.it.evoting.securedatamanager.services.domain.service;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.security.SignatureException;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
-import java.util.Base64;
-import java.util.Base64.Decoder;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.ExecutionException;
@@ -29,10 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters.Type;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateVotingCardSetCertificatePropertiesContainer;
@@ -42,13 +36,11 @@ import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.api.ConfigurationService;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
 import ch.post.it.evoting.securedatamanager.services.application.service.ControlComponentKeysAccessorService;
 import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.VotersParametersHolderAdapter;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
@@ -98,9 +90,6 @@ public class VotingCardSetDataGeneratorService {
 
 	@Autowired
 	private PlatformRootCAService platformRootCAService;
-
-	@Autowired
-	private CCPublicKeySignatureValidator keySignatureValidator;
 
 	@Autowired
 	private ConfigurationService configurationService;
@@ -160,9 +149,6 @@ public class VotingCardSetDataGeneratorService {
 			JsonArray choiceCodeKeysJsonArray = controlComponentKeysAccessorService.downloadChoiceCodeKeys(id);
 
 			List<String> choiceCodeEncryptionKey = getChoiceCodesEncryptionKey(choiceCodeKeysJsonArray);
-			validateChoiceCodesEncryptionKey(electionEventId, verificationCardSetId, choiceCodeEncryptionKey);
-
-			controlComponentKeysAccessorService.writeChoiceCodeKeys(electionEventId, verificationCardSetId, choiceCodeKeysJsonArray);
 
 			CreateVotingCardSetInput createVotingCardSetInput = new CreateVotingCardSetInput();
 			createVotingCardSetInput.setStart(ballotBox.getString(JsonConstants.DATE_FROM));
@@ -246,24 +232,6 @@ public class VotingCardSetDataGeneratorService {
 			props.load(fis);
 		}
 		return props;
-	}
-
-	private void validateChoiceCodesEncryptionKey(String electionEventId, String verificationCardId, List<String> keys) {
-		try {
-			X509Certificate rootCACertificate = platformRootCAService.load();
-			Decoder decoder = Base64.getDecoder();
-			for (String string : keys) {
-				JsonObject object = JsonUtils.getJsonObject(string);
-				ElGamalPublicKey key = ElGamalPublicKey.fromJson(object.get("publicKey").toString());
-				byte[] signature = decoder.decode(object.getString("signature"));
-				X509Certificate signingCertificate = (X509Certificate) PemUtils.certificateFromPem(object.getString("signerCertificate"));
-				X509Certificate nodeCACertificate = (X509Certificate) PemUtils.certificateFromPem(object.getString("nodeCACertificate"));
-				X509Certificate[] chain = { signingCertificate, nodeCACertificate, rootCACertificate };
-				keySignatureValidator.checkChoiceCodesEncryptionKeySignature(signature, chain, key, electionEventId, verificationCardId);
-			}
-		} catch (SignatureException | GeneralCryptoLibException | CertificateManagementException e) {
-			throw new IllegalStateException("Invalid choice codes encryption keys.", e);
-		}
 	}
 
 	private List<String> getChoiceCodesEncryptionKey(JsonArray array) {

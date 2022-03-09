@@ -3,12 +3,9 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
@@ -23,7 +20,6 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.json.JsonArray;
 import javax.json.JsonObject;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -36,7 +32,6 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.domain.election.exceptions.LambdaException;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.commons.PrefixPathResolver;
@@ -60,7 +55,6 @@ class ElectoralAuthorityServiceTest {
 	private static final String TEST_MEMBER_0 = "John";
 	private static final String TEST_MEMBER_1 = "Peter";
 	private static final String RESOURCES_DIR = "src/test/resources/";
-	private static final String TARGET_DIR = "target/electoralAuthorityServiceTest/";
 	private static final String ELECTORAL_AUTHORITY_REPOSITORY_PATH = "/electoralAuthorityRepository.json";
 	private static final String ELECTORAL_AUTHORITY_JSON_WITHOUT_STATUS = "{" + //
 			"    \"id\": \"16e020d934594544a6e17d1e410da513\"," + //
@@ -78,7 +72,6 @@ class ElectoralAuthorityServiceTest {
 			"}"; //
 
 	private static JsonObject electoralAuthorityRepositoryJson;
-	private static JsonArray mixingKeysJsonArray;
 
 	@Autowired
 	private ElectoralAuthorityService electoralAuthorityService;
@@ -97,7 +90,6 @@ class ElectoralAuthorityServiceTest {
 		final Path repoPath = Paths.get(ElectoralAuthorityServiceTest.class.getResource(ELECTORAL_AUTHORITY_REPOSITORY_PATH).toURI());
 
 		electoralAuthorityRepositoryJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
-		mixingKeysJsonArray = JsonUtils.getJsonArray(electoralAuthorityRepositoryJson.getString(Constants.MIX_DEC_KEY_LABEL));
 	}
 
 	@BeforeEach
@@ -114,22 +106,9 @@ class ElectoralAuthorityServiceTest {
 	}
 
 	@Test
-	void downloadAndWriteMixingKeys() throws IOException, GeneralCryptoLibException, SharesException, ResourceNotFoundException {
+	void downloadMixingKeys() throws SharesException {
 
 		final PathResolver resourcesPathResolver = new PrefixPathResolver(Paths.get(RESOURCES_DIR).toAbsolutePath().toString());
-		final PathResolver targetPathResolver = new PrefixPathResolver(Paths.get(TARGET_DIR).toAbsolutePath().toString());
-
-		doAnswer(invocation -> {
-			try {
-				JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(ELECTORAL_AUTHORITY_ID);
-
-				controlComponentKeysAccessorService.writeMixingKeys(ELECTION_EVENT_ID, ELECTORAL_AUTHORITY_ID, mixingKeysJsonArray);
-			} catch (IOException e) {
-				throw new LambdaException(e);
-			}
-
-			return null;
-		}).when(createSharesHandlerMock).writeShare(anyInt(), anyString(), anyString(), anyString(), any(), any());
 
 		when(electoralAuthorityRepositoryMock.find(anyString())).thenReturn(electoralAuthorityRepositoryJson.toString());
 		when(statelessReadSharesHandlerMock.getSmartcardLabel()).thenReturn(getLabelForMember(TEST_MEMBER_0));
@@ -144,17 +123,8 @@ class ElectoralAuthorityServiceTest {
 		ReflectionTestUtils.setField(electoralAuthorityService, "statelessReadSharesHandler", statelessReadSharesHandlerMock);
 
 		ReflectionTestUtils.setField(controlComponentKeysAccessorService, "electoralAuthorityRepository", electoralAuthorityRepositoryMock);
-		ReflectionTestUtils.setField(controlComponentKeysAccessorService, "pathResolver", targetPathResolver);
 
-		electoralAuthorityService.writeShare(ELECTION_EVENT_ID, ELECTORAL_AUTHORITY_ID, 0, PIN);
-
-		final Path mixingKeysJsonArrayPath = targetPathResolver
-				.resolve(Constants.CONFIG_FILES_BASE_DIR, ELECTION_EVENT_ID, Constants.CONFIG_DIR_NAME_ONLINE,
-						Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY, ELECTORAL_AUTHORITY_ID, Constants.MIX_DEC_KEYS_JSON);
-
-		final String mixingKeysJsonArrayStr = new String(Files.readAllBytes(mixingKeysJsonArrayPath), StandardCharsets.UTF_8);
-
-		assertEquals(mixingKeysJsonArrayStr, mixingKeysJsonArray.toString());
+		assertDoesNotThrow(() -> electoralAuthorityService.writeShare(ELECTION_EVENT_ID, ELECTORAL_AUTHORITY_ID, 0, PIN));
 	}
 
 	private String getLabelForMember(final String member) {

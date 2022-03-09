@@ -18,7 +18,6 @@ import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.CreateS
 import ch.post.it.evoting.securedatamanager.config.shares.shares.handler.StatelessReadSharesHandler;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectoralAuthorityDataGeneratorService;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballot.BallotRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
@@ -30,8 +29,13 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardse
 public class ElectoralAuthorityServiceTestSpringConfig {
 
 	@Bean
-	public ElectoralAuthorityService electoralAuthorityService() {
-		return new ElectoralAuthorityService();
+	public ElectoralAuthorityService electoralAuthorityService(final SmartCardConfig smartCardConfig,
+			final ElectoralAuthorityRepository electoralAuthorityRepository,
+			final ElectoralAuthorityDataGeneratorService electoralAuthorityDataGeneratorService, final ConfigurationEntityStatusService statusService,
+			final PathResolver pathResolver, final ControlComponentKeysAccessorService controlComponentKeysAccessorService,
+			final SignaturesVerifierService signaturesVerifierService, final HashService hashService) {
+		return new ElectoralAuthorityService(smartCardConfig, electoralAuthorityRepository, electoralAuthorityDataGeneratorService, statusService,
+				pathResolver, controlComponentKeysAccessorService, signaturesVerifierService, hashService);
 	}
 
 	@Bean
@@ -92,11 +96,6 @@ public class ElectoralAuthorityServiceTestSpringConfig {
 	@Bean
 	public PlatformRootCAService platformRootCAService() {
 		return mock(PlatformRootCAService.class);
-	}
-
-	@Bean
-	public CCPublicKeySignatureValidator cCPublicKeySignatureValidator() {
-		return mock(CCPublicKeySignatureValidator.class);
 	}
 
 	@Bean

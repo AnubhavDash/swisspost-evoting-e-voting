@@ -47,8 +47,6 @@ public final class Constants {
 	//
 	// ////////////////////////////////////
 
-	public static final String CHOICE_CODES_ENCRYPTION_KEYS_JSON = "CcrChoiceReturnCodesEncryptionPublicKeys.json";
-
 	public static final String CONFIG_DIR_NAME_BALLOTBOX_CONTEXT_DATA_JSON = "ballotBoxContextData.json";
 
 	public static final String CONFIG_DIR_NAME_BALLOTBOX_JSON = "ballotBox.json";
@@ -76,8 +74,6 @@ public final class Constants {
 	public static final String CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON_SIGN = CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON + ".p7";
 
 	public static final String CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON = "electoralAuthorityPublicKey.json";
-
-	public static final String CONFIG_FILE_NAME_ENCRYPTED_BALLOT_BOX = "downloadedBallotBox";
 
 	public static final String CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_JSON = "encryptionParameters.json";
 
@@ -132,17 +128,11 @@ public final class Constants {
 
 	public static final String DBDUMP_SIGNATURE_FILE_NAME = DBDUMP_FILE_NAME + ".p7";
 
-	public static final String EB_PRIVATE_KEY_FILENAME = "EB_private.txt";
-
 	public static final String INTEGRATION_KEYSTORE_ONLINE_FILE = "integration_online.p12";
 
 	public static final String KEYS_CONFIG_FILENAME = "keys_config.json";
 
-	public static final String MIX_DEC_KEYS_JSON = "CcmMixingPublicKeys.json";
-
 	public static final String PW_TXT = "passwords.txt";
-
-	public static final String SECURE_DATA_MANAGER_FILENAME = "secureDataManager";
 
 	public static final String SERVICES_SIGNER_SKS_FILENAME = "servicesca.sks";
 
@@ -364,8 +354,6 @@ public final class Constants {
 
 	public static final int KEYSTORE_PW_LENGTH = 26;
 
-	public static final int NUM_KEYS_VERIFICATION_CARD_KEYPAIR = 1;
-
 	public static final int PBKDF2_MIN_EXTRA_PARAM_LENGTH = 16;
 
 	public static final int RANDOM_SALT_LENGTH = 32;
@@ -373,10 +361,6 @@ public final class Constants {
 	public static final String ADMINISTRATION_BOARD_LABEL = "administrationBoard";
 
 	public static final String ELECTORAL_BOARD_LABEL = "electoralBoard";
-
-	public static final String LOGGING_CLIENT_ADDRESS = "127.0.0.1";
-
-	public static final String LOGGING_SERVER_ADDRESS = "127.0.0.1";
 
 	public static final String MINIMUM_THRESHOLD = "minimumThreshold";
 

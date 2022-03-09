@@ -16,7 +16,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.api.Configura
 import ch.post.it.evoting.securedatamanager.services.domain.service.BallotBoxDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.BallotDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.VotingCardSetDataGeneratorService;
-import ch.post.it.evoting.securedatamanager.services.domain.service.impl.CCPublicKeySignatureValidator;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.VotersParametersHolderAdapter;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
 import ch.post.it.evoting.securedatamanager.services.domain.service.utils.PublicKeyLoader;
@@ -145,11 +144,6 @@ public class VotingCardSetServiceTestSpringConfig {
 	@Bean
 	public PlatformRootCAService platformRootCAService() {
 		return mock(PlatformRootCAService.class);
-	}
-
-	@Bean
-	public CCPublicKeySignatureValidator ccPublicKeySignatureValidator() {
-		return mock(CCPublicKeySignatureValidator.class);
 	}
 
 	@Bean
