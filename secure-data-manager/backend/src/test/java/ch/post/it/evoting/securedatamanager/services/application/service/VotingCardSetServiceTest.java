@@ -50,6 +50,7 @@ import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
 import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
+import ch.post.it.evoting.securedatamanager.VotingCardSetServiceTestBase;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;

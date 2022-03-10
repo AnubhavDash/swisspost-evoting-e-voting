@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
@@ -70,6 +70,11 @@ import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureSer
 import ch.post.it.evoting.securedatamanager.commons.VerificationCardSet;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
+import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BaseVotingCardSetService;
+import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
+import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;

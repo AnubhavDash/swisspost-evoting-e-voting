@@ -2,7 +2,7 @@
  * (c) Copyright 2022 Swiss Post Ltd.
  */
 
-package ch.post.it.evoting.securedatamanager.services.configuration.setupvoting;
+package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.utils.Validations.allEqual;
 import static com.google.common.base.Preconditions.checkArgument;

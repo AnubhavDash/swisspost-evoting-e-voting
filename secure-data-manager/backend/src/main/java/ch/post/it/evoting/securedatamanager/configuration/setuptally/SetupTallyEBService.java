@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.configuration.setuptally;
+package ch.post.it.evoting.securedatamanager.configuration.setuptally;
 
 import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair.genKeyPair;
 import static com.google.common.base.Preconditions.checkArgument;

@@ -94,13 +94,13 @@ class MixOfflineFacadeTest {
 
 	private static Ballot getBallotFromResourceFolder() throws IOException {
 		return new ObjectMapper().readValue(
-				GenerateVerificationDataTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "ballotForMixing.json"),
+				MixOfflineFacadeTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "ballotForMixing.json"),
 				Ballot.class);
 	}
 
 	private static String readAdminBoardPrivateKey() throws IOException, URISyntaxException {
 		return new String(Files.readAllBytes(Paths.get(
-				GenerateVerificationDataTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "adminBoardPrivateKey.pem")
+				MixOfflineFacadeTest.class.getClassLoader().getResource(RESOURCES_FOLDER_NAME + File.separator + "adminBoardPrivateKey.pem")
 						.toURI())), StandardCharsets.UTF_8);
 	}
 

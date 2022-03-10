@@ -36,6 +36,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerati
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
+import ch.post.it.evoting.securedatamanager.VotingCardSetServiceTestBase;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;

@@ -2,7 +2,7 @@
  * (c) Copyright 2022 Swiss Post Ltd.
  */
 
-package ch.post.it.evoting.securedatamanager.services.configuration.setupvoting;
+package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,7 +30,6 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
-import ch.post.it.evoting.securedatamanager.services.configuration.setupvoting.CombineEncLongCodeSharesService;
 
 @DisplayName("CombineEncLongCodeSharesService")
 class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
@@ -40,9 +39,8 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 	private final GqGroup group1 = GroupTestData.getGqGroup();
 	private final GqGroup group2 = GroupTestData.getDifferentGqGroup(group1);
-
-	private final ElGamalGenerator elGamalGeneratorGrp1 = new ElGamalGenerator(group1);
 	private final ElGamalGenerator elGamalGeneratorGrp2 = new ElGamalGenerator(group2);
+	private final ElGamalGenerator elGamalGeneratorGrp1 = new ElGamalGenerator(group1);
 
 	@Nested
 	@DisplayName("calling combineEncLongCodeShares with")

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -18,7 +18,7 @@ import ch.post.it.evoting.securedatamanager.services.application.exception.Resou
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
-abstract class VotingCardSetServiceTestBase {
+public abstract class VotingCardSetServiceTestBase {
 
 	protected static final String BALLOT_ID = "dd5bd34dcf6e4de4b771a92fa38abc11";
 	protected static final String BALLOT_BOX_ID = "4b88e5ec5fc14e14934c2ef491fe2de7";
