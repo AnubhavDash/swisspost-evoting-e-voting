@@ -118,26 +118,6 @@ public interface ElectionInformationAdminClient {
 			@Body
 					RequestBody electoralData);
 
-	@POST("{pathElectioneventdata}/tenant/{tenantId}/electionevent/{electionEventId}/adminboard/{adminBoardId}")
-	Call<ResponseBody> saveElectionEventData(
-			@Path(Constants.PARAMETER_PATH_ELECTIONEVENTDATA)
-					String pathElectioneventdata,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
-			@Path(Constants.PARAMETER_VALUE_ADMIN_BOARD_ID)
-					String adminBoardId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
-			@NotNull
-			@Body
-					RequestBody electioneventData);
-
 	@GET("{pathBallotboxstatus}/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/status")
 	Call<JsonObject> checkIfBallotBoxIsEmpty(
 			@Path(Constants.PARAMETER_PATH_BALLOTBOXSTATUS)
@@ -165,21 +145,6 @@ public interface ElectionInformationAdminClient {
 					String electionEventId,
 			@Path(Constants.PARAMETER_VALUE_BALLOT_BOX_ID)
 					String ballotBoxId,
-			@NotNull
-			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
-					String xForwardedFor,
-			@NotNull
-			@Header(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId);
-
-	@GET("{pathElectioneventdata}/tenant/{tenantId}/electionevent/{electionEventId}/status")
-	Call<JsonObject> checkIfElectionEventDataIsEmpty(
-			@Path(Constants.PARAMETER_PATH_ELECTIONEVENTDATA)
-					String pathElectioneventdata,
-			@Path(Constants.PARAMETER_VALUE_TENANT_ID)
-					String tenantId,
-			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
 			@NotNull
 			@Header(Constants.PARAMETER_X_FORWARDED_FOR)
 					String xForwardedFor,

@@ -61,8 +61,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_BALLOT_JSON = "ballot.json";
 
-	public static final String CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS = "electionInformationContents.json";
-
 	public static final String CONFIG_FILE_NAME_ELECTION_INFORMATION_DOWNLOADED_BALLOT_BOX = "downloadedBallotBox.csv";
 
 	public static final String CONFIG_FILE_NAME_ELECTION_OPTION_REPRESENTATIONS = "electionOptionRepresentations.csv";
@@ -98,8 +96,6 @@ public final class Constants {
 	public static final String CONFIG_FILE_NAME_SIGNED_BALLOTBOX_CONTEXT_DATA_JSON = CONFIG_DIR_NAME_BALLOTBOX_CONTEXT_DATA_JSON + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON = CONFIG_DIR_NAME_BALLOTBOX_JSON + SIGN;
-
-	public static final String CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS = CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SIGNED_ELECTION_PUBLIC_KEY_JSON = CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON + SIGN;
 

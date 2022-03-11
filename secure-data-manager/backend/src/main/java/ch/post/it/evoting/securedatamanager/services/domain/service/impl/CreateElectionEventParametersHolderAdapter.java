@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import ch.post.it.evoting.domain.election.AuthenticationParams;
-import ch.post.it.evoting.domain.election.ElectionInformationParams;
 import ch.post.it.evoting.domain.election.helpers.ReplacementsHolder;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateElectionEventCertificatePropertiesContainer;
@@ -53,10 +52,6 @@ public class CreateElectionEventParametersHolderAdapter {
 		final String challengeResExpTime = input.getChallengeResExpTime();
 		final String authTokenExpTime = input.getAuthTokenExpTime();
 		final String challengeLength = input.getChallengeLength();
-		final String numVotesPerVotingCard = input.getNumVotesPerVotingCard();
-		final String numVotesPerAuthToken = input.getNumVotesPerAuthToken();
-
-		final ElectionInformationParams electionInformationParams = new ElectionInformationParams(numVotesPerVotingCard, numVotesPerAuthToken);
 
 		final AuthenticationParams authenticationParams = new AuthenticationParams(challengeResExpTime, authTokenExpTime, challengeLength);
 
@@ -77,7 +72,6 @@ public class CreateElectionEventParametersHolderAdapter {
 		final CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput = input.getCertificatePropertiesInput();
 
 		return new CreateElectionEventParametersHolder(electionInputDataPack, Paths.get(outputPath), electionFolder, offlinePath, autenticationPath,
-				electionInformationPath, authenticationParams, electionInformationParams, keyForProtectingKeystorePassword,
-				certificatePropertiesInput);
+				electionInformationPath, authenticationParams, keyForProtectingKeystorePassword, certificatePropertiesInput);
 	}
 }

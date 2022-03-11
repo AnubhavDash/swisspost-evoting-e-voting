@@ -122,7 +122,7 @@ class ElectionEventDataGeneratorServiceTest {
 		Path onlineElectionInformationFolder = outputFolder.resolve("ONLINE").resolve("electionInformation");
 
 		return new CreateElectionEventParametersHolder(null, outputFolder, null, offlineFolder, onlineAuthenticationFolder,
-				onlineElectionInformationFolder, null, null, null, null);
+				onlineElectionInformationFolder, null, null, null);
 
 	}
 }

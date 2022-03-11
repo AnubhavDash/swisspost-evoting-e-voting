@@ -72,20 +72,6 @@ public class ElectoralAuthorityUploadRepository {
 
 	}
 
-	/**
-	 * Uploads the election information context data.
-	 *
-	 * @param electionEventId - the election event identifier.
-	 * @param adminBoardId
-	 * @param json            - the json object containing the election information context data. @return True if the information is successfully
-	 *                        uploaded. Otherwise, false.
-	 */
-	public boolean uploadElectionInformationContextData(final String electionEventId, final String adminBoardId, final JsonObject json) {
-
-		return uploadContextData(electionEventId, adminBoardId, json, electionInformationURL);
-
-	}
-
 	private boolean uploadContextData(final String electionEventId, final String adminBoardId, final JsonObject json, final String url) {
 		final WebTarget target = ClientBuilder.newClient().target(url);
 		final Response response = target.path(UPLOAD_ELECTION_EVENT_DATA_URL).resolveTemplate(TENANT_ID_PARAM, tenantId)
@@ -104,7 +90,8 @@ public class ElectoralAuthorityUploadRepository {
 	 * @param json                 - the json object containing the electoral authority. @return True if the information is successfully uploaded.
 	 *                             Otherwise, false.
 	 */
-	public boolean uploadElectoralDataInVerificationContext(final String electionEventId, final String electoralAuthorityId, final String adminBoardId,
+	public boolean uploadElectoralDataInVerificationContext(final String electionEventId, final String electoralAuthorityId,
+			final String adminBoardId,
 			final JsonObject json) {
 
 		return uploadDataInContext(electionEventId, electoralAuthorityId, adminBoardId, json, voteVerificationURL,
@@ -120,13 +107,15 @@ public class ElectoralAuthorityUploadRepository {
 	 * @param json                 - the json object containing the electoral authority. @return True if the information is successfully uploaded.
 	 *                             Otherwise, false.
 	 */
-	public boolean uploadElectoralDataInElectionInformationContext(final String electionEventId, final String electoralAuthorityId, final String adminBoardId,
+	public boolean uploadElectoralDataInElectionInformationContext(final String electionEventId, final String electoralAuthorityId,
+			final String adminBoardId,
 			final JsonObject json) {
 		return uploadDataInContext(electionEventId, electoralAuthorityId, adminBoardId, json, electionInformationURL,
 				UPLOAD_ELECTORAL_DATA_ELECTION_INFORMATION_CONTEXT_URL);
 	}
 
-	private boolean uploadDataInContext(final String electionEventId, final String electoralAuthorityId, final String adminBoardId, final JsonObject json, final String url,
+	private boolean uploadDataInContext(final String electionEventId, final String electoralAuthorityId, final String adminBoardId,
+			final JsonObject json, final String url,
 			final String uploadUrl) {
 		final WebTarget target = ClientBuilder.newClient().target(url);
 		final Response response = target.path(uploadUrl).resolveTemplate(TENANT_ID_PARAM, tenantId)
@@ -134,16 +123,6 @@ public class ElectoralAuthorityUploadRepository {
 				.resolveTemplate(ADMIN_BOARD_ID_PARAM, adminBoardId).request().post(Entity.entity(json.toString(), MediaType.APPLICATION_JSON_TYPE));
 
 		return response.getStatus() == Response.Status.OK.getStatusCode();
-	}
-
-	/**
-	 * Checks if the information is empty for the given election event
-	 *
-	 * @param electionEvent - identifier of the electionevent
-	 * @return
-	 */
-	public boolean checkEmptyElectionEventDataInEI(final String electionEvent) {
-		return checkResult(electionEvent, electionInformationURL);
 	}
 
 	/**

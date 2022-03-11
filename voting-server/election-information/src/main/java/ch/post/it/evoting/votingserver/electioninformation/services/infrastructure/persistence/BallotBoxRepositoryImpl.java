@@ -227,19 +227,4 @@ public class BallotBoxRepositoryImpl extends BaseRepositoryImpl<BallotBox, Integ
 		}
 	}
 
-	@Override
-	public List<BallotBox> getFailedVotes(String tenantId, String electionEventId, String ballotBoxId, int first, int maxResult) {
-		final TypedQuery<BallotBox> query = entityManager.createQuery(
-				"SELECT b FROM BallotBox b WHERE b.tenantId = :tenantId AND b.electionEventId = :electionEventId "
-						+ "AND b.ballotBoxId = :ballotBoxId "
-						+ "AND b.votingCardId NOT IN ( SELECT cb.votingCardId FROM CleansedBallotBox cb WHERE cb.tenantId = :tenantId AND cb.electionEventId = :electionEventId AND cb.ballotBoxId = :ballotBoxId  )",
-				BallotBox.class);
-		query.setFirstResult(first);
-		query.setMaxResults(maxResult);
-		query.setParameter(PARAMETER_ELECTION_EVENT_ID, electionEventId);
-		query.setParameter(PARAMETER_BALLOT_BOX_ID, ballotBoxId);
-		query.setParameter(PARAMETER_TENANT_ID, tenantId);
-		return query.getResultList();
-	}
-
 }

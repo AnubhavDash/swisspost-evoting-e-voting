@@ -38,7 +38,6 @@ import ch.post.it.evoting.cryptolib.certificates.service.CertificatesService;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
 import ch.post.it.evoting.cryptolib.primitives.service.PrimitivesService;
 import ch.post.it.evoting.domain.election.AuthenticationParams;
-import ch.post.it.evoting.domain.election.ElectionInformationParams;
 import ch.post.it.evoting.domain.election.helpers.ReplacementsHolder;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateElectionEventCertificatePropertiesContainer;
@@ -94,10 +93,6 @@ class CreateElectionEventSerializerTest {
 		final String challengeResExpTime = (String) inputProperties.get("challengeResExpTime");
 		final String authTokenExpTime = (String) inputProperties.get("authTokenExpTime");
 		final String challengeLength = (String) inputProperties.get("challengeLength");
-		final String numVotesPerVotingCard = (String) inputProperties.get("numVotesPerVotingCard");
-		final String numVotesPerAuthToken = (String) inputProperties.get("numVotesPerAuthToken");
-
-		final ElectionInformationParams electionInformationParams = new ElectionInformationParams(numVotesPerVotingCard, numVotesPerAuthToken);
 
 		final AuthenticationParams authenticationParams = new AuthenticationParams(challengeResExpTime, authTokenExpTime, challengeLength);
 
@@ -111,8 +106,8 @@ class CreateElectionEventSerializerTest {
 		final CreateElectionEventCertificatePropertiesContainer createElectionEventCertificateProperties = getCertificateProperties();
 
 		final CreateElectionEventParametersHolder holder = new CreateElectionEventParametersHolder(electionInputDataPack, Paths.get(outputPath),
-				electionPath, offlinePath, autenticationPath, electionInformationPath, authenticationParams, electionInformationParams,
-				Constants.EMPTY, createElectionEventCertificateProperties);
+				electionPath, offlinePath, autenticationPath, electionInformationPath, authenticationParams, Constants.EMPTY,
+				createElectionEventCertificateProperties);
 
 		final Path outputDirectory = electionPath.resolve(Constants.CONFIG_DIR_NAME_CUSTOMER).resolve(Constants.CONFIG_DIR_NAME_OUTPUT);
 		createDirectories(outputDirectory);
@@ -153,7 +148,7 @@ class CreateElectionEventSerializerTest {
 				// check number of files generated
 				() -> assertEquals(9, offLineFolder.list().length),
 				() -> assertEquals(2, authenticationFolder.list().length),
-				() -> assertEquals(1, electionInformationFolder.list().length));
+				() -> assertEquals(0, electionInformationFolder.list().length));
 	}
 
 	private void setInputDataProperties(final Properties inputProperties, final ElectionInputDataPack electionInputDataPack) {

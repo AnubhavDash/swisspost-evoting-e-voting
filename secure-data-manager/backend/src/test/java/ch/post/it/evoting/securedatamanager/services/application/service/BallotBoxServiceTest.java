@@ -157,8 +157,6 @@ class BallotBoxServiceTest {
 		when(pathResolver.resolveBallotBoxPath(electionEventId, ballotId, ballotBoxId)).thenReturn(Paths.get(
 				"src/test/resources/ballotboxservice/" + electionEventId + "/ONLINE/electionInformation/ballots/" + ballotId + "/ballotBoxes/"
 						+ ballotBoxId));
-		when(pathResolver.resolveElectionInformationPath(electionEventId))
-				.thenReturn(Paths.get("src/test/resources/ballotboxservice/" + electionEventId + "/ONLINE/electionInformation"));
 
 		assertTrue(ballotBoxService.isDownloadedBallotBoxEmpty(electionEventId, ballotId, ballotBoxId));
 	}
@@ -175,8 +173,6 @@ class BallotBoxServiceTest {
 		when(pathResolver.resolveBallotBoxPath(electionEventId, ballotId, ballotBoxId)).thenReturn(Paths.get(
 				"src/test/resources/ballotboxservice/" + electionEventId + "/ONLINE/electionInformation/ballots/" + ballotId + "/ballotBoxes/"
 						+ ballotBoxId));
-		when(pathResolver.resolveElectionInformationPath(electionEventId))
-				.thenReturn(Paths.get("src/test/resources/ballotboxservice/" + electionEventId + "/ONLINE/electionInformation"));
 
 		assertFalse(ballotBoxService.isDownloadedBallotBoxEmpty(electionEventId, ballotId, ballotBoxId));
 	}

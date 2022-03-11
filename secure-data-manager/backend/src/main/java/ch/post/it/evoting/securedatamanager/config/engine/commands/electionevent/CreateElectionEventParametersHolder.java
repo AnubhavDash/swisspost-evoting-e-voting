@@ -6,7 +6,6 @@ package ch.post.it.evoting.securedatamanager.config.engine.commands.electioneven
 import java.nio.file.Path;
 
 import ch.post.it.evoting.domain.election.AuthenticationParams;
-import ch.post.it.evoting.domain.election.ElectionInformationParams;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateElectionEventCertificatePropertiesContainer;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.ConfigurationInput;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent.datapacks.beans.ElectionInputDataPack;
@@ -30,16 +29,14 @@ public class CreateElectionEventParametersHolder {
 
 	private final AuthenticationParams authenticationParams;
 
-	private final ElectionInformationParams electionInformationParams;
-
 	private final String keyForProtectingKeystorePassword;
 	private final CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput;
 	private ConfigurationInput configurationInput;
 
 	public CreateElectionEventParametersHolder(final ElectionInputDataPack electionInputDataPack, final Path outputFolder, final Path electionFolder,
 			final Path offlineFolder, final Path onlineAuthenticationFolder, final Path onlineElectionInformationFolder,
-			final AuthenticationParams authenticationParams, final ElectionInformationParams electionInformationParams,
-			final String keyForProtectingKeystorePassword, final CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput) {
+			final AuthenticationParams authenticationParams, final String keyForProtectingKeystorePassword,
+			final CreateElectionEventCertificatePropertiesContainer certificatePropertiesInput) {
 
 		this.electionInputDataPack = electionInputDataPack;
 		this.outputFolder = outputFolder;
@@ -48,7 +45,6 @@ public class CreateElectionEventParametersHolder {
 		this.onlineAuthenticationFolder = onlineAuthenticationFolder;
 		this.onlineElectionInformationFolder = onlineElectionInformationFolder;
 		this.authenticationParams = authenticationParams;
-		this.electionInformationParams = electionInformationParams;
 		this.keyForProtectingKeystorePassword = keyForProtectingKeystorePassword;
 		this.certificatePropertiesInput = certificatePropertiesInput;
 	}
@@ -71,10 +67,6 @@ public class CreateElectionEventParametersHolder {
 
 	public AuthenticationParams getAuthenticationParams() {
 		return authenticationParams;
-	}
-
-	public ElectionInformationParams getElectionInformationParams() {
-		return electionInformationParams;
 	}
 
 	public ElectionInputDataPack getInputDataPack() {

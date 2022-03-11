@@ -4,18 +4,15 @@
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_AUTHENTICATION;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ELECTORAL_AUTHORITY;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ONLINE;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILES_BASE_DIR;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_AUTH_CONTEXT_DATA;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_AUTH_VOTER_DATA;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_AUTH_CONTEXT_DATA;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_AUTH_VOTER_DATA;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTION_PUBLIC_KEY_JSON;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILE_NAME_SIGNED_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON;
 
@@ -67,7 +64,6 @@ import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreSer
 import ch.post.it.evoting.cryptolib.secretsharing.service.ThresholdSecretSharingService;
 import ch.post.it.evoting.domain.election.AuthenticationContextData;
 import ch.post.it.evoting.domain.election.AuthenticationVoterData;
-import ch.post.it.evoting.domain.election.ElectionInformationContents;
 import ch.post.it.evoting.domain.election.ElectionPublicKey;
 import ch.post.it.evoting.domain.election.ElectoralAuthorityPublicKey;
 import ch.post.it.evoting.domain.election.exceptions.LambdaException;
@@ -250,9 +246,6 @@ public class ElectoralAuthorityService {
 				LOGGER.info("Signing authentication context data");
 				signAuthenticationContextData(electionEventId, privateKey);
 
-				LOGGER.info("Signing election information contents");
-				signElectionInformationContents(electionEventId, privateKey);
-
 				LOGGER.info("Signing electoral authority {}", electoralAuthorityId);
 				signElectoralAuthority(electionEventId, electoralAuthorityId, privateKey);
 
@@ -360,22 +353,6 @@ public class ElectoralAuthorityService {
 
 		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON,
 				CONFIG_FILE_NAME_SIGNED_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON, ElectoralAuthorityPublicKey.class);
-	}
-
-	/**
-	 * Sign election information contents.
-	 *
-	 * @param electionEventId the election event id
-	 * @param privateKey      the private key
-	 * @throws IOException Signals that an I/O exception has occurred.
-	 */
-	private void signElectionInformationContents(final String electionEventId, final PrivateKey privateKey) throws IOException {
-
-		final Path pathToFile = pathResolver.resolve(CONFIG_FILES_BASE_DIR, electionEventId, CONFIG_DIR_NAME_ONLINE,
-				CONFIG_DIR_NAME_ELECTIONINFORMATION);
-
-		signFileDataJson(privateKey, pathToFile, CONFIG_FILE_NAME_ELECTION_INFORMATION_CONTESTS,
-				CONFIG_FILE_NAME_SIGNED_ELECTION_INFORMATION_CONTENTS, ElectionInformationContents.class);
 	}
 
 	/**
