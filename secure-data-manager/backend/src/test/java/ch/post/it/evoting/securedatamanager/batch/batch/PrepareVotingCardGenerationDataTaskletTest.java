@@ -74,15 +74,11 @@ class PrepareVotingCardGenerationDataTaskletTest {
 		final String verificationCardSetCertificatePropertiesPath = "certificateProperties/verificationCardSetX509Certificate.properties";
 		final Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificatePropertiesPath);
 
-		final String credentailSignCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
-		final Properties loadedcredentailSignCertificateProperties = getCertificateParameters(credentailSignCertificatePropertiesPath);
-
-		final String credentailAuthCertificatePropertiesPath = "certificateProperties/credentialSignX509Certificate.properties";
-		final Properties loadedCredentailAuthCertificateProperties = getCertificateParameters(credentailAuthCertificatePropertiesPath);
+		final String credentialAuthCertificatePropertiesPath = "certificateProperties/credentialAuthX509Certificate.properties";
+		final Properties loadedCredentialAuthCertificateProperties = getCertificateParameters(credentialAuthCertificatePropertiesPath);
 
 		createVotingCardSetCertificateProperties.setVerificationCardSetCertificateProperties(loadedVerificationCardSetCertificateProperties);
-		createVotingCardSetCertificateProperties.setCredentialSignCertificateProperties(loadedcredentailSignCertificateProperties);
-		createVotingCardSetCertificateProperties.setCredentialAuthCertificateProperties(loadedCredentailAuthCertificateProperties);
+		createVotingCardSetCertificateProperties.setCredentialAuthCertificateProperties(loadedCredentialAuthCertificateProperties);
 
 		return createVotingCardSetCertificateProperties;
 	}

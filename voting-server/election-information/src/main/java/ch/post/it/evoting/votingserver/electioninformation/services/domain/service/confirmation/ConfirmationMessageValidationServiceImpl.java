@@ -26,7 +26,7 @@ import ch.post.it.evoting.votingserver.electioninformation.services.domain.model
  */
 public class ConfirmationMessageValidationServiceImpl implements ConfirmationMessageValidationService {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(ConfirmationMessageSignatureValidation.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(ConfirmationMessageValidationServiceImpl.class);
 	private static final I18nLoggerMessages I18N = I18nLoggerMessages.getInstance();
 	private final Collection<ConfirmationMessageValidation> validations = new ArrayList<>();
 

@@ -296,15 +296,13 @@ public class VotersHolderInitializer {
 
 	private VotingCardCredentialInputDataPack initializeVotingCardCredentialInputDataPack(final String eeID, final PrivateKey credentialCAPrivKey,
 			final CryptoAPIX509Certificate credentialsCACert, final ConfigurationInput configurationInput) {
-		final CredentialProperties credentialSignProperties;
 		final CredentialProperties credentialAuthProperties;
 
 		final VotingCardCredentialInputDataPack inputDataPack;
-		credentialSignProperties = configurationInput.getCredentialSign();
 
 		credentialAuthProperties = configurationInput.getCredentialAuth();
 
-		inputDataPack = new VotingCardCredentialInputDataPack(credentialSignProperties, credentialAuthProperties);
+		inputDataPack = new VotingCardCredentialInputDataPack(credentialAuthProperties);
 		inputDataPack.setParentKeyPair(new KeyPair(credentialsCACert.getPublicKey(), credentialCAPrivKey));
 
 		inputDataPack.setEeid(eeID);

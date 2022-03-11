@@ -34,7 +34,6 @@ module.exports = (function () {
 		// validate certificate chain
 
 		OV.validateCertificateChain(
-			session('credentials').certificate,
 			session('credentials').certificateAuth,
 			informationsResponse.certificates,
 		);

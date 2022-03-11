@@ -72,9 +72,6 @@ public class VotingCardSetDataGeneratorService {
 	@Value("${tenantID}")
 	private String tenantId;
 
-	@Value("${credential.sign.certificate.properties}")
-	private String credentialSignCertificateProperties;
-
 	@Value("${credential.auth.certificate.properties}")
 	private String credentialAuthCertificateProperties;
 
@@ -199,17 +196,14 @@ public class VotingCardSetDataGeneratorService {
 	private CreateVotingCardSetCertificatePropertiesContainer getCertificateProperties() throws IOException {
 
 		LOGGER.info("Obtaining certificate properties from the following paths:");
-		LOGGER.info(" {}", credentialSignCertificateProperties);
 		LOGGER.info(" {}", credentialAuthCertificateProperties);
 		LOGGER.info(" {}", verificationCardSetCertificateProperties);
 
 		CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
 
-		Properties loadedCredentialSignCertificateProperties = getCertificateParameters(credentialSignCertificateProperties);
 		Properties loadedCredentialAuthCertificateProperties = getCertificateParameters(credentialAuthCertificateProperties);
 		Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificateProperties);
 
-		createVotingCardSetCertificateProperties.setCredentialSignCertificateProperties(loadedCredentialSignCertificateProperties);
 		createVotingCardSetCertificateProperties.setCredentialAuthCertificateProperties(loadedCredentialAuthCertificateProperties);
 		createVotingCardSetCertificateProperties.setVerificationCardSetCertificateProperties(loadedVerificationCardSetCertificateProperties);
 

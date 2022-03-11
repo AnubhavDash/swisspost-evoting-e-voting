@@ -71,14 +71,6 @@ public class Vote {
 	// @NotNull(groups = SyntaxErrorGroup.class)
 	private String verificationCardPKSignature;
 
-	// Signature on the encrypted vote
-	// @NotNull(groups = SyntaxErrorGroup.class)
-	private String signature;
-
-	// Signing certificate
-	// @NotNull(groups = SyntaxErrorGroup.class)
-	private String certificate;
-
 	// Credential identifier
 	@NotNull(groups = SyntaxErrorGroup.class)
 	private String credentialId;
@@ -257,42 +249,6 @@ public class Vote {
 	 */
 	public void setVerificationCardPKSignature(final String verificationCardPKSignature) {
 		this.verificationCardPKSignature = verificationCardPKSignature;
-	}
-
-	/**
-	 * Returns the current value of the field signature.
-	 *
-	 * @return Returns the signature.
-	 */
-	public String getSignature() {
-		return signature;
-	}
-
-	/**
-	 * Sets the value of the field signature.
-	 *
-	 * @param signature The signature to set.
-	 */
-	public void setSignature(final String signature) {
-		this.signature = signature;
-	}
-
-	/**
-	 * Returns the current value of the field certificate.
-	 *
-	 * @return Returns the certificate.
-	 */
-	public String getCertificate() {
-		return certificate;
-	}
-
-	/**
-	 * Sets the value of the field certificate.
-	 *
-	 * @param certificate The certificate to set.
-	 */
-	public void setCertificate(final String certificate) {
-		this.certificate = certificate;
 	}
 
 	/**

@@ -420,7 +420,6 @@ public class VotingCardGenerator implements ItemProcessor<VcIdCombinedReturnCode
 			voterCredentialDataPack = votingCardCredentialDataPackGenerator
 					.generate(holder.getVotingCardCredentialInputDataPack(), replacementsHolder, keystoreSymmetricEncryptionKey, credentialId,
 							holder.getVotingCardSetID(),
-							holder.getCreateVotingCardSetCertificateProperties().getCredentialSignCertificateProperties(),
 							holder.getCreateVotingCardSetCertificateProperties().getCredentialAuthCertificateProperties(),
 							holder.getCredentialCACert(), holder.getElectionCACert());
 

@@ -6,14 +6,10 @@
 			 bean-discovery-mode="all">
 	<decorators>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox.BallotBoxServiceDecorator</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.CredentialIdRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.ElectionDatesRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.MaxNumberOfAllowedVotesDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.service.vote.VoteValidationServiceDecorator</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VerifySignatureRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.service.confirmation.ConfirmationMessageValidationServiceDecorator
-		</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.service.confirmation.ConfirmationMessageSignatureValidationDecorator
 		</class>
 		<class>
 			ch.post.it.evoting.votingserver.electioninformation.services.domain.service.confirmation.ConfirmationMessageElectionDatesValidationDecorator

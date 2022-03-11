@@ -51,33 +51,13 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 	public VotingCardCredentialDataPack generate(final VotingCardCredentialInputDataPack inputDataPack, final ReplacementsHolder replacementsHolder,
 			final char[] keystoreSymmetricEncryptionKey, final String credentialID, final String votingCardSetID,
-			final Properties credentialSignCertificateProperties, final Properties credentialAuthCertificateProperties,
+			final Properties credentialAuthCertificateProperties,
 			final CryptoAPIX509Certificate... parentCerts) throws GeneralCryptoLibException {
 
 		final VotingCardCredentialDataPack dataPack = new VotingCardCredentialDataPack();
 
 		final ExecutionTimeLogger timer = new ExecutionTimeLogger("generateVotingCardCredentialDataPack-Detailed");
-		final KeyPair keyPairSign;
-		try {
-			keyPairSign = asymmetricService.getKeyPairForSigning();
 
-			loggingWriter.log(Level.DEBUG,
-					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_SUCCESS_CREDENTIAL_SIGNING_KEYPAIR_GENERATED)
-							.electionEvent(inputDataPack.getEeid()).user(Constants.ADMIN_ID).objectId(votingCardSetID)
-							.additionalInfo(Constants.C_ID, credentialID).createLogInfo());
-
-			dataPack.setKeyPairSign(keyPairSign);
-
-		} catch (final Exception e) {
-
-			loggingWriter.log(Level.ERROR,
-					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_SIGNING_KEYPAIR)
-							.electionEvent(inputDataPack.getEeid()).user(Constants.ADMIN_ID).objectId(votingCardSetID)
-							.additionalInfo(Constants.C_ID, credentialID).additionalInfo(Constants.ERR_DESC, e.getMessage()).createLogInfo());
-
-			throw new GenerateCredentialDataException(e);
-		}
-		timer.log("generateKeyPairForSigning");
 		final KeyPair keyPairAuth;
 		try {
 			keyPairAuth = asymmetricService.getKeyPairForSigning();
@@ -98,35 +78,9 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 			throw new GenerateCredentialDataException(e);
 		}
+
 		timer.log("generateKeyPairForAuthentication");
-		final CertificateParameters certificateParametersSign = getCertificateParameters(inputDataPack.getCredentialSignProperties(),
-				inputDataPack.getStartDate(), inputDataPack.getEndDate(), replacementsHolder, credentialSignCertificateProperties);
 
-		final CryptoAPIX509Certificate certificateSign;
-		try {
-			certificateSign = createX509Certificate(inputDataPack, certificateParametersSign, keyPairSign);
-
-			loggingWriter.log(Level.DEBUG, new LogContent.LogContentBuilder()
-					.logEvent(ConfigGeneratorLogEvents.GENCREDAT_SUCCESS_CREDENTIAL_ID_SIGNING_CERTIFICATE_GENERATED)
-					.electionEvent(inputDataPack.getEeid()).user(Constants.ADMIN_ID).objectId(votingCardSetID)
-					.additionalInfo(Constants.C_ID, credentialID).additionalInfo(Constants.CERT_CN, certificateSign.getSubjectDn().getCommonName())
-					.additionalInfo(Constants.CERT_SN, certificateSign.getSerialNumber().toString()).createLogInfo());
-
-			dataPack.setCertificateSign(certificateSign);
-
-		} catch (final Exception e) {
-
-			loggingWriter.log(Level.ERROR,
-					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENCREDAT_ERROR_GENERATING_CREDENTIAL_ID_SIGNING_CERTIFICATE)
-							.electionEvent(inputDataPack.getEeid()).user(Constants.ADMIN_ID).objectId(votingCardSetID)
-							.additionalInfo(Constants.C_ID, credentialID)
-							.additionalInfo(Constants.CERT_CN, certificateParametersSign.getUserSubjectCn())
-							.additionalInfo(Constants.ERR_DESC, e.getMessage()).createLogInfo());
-
-			throw new GenerateCredentialDataException(e);
-		}
-
-		timer.log("signCertificate");
 		final CryptoAPIX509Certificate certificateAuth;
 
 		final CertificateParameters certificateParametersAuth = getCertificateParameters(inputDataPack.getCredentialAuthProperties(),
@@ -164,13 +118,8 @@ public class VotingCardCredentialDataPackGenerator extends CredentialDataPackGen
 
 		certs = new CryptoAPIX509Certificate[parentCerts.length + 1];
 
-		certs[0] = certificateSign;
-		System.arraycopy(parentCerts, 0, certs, 1, parentCerts.length);
-
-		setPrivateKeyToKeystore(keyStore, inputDataPack.getCredentialSignProperties().obtainPrivateKeyAlias(), keyPairSign.getPrivate(),
-				keystoreSymmetricEncryptionKey, certs);
-
 		certs[0] = certificateAuth;
+		System.arraycopy(parentCerts, 0, certs, 1, parentCerts.length);
 
 		setPrivateKeyToKeystore(keyStore, inputDataPack.getCredentialAuthProperties().obtainPrivateKeyAlias(), keyPairAuth.getPrivate(),
 				keystoreSymmetricEncryptionKey, certs);

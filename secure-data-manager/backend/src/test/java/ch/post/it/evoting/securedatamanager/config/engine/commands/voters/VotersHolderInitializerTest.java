@@ -100,7 +100,6 @@ class VotersHolderInitializerTest {
 
 		assertNotNull(holder.getVotingCardCredentialInputDataPack());
 		assertEquals("auth_sign", holder.getVotingCardCredentialInputDataPack().getCredentialAuthProperties().getAlias().get("privateKey"));
-		assertEquals("sign", holder.getVotingCardCredentialInputDataPack().getCredentialSignProperties().getAlias().get("privateKey"));
 		assertNotNull(holder.getVotingCardSetCredentialInputDataPack());
 	}
 
