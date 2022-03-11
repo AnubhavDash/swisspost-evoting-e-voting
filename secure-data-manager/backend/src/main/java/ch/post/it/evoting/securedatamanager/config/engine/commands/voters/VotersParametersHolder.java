@@ -18,38 +18,22 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapa
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardSetCredentialInputDataPack;
 
 public class VotersParametersHolder {
-
 	private final int numberVotingCards;
-
 	private final String ballotID;
-
 	private final Ballot ballot;
-
 	private final String ballotBoxID;
-
 	private final String votingCardSetID;
-
 	private final String verificationCardSetID;
-
 	private final String votingCardSetAlias;
-
 	private final String electoralAuthorityID;
-
 	private final Path absoluteBasePath;
-
-	private final int numCredentialsPerFile;
-
-	private final int numProcessors;
-
 	private final String eeID;
-
 	private final ZonedDateTime certificatesStartValidityPeriod;
-
 	private final ZonedDateTime certificatesEndValidityPeriod;
-	private final String keyForProtectingKeystorePassword;
 	private final List<String> choiceCodesEncryptionKey;
 	private final String platformRootCACertificate;
 	private final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties;
+
 	private VotingCardCredentialInputDataPack votingCardInputDataPack;
 	private VotingCardSetCredentialInputDataPack votingCardSetInputDataPack;
 	private VerificationCardCredentialInputDataPack verificationCardCredentialInputDataPack;
@@ -62,9 +46,8 @@ public class VotersParametersHolder {
 
 	public VotersParametersHolder(final int numberVotingCards, final String ballotID, final Ballot ballot, final String ballotBoxID,
 			final String votingCardSetID, final String verificationCardSetID, final String electoralAuthorityID, final Path absoluteBasePath,
-			final int numCredentialsPerFile, final int numProcessors, final String eeID, final ZonedDateTime certificatesStartValidityPeriod,
-			final ZonedDateTime certificatesEndValidityPeriod, final String keyForProtectingKeystorePassword, final String votingCardSetAlias,
-			final List<String> choiceCodesEncryptionKey, final String platformRootCACertificate,
+			final String eeID, final ZonedDateTime certificatesStartValidityPeriod, final ZonedDateTime certificatesEndValidityPeriod,
+			final String votingCardSetAlias, final List<String> choiceCodesEncryptionKey, final String platformRootCACertificate,
 			final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties) {
 		super();
 		this.numberVotingCards = numberVotingCards;
@@ -75,12 +58,9 @@ public class VotersParametersHolder {
 		this.verificationCardSetID = verificationCardSetID;
 		this.electoralAuthorityID = electoralAuthorityID;
 		this.absoluteBasePath = absoluteBasePath;
-		this.numCredentialsPerFile = numCredentialsPerFile;
-		this.numProcessors = numProcessors;
 		this.eeID = eeID;
 		this.certificatesStartValidityPeriod = certificatesStartValidityPeriod;
 		this.certificatesEndValidityPeriod = certificatesEndValidityPeriod;
-		this.keyForProtectingKeystorePassword = keyForProtectingKeystorePassword;
 		this.votingCardSetAlias = votingCardSetAlias;
 		this.choiceCodesEncryptionKey = choiceCodesEncryptionKey;
 		this.platformRootCACertificate = platformRootCACertificate;
@@ -93,10 +73,6 @@ public class VotersParametersHolder {
 
 	public void setServicesCAPrivKey(final PrivateKey servicesCAPrivKey) {
 		this.servicesCAPrivKey = servicesCAPrivKey;
-	}
-
-	public int getNumCredentialsPerFile() {
-		return numCredentialsPerFile;
 	}
 
 	public int getNumberVotingCards() {
@@ -130,14 +106,6 @@ public class VotersParametersHolder {
 
 	public Path getAbsoluteBasePath() {
 		return absoluteBasePath;
-	}
-
-	public boolean hasConcurrentExec() {
-		return numProcessors > 1;
-	}
-
-	public int getNumberProcessors() {
-		return numProcessors;
 	}
 
 	public String getEeid() {
@@ -215,10 +183,6 @@ public class VotersParametersHolder {
 
 	public void setVerificationCardCredentialInputDataPack(final VerificationCardCredentialInputDataPack verificationCardCredentialInputDataPack) {
 		this.verificationCardCredentialInputDataPack = verificationCardCredentialInputDataPack;
-	}
-
-	public String getKeyForProtectingKeystorePassword() {
-		return keyForProtectingKeystorePassword;
 	}
 
 	public String getVotingCardSetAlias() {

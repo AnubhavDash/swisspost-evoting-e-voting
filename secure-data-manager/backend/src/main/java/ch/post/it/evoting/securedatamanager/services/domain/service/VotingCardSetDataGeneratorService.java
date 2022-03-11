@@ -21,11 +21,9 @@ import javax.json.JsonObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.BatchStatus;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters.Type;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
@@ -43,7 +41,6 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.generator.Data
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.VotersParametersHolderAdapter;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
-import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
@@ -56,46 +53,24 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardse
 @Service
 public class VotingCardSetDataGeneratorService {
 
+	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetDataGeneratorService.class);
+
 	// The name of the json parameter number of voting card to generate.
 	private static final String JSON_PARAM_NAME_NR_OF_VC_TO_GENERATE = "numberOfVotingCardsToGenerate";
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetDataGeneratorService.class);
-
-	@Autowired
-	private VotingCardSetRepository votingCardSetRepository;
-
-	@Autowired
-	private BallotBoxRepository ballotBoxRepository;
-
-	@Autowired
-	private ElectionEventRepository electionEventRepository;
-
-	@Autowired
-	private SystemTenantPublicKeyLoader systemTenantPublicKeyLoader;
-
-	@Autowired
-	private PathResolver pathResolver;
-
-	@Autowired
-	private ConfigurationEntityStatusService configurationEntityStatusService;
-
-	@Autowired
-	private ControlComponentKeysAccessorService controlComponentKeysAccessorService;
+	private final VotingCardSetRepository votingCardSetRepository;
+	private final BallotBoxRepository ballotBoxRepository;
+	private final ElectionEventRepository electionEventRepository;
+	private final PathResolver pathResolver;
+	private final ConfigurationEntityStatusService configurationEntityStatusService;
+	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService;
+	private final VotingCardSetProgressManagerService votingCardSetProgressManagerService;
+	private final PlatformRootCAService platformRootCAService;
+	private final ConfigurationService configurationService;
+	private final VotersParametersHolderAdapter votersParametersHolderAdapter;
 
 	@Value("${tenantID}")
 	private String tenantId;
-
-	@Autowired
-	private VotingCardSetProgressManagerService votingCardSetProgressManagerService;
-
-	@Autowired
-	private PlatformRootCAService platformRootCAService;
-
-	@Autowired
-	private ConfigurationService configurationService;
-
-	@Autowired
-	private VotersParametersHolderAdapter votersParametersHolderAdapter;
 
 	@Value("${credential.sign.certificate.properties}")
 	private String credentialSignCertificateProperties;
@@ -107,6 +82,24 @@ public class VotingCardSetDataGeneratorService {
 	private String verificationCardSetCertificateProperties;
 
 	private ExecutorService jobCompletionExecutor;
+
+	public VotingCardSetDataGeneratorService(final VotingCardSetRepository votingCardSetRepository, final BallotBoxRepository ballotBoxRepository,
+			final ElectionEventRepository electionEventRepository, final PathResolver pathResolver,
+			final ConfigurationEntityStatusService configurationEntityStatusService,
+			final ControlComponentKeysAccessorService controlComponentKeysAccessorService,
+			final VotingCardSetProgressManagerService votingCardSetProgressManagerService, final PlatformRootCAService platformRootCAService,
+			final ConfigurationService configurationService, final VotersParametersHolderAdapter votersParametersHolderAdapter) {
+		this.votingCardSetRepository = votingCardSetRepository;
+		this.ballotBoxRepository = ballotBoxRepository;
+		this.electionEventRepository = electionEventRepository;
+		this.pathResolver = pathResolver;
+		this.configurationEntityStatusService = configurationEntityStatusService;
+		this.controlComponentKeysAccessorService = controlComponentKeysAccessorService;
+		this.votingCardSetProgressManagerService = votingCardSetProgressManagerService;
+		this.platformRootCAService = platformRootCAService;
+		this.configurationService = configurationService;
+		this.votersParametersHolderAdapter = votersParametersHolderAdapter;
+	}
 
 	@PostConstruct
 	void setup() {
@@ -168,7 +161,6 @@ public class VotingCardSetDataGeneratorService {
 			// INCLUDE ALIAS INSIDE THE OBJECT...
 			createVotingCardSetInput.setVotingCardSetAlias(votingCardSet.getString(JsonConstants.ALIAS, ""));
 
-			createVotingCardSetInput.setKeyForProtectingKeystorePassword(getPublicKeyForProtectingKeystorePassword());
 			createVotingCardSetInput.setChoiceCodesEncryptionKey(choiceCodeEncryptionKey);
 
 			createVotingCardSetInput.setPlatformRootCACertificate(PemUtils.certificateToPem(platformRootCAService.load()));
@@ -262,9 +254,5 @@ public class VotingCardSetDataGeneratorService {
 				LOGGER.error("Unexpected exception while waiting for job completion.", e);
 			}
 		});
-	}
-
-	private String getPublicKeyForProtectingKeystorePassword() throws IOException {
-		return systemTenantPublicKeyLoader.load(tenantId, "VV", Type.ENCRYPTION);
 	}
 }

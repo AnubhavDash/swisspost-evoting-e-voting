@@ -18,11 +18,8 @@ public class CreateVotingCardSetInput {
 	private String votingCardSetAlias;
 	private String electoralAuthorityID;
 	private String basePath;
-	private int numCredentialsPerFile;
-	private int numProcessors;
 	private String eeID;
 	private String ballotPath;
-	private String keyForProtectingKeystorePassword;
 	private List<String> choiceCodesEncryptionKey;
 	private String platformRootCACertificate;
 	private CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties;
@@ -107,22 +104,6 @@ public class CreateVotingCardSetInput {
 		this.basePath = basePath;
 	}
 
-	public int getNumCredentialsPerFile() {
-		return numCredentialsPerFile;
-	}
-
-	public void setNumCredentialsPerFile(final int numCredentialsPerFile) {
-		this.numCredentialsPerFile = numCredentialsPerFile;
-	}
-
-	public int getNumProcessors() {
-		return numProcessors;
-	}
-
-	public void setNumProcessors(final int numProcessors) {
-		this.numProcessors = numProcessors;
-	}
-
 	public String getEeID() {
 		return eeID;
 	}
@@ -137,14 +118,6 @@ public class CreateVotingCardSetInput {
 
 	public void setElectoralAuthorityID(final String electoralAuthorityID) {
 		this.electoralAuthorityID = electoralAuthorityID;
-	}
-
-	public String getKeyForProtectingKeystorePassword() {
-		return keyForProtectingKeystorePassword;
-	}
-
-	public void setKeyForProtectingKeystorePassword(final String keyForProtectingKeystorePassword) {
-		this.keyForProtectingKeystorePassword = keyForProtectingKeystorePassword;
 	}
 
 	public String getVotingCardSetAlias() {

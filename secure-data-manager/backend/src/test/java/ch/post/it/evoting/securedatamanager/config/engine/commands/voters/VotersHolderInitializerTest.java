@@ -45,13 +45,10 @@ class VotersHolderInitializerTest {
 	private static final String VERIFICATION_CARD_SET_ID = "111111";
 	private static final String VOTING_CARD_SET_ALIAS = "TESTALIAS";
 	private static final String ELECTORAL_AUTHORITY_ID = "222222";
-	private static final String SECURE_DATA_MANAGER_PRIVATE_PRIVATE_KEY_JSON = "secureDataManagerPrivaateKeyJson";
 	private static final String PLATFORM_ROOT_CA_PEM = "platformRootCAPem";
 	private static final String BASE_PATH = "src/test/resources/votingCardSet/";
 	private static final String OUTPUT_PATH = BASE_PATH + "output/20150615125123199000000/314bd34dcf6e4de4b771a92fa3849d3d";
 	private static final String ENRICHED_BALLOT_PATH = BASE_PATH + "input/enrichedBallot.json";
-	private static final String NUMBER_CREDENTIALS_PER_FILE = "1000";
-	private static final String NUMBER_OF_PROCESSORS = "2";
 	private static final String TEST_EE_PROPS = BASE_PATH + "input/input.properties";
 	private static final List<String> CHOICE_CODES_KEY = Collections.singletonList("CHOICE_CODES_KEY");
 
@@ -91,9 +88,8 @@ class VotersHolderInitializerTest {
 		final ZonedDateTime endValidityPeriod = electionStartDate.plusYears(validityPeriod);
 
 		VotersParametersHolder holder = new VotersParametersHolder(Integer.parseInt(NUMBER_VOTING_CARDS), BALLOT_ID, getBallot(), BALLOT_BOX_ID,
-				VOTING_CARD_SET_ID, VERIFICATION_CARD_SET_ID, ELECTORAL_AUTHORITY_ID, Paths.get(OUTPUT_PATH),
-				Integer.parseInt(NUMBER_CREDENTIALS_PER_FILE), Integer.parseInt(NUMBER_OF_PROCESSORS), ELECTION_EVENT_ID, startValidityPeriod,
-				endValidityPeriod, Constants.EMPTY, VOTING_CARD_SET_ALIAS, CHOICE_CODES_KEY, PLATFORM_ROOT_CA_PEM, null);
+				VOTING_CARD_SET_ID, VERIFICATION_CARD_SET_ID, ELECTORAL_AUTHORITY_ID, Paths.get(OUTPUT_PATH), ELECTION_EVENT_ID, startValidityPeriod,
+				endValidityPeriod, VOTING_CARD_SET_ALIAS, CHOICE_CODES_KEY, PLATFORM_ROOT_CA_PEM, null);
 
 		holder = votersHolderInitializer.init(holder, getConfigurationFile());
 

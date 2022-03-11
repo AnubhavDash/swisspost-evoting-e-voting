@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
@@ -36,7 +37,6 @@ import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.batch.core.BatchStatus;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
@@ -54,14 +54,12 @@ import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingC
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.VotersParametersHolderAdapter;
 import ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress.VotingCardSetProgressManagerService;
-import ch.post.it.evoting.securedatamanager.services.domain.service.utils.SystemTenantPublicKeyLoader;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electionevent.ElectionEventRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 @ExtendWith(MockitoExtension.class)
-@ActiveProfiles("test")
 class VotingCardSetDataGeneratorServiceTest {
 
 	private static final String RESOURCES_FOLDER_NAME = "VotingCardSetDataGeneratorServiceImplTest";
@@ -85,7 +83,7 @@ class VotingCardSetDataGeneratorServiceTest {
 
 	@Spy
 	@InjectMocks
-	private final VotingCardSetDataGeneratorService votingCardSetDataGeneratorService = new VotingCardSetDataGeneratorService();
+	private VotingCardSetDataGeneratorService votingCardSetDataGeneratorService;
 
 	@InjectMocks
 	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService = new ControlComponentKeysAccessorService();
@@ -100,9 +98,6 @@ class VotingCardSetDataGeneratorServiceTest {
 	private ElectionEventRepository electionEventRepositoryMock;
 
 	@Mock
-	private SystemTenantPublicKeyLoader systemTenantPublicKeyLoaderMock;
-
-	@Mock
 	private PlatformRootCAService platformRootCAServiceMock;
 
 	@Mock
@@ -113,9 +108,6 @@ class VotingCardSetDataGeneratorServiceTest {
 
 	@Mock
 	private VotingCardSetProgressManagerService votingCardSetProgressManagerService;
-
-	@Mock
-	private ExecutorService jobCompletionExecutor;
 
 	@BeforeAll
 	static void init() throws URISyntaxException, IOException, GeneralCryptoLibException {
@@ -203,8 +195,8 @@ class VotingCardSetDataGeneratorServiceTest {
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "votingCardSetRepository", votingCardSetRepositoryMock);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "ballotBoxRepository", ballotBoxRepositoryMock);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "electionEventRepository", electionEventRepositoryMock);
-		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "systemTenantPublicKeyLoader", systemTenantPublicKeyLoaderMock);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "platformRootCAService", platformRootCAServiceMock);
+		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "jobCompletionExecutor", mock(ExecutorService.class));
 	}
 
 	private void setDefaultMockedValues() {
