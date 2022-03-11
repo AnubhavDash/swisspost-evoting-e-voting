@@ -3,8 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.votingworkflow.services.domain.service;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.core.Is.is;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -12,18 +13,15 @@ import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.votingserver.commons.beans.authentication.AdminBoardCertificates;
-import ch.post.it.evoting.votingserver.commons.beans.authentication.CredentialInformation;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
@@ -35,8 +33,8 @@ import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.vali
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.vote.ValidationVoteResult;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.vote.VoteRepository;
 
-@RunWith(MockitoJUnitRunner.class)
-public class VoteServiceTest {
+@ExtendWith(MockitoExtension.class)
+class VoteServiceImplTest {
 
 	private final String TENANT_ID = "100";
 	private final String ELECTION_EVENT_ID = "1";
@@ -45,14 +43,19 @@ public class VoteServiceTest {
 	private final String CHOICE_CODES = "THECHOICECODES";
 	private final String CHOICE_CODES_COMPUTATION_RESULTS = "THECOMPUTATIONRESULTS";
 	private final String CHOICE_CODES_DECRYPTION_RESULTS = "THEDECRYPTIONRESULTS";
+
 	@InjectMocks
-	private final VoteService sut = new VoteServiceImpl();
+	private VoteServiceImpl voteServiceImpl;
+
 	@Mock
 	private VotingCardStateService votingCardStateService;
+
 	@Mock
 	private ChoiceCodeRepository choiceCodeRepository;
+
 	@Mock
 	private ValidationRepository validationRepository;
+
 	@Mock
 	private AdminBoardCertificateRepository adminBoardCertificateRepository;
 
@@ -60,13 +63,8 @@ public class VoteServiceTest {
 	@Mock
 	private VoteRepository voteRepository;
 
-	@BeforeClass
-	public static void setup() {
-		MockitoAnnotations.initMocks(VoteCastCodeServiceTest.class);
-	}
-
 	@Test
-	public void testValidateAndStoreVoteHappyPath() throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
+	void testValidateAndStoreVoteHappyPath() throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
 
 		VotingCardState votingCardState = new VotingCardState();
 		votingCardState.setState(VotingCardStates.NOT_SENT);
@@ -81,27 +79,22 @@ public class VoteServiceTest {
 
 		Vote vote = mock(Vote.class);
 
-		CredentialInformation credentialInformation = mock(CredentialInformation.class);
-
 		when(votingCardStateService.getVotingCardState(anyString(), anyString(), anyString())).thenReturn(votingCardState);
-
 		when(validationRepository.validateVote(anyString(), anyString(), any())).thenReturn(successValidationVoteResult);
-
 		when(choiceCodeRepository.generateChoiceCodes(anyString(), anyString(), anyString(), any())).thenReturn(choiceCode);
 
 		AdminBoardCertificates adminBoardCertificates = mock(AdminBoardCertificates.class);
 
 		when(adminBoardCertificateRepository.findByTenantElectionEventCertificates(anyString(), anyString())).thenReturn(adminBoardCertificates);
 
-		ValidationVoteResult validationVoteResult = sut
+		ValidationVoteResult validationVoteResult = voteServiceImpl
 				.validateVoteAndStore(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vote, "");
 
-		assertThat(validationVoteResult.isValid(), is(true));
-
+		assertTrue(validationVoteResult.isValid());
 	}
 
 	@Test
-	public void testValidateAndStoreVoteWhenVotingCardIsBlockedAndGetNotValidResult()
+	void testValidateAndStoreVoteWhenVotingCardIsBlockedAndGetNotValidResult()
 			throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
 
 		VotingCardState votingCardState = new VotingCardState();
@@ -111,26 +104,23 @@ public class VoteServiceTest {
 
 		when(votingCardStateService.getVotingCardState(anyString(), anyString(), anyString())).thenReturn(votingCardState);
 
-		ValidationVoteResult validationVoteResult = sut
+		ValidationVoteResult validationVoteResult = voteServiceImpl
 				.validateVoteAndStore(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vote, "");
 
 		String[] errorArgs = validationVoteResult.getValidationError().getErrorArgs();
 
-		assertThat(validationVoteResult.isValid(), is(false));
-		assertThat((VotingCardStates.BLOCKED.name()), is(errorArgs[0]));
-
+		assertFalse(validationVoteResult.isValid());
+		assertEquals(VotingCardStates.BLOCKED.name(), errorArgs[0]);
 	}
 
 	@Test
-	public void testValidateAndStoreVoteWhenVotingCardDidNotVoteAndGetValidResult()
+	void testValidateAndStoreVoteWhenVotingCardDidNotVoteAndGetValidResult()
 			throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
 
 		VotingCardState votingCardState = new VotingCardState();
 		votingCardState.setState(VotingCardStates.NOT_SENT);
 
 		Vote vote = mock(Vote.class);
-
-		CredentialInformation credentialInformation = mock(CredentialInformation.class);
 
 		ShortChoiceReturnCodeAndComputeResults choiceCode = new ShortChoiceReturnCodeAndComputeResults();
 		choiceCode.setShortChoiceReturnCodes(CHOICE_CODES);
@@ -148,15 +138,14 @@ public class VoteServiceTest {
 
 		when(adminBoardCertificateRepository.findByTenantElectionEventCertificates(anyString(), anyString())).thenReturn(adminBoardCertificates);
 
-		ValidationVoteResult validationVoteResult = sut
+		ValidationVoteResult validationVoteResult = voteServiceImpl
 				.validateVoteAndStore(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vote, "");
 
-		assertThat(validationVoteResult.isValid(), is(true));
-
+		assertTrue(validationVoteResult.isValid());
 	}
 
 	@Test
-	public void testValidateAndStoreVoteWhenVotingCardDidNotVoteAndGetNotValidResult()
+	void testValidateAndStoreVoteWhenVotingCardDidNotVoteAndGetNotValidResult()
 			throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
 
 		VotingCardState votingCardState = new VotingCardState();
@@ -173,15 +162,14 @@ public class VoteServiceTest {
 		when(validationRepository.validateVote(anyString(), anyString(), any())).thenReturn(successValidationVoteResult);
 		when(votingCardStateService.getVotingCardState(anyString(), anyString(), anyString())).thenReturn(votingCardState);
 
-		ValidationVoteResult validationVoteResult = sut
+		ValidationVoteResult validationVoteResult = voteServiceImpl
 				.validateVoteAndStore(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vote, "");
 
-		assertThat(validationVoteResult.isValid(), is(false));
-
+		assertFalse(validationVoteResult.isValid());
 	}
 
 	@Test
-	public void testValidateAndStoreVoteWhenVotingCardAlreadyVotedAndGetNotValidResult()
+	void testValidateAndStoreVoteWhenVotingCardAlreadyVotedAndGetNotValidResult()
 			throws ApplicationException, IOException, DuplicateEntryException, ResourceNotFoundException {
 
 		VotingCardState votingCardState = new VotingCardState();
@@ -191,11 +179,10 @@ public class VoteServiceTest {
 
 		when(votingCardStateService.getVotingCardState(anyString(), anyString(), anyString())).thenReturn(votingCardState);
 
-		ValidationVoteResult validationVoteResult = sut
+		ValidationVoteResult validationVoteResult = voteServiceImpl
 				.validateVoteAndStore(TENANT_ID, ELECTION_EVENT_ID, VOTING_CARD_ID, VERIFICATION_CARD_ID, vote, "");
 
-		assertThat(validationVoteResult.isValid(), is(false));
-
+		assertFalse(validationVoteResult.isValid());
 	}
 
 }
