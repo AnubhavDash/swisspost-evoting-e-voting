@@ -38,7 +38,6 @@ import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
@@ -165,16 +164,14 @@ public class MixDecryptMessageConsumer {
 
 		LOGGER.info("Signing mixnet payload...");
 
-		final byte[] payloadHash = hashPayload(payload);
 		final PrivateKey ccnSigningKey = ccmjKeyService.getSigningKey(electionEventId);
 		final X509Certificate[] ccnCertificateChain = ccmjKeyService.getVerificationCertificateChain(electionEventId);
-		final CryptoPrimitivesPayloadSignature signature = signatureService.sign(payloadHash, ccnSigningKey, ccnCertificateChain);
 
-		payload.setSignature(signature);
+		MixnetShufflePayload signedPayload = signatureService.sign(payload, ccnSigningKey, ccnCertificateChain);
 
 		LOGGER.info("Payload signed, sending mixnet state to queue {}{}.", MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
 
-		mixnetState = new MixnetState(mixnetState.getNodeToVisit(), payload, mixnetState.getRetryCount(), null);
+		mixnetState = new MixnetState(mixnetState.getNodeToVisit(), signedPayload, mixnetState.getRetryCount(), null);
 		send(mixnetState);
 	}
 
@@ -204,11 +201,8 @@ public class MixDecryptMessageConsumer {
 			LOGGER.error(errorMessage);
 		} else {
 			LOGGER.info("Verifying signature...");
-			final CryptoPrimitivesPayloadSignature signature = payload.getSignature();
-			final byte[] payloadHash = hashPayload(payload);
-
 			try {
-				final boolean validSignature = signatureService.verify(signature, ccmjKeyService.getPlatformCACertificate(), payloadHash);
+				final boolean validSignature = signatureService.verify(payload, ccmjKeyService.getPlatformCACertificate());
 
 				if (!validSignature) {
 					final String errorMessage = "Invalid signature.";

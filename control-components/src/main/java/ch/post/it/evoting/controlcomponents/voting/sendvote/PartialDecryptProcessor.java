@@ -38,7 +38,6 @@ import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
@@ -59,7 +58,6 @@ public class PartialDecryptProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PartialDecryptProcessor.class);
 
-	private final HashService hashService;
 	private final KeysManager keysManager;
 	private final ObjectMapper objectMapper;
 	private final CommandService commandService;
@@ -74,7 +72,6 @@ public class PartialDecryptProcessor {
 	private int nodeId;
 
 	public PartialDecryptProcessor(
-			final HashService hashService,
 			final KeysManager keysManager,
 			final ObjectMapper objectMapper,
 			final CommandService commandService,
@@ -82,7 +79,6 @@ public class PartialDecryptProcessor {
 			final PartialDecryptService partialDecryptService,
 			final ElectionSigningKeysService electionSigningKeysService,
 			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
-		this.hashService = hashService;
 		this.keysManager = keysManager;
 		this.objectMapper = objectMapper;
 		this.commandService = commandService;
@@ -202,15 +198,13 @@ public class PartialDecryptProcessor {
 		final PartiallyDecryptedEncryptedPCCPayload payload = new PartiallyDecryptedEncryptedPCCPayload(gqGroup, partiallyDecryptedEncryptedPCC,
 				requestId);
 
-		final byte[] payloadHash = hashService.recursiveHash(payload);
 		final PrivateKey signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
 		final X509Certificate[] certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
 
-		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService.sign(payloadHash, signingKey, certificateChain);
-		payload.setSignature(signature);
+		final PartiallyDecryptedEncryptedPCCPayload signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
 		LOGGER.info("Successfully signed partially decrypted encrypted pcc payload. [contextIds: {}]", contextIds);
 
-		return payload;
+		return signedPayload;
 	}
 
 	private void sendResponse(final String correlationId, final byte[] payloadBytes, final boolean replay) {

@@ -87,7 +87,7 @@ msgstr ""
 msgid "Ballot sealed"
 msgstr ""
 
-#: contests\services\candidates-only.service.js:72
+#: contests\services\candidates-only.service.js:49
 msgid "Blank vote is not allowed. Please make your choice from the options provided below."
 msgstr ""
 
@@ -918,19 +918,6 @@ msgstr ""
 
 #: views\modals\help.tpl.html:325
 msgid "The following special characters:"
-msgstr ""
-
-#: contests\services\options.service.js:19
-msgid "The selection is not completed. Make sure you choose an answer for the highlighted questions."
-msgstr ""
-
-#: contests\services\candidates-only.service.js:51
-#: contests\services\lists-and-candidates.service.js:79
-msgid "The selection is not completed. Make sure you choose at least {{min}} candidate/s."
-msgstr ""
-
-#: contests\services\lists-and-candidates.service.js:72
-msgid "The selection is not completed. Make sure you choose at least {{min}} list/s."
 msgstr ""
 
 #: contests\components\candidate-pre-selector.tpl.html:50

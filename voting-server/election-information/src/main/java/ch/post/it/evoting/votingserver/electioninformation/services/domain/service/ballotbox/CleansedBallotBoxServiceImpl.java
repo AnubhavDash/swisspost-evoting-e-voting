@@ -219,7 +219,6 @@ public class CleansedBallotBoxServiceImpl implements CleansedBallotBoxService {
 	 * @return the electoral authority public key
 	 * @throws ResourceNotFoundException if the electoral authority key is not found
 	 * @throws GeneralCryptoLibException if there was a problem de-serialising the electoral authority key
-	 * @throws IOException
 	 */
 	private ElGamalPublicKey getVoteEncryptionKey(final String tenantId, final String electionEventId, final String electoralAuthorityId)
 			throws ResourceNotFoundException, GeneralCryptoLibException, IOException {

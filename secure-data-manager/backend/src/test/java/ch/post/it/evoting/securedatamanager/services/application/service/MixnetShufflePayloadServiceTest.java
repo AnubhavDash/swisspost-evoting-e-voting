@@ -74,7 +74,7 @@ class MixnetShufflePayloadServiceTest {
 
 		@Bean
 		CryptolibPayloadSignatureService cryptolibPayloadSignatureService(final AsymmetricServiceAPI asymmetricService) {
-			return new CryptolibPayloadSignatureService(asymmetricService);
+			return new CryptolibPayloadSignatureService(asymmetricService,hashService());
 		}
 
 		@Bean
@@ -94,7 +94,7 @@ class MixnetShufflePayloadServiceTest {
 
 	@Nested
 	@DisplayName("calling areOnlinePayloadSignaturesValid")
-	class AreOnlinePayloadSignaturesValid {
+	class AreOnlinePayloadSignaturesValidTest {
 
 		private final String electionEventId = "426b2de832ac4cf384af0f68bb2b5d20";
 		private final String ballotId = "0fca7e83f8cf41acb2a48b67b2e37a71";

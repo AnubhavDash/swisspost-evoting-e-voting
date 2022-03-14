@@ -23,7 +23,6 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import com.google.common.collect.ImmutableList;
@@ -35,12 +34,10 @@ import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetFinalPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -75,7 +72,6 @@ public class MixOfflineFacade {
 	private final VotePrimeFactorsFileRepository votePrimeFactorsFileRepository;
 	private final BallotService ballotService;
 	private final MixDecryptService mixDecryptService;
-	private final HashService hashService;
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
 	private final AdminBoardService adminBoardService;
 	private final MixnetShufflePayloadService mixnetShufflePayloadService;
@@ -86,8 +82,7 @@ public class MixOfflineFacade {
 			final ConfigurationEntityStatusService configurationEntityStatusService, final FactorizeService factorizeService,
 			final VotePrimeFactorsFileRepository votePrimeFactorsFileRepository, final BallotService ballotService,
 			final MixDecryptService mixDecryptService,
-			@Qualifier("cryptoPrimitivesHashService")
-			final HashService hashService, final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
+			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
 			final AdminBoardService adminBoardService, final MixnetShufflePayloadService mixnetShufflePayloadService) {
 		this.ballotBoxService = ballotBoxService;
 		this.ballotBoxRepository = ballotBoxRepository;
@@ -98,7 +93,6 @@ public class MixOfflineFacade {
 		this.votePrimeFactorsFileRepository = votePrimeFactorsFileRepository;
 		this.ballotService = ballotService;
 		this.mixDecryptService = mixDecryptService;
-		this.hashService = hashService;
 		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
 		this.adminBoardService = adminBoardService;
 		this.mixnetShufflePayloadService = mixnetShufflePayloadService;
@@ -223,16 +217,13 @@ public class MixOfflineFacade {
 		LOGGER.info("Mixing duration was {}", Duration.between(start, Instant.now()));
 
 		final MixnetFinalPayload payload = new MixnetFinalPayload(encryptionGroup, mixingResult.getVerifiableShuffle().orElse(null),
-				mixingResult.getVerifiablePlaintextDecryption(), remainingElectionPublicKey, null);
+				mixingResult.getVerifiablePlaintextDecryption(), remainingElectionPublicKey);
 
-		final byte[] payloadHash = hashPayload(payload);
-		final CryptoPrimitivesPayloadSignature signature;
 		try {
-			signature = cryptolibPayloadSignatureService.sign(payloadHash, administrationBoardSigningKey, signingCertificateChain);
+  			cryptolibPayloadSignatureService.sign(payload, administrationBoardSigningKey, signingCertificateChain);
 		} catch (final PayloadSignatureException e) {
 			throw new IllegalArgumentException("Cannot create payload signature", e);
 		}
-		payload.setSignature(signature);
 
 		return payload;
 	}
@@ -250,16 +241,5 @@ public class MixOfflineFacade {
 			throw new IllegalArgumentException("Could not retrieve the electoral board secret key from the json format", e);
 		}
 		return privateKeyCryptoLib;
-	}
-
-	private byte[] hashPayload(final MixnetFinalPayload payload) {
-		if (payload.getVerifiableShuffle().isPresent()) {
-			return hashService.recursiveHash(payload.getEncryptionGroup(), payload.getVerifiableShuffle().orElse(null),
-					payload.getVerifiablePlaintextDecryption().getDecryptedVotes(), payload.getVerifiablePlaintextDecryption().getDecryptionProofs(),
-					payload.getPreviousRemainingElectionPublicKey());
-		} else {
-			return hashService.recursiveHash(payload.getEncryptionGroup(), payload.getVerifiablePlaintextDecryption().getDecryptedVotes(),
-					payload.getVerifiablePlaintextDecryption().getDecryptionProofs(), payload.getPreviousRemainingElectionPublicKey());
-		}
 	}
 }

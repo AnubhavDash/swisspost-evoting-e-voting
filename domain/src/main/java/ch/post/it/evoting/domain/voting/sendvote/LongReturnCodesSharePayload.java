@@ -13,14 +13,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.SignedPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 
 @JsonDeserialize(using = LongReturnCodesSharePayloadDeserializer.class)
 @JsonPropertyOrder({ "encryptionGroup", "longReturnCodesShare", "signature" })
-public class LongReturnCodesSharePayload implements HashableList {
+public class LongReturnCodesSharePayload implements SignedPayload {
 
 	@JsonProperty
 	private final GqGroup encryptionGroup;
@@ -61,10 +61,12 @@ public class LongReturnCodesSharePayload implements HashableList {
 		return longReturnCodesShare;
 	}
 
+	@Override
 	public CryptoPrimitivesPayloadSignature getSignature() {
 		return signature;
 	}
 
+	@Override
 	public void setSignature(final CryptoPrimitivesPayloadSignature signature) {
 		this.signature = checkNotNull(signature);
 	}

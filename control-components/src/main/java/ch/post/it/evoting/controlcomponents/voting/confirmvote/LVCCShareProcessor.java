@@ -35,7 +35,6 @@ import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysSer
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
@@ -59,7 +58,6 @@ public class LVCCShareProcessor {
 
 	private final ObjectMapper mapper;
 	private final KeysManager keysManager;
-	private final HashService hashService;
 	private final RabbitTemplate rabbitTemplate;
 	private final CommandService commandService;
 	private final LVCCShareService lvccShareService;
@@ -74,7 +72,6 @@ public class LVCCShareProcessor {
 	LVCCShareProcessor(
 			final ObjectMapper mapper,
 			final KeysManager keysManager,
-			final HashService hashService,
 			final RabbitTemplate rabbitTemplate,
 			final CommandService commandService,
 			final LVCCShareService lvccShareService,
@@ -83,7 +80,6 @@ public class LVCCShareProcessor {
 		this.rabbitTemplate = rabbitTemplate;
 		this.lvccShareService = lvccShareService;
 		this.keysManager = keysManager;
-		this.hashService = hashService;
 		this.mapper = mapper;
 		this.commandService = commandService;
 		this.electionSigningKeysService = electionSigningKeysService;
@@ -189,15 +185,13 @@ public class LVCCShareProcessor {
 
 		final LongReturnCodesSharePayload responsePayload = new LongReturnCodesSharePayload(gqGroup, longVoteCastReturnCodesShare);
 
-		final byte[] payloadHash = hashService.recursiveHash(responsePayload);
 		final PrivateKey signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
 		final X509Certificate[] certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
 
-		final CryptoPrimitivesPayloadSignature payloadSignature = payloadSignatureService.sign(payloadHash, signingKey, certificateChain);
-		responsePayload.setSignature(payloadSignature);
+		final LongReturnCodesSharePayload signedPayload = payloadSignatureService.sign(responsePayload, signingKey, certificateChain);
 		LOGGER.info("Successfully signed response payload. [contextIds: {}]", contextIds);
 
-		return responsePayload;
+		return signedPayload;
 	}
 
 	private void sendResponse(final String correlationId, final byte[] payloadBytes, final boolean replay) {

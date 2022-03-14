@@ -35,16 +35,14 @@ import org.springframework.test.context.ActiveProfiles;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeyServicesMock;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
-import ch.post.it.evoting.controlcomponents.tally.mixonline.MixDecryptMessageConsumer;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -87,12 +85,9 @@ class MixDecryptMessageConsumerTest {
 		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalGenerator.genRandomPublicKey(2);
 
 		payload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, encryptedVotes, electionPublicKey);
-		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(payload);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
-		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
-				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
-		payload.setSignature(signature);
+		payload = cryptolibPayloadSignatureService.sign(payload, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
 	}
 
 	@Test
@@ -145,16 +140,14 @@ class MixDecryptMessageConsumerTest {
 		final ElGamalGenerator otherGenerator = new ElGamalGenerator(otherGqGroup);
 		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(otherGenerator.genRandomCiphertextVector(2, 1));
 		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(2);
-		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes,
-				otherElectionPublicKey);
-		final byte[] payloadHash = mixDecryptMessageConsumer.hashPayload(otherPayload);
+		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
-		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService
-				.sign(payloadHash, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
-		otherPayload.setSignature(signature);
+		final MixnetInitialPayload otherSignedPayload = cryptolibPayloadSignatureService.sign(otherPayload,
+				electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID),
+				certificateChain);
 
-		final MixnetState mixnetState = new MixnetState(1, otherPayload, 5, null);
+		final MixnetState mixnetState = new MixnetState(1, otherSignedPayload, 5, null);
 		final Message message = createMessage(mixnetState);
 
 		mixDecryptMessageConsumer.onMessage(message);
@@ -228,7 +221,7 @@ class MixDecryptMessageConsumerTest {
 
 		@Bean
 		@Primary
-		public ElectionSigningKeysService getMockElectionSigningKeysService() throws GeneralCryptoLibException, KeyManagementException {
+		public ElectionSigningKeysService getMockElectionSigningKeysService() throws KeyManagementException {
 			return KEY_SERVICES_MOCK.electionSigningKeysService();
 		}
 	}

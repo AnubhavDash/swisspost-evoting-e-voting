@@ -48,7 +48,6 @@ import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationRequestPayload;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
@@ -300,9 +299,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		final X509Certificate[] certificateChain = adminBoardService.getCertificateChain(precomputeContext.getAdminBoardId());
 
 		// Hash and sign the payload.
-		final byte[] payloadHash = hashService.recursiveHash(payload);
-		final CryptoPrimitivesPayloadSignature signature = payloadSignatureService.sign(payloadHash, signingKey, certificateChain);
-		payload.setSignature(signature);
+		payloadSignatureService.sign(payload, signingKey, certificateChain);
 	}
 
 	/**

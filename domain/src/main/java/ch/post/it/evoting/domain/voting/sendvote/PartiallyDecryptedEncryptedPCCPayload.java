@@ -13,15 +13,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.SignedPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 
 @JsonDeserialize(using = PartiallyDecryptedEncryptedPCCPayloadDeserializer.class)
 @JsonPropertyOrder({ "encryptionGroup", "partiallyDecryptedEncryptedPCC", "requestId", "signature" })
-public class PartiallyDecryptedEncryptedPCCPayload implements HashableList {
+public class PartiallyDecryptedEncryptedPCCPayload implements SignedPayload {
 
 	@JsonProperty
 	private final GqGroup encryptionGroup;

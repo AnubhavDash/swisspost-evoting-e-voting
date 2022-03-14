@@ -136,7 +136,7 @@ class MixOfflineFacadeTest {
 		final AdminBoardService adminBoardService = mock(AdminBoardService.class);
 
 		mixFacade = new MixOfflineFacade(ballotBoxService, ballotBoxRepository, shufflepayloadFileRepository, finalPayloadFileRepository,
-				configurationEntityStatusService, factorizeService, votePrimeFactorsFileRepository, ballotService, mixDecryptService, hashService,
+				configurationEntityStatusService, factorizeService, votePrimeFactorsFileRepository, ballotService, mixDecryptService,
 				signatureService, adminBoardService, mixnetShufflePayloadService);
 	}
 

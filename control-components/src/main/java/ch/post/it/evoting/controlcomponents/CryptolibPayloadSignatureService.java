@@ -15,45 +15,52 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.SignedPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
+
 
 @Service
 public class CryptolibPayloadSignatureService {
 
 	private final AsymmetricServiceAPI asymmetricService;
+	private final HashService hashService;
 
 	@Autowired
-	public CryptolibPayloadSignatureService(final AsymmetricServiceAPI asymmetricService) {
+	public CryptolibPayloadSignatureService(final AsymmetricServiceAPI asymmetricService,final HashService hashService) {
 		this.asymmetricService = checkNotNull(asymmetricService);
+		this.hashService = checkNotNull(hashService);
 	}
 
-	public CryptoPrimitivesPayloadSignature sign(final byte[] payloadHash, final PrivateKey signingKey, final X509Certificate[] certificateChain)
+	public <P extends SignedPayload> P sign(final P payload, final PrivateKey signingKey, final X509Certificate[] certificateChain)
 			throws PayloadSignatureException {
 
-		checkNotNull(payloadHash);
+		checkNotNull(payload);
 		checkNotNull(signingKey);
 		checkNotNull(certificateChain);
 
 		final byte[] signature;
 		try {
+			final byte[] payloadHash = hashService.recursiveHash(payload);
 			signature = asymmetricService.sign(signingKey, payloadHash);
 		} catch (final GeneralCryptoLibException e) {
 			throw new PayloadSignatureException("Failed to sign payload hash: " + e.getMessage());
 		}
 
-		return new CryptoPrimitivesPayloadSignature(signature, certificateChain);
+		payload.setSignature(new CryptoPrimitivesPayloadSignature(signature, certificateChain));
+
+		return payload;
 	}
 
-	public boolean verify(final CryptoPrimitivesPayloadSignature signature, final X509Certificate platformRootCA, final byte[] payloadHash)
-			throws PayloadVerificationException {
+	public boolean verify(final SignedPayload payload, final X509Certificate platformRootCA) throws PayloadVerificationException {
 
-		checkNotNull(signature);
+		checkNotNull(payload);
+		checkNotNull(payload.getSignature());
 		checkNotNull(platformRootCA);
-		checkNotNull(payloadHash);
 
-		final X509Certificate[] certificateChain = signature.getCertificateChain();
+		final X509Certificate[] certificateChain = payload.getSignature().getCertificateChain();
 
 		try {
 			// Verify certificate chain
@@ -62,7 +69,8 @@ public class CryptolibPayloadSignatureService {
 			}
 			// Verify signature
 			final PublicKey publicKey = certificateChain[0].getPublicKey();
-			return asymmetricService.verifySignature(signature.getSignatureContents(), publicKey, payloadHash);
+			final byte[] payloadHash = hashService.recursiveHash(payload);
+			return asymmetricService.verifySignature(payload.getSignature().getSignatureContents(), publicKey, payloadHash);
 		} catch (final GeneralCryptoLibException e) {
 			throw new PayloadVerificationException(e);
 		}

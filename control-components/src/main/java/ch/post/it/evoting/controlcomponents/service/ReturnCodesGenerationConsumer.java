@@ -59,10 +59,8 @@ import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerati
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationOutput;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationRequestPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationResponsePayload;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -92,7 +90,6 @@ public class ReturnCodesGenerationConsumer {
 	private final ReturnCodesKeyRepository returnCodesKeyRepository;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final HashService hashService;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final ObjectMapper objectMapper;
 	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
@@ -109,7 +106,6 @@ public class ReturnCodesGenerationConsumer {
 			final ReturnCodesKeyRepository returnCodesKeyRepository,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
-			final HashService hashService,
 			final ObjectMapper objectMapper,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
@@ -122,7 +118,6 @@ public class ReturnCodesGenerationConsumer {
 		this.returnCodesKeyRepository = returnCodesKeyRepository;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.payloadSignatureService = payloadSignatureService;
-		this.hashService = hashService;
 		this.objectMapper = objectMapper;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
@@ -298,9 +293,7 @@ public class ReturnCodesGenerationConsumer {
 			throw new MissingSignatureException(payloadId);
 		}
 
-		final byte[] payloadHash = hashService.recursiveHash(payload);
-		final boolean isPayloadSignatureValid = payloadSignatureService
-				.verify(payload.getSignature(), returnCodesKeyRepository.getPlatformCACertificate(), payloadHash);
+		final boolean isPayloadSignatureValid = payloadSignatureService.verify(payload, returnCodesKeyRepository.getPlatformCACertificate());
 
 		if (!isPayloadSignatureValid) {
 			LOGGER.warn("REJECTED payload {} because the signature is not valid.", payloadId);
@@ -411,24 +404,21 @@ public class ReturnCodesGenerationConsumer {
 
 		final int chunkId = choiceCodeGenerationDTO.getPayload().getChunkId();
 
-		final ReturnCodeGenerationResponsePayload resPayload = new ReturnCodeGenerationResponsePayload(
+		final ReturnCodeGenerationResponsePayload responsePayload = new ReturnCodeGenerationResponsePayload(
 				choiceCodeGenerationDTO.getPayload().getTenantId(), electionEventId, verificationCardSetId, chunkId, gqGroup,
 				returnCodeGenerationOutputList, nodeID);
 
 		// Sign response payload.
-		final byte[] responsePayloadHash = hashService.recursiveHash(resPayload);
-		final CryptoPrimitivesPayloadSignature payloadSignature = payloadSignatureService
-				.sign(responsePayloadHash, electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
-						electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
-
-		resPayload.setSignature(payloadSignature);
+		final ReturnCodeGenerationResponsePayload signedPayload = payloadSignatureService.sign(responsePayload,
+				electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
+				electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
 
 		LOGGER.info(
 				"Successfully signed the payload after the Return Code generation for electionEventId {}, verificationCardSetId {} and chunkID {}.",
 				electionEventId, verificationCardSetId, chunkId);
 
-		final ChoiceCodeGenerationDTO<ReturnCodeGenerationResponsePayload> choiceCodeGenerationDTOResponse = new ChoiceCodeGenerationDTO<>(
-				choiceCodeGenerationDTO.getCorrelationId(), choiceCodeGenerationDTO.getRequestId(), resPayload);
+		final ChoiceCodeGenerationDTO<ReturnCodeGenerationResponsePayload> choiceCodeGenerationDTOResponse =
+				new ChoiceCodeGenerationDTO<>(choiceCodeGenerationDTO.getCorrelationId(), choiceCodeGenerationDTO.getRequestId(), signedPayload);
 
 		final String responseJson;
 		try {

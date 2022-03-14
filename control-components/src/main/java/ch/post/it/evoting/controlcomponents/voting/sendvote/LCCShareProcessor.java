@@ -211,9 +211,7 @@ public class LCCShareProcessor {
 
 		// Verify signature of the received PartiallyDecryptedEncryptedPCCPayload.
 		final X509Certificate platformCACertificate = keysManager.getPlatformCACertificate();
-		final byte[] receivedPayloadHash = hashService.recursiveHash(receivedPCCPayload);
-		final boolean signatureValid = cryptolibPayloadSignatureService.verify(receivedPCCPayload.getSignature(), platformCACertificate,
-				receivedPayloadHash);
+		final boolean signatureValid = cryptolibPayloadSignatureService.verify(receivedPCCPayload, platformCACertificate);
 
 		if (!signatureValid) {
 			throw new InvalidPayloadSignatureException(PartiallyDecryptedEncryptedPCCPayload.class, String.format("[contextIds: %s]", contextIds));
@@ -234,15 +232,13 @@ public class LCCShareProcessor {
 		// Create and sign response payload.
 		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longReturnCodesShare);
 
-		final byte[] payloadHash = hashService.recursiveHash(payload);
 		final PrivateKey signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
 		final X509Certificate[] certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
 
-		final CryptoPrimitivesPayloadSignature signature = cryptolibPayloadSignatureService.sign(payloadHash, signingKey, certificateChain);
-		payload.setSignature(signature);
+		final LongReturnCodesSharePayload signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
 		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
 
-		return payload;
+		return signedPayload;
 	}
 
 	private void sendResponse(final String correlationId, final byte[] payloadBytes, final boolean replay) {
