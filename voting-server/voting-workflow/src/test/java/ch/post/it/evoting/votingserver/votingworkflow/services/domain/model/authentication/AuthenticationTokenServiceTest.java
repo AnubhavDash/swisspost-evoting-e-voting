@@ -120,7 +120,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -164,7 +163,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -197,7 +195,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -232,7 +229,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -268,7 +264,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -305,7 +300,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -344,7 +338,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();
@@ -385,7 +378,6 @@ public class AuthenticationTokenServiceTest {
 
 		Verification verificationMock = new Verification();
 		verificationMock.setId("1");
-		verificationMock.setSignedVerificationPublicKey("1");
 		verificationMock.setVerificationCardKeystore("1");
 
 		VerificationSet verificationSetMock = new VerificationSet();

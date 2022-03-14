@@ -83,18 +83,6 @@ module.exports = (function () {
 			tokensResponse.authenticationToken.voterInformation.verificationCardId,
 		);
 
-		// store the verification card publicKey
-		session(
-			'verificationCardPublicKey',
-			JSON.parse(
-				codec.utf8Decode(
-					codec.base64Decode(
-						tokensResponse.verificationCard.signedVerificationPublicKey,
-					),
-				),
-			),
-		);
-
 		// parse credentials from verification card data
 		session(
 			'verificationCardSecret',

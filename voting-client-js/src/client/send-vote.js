@@ -45,7 +45,6 @@ module.exports = (function () {
 			votersSelections,
 			primitivesParams.electionPublicKey,
 			primitivesParams.choiceReturnCodesEncryptionPublicKey,
-			primitivesParams.verificationCardPublicKey,
 			primitivesParams.verificationCardSecretKey,
 			config('electionEventId')
 		);
@@ -68,8 +67,6 @@ module.exports = (function () {
 			encryptedOptions: serializedEncryptedVote,
 			encryptedPartialChoiceCodes: serializedEncryptedPartialChoiceReturnCodes,
 			correctnessIds: serializedCorrectnessIds,
-			verificationCardPublicKey: session('verificationCardPublicKey').publicKey,
-			verificationCardPKSignature: session('verificationCardPublicKey').signature,
 			credentialId: session('credentials').credentialId,
 			exponentiationProof: serializedExponentiationProof,
 			plaintextEqualityProof: serializedPlaintextEqualityProof,

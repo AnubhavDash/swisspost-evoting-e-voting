@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.votingserver.votingworkflow.services.infrastructure.remote;
 
-import java.io.IOException;
-
 import javax.ejb.Stateless;
 import javax.inject.Inject;
 
@@ -58,7 +56,7 @@ public class VerificationRepositoryImpl implements VerificationRepository {
 	 */
 	@Override
 	public Verification findByTenantElectionEventVotingCard(String tenantId, String electionEventId, String verificationCardId)
-			throws ResourceNotFoundException, IOException {
+			throws ResourceNotFoundException {
 
 		LOGGER.info(I18N.getMessage("VerificationRepositoryImpl.findByTenantElectionEventVotingCard"), tenantId, electionEventId, verificationCardId);
 
