@@ -14,12 +14,14 @@ import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.cert.CertificateException;
 
 import org.bouncycastle.cms.CMSException;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
@@ -35,10 +37,14 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
+import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenSetupEncryptionKeysService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectionEventDataGeneratorService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
@@ -49,31 +55,54 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.service.Conf
 @ExtendWith(MockitoExtension.class)
 class ElectionEventServiceTest {
 
+	private static EncryptionParameters encryptionParameters;
+	private static ElGamalMultiRecipientKeyPair keyPair;
+
 	@Spy
 	private final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
-	@InjectMocks
-	private ElectionEventService electionEventService;
-	@Mock
-	private ElectionEventDataGeneratorService electionEventDataGeneratorServiceMock;
-	@Mock
-	private ConfigurationEntityStatusService configurationEntityStatusService;
 	@Mock
 	private PathResolver pathResolver;
 	@Mock
 	private EncryptionParametersLoader encryptionParametersLoaderMock;
+	@Mock
+	private GenSetupEncryptionKeysService genSetupEncryptionKeysService;
+	@Mock
+	private ConfigurationEntityStatusService configurationEntityStatusService;
+	@Mock
+	private ElectionEventDataGeneratorService electionEventDataGeneratorServiceMock;
+
+	@InjectMocks
+	private ElectionEventService electionEventService;
+
+	@BeforeAll
+	static void init() {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
+			encryptionParameters = new EncryptionParameters("11", "5", "3");
+			final BigInteger p = new BigInteger(encryptionParameters.getP());
+			final BigInteger q = new BigInteger(encryptionParameters.getQ());
+			final BigInteger g = new BigInteger(encryptionParameters.getG());
+			final GqGroup group = new GqGroup(p, q, g);
+			keyPair = ElGamalMultiRecipientKeyPair.genKeyPair(group, 1, new RandomService());
+		}
+	}
 
 	@Test
 	void createElectionEventGenerateFails() throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
+
+			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(Paths.get("test"));
+
+			when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+
+			when(genSetupEncryptionKeysService.genSetupEncryptionKeys(any())).thenReturn(keyPair);
+
+			doNothing().when(mapper).writeValue((File) any(), any());
+
 			final DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
 			resultElectionEventGeneration.setSuccessful(false);
 			when(electionEventDataGeneratorServiceMock.generate(anyString())).thenReturn(resultElectionEventGeneration);
-			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(Paths.get("test"));
-			doNothing().when(mapper).writeValue((File) any(), any());
-
-			final EncryptionParameters encryptionParameters = new EncryptionParameters("11", "5", "3");
-			when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
 
 			assertFalse(electionEventService.create("").isSuccessful());
 		}
@@ -83,20 +112,22 @@ class ElectionEventServiceTest {
 	void create(
 			@TempDir
 			final Path tempDir) throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
-
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
-			final DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
-			resultElectionEventGeneration.setSuccessful(true);
-			when(electionEventDataGeneratorServiceMock.generate(anyString())).thenReturn(resultElectionEventGeneration);
-			when(configurationEntityStatusService.update(anyString(), anyString(), any())).thenReturn("");
 
 			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(tempDir);
 			final Path outputPath = tempDir.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
 			Files.createDirectories(outputPath);
 
-			final EncryptionParameters encryptionParameters = new EncryptionParameters("11", "5", "3");
 			when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+
+			when(genSetupEncryptionKeysService.genSetupEncryptionKeys(any())).thenReturn(keyPair);
+
+			final DataGeneratorResponse resultElectionEventGeneration = new DataGeneratorResponse();
+			resultElectionEventGeneration.setSuccessful(true);
+			when(electionEventDataGeneratorServiceMock.generate(anyString())).thenReturn(resultElectionEventGeneration);
+
+			when(configurationEntityStatusService.update(anyString(), anyString(), any())).thenReturn("");
 
 			assertTrue(electionEventService.create("").isSuccessful());
 			assertTrue(Files.exists(outputPath.resolve(Constants.SETUP_SECRET_KEY_FILE_NAME)));

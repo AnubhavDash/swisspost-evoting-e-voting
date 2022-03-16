@@ -11,7 +11,6 @@ import java.security.cert.CertificateException;
 import java.util.List;
 
 import org.bouncycastle.cms.CMSException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -19,11 +18,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
+import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenSetupEncryptionKeysService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectionEventDataGeneratorService;
@@ -36,26 +35,30 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.service.Conf
 @Service
 public class ElectionEventService {
 
-	private static final int OMEGA = 1200;
-
-	private final ElectionEventDataGeneratorService electionEventDataGeneratorService;
-	private final ConfigurationEntityStatusService configurationEntityStatusService;
-	private final ElectionEventRepository electionEventRepository;
-	private final PathResolver pathResolver;
 	private final ObjectMapper mapper;
+	private final PathResolver pathResolver;
+	private final ElectionEventRepository electionEventRepository;
 	private final EncryptionParametersLoader encryptionParametersLoader;
+	private final GenSetupEncryptionKeysService genSetupEncryptionKeysService;
+	private final ConfigurationEntityStatusService configurationEntityStatusService;
+	private final ElectionEventDataGeneratorService electionEventDataGeneratorService;
 
-	@Autowired
-	public ElectionEventService(final ElectionEventDataGeneratorService electionEventDataGeneratorService,
-			final ConfigurationEntityStatusService configurationEntityStatusService, final ElectionEventRepository electionEventRepository,
-			final PathResolver pathResolver, final ObjectMapper objectMapper, final EncryptionParametersLoader encryptionParametersLoader) {
-
-		this.electionEventDataGeneratorService = electionEventDataGeneratorService;
-		this.configurationEntityStatusService = configurationEntityStatusService;
-		this.electionEventRepository = electionEventRepository;
+	public ElectionEventService(
+			final ObjectMapper mapper,
+			final PathResolver pathResolver,
+			final ElectionEventRepository electionEventRepository,
+			final EncryptionParametersLoader encryptionParametersLoader,
+			final GenSetupEncryptionKeysService genSetupEncryptionKeysService,
+			final ConfigurationEntityStatusService configurationEntityStatusService,
+			final ElectionEventDataGeneratorService electionEventDataGeneratorService
+	) {
+		this.mapper = mapper;
 		this.pathResolver = pathResolver;
-		this.mapper = objectMapper;
+		this.electionEventRepository = electionEventRepository;
 		this.encryptionParametersLoader = encryptionParametersLoader;
+		this.genSetupEncryptionKeysService = genSetupEncryptionKeysService;
+		this.configurationEntityStatusService = configurationEntityStatusService;
+		this.electionEventDataGeneratorService = electionEventDataGeneratorService;
 	}
 
 	/**
@@ -78,8 +81,7 @@ public class ElectionEventService {
 		final BigInteger g = new BigInteger(encryptionParameters.getG());
 		final GqGroup group = new GqGroup(p, q, g);
 
-		// Create the setup key pair. Implements the GenSetupEncryptionKeys algorithm.
-		final ElGamalMultiRecipientKeyPair setUpKeyPair = ElGamalMultiRecipientKeyPair.genKeyPair(group, OMEGA, new RandomService());
+		final ElGamalMultiRecipientKeyPair setUpKeyPair = genSetupEncryptionKeysService.genSetupEncryptionKeys(group);
 
 		// Persist the setup key pair.
 		final Path outputPath = electionEventPath.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
