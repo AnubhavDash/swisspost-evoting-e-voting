@@ -47,8 +47,6 @@ public final class Constants {
 	//
 	// ////////////////////////////////////
 
-	public static final String CONFIG_DIR_NAME_BALLOTBOX_CONTEXT_DATA_JSON = "ballotBoxContextData.json";
-
 	public static final String CONFIG_DIR_NAME_BALLOTBOX_JSON = "ballotBox.json";
 
 	public static final String CONFIG_FILE_NAME_AUDITABLE_VOTES = "auditableVotes.csv";
@@ -92,8 +90,6 @@ public final class Constants {
 	public static final String CONFIG_FILE_NAME_SIGNED_AUTH_CONTEXT_DATA = CONFIG_FILE_NAME_AUTH_CONTEXT_DATA + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SIGNED_AUTH_VOTER_DATA = CONFIG_FILE_NAME_AUTH_VOTER_DATA + SIGN;
-
-	public static final String CONFIG_FILE_NAME_SIGNED_BALLOTBOX_CONTEXT_DATA_JSON = CONFIG_DIR_NAME_BALLOTBOX_CONTEXT_DATA_JSON + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON = CONFIG_DIR_NAME_BALLOTBOX_JSON + SIGN;
 
@@ -311,8 +307,6 @@ public final class Constants {
 	public static final String SAVING_SIGNATURE = "Saving signature";
 
 	public static final String SIGNING_FILE = "Signing file";
-
-	public static final String STATUS = "status";
 
 	public static final String TENANT_ID = "tenantId";
 

@@ -26,7 +26,7 @@ module.exports = (function () {
 	 */
 	function parsePrimitivesParams(tokenResponse, keystoreSymmetricEncryptionKey) {
 		// Encryption group, we assume the signature has been checked and verified
-		const ballotBox = jsrsasign.jws.JWS.parse(tokenResponse.ballotBox.signature).payloadObj.objectToSign;
+		const ballotBox = tokenResponse.ballotBox;
 
 		const p = ImmutableBigInteger.fromString(ballotBox.encryptionParameters.p);
 		const q = ImmutableBigInteger.fromString(ballotBox.encryptionParameters.q);
@@ -34,7 +34,7 @@ module.exports = (function () {
 		const encryptionParameters = new GqGroup(p, q, g);
 
 		// Election public key
-		const electionPublicKeyFromSignature = jsrsasign.jws.JWS.parse(tokenResponse.ballotBox.electionPublicKey.signature).payloadObj.objectToSign;
+		const electionPublicKeyFromSignature = jsrsasign.jws.JWS.parse(ballotBox.electionPublicKey.signature).payloadObj.objectToSign;
 		const serializedElectionEncryptionKey = codec.utf8Decode(codec.base64Decode(electionPublicKeyFromSignature.publicKey));
 		const electionElGamalMultiRecipientPublicKey = jsonToElGamalMultiRecipientPublicKey(serializedElectionEncryptionKey, encryptionParameters);
 

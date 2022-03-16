@@ -7,7 +7,6 @@
 		<provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.castcode.VoteCastCode</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformation</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxContent</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBox</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBox</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey</class>

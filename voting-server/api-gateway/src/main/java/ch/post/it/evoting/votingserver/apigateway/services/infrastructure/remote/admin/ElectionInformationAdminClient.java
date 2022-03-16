@@ -75,7 +75,7 @@ public interface ElectionInformationAdminClient {
 					RequestBody ballotData);
 
 	@POST("{pathBallotboxdata}/tenant/{tenantId}/electionevent/{electionEventId}/ballotbox/{ballotBoxId}/adminboard/{adminBoardId}")
-	Call<ResponseBody> addBallotBoxContentAndInformation(
+	Call<ResponseBody> addBallotBoxInformation(
 			@Path(Constants.PARAMETER_PATH_BALLOTBOXDATA)
 					String pathBallotboxdata,
 			@Path(Constants.PARAMETER_VALUE_TENANT_ID)

@@ -34,8 +34,8 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.electionevent
 public class BallotBoxGeneratorTestSpringConfig {
 
 	@Bean
-	public BallotBoxGenerator ballotBoxGenerator(final ElectionCredentialDataPackGenerator electionCredentialDataPackGenerator) {
-		return new BallotBoxGenerator(electionCredentialDataPackGenerator);
+	public BallotBoxGenerator ballotBoxGenerator(final LoggingFactory loggerFactory) {
+		return new BallotBoxGenerator(loggerFactory);
 	}
 
 	@Bean

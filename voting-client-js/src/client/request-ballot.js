@@ -64,24 +64,13 @@ module.exports = (function () {
 
 	const processTokensResponse = function (tokensResponse) {
 		// verify and store authToken
-		OV.parseTokenResponse(
-			tokensResponse,
-			session('certificates'),
-			session('credentialId'),
-			config('electionEventId'),
-		);
+		OV.parseTokenResponse(tokensResponse, session('certificates'), session('credentialId'), config('electionEventId'));
 
 		// store voting card id to validate it later against the authToken credentialId
-		session(
-			'votingCardId',
-			tokensResponse.authenticationToken.voterInformation.votingCardId,
-		);
+		session('votingCardId', tokensResponse.authenticationToken.voterInformation.votingCardId);
 
 		session('authenticationToken', tokensResponse.authenticationToken);
-		session(
-			'verificationCardId',
-			tokensResponse.authenticationToken.voterInformation.verificationCardId,
-		);
+		session('verificationCardId', tokensResponse.authenticationToken.voterInformation.verificationCardId);
 
 		// parse credentials from verification card data
 		session(
@@ -95,12 +84,6 @@ module.exports = (function () {
 		// store the verification card set data
 		session('verificationCardSet', tokensResponse.verificationCardSet);
 
-		const ballotBox = jsrsasign.jws.JWS.parse(tokensResponse.ballotBox.signature)
-			.payloadObj.objectToSign;
-
-		// store the ballot box certificate
-		session('ballotBoxCert', ballotBox.ballotBoxCert);
-
 		// parse ballot as it comes in string format
 		const ballot = JSON.parse(
 			jsrsasign.jws.JWS.parse(tokensResponse.ballot.signature).payloadObj
@@ -108,9 +91,9 @@ module.exports = (function () {
 		);
 
 		// store the ballot box alphabet decoded
-		if (typeof ballotBox.writeInAlphabet === 'string') {
+		if (typeof tokensResponse.ballotBox.writeInAlphabet === 'string') {
 			ballot.writeInAlphabet = Buffer.from(
-				codec.base64Decode(ballotBox.writeInAlphabet.toString()),
+				codec.base64Decode(tokensResponse.ballotBox.writeInAlphabet.toString()),
 			).toString('utf8');
 			session('writeInAlphabet', ballot.writeInAlphabet);
 		}
@@ -122,10 +105,7 @@ module.exports = (function () {
 		});
 
 		// Primitives params
-		session(
-			'primitivesParams',
-			parsePrimitivesParams(tokensResponse, session('keystoreSymmetricEncryptionKey'))
-		);
+		session('primitivesParams', parsePrimitivesParams(tokensResponse, session('keystoreSymmetricEncryptionKey')));
 
 		return {
 			ballot: ballot,

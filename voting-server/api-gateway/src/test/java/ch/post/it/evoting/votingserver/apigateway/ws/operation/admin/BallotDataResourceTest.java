@@ -68,7 +68,7 @@ public class BallotDataResourceTest extends JerseyTest {
 	BallotDataResource sut;
 
 	@Test
-	public void addBallotBoxContentAndInformation() throws IOException {
+	public void addBallotBoxInformation() throws IOException {
 
 		final int mockedInvocationStatus = 200;
 
@@ -89,7 +89,7 @@ public class BallotDataResourceTest extends JerseyTest {
 	}
 
 	@Test
-	public void addBallotBoxContentAndInformationUnsuccessFul() throws IOException {
+	public void addBallotBoxInformationUnsuccessful() throws IOException {
 
 		final int mockedInvocationStatus = 400;
 

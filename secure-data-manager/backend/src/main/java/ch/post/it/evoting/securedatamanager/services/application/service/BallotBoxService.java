@@ -33,7 +33,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
 import ch.post.it.evoting.domain.election.BallotBox;
-import ch.post.it.evoting.domain.election.BallotBoxContextData;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
@@ -95,9 +94,6 @@ public class BallotBoxService {
 		LOGGER.info("Signing ballot box {}", ballotBoxId);
 		signBallotBoxJSON(privateKey, ballotBoxConfigurationFilesPath);
 
-		LOGGER.info("Signing ballot box context data");
-		signBallotBoxContextDataJSON(privateKey, ballotBoxConfigurationFilesPath);
-
 		LOGGER.info("Changing the ballot box status");
 		statusService.updateWithSynchronizedStatus(Status.SIGNED.name(), ballotBoxId, ballotBoxRepository, SynchronizeStatus.PENDING);
 
@@ -105,24 +101,10 @@ public class BallotBoxService {
 
 	}
 
-	private void signBallotBoxContextDataJSON(final PrivateKey privateKey, final Path ballotBoxConfigurationFilesPath) throws IOException {
-		final Path ballotBoxContextDataJSONPath = ballotBoxConfigurationFilesPath.resolve(Constants.CONFIG_DIR_NAME_BALLOTBOX_CONTEXT_DATA_JSON)
-				.toAbsolutePath();
-		final Path signedBallotBoxContextDataJSONPath = ballotBoxConfigurationFilesPath
-				.resolve(Constants.CONFIG_FILE_NAME_SIGNED_BALLOTBOX_CONTEXT_DATA_JSON).toAbsolutePath();
-
-		final BallotBoxContextData ballotBoxContextData = mapper
-				.fromJSONFileToJava(new File(ballotBoxContextDataJSONPath.toString()), BallotBoxContextData.class);
-
-		final String signedBallotBoxContextData = JsonSignatureService.sign(privateKey, ballotBoxContextData);
-		final SignedObject signedBallotBoxContextDataObject = new SignedObject();
-		signedBallotBoxContextDataObject.setSignature(signedBallotBoxContextData);
-		mapper.fromJavaToJSONFile(signedBallotBoxContextDataObject, new File(signedBallotBoxContextDataJSONPath.toString()));
-	}
-
 	private void signBallotBoxJSON(final PrivateKey privateKey, final Path ballotBoxConfigurationFilesPath) throws IOException {
 		final Path ballotBoxJSONPath = ballotBoxConfigurationFilesPath.resolve(Constants.CONFIG_DIR_NAME_BALLOTBOX_JSON).toAbsolutePath();
-		final Path signedBallotBoxJSONPath = ballotBoxConfigurationFilesPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON).toAbsolutePath();
+		final Path signedBallotBoxJSONPath = ballotBoxConfigurationFilesPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON)
+				.toAbsolutePath();
 
 		final BallotBox ballotBox = mapper.fromJSONFileToJava(new File(ballotBoxJSONPath.toString()), BallotBox.class);
 

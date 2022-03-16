@@ -101,7 +101,8 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 		final Path verificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA).toAbsolutePath();
 
-		final Path signedVerificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA).toAbsolutePath();
+		final Path signedVerificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA)
+				.toAbsolutePath();
 
 		final VerificationCardSetData verificationCardSetData = mapper
 				.fromJSONFileToJava(new File(verificationCardSetPath.toString()), VerificationCardSetData.class);
@@ -185,7 +186,8 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 		}
 	}
 
-	private void writeNodeContributions(final String electionEventId, final String verificationCardSetId, final int chunkId, final InputStream contributions)
+	private void writeNodeContributions(final String electionEventId, final String verificationCardSetId, final int chunkId,
+			final InputStream contributions)
 			throws IOException {
 		final String fileName = Constants.CONFIG_FILE_NAME_NODE_CONTRIBUTIONS + "." + chunkId + Constants.JSON;
 		final Path file = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
@@ -206,7 +208,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	 * @throws InvalidStatusTransitionException if the original status does not allow the generation
 	 */
 	public DataGeneratorResponse generate(final String votingCardSetId, final String electionEventId)
-			throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+			throws ResourceNotFoundException, InvalidStatusTransitionException {
 
 		if (!idleStatusService.getIdLock(votingCardSetId)) {
 			return new DataGeneratorResponse();
@@ -239,7 +241,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	}
 
 	// Generates the needed data like ballot box and ballot.
-	private DataGeneratorResponse generateDataNeeded(final String votingCardSetId, final String electionEventId) throws IOException {
+	private DataGeneratorResponse generateDataNeeded(final String votingCardSetId, final String electionEventId) {
 		DataGeneratorResponse result = new DataGeneratorResponse();
 
 		// get voting card set from repository
@@ -438,7 +440,8 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 	private void signPrinting(final String electionEventId, final String votingCardSetId, final PrivateKey privateKey) throws IOException {
 
-		final Path printingPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
+		final Path printingPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+				.resolve(Constants.CONFIG_DIR_NAME_ONLINE)
 				.resolve(Constants.CONFIG_DIR_NAME_PRINTING).resolve(votingCardSetId);
 
 		final boolean correctSigning = signAllPrintingDataCSVFiles(privateKey, printingPath);

@@ -30,13 +30,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
-import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.domain.election.BallotBox;
-import ch.post.it.evoting.domain.election.BallotBoxContextData;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
@@ -66,9 +64,6 @@ class BallotBoxServiceTest {
 	@Mock
 	private ConfigurationEntityStatusService statusServiceMock;
 
-	@Mock
-	private AsymmetricServiceAPI asymmetricService;
-
 	private ConfigObjectMapper configObjectMapper;
 
 	@BeforeEach
@@ -95,24 +90,17 @@ class BallotBoxServiceTest {
 				.get("src/test/resources/ballotboxservice/989/ONLINE/electionInformation" + "/ballots/" + BALLOT_ID + "/ballotBoxes/"
 						+ BALLOT_BOX_ID);
 		final Path signedBallotBox = Paths.get(outputPath.toString(), Constants.CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON);
-		final Path signedBallotBoxContextData = Paths.get(outputPath.toString(), Constants.CONFIG_FILE_NAME_SIGNED_BALLOTBOX_CONTEXT_DATA_JSON);
 
-		assertAll(() -> assertTrue(Files.exists(signedBallotBox)), () -> assertTrue(Files.exists(signedBallotBoxContextData)));
+		assertTrue(Files.exists(signedBallotBox));
 
 		final SignedObject signedBallotBoxObject = configObjectMapper.fromJSONFileToJava(signedBallotBox.toFile(), SignedObject.class);
 		final String signatureBallotBox = signedBallotBoxObject.getSignature();
 
-		final SignedObject signedBallotBoxContextDataObject = configObjectMapper
-				.fromJSONFileToJava(signedBallotBoxContextData.toFile(), SignedObject.class);
-		final String signatureBallotBoxContextData = signedBallotBoxContextDataObject.getSignature();
-
 		final PublicKey publicKey = PemUtils.publicKeyFromPem(SigningTestData.PUBLIC_KEY_PEM);
 
 		JsonSignatureService.verify(publicKey, signatureBallotBox, BallotBox.class);
-		JsonSignatureService.verify(publicKey, signatureBallotBoxContextData, BallotBoxContextData.class);
 
 		Files.deleteIfExists(signedBallotBox);
-		Files.deleteIfExists(signedBallotBoxContextData);
 	}
 
 	@Test

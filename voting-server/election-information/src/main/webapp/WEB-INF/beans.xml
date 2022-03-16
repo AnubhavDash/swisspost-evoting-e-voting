@@ -22,7 +22,6 @@
 		</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VoteIdsRuleDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.domain.model.rule.VoteCorrectnessRuleDecorator</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotBoxContentRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotBoxInformationRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotBoxRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotRepositoryDecorator</class>

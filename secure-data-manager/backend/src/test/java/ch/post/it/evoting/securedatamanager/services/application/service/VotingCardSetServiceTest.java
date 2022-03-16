@@ -298,7 +298,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateEncryptParamsGenerationFails() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateEncryptParamsGenerationFails() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		setStatusForVotingCardSetFromRepository("VCS_DOWNLOADED", votingCardSetRepositoryMock);
 
 		when(idleStatusService.getIdLock(anyString())).thenReturn(true);
@@ -307,7 +307,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateReadBallotBoxId4VotingCardSetIdEmpty() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateReadBallotBoxId4VotingCardSetIdEmpty() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		setStatusForVotingCardSetFromRepository("VCS_DOWNLOADED", votingCardSetRepositoryMock);
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn(BALLOT_BOX_ID);
@@ -317,7 +317,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateReadBallotId4BallotBoxIdEmpty() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateReadBallotId4BallotBoxIdEmpty() throws ResourceNotFoundException, InvalidStatusTransitionException {
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn("");
 		when(idleStatusService.getIdLock(anyString())).thenReturn(true);
@@ -328,7 +328,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateGenerateBallotDataFails() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateGenerateBallotDataFails() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		setStatusForVotingCardSetFromRepository("VCS_DOWNLOADED", votingCardSetRepositoryMock);
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn(BALLOT_BOX_ID);
@@ -344,7 +344,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateGenerateBallotBoxDataDoneFails() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateGenerateBallotBoxDataDoneFails() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		setStatusForVotingCardSetFromRepository("VCS_DOWNLOADED", votingCardSetRepositoryMock);
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn(BALLOT_BOX_ID);
@@ -366,7 +366,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateFailsGenerateBallotBoxDataDone() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateFailsGenerateBallotBoxDataDone() throws ResourceNotFoundException, InvalidStatusTransitionException {
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn(BALLOT_BOX_ID);
 		when(ballotBoxRepository.getBallotId(BALLOT_BOX_ID)).thenReturn(BALLOT_ID);
@@ -395,7 +395,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateFailsGenerateBallotBoxDataNotDone() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateFailsGenerateBallotBoxDataNotDone() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		setStatusForVotingCardSetFromRepository("VCS_DOWNLOADED", votingCardSetRepositoryMock);
 
 		when(votingCardSetRepositoryMock.getBallotBoxId(VOTING_CARD_SET_ID)).thenReturn(BALLOT_BOX_ID);
@@ -417,7 +417,7 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 	}
 
 	@Test
-	void generateGenerateBallotBoxDataNotDone() throws IOException, ResourceNotFoundException, InvalidStatusTransitionException {
+	void generateGenerateBallotBoxDataNotDone() throws ResourceNotFoundException, InvalidStatusTransitionException {
 		when(idleStatusService.getIdLock(anyString())).thenReturn(false);
 
 		assertTrue(votingCardSetService.generate(VOTING_CARD_SET_ID, ELECTION_EVENT_ID).isSuccessful());
