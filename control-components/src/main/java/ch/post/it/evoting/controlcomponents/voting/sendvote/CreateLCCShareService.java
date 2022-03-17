@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.controlcomponents.voting.sendvote;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToByteArray;
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -16,24 +17,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntity;
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntityPrimaryKey;
 import ch.post.it.evoting.controlcomponents.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
+import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
-import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.service.VoterReturnCodeGenerationKeyDerivationService;
-import ch.post.it.evoting.controlcomponents.voting.KeyDerivationException;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
@@ -41,9 +38,9 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 
 /**
  * Implements the CreateLCCShare_j algorithm.
@@ -51,14 +48,12 @@ import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 @Service
 public class CreateLCCShareService {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(CreateLCCShareService.class);
-
-	private final HashService hashService;
+    private final HashService hashService;
 	private final AllowListRepository allowListRepository;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final ComputedVerificationCardRepository computedVerificationCardRepository;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
-	private final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService;
+	private final KDFService kdfService;
 
 	public CreateLCCShareService(
 			final HashService hashService,
@@ -66,14 +61,14 @@ public class CreateLCCShareService {
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final ComputedVerificationCardRepository computedVerificationCardRepository,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
-			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService) {
+			final KDFService kdfService) {
 
 		this.hashService = hashService;
 		this.allowListRepository = allowListRepository;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.computedVerificationCardRepository = computedVerificationCardRepository;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
-		this.voterReturnCodeGenerationKeyDerivationService = voterReturnCodeGenerationKeyDerivationService;
+		this.kdfService = kdfService;
 	}
 
 	/**
@@ -150,7 +145,7 @@ public class CreateLCCShareService {
 
 		// Variables.
 		final String vc_id = verificationCardId;
-		final ZqElement k_j_prime = ccrjReturnCodesGenerationSecretKey;
+		final ZqElement k_prime_j = ccrjReturnCodesGenerationSecretKey;
 		final GqElement g = partialChoiceReturnCodes.getGroup().getGenerator();
 		final String ee = electionEventId;
 		final String vcs_id = verificationCardSetId;
@@ -159,7 +154,10 @@ public class CreateLCCShareService {
 		final List<String> allowList = getAllowList(ee, vcs_id);
 
 		// Operation.
-		final ZqElement k_j_id = deriveKey(vc_id, k_j_prime);
+		final byte[] PRK = integerToByteArray(k_prime_j.getValue());
+		final ImmutableList<String> info    = ImmutableList.of("VoterChoiceReturnCodeGeneration", ee, vc_id);
+		final BigInteger q = k_prime_j.getGroup().getQ();
+		final ZqElement k_j_id = kdfService.KDFToZq(PRK, info, q);
 		final GqElement K_j_id = g.exponentiate(k_j_id);
 
 		final List<GqElement> hpCC_id_elements = new ArrayList<>();
@@ -203,24 +201,6 @@ public class CreateLCCShareService {
 				electionEventID, verificationCardSetID);
 
 		return allowListEntity.get().getAllowList();
-	}
-
-	private ZqElement deriveKey(final String verificationCardId, final ZqElement ccrjReturnCodesGenerationSecretKey) {
-
-		final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
-		final BigInteger q = ccrjReturnCodesGenerationSecretKey.getGroup().getQ();
-		final Exponent voterChoiceReturnCodeGenerationSecretKey;
-
-		try {
-			voterChoiceReturnCodeGenerationSecretKey = voterReturnCodeGenerationKeyDerivationService
-					.deriveVoterReturnCodeGenerationPrivateKey(exponent, verificationCardId, q);
-			LOGGER.debug("Voter Choice Return Code Generation secret key successfully derived for verificationCardId {}", verificationCardId);
-		} catch (GeneralCryptoLibException e) {
-			LOGGER.error("The derivation of the private key has failed for verificationCardId {}", verificationCardId);
-			throw new KeyDerivationException(verificationCardId);
-		}
-
-		return CryptoAdapters.convert(voterChoiceReturnCodeGenerationSecretKey);
 	}
 
 	/**

@@ -34,6 +34,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
 import ch.post.it.evoting.cryptoprimitives.mixnet.MixnetService;
+import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 import ch.post.it.evoting.domain.election.payload.sign.CryptolibPayloadSigner;
@@ -139,4 +140,8 @@ public class ControlComponentsConfig {
 		return new JdbcLockRegistry(lockRepository);
 	}
 
+	@Bean
+	KDFService kdfService() {
+		return KDFService.getInstance();
+	}
 }

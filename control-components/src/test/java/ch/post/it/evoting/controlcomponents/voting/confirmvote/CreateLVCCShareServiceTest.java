@@ -24,10 +24,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.service.VoterReturnCodeGenerationKeyDerivationService;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -39,6 +37,7 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
+import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
@@ -52,20 +51,19 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 	private static final HashService hashService = spy(HashService.class);
 	private static final ZeroKnowledgeProof zeroKnowledgeProofService = spy(ZeroKnowledgeProofService.class);
 	private static final ComputedVerificationCardRepository computedVerificationCardRepositoryMock = mock(ComputedVerificationCardRepository.class);
-	private static final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationServiceMock = mock(
-			VoterReturnCodeGenerationKeyDerivationService.class);
+	private static final KDFService kdfService = spy(KDFService.getInstance());
 
 	private static CreateLVCCShareService createLVCCShareService;
 
 	@BeforeAll
 	static void setUpAll() {
 		createLVCCShareService = new CreateLVCCShareService(NODE_ID, hashService, zeroKnowledgeProofService, computedVerificationCardRepositoryMock,
-				voterReturnCodeGenerationKeyDerivationServiceMock);
+				kdfService);
 	}
 
 	@Nested
 	@DisplayName("calling createLVCCShare with")
-	class CreateLVCC {
+	class CreateLVCCTest {
 
 		private GqElement confirmationKey;
 		private ZqElement ccrjReturnCodesGenerationSecretKey;
@@ -82,7 +80,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 
 		@Test
 		@DisplayName("valid parameters does not throw")
-		void validParameters() throws GeneralCryptoLibException {
+		void validParameters() {
 			final GqGroup gqGroup = GroupTestData.getLargeGqGroup();
 			final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
 			final GqGroupGenerator gqGroupGenerator = new GqGroupGenerator(gqGroup);
@@ -95,7 +93,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			computedVerificationCard.setExponentiationComputed(true);
 			computedVerificationCard.setConfirmationAttempts(0);
 
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
 					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
@@ -103,8 +101,6 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 
 			final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
 			final Exponent derivedKey = CryptoAdapters.convert(zqGroupGenerator.genRandomZqElementMember());
-			when(voterReturnCodeGenerationKeyDerivationServiceMock
-					.deriveVoterReturnCodeGenerationPrivateKey(exponent, verificationCardId + "confirm", gqGroup.getQ())).thenReturn(derivedKey);
 
 			doReturn(new byte[] { 0x4 }).when(hashService).recursiveHash(any());
 
@@ -155,7 +151,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 		void notPreviouslyComputedLCC() {
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
 			verificationCard.setExponentiationComputed(false);
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
 					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
@@ -175,7 +171,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
 			verificationCard.setExponentiationComputed(true);
 			verificationCard.setConfirmationAttempts(MAX_CONFIRMATION_ATTEMPTS + 1);
-			ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
+			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
 					verificationCardId);
 
 			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(

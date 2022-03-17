@@ -3,7 +3,6 @@
  */
 package ch.post.it.evoting.controlcomponents.service;
 
-import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkArgument;
@@ -11,16 +10,14 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
-import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
@@ -36,20 +33,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.configuration.setupvoting.GenEncLongCodeSharesService;
+import ch.post.it.evoting.controlcomponents.configuration.setupvoting.GenEncLongCodeSharesService.GenEncLongCodeSharesContext;
+import ch.post.it.evoting.controlcomponents.configuration.setupvoting.GenEncLongCodeSharesService.GenEncLongCodeSharesInput;
+import ch.post.it.evoting.controlcomponents.configuration.setupvoting.GenEncLongCodeSharesService.GenEncLongCodeSharesOutput;
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntity;
 import ch.post.it.evoting.controlcomponents.domain.AllowListEntityPrimaryKey;
 import ch.post.it.evoting.controlcomponents.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
-import ch.post.it.evoting.controlcomponents.domain.ControlComponentContext;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessage;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessageFactory;
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtended;
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.service.exception.MissingSignatureException;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
@@ -63,11 +58,9 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.election.model.messaging.InvalidSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
@@ -79,52 +72,41 @@ import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationExc
 public class ReturnCodesGenerationConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesGenerationConsumer.class);
-	private static final org.apache.logging.log4j.Logger SECURE_LOGGER = LogManager.getLogger("SecureLog");
-	private static final String CONFIRM_STRING_PADDING = "confirm";
 
 	@SuppressWarnings("java:S115")
 	private static final int l_HB64 = 44;
 
 	private final RabbitTemplate rabbitTemplate;
-	private final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService;
 	private final ReturnCodesKeyRepository returnCodesKeyRepository;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final ObjectMapper objectMapper;
-	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
 	private final AllowListRepository allowListRepository;
-	private final ReturnCodesMessageFactory returnCodesMessageFactory;
 	private final ElectionSigningKeysService electionSigningKeysService;
 	@Value("${keys.nodeId:defCcxId}")
 	private String controlComponentId;
 	@Value("${nodeID}")
 	private int nodeID;
+	private final GenEncLongCodeSharesService genEncLongCodeSharesService;
 
 	public ReturnCodesGenerationConsumer(final RabbitTemplate rabbitTemplate,
-			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService,
 			final ReturnCodesKeyRepository returnCodesKeyRepository,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final ObjectMapper objectMapper,
-			final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
 			final AllowListRepository allowListRepository,
-			final ReturnCodesMessageFactory returnCodesMessageFactory,
-			final ElectionSigningKeysService electionSigningKeysService) {
+			final ElectionSigningKeysService electionSigningKeysService,
+			final GenEncLongCodeSharesService genEncLongCodeSharesService) {
 
 		this.rabbitTemplate = rabbitTemplate;
-		this.voterReturnCodeGenerationKeyDerivationService = voterReturnCodeGenerationKeyDerivationService;
 		this.returnCodesKeyRepository = returnCodesKeyRepository;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.payloadSignatureService = payloadSignatureService;
 		this.objectMapper = objectMapper;
-		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
-		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
 		this.allowListRepository = allowListRepository;
 
-		this.returnCodesMessageFactory = returnCodesMessageFactory;
 		this.electionSigningKeysService = electionSigningKeysService;
+		this.genEncLongCodeSharesService = genEncLongCodeSharesService;
 	}
 
 	@RabbitListener(queues = GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN + "${nodeID}", id =
@@ -146,15 +128,24 @@ public class ReturnCodesGenerationConsumer {
 		try {
 			validateSignature(payload);
 
-			final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey = getCcrjReturnCodesGenerationSecretKey(payload.getElectionEventId(),
-					payload.getVerificationCardSetId());
-			final ZpSubgroup group = ccrjReturnCodesGenerationSecretKey.getGroup();
-			final GqGroup gqGroup = new GqGroup(group.getP(), group.getQ(), group.getG());
 			final String electionEventId = payload.getElectionEventId();
 			final String verificationCardSetId = payload.getVerificationCardSetId();
+			final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey = getCcrjReturnCodesGenerationSecretKey(electionEventId, verificationCardSetId);
+			final ZpSubgroup group = ccrjReturnCodesGenerationSecretKey.getGroup();
+			final GqGroup gqGroup = new GqGroup(group.getP(), group.getQ(), group.getG());
 
-			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputs = genEncLongCodeShares(electionEventId, verificationCardSetId, gqGroup,
-					ccrjReturnCodesGenerationSecretKey, payload.getReturnCodeGenerationInputs());
+			final GenEncLongCodeSharesContext context = new GenEncLongCodeSharesContext(electionEventId, verificationCardSetId, gqGroup, nodeID);
+
+			final GenEncLongCodeSharesInput input = new GenEncLongCodeSharesInput(
+					toZqElement(ccrjReturnCodesGenerationSecretKey),
+					getVerificationCardIDs(payload),
+					getVerificationCardPublicKeys(payload),
+					getEncryptedHashedPartialChoiceReturnCodes(payload),
+					getEncryptedHashedConfirmationKeys(payload));
+
+			final GenEncLongCodeSharesOutput output = genEncLongCodeSharesService.genEncLongCodeShares(context, input);
+
+			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputs = toReturnCodeGenerationOutput(payload, output);
 
 			// When chunking occurs, we save the combined correctness information only once, since it is identical for all chunks of a given (eeid, vcsid) tuple.
 			if (!combinedCorrectnessInformationExtendedRepository
@@ -163,6 +154,7 @@ public class ReturnCodesGenerationConsumer {
 				final CombinedCorrectnessInformation combinedCorrectnessInformation = payload.getCombinedCorrectnessInformation();
 				combinedCorrectnessInformationExtendedRepository
 						.save(new CombinedCorrectnessInformationExtended(electionEventId, verificationCardSetId, combinedCorrectnessInformation));
+				LOGGER.info( "Combined correctness information saved. [electionEventId: {}, verificationCardSetId: {}, nodeId: {}]", electionEventId, verificationCardSetId, nodeID);
 			}
 
 			// Sanity check the partial Choice Return Codes allow list before saving.
@@ -179,15 +171,15 @@ public class ReturnCodesGenerationConsumer {
 				mergedAllowList.addAll(payloadAllowList);
 				existingAllowListEntity.get().setAllowList(mergedAllowList);
 				allowListRepository.save(existingAllowListEntity.get());
-				LOGGER.debug("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
+				LOGGER.info("Allow list updated. [electionEventId: {}, verificationCardSetId: {}, nodeId: {}]", electionEventId, verificationCardSetId, nodeID);
 			} else {
 				final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, payloadAllowList);
 				allowListRepository.save(allowListEntity);
-				LOGGER.debug("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
+				LOGGER.info("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}, nodeId: {}]", electionEventId, verificationCardSetId, nodeID);
 			}
 
 			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
-		} catch (final GeneralCryptoLibException | KeyManagementException | MessagingException e) {
+		} catch (final KeyManagementException | MessagingException e) {
 			LOGGER.error("Failed to handle the return code generation request.", e);
 		} catch (final PayloadSignatureException e) {
 			LOGGER.error("Failed to sign the return code generation response.", e);
@@ -200,84 +192,64 @@ public class ReturnCodesGenerationConsumer {
 		}
 	}
 
-	/**
-	 * Generates the encrypted CCR_j long return code shares.
-	 *
-	 * @param electionEventId                    the election event id. Must be non-null.
-	 * @param verificationCardSetId              the verification card set id. Must be non-null.
-	 * @param gqGroup                            the Gq group. Must be non-null.
-	 * @param ccrjReturnCodesGenerationSecretKey k'<sub>j</sub>, the return codes generation secret key. Must be non-null.
-	 * @param returnCodeGenerationInputs         the list of inputs. Each input contains the verification card id, the encrypted hashed partial choice
-	 *                                           return codes and the encrypted hashed confirmation key of a specific voter. The list is of size
-	 *                                           N<sub>E</sub>. Must be non-null and non-empty.
-	 * @return A list of outputs, where each output corresponds to one verification card.
-	 * @throws GeneralCryptoLibException if a problem occurred while deriving the private keys.
-	 * @throws NullPointerException      if any of the inputs is null.
-	 * @throws IllegalArgumentException  if {@code returnCodeGenerationInputs} is empty.
-	 */
-	@SuppressWarnings("java:S117")
-	private List<ReturnCodeGenerationOutput> genEncLongCodeShares(final String electionEventId, final String verificationCardSetId,
-			final GqGroup gqGroup, final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey,
-			final List<ReturnCodeGenerationInput> returnCodeGenerationInputs) throws GeneralCryptoLibException {
-
-		checkNotNull(electionEventId);
-		checkNotNull(verificationCardSetId);
-		checkNotNull(gqGroup);
-		checkNotNull(ccrjReturnCodesGenerationSecretKey);
-		checkNotNull(returnCodeGenerationInputs);
-		checkArgument(!returnCodeGenerationInputs.isEmpty(), "The list of inputs must not be empty.");
-
-		final String ee = electionEventId;
-		final GqElement g = gqGroup.getGenerator();
+	private List<ReturnCodeGenerationOutput> toReturnCodeGenerationOutput(final ReturnCodeGenerationRequestPayload payload, final GenEncLongCodeSharesService.GenEncLongCodeSharesOutput output) {
+		final List<String> vc = getVerificationCardIDs(payload);
 		final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputs = new ArrayList<>();
 
-		// Algorithm.
-		for (final ReturnCodeGenerationInput returnCodeGenerationInput : returnCodeGenerationInputs) {
-			final String vc_id = returnCodeGenerationInput.getVerificationCardId();
+		checkArgument(vc.size() == output.getExponentiatedEncryptedHashedPartialChoiceReturnCodes().size());
 
-			final ZqElement k_j_id = deriveVoterChoiceReturnCodeGenerationSecretKey(returnCodeGenerationInput, ccrjReturnCodesGenerationSecretKey,
-					vc_id);
-			final GqElement K_j_id = g.exponentiate(k_j_id);
-			final ZqElement kc_j_id = deriveVoterVoteCastReturnCodeGenerationSecretKey(returnCodeGenerationInput, ccrjReturnCodesGenerationSecretKey,
-					vc_id);
-			final GqElement Kc_j_id = g.exponentiate(kc_j_id);
+		for( int id = 0; id < output.getExponentiatedEncryptedHashedPartialChoiceReturnCodes().size(); id++ ) {
+			final String vc_id = vc.get(id);
+			final GqElement voterChoiceReturnCodeGenerationPublicKeys = output.getVoterChoiceReturnCodeGenerationPublicKeys().get(id);
+			final GqElement voterVoteCastReturnCodeGenerationPublicKeys = output.getVoterVoteCastReturnCodeGenerationPublicKeys().get(id);
+			final ElGamalMultiRecipientCiphertext exponentiatedEncryptedHashedPartialChoiceReturnCodes = output.getExponentiatedEncryptedHashedPartialChoiceReturnCodes().get(id);
+			final ExponentiationProof proofsCorrectExponentiationPartialChoiceReturnCodes = output.getProofsCorrectExponentiationPartialChoiceReturnCodes().get(id);
+			final ElGamalMultiRecipientCiphertext exponentiatedEncryptedHashedConfirmationKeys = output.getExponentiatedEncryptedHashedConfirmationKeys().get(id);
+			final ExponentiationProof proofsCorrectExponentiationConfirmationKeys = output.getProofsCorrectExponentiationConfirmationKeys().get(id);
 
-			// Compute c_expPCC_j_id.
-			final ElGamalMultiRecipientCiphertext c_pCC_id = returnCodeGenerationInput.getEncryptedHashedSquaredPartialChoiceReturnCodes();
-			final ElGamalMultiRecipientCiphertext c_expPCC_j_id = c_pCC_id.exponentiate(k_j_id);
+			final ReturnCodeGenerationOutput returnCodeGenerationOutput = new ReturnCodeGenerationOutput(
+					vc_id,
+					new ElGamalMultiRecipientPublicKey(Collections.singletonList(voterChoiceReturnCodeGenerationPublicKeys)),
+					new ElGamalMultiRecipientPublicKey(Collections.singletonList(voterVoteCastReturnCodeGenerationPublicKeys)),
+					exponentiatedEncryptedHashedPartialChoiceReturnCodes,
+					proofsCorrectExponentiationPartialChoiceReturnCodes,
+					exponentiatedEncryptedHashedConfirmationKeys,
+					proofsCorrectExponentiationConfirmationKeys);
 
-			final List<String> i_aux = Arrays.asList(ee, vc_id, "GenEncLongCodeShares", integerToString(nodeID));
-
-			// Compute pi_expPCC_j_id.
-			final GroupVector<GqElement, GqGroup> basesPCC = c_pCC_id.getPhi().prepend(c_pCC_id.getGamma()).prepend(g);
-			final GroupVector<GqElement, GqGroup> exponentiationsPCC = c_expPCC_j_id.getPhi().prepend(c_expPCC_j_id.getGamma()).prepend(K_j_id);
-			final ExponentiationProof pi_expPCC_j_id = zeroKnowledgeProofService.genExponentiationProof(basesPCC, k_j_id, exponentiationsPCC, i_aux);
-
-			// Compute c_expCK_j_id.
-			final ElGamalMultiRecipientCiphertext c_ck_id = returnCodeGenerationInput.getEncryptedHashedSquaredConfirmationKey();
-			final ElGamalMultiRecipientCiphertext c_expCK_j_id = c_ck_id.exponentiate(kc_j_id);
-
-			// Compute pi_expCK_j_id.
-			final GroupVector<GqElement, GqGroup> basesCK = c_ck_id.getPhi().prepend(c_ck_id.getGamma()).prepend(g);
-			final GroupVector<GqElement, GqGroup> exponentiationsCK = c_expCK_j_id.getPhi().prepend(c_expCK_j_id.getGamma()).prepend(Kc_j_id);
-			final ExponentiationProof pi_expCK_j_id = zeroKnowledgeProofService.genExponentiationProof(basesCK, kc_j_id, exponentiationsCK, i_aux);
-
-			// Output.
-			final ReturnCodeGenerationOutput returnCodeGenerationOutput = new ReturnCodeGenerationOutput(vc_id,
-					new ElGamalMultiRecipientPublicKey(Collections.singletonList(K_j_id)),
-					new ElGamalMultiRecipientPublicKey(Collections.singletonList(Kc_j_id)), c_expPCC_j_id, pi_expPCC_j_id, c_expCK_j_id,
-					pi_expCK_j_id);
 			returnCodeGenerationOutputs.add(returnCodeGenerationOutput);
-
-			// Secure log.
-			logEncryptedConfirmationKeySuccessfullyExponentiated(ee, verificationCardSetId, vc_id);
-			logEncryptedPartialChoiceCodesSuccessfullyExponentiated(ee, verificationCardSetId, vc_id);
-
-			verificationCardPublicKeyExtendedRepository.save(new VerificationCardPublicKeyExtended(ee, vc_id, verificationCardSetId,
-					returnCodeGenerationInput.getVerificationCardPublicKey()));
 		}
 
 		return returnCodeGenerationOutputs;
+	}
+
+	private ZqElement toZqElement(final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey) {
+		final Exponent exponent = checkNotNull(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
+
+		return ZqElement.create(exponent.getValue(), new ZqGroup(exponent. getQ()));
+	}
+
+	private List<String> getVerificationCardIDs(final ReturnCodeGenerationRequestPayload payload) {
+		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = payload.getReturnCodeGenerationInputs();
+
+		return returnCodeGenerationInputs.stream().map(ReturnCodeGenerationInput::getVerificationCardId).collect(Collectors.toList());
+	}
+
+	private List<ElGamalMultiRecipientPublicKey> getVerificationCardPublicKeys(final ReturnCodeGenerationRequestPayload payload) {
+		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = payload.getReturnCodeGenerationInputs();
+
+		return returnCodeGenerationInputs.stream().map(ReturnCodeGenerationInput::getVerificationCardPublicKey).collect(Collectors.toList());
+	}
+
+	private List<ElGamalMultiRecipientCiphertext> getEncryptedHashedPartialChoiceReturnCodes(final ReturnCodeGenerationRequestPayload payload) {
+		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = payload.getReturnCodeGenerationInputs();
+
+		return returnCodeGenerationInputs.stream().map(ReturnCodeGenerationInput::getEncryptedHashedSquaredPartialChoiceReturnCodes).collect(Collectors.toList());
+	}
+
+	private List<ElGamalMultiRecipientCiphertext> getEncryptedHashedConfirmationKeys(final ReturnCodeGenerationRequestPayload payload) {
+		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = payload.getReturnCodeGenerationInputs();
+
+		return returnCodeGenerationInputs.stream().map(ReturnCodeGenerationInput::getEncryptedHashedSquaredConfirmationKey).collect(Collectors.toList());
 	}
 
 	private void validateSignature(final ReturnCodeGenerationRequestPayload payload)
@@ -324,78 +296,6 @@ public class ReturnCodesGenerationConsumer {
 			throws KeyManagementException {
 
 		return returnCodesKeyRepository.getCcrjReturnCodesGenerationSecretKey(electionEventId, verificationCardSetId);
-	}
-
-	private ZqElement deriveVoterChoiceReturnCodeGenerationSecretKey(final ReturnCodeGenerationInput generationInput,
-			final ElGamalPrivateKey ccrjReturnCodeGenerationSecretKey, final String processingId) throws GeneralCryptoLibException {
-
-		final Exponent exponent = ccrjReturnCodeGenerationSecretKey.getKeys().get(0);
-		final BigInteger q = ccrjReturnCodeGenerationSecretKey.getGroup().getQ();
-		final Exponent voterChoiceReturnCodeGenerationSecretKey;
-
-		try {
-
-			final String seed = generationInput.getVerificationCardId();
-			voterChoiceReturnCodeGenerationSecretKey = voterReturnCodeGenerationKeyDerivationService
-					.deriveVoterReturnCodeGenerationPrivateKey(exponent, seed, q);
-
-			LOGGER.debug(
-					"Successfully derived the Voter Choice Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
-					processingId);
-
-		} catch (final GeneralCryptoLibException e) {
-			LOGGER.error(
-					"Could not derive the Voter Choice Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
-					processingId);
-			throw e;
-		}
-
-		return CryptoAdapters.convert(voterChoiceReturnCodeGenerationSecretKey);
-	}
-
-	private ZqElement deriveVoterVoteCastReturnCodeGenerationSecretKey(final ReturnCodeGenerationInput generationInput,
-			final ElGamalPrivateKey ccrjReturnCodeGenerationSecretKey, final String processingId) throws GeneralCryptoLibException {
-
-		final Exponent exponent = ccrjReturnCodeGenerationSecretKey.getKeys().get(0);
-		final BigInteger q = ccrjReturnCodeGenerationSecretKey.getGroup().getQ();
-		final Exponent voterVoteCastReturnCodeGenerationSecretKey;
-
-		try {
-			final String seed = generationInput.getVerificationCardId() + CONFIRM_STRING_PADDING;
-			voterVoteCastReturnCodeGenerationSecretKey = voterReturnCodeGenerationKeyDerivationService
-					.deriveVoterReturnCodeGenerationPrivateKey(exponent, seed, q);
-
-			LOGGER.debug(
-					"Successfully derived the Voter Vote Cast Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
-					processingId);
-
-		} catch (final GeneralCryptoLibException e) {
-			LOGGER.error(
-					"Could not derive the Voter Vote Cast Return Code Generation secret key from the CCR_j Return Code Generation secret key for {}.",
-					processingId);
-
-			throw e;
-		}
-
-		return CryptoAdapters.convert(voterVoteCastReturnCodeGenerationSecretKey);
-	}
-
-	private void logEncryptedConfirmationKeySuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
-			final String verificationCardId) {
-		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		final ReturnCodesMessage message = returnCodesMessageFactory.buildEncryptedConfirmationKeyExponentiationLogMessage(context,
-				verificationCardId);
-
-		SECURE_LOGGER.info(message);
-	}
-
-	private void logEncryptedPartialChoiceCodesSuccessfullyExponentiated(final String electionEventId, final String verificationCardSetId,
-			final String verificationCardId) {
-		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		final ReturnCodesMessage message = returnCodesMessageFactory
-				.buildEncryptedPartialChoiceReturnCodeExponentiationLogMessage(context, verificationCardId);
-
-		SECURE_LOGGER.info(message);
 	}
 
 	private void sendResponse(final String electionEventId, final String verificationCardSetId, final GqGroup gqGroup,

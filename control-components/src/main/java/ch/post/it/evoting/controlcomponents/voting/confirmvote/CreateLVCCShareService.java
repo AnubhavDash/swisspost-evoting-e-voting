@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.controlcomponents.voting.confirmvote;
 
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToByteArray;
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -18,22 +19,19 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.service.VoterReturnCodeGenerationKeyDerivationService;
-import ch.post.it.evoting.controlcomponents.voting.KeyDerivationException;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
+import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 
 /**
  * Implements the CreateLVCCShare_j algorithm.
@@ -49,21 +47,21 @@ public class CreateLVCCShareService {
 	private final int nodeID;
 	private final HashService hashService;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
-	private final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService;
 	private final ComputedVerificationCardRepository computedVerificationCardRepository;
+	private final KDFService kdfService;
 
 	public CreateLVCCShareService(
 			@Value("${nodeID}")
 			final int nodeID, final HashService hashService,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final ComputedVerificationCardRepository computedVerificationCardRepository,
-			final VoterReturnCodeGenerationKeyDerivationService voterReturnCodeGenerationKeyDerivationService) {
+			final KDFService kdfService) {
 
 		this.nodeID = nodeID;
 		this.hashService = hashService;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
-		this.voterReturnCodeGenerationKeyDerivationService = voterReturnCodeGenerationKeyDerivationService;
 		this.computedVerificationCardRepository = computedVerificationCardRepository;
+		this.kdfService = kdfService;
 	}
 
 	/**
@@ -105,12 +103,16 @@ public class CreateLVCCShareService {
 		final String vc_id = verificationCardId;
 		final GqElement CK_id = confirmationKey;
 		final String ee = electionEventId;
+		final ZqElement k_prime_j = ccrjReturnCodesGenerationSecretKey;
 
 		// Operation.
 		final int attempts_id = computedVerificationCard.getConfirmationAttempts();
 		checkArgument(attempts_id < MAX_CONFIRMATION_ATTEMPTS, String.format("Max confirmation attempts of %s exceeded.", MAX_CONFIRMATION_ATTEMPTS));
 
-		final ZqElement kc_j_id = deriveKey(vc_id, ccrjReturnCodesGenerationSecretKey);
+		final byte[] PRK = integerToByteArray(k_prime_j.getValue());
+		final ImmutableList<String> info_CK    = ImmutableList.of("VoterVoteCastReturnCodeGeneration", ee, vc_id);
+		final BigInteger q = k_prime_j.getGroup().getQ();
+		final ZqElement kc_j_id = kdfService.KDFToZq(PRK, info_CK, q);
 		final GqElement Kc_j_id = g.exponentiate(kc_j_id);
 		final GqElement hCK_id = hashService.hashAndSquare(CK_id.getValue(), CK_id.getGroup());
 		final GqElement lVCC_id = hCK_id.exponentiate(kc_j_id);
@@ -124,25 +126,6 @@ public class CreateLVCCShareService {
 		computedVerificationCardRepository.save(computedVerificationCard);
 
 		return new CreateLVCCShareOutput(attempts_id + 1, hCK_id, lVCC_id, Kc_j_id, pi_expLVCC_j_id);
-	}
-
-	private ZqElement deriveKey(final String verificationCardId, final ZqElement ccrjReturnCodesGenerationSecretKey) {
-
-		final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
-		final String seed = verificationCardId + "confirm";
-		final BigInteger q = ccrjReturnCodesGenerationSecretKey.getGroup().getQ();
-		final Exponent voterVoteCastReturnCodeGenerationSecretKey;
-
-		try {
-			voterVoteCastReturnCodeGenerationSecretKey = voterReturnCodeGenerationKeyDerivationService
-					.deriveVoterReturnCodeGenerationPrivateKey(exponent, seed, q);
-			LOGGER.info("Voter Vote Cast Return Code Generation secret key successfully derived for verificationCardId {}", verificationCardId);
-		} catch (final GeneralCryptoLibException e) {
-			LOGGER.error("The derivation of the private key has failed for verificationCardId {}", verificationCardId);
-			throw new KeyDerivationException(verificationCardId);
-		}
-
-		return CryptoAdapters.convert(voterVoteCastReturnCodeGenerationSecretKey);
 	}
 
 	private ComputedVerificationCard getComputedVerificationCard(final String electionEventId, final String verificationCardId) {
