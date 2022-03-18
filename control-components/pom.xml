@@ -39,11 +39,6 @@
 				<version>${cryptolib.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>ch.post.it.evoting.logger</groupId>
-				<artifactId>logger</artifactId>
-				<version>${logger.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.testcontainers</groupId>
 				<artifactId>testcontainers</artifactId>
 				<version>${testcontainers.version}</version>
@@ -162,10 +157,6 @@
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-core</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>ch.post.it.evoting.logger</groupId>
-			<artifactId>logger</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>

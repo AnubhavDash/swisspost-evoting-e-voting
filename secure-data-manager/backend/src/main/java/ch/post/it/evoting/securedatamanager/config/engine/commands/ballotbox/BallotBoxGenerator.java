@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox;
 
+import static ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents.GENBB_SUCCESS_CREATED_AND_STORED;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,12 +16,7 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.domain.election.BallotBox;
-import ch.post.it.evoting.logging.api.domain.Level;
-import ch.post.it.evoting.logging.api.domain.LogContent;
-import ch.post.it.evoting.logging.api.factory.LoggingFactory;
-import ch.post.it.evoting.logging.api.writer.LoggingWriter;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
-import ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.api.output.BallotBoxesServiceOutput;
 import ch.post.it.evoting.securedatamanager.config.engine.exceptions.CreateBallotBoxesException;
@@ -33,11 +30,9 @@ public class BallotBoxGenerator {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxGenerator.class);
 
-	private final LoggingWriter logWriter;
 	private final ConfigObjectMapper mapper;
 
-	public BallotBoxGenerator(final LoggingFactory loggingFactory) {
-		this.logWriter = loggingFactory.getLogger(BallotBoxGenerator.class);
+	public BallotBoxGenerator() {
 		this.mapper = new ConfigObjectMapper();
 	}
 
@@ -66,11 +61,8 @@ public class BallotBoxGenerator {
 			throw new CreateBallotBoxesException("An error occurred while saving info on online ballot box id folder: " + e.getMessage(), e);
 		}
 
-		logWriter.log(Level.INFO,
-				new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENBB_SUCCESS_CREATED_AND_STORED).electionEvent(holder.getEeID())
-						.user("adminID").additionalInfo("bbid", holder.getBallotBoxID()).createLogInfo());
-
-		LOGGER.info("Ballot box was successfully created [ballotBoxId: {}].", holder.getBallotBoxID());
+		LOGGER.info("{} [electionEventId: {}, ballotBoxId: {}]", GENBB_SUCCESS_CREATED_AND_STORED.getInfo(), holder.getEeID(),
+				holder.getBallotBoxID());
 
 		final BallotBoxesServiceOutput ballotBoxesServiceOutput = new BallotBoxesServiceOutput();
 		ballotBoxesServiceOutput.setOutputPath(absoluteOnlinePath.toString());

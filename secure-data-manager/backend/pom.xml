@@ -70,10 +70,6 @@
 			<artifactId>cryptolib</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>ch.post.it.evoting.logger</groupId>
-			<artifactId>logger</artifactId>
-		</dependency>
-		<dependency>
 			<groupId>ch.post.it.evoting.domain</groupId>
 			<artifactId>domain</artifactId>
 		</dependency>

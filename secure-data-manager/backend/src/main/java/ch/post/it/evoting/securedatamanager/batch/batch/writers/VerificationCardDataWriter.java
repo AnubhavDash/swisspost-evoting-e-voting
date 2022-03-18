@@ -3,17 +3,21 @@
  */
 package ch.post.it.evoting.securedatamanager.batch.batch.writers;
 
+import static ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_KEYSTORE;
+import static ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents.GENVCD_SUCCESS_GENERATING_VERIFICATION_CARD_KEYSTORE;
+
 import java.nio.file.Path;
 
-import ch.post.it.evoting.logging.api.domain.Level;
-import ch.post.it.evoting.logging.api.domain.LogContent;
-import ch.post.it.evoting.logging.api.writer.LoggingWriter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import ch.post.it.evoting.securedatamanager.batch.batch.GeneratedVotingCardOutput;
 import ch.post.it.evoting.securedatamanager.config.commons.config.exceptions.specific.GenerateVerificationCardDataException;
-import ch.post.it.evoting.securedatamanager.config.commons.config.logevents.ConfigGeneratorLogEvents;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCredentialDataPack;
 
 public class VerificationCardDataWriter extends MultiFileDataWriter<GeneratedVotingCardOutput> {
+
+	private static final Logger LOGGER = LoggerFactory.getLogger(VerificationCardDataWriter.class);
 
 	public VerificationCardDataWriter(final Path path, final int maxNumCredentialsPerFile) {
 		super(path, maxNumCredentialsPerFile);
@@ -27,28 +31,22 @@ public class VerificationCardDataWriter extends MultiFileDataWriter<GeneratedVot
 		final VerificationCardCredentialDataPack verificationCardCredentialDataPack = item.getVerificationCardCredentialDataPack();
 		final String verificationCardSerializedKeyStoreB64 = verificationCardCredentialDataPack.getSerializedKeyStore();
 
-		confirmAndLogKeystore(verificationCardSerializedKeyStoreB64, verificationCardId, verificationCardSetId, electionEventId, loggingWriter);
+		confirmAndLogKeystore(verificationCardSerializedKeyStoreB64, verificationCardId, verificationCardSetId, electionEventId);
 
 		return String.format("%s,%s,%s,%s", verificationCardId, verificationCardSerializedKeyStoreB64, electionEventId, verificationCardSetId);
 	}
 
 	private void confirmAndLogKeystore(final String verificationCardSerializedKeyStoreB64, final String verificationCardId,
-			final String verificationCardSetId, final String electionEventId, final LoggingWriter loggingWriter) {
+			final String verificationCardSetId, final String electionEventId) {
 
 		if (verificationCardSerializedKeyStoreB64.length() > 0) {
-			loggingWriter.log(Level.INFO,
-					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENVCD_SUCCESS_GENERATING_VERIFICATION_CARD_KEYSTORE)
-							.electionEvent(electionEventId).user("adminID").additionalInfo("verifcs_id", verificationCardSetId)
-							.additionalInfo("verifc_id", verificationCardId).createLogInfo());
+			LOGGER.info("{}. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}]",
+					GENVCD_SUCCESS_GENERATING_VERIFICATION_CARD_KEYSTORE.getInfo(), electionEventId, verificationCardSetId, verificationCardId);
 
 		} else {
-			final String errorMsg = "Error - the keyStore that is being written to file is invalid";
-			loggingWriter.log(Level.ERROR,
-					new LogContent.LogContentBuilder().logEvent(ConfigGeneratorLogEvents.GENVCD_ERROR_GENERATING_VERIFICATION_KEYSTORE)
-							.electionEvent(electionEventId).user("adminID").additionalInfo("verifcs_id", verificationCardSetId)
-							.additionalInfo("verifc_id", verificationCardId).additionalInfo("err_desc", errorMsg).createLogInfo());
-
-			throw new GenerateVerificationCardDataException(errorMsg);
+			LOGGER.error("{}. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}]",
+					GENVCD_ERROR_GENERATING_VERIFICATION_KEYSTORE.getInfo(), electionEventId, verificationCardSetId, verificationCardId);
+			throw new GenerateVerificationCardDataException("Error - the keyStore that is being written to file is invalid");
 		}
 	}
 }

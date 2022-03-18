@@ -3,10 +3,8 @@
  */
 package ch.post.it.evoting.securedatamanager.config.commons.config.logevents;
 
-import ch.post.it.evoting.logging.api.domain.LogEvent;
-
 @SuppressWarnings("squid:S1192") // Ignore 'String literals should not be duplicated' Sonar's rule for this enum definition.
-public enum ConfigGeneratorLogEvents implements LogEvent {
+public enum ConfigGeneratorLogEvents {
 
 	GENEECA_SUCCESS_CA_CERTIFICATE_GENERATED("GENERATOR", "GENEECA", "000", "CA certificate successfully generated and stored"),
 	GENEECA_ERROR_GENERATING_CA_CERTIFICATE("GENERATOR", "GENEECA", "512", "Error generating the CA certificate"),
@@ -125,34 +123,18 @@ public enum ConfigGeneratorLogEvents implements LogEvent {
 		this.info = info;
 	}
 
-	/**
-	 * @see ch.post.it.evoting.logging.api.domain.LogEvent#getAction()
-	 */
-	@Override
 	public String getAction() {
 		return action;
 	}
 
-	/**
-	 * @see ch.post.it.evoting.logging.api.domain.LogEvent#getOutcome()
-	 */
-	@Override
 	public String getOutcome() {
 		return outcome;
 	}
 
-	/**
-	 * @see ch.post.it.evoting.logging.api.domain.LogEvent#getInfo()
-	 */
-	@Override
 	public String getInfo() {
 		return info;
 	}
 
-	/**
-	 * @see ch.post.it.evoting.logging.api.domain.LogEvent#getLayer()
-	 */
-	@Override
 	public String getLayer() {
 		return layer;
 	}

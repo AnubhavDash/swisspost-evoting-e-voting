@@ -63,11 +63,6 @@
 				<version>${rabbitmq.version}</version>
 			</dependency>
 			<dependency>
-				<groupId>ch.post.it.evoting.logger</groupId>
-				<artifactId>logger</artifactId>
-				<version>${logger.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.apache.qpid</groupId>
 				<artifactId>qpid-broker-plugins-amqp-0-8-protocol</artifactId>
 				<version>${qpid.version}</version>

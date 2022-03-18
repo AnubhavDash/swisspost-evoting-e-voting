@@ -58,10 +58,6 @@ import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.logging.api.factory.LoggingFactory;
-import ch.post.it.evoting.logging.api.writer.LoggingWriter;
-import ch.post.it.evoting.logging.core.factory.LoggingFactoryLog4j;
-import ch.post.it.evoting.logging.core.formatter.PipeSeparatedFormatter;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateVotingCardSetCertificatePropertiesContainer;
@@ -270,11 +266,6 @@ class VotingCardGeneratorTest {
 		}
 
 		@Bean
-		LoggingWriter loggingWriter() {
-			return mock(LoggingWriter.class);
-		}
-
-		@Bean
 		PrimitivesServiceAPI primitivesServiceAPI() throws GeneralCryptoLibException {
 
 			final CryptoAPIPBKDFDeriver cryptoAPIPBKDFDeriverMock = mock(CryptoAPIPBKDFDeriver.class);
@@ -308,25 +299,19 @@ class VotingCardGeneratorTest {
 		}
 
 		@Bean
-		VotingCardGenerator votingCardGenerator(final LoggingFactory loggerFactory, final LoggingWriter logWriter,
-				final VoterCodesService voterCodesService, final ExtendedAuthenticationService extendedAuthenticationService,
-				final StartVotingKeyService startVotingKeyService, final VotingCardCredentialDataPackGenerator votingCardCredentialDataPackGenerator,
+		VotingCardGenerator votingCardGenerator(final VoterCodesService voterCodesService,
+				final ExtendedAuthenticationService extendedAuthenticationService,
+				final StartVotingKeyService startVotingKeyService,
+				final VotingCardCredentialDataPackGenerator votingCardCredentialDataPackGenerator,
 				@Qualifier("verificationCardCredentialDataPackGeneratorWithJobScope")
 				final VerificationCardCredentialDataPackGenerator verificationCardCredentialDataPackGeneratorWithJobScope,
-				final PathResolver pathResolver, final PrimitivesServiceAPI primitivesService, final JobExecutionObjectContext objectContext,
+				final PathResolver pathResolver,
+				final PrimitivesServiceAPI primitivesService,
+				final JobExecutionObjectContext objectContext,
 				final JobExecution jobExecution) {
-			return new VotingCardGenerator(loggerFactory, logWriter, voterCodesService, extendedAuthenticationService,
-					startVotingKeyService, votingCardCredentialDataPackGenerator, verificationCardCredentialDataPackGeneratorWithJobScope,
-					pathResolver, primitivesService, objectContext, jobExecution);
-		}
-
-		@Bean
-		LoggingFactory loggingFactory() {
-			final PipeSeparatedFormatter pipeSeparatedFormatterMock = mock(PipeSeparatedFormatter.class);
-
-			when(pipeSeparatedFormatterMock.buildMessage(any())).thenReturn("splunkFormatterMock buildMessage call");
-
-			return new LoggingFactoryLog4j(pipeSeparatedFormatterMock);
+			return new VotingCardGenerator(voterCodesService, extendedAuthenticationService, startVotingKeyService,
+					votingCardCredentialDataPackGenerator, verificationCardCredentialDataPackGeneratorWithJobScope, pathResolver, primitivesService,
+					objectContext, jobExecution);
 		}
 
 		@Bean

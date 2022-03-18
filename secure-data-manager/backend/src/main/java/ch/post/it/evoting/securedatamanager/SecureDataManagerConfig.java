@@ -67,11 +67,6 @@ import ch.post.it.evoting.domain.election.payload.sign.PayloadSigner;
 import ch.post.it.evoting.domain.election.payload.verify.CryptolibPayloadVerifier;
 import ch.post.it.evoting.domain.election.payload.verify.PayloadVerifier;
 import ch.post.it.evoting.domain.returncodes.safestream.StreamSerializableObjectWriterImpl;
-import ch.post.it.evoting.logging.api.factory.LoggingFactory;
-import ch.post.it.evoting.logging.api.formatter.MessageFormatter;
-import ch.post.it.evoting.logging.api.writer.LoggingWriter;
-import ch.post.it.evoting.logging.core.factory.LoggingFactoryLog4j;
-import ch.post.it.evoting.logging.core.formatter.PipeSeparatedFormatter;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.progress.ProgressManager;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardCredentialDataPackGenerator;
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
@@ -181,21 +176,6 @@ public class SecureDataManagerConfig {
 	@Bean
 	public ObjectMapper objectMapper() {
 		return DomainObjectMapper.getNewInstance();
-	}
-
-	@Bean
-	public MessageFormatter messageFormatter() {
-		return new PipeSeparatedFormatter("OV", "SDM");
-	}
-
-	@Bean
-	public LoggingFactory loggingFactory(final MessageFormatter messageFormatter) {
-		return new LoggingFactoryLog4j(messageFormatter);
-	}
-
-	@Bean
-	public LoggingWriter defaultLoggingWriter(final LoggingFactory loggingFactory) {
-		return loggingFactory.getLogger("splunkable");
 	}
 
 	@Bean

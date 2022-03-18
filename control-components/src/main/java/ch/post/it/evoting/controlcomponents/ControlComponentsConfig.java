@@ -41,8 +41,6 @@ import ch.post.it.evoting.domain.election.payload.sign.CryptolibPayloadSigner;
 import ch.post.it.evoting.domain.election.payload.sign.PayloadSigner;
 import ch.post.it.evoting.domain.election.payload.verify.CryptolibPayloadVerifier;
 import ch.post.it.evoting.domain.election.payload.verify.PayloadVerifier;
-import ch.post.it.evoting.logging.api.formatter.MessageFormatter;
-import ch.post.it.evoting.logging.core.formatter.PipeSeparatedFormatter;
 
 @Configuration
 public class ControlComponentsConfig {
@@ -102,11 +100,6 @@ public class ControlComponentsConfig {
 	@Bean
 	Mixnet mixnet() {
 		return new MixnetService();
-	}
-
-	@Bean
-	public MessageFormatter messageFormatter() {
-		return new PipeSeparatedFormatter("OV", "CCGEN");
 	}
 
 	@Bean

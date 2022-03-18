@@ -189,10 +189,6 @@
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>ch.post.it.evoting.logger</groupId>
-			<artifactId>logger</artifactId>
-		</dependency>
 
 		<!-- jackson for json processing (this is used for annotations in DTOs) -->
 		<dependency>

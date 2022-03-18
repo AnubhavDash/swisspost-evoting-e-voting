@@ -29,7 +29,6 @@
 		<ech-counter.version>${project.version}</ech-counter.version>
 		<ech-file-converter.version>${project.version}</ech-file-converter.version>
 		<integration-tools-packager.version>${project.version}</integration-tools-packager.version>
-		<logger.version>${project.version}</logger.version>
 		<online-voting-admin.version>${project.version}</online-voting-admin.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
 		<spf-generator.version>${project.version}</spf-generator.version>
@@ -134,11 +133,6 @@
 				<groupId>ch.post.it.evoting.distributedprocessing</groupId>
 				<artifactId>distributed-processing</artifactId>
 				<version>${distributed-processing.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>ch.post.it.evoting.logger</groupId>
-				<artifactId>logger</artifactId>
-				<version>${logger.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>ch.post.it.evoting.votingserver.commons</groupId>

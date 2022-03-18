@@ -162,13 +162,6 @@
 				<version>${commons-fileupload.version}</version>
 			</dependency>
 
-			<!-- Logger Layout -->
-			<dependency>
-				<groupId>ch.post.it.evoting.logger</groupId>
-				<artifactId>logger</artifactId>
-				<version>${logger.version}</version>
-			</dependency>
-
 			<!-- Cryptolib Dependencies -->
 			<dependency>
 				<groupId>ch.post.it.evoting.cryptolib</groupId>

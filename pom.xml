@@ -14,7 +14,6 @@
 		<module>cryptolib</module>
 		<module>domain</module>
 		<module>distributed-processing</module>
-		<module>logger</module>
 		<module>voting-server</module>
 		<module>control-components</module>
 		<module>secure-data-manager</module>

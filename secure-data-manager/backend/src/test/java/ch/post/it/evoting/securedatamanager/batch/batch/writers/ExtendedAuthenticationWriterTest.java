@@ -19,11 +19,9 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import org.junit.runner.RunWith;
-import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.batch.item.ExecutionContext;
 
-import ch.post.it.evoting.logging.api.writer.LoggingWriter;
 import ch.post.it.evoting.securedatamanager.batch.batch.GeneratedVotingCardOutput;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.config.model.authentication.AuthenticationDerivedElement;
@@ -37,8 +35,6 @@ public class ExtendedAuthenticationWriterTest {
 	private final int expectedFormatLength = "%s,%s,%s,%s,%s,%s".split(",").length;
 	@Rule
 	public TemporaryFolder tempFolder = new TemporaryFolder();
-	@Mock
-	private LoggingWriter mockLoggingWriter;
 
 	@Test
 	public void generateOutputFilesWithCorrectDataFormat() throws Exception {
