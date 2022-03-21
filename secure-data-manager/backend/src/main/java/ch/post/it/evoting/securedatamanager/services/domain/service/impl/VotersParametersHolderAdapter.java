@@ -13,7 +13,6 @@ import java.nio.file.Paths;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
-import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -45,7 +44,6 @@ public class VotersParametersHolderAdapter {
 		final Path absoluteBasePath;
 		final String eeID;
 		final Ballot ballot;
-		final List<String> choiceCodesEncryptionKeyAsListStrings;
 		final VotersParametersHolder holder;
 
 		numberVotingCards = input.getNumberVotingCards();
@@ -54,7 +52,6 @@ public class VotersParametersHolderAdapter {
 		votingCardSetID = input.getVotingCardSetID();
 		verificationCardSetID = input.getVerificationCardSetID();
 		electoralAuthorityID = input.getElectoralAuthorityID();
-		choiceCodesEncryptionKeyAsListStrings = input.getChoiceCodesEncryptionKey();
 
 		checkGivenIDsAreUUIDs(ballotID, ballotBoxID, votingCardSetID);
 
@@ -86,7 +83,7 @@ public class VotersParametersHolderAdapter {
 
 		holder = new VotersParametersHolder(numberVotingCards, ballotID, ballot, ballotBoxID, votingCardSetID, verificationCardSetID,
 				electoralAuthorityID, absoluteBasePath, eeID, startValidityPeriod, endValidityPeriod, input.getVotingCardSetAlias(),
-				choiceCodesEncryptionKeyAsListStrings, platformRootCACertificate, input.getCreateVotingCardSetCertificateProperties());
+				platformRootCACertificate, input.getCreateVotingCardSetCertificateProperties());
 
 		return holder;
 	}

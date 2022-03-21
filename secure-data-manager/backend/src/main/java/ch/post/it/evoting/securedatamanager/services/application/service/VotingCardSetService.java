@@ -25,13 +25,11 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;
@@ -60,35 +58,34 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetService.class);
 	private static final String TWO_PARAMETERS_LOGGER_STRING = "{} {}";
 
-	@Autowired
-	IdleStatusService idleStatusService;
+	private final IdleStatusService idleStatusService;
+	private final BallotBoxRepository ballotBoxRepository;
+	private final BallotBoxDataGeneratorService ballotBoxDataGeneratorService;
+	private final BallotDataGeneratorService ballotDataGeneratorService;
+	private final VotingCardSetDataGeneratorService votingCardSetDataGeneratorService;
+	private final ConfigurationEntityStatusService configurationEntityStatusService;
+	private final SignatureService signatureService;
+	private final ExtendedAuthenticationService extendedAuthenticationService;
+	private final VotingCardSetChoiceCodesService votingCardSetChoiceCodesService;
+	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
-	@Autowired
-	private BallotBoxRepository ballotBoxRepository;
-
-	@Autowired
-	private BallotBoxDataGeneratorService ballotBoxDataGeneratorService;
-
-	@Autowired
-	private BallotDataGeneratorService ballotDataGeneratorService;
-
-	@Autowired
-	private VotingCardSetDataGeneratorService votingCardSetDataGeneratorService;
-
-	@Autowired
-	private ConfigurationEntityStatusService configurationEntityStatusService;
-
-	@Autowired
-	private SignatureService signatureService;
-
-	@Autowired
-	private ExtendedAuthenticationService extendedAuthenticationService;
-
-	@Autowired
-	private VotingCardSetChoiceCodesService votingCardSetChoiceCodesService;
-
-	@Autowired
-	private ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
+	public VotingCardSetService(final IdleStatusService idleStatusService, final BallotBoxRepository ballotBoxRepository,
+			final BallotBoxDataGeneratorService ballotBoxDataGeneratorService, final BallotDataGeneratorService ballotDataGeneratorService,
+			final VotingCardSetDataGeneratorService votingCardSetDataGeneratorService,
+			final ConfigurationEntityStatusService configurationEntityStatusService, final SignatureService signatureService,
+			final ExtendedAuthenticationService extendedAuthenticationService, final VotingCardSetChoiceCodesService votingCardSetChoiceCodesService,
+			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository) {
+		this.idleStatusService = idleStatusService;
+		this.ballotBoxRepository = ballotBoxRepository;
+		this.ballotBoxDataGeneratorService = ballotBoxDataGeneratorService;
+		this.ballotDataGeneratorService = ballotDataGeneratorService;
+		this.votingCardSetDataGeneratorService = votingCardSetDataGeneratorService;
+		this.configurationEntityStatusService = configurationEntityStatusService;
+		this.signatureService = signatureService;
+		this.extendedAuthenticationService = extendedAuthenticationService;
+		this.votingCardSetChoiceCodesService = votingCardSetChoiceCodesService;
+		this.returnCodeGenerationRequestPayloadRepository = returnCodeGenerationRequestPayloadRepository;
+	}
 
 	private static boolean isNodeContributions(final Path file) {
 		final String name = file.getFileName().toString();
@@ -99,20 +96,6 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 
 		final ConfigObjectMapper mapper = new ConfigObjectMapper();
 
-		final Path verificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATIONSET_DATA).toAbsolutePath();
-
-		final Path signedVerificationCardSetPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA)
-				.toAbsolutePath();
-
-		final VerificationCardSetData verificationCardSetData = mapper
-				.fromJSONFileToJava(new File(verificationCardSetPath.toString()), VerificationCardSetData.class);
-
-		LOGGER.info("Signing verification card set data");
-		final String signedVerificationCardSetData = JsonSignatureService.sign(privateKey, verificationCardSetData);
-		final SignedObject signedSignedVerificationCardSetDataObject = new SignedObject();
-		signedSignedVerificationCardSetDataObject.setSignature(signedVerificationCardSetData);
-		mapper.fromJavaToJSONFile(signedSignedVerificationCardSetDataObject, new File(signedVerificationCardSetPath.toString()));
-
 		final Path verificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_VERIFICATION_CONTEXT_DATA);
 
 		final Path signedVerificationContextPath = voteVerificationPath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
@@ -121,6 +104,7 @@ public class VotingCardSetService extends BaseVotingCardSetService {
 				.fromJSONFileToJava(new File(verificationContextPath.toString()), VoteVerificationContextData.class);
 
 		LOGGER.info("Signing vote verification context data");
+
 		final String signedVoteVerificationContextData = JsonSignatureService.sign(privateKey, voteVerificationContextData);
 		final SignedObject signedSignedVoteVerificationContextDataObject = new SignedObject();
 		signedSignedVoteVerificationContextDataObject.setSignature(signedVoteVerificationContextData);

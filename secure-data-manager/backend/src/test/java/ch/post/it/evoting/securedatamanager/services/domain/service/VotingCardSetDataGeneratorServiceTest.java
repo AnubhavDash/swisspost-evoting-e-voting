@@ -48,7 +48,6 @@ import ch.post.it.evoting.securedatamanager.commons.domain.StartVotingCardGenera
 import ch.post.it.evoting.securedatamanager.config.commons.config.commons.progress.JobProgressDetails;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.api.ConfigurationService;
-import ch.post.it.evoting.securedatamanager.services.application.service.ControlComponentKeysAccessorService;
 import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
@@ -83,9 +82,6 @@ class VotingCardSetDataGeneratorServiceTest {
 	@Spy
 	@InjectMocks
 	private VotingCardSetDataGeneratorService votingCardSetDataGeneratorService;
-
-	@InjectMocks
-	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService = new ControlComponentKeysAccessorService();
 
 	@Mock
 	private VotingCardSetRepository votingCardSetRepositoryMock;
@@ -190,7 +186,6 @@ class VotingCardSetDataGeneratorServiceTest {
 
 	private void setDefaultMockedMethods() {
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "pathResolver", resourcesPathResolver);
-		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "controlComponentKeysAccessorService", controlComponentKeysAccessorService);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "votingCardSetRepository", votingCardSetRepositoryMock);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "ballotBoxRepository", ballotBoxRepositoryMock);
 		ReflectionTestUtils.setField(votingCardSetDataGeneratorService, "electionEventRepository", electionEventRepositoryMock);

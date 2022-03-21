@@ -46,8 +46,6 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralaut
 @SpringJUnitConfig(ElectoralAuthorityServiceTestSpringConfig.class)
 class ElectoralAuthorityServiceTest {
 
-	private static final ControlComponentKeysAccessorService controlComponentKeysAccessorService = new ControlComponentKeysAccessorService();
-
 	private static final String ELECTION_EVENT_ID = "0b149cfdaad04b04b990c3b1d4ca7639";
 	private static final String ELECTORAL_AUTHORITY_ID = "16e020d934594544a6e17d1e410da513";
 	private static final String PIN = "222222";
@@ -121,8 +119,6 @@ class ElectoralAuthorityServiceTest {
 		ReflectionTestUtils.setField(electoralAuthorityService, "hashService", new HashService());
 		ReflectionTestUtils.setField(electoralAuthorityService, "pathResolver", resourcesPathResolver);
 		ReflectionTestUtils.setField(electoralAuthorityService, "statelessReadSharesHandler", statelessReadSharesHandlerMock);
-
-		ReflectionTestUtils.setField(controlComponentKeysAccessorService, "electoralAuthorityRepository", electoralAuthorityRepositoryMock);
 
 		assertDoesNotThrow(() -> electoralAuthorityService.writeShare(ELECTION_EVENT_ID, ELECTORAL_AUTHORITY_ID, 0, PIN));
 	}

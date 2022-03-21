@@ -6,14 +6,12 @@ package ch.post.it.evoting.securedatamanager.config.engine.commands.voters;
 import java.nio.file.Path;
 import java.security.PrivateKey;
 import java.time.ZonedDateTime;
-import java.util.List;
 
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateVotingCardSetCertificatePropertiesContainer;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCredentialInputDataPack;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardSetCredentialInputDataPack;
 
@@ -30,14 +28,12 @@ public class VotersParametersHolder {
 	private final String eeID;
 	private final ZonedDateTime certificatesStartValidityPeriod;
 	private final ZonedDateTime certificatesEndValidityPeriod;
-	private final List<String> choiceCodesEncryptionKey;
 	private final String platformRootCACertificate;
 	private final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties;
 
 	private VotingCardCredentialInputDataPack votingCardInputDataPack;
 	private VotingCardSetCredentialInputDataPack votingCardSetInputDataPack;
 	private VerificationCardCredentialInputDataPack verificationCardCredentialInputDataPack;
-	private VerificationCardSetCredentialInputDataPack verificationCardSetCredentialInputDataPack;
 	private PrivateKey credentialCAPrivKey;
 	private PrivateKey servicesCAPrivKey;
 	private CryptoAPIX509Certificate credentialCACert;
@@ -47,7 +43,7 @@ public class VotersParametersHolder {
 	public VotersParametersHolder(final int numberVotingCards, final String ballotID, final Ballot ballot, final String ballotBoxID,
 			final String votingCardSetID, final String verificationCardSetID, final String electoralAuthorityID, final Path absoluteBasePath,
 			final String eeID, final ZonedDateTime certificatesStartValidityPeriod, final ZonedDateTime certificatesEndValidityPeriod,
-			final String votingCardSetAlias, final List<String> choiceCodesEncryptionKey, final String platformRootCACertificate,
+			final String votingCardSetAlias, final String platformRootCACertificate,
 			final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties) {
 		super();
 		this.numberVotingCards = numberVotingCards;
@@ -62,7 +58,6 @@ public class VotersParametersHolder {
 		this.certificatesStartValidityPeriod = certificatesStartValidityPeriod;
 		this.certificatesEndValidityPeriod = certificatesEndValidityPeriod;
 		this.votingCardSetAlias = votingCardSetAlias;
-		this.choiceCodesEncryptionKey = choiceCodesEncryptionKey;
 		this.platformRootCACertificate = platformRootCACertificate;
 		this.createVotingCardSetCertificateProperties = createVotingCardSetCertificateProperties;
 	}
@@ -164,15 +159,6 @@ public class VotersParametersHolder {
 		return verificationCardCredentialInputDataPack;
 	}
 
-	public VerificationCardSetCredentialInputDataPack getVerificationCardSetCredentialInputDataPack() {
-		return verificationCardSetCredentialInputDataPack;
-	}
-
-	public void setVerificationCardSetCredentialInputDataPack(
-			final VerificationCardSetCredentialInputDataPack verificationCardSetCredentialInputDataPack) {
-		this.verificationCardSetCredentialInputDataPack = verificationCardSetCredentialInputDataPack;
-	}
-
 	public ZonedDateTime getCertificatesStartValidityPeriod() {
 		return certificatesStartValidityPeriod;
 	}
@@ -187,10 +173,6 @@ public class VotersParametersHolder {
 
 	public String getVotingCardSetAlias() {
 		return votingCardSetAlias;
-	}
-
-	public List<String> getChoiceCodesEncryptionKey() {
-		return choiceCodesEncryptionKey;
 	}
 
 	public String getPlatformRootCACertificate() {

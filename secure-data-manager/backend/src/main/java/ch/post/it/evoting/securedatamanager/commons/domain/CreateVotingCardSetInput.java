@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.securedatamanager.commons.domain;
 
-import java.util.List;
-
 public class CreateVotingCardSetInput {
 
 	private String start;
@@ -20,7 +18,6 @@ public class CreateVotingCardSetInput {
 	private String basePath;
 	private String eeID;
 	private String ballotPath;
-	private List<String> choiceCodesEncryptionKey;
 	private String platformRootCACertificate;
 	private CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties;
 
@@ -92,7 +89,7 @@ public class CreateVotingCardSetInput {
 		return verificationCardSetID;
 	}
 
-	public void setVerificationCardSetID(String verificationCardSetID) {
+	public void setVerificationCardSetID(final String verificationCardSetID) {
 		this.verificationCardSetID = verificationCardSetID;
 	}
 
@@ -100,7 +97,7 @@ public class CreateVotingCardSetInput {
 		return basePath;
 	}
 
-	public void setBasePath(String basePath) {
+	public void setBasePath(final String basePath) {
 		this.basePath = basePath;
 	}
 
@@ -124,23 +121,15 @@ public class CreateVotingCardSetInput {
 		return votingCardSetAlias;
 	}
 
-	public void setVotingCardSetAlias(String votingCardSetAlias) {
+	public void setVotingCardSetAlias(final String votingCardSetAlias) {
 		this.votingCardSetAlias = votingCardSetAlias;
-	}
-
-	public List<String> getChoiceCodesEncryptionKey() {
-		return choiceCodesEncryptionKey;
-	}
-
-	public void setChoiceCodesEncryptionKey(List<String> choiceCodesEncryptionKey) {
-		this.choiceCodesEncryptionKey = choiceCodesEncryptionKey;
 	}
 
 	public String getPlatformRootCACertificate() {
 		return platformRootCACertificate;
 	}
 
-	public void setPlatformRootCACertificate(String platformRootCACertificate) {
+	public void setPlatformRootCACertificate(final String platformRootCACertificate) {
 		this.platformRootCACertificate = platformRootCACertificate;
 	}
 
@@ -149,7 +138,7 @@ public class CreateVotingCardSetInput {
 	}
 
 	public void setCreateVotingCardSetCertificateProperties(
-			CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties) {
+			final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties) {
 		this.createVotingCardSetCertificateProperties = createVotingCardSetCertificateProperties;
 	}
 }

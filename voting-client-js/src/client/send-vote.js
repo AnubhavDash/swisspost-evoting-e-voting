@@ -44,7 +44,6 @@ module.exports = (function () {
 			session('verificationCardId'),
 			votersSelections,
 			primitivesParams.electionPublicKey,
-			primitivesParams.choiceReturnCodesEncryptionPublicKey,
 			primitivesParams.verificationCardSecretKey,
 			config('electionEventId')
 		);

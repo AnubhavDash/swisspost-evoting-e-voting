@@ -100,8 +100,6 @@ public final class JsonConstants {
 
 	public static final String NUMBER_OF_VOTING_CARDS_TO_GENERATE = "numberOfVotingCardsToGenerate";
 
-	public static final String CHOICE_CODES_ENCRYPTION_KEY = "choiceCodesEncryptionKey";
-
 	private JsonConstants() {
 		// Avoids instantiation.
 	}

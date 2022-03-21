@@ -32,8 +32,15 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardse
 public class VotingCardSetServiceTestSpringConfig {
 
 	@Bean
-	public VotingCardSetService votingCardSetService() {
-		return new VotingCardSetService();
+	public VotingCardSetService votingCardSetService(final IdleStatusService idleStatusService, final BallotBoxRepository ballotBoxRepository,
+			final BallotBoxDataGeneratorService ballotBoxDataGeneratorService, final BallotDataGeneratorService ballotDataGeneratorService,
+			final VotingCardSetDataGeneratorService votingCardSetDataGeneratorService,
+			final ConfigurationEntityStatusService configurationEntityStatusService, final SignatureService signatureService,
+			final ExtendedAuthenticationService extendedAuthenticationService, final VotingCardSetChoiceCodesService votingCardSetChoiceCodesService,
+			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository) {
+		return new VotingCardSetService(idleStatusService, ballotBoxRepository, ballotBoxDataGeneratorService, ballotDataGeneratorService,
+				votingCardSetDataGeneratorService, configurationEntityStatusService, signatureService, extendedAuthenticationService,
+				votingCardSetChoiceCodesService, returnCodeGenerationRequestPayloadRepository);
 	}
 
 	@Bean

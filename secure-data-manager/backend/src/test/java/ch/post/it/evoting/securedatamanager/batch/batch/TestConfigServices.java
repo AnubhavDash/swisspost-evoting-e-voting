@@ -20,7 +20,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExe
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersHolderInitializer;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersSerializationDestProvider;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardSetCredentialDataPackGenerator;
 
 @Configuration
 public class TestConfigServices {
@@ -28,11 +27,6 @@ public class TestConfigServices {
 	@Bean
 	JobExecutionObjectContext executionObjectContext() {
 		return mock(JobExecutionObjectContext.class);
-	}
-
-	@Bean
-	VerificationCardSetCredentialDataPackGenerator verificationCardSetCredentialDataPackGenerator() {
-		return mock(VerificationCardSetCredentialDataPackGenerator.class);
 	}
 
 	@Bean

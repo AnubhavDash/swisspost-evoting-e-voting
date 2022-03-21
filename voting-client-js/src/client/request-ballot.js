@@ -81,9 +81,6 @@ module.exports = (function () {
 			),
 		);
 
-		// store the verification card set data
-		session('verificationCardSet', tokensResponse.verificationCardSet);
-
 		// parse ballot as it comes in string format
 		const ballot = JSON.parse(
 			jsrsasign.jws.JWS.parse(tokensResponse.ballot.signature).payloadObj

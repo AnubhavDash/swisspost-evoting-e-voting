@@ -37,7 +37,6 @@ import ch.post.it.evoting.securedatamanager.config.commons.readers.Configuration
 import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.X509CertificateLoader;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCredentialInputDataPack;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardSetCredentialInputDataPack;
 
@@ -76,7 +75,6 @@ public class VotersHolderInitializer {
 
 		final VotingCardCredentialInputDataPack votingCardCredentialInputDataPack;
 		final VotingCardSetCredentialInputDataPack votingCardSetCredentialInputDataPack;
-		final VerificationCardSetCredentialInputDataPack verificationCardSetCredentialInputDataPack;
 		final VerificationCardCredentialInputDataPack verificationCardCredentialInputDataPack;
 		final PrivateKey credentialCAPrivKey;
 		final PrivateKey servicesCAPrivKey;
@@ -157,16 +155,10 @@ public class VotersHolderInitializer {
 		votingCardSetCredentialInputDataPack = initializeVotingCardSetCredentialInputDataPack(eeID, servicesCAPrivKey, servicesCACert,
 				configurationInput);
 
-		verificationCardSetCredentialInputDataPack = initializeVerificationCardSetCredentialInputDataPack(eeID, servicesCAPrivKey, servicesCACert,
-				configurationInput);
-
 		verificationCardCredentialInputDataPack = initializeVerificationCardCredentialInputDataPack(eeID, configurationInput);
 
 		votingCardCredentialInputDataPack.setStartDate(startValidityPeriod);
 		votingCardCredentialInputDataPack.setEndDate(endValidityPeriod);
-
-		verificationCardSetCredentialInputDataPack.setStartDate(startValidityPeriod);
-		verificationCardSetCredentialInputDataPack.setEndDate(endValidityPeriod);
 
 		votingCardSetCredentialInputDataPack.setStartDate(startValidityPeriod);
 		votingCardSetCredentialInputDataPack.setEndDate(endValidityPeriod);
@@ -182,7 +174,6 @@ public class VotersHolderInitializer {
 
 		holder.setVotingCardCredentialInputDataPack(votingCardCredentialInputDataPack);
 		holder.setVotingCardSetCredentialInputDataPack(votingCardSetCredentialInputDataPack);
-		holder.setVerificationCardSetCredentialInputDataPack(verificationCardSetCredentialInputDataPack);
 		holder.setVerificationCardCredentialInputDataPack(verificationCardCredentialInputDataPack);
 		holder.setCredentialCAPrivKey(credentialCAPrivKey);
 		holder.setServicesCAPrivKey(servicesCAPrivKey);
@@ -266,25 +257,6 @@ public class VotersHolderInitializer {
 		final VerificationCardCredentialInputDataPack inputDataPack;
 
 		inputDataPack = new VerificationCardCredentialInputDataPack(verificationCardProperties);
-
-		inputDataPack.setEeid(eeID);
-
-		final ReplacementsHolder replacementsHolder = new ReplacementsHolder(eeID);
-		inputDataPack.setReplacementsHolder(replacementsHolder);
-
-		return inputDataPack;
-	}
-
-	private VerificationCardSetCredentialInputDataPack initializeVerificationCardSetCredentialInputDataPack(final String eeID,
-			final PrivateKey servicesCAPrivKey, final CryptoAPIX509Certificate servicesCACert, final ConfigurationInput configurationInput) {
-
-		final CredentialProperties verificationCardSetProperties;
-
-		final VerificationCardSetCredentialInputDataPack inputDataPack;
-		verificationCardSetProperties = configurationInput.getVerificationCardSet();
-
-		inputDataPack = new VerificationCardSetCredentialInputDataPack(verificationCardSetProperties);
-		inputDataPack.setParentKeyPair(new KeyPair(servicesCACert.getPublicKey(), servicesCAPrivKey));
 
 		inputDataPack.setEeid(eeID);
 

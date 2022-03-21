@@ -50,7 +50,10 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.support.AnnotationConfigContextLoader;
 
+import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
 import ch.post.it.evoting.securedatamanager.commons.domain.CreateVotingCardSetCertificatePropertiesContainer;
+import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExecutionObjectContext;
+import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersHolderInitializer;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 
 /**
@@ -153,8 +156,9 @@ class PrepareVotingCardGenerationDataTaskletTest {
 		}
 
 		@Bean
-		public Tasklet tasklet() {
-			return new PrepareVotingCardGenerationDataTasklet();
+		public Tasklet tasklet(final JobExecutionObjectContext stepExecutionObjectContext,
+				final VotersHolderInitializer votersHolderInitializer, final PrimitivesServiceAPI primitivesService) {
+			return new PrepareVotingCardGenerationDataTasklet(stepExecutionObjectContext, votersHolderInitializer, primitivesService);
 		}
 
 		@Bean

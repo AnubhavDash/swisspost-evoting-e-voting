@@ -67,7 +67,6 @@ import ch.post.it.evoting.securedatamanager.config.engine.actions.ExtendedAuthen
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExecutionObjectContext;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardCredentialDataPack;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VotingCardCredentialInputDataPack;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.generators.VerificationCardCredentialDataPackGenerator;
@@ -155,7 +154,7 @@ class VotingCardGeneratorTest {
 	static class PrivateConfiguration {
 
 		@Bean
-		JobExecutionObjectContext executionObjectContext(final AsymmetricServiceAPI asymmetricServiceAPI) throws IOException, URISyntaxException {
+		JobExecutionObjectContext executionObjectContext() throws IOException, URISyntaxException {
 			final JobExecutionObjectContext jobExecutionObjectContextMock = mock(JobExecutionObjectContext.class);
 			final VotersParametersHolder votersParametersHolderMock = mock(VotersParametersHolder.class);
 			final EncryptionParameters encryptionParameters = new EncryptionParameters(P, Q, G);
@@ -170,10 +169,6 @@ class VotingCardGeneratorTest {
 					.thenReturn(mock(CreateVotingCardSetCertificatePropertiesContainer.class));
 
 			when(jobExecutionObjectContextMock.get(anyString(), eq(VotersParametersHolder.class))).thenReturn(votersParametersHolderMock);
-
-			final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = mock(VerificationCardSetCredentialDataPack.class);
-			when(jobExecutionObjectContextMock.get(anyString(), eq(VerificationCardSetCredentialDataPack.class)))
-					.thenReturn(verificationCardSetCredentialDataPack);
 
 			return jobExecutionObjectContextMock;
 		}

@@ -17,8 +17,6 @@ import java.security.cert.CertificateException;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
-import java.util.Collections;
-import java.util.List;
 import java.util.Properties;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -50,7 +48,6 @@ class VotersHolderInitializerTest {
 	private static final String OUTPUT_PATH = BASE_PATH + "output/20150615125123199000000/314bd34dcf6e4de4b771a92fa3849d3d";
 	private static final String ENRICHED_BALLOT_PATH = BASE_PATH + "input/enrichedBallot.json";
 	private static final String TEST_EE_PROPS = BASE_PATH + "input/input.properties";
-	private static final List<String> CHOICE_CODES_KEY = Collections.singletonList("CHOICE_CODES_KEY");
 
 	private static ConfigObjectMapper configObjectMapper;
 	private static EncryptionParametersLoader encryptionParametersLoader;
@@ -89,7 +86,7 @@ class VotersHolderInitializerTest {
 
 		VotersParametersHolder holder = new VotersParametersHolder(Integer.parseInt(NUMBER_VOTING_CARDS), BALLOT_ID, getBallot(), BALLOT_BOX_ID,
 				VOTING_CARD_SET_ID, VERIFICATION_CARD_SET_ID, ELECTORAL_AUTHORITY_ID, Paths.get(OUTPUT_PATH), ELECTION_EVENT_ID, startValidityPeriod,
-				endValidityPeriod, VOTING_CARD_SET_ALIAS, CHOICE_CODES_KEY, PLATFORM_ROOT_CA_PEM, null);
+				endValidityPeriod, VOTING_CARD_SET_ALIAS, PLATFORM_ROOT_CA_PEM, null);
 
 		holder = votersHolderInitializer.init(holder, getConfigurationFile());
 

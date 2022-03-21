@@ -23,7 +23,7 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.PlaintextEquality
 import ch.post.it.evoting.domain.ContextIds;
 
 @JsonPropertyOrder({ "contextIds", "encryptedVote", "exponentiatedEncryptedVote", "encryptedPartialChoiceReturnCodes", "exponentiationProof",
-		"plaintextEqualityProof", "electionPublicKey", "verificationCardSetData" })
+		"plaintextEqualityProof", "electionPublicKey" })
 public class EncryptedVerifiableVote implements HashableList {
 
 	@JsonProperty
@@ -47,9 +47,6 @@ public class EncryptedVerifiableVote implements HashableList {
 	@JsonProperty
 	private final String electionPublicKey;
 
-	@JsonProperty
-	private final String verificationCardSetData;
-
 	@JsonCreator
 	public EncryptedVerifiableVote(
 			@JsonProperty("contextIds")
@@ -65,9 +62,7 @@ public class EncryptedVerifiableVote implements HashableList {
 			@JsonProperty("plaintextEqualityProof")
 			final PlaintextEqualityProof plaintextEqualityProof,
 			@JsonProperty("electionPublicKey")
-			final String electionPublicKey,
-			@JsonProperty("verificationCardSetData")
-			final String verificationCardSetData) {
+			final String electionPublicKey) {
 		this.contextIds = checkNotNull(contextIds);
 		this.encryptedVote = checkNotNull(encryptedVote);
 		this.exponentiatedEncryptedVote = checkNotNull(exponentiatedEncryptedVote);
@@ -75,7 +70,6 @@ public class EncryptedVerifiableVote implements HashableList {
 		this.exponentiationProof = checkNotNull(exponentiationProof);
 		this.plaintextEqualityProof = checkNotNull(plaintextEqualityProof);
 		this.electionPublicKey = checkNotNull(electionPublicKey);
-		this.verificationCardSetData = checkNotNull(verificationCardSetData);
 	}
 
 	public ContextIds getContextIds() {
@@ -106,16 +100,12 @@ public class EncryptedVerifiableVote implements HashableList {
 		return electionPublicKey;
 	}
 
-	public String getVerificationCardSetData() {
-		return verificationCardSetData;
-	}
-
 	@Override
 	public ImmutableList<Hashable> toHashableForm() {
 		return Streams.concat(
 				contextIds.toHashableForm().stream(),
 				Stream.of(encryptedVote, exponentiatedEncryptedVote, encryptedPartialChoiceReturnCodes, exponentiationProof,
-						plaintextEqualityProof, HashableString.from(electionPublicKey), HashableString.from(verificationCardSetData))
+						plaintextEqualityProof, HashableString.from(electionPublicKey))
 		).collect(ImmutableList.toImmutableList());
 	}
 
@@ -131,12 +121,12 @@ public class EncryptedVerifiableVote implements HashableList {
 		return contextIds.equals(that.contextIds) && encryptedVote.equals(that.encryptedVote) && exponentiatedEncryptedVote.equals(
 				that.exponentiatedEncryptedVote) && encryptedPartialChoiceReturnCodes.equals(that.encryptedPartialChoiceReturnCodes)
 				&& exponentiationProof.equals(that.exponentiationProof) && plaintextEqualityProof.equals(that.plaintextEqualityProof)
-				&& electionPublicKey.equals(that.electionPublicKey) && verificationCardSetData.equals(that.verificationCardSetData);
+				&& electionPublicKey.equals(that.electionPublicKey);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(contextIds, encryptedVote, exponentiatedEncryptedVote, encryptedPartialChoiceReturnCodes, exponentiationProof,
-				plaintextEqualityProof, electionPublicKey, verificationCardSetData);
+				plaintextEqualityProof, electionPublicKey);
 	}
 }

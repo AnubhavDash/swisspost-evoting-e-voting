@@ -5,7 +5,6 @@ package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import static ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils.getJsonArray;
 import static ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils.getJsonObject;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
@@ -30,9 +29,7 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.JsonConstants;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
 @ExtendWith(MockitoExtension.class)
 @SpringJUnitConfig(ControlComponentKeysAccessorServiceTestSpringConfig.class)
@@ -40,19 +37,12 @@ class ControlComponentKeysAccessorServiceTest {
 
 	private static final String ELECTORAL_AUTHORITY_ID = "16e020d934594544a6e17d1e410da513";
 	private static final String ELECTORAL_AUTHORITY_REPOSITORY_PATH = "/electoralAuthorityRepository.json";
-	private static final String VOTING_CARD_SET_ID = "4652f56eb88a4d7dac24a4239fbe16c3";
-	private static final String VOTING_CARD_SET_REPOSITORY_PATH = "/votingCardSetRepository.json";
 
 	private static JsonObject electoralAuthorityRepositoryJson;
 	private static JsonArray mixingKeysJsonArray;
-	private static JsonObject votingCardSetRepositoryJson;
-	private static JsonArray choiceCodeKeysJsonArray;
 
 	@Autowired
 	private ControlComponentKeysAccessorService controlComponentKeysAccessorService;
-
-	@Autowired
-	private VotingCardSetRepository votingCardSetRepositoryMock;
 
 	@Autowired
 	private ElectoralAuthorityRepository electoralAuthorityRepositoryMock;
@@ -60,15 +50,10 @@ class ControlComponentKeysAccessorServiceTest {
 	@BeforeAll
 	static void init() throws IOException, URISyntaxException {
 
-		URL repoUrl = ControlComponentKeysAccessorServiceTest.class.getResource(ELECTORAL_AUTHORITY_REPOSITORY_PATH);
-		Path repoPath = Paths.get(repoUrl.toURI());
+		final URL repoUrl = ControlComponentKeysAccessorServiceTest.class.getResource(ELECTORAL_AUTHORITY_REPOSITORY_PATH);
+		final Path repoPath = Paths.get(repoUrl.toURI());
 		electoralAuthorityRepositoryJson = getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
 		mixingKeysJsonArray = getJsonArray(electoralAuthorityRepositoryJson.getString(Constants.MIX_DEC_KEY_LABEL));
-
-		repoUrl = ControlComponentKeysAccessorServiceTest.class.getResource(VOTING_CARD_SET_REPOSITORY_PATH);
-		repoPath = Paths.get(repoUrl.toURI());
-		votingCardSetRepositoryJson = getJsonObject(new String(Files.readAllBytes(repoPath), StandardCharsets.UTF_8));
-		choiceCodeKeysJsonArray = getJsonArray(votingCardSetRepositoryJson.getString(JsonConstants.CHOICE_CODES_ENCRYPTION_KEY));
 	}
 
 	@Test
@@ -78,15 +63,5 @@ class ControlComponentKeysAccessorServiceTest {
 		final JsonArray mixingKeysJsonArray = controlComponentKeysAccessorService.downloadMixingKeys(ELECTORAL_AUTHORITY_ID);
 
 		assertEquals(mixingKeysJsonArray.toString(), ControlComponentKeysAccessorServiceTest.mixingKeysJsonArray.toString());
-	}
-
-	@Test
-	void downloadChoiceCodeKeys() {
-		when(votingCardSetRepositoryMock.find(anyString())).thenReturn(votingCardSetRepositoryJson.toString());
-
-		final JsonArray choiceCodeKeysJsonArray = assertDoesNotThrow(
-				() -> controlComponentKeysAccessorService.downloadChoiceCodeKeys(VOTING_CARD_SET_ID));
-
-		assertEquals(choiceCodeKeysJsonArray.toString(), ControlComponentKeysAccessorServiceTest.choiceCodeKeysJsonArray.toString());
 	}
 }

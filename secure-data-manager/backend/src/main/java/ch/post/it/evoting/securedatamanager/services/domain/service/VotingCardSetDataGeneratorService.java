@@ -6,8 +6,6 @@ package ch.post.it.evoting.securedatamanager.services.domain.service;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -15,7 +13,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import javax.annotation.PostConstruct;
-import javax.json.JsonArray;
 import javax.json.JsonObject;
 
 import org.slf4j.Logger;
@@ -34,7 +31,6 @@ import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.api.ConfigurationService;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
-import ch.post.it.evoting.securedatamanager.services.application.service.ControlComponentKeysAccessorService;
 import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.config.VotingCardGenerationJobStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
@@ -63,7 +59,6 @@ public class VotingCardSetDataGeneratorService {
 	private final ElectionEventRepository electionEventRepository;
 	private final PathResolver pathResolver;
 	private final ConfigurationEntityStatusService configurationEntityStatusService;
-	private final ControlComponentKeysAccessorService controlComponentKeysAccessorService;
 	private final VotingCardSetProgressManagerService votingCardSetProgressManagerService;
 	private final PlatformRootCAService platformRootCAService;
 	private final ConfigurationService configurationService;
@@ -83,7 +78,6 @@ public class VotingCardSetDataGeneratorService {
 	public VotingCardSetDataGeneratorService(final VotingCardSetRepository votingCardSetRepository, final BallotBoxRepository ballotBoxRepository,
 			final ElectionEventRepository electionEventRepository, final PathResolver pathResolver,
 			final ConfigurationEntityStatusService configurationEntityStatusService,
-			final ControlComponentKeysAccessorService controlComponentKeysAccessorService,
 			final VotingCardSetProgressManagerService votingCardSetProgressManagerService, final PlatformRootCAService platformRootCAService,
 			final ConfigurationService configurationService, final VotersParametersHolderAdapter votersParametersHolderAdapter) {
 		this.votingCardSetRepository = votingCardSetRepository;
@@ -91,7 +85,6 @@ public class VotingCardSetDataGeneratorService {
 		this.electionEventRepository = electionEventRepository;
 		this.pathResolver = pathResolver;
 		this.configurationEntityStatusService = configurationEntityStatusService;
-		this.controlComponentKeysAccessorService = controlComponentKeysAccessorService;
 		this.votingCardSetProgressManagerService = votingCardSetProgressManagerService;
 		this.platformRootCAService = platformRootCAService;
 		this.configurationService = configurationService;
@@ -136,10 +129,6 @@ public class VotingCardSetDataGeneratorService {
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION)
 					.resolve(Constants.CONFIG_DIR_NAME_BALLOTS).resolve(ballotId).resolve(Constants.CONFIG_FILE_NAME_BALLOT_JSON);
 
-			JsonArray choiceCodeKeysJsonArray = controlComponentKeysAccessorService.downloadChoiceCodeKeys(id);
-
-			List<String> choiceCodeEncryptionKey = getChoiceCodesEncryptionKey(choiceCodeKeysJsonArray);
-
 			CreateVotingCardSetInput createVotingCardSetInput = new CreateVotingCardSetInput();
 			createVotingCardSetInput.setStart(ballotBox.getString(JsonConstants.DATE_FROM));
 			createVotingCardSetInput.setElectoralAuthorityID(electoralAuthorityId);
@@ -154,14 +143,8 @@ public class VotingCardSetDataGeneratorService {
 			createVotingCardSetInput.setNumberVotingCards(votingCardSet.getInt(JSON_PARAM_NAME_NR_OF_VC_TO_GENERATE));
 			createVotingCardSetInput.setVerificationCardSetID(verificationCardSetId);
 			createVotingCardSetInput.setVotingCardSetID(id);
-
-			// INCLUDE ALIAS INSIDE THE OBJECT...
 			createVotingCardSetInput.setVotingCardSetAlias(votingCardSet.getString(JsonConstants.ALIAS, ""));
-
-			createVotingCardSetInput.setChoiceCodesEncryptionKey(choiceCodeEncryptionKey);
-
 			createVotingCardSetInput.setPlatformRootCACertificate(PemUtils.certificateToPem(platformRootCAService.load()));
-
 			createVotingCardSetInput.setCreateVotingCardSetCertificateProperties(getCertificateProperties());
 
 			final VotersParametersHolder holder = votersParametersHolderAdapter.adapt(createVotingCardSetInput);
@@ -218,14 +201,6 @@ public class VotingCardSetDataGeneratorService {
 			props.load(fis);
 		}
 		return props;
-	}
-
-	private List<String> getChoiceCodesEncryptionKey(JsonArray array) {
-		List<String> result = new ArrayList<>(array.size());
-		for (int i = 0; i < array.size(); i++) {
-			result.add(array.getJsonObject(i).toString());
-		}
-		return result;
 	}
 
 	private void waitForJobCompletion(final String votingCardSetId, final String jobId, final Future<VotingCardGenerationJobStatus> future) {

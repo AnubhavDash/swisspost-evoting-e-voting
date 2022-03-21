@@ -27,7 +27,6 @@ module.exports = (function () {
 	 * @param {string} verificationCardId, vc_id the verification card id
 	 * @param {number[]} votersSelections, s_id the voter's selections
 	 * @param {ElGamalMultiRecipientPublicKey} electionPublicKey, EL_pk the election public key
-	 * @param {ElGamalMultiRecipientPublicKey} choiceReturnCodesEncryptionPublicKey, pk_CCR the Choice Return Codes encryption public key
 	 * @param {ZqElement} verificationCardSecretKey, k_id the verification card secret key
 	 * @param {string} electionEventId, ee the election event id
 	 * @returns {Vote}, the vote object.
@@ -36,14 +35,12 @@ module.exports = (function () {
 		verificationCardId,
 		votersSelections,
 		electionPublicKey,
-		choiceReturnCodesEncryptionPublicKey,
 		verificationCardSecretKey,
 		electionEventId
 	) {
 		const vc_id = checkNotNull(verificationCardId);
 		const s_id = checkNotNull(votersSelections);
 		const EL_pk = checkNotNull(electionPublicKey);
-		const pk_CCR = checkNotNull(choiceReturnCodesEncryptionPublicKey);
 		const k_id = checkNotNull(verificationCardSecretKey);
 		const ee = checkNotNull(electionEventId);
 
@@ -52,6 +49,9 @@ module.exports = (function () {
 		const gqGroup = EL_pk.group;
 		const q = gqGroup.q;
 		const psi = s_id.length;
+
+		const identityElement = GqElement.fromValue(ImmutableBigInteger.ONE, gqGroup)
+		const pk_CCR = new ElGamalMultiRecipientPublicKey(s_id.map(() => identityElement));
 
 		// Input cross validations
 		checkArgument(EL_pk.group.equals(pk_CCR.group), "The election public key and the choice return codes encryption public key" +

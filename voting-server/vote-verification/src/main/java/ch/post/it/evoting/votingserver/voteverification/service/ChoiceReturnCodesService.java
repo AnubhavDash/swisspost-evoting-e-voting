@@ -60,8 +60,6 @@ import ch.post.it.evoting.votingserver.voteverification.domain.model.content.Ver
 import ch.post.it.evoting.votingserver.voteverification.domain.model.platform.VvPlatformCARepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.VerificationRepository;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.verificationset.VerificationSetEntity;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.verificationset.VerificationSetRepository;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
 
 /**
@@ -78,7 +76,6 @@ public class ChoiceReturnCodesService {
 	private final ExtractCRCService extractCRCService;
 	private final PlatformCARepository platformCARepository;
 	private final VerificationRepository verificationRepository;
-	private final VerificationSetRepository verificationSetRepository;
 	private final ElectionPublicKeyRepository electionPublicKeyRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final VerificationContentRepository verificationContentRepository;
@@ -92,7 +89,6 @@ public class ChoiceReturnCodesService {
 			@VvPlatformCARepository
 			final PlatformCARepository platformCARepository,
 			final VerificationRepository verificationRepository,
-			final VerificationSetRepository verificationSetRepository,
 			final ElectionPublicKeyRepository electionPublicKeyRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final VerificationContentRepository verificationContentRepository,
@@ -103,7 +99,6 @@ public class ChoiceReturnCodesService {
 		this.extractCRCService = extractCRCService;
 		this.platformCARepository = platformCARepository;
 		this.verificationRepository = verificationRepository;
-		this.verificationSetRepository = verificationSetRepository;
 		this.electionPublicKeyRepository = electionPublicKeyRepository;
 		this.payloadSignatureService = payloadSignatureService;
 		this.verificationContentRepository = verificationContentRepository;
@@ -225,17 +220,13 @@ public class ChoiceReturnCodesService {
 				.withAttribute(GROUP_ATTRIBUTE, gqGroup)
 				.readValue(vote.getPlaintextEqualityProof(), PlaintextEqualityProof.class);
 
-		// Retrieve election public key and verification card set data.
-		final VerificationSetEntity verificationSetEntity = verificationSetRepository.findByTenantIdElectionEventIdVerificationCardSetId(tenantId,
-				electionEventId, verificationCardSetId);
-
 		final String electoralAuthorityId = voteVerificationContextData.getElectoralAuthorityId();
 
 		final ElectionPublicKey electionPublicKey = electionPublicKeyRepository.findByTenantIdElectionEventIdElectoralAuthorityId(tenantId,
 				electionEventId, electoralAuthorityId);
 
 		return new EncryptedVerifiableVote(contextIds, encryptedVote, exponentiatedEncryptedVote, encryptedPartialChoiceReturnCodes,
-				exponentiationProof, plaintextEqualityProof, electionPublicKey.getJwt(), verificationSetEntity.getSignature());
+				exponentiationProof, plaintextEqualityProof, electionPublicKey.getJwt());
 	}
 
 	/**

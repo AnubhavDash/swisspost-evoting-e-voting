@@ -130,8 +130,6 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA = CONFIG_FILE_NAME_VERIFICATION_CONTEXT_DATA + SIGN;
 
-	public static final String CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA = CONFIG_FILE_NAME_VERIFICATIONSET_DATA + SIGN;
-
 	public static final String SETUP_SECRET_KEY_FILE_NAME = "setupSecretKey.json";
 
 	// ////////////////////////////////////
@@ -232,8 +230,6 @@ public final class Constants {
 
 	public static final String CERT_SN = "cert_sn";
 
-	public static final String CHOICE_CODES_ENCRYPTION_KEY = "choiceCodesEncryptionKey";
-
 	public static final String CHOICE_CODES_GENERATION_REQUEST_FILENAME = "choiceCodeGenerationRequestPayload";
 
 	public static final String CONFIG_FILE_NAME_CODES_MAPPING = "codesMappingTablesContextData";
@@ -319,8 +315,6 @@ public final class Constants {
 	public static final String VERIFC_ID = "verifc_id";
 
 	public static final String VERIFCS_ID = "verifcs_id";
-
-	public static final String VERIFICATION_CARD_SET_DATA = "verificationCardSetData";
 
 	public static final String VERIFICATION_CARD_SET_ID = "verificationCardSetID";
 

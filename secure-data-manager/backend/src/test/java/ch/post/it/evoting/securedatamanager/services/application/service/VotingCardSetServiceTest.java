@@ -48,7 +48,6 @@ import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.commons.serialization.JsonSignatureService;
-import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.securedatamanager.VotingCardSetServiceTestBase;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
@@ -141,25 +140,18 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 
 	private void verifyVoteVerificationJSONs(final PublicKey publicKey, final Path outputPath) throws IOException {
 
-		final Path signedVerificationCardSetData = Paths
-				.get(outputPath.toString(), "voteVerification/9a0/", Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATIONSET_DATA);
 		final Path signedVerificationContextData = Paths
 				.get(outputPath.toString(), "voteVerification/9a0/", Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
 
-		assertAll(() -> assertTrue(exists(signedVerificationCardSetData)), () -> assertTrue(exists(signedVerificationContextData)));
+		assertTrue(exists(signedVerificationContextData));
 
 		final ConfigObjectMapper mapper = new ConfigObjectMapper();
-
-		final SignedObject signedVerificationCardSetDataObj = mapper.fromJSONFileToJava(signedVerificationCardSetData.toFile(), SignedObject.class);
-		final String signatureVerCardSetData = signedVerificationCardSetDataObj.getSignature();
 
 		final SignedObject signedVerificationContextDataObj = mapper.fromJSONFileToJava(signedVerificationContextData.toFile(), SignedObject.class);
 		final String signatureVerCardContextData = signedVerificationContextDataObj.getSignature();
 
-		JsonSignatureService.verify(publicKey, signatureVerCardSetData, VerificationCardSetData.class);
 		JsonSignatureService.verify(publicKey, signatureVerCardContextData, VoteVerificationContextData.class);
 
-		Files.deleteIfExists(signedVerificationCardSetData);
 		Files.deleteIfExists(signedVerificationContextData);
 	}
 

@@ -38,15 +38,6 @@ module.exports = (function () {
 		const serializedElectionEncryptionKey = codec.utf8Decode(codec.base64Decode(electionPublicKeyFromSignature.publicKey));
 		const electionElGamalMultiRecipientPublicKey = jsonToElGamalMultiRecipientPublicKey(serializedElectionEncryptionKey, encryptionParameters);
 
-		// Choice Return Codes encryption public key
-		const verificationCardSet = tokenResponse.verificationCardSet.data
-			? tokenResponse.verificationCardSet.data
-			: tokenResponse.verificationCardSet;
-
-		const serializedChoiceReturnCodesEncryptionKey = codec.utf8Decode(codec.base64Decode(verificationCardSet.choicesCodesEncryptionPublicKey));
-		const choiceReturnCodesElGamalMultiRecipientPublicKey = jsonToElGamalMultiRecipientPublicKey(serializedChoiceReturnCodesEncryptionKey,
-			encryptionParameters);
-
 		// Verification card secret key
 		const parsedVerificationCard = OV.parseVerificationCard(
 			tokenResponse.verificationCard.verificationCardKeystore,
@@ -60,13 +51,11 @@ module.exports = (function () {
 		/**
 		 * @typedef {object} PrimitivesParams
 		 * @property {ElGamalMultiRecipientPublicKey} electionPublicKey, the election public key
-		 * @property {ElGamalMultiRecipientPublicKey} choiceReturnCodesEncryptionPublicKey, the choice return codes encryption public key
 		 * @property {ZqElement} verificationCardSecretKey, the verification card secret key
 		 * @property {GqGroup} encryptionGroup, the encryption group
 		 */
 		return {
 			electionPublicKey: electionElGamalMultiRecipientPublicKey,
-			choiceReturnCodesEncryptionPublicKey: choiceReturnCodesElGamalMultiRecipientPublicKey,
 			verificationCardSecretKey: verificationCardSecretKey,
 			encryptionGroup: encryptionParameters
 		};

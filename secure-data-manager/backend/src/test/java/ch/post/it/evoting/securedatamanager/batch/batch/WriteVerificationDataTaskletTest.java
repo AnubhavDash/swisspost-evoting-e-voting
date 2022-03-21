@@ -26,7 +26,6 @@ import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
-import java.math.BigInteger;
 import java.nio.file.Path;
 import java.util.UUID;
 
@@ -55,17 +54,11 @@ import org.springframework.test.context.support.AnnotationConfigContextLoader;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
-import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalService;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.domain.election.VerificationCardSetData;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.JobExecutionObjectContext;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersParametersHolder;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.VotersSerializationDestProvider;
-import ch.post.it.evoting.securedatamanager.config.engine.commands.voters.datapacks.beans.VerificationCardSetCredentialDataPack;
 
 /**
  * This tests a specific batch job step. By default, JobLauncherTestUtils expects to find _only one_ Job bean in the context, that's why i made the
@@ -89,7 +82,6 @@ class WriteVerificationDataTaskletTest {
 	@Autowired
 	private VotersSerializationDestProvider destProviderMock;
 
-	private File verificationCardSetDataExpectedFile;
 	private File voteVerificationContextDataExpectedFile;
 
 	@Test
@@ -104,19 +96,6 @@ class WriteVerificationDataTaskletTest {
 		// then (we want to know that the "new" job parameters are generated and
 		// stored in the context)
 		assertEquals(BatchStatus.COMPLETED, jobExecution.getStatus());
-
-		// we have to assert that the output files of this tasklet are generated
-		// and have correct data
-		// the files are json files created from the following classes:
-		// VerificationCardSetData, VoteVerificationContextData
-		// we could go further and verify the content matches all the "test"
-		// data, but it's maybe overkill
-		assertTrue(verificationCardSetDataExpectedFile.exists());
-		try {
-			jsonMapper.readValue(verificationCardSetDataExpectedFile, VerificationCardSetData.class);
-		} catch (final IOException e) {
-			fail("unexpected format for VerificationCardSetData");
-		}
 
 		assertTrue(voteVerificationContextDataExpectedFile.exists());
 		try {
@@ -147,32 +126,11 @@ class WriteVerificationDataTaskletTest {
 	@BeforeEach
 	public void setup() throws Exception {
 
-		verificationCardSetDataExpectedFile = tempFolder.resolve("vcsData").toFile();
 		voteVerificationContextDataExpectedFile = tempFolder.resolve("vvcData").toFile();
 
 		final VotersParametersHolder parametersHolder = mock(VotersParametersHolder.class);
 		when(parametersHolder.getEncryptionParameters()).thenReturn(new EncryptionParameters("23", "11", "2"));
 		when(stepExecutionObjectContext.get(any(), eq(VotersParametersHolder.class))).thenReturn(parametersHolder);
-
-		final BigInteger P = new BigInteger(
-				"25515082852221325227734875679796454760326467690112538918409444238866830264288928368643860210692030230970372642053699673880830938513755311613746769767735066124931265104230246714327140720231537205767076779634365989939295710998787785801877310580401262530818848712843191597770750843711630250668056368624192328749556025449493888902777252341817892959006585132698115406972938429732386814317498812002229915393331703423250137659204137625584559844531972832055617091033311878843608854983169553055109029654797488332746885443611918764277292979134833642098989040604523427961162591459163821790507259475762650859921432844527734894939");
-		final BigInteger Q = new BigInteger(
-				"12757541426110662613867437839898227380163233845056269459204722119433415132144464184321930105346015115485186321026849836940415469256877655806873384883867533062465632552115123357163570360115768602883538389817182994969647855499393892900938655290200631265409424356421595798885375421855815125334028184312096164374778012724746944451388626170908946479503292566349057703486469214866193407158749406001114957696665851711625068829602068812792279922265986416027808545516655939421804427491584776527554514827398744166373442721805959382138646489567416821049494520302261713980581295729581910895253629737881325429960716422263867447469");
-		final BigInteger G = new BigInteger("3");
-
-		final ElGamalEncryptionParameters params = new ElGamalEncryptionParameters(P, Q, G);
-		final ElGamalKeyPair elGamalKeyPair = new ElGamalService().generateKeyPair(params, 1);
-
-		final VerificationCardSetCredentialDataPack verificationCardSetCredentialDataPack = mock(VerificationCardSetCredentialDataPack.class);
-		when(verificationCardSetCredentialDataPack.getChoiceCodesEncryptionPublicKey()).thenReturn(elGamalKeyPair.getPublicKeys());
-		when(verificationCardSetCredentialDataPack.getNonCombinedChoiceCodesEncryptionPublicKeys()).thenReturn(
-				new ElGamalPublicKey[] { elGamalKeyPair.getPublicKeys(), elGamalKeyPair.getPublicKeys(), elGamalKeyPair.getPublicKeys(),
-						elGamalKeyPair.getPublicKeys() });
-		when(verificationCardSetCredentialDataPack.getSerializedKeyStore()).thenReturn("{}");
-		when(stepExecutionObjectContext.get(any(), eq(VerificationCardSetCredentialDataPack.class)))
-				.thenReturn(verificationCardSetCredentialDataPack);
-
-		when(destProviderMock.getVerificationCardSetData()).thenReturn(verificationCardSetDataExpectedFile.toPath());
 		when(destProviderMock.getVoteVerificationContextData()).thenReturn(voteVerificationContextDataExpectedFile.toPath());
 	}
 
