@@ -3,12 +3,13 @@
  */
 package ch.post.it.evoting.controlcomponents.voting.sendvote;
 
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.after;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -33,8 +34,10 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
@@ -49,6 +52,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
+import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -209,9 +214,19 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 		final Message message = new Message(differentPayloadBytes, messageProperties);
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_REQUEST_QUEUE, message);
 
+		//This will wait that the queue empties once
+		await().until(() -> queueIsEmpty(PARTIAL_DECRYPT_REQUEST_QUEUE));
+
 		verify(commandService, times(0)).saveRequest(any(), any());
 		verify(commandService, times(0)).saveResponse(any(), any());
-		verify(partialDecryptConsumer, timeout(5000).times(3)).onMessage(any());
+		verify(partialDecryptConsumer, after(5000).times(3)).onMessage(any());
+	}
+
+	@Autowired
+	private RabbitAdmin rabbitAdmin;
+
+	private boolean queueIsEmpty(String queue) {
+		return Objects.requireNonNull(rabbitAdmin.getQueueInfo(queue)).getMessageCount() == 0;
 	}
 
 	private static X509Certificate generateTestCertificate() {
