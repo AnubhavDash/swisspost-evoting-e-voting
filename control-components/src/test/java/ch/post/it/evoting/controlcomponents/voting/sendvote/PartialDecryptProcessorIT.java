@@ -111,13 +111,13 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 		// Request payload.
 		final Path encryptedVotePayloadPath = Paths.get(
-				PartialDecryptProcessorIT.class.getResource("/voting/sendvote/encrypted-verifiable-vote.json").toURI());
+				PartialDecryptProcessorIT.class.getResource("/voting/sendvote/encrypted-verifiable-vote-payload.json").toURI());
 
 		encryptedVotePayloadBytes = Files.readAllBytes(encryptedVotePayloadPath);
 
 		// Response from PartialDecryptService.
 		final URL partiallyDecryptedPCCPayloadUrl = PartialDecryptProcessorIT.class.getResource(
-				"/voting/sendvote/partially-decrypted-encrypted-pcc.json");
+				"/voting/sendvote/partially-decrypted-encrypted-pcc-payload.json");
 		partiallyDecryptedEncryptedPCCPayload = objectMapper.readValue(partiallyDecryptedPCCPayloadUrl, PartiallyDecryptedEncryptedPCCPayload.class);
 
 		// Must match the group in the json.

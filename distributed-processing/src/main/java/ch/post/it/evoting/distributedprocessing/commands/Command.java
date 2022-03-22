@@ -149,4 +149,13 @@ public class Command {
 			return new Command(this);
 		}
 	}
+
+	public CommandId getCommandId() {
+		return new CommandId.Builder()
+				.correlationId(this.correlationId)
+				.contextId(this.contextId)
+				.context(this.context)
+				.nodeId(this.nodeId)
+				.build();
+	}
 }

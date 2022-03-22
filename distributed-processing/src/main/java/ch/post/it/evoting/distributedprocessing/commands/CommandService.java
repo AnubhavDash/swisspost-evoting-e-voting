@@ -34,6 +34,10 @@ public class CommandService {
 		commandRepository.save(command);
 	}
 
+	public boolean existsByIdCommandId(CommandId commandId) {
+		return commandRepository.existsById(commandId);
+	}
+
 	public boolean isRequestForContextIdAndContextAlreadyPresent(final String contextId, final String context) {
 		checkNotNull(contextId);
 		checkNotNull(context);

@@ -10,30 +10,59 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-@Disabled("Test takes more than 30 minutes on Jenkins. To be fixed.")
 @ExtendWith(SpringExtension.class)
-@SpringBootTest()
+@SpringBootTest
 class CommandServiceTest {
+
+	private static final String CONTEXT_KEY_GENERATION = "key-generation";
+	private static final String CONTEXT_ID_ONE = "context-id-1";
+	private static final String CORRELATION_ID_ONE = "1";
+	private static final String CORRELATION_ID_THREE = "3";
+	private static final int NODE_ID_ONE = 1;
+	private static final int NODE_ID_2 = 2;
+	private static SecureRandom secureRandom;
+	Logger LOGGER = LoggerFactory.getLogger(CommandServiceTest.class);
 
 	@Autowired
 	CommandService commandService;
 
+	@Autowired
+	CommandRepository commandRepository;
+
 	@BeforeAll
-	public static void bootstrap(@Autowired	CommandService commandService) throws NoSuchAlgorithmException {
+	public static void bootstrap(
+			@Autowired
+					CommandService commandService) {
 
-		CommandId commandIdOneNodeOne =	new CommandId.Builder().contextId("1").context("unique-id-1").correlationId("key-generation").nodeId(1).build();
-		CommandId commandIdOneNodeTwo =	new CommandId.Builder().contextId("1").context("unique-id-1").correlationId("key-generation").nodeId(2).build();
+		CommandId commandIdOneNodeOne = new CommandId.Builder()
+				.contextId(CONTEXT_ID_ONE)
+				.context(CONTEXT_KEY_GENERATION)
+				.correlationId(CORRELATION_ID_ONE)
+				.nodeId(NODE_ID_ONE)
+				.build();
+		CommandId commandIdOneNodeTwo = new CommandId.Builder()
+				.contextId(CONTEXT_ID_ONE)
+				.context(CONTEXT_KEY_GENERATION)
+				.correlationId(CORRELATION_ID_ONE)
+				.nodeId(NODE_ID_2)
+				.build();
 
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+		secureRandom = new SecureRandom();
 		byte[] requestPayload = new byte[10];
 
 		secureRandom.nextBytes(requestPayload);
@@ -43,7 +72,9 @@ class CommandServiceTest {
 
 	@Test
 	void findIdenticalCommand() {
-		CommandId commandIdOneNodeOne =	new CommandId.Builder().contextId("1").context("unique-id-1").correlationId("key-generation").nodeId(1).build();
+		CommandId commandIdOneNodeOne = new CommandId.Builder().contextId(CONTEXT_ID_ONE).context(CONTEXT_KEY_GENERATION).correlationId(
+						CORRELATION_ID_ONE).nodeId(NODE_ID_ONE)
+				.build();
 
 		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeOne);
 		assertTrue(identicalCommand.isPresent());
@@ -51,7 +82,9 @@ class CommandServiceTest {
 
 	@Test
 	void findSemanticallyIdenticalCommand() {
-		CommandId commandIdOneNodeTwo =	new CommandId.Builder().contextId("2").context("unique-id-1").correlationId("key-generation").nodeId(1).build();
+		CommandId commandIdOneNodeTwo = new CommandId.Builder().contextId(CONTEXT_ID_ONE).context(CONTEXT_KEY_GENERATION).correlationId("2").nodeId(
+						NODE_ID_ONE)
+				.build();
 
 		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdOneNodeTwo);
 		assertFalse(identicalCommand.isPresent());
@@ -62,7 +95,9 @@ class CommandServiceTest {
 
 	@Test
 	void failToFindCommand() {
-		CommandId commandIdTwoNodeTwo =	new CommandId.Builder().contextId("1").context("unique-id-2").correlationId("key-generation").nodeId(1).build();
+		CommandId commandIdTwoNodeTwo = new CommandId.Builder().contextId("unique-id-2").context(CONTEXT_KEY_GENERATION).correlationId(
+						CORRELATION_ID_ONE).nodeId(NODE_ID_ONE)
+				.build();
 
 		Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandIdTwoNodeTwo);
 		assertFalse(identicalCommand.isPresent());
@@ -73,17 +108,20 @@ class CommandServiceTest {
 
 	@Test
 	void saveResponseSuccessfullyFindRequest() throws NoSuchAlgorithmException {
-		String contextId = "unique-id-1";
-		String context = "key-generation";
-		CommandId commandIdOneNodeOne =	new CommandId.Builder().contextId("1").context(contextId).correlationId(context).nodeId(1).build();
+		CommandId commandIdOneNodeOne = new CommandId.Builder()
+				.contextId(CONTEXT_ID_ONE)
+				.context(CONTEXT_KEY_GENERATION)
+				.correlationId(CORRELATION_ID_ONE)
+				.nodeId(NODE_ID_ONE)
+				.build();
 
-		boolean requestForContextIdAndContextAlreadyPresent = commandService.isRequestForContextIdAndContextAlreadyPresent(contextId, context);
+		boolean requestForContextIdAndContextAlreadyPresent = commandService.isRequestForContextIdAndContextAlreadyPresent(CONTEXT_ID_ONE,
+				CONTEXT_KEY_GENERATION);
 		assertTrue(requestForContextIdAndContextAlreadyPresent);
-
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
 
 		byte[] responsePayload = new byte[10];
 		secureRandom.nextBytes(responsePayload);
+
 		Command command = commandService.saveResponse(commandIdOneNodeOne, responsePayload);
 		assertNotNull(command.getResponsePayload());
 
@@ -91,9 +129,12 @@ class CommandServiceTest {
 
 	@Test
 	void saveResponseFailingToFindRequest() throws NoSuchAlgorithmException {
-		CommandId commandIdOneNodeOne =	new CommandId.Builder().contextId("3").context("unique-id-1").correlationId("key-generation").nodeId(1).build();
-
-		SecureRandom secureRandom = SecureRandom.getInstanceStrong();
+		CommandId commandIdOneNodeOne = new CommandId.Builder()
+				.contextId(CONTEXT_ID_ONE)
+				.context(CONTEXT_KEY_GENERATION)
+				.correlationId(CORRELATION_ID_THREE)
+				.nodeId(NODE_ID_ONE)
+				.build();
 
 		byte[] responsePayload = new byte[10];
 		secureRandom.nextBytes(responsePayload);
@@ -103,8 +144,51 @@ class CommandServiceTest {
 
 	@Test
 	void findAllMessagesWithCorrelationId() {
-		String correlationId = "1";
-		List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithCorrelationId(correlationId);
-		assertEquals(2, allMessagesWithCorrelationId.size());
+		List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithCorrelationId(CORRELATION_ID_ONE);
+		assertEquals(NODE_ID_2, allMessagesWithCorrelationId.size());
 	}
+
+	@Disabled
+	void testLocking() throws InterruptedException {
+
+		//Command all ready exists in database, populated by @BeforeAll
+		CommandId commandID = new CommandId.Builder()
+				.correlationId(CORRELATION_ID_ONE)
+				.contextId(CONTEXT_ID_ONE)
+				.context(CONTEXT_KEY_GENERATION)
+				.nodeId(NODE_ID_ONE)
+				.build();
+
+		CountDownLatch countDownLatch = new CountDownLatch(NODE_ID_2);
+
+		ExecutorService executorService = Executors.newFixedThreadPool(NODE_ID_2, new CustomizableThreadFactory("lock-"));
+
+		executorService.execute(() ->
+		{
+			//TestTransaction.start(); I would have thought this should work as to my knowledge the threads are the transaction boundary (and this is a new thread).
+			commandService.findIdenticalCommand(commandID);
+			try {
+				Thread.sleep(2000);
+			} catch (InterruptedException e) {
+			}
+			LOGGER.info("ONE");
+			countDownLatch.countDown();
+			//TestTransaction.end();
+
+		});
+
+		executorService.execute(() -> {
+			//TestTransaction.start();
+			byte[] responsePayload = new byte[10];
+			secureRandom.nextBytes(responsePayload);
+
+			Optional<Command> command = commandService.findIdenticalCommand(commandID);
+			commandService.saveResponse(command.get().getCommandId(), responsePayload);
+			LOGGER.info("TWO");
+			countDownLatch.countDown();
+			//TestTransaction.end();
+		});
+		countDownLatch.await();
+	}
+
 }

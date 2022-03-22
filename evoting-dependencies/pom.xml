@@ -53,6 +53,7 @@
 		<download-maven-plugin.version>1.6.8</download-maven-plugin.version>
 		<esapi.version>2.2.3.1</esapi.version>
 		<exec-maven-plugin.version>3.0.0</exec-maven-plugin.version>
+		<flyway-core.version>8.5.1</flyway-core.version>
 		<gson.version>2.9.0</gson.version>
 		<guava.version>31.0.1-jre</guava.version>
 		<h2.version>2.1.210</h2.version>
@@ -70,6 +71,7 @@
 		<jcommander.version>1.82</jcommander.version>
 		<jersey.version>2.35</jersey.version>
 		<jjwt.version>0.9.1</jjwt.version>
+		<jsonpath.version>2.6.0</jsonpath.version>
 		<jsoup.version>1.14.3</jsoup.version>
 		<junit.version>4.13.2</junit.version>
 		<junit-jupiter.version>5.8.2</junit-jupiter.version>
@@ -102,6 +104,7 @@
 		<spring.version>5.3.15</spring.version>
 		<system-stubs-jupiter.version>2.0.1</system-stubs-jupiter.version>
 		<swagger-annotations.version>1.6.4</swagger-annotations.version>
+		<testcontainers.version>1.16.3</testcontainers.version>
 		<versions-maven-plugin.version>2.9.0</versions-maven-plugin.version>
 	</properties>
 
@@ -590,6 +593,12 @@
 				<version>${retrofit.version}</version>
 			</dependency>
 
+			<dependency>
+				<groupId>com.jayway.jsonpath</groupId>
+				<artifactId>json-path</artifactId>
+				<version>${jsonpath.version}</version>
+			</dependency>
+
 			<!-- Other org.* -->
 			<dependency>
 				<groupId>org.awaitility</groupId>
@@ -616,6 +625,28 @@
 				<groupId>org.msgpack</groupId>
 				<artifactId>msgpack-core</artifactId>
 				<version>${msgpack.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.testcontainers</groupId>
+				<artifactId>testcontainers</artifactId>
+				<version>${testcontainers.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.testcontainers</groupId>
+				<artifactId>junit-jupiter</artifactId>
+				<version>${testcontainers.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.testcontainers</groupId>
+				<artifactId>rabbitmq</artifactId>
+				<version>${testcontainers.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.flywaydb</groupId>
+				<artifactId>flyway-core</artifactId>
+				<version>${flyway-core.version}</version>
 			</dependency>
 
 			<!-- Others -->
