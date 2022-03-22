@@ -182,14 +182,15 @@ public class LVCCShareProcessor {
 
 		// Compute the LVCC shares.
 		final LongVoteCastReturnCodesShare longVoteCastReturnCodesShare = lvccShareService.computeLVCCShares(confirmationKey, requestId);
+		LOGGER.info("Successfully generated the Long Vote Cast Return Codes Share. [contextIds: {}]", contextIds);
 
-		final LongReturnCodesSharePayload responsePayload = new LongReturnCodesSharePayload(gqGroup, longVoteCastReturnCodesShare);
+		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longVoteCastReturnCodesShare);
 
 		final PrivateKey signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
 		final X509Certificate[] certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
 
-		final LongReturnCodesSharePayload signedPayload = payloadSignatureService.sign(responsePayload, signingKey, certificateChain);
-		LOGGER.info("Successfully signed response payload. [contextIds: {}]", contextIds);
+		final LongReturnCodesSharePayload signedPayload = payloadSignatureService.sign(payload, signingKey, certificateChain);
+		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
 
 		return signedPayload;
 	}

@@ -19,7 +19,6 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,10 +26,6 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.controlcomponents.domain.ControlComponentContext;
-import ch.post.it.evoting.controlcomponents.domain.LongChoiceReturnCodesShareExponentiationProof;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessage;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessageFactory;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
@@ -60,7 +55,6 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCP
 public class LCCShareService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareService.class);
-	private static final org.apache.logging.log4j.Logger SECURE_LOGGER = LogManager.getLogger("SecureLog");
 
 	private static final int PHI = VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS;
 
@@ -69,7 +63,6 @@ public class LCCShareService {
 	private final CommandRepository commandRepository;
 	private final DecryptPCCService decryptPCCService;
 	private final CreateLCCShareService createLCCShareService;
-	private final ReturnCodesMessageFactory returnCodesMessageFactory;
 
 	@Value("${nodeID}")
 	private int nodeId;
@@ -82,14 +75,12 @@ public class LCCShareService {
 			final ObjectMapper objectMapper,
 			final CommandRepository commandRepository,
 			final DecryptPCCService decryptPCCService,
-			final CreateLCCShareService createLCCShareService,
-			final ReturnCodesMessageFactory returnCodesMessageFactory) {
+			final CreateLCCShareService createLCCShareService) {
 		this.keysManager = keysManager;
 		this.objectMapper = objectMapper;
 		this.commandRepository = commandRepository;
 		this.decryptPCCService = decryptPCCService;
 		this.createLCCShareService = createLCCShareService;
-		this.returnCodesMessageFactory = returnCodesMessageFactory;
 	}
 
 	/**
@@ -123,16 +114,6 @@ public class LCCShareService {
 				keysManager.getCcrjReturnCodesGenerationSecretKey(electionEventId, verificationCardSetId)).get(0);
 		final CreateLCCShareOutput createLCCShareOutput = createLCCShareService.createLCCShare(decryptedPartialChoiceCodes,
 				ccrjReturnCodesGenerationSecretKey, verificationCardId, context);
-
-		// Create Secure log message.
-		final LongChoiceReturnCodesShareExponentiationProof exponentiationProof = new LongChoiceReturnCodesShareExponentiationProof(
-				verificationCardId, createLCCShareOutput.getHashedPartialChoiceReturnCodes(),
-				createLCCShareOutput.getLongChoiceReturnCodeShare(), createLCCShareOutput.getExponentiationProof());
-
-		final ControlComponentContext ccContext = new ControlComponentContext(electionEventId, verificationCardSetId, controlComponentId);
-		final ReturnCodesMessage message = returnCodesMessageFactory
-				.buildLongChoiceReturnCodesShareExponentiationProofLogMessage(ccContext, exponentiationProof);
-		SECURE_LOGGER.info(message);
 
 		return new LongChoiceReturnCodesShare(UUID.randomUUID(), electionEventId, verificationCardSetId, verificationCardId, requestId, nodeId,
 				createLCCShareOutput.getLongChoiceReturnCodeShare(), createLCCShareOutput.getVoterChoiceReturnCodeGenerationPublicKey(),

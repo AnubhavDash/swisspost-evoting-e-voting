@@ -15,8 +15,6 @@ import org.springframework.integration.support.locks.LockRegistry;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.securelogger.SecureLogAppender;
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.certificates.CertificatesServiceAPI;
 import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
@@ -83,13 +81,6 @@ public class ControlComponentsConfig {
 	@Bean
 	public RandomService randomService() {
 		return new RandomService();
-	}
-
-	@Bean
-	public SecureLogAppender secureLogAppender(final KeysManager manager) {
-		final SecureLogAppender secureLogAppender = SecureLogAppender.getAppender();
-		secureLogAppender.setKeysManager(manager);
-		return secureLogAppender;
 	}
 
 	@Bean

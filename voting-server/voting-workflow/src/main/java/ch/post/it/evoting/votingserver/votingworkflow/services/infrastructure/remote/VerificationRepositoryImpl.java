@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
-import ch.post.it.evoting.votingserver.commons.logging.service.I18nLoggerMessages;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;
 import ch.post.it.evoting.votingserver.commons.util.PropertiesFileReader;
 import ch.post.it.evoting.votingserver.votingworkflow.services.domain.model.verification.Verification;
@@ -35,7 +34,6 @@ public class VerificationRepositoryImpl implements VerificationRepository {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VerificationRepositoryImpl.class);
 
-	private static final I18nLoggerMessages I18N = I18nLoggerMessages.getInstance();
 	private final VerificationClient verificationClient;
 	@Inject
 	private TrackIdInstance trackId;
@@ -58,19 +56,20 @@ public class VerificationRepositoryImpl implements VerificationRepository {
 	public Verification findByTenantElectionEventVotingCard(String tenantId, String electionEventId, String verificationCardId)
 			throws ResourceNotFoundException {
 
-		LOGGER.info(I18N.getMessage("VerificationRepositoryImpl.findByTenantElectionEventVotingCard"), tenantId, electionEventId, verificationCardId);
+		LOGGER.info("Getting verification data. [tenantId: {}, electionEventId: {}, verificationCardId: {}]", tenantId, electionEventId,
+				verificationCardId);
 
 		try {
 			Verification verification = RetrofitConsumer.processResponse(verificationClient
 					.findVerificationByTenantElectionEventVerificationCard(trackId.getTrackId(), VERIFICATION_PATH, tenantId, electionEventId,
 							verificationCardId));
-			LOGGER.info(I18N.getMessage("VerificationRepositoryImpl.findByTenantElectionEventVotingCard.found"), tenantId, electionEventId,
+			LOGGER.info("Verification data found. [tenantId: {}, electionEventId: {}, verificationCardId: {}]", tenantId, electionEventId,
 					verificationCardId);
 
 			return verification;
 
 		} catch (ResourceNotFoundException e) {
-			LOGGER.error(I18N.getMessage("VerificationRepositoryImpl.findByTenantElectionEventVotingCard.notFound"), tenantId, electionEventId,
+			LOGGER.error("Verification data not found. [tenantId: {}, electionEventId: {}, verificationCardId: {}]", tenantId, electionEventId,
 					verificationCardId);
 			throw e;
 		}

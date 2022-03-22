@@ -8,14 +8,9 @@ import static ch.post.it.evoting.controlcomponents.voting.confirmvote.CreateLVCC
 import java.security.KeyManagementException;
 import java.util.UUID;
 
-import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.controlcomponents.domain.ControlComponentContext;
-import ch.post.it.evoting.controlcomponents.domain.LongVoteCastReturnCodesShareExponentiationProof;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessage;
-import ch.post.it.evoting.controlcomponents.domain.ReturnCodesMessageFactory;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
@@ -27,22 +22,17 @@ import ch.post.it.evoting.domain.voting.sendvote.LongVoteCastReturnCodesShare;
 @Service
 public class LVCCShareService {
 
-	private static final org.apache.logging.log4j.Logger SECURE_LOGGER = LogManager.getLogger("SecureLog");
-
 	private final KeysManager keysManager;
 	private final CreateLVCCShareService createLVCCShareService;
-	private final ReturnCodesMessageFactory returnCodesMessageFactory;
 
 	@Value("${nodeID}")
 	private int nodeId;
 
 	public LVCCShareService(
 			final KeysManager keysManager,
-			final CreateLVCCShareService createLVCCShareService,
-			final ReturnCodesMessageFactory returnCodesMessageFactory) {
+			final CreateLVCCShareService createLVCCShareService) {
 		this.keysManager = keysManager;
 		this.createLVCCShareService = createLVCCShareService;
-		this.returnCodesMessageFactory = returnCodesMessageFactory;
 	}
 
 	LongVoteCastReturnCodesShare computeLVCCShares(final ConfirmationKey confirmationKey, final String requestId) throws KeyManagementException {
@@ -56,22 +46,9 @@ public class LVCCShareService {
 				verificationCardSetId);
 		final ZqElement secretKey = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
 
-		final ControlComponentContext context = new ControlComponentContext(electionEventId, verificationCardSetId,
-				String.valueOf(nodeId));
-
 		// Long Vote Cast Return Code share computation.
 		final CreateLVCCShareOutput createLVCCShareOutput = createLVCCShareService.createLVCCShare(confirmationKey.getElement(), secretKey,
 				verificationCardId, electionEventId);
-
-		// Create Secure log message.
-		final LongVoteCastReturnCodesShareExponentiationProof exponentiationProof = new LongVoteCastReturnCodesShareExponentiationProof(
-				contextIds.getVerificationCardId(), createLVCCShareOutput.getConfirmationAttempts(),
-				createLVCCShareOutput.getHashedSquaredConfirmationKey(), createLVCCShareOutput.getLongVoteCastReturnCodeShare(),
-				createLVCCShareOutput.getExponentiationProof());
-
-		final ReturnCodesMessage returnCodesMessage = returnCodesMessageFactory
-				.buildLongVoteCastReturnCodesShareExponentiationProofLogMessage(context, exponentiationProof);
-		SECURE_LOGGER.info(returnCodesMessage);
 
 		return new LongVoteCastReturnCodesShare(UUID.randomUUID(), electionEventId, verificationCardSetId, verificationCardId, requestId, nodeId,
 				createLVCCShareOutput.getLongVoteCastReturnCodeShare(), createLVCCShareOutput.getVoterVoteCastReturnCodeGenerationPublicKey(),

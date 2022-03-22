@@ -228,6 +228,7 @@ public class LCCShareProcessor {
 
 		// Perform LCC share computation.
 		final LongReturnCodesShare longReturnCodesShare = lccShareService.computeLCCShares(partiallyDecryptedEncryptedPCCPayloads);
+		LOGGER.info("Successfully generated the Long Choice Return Codes Share. [contextIds: {}]", contextIds);
 
 		// Create and sign response payload.
 		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longReturnCodesShare);
