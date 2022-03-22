@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.tally;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,7 +38,8 @@ import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetShufflePayloadFileRepository;
+import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
+import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 
 @ExtendWith(MockitoExtension.class)
 @SpringJUnitConfig(MixnetShufflePayloadServiceTest.PrivateConfiguration.class)
@@ -46,7 +47,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayloa
 class MixnetShufflePayloadServiceTest {
 
 	@Autowired
-	private MixnetShufflePayloadService MixnetShufflePayloadService;
+	private ch.post.it.evoting.securedatamanager.tally.MixnetShufflePayloadService MixnetShufflePayloadService;
 
 	@Autowired
 	private MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository;

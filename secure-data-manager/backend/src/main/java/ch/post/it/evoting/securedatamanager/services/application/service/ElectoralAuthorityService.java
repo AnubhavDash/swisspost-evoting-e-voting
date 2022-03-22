@@ -88,7 +88,6 @@ import ch.post.it.evoting.securedatamanager.config.shares.shares.service.SmartCa
 import ch.post.it.evoting.securedatamanager.services.application.config.SmartCardConfig;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ElectoralAuthorityServiceException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.application.patch.CreateEBKeysSerializer;
 import ch.post.it.evoting.securedatamanager.services.domain.model.administrationauthority.ActivateOutputData;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SmartCardStatus;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;

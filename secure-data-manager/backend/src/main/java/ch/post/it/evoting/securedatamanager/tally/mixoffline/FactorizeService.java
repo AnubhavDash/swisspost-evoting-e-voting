@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.tally.mixoffline;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -24,7 +24,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.PrimeFactors;
 
 @Service
-public class FactorizeService {
+class FactorizeService {
 
 	/**
 	 * Factorize a collection of elements.

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.patch;
+package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -31,9 +31,6 @@ public class CreateEBKeysSerializer {
 
 	private final ConfigObjectMapper configObjectMapper;
 
-	/**
-	 * @param configObjectMapper
-	 */
 	public CreateEBKeysSerializer(final ConfigObjectMapper configObjectMapper) {
 		super();
 		this.configObjectMapper = configObjectMapper;
@@ -61,7 +58,7 @@ public class CreateEBKeysSerializer {
 			throw new CreateEBKeysSerializerException("An error occurred while attempting to serialize an ElGamal public key: " + e.getMessage(), e);
 		}
 
-		LOGGER.info("Persisting the electoral authority " + electoralAuthorityId + "...");
+		LOGGER.info("Persisting the electoral authority... [electoralAuthorityId: {}]", electoralAuthorityId);
 
 		final ElectionPublicKey electionPK = new ElectionPublicKey();
 		electionPK.setId(electoralAuthorityId);

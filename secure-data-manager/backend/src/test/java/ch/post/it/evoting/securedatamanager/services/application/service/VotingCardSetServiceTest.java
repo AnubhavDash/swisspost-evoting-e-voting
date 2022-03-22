@@ -6,7 +6,6 @@ package ch.post.it.evoting.securedatamanager.services.application.service;
 import static java.nio.file.Files.exists;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -26,23 +25,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.PublicKey;
-import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.input.ReversedLinesFileReader;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-
-import com.google.gson.Gson;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
@@ -55,7 +47,6 @@ import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.domain.common.SignedObject;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.application.service.requestBeans.SignRequest;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
@@ -71,16 +62,12 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardse
 @ExtendWith(MockitoExtension.class)
 @SpringJUnitConfig(VotingCardSetServiceTestSpringConfig.class)
 class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
-	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetServiceTest.class);
 
 	private static final String ELECTION_EVENT_ID = "a3d790fd1ac543f9b0a05ca79a20c9e2";
 	private static final String VERIFICATION_CARD_SET_ID = "9a0";
 	private static final String PRECOMPUTED_VALUES_PATH = "computeTest";
 	private static final String ONLINE_PATH = "ONLINE";
 	private static final String VOTE_VERIFICATION_FOLDER = "voteVerification";
-
-	@TempDir
-	Path tempDir;
 
 	@Autowired
 	private VotingCardSetService votingCardSetService;
@@ -446,52 +433,4 @@ class VotingCardSetServiceTest extends VotingCardSetServiceTestBase {
 
 		assertThrows(InvalidStatusTransitionException.class, () -> votingCardSetService.download(VOTING_CARD_SET_ID, ELECTION_EVENT_ID));
 	}
-
-	private void copyTestFiles() throws IOException, URISyntaxException {
-		FileUtils.copyDirectory(getPathOfFileInResources(Paths.get("VotingCardSetServiceTest")).toFile(), tempDir.toFile());
-	}
-
-	@Test
-	void testBeanToJson() throws IOException, URISyntaxException {
-
-		copyTestFiles();
-
-		final SignRequest signRequest = getSignRequest();
-		final Gson gson = new Gson();
-		final SignRequest fromJson = gson.fromJson(gson.toJson(signRequest), SignRequest.class);
-
-		assertAll(() -> assertEquals(signRequest.getElectionEventId(), fromJson.getElectionEventId()),
-				() -> assertEquals(signRequest.getCertificatesChain().size(), fromJson.getCertificatesChain().size()));
-
-	}
-
-	private SignRequest getSignRequest() throws IOException {
-		final SignRequest signRequest = new SignRequest();
-		signRequest.setVotingCardSetId(VOTING_CARD_SET_ID);
-		signRequest.setElectionEventId(ELECTION_EVENT_ID);
-		signRequest.setPrivateKeyPEM(SigningTestData.PRIVATE_KEY_PEM);
-		signRequest.setCertificatesChain(getCertificatesChain());
-
-		return signRequest;
-	}
-
-	private List<String> getCertificatesChain() throws IOException {
-
-		final String adapterSignTenantCertName = "tenant_100.pem";
-		final String adapterSignRootCertName = "rootCA.pem";
-
-		final String certificatesPathStr = tempDir.toAbsolutePath().toString();
-		final Path tenantCertPath = Paths.get(certificatesPathStr, adapterSignTenantCertName);
-		final Path rootCertPath = Paths.get(certificatesPathStr, adapterSignRootCertName);
-
-		final List<String> certificates = new ArrayList<>();
-		certificates.add(new String(Files.readAllBytes(tenantCertPath), StandardCharsets.UTF_8));
-		certificates.add(new String(Files.readAllBytes(rootCertPath), StandardCharsets.UTF_8));
-
-		LOGGER.info("Used Tenant certificate: {}", adapterSignTenantCertName);
-		LOGGER.info("Used Root certificate: {}", adapterSignRootCertName);
-
-		return certificates;
-	}
-
 }

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.tally.mixoffline;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -50,12 +50,14 @@ import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureExcept
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.services.application.exception.CheckedIllegalStateException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository;
+import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BallotBoxService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.MixingKeys;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetFinalPayloadFileRepository;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetShufflePayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
+import ch.post.it.evoting.securedatamanager.tally.MixnetShufflePayloadFileRepository;
+import ch.post.it.evoting.securedatamanager.tally.MixnetShufflePayloadService;
 
 class MixOfflineFacadeTest {
 

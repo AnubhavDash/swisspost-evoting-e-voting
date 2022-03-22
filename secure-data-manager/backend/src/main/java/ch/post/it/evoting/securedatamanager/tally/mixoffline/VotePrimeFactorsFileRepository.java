@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service.writers;
+package ch.post.it.evoting.securedatamanager.tally.mixoffline;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 import static com.google.common.base.Preconditions.checkNotNull;

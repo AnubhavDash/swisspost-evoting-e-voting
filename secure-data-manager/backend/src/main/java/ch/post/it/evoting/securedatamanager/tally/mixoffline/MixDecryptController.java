@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.api;
+package ch.post.it.evoting.securedatamanager.tally.mixoffline;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 
@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 import ch.post.it.evoting.securedatamanager.services.application.exception.CheckedIllegalStateException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
-import ch.post.it.evoting.securedatamanager.services.application.service.MixOfflineFacade;
 import ch.post.it.evoting.securedatamanager.services.domain.common.IdleState;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.MixingKeys;
 

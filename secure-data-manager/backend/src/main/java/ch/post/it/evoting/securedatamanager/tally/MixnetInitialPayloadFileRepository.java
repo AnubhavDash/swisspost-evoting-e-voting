@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload;
+package ch.post.it.evoting.securedatamanager.tally;
 
 import java.nio.file.Path;
 

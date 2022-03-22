@@ -1,14 +1,14 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service.writers;
+package ch.post.it.evoting.securedatamanager.tally.mixoffline;
 
 import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
-import static ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_FILENAME;
-import static ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_SIGNATURE_FILENAME;
-import static ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository.DECOMPRESSED_VOTES_FILENAME;
-import static ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository.DECOMPRESSED_VOTES_SIGNATURE_FILENAME;
-import static ch.post.it.evoting.securedatamanager.services.application.service.writers.VotePrimeFactorsFileRepository.SEMICOLON_SEPARATOR;
+import static ch.post.it.evoting.securedatamanager.tally.mixoffline.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_FILENAME;
+import static ch.post.it.evoting.securedatamanager.tally.mixoffline.VotePrimeFactorsFileRepository.AUDITABLE_VOTES_SIGNATURE_FILENAME;
+import static ch.post.it.evoting.securedatamanager.tally.mixoffline.VotePrimeFactorsFileRepository.DECOMPRESSED_VOTES_FILENAME;
+import static ch.post.it.evoting.securedatamanager.tally.mixoffline.VotePrimeFactorsFileRepository.DECOMPRESSED_VOTES_SIGNATURE_FILENAME;
+import static ch.post.it.evoting.securedatamanager.tally.mixoffline.VotePrimeFactorsFileRepository.SEMICOLON_SEPARATOR;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.tally;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 
@@ -20,7 +20,8 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
-import ch.post.it.evoting.securedatamanager.services.infrastructure.mixnetpayload.MixnetShufflePayloadFileRepository;
+import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
+import ch.post.it.evoting.securedatamanager.services.application.service.PlatformRootCAService;
 
 @Service
 public class MixnetShufflePayloadService {
