@@ -1,7 +1,7 @@
 /*
- * (c) Copyright 2022 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants.MAXIMUM_NUMBER_OF_VOTING_OPTIONS;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
@@ -46,6 +46,7 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricCiphertext;
 import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricService;
 import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
 
 /**
  * Implements the GenCMTable algorithm.
@@ -83,8 +84,8 @@ public class GenCMTableService {
 	}
 
 	/**
-	 * Generates the Return Codes Mapping table CMtable that allows the control components and the voting server to retrieve the short Choice Return
-	 * Codes.
+	 * Generates the Return Codes Mapping table CMtable that allows the voting server to retrieve the short Choice Return Codes and the short
+	 * Vote Cast Return Code.
 	 *
 	 * @param context the {@link GenCMTableContext} containing necessary ids, keys and group. Non-null.
 	 * @param input   the {@link GenCMTableInput} containing all needed inputs. Non-null.
@@ -194,7 +195,7 @@ public class GenCMTableService {
 		private final GqGroup encryptionGroup;
 		private final String electionEventId;
 		private final String ballotId;
-		private final String votingCardSetId;
+		private final String verificationCardSetId;
 		private final ElGamalMultiRecipientPrivateKey setupSecretKey;
 
 		/**
@@ -207,12 +208,12 @@ public class GenCMTableService {
 		 * @throws FailedValidationException if the {@code electionEventId}, {@code ballotId} and {@code votingCardSetId} do not comply with the UUID
 		 *                                   format.
 		 */
-		public GenCMTableContext(final GqGroup encryptionGroup, final String electionEventId, final String ballotId, final String votingCardSetId,
+		public GenCMTableContext(final GqGroup encryptionGroup, final String electionEventId, final String ballotId, final String verificationCardSetId,
 				final ElGamalMultiRecipientPrivateKey setupSecretKey) {
 			checkNotNull(encryptionGroup);
 			validateUUID(electionEventId);
 			validateUUID(ballotId);
-			validateUUID(votingCardSetId);
+			validateUUID(verificationCardSetId);
 			checkNotNull(setupSecretKey);
 
 			checkArgument(encryptionGroup.hasSameOrderAs(setupSecretKey.getGroup()),
@@ -223,7 +224,7 @@ public class GenCMTableService {
 			this.encryptionGroup = encryptionGroup;
 			this.electionEventId = electionEventId;
 			this.ballotId = ballotId;
-			this.votingCardSetId = votingCardSetId;
+			this.verificationCardSetId = verificationCardSetId;
 			this.setupSecretKey = setupSecretKey;
 		}
 
@@ -239,8 +240,8 @@ public class GenCMTableService {
 			return ballotId;
 		}
 
-		public String getVotingCardSetId() {
-			return votingCardSetId;
+		public String getVerificationCardSetId() {
+			return verificationCardSetId;
 		}
 
 		public ElGamalMultiRecipientPrivateKey getSetupSecretKey() {
@@ -286,6 +287,10 @@ public class GenCMTableService {
 			// Cross group checks.
 			checkArgument(encryptedPreChoiceReturnCodes.getGroup().equals(encryptedPreVoteCastReturnCodes.getGroup()),
 					"All inputs must have the same Gq group.");
+
+			// Ensure that all verificationCardIds are unique
+			checkArgument(verificationCardIds.stream().distinct().count() == verificationCardIds.size(),
+					"All verificationCardIds must be unique.");
 
 			this.verificationCardIds = verificationCardIdsCopy;
 			this.encryptedPreChoiceReturnCodes = encryptedPreChoiceReturnCodes;

@@ -1,12 +1,12 @@
 /*
- * (c) Copyright 2022 Swiss Post Ltd.
+ * Copyright 2022 by Swiss Post, Information Technology
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
-import static ch.post.it.evoting.securedatamanager.services.application.service.GenCMTableService.BASE64_ENCODE_HASH_OUTPUT_LENGTH;
-import static ch.post.it.evoting.securedatamanager.services.application.service.GenCMTableService.CHOICE_RETURN_CODES_LENGTH;
-import static ch.post.it.evoting.securedatamanager.services.application.service.GenCMTableService.OMEGA;
-import static ch.post.it.evoting.securedatamanager.services.application.service.GenCMTableService.VOTE_CAST_RETURN_CODE_LENGTH;
+import static ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenCMTableService.BASE64_ENCODE_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenCMTableService.CHOICE_RETURN_CODES_LENGTH;
+import static ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenCMTableService.OMEGA;
+import static ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenCMTableService.VOTE_CAST_RETURN_CODE_LENGTH;
 import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -52,13 +52,14 @@ import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.cryptoprimitives.utils.KDFService;
+import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
 
 @DisplayName("GenCMTableService")
 class GenCMTableServiceTest {
 
 	private static final String ELECTION_EVENT_ID = "200e63a610bf4574b289abf8854d4d34";
 	private static final String BALLOT_ID = "a3fad1c257634f07b284dc857629b070";
-	private static final String VOTING_CARD_ID = "1de81acb944d4161a7148a2240edea47";
+	private static final String VERIFICATION_CARD_SET_ID = "1de81acb944d4161a7148a2240edea47";
 	private static final List<String> VERIFICATION_CARD_IDS = Arrays.asList("e3318008e47d439a92577fcb2c738192", "4f51188102c2421385d250bf48b8b8dd",
 			"9b5be5f5068a499d9998d48cb394aee1");
 	private static final RandomService randomService = new RandomService();
@@ -104,7 +105,7 @@ class GenCMTableServiceTest {
 		shortVCC = Arrays.asList(randomService.genRandomBase64String(VOTE_CAST_RETURN_CODE_LENGTH),
 				randomService.genRandomBase64String(VOTE_CAST_RETURN_CODE_LENGTH));
 
-		genCMTableContext = new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID, setupSecretKey);
+		genCMTableContext = new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID, setupSecretKey);
 		genCMTableInput = new GenCMTableService.GenCMTableInput(VERIFICATION_CARD_IDS, preChoiceReturnCodesVector, preVoteCastReturnCodesVector);
 	}
 
@@ -114,11 +115,11 @@ class GenCMTableServiceTest {
 
 		private Stream<Arguments> provideNullInputsForGenCMTableContext() {
 			return Stream.of(
-					Arguments.of(null, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID, setupSecretKey),
-					Arguments.of(group, null, BALLOT_ID, VOTING_CARD_ID, setupSecretKey),
-					Arguments.of(group, ELECTION_EVENT_ID, null, VOTING_CARD_ID, setupSecretKey),
+					Arguments.of(null, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID, setupSecretKey),
+					Arguments.of(group, null, BALLOT_ID, VERIFICATION_CARD_SET_ID, setupSecretKey),
+					Arguments.of(group, ELECTION_EVENT_ID, null, VERIFICATION_CARD_SET_ID, setupSecretKey),
 					Arguments.of(group, ELECTION_EVENT_ID, BALLOT_ID, null, setupSecretKey),
-					Arguments.of(group, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID, null)
+					Arguments.of(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID, null)
 			);
 		}
 
@@ -126,15 +127,15 @@ class GenCMTableServiceTest {
 		@MethodSource("provideNullInputsForGenCMTableContext")
 		@DisplayName("calling GenCMTableContext constructor with null values throws NullPointerException")
 		void genCMTableContextWithNullValuesThrows(final GqGroup encryptionGroup, final String electionEventId, final String ballotId,
-				final String votingCardSetId, final ElGamalMultiRecipientPrivateKey setupSecretKey) {
+				final String verificationCardSetId, final ElGamalMultiRecipientPrivateKey setupSecretKey) {
 			assertThrows(NullPointerException.class,
-					() -> new GenCMTableService.GenCMTableContext(encryptionGroup, electionEventId, ballotId, votingCardSetId, setupSecretKey));
+					() -> new GenCMTableService.GenCMTableContext(encryptionGroup, electionEventId, ballotId, verificationCardSetId, setupSecretKey));
 		}
 
 		private Stream<Arguments> provideInvalidUUIDInputsForGenCMTableContext() {
 			return Stream.of(
-					Arguments.of(group, "invalidUUID", BALLOT_ID, VOTING_CARD_ID, setupSecretKey),
-					Arguments.of(group, ELECTION_EVENT_ID, "invalidUUID", VOTING_CARD_ID, setupSecretKey),
+					Arguments.of(group, "invalidUUID", BALLOT_ID, VERIFICATION_CARD_SET_ID, setupSecretKey),
+					Arguments.of(group, ELECTION_EVENT_ID, "invalidUUID", VERIFICATION_CARD_SET_ID, setupSecretKey),
 					Arguments.of(group, ELECTION_EVENT_ID, BALLOT_ID, "invalidUUID", setupSecretKey)
 			);
 		}
@@ -143,16 +144,16 @@ class GenCMTableServiceTest {
 		@MethodSource("provideInvalidUUIDInputsForGenCMTableContext")
 		@DisplayName("calling GenCMTableContext constructor with invalid UUID values throws FailedValidationException")
 		void genCMTableContextWithInvalidUUIDValuesThrows(final GqGroup encryptionGroup, final String electionEventId, final String ballotId,
-				final String votingCardSetId, final ElGamalMultiRecipientPrivateKey setupSecretKey) {
+				final String verificationCardSetId, final ElGamalMultiRecipientPrivateKey setupSecretKey) {
 			assertThrows(FailedValidationException.class,
-					() -> new GenCMTableService.GenCMTableContext(encryptionGroup, electionEventId, ballotId, votingCardSetId, setupSecretKey));
+					() -> new GenCMTableService.GenCMTableContext(encryptionGroup, electionEventId, ballotId, verificationCardSetId, setupSecretKey));
 		}
 
 		@Test
 		@DisplayName("calling GenCMTableContext constructor with incorrect group throws IllegalArgumentException")
 		void genCMTableContextWithIncorrectGroupThrows() {
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-					() -> new GenCMTableService.GenCMTableContext(otherGroup, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID,
+					() -> new GenCMTableService.GenCMTableContext(otherGroup, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID,
 							setupSecretKey));
 			assertEquals("The secret key must have the same group order than the encryption group.", exception.getMessage());
 		}
@@ -163,14 +164,14 @@ class GenCMTableServiceTest {
 			final ElGamalMultiRecipientPrivateKey invalidSetupSecretKey = new ElGamalMultiRecipientPrivateKey(
 					Collections.singletonList(zqElement));
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-					() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID, invalidSetupSecretKey));
+					() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID, invalidSetupSecretKey));
 			assertEquals("The secret key must have omega elements.", exception.getMessage());
 		}
 
 		@Test
 		@DisplayName("calling GenCMTableContext constructor with valid inputs does not throw")
 		void genCMTableContextWithValidValues() {
-			assertDoesNotThrow(() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VOTING_CARD_ID,
+			assertDoesNotThrow(() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID,
 					setupSecretKey));
 		}
 
@@ -178,11 +179,11 @@ class GenCMTableServiceTest {
 		@DisplayName("calling GenCMTableContext getters")
 		void genCMTableContextGetters() {
 			final GenCMTableService.GenCMTableContext genCMTableContext = new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID,
-					VOTING_CARD_ID, setupSecretKey);
+					VERIFICATION_CARD_SET_ID, setupSecretKey);
 			assertEquals(group, genCMTableContext.getEncryptionGroup());
 			assertEquals(ELECTION_EVENT_ID, genCMTableContext.getElectionEventId());
 			assertEquals(BALLOT_ID, genCMTableContext.getBallotId());
-			assertEquals(VOTING_CARD_ID, genCMTableContext.getVotingCardSetId());
+			assertEquals(VERIFICATION_CARD_SET_ID, genCMTableContext.getVerificationCardSetId());
 			assertEquals(setupSecretKey, genCMTableContext.getSetupSecretKey());
 		}
 	}

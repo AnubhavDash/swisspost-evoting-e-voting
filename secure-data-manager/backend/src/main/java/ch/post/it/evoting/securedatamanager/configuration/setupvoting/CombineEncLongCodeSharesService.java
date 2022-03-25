@@ -38,8 +38,8 @@ public class CombineEncLongCodeSharesService {
 	public CombineEncLongCodeSharesOutput combineEncLongCodeShares(final CombineEncLongCodeSharesInput input) {
 		checkNotNull(input, "The input cannot be null.");
 
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expPCC = input.getChoiceReturnCodesMatrix();
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expCK = input.getConfirmationKeysMatrix();
+		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expPCC = input.getExponentiatedEncryptedPartialChoiceReturnCodesMatrix();
+		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expCK = input.getExponentiatedEncryptedConfirmationKeysMatrix();
 
 		final List<ElGamalMultiRecipientCiphertext> c_pC = new ArrayList<>(Collections.emptyList());
 		final List<ElGamalMultiRecipientCiphertext> c_pVCC = new ArrayList<>();
@@ -68,8 +68,8 @@ public class CombineEncLongCodeSharesService {
 	 */
 	public static class CombineEncLongCodeSharesInput {
 
-		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> choiceReturnCodesMatrix;
-		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> confirmationKeysMatrix;
+		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedPartialChoiceReturnCodesMatrix;
+		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedConfirmationKeysMatrix;
 
 		/**
 		 * Creates the CombineEncLongCodeSharesInput. All fields must have been set and be non-null.
@@ -85,54 +85,54 @@ public class CombineEncLongCodeSharesService {
 		 *                                      <li>All inputs do not have the same Gq group.</li>
 		 *                                  </ul>
 		 */
-		public CombineEncLongCodeSharesInput(final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> choiceReturnCodesMatrix,
-				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> confirmationKeysMatrix) {
+		public CombineEncLongCodeSharesInput(final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedChoiceReturnCodesMatrix,
+				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedConfirmationKeysMatrix ) {
 
 			final int NUM_COLUMNS = 4;
-			final int CONFIRMATION_KEYS_CIPHERTEXT_SIZE = 1;
+			final int EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE = 1;
 
-			checkNotNull(choiceReturnCodesMatrix, "The Matrix of partial Choice Return Codes must not be null");
-			checkNotNull(confirmationKeysMatrix, "The Matrix of Confirmation Keys must not be null");
+			checkNotNull(exponentiatedEncryptedChoiceReturnCodesMatrix, "The Matrix of exponentiated, encrypted partial Choice Return Codes must not be null");
+			checkNotNull(exponentiatedEncryptedConfirmationKeysMatrix , "The Matrix of exponentiated, encrypted Confirmation Keys must not be null");
 
 			// Size checks.
-			checkArgument(choiceReturnCodesMatrix.numColumns() == NUM_COLUMNS,
-					"The Matrix of partial Choice Return Codes must have exactly %s columns. [cols: %s]",
-					NUM_COLUMNS, choiceReturnCodesMatrix.numColumns());
-			checkArgument(confirmationKeysMatrix.numColumns() == NUM_COLUMNS,
-					"The Matrix of Confirmation Keys must have exactly %s columns. [cols: %s]",
-					NUM_COLUMNS, confirmationKeysMatrix.numColumns());
+			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numColumns() == NUM_COLUMNS,
+					"The Matrix of exponentiated, encrypted partial Choice Return Codes must have exactly %s columns. [cols: %s]",
+					NUM_COLUMNS, exponentiatedEncryptedChoiceReturnCodesMatrix.numColumns());
+			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix .numColumns() == NUM_COLUMNS,
+					"The Matrix of exponentiated, encrypted Confirmation Keys must have exactly %s columns. [cols: %s]",
+					NUM_COLUMNS, exponentiatedEncryptedConfirmationKeysMatrix .numColumns());
 
-			checkArgument(choiceReturnCodesMatrix.numRows() > 0, "The Matrix of partial Choice Return Codes must have more than zero rows.");
-			checkArgument(confirmationKeysMatrix.numRows() > 0, "The Matrix of Confirmation Keys must have more than zero rows.");
+			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numRows() > 0, "The Matrix of exponentiated, encrypted partial Choice Return Codes must have more than zero rows.");
+			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix .numRows() > 0, "The Matrix of exponentiated, encrypted Confirmation Keys must have more than zero rows.");
 
-			checkArgument(choiceReturnCodesMatrix.numRows() == confirmationKeysMatrix.numRows(),
-					"The Matrix of partial Choice Return Codes and Matrix of Confirmation Keys must have the same number of rows. [rows: 1)=%s, 2)=%s]",
-					choiceReturnCodesMatrix.numRows(),
-					confirmationKeysMatrix.numRows());
+			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numRows() == exponentiatedEncryptedConfirmationKeysMatrix .numRows(),
+					"The Matrix of exponentiated, encrypted partial Choice Return Codes and Matrix of exponentiated, encrypted Confirmation Keys must have the same number of rows. [rows: 1): %s, 2): %s]",
+					exponentiatedEncryptedChoiceReturnCodesMatrix.numRows(),
+					exponentiatedEncryptedConfirmationKeysMatrix .numRows());
 
-			final int ciphertextSize = choiceReturnCodesMatrix.get(0, 0).size();
+			final int ciphertextSize = exponentiatedEncryptedChoiceReturnCodesMatrix.get(0, 0).size();
 
-			checkArgument(choiceReturnCodesMatrix.rowStream().noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != ciphertextSize)),
-					"The size of each of the ciphertexts in the Matrix of partial Choice Return Codes must be the same.");
+			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.rowStream().noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != ciphertextSize)),
+					"The size of each of the ciphertexts in the Matrix of exponentiated, encrypted partial Choice Return Codes must be the same.");
 
-			checkArgument(confirmationKeysMatrix.rowStream()
-							.noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != CONFIRMATION_KEYS_CIPHERTEXT_SIZE)),
-					"The size of each of the ciphertexts in the Matrix of Confirmation Keys must be %s.", CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
+			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix .rowStream()
+							.noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE)),
+					"The size of each of the ciphertexts in the Matrix of exponentiated, encrypted Confirmation Keys must be %s.", EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
 
 			// Cross group checks.
-			final List<GqGroup> gqGroups = Arrays.asList(choiceReturnCodesMatrix.getGroup(), confirmationKeysMatrix.getGroup());
+			final List<GqGroup> gqGroups = Arrays.asList(exponentiatedEncryptedChoiceReturnCodesMatrix.getGroup(), exponentiatedEncryptedConfirmationKeysMatrix .getGroup());
 			checkArgument(allEqual(gqGroups.stream(), Function.identity()), "All input must have the same Gq group.");
 
-			this.choiceReturnCodesMatrix = choiceReturnCodesMatrix;
-			this.confirmationKeysMatrix = confirmationKeysMatrix;
+			this.exponentiatedEncryptedPartialChoiceReturnCodesMatrix = exponentiatedEncryptedChoiceReturnCodesMatrix;
+			this.exponentiatedEncryptedConfirmationKeysMatrix = exponentiatedEncryptedConfirmationKeysMatrix ;
 		}
 
-		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getChoiceReturnCodesMatrix() {
-			return this.choiceReturnCodesMatrix;
+		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedPartialChoiceReturnCodesMatrix() {
+			return this.exponentiatedEncryptedPartialChoiceReturnCodesMatrix;
 		}
 
-		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getConfirmationKeysMatrix() {
-			return this.confirmationKeysMatrix;
+		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedConfirmationKeysMatrix() {
+			return this.exponentiatedEncryptedConfirmationKeysMatrix;
 		}
 	}
 
