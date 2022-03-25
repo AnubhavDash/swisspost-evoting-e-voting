@@ -82,7 +82,7 @@ public class ChoiceReturnCodesService {
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@Inject
-	public ChoiceReturnCodesService(
+	ChoiceReturnCodesService(
 			final HashService hashService,
 			final ObjectMapper objectMapper,
 			final ExtractCRCService extractCRCService,
@@ -259,7 +259,7 @@ public class ChoiceReturnCodesService {
 		final X509Certificate rootCertificate;
 		try {
 			rootCertificate = (X509Certificate) PemUtils.certificateFromPem(platformCARepository.getRootCACertificate().getCertificateContent());
-		} catch (GeneralCryptoLibException | ResourceNotFoundException e) {
+		} catch (final GeneralCryptoLibException | ResourceNotFoundException e) {
 			throw new IllegalArgumentException("Failed to retrieve root certificate to verify payload signature.", e);
 		}
 
@@ -269,7 +269,7 @@ public class ChoiceReturnCodesService {
 			final boolean signatureValid;
 			try {
 				signatureValid = payloadSignatureService.verify(payload.getSignature(), rootCertificate, payloadHash);
-			} catch (PayloadVerificationException e) {
+			} catch (final PayloadVerificationException e) {
 				throw new IllegalArgumentException("Failed to verify payload signature.", e);
 			}
 
@@ -336,7 +336,7 @@ public class ChoiceReturnCodesService {
 		final X509Certificate rootCertificate;
 		try {
 			rootCertificate = (X509Certificate) PemUtils.certificateFromPem(platformCARepository.getRootCACertificate().getCertificateContent());
-		} catch (GeneralCryptoLibException | ResourceNotFoundException e) {
+		} catch (final GeneralCryptoLibException | ResourceNotFoundException e) {
 			throw new IllegalArgumentException("Failed to retrieve root certificate to verify payload signature.", e);
 		}
 
@@ -346,7 +346,7 @@ public class ChoiceReturnCodesService {
 			final boolean signatureValid;
 			try {
 				signatureValid = payloadSignatureService.verify(payload.getSignature(), rootCertificate, payloadHash);
-			} catch (PayloadVerificationException e) {
+			} catch (final PayloadVerificationException e) {
 				throw new IllegalArgumentException("Failed to verify payload signature.", e);
 			}
 
