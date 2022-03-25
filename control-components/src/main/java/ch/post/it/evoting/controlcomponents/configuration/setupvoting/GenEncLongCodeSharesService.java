@@ -26,6 +26,7 @@ import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtended;
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
@@ -45,13 +46,15 @@ public class GenEncLongCodeSharesService {
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
 
-	public GenEncLongCodeSharesService(
-			final KDFService kdfService,
-			final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository) {
-		this.kdfService = kdfService;
+	private VerificationCardStateService verificationCardStateService;
+
+	public GenEncLongCodeSharesService(final ZeroKnowledgeProof zeroKnowledgeProofService, final KDFService kdfService,
+			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
+			VerificationCardStateService verificationCardStateService) {
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
+		this.kdfService = kdfService;
 		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
+		this.verificationCardStateService = verificationCardStateService;
 	}
 
 	/**
@@ -135,8 +138,10 @@ public class GenEncLongCodeSharesService {
 
 			final ElGamalMultiRecipientPublicKey vc_id_public_key = vc_public_keys.get(id);
 
+			String verificationCardSetId = context.getVerificationCardSetId();
+			verificationCardStateService.save(ee, verificationCardSetId, vc_id);
 			verificationCardPublicKeyExtendedRepository.save(
-					new VerificationCardPublicKeyExtended(ee, vc_id, context.getVerificationCardSetId(), vc_id_public_key));
+					new VerificationCardPublicKeyExtended(ee, vc_id, verificationCardSetId, vc_id_public_key));
 		}
 
 		return new GenEncLongCodeSharesOutput(

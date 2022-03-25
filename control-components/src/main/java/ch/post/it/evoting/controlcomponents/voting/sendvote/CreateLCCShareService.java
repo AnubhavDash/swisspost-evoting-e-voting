@@ -27,10 +27,8 @@ import ch.post.it.evoting.controlcomponents.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
@@ -51,23 +49,23 @@ public class CreateLCCShareService {
     private final HashService hashService;
 	private final AllowListRepository allowListRepository;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
-	private final ComputedVerificationCardRepository computedVerificationCardRepository;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
+	private final VerificationCardStateService verificationCardStateService;
 	private final KDFService kdfService;
-
 	public CreateLCCShareService(
 			final HashService hashService,
 			final AllowListRepository allowListRepository,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final ComputedVerificationCardRepository computedVerificationCardRepository,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
-			final KDFService kdfService) {
+			VerificationCardStateService verificationCardStateService,
+			KDFService kdfService
+			) {
 
 		this.hashService = hashService;
 		this.allowListRepository = allowListRepository;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
-		this.computedVerificationCardRepository = computedVerificationCardRepository;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
+		this.verificationCardStateService = verificationCardStateService;
 		this.kdfService = kdfService;
 	}
 
@@ -130,16 +128,7 @@ public class CreateLCCShareService {
 		checkArgument(pCCDistinct, "All pCC must be distinct.");
 
 		// Corresponds to vc_id ∈ L_decPCC,j.
-		final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
-				verificationCardId);
-		final Optional<ComputedVerificationCard> optionalComputedVerificationCard = computedVerificationCardRepository.findById(
-				computedVerificationCardPrimaryKey);
-		checkArgument(optionalComputedVerificationCard.isPresent(),
-				String.format("The CCR_j did not decrypt the partial Choice Return Codes for verification card %s.", verificationCardId));
-
-		// Corresponds to vc_id ∉ L_sentVotes,j.
-		final ComputedVerificationCard computedVerificationCard = optionalComputedVerificationCard.get();
-		checkArgument(!computedVerificationCard.isExponentiationComputed(),
+		checkArgument(verificationCardStateService.isLCCShareNotCreated(electionEventId, verificationCardSetId, verificationCardId),
 				String.format("The CCR_j already generated the long Choice Return Code share in a previous attempt for verification card %s.",
 						verificationCardId));
 
@@ -185,9 +174,7 @@ public class CreateLCCShareService {
 		final GroupVector<GqElement, GqGroup> exponentiations = lCC_j_id.prepend(K_j_id);
 		final ExponentiationProof pi_expLCC_j_id = zeroKnowledgeProofService.genExponentiationProof(bases, k_j_id, exponentiations, i_aux);
 
-		// Corresponds to adding vc_id to L_sentVotes,j.
-		computedVerificationCard.setExponentiationComputed(true);
-		computedVerificationCardRepository.save(computedVerificationCard);
+		verificationCardStateService.setLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId);
 
 		return new CreateLCCShareOutput(hpCC_id, lCC_j_id, K_j_id, pi_expLCC_j_id);
 	}

@@ -20,8 +20,8 @@ import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
-import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;

@@ -35,6 +35,7 @@ import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstra
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -65,6 +66,7 @@ public class PartialDecryptProcessor {
 	private final PartialDecryptService partialDecryptService;
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
+	private final EncryptedVerifiableVoteService encryptedVerifiableVoteService;
 
 	private String responseQueue;
 
@@ -78,7 +80,8 @@ public class PartialDecryptProcessor {
 			final RabbitTemplate rabbitTemplate,
 			final PartialDecryptService partialDecryptService,
 			final ElectionSigningKeysService electionSigningKeysService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
+			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
+			final EncryptedVerifiableVoteService encryptedVerifiableVoteService) {
 		this.keysManager = keysManager;
 		this.objectMapper = objectMapper;
 		this.commandService = commandService;
@@ -86,6 +89,7 @@ public class PartialDecryptProcessor {
 		this.partialDecryptService = partialDecryptService;
 		this.electionSigningKeysService = electionSigningKeysService;
 		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
+		this.encryptedVerifiableVoteService = encryptedVerifiableVoteService;
 	}
 
 	@PostConstruct
@@ -147,6 +151,9 @@ public class PartialDecryptProcessor {
 		// The command is new, save it.
 		commandService.saveRequest(commandId, messageBytes);
 		LOGGER.debug("New command saved. [contextId: {}]", contextId);
+
+		EncryptedVerifiableVote encryptedVerifiableVote = encryptedVerifiableVotePayload.getEncryptedVerifiableVote();
+		encryptedVerifiableVoteService.save(encryptedVerifiableVote);
 
 		// Perform the partial decryption and create response payload.
 		final PartiallyDecryptedEncryptedPCCPayload responsePayload = generatePartiallyDecryptedEncryptedPayload(

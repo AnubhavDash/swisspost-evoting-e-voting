@@ -27,7 +27,6 @@ import org.springframework.test.context.ActiveProfiles;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeyTestService;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeyTestService.IntermediateCAKeystore;
 import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
-import ch.post.it.evoting.controlcomponents.tally.mixonline.CcmjKeyService;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;

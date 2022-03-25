@@ -23,11 +23,9 @@ import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
-import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
@@ -49,17 +47,17 @@ public class PartialDecryptPCCService {
 	public static final String PARTIAL_DECRYPT_PCC = "PartialDecryptPCC";
 
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
-	private final ComputedVerificationCardRepository computedVerificationCardRepository;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationRepository;
+	private final VerificationCardStateService verificationCardStateService;
 
 	public PartialDecryptPCCService(
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final ComputedVerificationCardRepository computedVerificationCardRepository,
-			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationRepository) {
+			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationRepository,
+			VerificationCardStateService verificationCardStateService) {
 
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
-		this.computedVerificationCardRepository = computedVerificationCardRepository;
 		this.combinedCorrectnessInformationRepository = combinedCorrectnessInformationRepository;
+		this.verificationCardStateService = verificationCardStateService;
 	}
 
 	/**
@@ -85,7 +83,8 @@ public class PartialDecryptPCCService {
 		// Cross group check.
 		checkArgument(context.getEncryptionGroup().equals(input.getGroup()), "The context and input must have the same group.");
 
-		final int psi = getPsi(context.getElectionEventId(), context.getVerificationCardSetId());
+		final String vcs_id = context.getVerificationCardSetId();
+		final int psi = getPsi(context.getElectionEventId(), vcs_id);
 		checkArgument(input.getEncryptedPartialChoiceReturnCodes().size() == psi,
 				String.format("There must be psi encrypted partial Choice Return Codes. [psi: %s]", psi));
 
@@ -106,7 +105,7 @@ public class PartialDecryptPCCService {
 		final GqElement g = context.getEncryptionGroup().getGenerator();
 
 		// Ensure vc_id ∉ L_decPCC,j.
-		checkArgument(!computedVerificationCardRepository.existsById(new ComputedVerificationCardPrimaryKey(ee, vc_id)),
+		checkArgument(verificationCardStateService.isNotPartiallyDecrypted(ee, vcs_id, vc_id),
 				"The partial Choice Return Code has already been partially decrypted.");
 
 		// Operation.
@@ -132,8 +131,7 @@ public class PartialDecryptPCCService {
 			pi_decPCC_j.add(pi_decPCC_j_i);
 		}
 		// Corresponds to L_decPCC,j = L_decPCC,j ∪ vc_id.
-		addToDecryptedPCC(ee, vc_id);
-
+		verificationCardStateService.setPartiallyDecrypted(ee, vcs_id, vc_id);
 		return new PartialDecryptPCCOutput(GroupVector.from(d_j), GroupVector.from(pi_decPCC_j));
 	}
 
@@ -151,11 +149,6 @@ public class PartialDecryptPCCService {
 					String.format("Requested combinedCorrectnessInformation does not exist. [electionEventId: %s, verificationCardSetId: %s]",
 							electionEventId, verificationCardSetId));
 		}
-	}
-
-	private void addToDecryptedPCC(final String electionEventId, final String verificationCardId) {
-		final ComputedVerificationCard computedVerificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
-		computedVerificationCardRepository.save(computedVerificationCard);
 	}
 
 	/**

@@ -15,17 +15,14 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
-import java.util.Optional;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -50,15 +47,15 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 	private static final int l_ID = 32;
 	private static final HashService hashService = spy(HashService.class);
 	private static final ZeroKnowledgeProof zeroKnowledgeProofService = spy(ZeroKnowledgeProofService.class);
-	private static final ComputedVerificationCardRepository computedVerificationCardRepositoryMock = mock(ComputedVerificationCardRepository.class);
 	private static final KDFService kdfService = spy(KDFService.getInstance());
+	private static final VerificationCardStateService verificationCardStateServiceMock = mock(VerificationCardStateService.class);
 
 	private static CreateLVCCShareService createLVCCShareService;
 
 	@BeforeAll
 	static void setUpAll() {
-		createLVCCShareService = new CreateLVCCShareService(NODE_ID, hashService, zeroKnowledgeProofService, computedVerificationCardRepositoryMock,
-				kdfService);
+		createLVCCShareService = new CreateLVCCShareService(NODE_ID, hashService, zeroKnowledgeProofService,
+				verificationCardStateServiceMock, kdfService);
 	}
 
 	@Nested
@@ -67,15 +64,20 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 
 		private GqElement confirmationKey;
 		private ZqElement ccrjReturnCodesGenerationSecretKey;
-		private String verificationCardId;
 		private String electionEventId;
+		private String verificationCardSetId;
+		private String verificationCardId;
+		private ReturnCodesNodeContext returnCodesNodeContext;
 
 		@BeforeEach
 		void setUp() {
 			confirmationKey = gqGroupGenerator.genMember();
 			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
-			verificationCardId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
 			electionEventId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
+			verificationCardSetId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
+			verificationCardId = CryptoPrimitivesService.get().genRandomBase16String(l_ID).toLowerCase();
+
+			returnCodesNodeContext = new ReturnCodesNodeContext(NODE_ID, electionEventId, verificationCardSetId, gqGroup);
 		}
 
 		@Test
@@ -89,15 +91,8 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			confirmationKey = gqGroupGenerator.genMember();
 			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
 
-			final ComputedVerificationCard computedVerificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
-			computedVerificationCard.setExponentiationComputed(true);
-			computedVerificationCard.setConfirmationAttempts(0);
 
-			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
-					verificationCardId);
-
-			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
-					Optional.of(computedVerificationCard));
+			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
 
 			final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
 			final Exponent derivedKey = CryptoAdapters.convert(zqGroupGenerator.genRandomZqElementMember());
@@ -109,7 +104,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			doReturn(exponentiationProof).when(zeroKnowledgeProofService).genExponentiationProof(any(), any(), any(), any());
 
 			final CreateLVCCShareOutput output = createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey,
-					verificationCardId, electionEventId);
+					verificationCardId, returnCodesNodeContext);
 
 			assertEquals(1, output.getConfirmationAttempts());
 			assertEquals(gqGroup, output.getHashedSquaredConfirmationKey().getGroup());
@@ -124,11 +119,12 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			assertAll(
 					() -> assertThrows(NullPointerException.class,
 							() -> createLVCCShareService.createLVCCShare(null, ccrjReturnCodesGenerationSecretKey, verificationCardId,
-									electionEventId)),
+									returnCodesNodeContext)),
 					() -> assertThrows(NullPointerException.class,
-							() -> createLVCCShareService.createLVCCShare(confirmationKey, null, verificationCardId, electionEventId)),
+							() -> createLVCCShareService.createLVCCShare(confirmationKey, null, verificationCardId, returnCodesNodeContext)),
 					() -> assertThrows(NullPointerException.class,
-							() -> createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey, null, electionEventId)),
+							() -> createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey, null,
+									returnCodesNodeContext)),
 					() -> assertThrows(NullPointerException.class,
 							() -> createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey, verificationCardId,
 									null))
@@ -142,24 +138,18 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> createLVCCShareService.createLVCCShare(otherGroupConfirmationKey, ccrjReturnCodesGenerationSecretKey, verificationCardId,
-							electionEventId));
+							returnCodesNodeContext));
 			assertEquals("Confirmation key and CCR_j Return Codes Generation secret key must have the same group order.", exception.getMessage());
 		}
 
 		@Test
 		@DisplayName("long choice return codes not computed throw IllegalArgumentException")
 		void notPreviouslyComputedLCC() {
-			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
-			verificationCard.setExponentiationComputed(false);
-			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
-					verificationCardId);
-
-			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
-					Optional.of(verificationCard));
+			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(false);
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey, verificationCardId,
-							electionEventId));
+							returnCodesNodeContext));
 			final String message = String.format("The CCR_j did not compute the long Choice Return Code shares for verification card %s.",
 					verificationCardId);
 			assertEquals(message, exception.getMessage());
@@ -168,18 +158,13 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 		@Test
 		@DisplayName("max confirmation attempts exceeded throws IllegalArgumentException")
 		void exceededAttempts() {
-			final ComputedVerificationCard verificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
-			verificationCard.setExponentiationComputed(true);
-			verificationCard.setConfirmationAttempts(MAX_CONFIRMATION_ATTEMPTS + 1);
-			final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
-					verificationCardId);
-
-			when(computedVerificationCardRepositoryMock.findById(computedVerificationCardPrimaryKey)).thenReturn(
-					Optional.of(verificationCard));
+			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+			when(verificationCardStateServiceMock.getConfirmationAttempts(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(
+					MAX_CONFIRMATION_ATTEMPTS);
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey, verificationCardId,
-							electionEventId));
+							returnCodesNodeContext));
 			assertEquals(String.format("Max confirmation attempts of %s exceeded.", MAX_CONFIRMATION_ATTEMPTS), exception.getMessage());
 		}
 

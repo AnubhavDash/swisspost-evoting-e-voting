@@ -186,7 +186,6 @@ public class LCCShareProcessor {
 					String.format("[contextIds: %s]", contextIds));
 		}
 
-		// Verify consistency.
 
 		// Retrieve the partially decrypted encrypted PCC previously computed.
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));

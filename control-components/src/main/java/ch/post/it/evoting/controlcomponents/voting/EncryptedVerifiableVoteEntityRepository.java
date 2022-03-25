@@ -5,5 +5,5 @@ package ch.post.it.evoting.controlcomponents.voting;
 
 import org.springframework.data.repository.CrudRepository;
 
-public interface ComputedVerificationCardRepository extends CrudRepository<ComputedVerificationCard, ComputedVerificationCardPrimaryKey> {
+public interface EncryptedVerifiableVoteEntityRepository extends CrudRepository<EncryptedVerifiableVoteEntity, EncryptedVerifiableVotePrimaryKey> {
 }

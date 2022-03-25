@@ -33,8 +33,8 @@ public class CombinedCorrectnessInformationExtended {
 	private CombinedCorrectnessInformation combinedCorrectnessInformation;
 
 	@Version
-	@Column(name = "CHANGECONTROLID")
-	private Integer version;
+	@Column(name = "CHANGE_CONTROL_ID")
+	private Integer changeControlId;
 
 	public CombinedCorrectnessInformationExtended() {
 		// Needed by the repository.

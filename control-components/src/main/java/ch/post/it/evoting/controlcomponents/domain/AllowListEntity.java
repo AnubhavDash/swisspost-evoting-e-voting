@@ -31,8 +31,8 @@ public class AllowListEntity {
 	private List<String> allowList;
 
 	@Version
-	@Column(name = "CHANGECONTROLID")
-	private Integer version;
+	@Column(name = "CHANGE_CONTROL_ID")
+	private Integer changeControlId;
 
 	public AllowListEntity() {
 

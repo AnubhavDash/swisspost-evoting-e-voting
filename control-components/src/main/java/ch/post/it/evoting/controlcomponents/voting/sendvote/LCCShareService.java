@@ -10,11 +10,9 @@ import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector
 import java.io.IOException;
 import java.math.BigInteger;
 import java.security.KeyManagementException;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -27,6 +25,7 @@ import org.springframework.stereotype.Service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
@@ -36,13 +35,10 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandRepository;
-import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
-import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVotePayload;
 import ch.post.it.evoting.domain.voting.sendvote.LongChoiceReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
@@ -63,6 +59,7 @@ public class LCCShareService {
 	private final CommandRepository commandRepository;
 	private final DecryptPCCService decryptPCCService;
 	private final CreateLCCShareService createLCCShareService;
+	private final EncryptedVerifiableVoteService encryptedVerifiableVoteService;
 
 	@Value("${nodeID}")
 	private int nodeId;
@@ -75,12 +72,14 @@ public class LCCShareService {
 			final ObjectMapper objectMapper,
 			final CommandRepository commandRepository,
 			final DecryptPCCService decryptPCCService,
-			final CreateLCCShareService createLCCShareService) {
+			final CreateLCCShareService createLCCShareService,
+			EncryptedVerifiableVoteService encryptedVerifiableVoteService) {
 		this.keysManager = keysManager;
 		this.objectMapper = objectMapper;
 		this.commandRepository = commandRepository;
 		this.decryptPCCService = decryptPCCService;
 		this.createLCCShareService = createLCCShareService;
+		this.encryptedVerifiableVoteService = encryptedVerifiableVoteService;
 	}
 
 	/**
@@ -121,10 +120,8 @@ public class LCCShareService {
 	}
 
 	private DecryptPPCInput buildDecryptPPCInput(final List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads,
-			final ContextIds contextIds, final GqGroup gqGroup) throws IOException {
+			final ContextIds contextIds, final GqGroup gqGroup) {
 
-		final String electionEventId = contextIds.getElectionEventId();
-		final String verificationCardSetId = contextIds.getVerificationCardSetId();
 		final String verificationCardId = contextIds.getVerificationCardId();
 
 		final PartiallyDecryptedEncryptedPCC partiallyDecryptedEncryptedPCC = partiallyDecryptedEncryptedPCCPayloads.stream()
@@ -146,14 +143,7 @@ public class LCCShareService {
 				.map(PartiallyDecryptedEncryptedPCC::getExponentiationProofs)
 				.collect(toGroupVector());
 
-		// For now get the EncryptedVerifiableVote from the Command.
-		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
-		final Optional<Command> command = commandRepository.findByContextIdAndContextAndNodeId(contextId,
-				Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString(), nodeId);
-		final EncryptedVerifiableVote encryptedVerifiableVote = objectMapper.readValue(command
-						.orElseThrow(() -> new IllegalStateException(String.format("Command not found. [contextIds: %s]", contextIds)))
-						.getRequestPayload(), EncryptedVerifiableVotePayload.class)
-				.getEncryptedVerifiableVote();
+		EncryptedVerifiableVote encryptedVerifiableVote = encryptedVerifiableVoteService.getEncryptedVerifiableVoteEntity(contextIds, gqGroup);
 
 		// Keys will be provided by sdm configuration in the future. For now, use dummy keys and skip proof verification in DecryptPCC_j.
 		final ElGamalMultiRecipientPublicKey dummyOtherCcrEncryptionPublicKey = new ElGamalMultiRecipientPublicKey(
@@ -172,5 +162,4 @@ public class LCCShareService {
 				.addEncryptedPartialChoiceReturnCodes(encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes())
 				.build();
 	}
-
 }

@@ -37,7 +37,6 @@ import java.util.Date;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
@@ -52,7 +51,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
-import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +62,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.controlcomponents.voting.VotingIntegrationTestBase;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
@@ -104,10 +103,21 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@MockBean
 	private PartialDecryptService partialDecryptService;
 
+	@Autowired
+	private static VerificationCardStateService verificationCardStateService;
+
 	@BeforeAll
 	static void setUpAll(
 			@Autowired
-			final ObjectMapper objectMapper) throws IOException, GeneralCryptoLibException, URISyntaxException {
+			final ObjectMapper objectMapper,
+			@Autowired
+			final VerificationCardStateService verificationCardStateService) throws IOException, GeneralCryptoLibException, URISyntaxException {
+
+		String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
+		String verificationCardSetId = "e77dbe3c70874ea584c490a0c6ac0ca4";
+		String verificationCardId = "dd4063884c144446a6dfb63c42eb9e86";
+
+		verificationCardStateService.save(electionEventId, verificationCardSetId, verificationCardId);
 
 		// Request payload.
 		final Path encryptedVotePayloadPath = Paths.get(
@@ -219,7 +229,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 		verify(commandService, times(0)).saveRequest(any(), any());
 		verify(commandService, times(0)).saveResponse(any(), any());
-		verify(partialDecryptConsumer, after(5000).times(3)).onMessage(any());
+		verify(partialDecryptConsumer, after(5000).times(1)).onMessage(any());
 	}
 
 	@Autowired

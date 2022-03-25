@@ -16,7 +16,7 @@ import javax.persistence.Version;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.VerificationCardPublicKeyExtendedRawPrimaryKey;
 
 @Entity
-@Table(name = "CC_VERIFICATION_CARD_PUBLIC_KEY")
+@Table(name = "VERIFICATION_CARD_PUBLIC_KEY")
 @IdClass(VerificationCardPublicKeyExtendedRawPrimaryKey.class)
 class VerificationCardPublicKeyExtendedRaw {
 
@@ -32,8 +32,8 @@ class VerificationCardPublicKeyExtendedRaw {
 	private byte[] verificationCardPublicKey;
 
 	@Version
-	@Column(name = "CHANGECONTROLID")
-	private Integer version;
+	@Column(name = "CHANGE_CONTROL_ID")
+	private Integer changeControlId;
 
 	public VerificationCardPublicKeyExtendedRaw() {
 		// Needed by the repository.

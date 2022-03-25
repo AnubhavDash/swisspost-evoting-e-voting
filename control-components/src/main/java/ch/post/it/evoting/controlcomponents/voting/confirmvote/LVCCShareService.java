@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.domain.ContextIds;
@@ -47,8 +48,10 @@ public class LVCCShareService {
 		final ZqElement secretKey = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
 
 		// Long Vote Cast Return Code share computation.
+		final ReturnCodesNodeContext context = new ReturnCodesNodeContext(nodeId, electionEventId, verificationCardSetId, confirmationKey.getElement()
+				.getGroup());
 		final CreateLVCCShareOutput createLVCCShareOutput = createLVCCShareService.createLVCCShare(confirmationKey.getElement(), secretKey,
-				verificationCardId, electionEventId);
+				verificationCardId, context);
 
 		return new LongVoteCastReturnCodesShare(UUID.randomUUID(), electionEventId, verificationCardSetId, verificationCardId, requestId, nodeId,
 				createLVCCShareOutput.getLongVoteCastReturnCodeShare(), createLVCCShareOutput.getVoterVoteCastReturnCodeGenerationPublicKey(),

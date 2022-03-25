@@ -21,15 +21,15 @@ public class CcmjElectionKeysEntity {
 	@Id
 	private String electionEventId;
 
-	@Version
-	@Column(name = "CHANGECONTROLID")
-	private Integer version;
-
 	private byte[] ccmjElectionSecretKey;
 
 	private byte[] ccmjElectionPublicKey;
 
 	private byte[] ccmjElectionPublicKeySignature;
+
+	@Version
+	@Column(name = "CHANGE_CONTROL_ID")
+	private Integer changeControlId;
 
 	public CcmjElectionKeysEntity() {
 		// Needed by the repository.

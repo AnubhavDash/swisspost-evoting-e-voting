@@ -36,11 +36,9 @@ import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
-import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CorrectnessInformation;
@@ -69,21 +67,21 @@ public class PartialDecryptPCCServiceTest extends TestGroupSetup {
 	private static final int l_ID = 32;
 	private static final String CORRECTNESS_ID = "1";
 	private static final ZeroKnowledgeProof zeroKnowledgeProofService = spy(ZeroKnowledgeProofService.class);
-	private static final ComputedVerificationCardRepository computedVerificationCardRepositoryMock = mock(ComputedVerificationCardRepository.class);
 	private static final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationRepositoryMock = mock(
 			CombinedCorrectnessInformationExtendedRepository.class);
+	private static final VerificationCardStateService verificationCardStateServiceMock = mock(VerificationCardStateService.class);
 
 	private static PartialDecryptPCCService partialDecryptPCCService;
 
 	@BeforeAll
 	static void setUpAll() {
-		partialDecryptPCCService = new PartialDecryptPCCService(zeroKnowledgeProofService, computedVerificationCardRepositoryMock,
-				combinedCorrectnessInformationRepositoryMock);
+		partialDecryptPCCService = new PartialDecryptPCCService(zeroKnowledgeProofService,
+				combinedCorrectnessInformationRepositoryMock, verificationCardStateServiceMock);
 	}
 
 	@Nested
 	@DisplayName("calling partialDecryptPCC with")
-	class PartialDecryptPCC {
+	class PartialDecryptPCCTest {
 
 		private final RandomService randomService = new RandomService();
 		private final ElGamalGenerator elGamalGenerator = new ElGamalGenerator(gqGroup);
@@ -114,7 +112,6 @@ public class PartialDecryptPCCServiceTest extends TestGroupSetup {
 			verificationCardSetId = randomService.genRandomBase16String(l_ID).toLowerCase();
 			context = new ReturnCodesNodeContext(NODE_ID, electionEventId, verificationCardSetId, gqGroup);
 
-			reset(computedVerificationCardRepositoryMock);
 			reset(combinedCorrectnessInformationRepositoryMock);
 		}
 
@@ -130,15 +127,12 @@ public class PartialDecryptPCCServiceTest extends TestGroupSetup {
 			when(combinedCorrectnessInformationRepositoryMock.findById(new CombinedCorrectnessInformationExtendedPrimaryKey(electionEventId,
 					verificationCardSetId))).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
 
-			when(computedVerificationCardRepositoryMock.existsById(
-					new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId))).thenReturn(false);
+			when(verificationCardStateServiceMock.isNotPartiallyDecrypted(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(
+					true);
 
 			final ExponentiationProof exponentiationProof = new ExponentiationProof(zqGroupGenerator.genRandomZqElementMember(),
 					zqGroupGenerator.genRandomZqElementMember());
 			doReturn(exponentiationProof).when(zeroKnowledgeProofService).genExponentiationProof(any(), any(), any(), any());
-
-			final ComputedVerificationCard computedVerificationCard = new ComputedVerificationCard(electionEventId, verificationCardId);
-			when(computedVerificationCardRepositoryMock.save(computedVerificationCard)).thenReturn(computedVerificationCard);
 
 			final PartialDecryptPCCOutput output = partialDecryptPCCService.partialDecryptPCC(context, input);
 			assertEquals(PSI, output.getExponentiatedGammas().size());
@@ -197,8 +191,8 @@ public class PartialDecryptPCCServiceTest extends TestGroupSetup {
 					verificationCardSetId);
 			when(combinedCorrectnessInformationRepositoryMock.findById(primaryKey)).thenReturn(Optional.of(combinedCorrectnessInformationExtended));
 
-			when(computedVerificationCardRepositoryMock.existsById(
-					new ComputedVerificationCardPrimaryKey(electionEventId, verificationCardId))).thenReturn(true);
+			when(verificationCardStateServiceMock.isNotPartiallyDecrypted(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(
+					false);
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> partialDecryptPCCService.partialDecryptPCC(context, input));

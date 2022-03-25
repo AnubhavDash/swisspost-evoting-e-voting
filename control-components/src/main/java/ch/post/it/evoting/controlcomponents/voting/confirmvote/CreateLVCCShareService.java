@@ -11,19 +11,15 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCard;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardPrimaryKey;
-import ch.post.it.evoting.controlcomponents.voting.ComputedVerificationCardRepository;
+import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -42,25 +38,24 @@ public class CreateLVCCShareService {
 	@VisibleForTesting
 	static final int MAX_CONFIRMATION_ATTEMPTS = 5;
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(CreateLVCCShareService.class);
-
 	private final int nodeID;
 	private final HashService hashService;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
-	private final ComputedVerificationCardRepository computedVerificationCardRepository;
+	private final VerificationCardStateService verificationCardStateService;
 	private final KDFService kdfService;
 
 	public CreateLVCCShareService(
 			@Value("${nodeID}")
 			final int nodeID, final HashService hashService,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
-			final ComputedVerificationCardRepository computedVerificationCardRepository,
-			final KDFService kdfService) {
+			final VerificationCardStateService verificationCardStateService,
+			final KDFService kdfService
+	) {
 
 		this.nodeID = nodeID;
 		this.hashService = hashService;
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
-		this.computedVerificationCardRepository = computedVerificationCardRepository;
+		this.verificationCardStateService = verificationCardStateService;
 		this.kdfService = kdfService;
 	}
 
@@ -70,7 +65,8 @@ public class CreateLVCCShareService {
 	 * @param confirmationKey                    CK<sub>id</sub>, the voter confirmation key.
 	 * @param ccrjReturnCodesGenerationSecretKey k'<sub>j</sub>∈ Z<sub>q</sub>, CCR<sub>j</sub> return codes generation secret key. Not null.
 	 * @param verificationCardId                 vc<sub>id</sub>, the verification card id. Not null.
-	 * @param electionEventId                    the corresponding election event id. Not null.
+	 * @param context                            the control component context, wrapping the election event id, verification card set id and control
+	 *                                           component id. Not null.
 	 * @return the long vote cast return code share, voter vote cast return code generation public key and exponentiation proof encapsulated in a
 	 * {@link CreateLVCCShareOutput}.
 	 * @throws NullPointerException     if any input parameter is null.
@@ -82,20 +78,22 @@ public class CreateLVCCShareService {
 	 */
 	@SuppressWarnings("java:S117")
 	public CreateLVCCShareOutput createLVCCShare(final GqElement confirmationKey, final ZqElement ccrjReturnCodesGenerationSecretKey,
-			final String verificationCardId, final String electionEventId) {
+			final String verificationCardId, final ReturnCodesNodeContext context) {
 
 		checkNotNull(confirmationKey);
 		checkNotNull(ccrjReturnCodesGenerationSecretKey);
 		checkNotNull(verificationCardId);
-		checkNotNull(electionEventId);
+		checkNotNull(context);
 
 		// Cross group checks.
 		checkArgument(confirmationKey.getGroup().hasSameOrderAs(ccrjReturnCodesGenerationSecretKey.getGroup()),
 				"Confirmation key and CCR_j Return Codes Generation secret key must have the same group order.");
 
+		final String electionEventId = context.getElectionEventId();
+		final String verificationCardSetId = context.getVerificationCardSetId();
+
 		// Ensure vc_id ∈ L_sentVotes,j.
-		final ComputedVerificationCard computedVerificationCard = getComputedVerificationCard(electionEventId, verificationCardId);
-		checkArgument(computedVerificationCard.isExponentiationComputed(),
+		checkArgument(verificationCardStateService.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId),
 				String.format("The CCR_j did not compute the long Choice Return Code shares for verification card %s.", verificationCardId));
 
 		// Variables.
@@ -106,11 +104,11 @@ public class CreateLVCCShareService {
 		final ZqElement k_prime_j = ccrjReturnCodesGenerationSecretKey;
 
 		// Operation.
-		final int attempts_id = computedVerificationCard.getConfirmationAttempts();
+		final int attempts_id = verificationCardStateService.getConfirmationAttempts(electionEventId, verificationCardSetId, verificationCardId);
 		checkArgument(attempts_id < MAX_CONFIRMATION_ATTEMPTS, String.format("Max confirmation attempts of %s exceeded.", MAX_CONFIRMATION_ATTEMPTS));
 
 		final byte[] PRK = integerToByteArray(k_prime_j.getValue());
-		final ImmutableList<String> info_CK    = ImmutableList.of("VoterVoteCastReturnCodeGeneration", ee, vc_id);
+		final ImmutableList<String> info_CK = ImmutableList.of("VoterVoteCastReturnCodeGeneration", ee, vc_id);
 		final BigInteger q = k_prime_j.getGroup().getQ();
 		final ZqElement kc_j_id = kdfService.KDFToZq(PRK, info_CK, q);
 		final GqElement Kc_j_id = g.exponentiate(kc_j_id);
@@ -122,24 +120,9 @@ public class CreateLVCCShareService {
 		final GroupVector<GqElement, GqGroup> exponentiations = GroupVector.of(Kc_j_id, lVCC_id);
 		final ExponentiationProof pi_expLVCC_j_id = zeroKnowledgeProofService.genExponentiationProof(bases, kc_j_id, exponentiations, i_aux);
 
-		computedVerificationCard.setConfirmationAttempts(attempts_id + 1);
-		computedVerificationCardRepository.save(computedVerificationCard);
+		verificationCardStateService.incrementConfirmationAttempts(electionEventId, verificationCardSetId, verificationCardId);
 
 		return new CreateLVCCShareOutput(attempts_id + 1, hCK_id, lVCC_id, Kc_j_id, pi_expLVCC_j_id);
-	}
-
-	private ComputedVerificationCard getComputedVerificationCard(final String electionEventId, final String verificationCardId) {
-		final ComputedVerificationCardPrimaryKey computedVerificationCardPrimaryKey = new ComputedVerificationCardPrimaryKey(electionEventId,
-				verificationCardId);
-
-		final Optional<ComputedVerificationCard> optionalComputedVerificationCard =
-				computedVerificationCardRepository.findById(computedVerificationCardPrimaryKey);
-
-		if (!optionalComputedVerificationCard.isPresent()) {
-			LOGGER.error("Missing verification card for electionEventId {} and verificationCardId {}", electionEventId, verificationCardId);
-			throw new MissingComputeVerificationCardException(electionEventId, verificationCardId);
-		}
-		return optionalComputedVerificationCard.get();
 	}
 
 	public static class CreateLVCCShareOutput {
