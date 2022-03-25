@@ -169,7 +169,7 @@ highlights limitations regarding quantum-resistance, attacks against vote privac
 
 We tested the build with the following operating systems and configurations:
 
-* Windows (Microsoft Windows 10 Enterprise, 10.0.18363, Java 1.8.0_312 (Temurin OpenJDK), Apache Maven 3.8.4)
+* Windows (Microsoft Windows 10 Enterprise, 10.0.18363, Java 1.8.0_312 (Temurin OpenJDK), Apache Maven 3.8.5)
 * Linux (debian 4.19.0-17-amd64, OpenJDK Runtime Environment 1.8.0_282-b08, Apache Maven 3.6.0)
 
 Please note that you might have to adapt specific steps if you use a different distribution or configuration.
@@ -205,7 +205,7 @@ under Linux fails with version 292.
 | **Java**  | Temurin OpenJDK 1.8.0_312b07    | [https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07](https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u312-b07) | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 ||
 | **Chrome** | > = 59 | [https://www.google.com/intl/de/chrome/](https://www.google.com/intl/de/chrome/) | Default ||
 | **Node** | 14.17.5  | [https://nodejs.org/dist/v14.17.5/](https://nodejs.org/dist/v14.17.5/) | C:\work\jrepo-local\tools\node\node-v14.17.5-x64 ||
-| **Maven** | 3.8.4  | [https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.4 ||
+| **Maven** | 3.8.5  | [https://archive.apache.org/dist/maven/maven-3/3.8.5/binaries/](https://archive.apache.org/dist/maven/maven-3/3.8.5/binaries/) | C:\work\jrepo-local\tools\maven\maven-3.8.5 ||
 | **PhantomJS** | 2.1.1 | [https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip](https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-windows.zip) | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows ||
 | **Docker** | 4.5.1 | [https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe](https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe) | Default | Docker is only needed if you want to execute the integration tests. You can also disable them by adding `-DskipITs` to mvn build command
 
@@ -218,7 +218,7 @@ Create the following system environment variables (adapt them to the location yo
 | **DOCKER_REGISTRY**  | registry.gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev  |
 | **EVOTING_HOME**  | C:\work\projects\e-voting (it should point to the directory where this repository was cloned)    |
 | **JAVA_HOME** | C:\work\jrepo-local\tools\java\java-jdk1.8.0_312b07 |
-| **MAVEN_HOME** | C:\work\jrepo-local\tools\maven\maven-3.8.4  |
+| **MAVEN_HOME** | C:\work\jrepo-local\tools\maven\maven-3.8.5  |
 | **NODE_HOME** | C:\work\jrepo-local\tools\node\node-v14.17.5-x64  |
 | **NPM_ROAMING_HOME** | C:\Users\\${username}\AppData\Roaming\npm  |
 | **PHANTOMJS_HOME** | C:\work\jrepo-local\tools\phantomjs\phantomjs-2.1.1-windows |
