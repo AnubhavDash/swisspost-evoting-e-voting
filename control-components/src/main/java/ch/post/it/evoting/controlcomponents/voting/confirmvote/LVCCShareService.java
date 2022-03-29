@@ -36,15 +36,23 @@ public class LVCCShareService {
 		this.createLVCCShareService = createLVCCShareService;
 	}
 
-	LongVoteCastReturnCodesShare computeLVCCShares(final ConfirmationKey confirmationKey, final String requestId) throws KeyManagementException {
+	LongVoteCastReturnCodesShare computeLVCCShares(final ConfirmationKey confirmationKey, final String requestId) {
 
 		final ContextIds contextIds = confirmationKey.getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
 		final String verificationCardId = contextIds.getVerificationCardId();
 
-		final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey = keysManager.getCcrjReturnCodesGenerationSecretKey(electionEventId,
-				verificationCardSetId);
+		final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey;
+		try {
+			ccrjReturnCodesGenerationSecretKey = keysManager.getCcrjReturnCodesGenerationSecretKey(electionEventId,
+					verificationCardSetId);
+		} catch (KeyManagementException e) {
+			final String errorMessage = String.format(
+					"Could not retrieve CCR_j return codes generation secret key [election event Id: %s, verification card set Id: %s, verification card Id: %s]",
+					electionEventId, verificationCardSetId, verificationCardId);
+			throw new IllegalStateException(errorMessage, e);
+		}
 		final ZqElement secretKey = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
 
 		// Long Vote Cast Return Code share computation.

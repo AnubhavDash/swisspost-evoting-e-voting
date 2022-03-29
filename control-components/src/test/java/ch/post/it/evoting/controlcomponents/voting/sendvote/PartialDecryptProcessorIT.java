@@ -140,7 +140,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@Test
 	@Order(0)
 	@DisplayName("a request for the first time perform calculation")
-	void firstTimeCommand() throws IOException, GeneralCryptoLibException, KeyManagementException, NoSuchAlgorithmException {
+	void firstTimeCommand() throws KeyManagementException, NoSuchAlgorithmException {
 		when(partialDecryptService.performPartialDecrypt(any())).thenReturn(
 				partiallyDecryptedEncryptedPCCPayload.getPartiallyDecryptedEncryptedPCC());
 
@@ -208,8 +208,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@Order(2)
 	@DisplayName("an identical command but different payload is rejected")
 	void rejectIdenticalCommandDifferentPayload()
-			throws KeyManagementException, IOException, URISyntaxException, InterruptedException, GeneralCryptoLibException,
-			PayloadSignatureException {
+			throws KeyManagementException, IOException, URISyntaxException {
 		doReturn(elGamalEncryptionParameters).when(keysManager).getEncryptionParameters(electionEventId, verificationCardSetId);
 
 		// Payload with same ids but a different encrypted vote.

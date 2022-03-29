@@ -9,6 +9,7 @@ import static ch.post.it.evoting.controlcomponents.voting.sendvote.PartialDecryp
 import static ch.post.it.evoting.controlcomponents.voting.sendvote.VerifyBallotCCRService.VerifyBallotCCRInput;
 import static ch.post.it.evoting.controlcomponents.voting.sendvote.VerifyBallotCCRService.VerifyBallotCCRInputBuilder;
 
+import java.io.UncheckedIOException;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -74,11 +75,8 @@ public class PartialDecryptService {
 	 *
 	 * @param encryptedVerifiableVote the object containing the encrypted vote and the corresponding zero-knowledge proofs.
 	 * @return the partially decrypted encrypted Partial Choice Return Codes as a {@link PartiallyDecryptedEncryptedPCC}.
-	 * @throws GeneralCryptoLibException if the retrieval the of election and encryption public keys fails.
-	 * @throws JsonProcessingException   if the deserialization of the election or encryption public keys fails.
 	 */
-	PartiallyDecryptedEncryptedPCC performPartialDecrypt(final EncryptedVerifiableVote encryptedVerifiableVote)
-			throws GeneralCryptoLibException, JsonProcessingException {
+	PartiallyDecryptedEncryptedPCC performPartialDecrypt(final EncryptedVerifiableVote encryptedVerifiableVote) {
 
 		final ContextIds contextIds = encryptedVerifiableVote.getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
@@ -151,18 +149,27 @@ public class PartialDecryptService {
 	 * Currently, we do not verify the signature of the jwt because we don't have the admin board public key. This will be removed once the CCs have
 	 * the election public key in their database.
 	 */
-	private ElGamalMultiRecipientPublicKey getElectionPublicKey(final String electionPublicKeyJwt)
-			throws GeneralCryptoLibException, JsonProcessingException {
+	private ElGamalMultiRecipientPublicKey getElectionPublicKey(final String electionPublicKeyJwt) {
 
 		final String bodyBase64 = electionPublicKeyJwt.split(SEPARATOR)[BODY_POS];
 		final String bodyString = new String(Base64.getDecoder().decode(bodyBase64), StandardCharsets.UTF_8);
 
 		final ObjectMapper objectMapper = new ObjectMapper();
-		final JsonNode jsonNode = objectMapper.readTree(bodyString);
+		final JsonNode jsonNode;
+		try {
+			jsonNode = objectMapper.readTree(bodyString);
+		} catch (JsonProcessingException e) {
+			throw new UncheckedIOException("Could not retrieve election public key node", e);
+		}
 		final String encodedElectionPublicKey = jsonNode.get("objectToSign").get("publicKey").asText();
 
-		final ElGamalPublicKey electionPublicKey = ElGamalPublicKey.fromJson(
-				new String(Base64.getDecoder().decode(encodedElectionPublicKey), StandardCharsets.UTF_8));
+		final ElGamalPublicKey electionPublicKey;
+		try {
+			electionPublicKey = ElGamalPublicKey.fromJson(
+					new String(Base64.getDecoder().decode(encodedElectionPublicKey), StandardCharsets.UTF_8));
+		} catch (GeneralCryptoLibException e) {
+			throw new IllegalStateException("Could not deserialize election public key", e);
+		}
 
 		return CryptoAdapters.convert(electionPublicKey);
 	}

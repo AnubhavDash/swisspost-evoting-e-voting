@@ -20,28 +20,26 @@ import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.core.Message;
-import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
-import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandRepository;
-import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
@@ -61,15 +59,14 @@ public class LCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareProcessor.class);
 
-	private final HashService hashService;
 	private final KeysManager keysManager;
-	private final ObjectMapper objectMapper;
-	private final CommandService commandService;
 	private final CommandRepository commandRepository;
 	private final RabbitTemplate rabbitTemplate;
 	private final LCCShareService lccShareService;
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
+	private final ObjectMapper objectMapper;
+	private final ExactlyOnceProcessor exactlyOnceProcessor;
 
 	private String responseQueue;
 
@@ -77,19 +74,17 @@ public class LCCShareProcessor {
 	private int nodeId;
 
 	public LCCShareProcessor(
-			final HashService hashService,
 			final KeysManager keysManager,
 			final ObjectMapper objectMapper,
-			final CommandService commandService,
 			final RabbitTemplate rabbitTemplate,
 			final LCCShareService lccShareService,
 			final CommandRepository commandRepository,
 			final ElectionSigningKeysService electionSigningKeysService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
-		this.hashService = hashService;
-		this.keysManager = keysManager;
+			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
+			final ExactlyOnceProcessor exactlyOnceProcessor) {
 		this.objectMapper = objectMapper;
-		this.commandService = commandService;
+		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.keysManager = keysManager;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lccShareService = lccShareService;
 		this.commandRepository = commandRepository;
@@ -102,10 +97,9 @@ public class LCCShareProcessor {
 		responseQueue = String.format("%s%s", CREATE_LCC_SHARE_RESPONSE_PATTERN, nodeId);
 	}
 
-	@Transactional
 	@RabbitListener(queues = CREATE_LCC_SHARE_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".voting.createLccShare.request.queue", autoStartup = "false")
-	public void onMessage(final Message message) throws IOException, KeyManagementException, PayloadSignatureException, PayloadVerificationException {
+	public void onMessage(final Message message) throws IOException, PayloadVerificationException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();
 		checkNotNull(correlationId, "Correlation Id must not be null.");
@@ -128,44 +122,18 @@ public class LCCShareProcessor {
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		LOGGER.info("Received LCC share request. [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId =
-				new CommandId.Builder()
-						.contextId(contextId)
-						.context(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
-						.correlationId(correlationId)
-						.nodeId(nodeId)
-						.build();
+		final ExactlyOnceTask createLCCShareInput = new ExactlyOnceTask.Builder()
+				.setCorrelationId(correlationId)
+				.setContextId(contextId)
+				.setContext(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
+				.setTask(() -> generateLongReturnCodesSharePayload(combinedPartiallyDecryptedEncryptedPCCPayload))
+				.setRequestContent(messageBytes)
+				.build();
+		final byte[] payloadBytes = exactlyOnceProcessor.process(createLCCShareInput);
 
-		// Check if the LCC shares were already computed for this request.
-		final Optional<Command> identicalCommand = commandService.findIdenticalCommand(commandId);
-		if (identicalCommand.isPresent()) {
-			final byte[] requestPayload = identicalCommand.get().getRequestPayload();
-			// Check if the identical command request payload is the same as the new request payload.
-			if (Arrays.equals(messageBytes, requestPayload)) {
-				LOGGER.info("LCC share previously computed. [contextId: {}]", contextId);
-				sendResponse(correlationId, identicalCommand.get().getResponsePayload(), true);
-				LOGGER.info("LCC share previous response sent. [contextIds: {}]", contextIds);
-			} else {
-				final String errorMessage = String.format("LCC share previously computed but for different request payload. [contextId: %s]",
-						contextId);
-				LOGGER.error(errorMessage);
-				throw new AmqpRejectAndDontRequeueException(errorMessage);
-			}
-			return;
-		}
-		// The command is new, save it.
-		commandService.saveRequest(commandId, messageBytes);
-		LOGGER.debug("New command saved. [contextId: {}]", contextId);
+		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
-		// Perform the decryption, creation of shares and creation response payload.
-		final LongReturnCodesSharePayload responsePayload = generateLongReturnCodesSharePayload(partiallyDecryptedEncryptedPCCPayloads,
-				contextIds);
-
-		// Create and send response message.
-		final byte[] payloadBytes = objectMapper.writeValueAsBytes(responsePayload);
-
-		commandService.saveResponse(commandId, payloadBytes);
-		sendResponse(correlationId, payloadBytes, false);
+		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
 		LOGGER.info("LCC share response sent. [contextIds: {}]", contextIds);
 	}
 
@@ -218,10 +186,11 @@ public class LCCShareProcessor {
 
 	}
 
-	private LongReturnCodesSharePayload generateLongReturnCodesSharePayload(
-			final List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads, final ContextIds contextIds)
-			throws KeyManagementException, PayloadSignatureException, IOException {
+	private byte[] generateLongReturnCodesSharePayload(final CombinedPartiallyDecryptedEncryptedPCCPayload input) {
 
+		final List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads = input.getPartiallyDecryptedEncryptedPCCPayloads();
+
+		final ContextIds contextIds = partiallyDecryptedEncryptedPCCPayloads.get(0).getPartiallyDecryptedEncryptedPCC().getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
 		final GqGroup gqGroup = partiallyDecryptedEncryptedPCCPayloads.get(0).getEncryptionGroup();
 
@@ -232,24 +201,28 @@ public class LCCShareProcessor {
 		// Create and sign response payload.
 		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longReturnCodesShare);
 
-		final PrivateKey signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
-		final X509Certificate[] certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
-
-		final LongReturnCodesSharePayload signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
-		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
-
-		return signedPayload;
-	}
-
-	private void sendResponse(final String correlationId, final byte[] payloadBytes, final boolean replay) {
-		final MessageProperties messageProperties = new MessageProperties();
-		messageProperties.setCorrelationId(correlationId);
-		if (replay) {
-			messageProperties.setHeader("replay", true);
+		final PrivateKey signingKey;
+		final X509Certificate[] certificateChain;
+		try {
+			signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
+			certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
+		} catch (KeyManagementException e) {
+			throw new IllegalStateException("Could not retrieve election signing private key and certificate chain", e);
 		}
 
-		final Message message = new Message(payloadBytes, messageProperties);
-		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, message);
+		final LongReturnCodesSharePayload signedPayload;
+		try {
+			signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
+		} catch (PayloadSignatureException e) {
+			throw new IllegalStateException("Could not sign payload.", e);
+		}
+		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
+
+		try {
+			return objectMapper.writeValueAsBytes(signedPayload);
+		} catch (JsonProcessingException e) {
+			throw new IllegalStateException("Could not serialize long return codes share payload", e);
+		}
 	}
 
 }
