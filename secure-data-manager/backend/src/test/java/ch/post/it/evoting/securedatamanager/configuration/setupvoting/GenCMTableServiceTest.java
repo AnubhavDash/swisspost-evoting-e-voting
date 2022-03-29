@@ -24,6 +24,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -164,7 +166,8 @@ class GenCMTableServiceTest {
 			final ElGamalMultiRecipientPrivateKey invalidSetupSecretKey = new ElGamalMultiRecipientPrivateKey(
 					Collections.singletonList(zqElement));
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-					() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID, invalidSetupSecretKey));
+					() -> new GenCMTableService.GenCMTableContext(group, ELECTION_EVENT_ID, BALLOT_ID, VERIFICATION_CARD_SET_ID,
+							invalidSetupSecretKey));
 			assertEquals("The secret key must have omega elements.", exception.getMessage());
 		}
 
@@ -479,9 +482,19 @@ class GenCMTableServiceTest {
 		}
 
 		@Test
-		void genCMTable() throws IOException {
+		@DisplayName("calling genCMTable algorithm with valid input does not throw")
+		void genCMTableWithValidValues() throws IOException {
 			when(ballotService.getBallot(anyString(), anyString())).thenReturn(getBallot());
 			assertDoesNotThrow(() -> genCMTableService.genCMTable(genCMTableContext, genCMTableInput));
+		}
+
+		@Test
+		@DisplayName("calling genCMTable algorithm orders the CMTable by keys")
+		void genCMTableOrdersCMTable() throws IOException {
+			when(ballotService.getBallot(anyString(), anyString())).thenReturn(getBallot());
+			final Set<String> keySetCMTable = genCMTableService.genCMTable(genCMTableContext, genCMTableInput).getReturnCodesMappingTable().keySet();
+			final List<String> sortedKeyListCMTable = keySetCMTable.stream().sorted().collect(Collectors.toList());
+			assertEquals(sortedKeyListCMTable, new ArrayList<>(keySetCMTable));
 		}
 
 		private Ballot getBallot() throws IOException {
