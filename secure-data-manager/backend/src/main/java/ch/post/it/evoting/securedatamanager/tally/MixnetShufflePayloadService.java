@@ -16,8 +16,6 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
@@ -30,16 +28,14 @@ public class MixnetShufflePayloadService {
 
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
 	private final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository;
-	private final HashService hashService;
 	private final PlatformRootCAService platformRootCAService;
 
 	@Autowired
 	public MixnetShufflePayloadService(final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
-			final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository, final HashService hashService,
+			final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository,
 			final PlatformRootCAService platformRootCAService) {
 		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
 		this.mixnetShufflePayloadFileRepository = mixnetShufflePayloadFileRepository;
-		this.hashService = hashService;
 		this.platformRootCAService = platformRootCAService;
 	}
 
@@ -95,9 +91,6 @@ public class MixnetShufflePayloadService {
 		LOGGER.debug("Verifying the signature of payload... [electionEventId: {}, ballotId: {}, ballotBoxId: {}, nodeId {}]", electionEventId,
 				ballotId, ballotBoxId, controlComponentsNodeId);
 
-		final CryptoPrimitivesPayloadSignature signature = payload.getSignature();
-		final byte[] payloadHash = hashService.recursiveHash(payload);
-
 		final X509Certificate platformRootCertificate;
 		try {
 			platformRootCertificate = platformRootCAService.load();
@@ -108,7 +101,7 @@ public class MixnetShufflePayloadService {
 
 		boolean isPayloadSignatureValid = false;
 		try {
-			isPayloadSignatureValid = cryptolibPayloadSignatureService.verify(signature, platformRootCertificate, payloadHash);
+			isPayloadSignatureValid = cryptolibPayloadSignatureService.verify(payload, platformRootCertificate);
 		} catch (final PayloadVerificationException e) {
 			LOGGER.error(String.format(
 					"An error occurred while verifying the signature. [electionEventId: %s, ballotId: %s, ballotBoxId: %s, nodeId %s]",

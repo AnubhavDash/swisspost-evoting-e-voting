@@ -68,18 +68,17 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
+import ch.post.it.evoting.securedatamanager.VotingCardSetServiceTestBase;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.commons.VerificationCardSet;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
 import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
-import ch.post.it.evoting.securedatamanager.VotingCardSetServiceTestBase;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -132,7 +131,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 	@Mock
 	private AdminBoardService adminBoardServiceMock;
 	@Mock
-	private EncryptionParametersLoader encryptionParametersLoaderMock;
+	private EncryptionParametersService encryptionParametersService;
 	@Spy
 	private CryptoPrimitivesService cryptoPrimitivesService;
 	@Mock
@@ -177,8 +176,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		when(payloadSignatureService.sign(any(), any(), any())).thenReturn(
 				new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {}));
 
-		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
-		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+		when(encryptionParametersService.load(any())).thenReturn(gqGroup);
 
 		final Path setupKeyPath = getPathOfFileInResources(
 				Paths.get(RESOURCES_FOLDER_NAME, ELECTION_EVENT_ID, Constants.CONFIG_DIR_NAME_OFFLINE, Constants.SETUP_SECRET_KEY_FILE_NAME));
@@ -225,8 +223,7 @@ class GenerateVerificationDataTest extends VotingCardSetServiceTestBase {
 		when(hashService.recursiveHash(any())).thenReturn(decodedPcc);
 		when(hashService.hashAndSquare(any(), any())).thenReturn(GqElement.GqElementFactory.fromSquareRoot(new BigInteger(1, decodedPcc), gqGroup));
 
-		final EncryptionParameters encryptionParameters = new EncryptionParameters(P.toString(10), Q.toString(10), G.toString(10));
-		when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+		when(encryptionParametersService.load(any())).thenReturn(gqGroup);
 
 		final Path setupKeyPath = getPathOfFileInResources(
 				Paths.get(RESOURCES_FOLDER_NAME, ELECTION_EVENT_ID, Constants.CONFIG_DIR_NAME_OFFLINE, Constants.SETUP_SECRET_KEY_FILE_NAME));

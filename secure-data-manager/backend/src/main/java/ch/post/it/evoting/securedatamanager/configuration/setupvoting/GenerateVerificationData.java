@@ -17,7 +17,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.PrivateKey;
-import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -28,7 +27,6 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
-import org.bouncycastle.cms.CMSException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,12 +60,11 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.commons.VerificationCardSet;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
@@ -99,7 +96,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 	private final AdminBoardService adminBoardService;
 	private final BallotService ballotService;
-	private final EncryptionParametersLoader encryptionParametersLoader;
+	private final EncryptionParametersService encryptionParametersService;
 	private final HashService hashService;
 
 	@Value("${tenantID}")
@@ -115,7 +112,8 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			final BallotBoxRepository ballotBoxRepository, final ConfigurationEntityStatusService configurationEntityStatusService,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository,
-			final AdminBoardService adminBoardService, final BallotService ballotService, final EncryptionParametersLoader encryptionParametersLoader,
+			final AdminBoardService adminBoardService, final BallotService ballotService,
+			final EncryptionParametersService encryptionParametersService,
 			@Qualifier("cryptoPrimitivesHashService")
 			final HashService hashService) {
 
@@ -127,7 +125,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		this.returnCodeGenerationRequestPayloadRepository = returnCodeGenerationRequestPayloadRepository;
 		this.adminBoardService = adminBoardService;
 		this.ballotService = ballotService;
-		this.encryptionParametersLoader = encryptionParametersLoader;
+		this.encryptionParametersService = encryptionParametersService;
 		this.hashService = hashService;
 	}
 
@@ -378,7 +376,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 			do {
 				BCK_id = cryptoPrimitives.genRandomBase10String(l_BCK);
-			} while(stringToInteger(BCK_id).equals(BigInteger.ZERO));
+			} while (stringToInteger(BCK_id).equals(BigInteger.ZERO));
 
 			// Compute c_ck_id.
 			final GqElement hBCK_id = hashService.hashAndSquare(stringToInteger(BCK_id), gqGroup);
@@ -513,18 +511,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	 * @return the setup public key.
 	 */
 	private ElGamalMultiRecipientPublicKey getSetupPublicKey(final VerificationCardSet precomputeContext) {
-		// Load the election encryption parameters from file system to retrieve the gqGroup.
-		final EncryptionParameters encryptionParameters;
-		final Path electionEventPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, precomputeContext.getElectionEventId());
-		try {
-			encryptionParameters = encryptionParametersLoader.load(electionEventPath);
-		} catch (final CertificateException | CMSException | GeneralCryptoLibException | IOException e) {
-			throw new IllegalStateException(String.format("Failed to load the encryption parameters located at: %s", electionEventPath), e);
-		}
-		final BigInteger p = new BigInteger(encryptionParameters.getP(), 10);
-		final BigInteger q = new BigInteger(encryptionParameters.getQ(), 10);
-		final BigInteger g = new BigInteger(encryptionParameters.getG(), 10);
-		final GqGroup gqGroup = new GqGroup(p, q, g);
+		final GqGroup gqGroup = encryptionParametersService.load(precomputeContext.getElectionEventId());
 
 		try {
 			// Read the setup secret key from file system.

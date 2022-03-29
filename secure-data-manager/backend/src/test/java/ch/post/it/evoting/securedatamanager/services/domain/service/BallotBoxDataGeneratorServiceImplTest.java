@@ -9,24 +9,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Path;
-import java.security.cert.CertificateException;
 
-import org.bouncycastle.cms.CMSException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
+import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
+import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.api.output.BallotBoxesServiceOutput;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox.BallotBoxGenerator;
 import ch.post.it.evoting.securedatamanager.config.engine.commands.ballotbox.BallotBoxParametersHolder;
@@ -50,7 +51,7 @@ class BallotBoxDataGeneratorServiceImplTest {
 	@Mock
 	private BallotBoxGenerator ballotBoxGeneratorMock;
 	@Mock
-	private EncryptionParametersLoader encryptionParametersLoaderMock;
+	private EncryptionParametersService encryptionParametersServiceMock;
 
 	@Test
 	void generateWithIdNull() {
@@ -87,22 +88,28 @@ class BallotBoxDataGeneratorServiceImplTest {
 	}
 
 	@Test
-	void generateCorrectOutputFromInputParametersWhenCreatingBallotBoxes()
-			throws GeneralCryptoLibException, CertificateException, IOException, CMSException {
-		// given
-		final BallotBoxParametersHolder inputParameters = getCreateBallotBoxesInputParameters();
-		final Path fullBallotBoxPath = temporaryFolder.resolve("genBallot.txt");
+	void generateCorrectOutputFromInputParametersWhenCreatingBallotBoxes() {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 
-		final BallotBoxesServiceOutput mockOutput = mock(BallotBoxesServiceOutput.class);
-		when(mockOutput.getOutputPath()).thenReturn(fullBallotBoxPath.toString());
-		when(ballotBoxGeneratorMock.generate(any())).thenReturn(mockOutput);
+			// given
+			final BallotBoxParametersHolder inputParameters = getCreateBallotBoxesInputParameters();
+			final Path fullBallotBoxPath = temporaryFolder.resolve("genBallot.txt");
 
-		final EncryptionParameters mockEncryptionParams = mock(EncryptionParameters.class);
-		when(encryptionParametersLoaderMock.load(any())).thenReturn(mockEncryptionParams);
+			final BallotBoxesServiceOutput mockOutput = mock(BallotBoxesServiceOutput.class);
+			when(mockOutput.getOutputPath()).thenReturn(fullBallotBoxPath.toString());
+			when(ballotBoxGeneratorMock.generate(any())).thenReturn(mockOutput);
 
-		final BallotBoxesServiceOutput output = ballotBoxDataGeneratorService.createBallotBoxes(inputParameters);
+			final BigInteger p = new BigInteger("11");
+			final BigInteger q = new BigInteger("5");
+			final BigInteger g = new BigInteger("3");
+			final GqGroup group = new GqGroup(p, q, g);
+			when(encryptionParametersServiceMock.load(any())).thenReturn(group);
 
-		assertEquals(output.getOutputPath(), fullBallotBoxPath.toString());
+			final BallotBoxesServiceOutput output = ballotBoxDataGeneratorService.createBallotBoxes(inputParameters);
+
+			assertEquals(output.getOutputPath(), fullBallotBoxPath.toString());
+		}
 	}
 
 	private BallotBoxParametersHolder getCreateBallotBoxesInputParameters() {

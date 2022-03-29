@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.securedatamanager.commons;
 
+import com.google.common.collect.ImmutableList;
+
 public final class Constants {
 
 	public static final String HUNDRED = "100";
@@ -131,6 +133,8 @@ public final class Constants {
 	public static final String CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA = CONFIG_FILE_NAME_VERIFICATION_CONTEXT_DATA + SIGN;
 
 	public static final String SETUP_SECRET_KEY_FILE_NAME = "setupSecretKey.json";
+
+	public static final String SETUP_KEY_PAIR_FILE_NAME = "setupKeyPair.json";
 
 	// ////////////////////////////////////
 	//
@@ -351,6 +355,8 @@ public final class Constants {
 	public static final String MIX_DEC_KEY_LABEL = "mixDecKey";
 
 	public static final String NULL_ELECTION_EVENT_ID = "";
+
+	public static final ImmutableList<Integer> NODE_IDS = ImmutableList.of(1, 2, 3, 4);
 
 	// ////////////////////////////////////
 	//

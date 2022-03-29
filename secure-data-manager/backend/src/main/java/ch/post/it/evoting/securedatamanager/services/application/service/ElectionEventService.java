@@ -4,24 +4,19 @@
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import java.io.IOException;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.cert.CertificateException;
 import java.util.List;
 
-import org.bouncycastle.cms.CMSException;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenSetupEncryptionKeysService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
@@ -38,7 +33,7 @@ public class ElectionEventService {
 	private final ObjectMapper mapper;
 	private final PathResolver pathResolver;
 	private final ElectionEventRepository electionEventRepository;
-	private final EncryptionParametersLoader encryptionParametersLoader;
+	private final EncryptionParametersService encryptionParametersService;
 	private final GenSetupEncryptionKeysService genSetupEncryptionKeysService;
 	private final ConfigurationEntityStatusService configurationEntityStatusService;
 	private final ElectionEventDataGeneratorService electionEventDataGeneratorService;
@@ -47,7 +42,7 @@ public class ElectionEventService {
 			final ObjectMapper mapper,
 			final PathResolver pathResolver,
 			final ElectionEventRepository electionEventRepository,
-			final EncryptionParametersLoader encryptionParametersLoader,
+			final EncryptionParametersService encryptionParametersService,
 			final GenSetupEncryptionKeysService genSetupEncryptionKeysService,
 			final ConfigurationEntityStatusService configurationEntityStatusService,
 			final ElectionEventDataGeneratorService electionEventDataGeneratorService
@@ -55,7 +50,7 @@ public class ElectionEventService {
 		this.mapper = mapper;
 		this.pathResolver = pathResolver;
 		this.electionEventRepository = electionEventRepository;
-		this.encryptionParametersLoader = encryptionParametersLoader;
+		this.encryptionParametersService = encryptionParametersService;
 		this.genSetupEncryptionKeysService = genSetupEncryptionKeysService;
 		this.configurationEntityStatusService = configurationEntityStatusService;
 		this.electionEventDataGeneratorService = electionEventDataGeneratorService;
@@ -69,21 +64,12 @@ public class ElectionEventService {
 	 */
 	public DataGeneratorResponse create(final String electionEventId) throws IOException {
 		// Load the election encryption parameters.
-		final EncryptionParameters encryptionParameters;
-		final Path electionEventPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId);
-		try {
-			encryptionParameters = encryptionParametersLoader.load(electionEventPath);
-		} catch (final CertificateException | CMSException | GeneralCryptoLibException e) {
-			throw new IllegalStateException(String.format("Failed to load the encryption parameters located at: %s", electionEventPath), e);
-		}
-		final BigInteger p = new BigInteger(encryptionParameters.getP());
-		final BigInteger q = new BigInteger(encryptionParameters.getQ());
-		final BigInteger g = new BigInteger(encryptionParameters.getG());
-		final GqGroup group = new GqGroup(p, q, g);
+		final GqGroup group = encryptionParametersService.load(electionEventId);
 
 		final ElGamalMultiRecipientKeyPair setUpKeyPair = genSetupEncryptionKeysService.genSetupEncryptionKeys(group);
 
 		// Persist the setup key pair.
+		final Path electionEventPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR, electionEventId);
 		final Path outputPath = electionEventPath.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
 		Files.createDirectories(outputPath);
 		mapper.writeValue(outputPath.resolve(Constants.SETUP_SECRET_KEY_FILE_NAME).toFile(), setUpKeyPair.getPrivateKey());

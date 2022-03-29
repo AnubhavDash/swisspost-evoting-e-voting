@@ -18,9 +18,7 @@ import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.security.cert.CertificateException;
 
-import org.bouncycastle.cms.CMSException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,17 +31,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.SecurityLevelConfig;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
 import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenSetupEncryptionKeysService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectionEventDataGeneratorService;
@@ -55,7 +51,6 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.service.Conf
 @ExtendWith(MockitoExtension.class)
 class ElectionEventServiceTest {
 
-	private static EncryptionParameters encryptionParameters;
 	private static ElGamalMultiRecipientKeyPair keyPair;
 
 	@Spy
@@ -63,7 +58,7 @@ class ElectionEventServiceTest {
 	@Mock
 	private PathResolver pathResolver;
 	@Mock
-	private EncryptionParametersLoader encryptionParametersLoaderMock;
+	private EncryptionParametersService encryptionParametersServiceMock;
 	@Mock
 	private GenSetupEncryptionKeysService genSetupEncryptionKeysService;
 	@Mock
@@ -78,23 +73,26 @@ class ElectionEventServiceTest {
 	static void init() {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
-			encryptionParameters = new EncryptionParameters("11", "5", "3");
-			final BigInteger p = new BigInteger(encryptionParameters.getP());
-			final BigInteger q = new BigInteger(encryptionParameters.getQ());
-			final BigInteger g = new BigInteger(encryptionParameters.getG());
+			final BigInteger p = new BigInteger("11");
+			final BigInteger q = new BigInteger("5");
+			final BigInteger g = new BigInteger("3");
 			final GqGroup group = new GqGroup(p, q, g);
 			keyPair = ElGamalMultiRecipientKeyPair.genKeyPair(group, 1, new RandomService());
 		}
 	}
 
 	@Test
-	void createElectionEventGenerateFails() throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
+	void createElectionEventGenerateFails() throws IOException {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 
 			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(Paths.get("test"));
 
-			when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+			final BigInteger p = new BigInteger("11");
+			final BigInteger q = new BigInteger("5");
+			final BigInteger g = new BigInteger("3");
+			final GqGroup group = new GqGroup(p, q, g);
+			when(encryptionParametersServiceMock.load(any())).thenReturn(group);
 
 			when(genSetupEncryptionKeysService.genSetupEncryptionKeys(any())).thenReturn(keyPair);
 
@@ -111,7 +109,7 @@ class ElectionEventServiceTest {
 	@Test
 	void create(
 			@TempDir
-			final Path tempDir) throws IOException, CertificateException, CMSException, GeneralCryptoLibException {
+			final Path tempDir) throws IOException {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 
@@ -119,7 +117,11 @@ class ElectionEventServiceTest {
 			final Path outputPath = tempDir.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
 			Files.createDirectories(outputPath);
 
-			when(encryptionParametersLoaderMock.load(any())).thenReturn(encryptionParameters);
+			final BigInteger p = BigInteger.valueOf(11);
+			final BigInteger q = BigInteger.valueOf(5);
+			final BigInteger g = BigInteger.valueOf(3);
+			final GqGroup gqGroup = new GqGroup(p, q, g);
+			when(encryptionParametersServiceMock.load(any())).thenReturn(gqGroup);
 
 			when(genSetupEncryptionKeysService.genSetupEncryptionKeys(any())).thenReturn(keyPair);
 

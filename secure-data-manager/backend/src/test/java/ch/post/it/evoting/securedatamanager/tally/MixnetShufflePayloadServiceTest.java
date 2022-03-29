@@ -47,7 +47,7 @@ import ch.post.it.evoting.securedatamanager.services.application.service.Platfor
 class MixnetShufflePayloadServiceTest {
 
 	@Autowired
-	private ch.post.it.evoting.securedatamanager.tally.MixnetShufflePayloadService MixnetShufflePayloadService;
+	private MixnetShufflePayloadService mixnetShufflePayloadService;
 
 	@Autowired
 	private MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository;
@@ -75,7 +75,7 @@ class MixnetShufflePayloadServiceTest {
 
 		@Bean
 		CryptolibPayloadSignatureService cryptolibPayloadSignatureService(final AsymmetricServiceAPI asymmetricService) {
-			return new CryptolibPayloadSignatureService(asymmetricService,hashService());
+			return new CryptolibPayloadSignatureService(asymmetricService, hashService());
 		}
 
 		@Bean
@@ -85,10 +85,9 @@ class MixnetShufflePayloadServiceTest {
 
 		@Bean
 		MixnetShufflePayloadService MixnetShufflePayloadService(final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
-				final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository, final HashService hashService,
+				final MixnetShufflePayloadFileRepository mixnetShufflePayloadFileRepository,
 				final PlatformRootCAService platformRootCAService) {
-			return new MixnetShufflePayloadService(cryptolibPayloadSignatureService, mixnetShufflePayloadFileRepository, hashService,
-					platformRootCAService);
+			return new MixnetShufflePayloadService(cryptolibPayloadSignatureService, mixnetShufflePayloadFileRepository, platformRootCAService);
 		}
 
 	}
@@ -105,22 +104,22 @@ class MixnetShufflePayloadServiceTest {
 		@DisplayName("with a null input throws a NullPointerException.")
 		void nullInputTest() {
 			assertAll(() -> assertThrows(NullPointerException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(null, ballotId, ballotBoxId)),
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(null, ballotId, ballotBoxId)),
 					() -> assertThrows(NullPointerException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, null, ballotBoxId)),
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, null, ballotBoxId)),
 					() -> assertThrows(NullPointerException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, null)));
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, null)));
 		}
 
 		@Test
 		@DisplayName("with a non-UUID input throws a FailedValidationException.")
 		void nonUUIDInputTest() {
 			assertAll(() -> assertThrows(FailedValidationException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid("electionEventId", ballotId, ballotBoxId)),
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid("electionEventId", ballotId, ballotBoxId)),
 					() -> assertThrows(FailedValidationException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, "ballotId", ballotBoxId)),
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, "ballotId", ballotBoxId)),
 					() -> assertThrows(FailedValidationException.class,
-							() -> MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, "ballotBoxId")));
+							() -> mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, "ballotBoxId")));
 		}
 
 		@Test
@@ -129,17 +128,17 @@ class MixnetShufflePayloadServiceTest {
 
 			final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
-			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 1))
-					.thenReturn(objectMapper.readValue(loadMixnetShufflePayloadPath(1).toFile(), MixnetShufflePayload.class));
-			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 2))
-					.thenReturn(objectMapper.readValue(loadMixnetShufflePayloadPath(2).toFile(), MixnetShufflePayload.class));
-			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 3))
-					.thenReturn(objectMapper.readValue(loadMixnetShufflePayloadPath(3).toFile(), MixnetShufflePayload.class));
+			final MixnetShufflePayload payload1 = objectMapper.readValue(loadMixnetShufflePayloadPath(1).toFile(), MixnetShufflePayload.class);
+			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 1)).thenReturn(payload1);
+			final MixnetShufflePayload payload2 = objectMapper.readValue(loadMixnetShufflePayloadPath(2).toFile(), MixnetShufflePayload.class);
+			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 2)).thenReturn(payload2);
+			final MixnetShufflePayload payload3 = objectMapper.readValue(loadMixnetShufflePayloadPath(3).toFile(), MixnetShufflePayload.class);
+			when(mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 3)).thenReturn(payload3);
 
 			when(platformRootCAService.load()).thenReturn(
 					(X509Certificate) PemUtils.certificateFromPem(new String(Files.readAllBytes(loadPlatformRootCAPath()), StandardCharsets.UTF_8)));
 
-			assertTrue(MixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, ballotBoxId));
+			assertTrue(mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, ballotBoxId));
 		}
 
 		private Path loadMixnetShufflePayloadPath(final int controlComponentNodeId) throws URISyntaxException {

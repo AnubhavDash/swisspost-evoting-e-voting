@@ -22,16 +22,21 @@ import java.util.Properties;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.cryptoapi.CryptoAPIX509Certificate;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersFileRepository;
+import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.config.commons.readers.ConfigurationInputReader;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
-import ch.post.it.evoting.securedatamanager.config.commons.utils.EncryptionParametersLoader;
+import ch.post.it.evoting.securedatamanager.config.commons.utils.SignatureVerifier;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.X509CertificateLoader;
 import ch.post.it.evoting.securedatamanager.config.engine.it.utils.KeyPairValidator;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.PathResolver;
 
 class VotersHolderInitializerTest {
 
@@ -45,12 +50,12 @@ class VotersHolderInitializerTest {
 	private static final String ELECTORAL_AUTHORITY_ID = "222222";
 	private static final String PLATFORM_ROOT_CA_PEM = "platformRootCAPem";
 	private static final String BASE_PATH = "src/test/resources/votingCardSet/";
-	private static final String OUTPUT_PATH = BASE_PATH + "output/20150615125123199000000/314bd34dcf6e4de4b771a92fa3849d3d";
+	private static final String OUTPUT_PATH = BASE_PATH + "output";
 	private static final String ENRICHED_BALLOT_PATH = BASE_PATH + "input/enrichedBallot.json";
 	private static final String TEST_EE_PROPS = BASE_PATH + "input/input.properties";
 
 	private static ConfigObjectMapper configObjectMapper;
-	private static EncryptionParametersLoader encryptionParametersLoader;
+	private static EncryptionParametersService encryptionParametersService;
 	private static ConfigurationInputReader configurationInputReader;
 	private static ExtendedKeyStoreService extendedKeyStoreService;
 	private static X509CertificateLoader x509CertificateLoader;
@@ -60,17 +65,21 @@ class VotersHolderInitializerTest {
 	public static void setUp() throws CertificateException, NoSuchProviderException {
 		configObjectMapper = new ConfigObjectMapper();
 		configurationInputReader = new ConfigurationInputReader();
-		encryptionParametersLoader = new EncryptionParametersLoader();
+		final PathResolver pathResolver = new PathResolver(OUTPUT_PATH);
+		final SignatureVerifier signatureVerifier = new SignatureVerifier();
+		final EncryptionParametersFileRepository encryptionParametersFileRepository = new EncryptionParametersFileRepository(new ObjectMapper(),
+				pathResolver, signatureVerifier);
+		encryptionParametersService = new EncryptionParametersService(encryptionParametersFileRepository);
 		extendedKeyStoreService = new ExtendedKeyStoreService();
 		x509CertificateLoader = new X509CertificateLoader();
 		keyPairValidator = new KeyPairValidator();
 	}
 
 	@Test
-	void adaptTheParametersCorrectly() throws GeneralCryptoLibException, IOException, CertificateException {
+	void adaptTheParametersCorrectly() throws GeneralCryptoLibException, IOException {
 
 		final VotersHolderInitializer votersHolderInitializer = new VotersHolderInitializer(configurationInputReader, x509CertificateLoader,
-				extendedKeyStoreService, encryptionParametersLoader);
+				extendedKeyStoreService, encryptionParametersService);
 
 		final Properties props = new Properties();
 		try (final BufferedReader bufferedReader = Files.newBufferedReader(Paths.get(TEST_EE_PROPS))) {
@@ -85,8 +94,8 @@ class VotersHolderInitializerTest {
 		final ZonedDateTime endValidityPeriod = electionStartDate.plusYears(validityPeriod);
 
 		VotersParametersHolder holder = new VotersParametersHolder(Integer.parseInt(NUMBER_VOTING_CARDS), BALLOT_ID, getBallot(), BALLOT_BOX_ID,
-				VOTING_CARD_SET_ID, VERIFICATION_CARD_SET_ID, ELECTORAL_AUTHORITY_ID, Paths.get(OUTPUT_PATH), ELECTION_EVENT_ID, startValidityPeriod,
-				endValidityPeriod, VOTING_CARD_SET_ALIAS, PLATFORM_ROOT_CA_PEM, null);
+				VOTING_CARD_SET_ID, VERIFICATION_CARD_SET_ID, ELECTORAL_AUTHORITY_ID, Paths.get(OUTPUT_PATH, "sdm", "config", ELECTION_EVENT_ID),
+				ELECTION_EVENT_ID, startValidityPeriod, endValidityPeriod, VOTING_CARD_SET_ALIAS, PLATFORM_ROOT_CA_PEM, null);
 
 		holder = votersHolderInitializer.init(holder, getConfigurationFile());
 
