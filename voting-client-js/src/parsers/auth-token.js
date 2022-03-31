@@ -28,10 +28,6 @@ module.exports = (function () {
 		return verifyJWSignature(ballotTextsSignature, publicKeyCertificate);
 	};
 
-	const verifyElectionPublicKeySignature = function (electionPublicKey, publicKeyCertificate) {
-		return verifyJWSignature(electionPublicKey.signature, publicKeyCertificate);
-	};
-
 	const validateAuthToken = function (authToken, authenticationTokenSignerCert) {
 		// verify authtoken structure
 
@@ -113,10 +109,6 @@ module.exports = (function () {
 				throw new Error('TOKEN_ERROR');
 			}
 		});
-
-		if (!verifyElectionPublicKeySignature(response.ballotBox.electionPublicKey, adminBoardCertificate)) {
-			throw new Error('TOKEN_ERROR');
-		}
 
 		// parse ballot as it comes in string format
 		const ballot = JSON.parse(jsrsasign.jws.JWS.parse(response.ballot.signature).payloadObj.objectToSign);

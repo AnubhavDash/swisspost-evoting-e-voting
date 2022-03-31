@@ -9,10 +9,8 @@ import static ch.post.it.evoting.controlcomponents.voting.sendvote.PartialDecryp
 import static ch.post.it.evoting.controlcomponents.voting.sendvote.VerifyBallotCCRService.VerifyBallotCCRInput;
 import static ch.post.it.evoting.controlcomponents.voting.sendvote.VerifyBallotCCRService.VerifyBallotCCRInputBuilder;
 
-import java.io.UncheckedIOException;
 import java.math.BigInteger;
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
+import java.util.Collections;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -21,14 +19,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
@@ -39,7 +31,6 @@ import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.domain.ContextIds;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
 
@@ -50,8 +41,6 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
 public class PartialDecryptService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PartialDecryptService.class);
-	private static final int BODY_POS = 1;
-	private static final String SEPARATOR = "\\.";
 
 	private final VerifyBallotCCRService verifyBallotCCRService;
 	private final PartialDecryptPCCService partialDecryptPCCService;
@@ -98,14 +87,12 @@ public class PartialDecryptService {
 						.get(0);
 
 		final GqElement identityGqElement = GqElement.GqElementFactory.fromValue(BigInteger.ONE, gqGroup);
-		final ElGamalMultiRecipientPublicKey identityPublicKey = Stream.generate(() -> identityGqElement)
+
+		final ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey = Stream.generate(() -> identityGqElement)
 				.limit(VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS)
 				.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
 
-		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(gqGroup));
-		final ElGamalMultiRecipientPrivateKey zeroPrivateKey = Stream.generate(() -> zeroZqElement)
-				.limit(VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS)
-				.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPrivateKey::new));
+		final ElGamalMultiRecipientPublicKey electionPublicKey = new ElGamalMultiRecipientPublicKey(Collections.singletonList(identityGqElement));
 
 		final VerifyBallotCCRInput input = new VerifyBallotCCRInputBuilder()
 				.setVerificationCardId(verificationCardId)
@@ -113,8 +100,8 @@ public class PartialDecryptService {
 				.setExponentiatedEncryptedVote(encryptedVerifiableVote.getExponentiatedEncryptedVote())
 				.setEncryptedPartialChoiceReturnCodes(encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes())
 				.setVerificationCardPublicKey(verificationCardPublicKey)
-				.setElectionPublicKey(getElectionPublicKey(encryptedVerifiableVote.getElectionPublicKey()))
-				.setChoiceReturnCodesEncryptionPublicKey(identityPublicKey)
+				.setElectionPublicKey(electionPublicKey)
+				.setChoiceReturnCodesEncryptionPublicKey(choiceReturnCodesEncryptionPublicKey)
 				.setExponentiationProof(encryptedVerifiableVote.getExponentiationProof())
 				.setPlaintextEqualityProof(encryptedVerifiableVote.getPlaintextEqualityProof())
 				.build();
@@ -126,14 +113,19 @@ public class PartialDecryptService {
 
 		LOGGER.debug("The client's encrypted vote zero-knowledge proofs are valid. [contextIds: {}]", contextIds);
 
+		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(gqGroup));
+		final ElGamalMultiRecipientPrivateKey ccrjChoiceReturnCodesEncryptionSecretKey = Stream.generate(() -> zeroZqElement)
+				.limit(VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS)
+				.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPrivateKey::new));
+
 		// Perform partial decryption of the encrypted partial Choice Return codes.
 		final PartialDecryptPCCInput partialDecryptPCCInput = new PartialDecryptPCCInputBuilder()
 				.setVerificationCardId(verificationCardId)
 				.setEncryptedVote(encryptedVerifiableVote.getEncryptedVote())
 				.setExponentiatedEncryptedVote(encryptedVerifiableVote.getExponentiatedEncryptedVote())
 				.setEncryptedPartialChoiceReturnCodes(encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes())
-				.setCcrjChoiceReturnCodesEncryptionPublicKey(identityPublicKey)
-				.setCcrjChoiceReturnCodesEncryptionSecretKey(zeroPrivateKey)
+				.setCcrjChoiceReturnCodesEncryptionPublicKey(choiceReturnCodesEncryptionPublicKey)
+				.setCcrjChoiceReturnCodesEncryptionSecretKey(ccrjChoiceReturnCodesEncryptionSecretKey)
 				.createPartialDecryptPCCInput();
 		final PartialDecryptPCCOutput partialDecryptPCCOutput = partialDecryptPCCService.partialDecryptPCC(context, partialDecryptPCCInput);
 
@@ -143,35 +135,6 @@ public class PartialDecryptService {
 		final GroupVector<ExponentiationProof, ZqGroup> exponentiationProofs = partialDecryptPCCOutput.getExponentiationProofs();
 
 		return new PartiallyDecryptedEncryptedPCC(contextIds, nodeId, exponentiatedGammas, exponentiationProofs);
-	}
-
-	/**
-	 * Currently, we do not verify the signature of the jwt because we don't have the admin board public key. This will be removed once the CCs have
-	 * the election public key in their database.
-	 */
-	private ElGamalMultiRecipientPublicKey getElectionPublicKey(final String electionPublicKeyJwt) {
-
-		final String bodyBase64 = electionPublicKeyJwt.split(SEPARATOR)[BODY_POS];
-		final String bodyString = new String(Base64.getDecoder().decode(bodyBase64), StandardCharsets.UTF_8);
-
-		final ObjectMapper objectMapper = new ObjectMapper();
-		final JsonNode jsonNode;
-		try {
-			jsonNode = objectMapper.readTree(bodyString);
-		} catch (JsonProcessingException e) {
-			throw new UncheckedIOException("Could not retrieve election public key node", e);
-		}
-		final String encodedElectionPublicKey = jsonNode.get("objectToSign").get("publicKey").asText();
-
-		final ElGamalPublicKey electionPublicKey;
-		try {
-			electionPublicKey = ElGamalPublicKey.fromJson(
-					new String(Base64.getDecoder().decode(encodedElectionPublicKey), StandardCharsets.UTF_8));
-		} catch (GeneralCryptoLibException e) {
-			throw new IllegalStateException("Could not deserialize election public key", e);
-		}
-
-		return CryptoAdapters.convert(electionPublicKey);
 	}
 
 }

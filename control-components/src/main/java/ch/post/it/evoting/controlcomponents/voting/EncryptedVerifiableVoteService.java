@@ -42,7 +42,6 @@ public class EncryptedVerifiableVoteService {
 		byte[] serializedExponentiationProof;
 		byte[] serializedPlaintextEqualityProof;
 		byte[] serializedContextIds;
-		byte[] serializedElectionPublicKey;
 		ContextIds contextIds = encryptedVerifiableVote.getContextIds();
 		try {
 			serializedContextIds = objectMapper.writeValueAsBytes(contextIds);
@@ -52,7 +51,6 @@ public class EncryptedVerifiableVoteService {
 					encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes());
 			serializedExponentiationProof = objectMapper.writeValueAsBytes(encryptedVerifiableVote.getExponentiationProof());
 			serializedPlaintextEqualityProof = objectMapper.writeValueAsBytes(encryptedVerifiableVote.getPlaintextEqualityProof());
-			serializedElectionPublicKey = objectMapper.writeValueAsBytes(encryptedVerifiableVote.getElectionPublicKey());
 
 		} catch (JsonProcessingException e) {
 			throw new UncheckedIOException("Failed to serialize encrypted verifiable vote.", e);
@@ -67,7 +65,6 @@ public class EncryptedVerifiableVoteService {
 				.setEncryptedPartialChoiceReturnCodes(serializedEncryptedPartialChoiceReturnCodes)
 				.setExponentiationProof(serializedExponentiationProof)
 				.setPlaintextEqualityProof(serializedPlaintextEqualityProof)
-				.setElectionPublicKey(serializedElectionPublicKey)
 				.build();
 		encryptedVerifiableVoteEntityRepository.save(encryptedVerifiableVoteEntity);
 
@@ -93,7 +90,6 @@ public class EncryptedVerifiableVoteService {
 		ElGamalMultiRecipientCiphertext encryptedPartialChoiceReturnCodes;
 		ExponentiationProof exponentiationProof;
 		PlaintextEqualityProof plaintextEqualityProof;
-		String electionPublicKey;
 
 		ObjectReader reader = objectMapper.reader().withAttribute("group", gqGroup);
 
@@ -105,7 +101,6 @@ public class EncryptedVerifiableVoteService {
 					ElGamalMultiRecipientCiphertext.class);
 			exponentiationProof = reader.readValue(encryptedVerifiableVoteEntity.getExponentiationProof(), ExponentiationProof.class);
 			plaintextEqualityProof = reader.readValue(encryptedVerifiableVoteEntity.getPlaintextEqualityProof(), PlaintextEqualityProof.class);
-			electionPublicKey = reader.readValue(encryptedVerifiableVoteEntity.getElectionPublicKey(), String.class);
 		} catch (IOException e) {
 			throw new UncheckedIOException("Failed to deserialize encrypted verifiable vote.", e);
 		}
@@ -115,8 +110,7 @@ public class EncryptedVerifiableVoteService {
 				exponentiatedEncryptedVote,
 				encryptedPartialChoiceReturnCodes,
 				exponentiationProof,
-				plaintextEqualityProof,
-				electionPublicKey);
+				plaintextEqualityProof);
 	}
 
 }

@@ -5,7 +5,6 @@ package ch.post.it.evoting.controlcomponents.tally.mixonline;
 
 import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN;
-import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -15,8 +14,8 @@ import java.security.KeyManagementException;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,12 +26,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.common.annotations.VisibleForTesting;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
 import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
@@ -42,7 +39,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
@@ -58,42 +54,36 @@ public class MixDecryptMessageConsumer {
 	private final ObjectMapper objectMapper;
 	private final MixDecryptOnlineService mixDecryptOnlineService;
 	private final CryptolibPayloadSignatureService signatureService;
-	private final HashService hashService;
 	private final RabbitTemplate rabbitTemplate;
 
 	@Value("${nodeID}")
 	private int nodeID;
 
-	public MixDecryptMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService,
-			final ObjectMapper objectMapper,
-			final MixDecryptOnlineService mixDecryptOnlineService, final CryptolibPayloadSignatureService signatureService,
-			final HashService hashService) {
+	public MixDecryptMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService, final ObjectMapper objectMapper,
+			final MixDecryptOnlineService mixDecryptOnlineService, final CryptolibPayloadSignatureService signatureService) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.ccmjKeyService = ccmjKeyService;
 		this.objectMapper = objectMapper;
 		this.mixDecryptOnlineService = mixDecryptOnlineService;
 		this.signatureService = signatureService;
-		this.hashService = hashService;
 	}
 
 	/**
-	 * Creates an ElGamal key pair from the provided private key.
+	 * Gets the CCM election {@link ElGamalMultiRecipientKeyPair} of the provided election event id.
 	 *
-	 * @param privateKey the private key of the key pair
-	 * @return a key pair
+	 * @param electionEventId the election event id.
+	 * @return an {@link ElGamalMultiRecipientKeyPair}
 	 */
-	private static ElGamalMultiRecipientKeyPair getCCMElectionKeyPair(final ElGamalPrivateKey privateKey) {
-		final ZpSubgroup decryptionKeyGroup = privateKey.getGroup();
-		final BigInteger p = decryptionKeyGroup.getP();
-		final BigInteger q = decryptionKeyGroup.getQ();
-		final BigInteger g = decryptionKeyGroup.getG();
-		final GqGroup decryptionGroup = new GqGroup(p, q, g);
-		final List<Exponent> keys = privateKey.getKeys();
-		final List<ZqElement> ccmPrivateKeyElements = keys.stream().map(Exponent::getValue)
-				.map(bi -> ZqElement.create(bi, ZqGroup.sameOrderAs(decryptionGroup))).collect(Collectors.toList());
-		final ElGamalMultiRecipientPrivateKey ccmElectionPrivateKey = new ElGamalMultiRecipientPrivateKey(ccmPrivateKeyElements);
-		return ElGamalMultiRecipientKeyPair.from(ccmElectionPrivateKey, decryptionGroup.getGenerator());
+	private ElGamalMultiRecipientKeyPair getCCMElectionKeyPair(final String electionEventId) throws KeyManagementException {
+		final ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
+		final ZpSubgroup decryptionKeyGroup = decryptionKey.getGroup();
+		final GqGroup gqGroup = new GqGroup(decryptionKeyGroup.getP(), decryptionKeyGroup.getQ(), decryptionKeyGroup.getG());
+
+		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(gqGroup));
+		final ElGamalMultiRecipientPrivateKey zeroPrivateKey = new ElGamalMultiRecipientPrivateKey(Collections.singletonList(zeroZqElement));
+
+		return ElGamalMultiRecipientKeyPair.from(zeroPrivateKey, gqGroup.getGenerator());
 	}
 
 	private static boolean containsNullFields(final MixnetPayload mixnetPayload) {
@@ -130,10 +120,10 @@ public class MixDecryptMessageConsumer {
 		final ElGamalMultiRecipientPublicKey remainingPublicKey = mixnetState.getPayload().getRemainingElectionPublicKey();
 		final String ballotBoxId = mixnetState.getPayload().getBallotBoxId();
 		final String electionEventId = mixnetState.getPayload().getElectionEventId();
+
 		LOGGER.info("Received ballot box {} for election event {} from {} for mixing and decrypting", ballotBoxId, electionEventId, message);
 
-		final ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
-		final ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(decryptionKey);
+		final ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(electionEventId);
 
 		LOGGER.info("Mixing and decryption of {} from control component node {} finished, sending results to {}{}.", ballotBoxId,
 				mixnetState.getNodeToVisit(), MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
@@ -219,18 +209,6 @@ public class MixDecryptMessageConsumer {
 		}
 
 		return errors;
-	}
-
-	/**
-	 * Hashes the given payload using a recursive hash.
-	 *
-	 * @param payload the {@link MixnetPayload} to be hashed. Must be non-null.
-	 * @return the hash of the payload as a byte array.
-	 */
-	@VisibleForTesting
-	byte[] hashPayload(final MixnetPayload payload) {
-		checkNotNull(payload);
-		return hashService.recursiveHash(payload);
 	}
 
 	/**

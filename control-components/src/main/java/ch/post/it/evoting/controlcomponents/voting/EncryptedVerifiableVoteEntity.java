@@ -37,15 +37,13 @@ public class EncryptedVerifiableVoteEntity {
 
 	private byte[] plaintextEqualityProof;
 
-	private byte[] electionPublicKey;
-
 	@Version
 	@Column(name = "CHANGE_CONTROL_ID")
 	private Integer changeControlId;
 
 	private EncryptedVerifiableVoteEntity(String electionEventId, String verificationCardSetId, String verificationCardId, byte[] contextIds,
 			byte[] encryptedVote, byte[] exponentiatedEncryptedVote, byte[] encryptedPartialChoiceReturnCodes, byte[] exponentiationProof,
-			byte[] plaintextEqualityProof, byte[] electionPublicKey) {
+			byte[] plaintextEqualityProof) {
 		this.electionEventId = electionEventId;
 		this.verificationCardSetId = verificationCardSetId;
 		this.verificationCardId = verificationCardId;
@@ -55,7 +53,6 @@ public class EncryptedVerifiableVoteEntity {
 		this.encryptedPartialChoiceReturnCodes = encryptedPartialChoiceReturnCodes;
 		this.exponentiationProof = exponentiationProof;
 		this.plaintextEqualityProof = plaintextEqualityProof;
-		this.electionPublicKey = electionPublicKey;
 	}
 
 	public EncryptedVerifiableVoteEntity() {
@@ -97,10 +94,6 @@ public class EncryptedVerifiableVoteEntity {
 		return contextIds;
 	}
 
-	public byte[] getElectionPublicKey() {
-		return electionPublicKey;
-	}
-
 	public Integer getChangeControlId() {
 		return changeControlId;
 	}
@@ -115,7 +108,6 @@ public class EncryptedVerifiableVoteEntity {
 		private byte[] encryptedPartialChoiceReturnCodes;
 		private byte[] exponentiationProof;
 		private byte[] plaintextEqualityProof;
-		private byte[] electionPublicKey;
 
 		public Builder setElectionEventId(String electionEventId) {
 			this.electionEventId = electionEventId;
@@ -162,14 +154,9 @@ public class EncryptedVerifiableVoteEntity {
 			return this;
 		}
 
-		public Builder setElectionPublicKey(byte[] electionPublicKey) {
-			this.electionPublicKey = electionPublicKey;
-			return this;
-		}
-
 		public EncryptedVerifiableVoteEntity build() {
 			return new EncryptedVerifiableVoteEntity(electionEventId, verificationCardSetId, verificationCardId, contextIds, encryptedVote,
-					exponentiatedEncryptedVote, encryptedPartialChoiceReturnCodes, exponentiationProof, plaintextEqualityProof, electionPublicKey);
+					exponentiatedEncryptedVote, encryptedPartialChoiceReturnCodes, exponentiationProof, plaintextEqualityProof);
 		}
 	}
 }

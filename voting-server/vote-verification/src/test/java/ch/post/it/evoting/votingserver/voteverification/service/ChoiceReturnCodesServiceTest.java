@@ -39,8 +39,6 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCP
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCAEntity;
 import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCARepository;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.ElectionPublicKey;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.ElectionPublicKeyRepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContent;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContentRepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
@@ -58,7 +56,6 @@ class ChoiceReturnCodesServiceTest {
 	private static ChoiceReturnCodesService choiceReturnCodesService;
 	private static VerificationRepository mockVerificationRepository;
 	private static VerificationContentRepository mockVerificationContentRepository;
-	private static ElectionPublicKeyRepository mockElectionPublicKeyRepository;
 	private static MessageBrokerOrchestratorClient mockMessageBrokerOrchestratorClient;
 	private static PlatformCARepository mockPlatformCARepository;
 
@@ -71,15 +68,13 @@ class ChoiceReturnCodesServiceTest {
 		// mockPlatformCARepository
 		mockVerificationRepository = mock(VerificationRepository.class);
 		mockVerificationContentRepository = mock(VerificationContentRepository.class);
-		mockElectionPublicKeyRepository = mock(ElectionPublicKeyRepository.class);
 		mockMessageBrokerOrchestratorClient = mock(MessageBrokerOrchestratorClient.class);
 		final ExtractCRCService mockExtractCRCService = mock(ExtractCRCService.class);
 		mockPlatformCARepository = mock(PlatformCARepository.class);
 
 		choiceReturnCodesService = new ChoiceReturnCodesService(HashService.getInstance(), objectMapper, mockExtractCRCService,
 				mockPlatformCARepository,
-				mockVerificationRepository, mockElectionPublicKeyRepository,
-				new CryptolibPayloadSignatureService(new AsymmetricService(), HashService.getInstance()),
+				mockVerificationRepository, new CryptolibPayloadSignatureService(new AsymmetricService(), HashService.getInstance()),
 				mockVerificationContentRepository, mockMessageBrokerOrchestratorClient);
 	}
 
@@ -91,10 +86,8 @@ class ChoiceReturnCodesServiceTest {
 		final String electionEventId = "2ab0f89bb1b242f4be9857fbd1dd6c3d";
 		final String verificationCardId = "de7af86472e409def5263e2fe2002c66";
 		final String verificationCardSetId = "afafa2434e1c4fa691865dfc5ab3a4d4";
-		final String electoralAuthorityId = "";
 
 		final Verification verification = new Verification();
-		final ElectionPublicKey electionPublicKey = new ElectionPublicKey();
 		final VerificationContent verificationContent = new VerificationContent();
 		final PlatformCAEntity platformCAEntity = new PlatformCAEntity();
 
@@ -127,7 +120,6 @@ class ChoiceReturnCodesServiceTest {
 
 		platformCAEntity.setCertificateContent(pem);
 		verification.setVerificationCardSetId(verificationCardSetId);
-		electionPublicKey.setJwt("");
 		verificationContent.setJson(objectMapper.writeValueAsString(voteVerificationContextData));
 
 		/* Expectations */
@@ -136,9 +128,6 @@ class ChoiceReturnCodesServiceTest {
 
 		when(mockVerificationContentRepository.findByTenantIdElectionEventIdVerificationCardSetId(tenantId, electionEventId, verificationCardSetId))
 				.thenReturn(verificationContent);
-
-		when(mockElectionPublicKeyRepository.findByTenantIdElectionEventIdElectoralAuthorityId(tenantId, electionEventId, electoralAuthorityId))
-				.thenReturn(electionPublicKey);
 
 		final Call<List<PartiallyDecryptedEncryptedPCCPayload>> callMockPartiallyDecryptedEncryptedPCCPayload = (Call<List<PartiallyDecryptedEncryptedPCCPayload>>) mock(
 				Call.class);

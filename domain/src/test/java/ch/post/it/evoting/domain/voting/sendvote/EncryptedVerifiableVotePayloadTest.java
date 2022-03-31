@@ -56,10 +56,9 @@ class EncryptedVerifiableVotePayloadTest extends MapperSetUp {
 				zqGroupGenerator.genRandomZqElementMember());
 		final PlaintextEqualityProof plaintextEqualityProof = new PlaintextEqualityProof(zqGroupGenerator.genRandomZqElementMember(),
 				zqGroupGenerator.genRandomZqElementVector(2));
-		final String electionPublicKey = "sdfsdfsdf";
 
 		final EncryptedVerifiableVote encryptedVerifiableVote = new EncryptedVerifiableVote(contextIds, encryptedVote, exponentiatedEncryptedVote,
-				encryptedPartialChoiceReturnCodes, exponentiationProof, plaintextEqualityProof, electionPublicKey);
+				encryptedPartialChoiceReturnCodes, exponentiationProof, plaintextEqualityProof);
 
 		final EncryptedVerifiableVotePayload payload = new EncryptedVerifiableVotePayload(gqGroup, encryptedVerifiableVote, requestId);
 		final byte[] payloadHash = hashService.recursiveHash(payload);
@@ -92,7 +91,6 @@ class EncryptedVerifiableVotePayloadTest extends MapperSetUp {
 		voteNode.set("encryptedPartialChoiceReturnCodes", encryptedPartialChoiceReturnCodesNode);
 		voteNode.set("exponentiationProof", exponentiationProofNode);
 		voteNode.set("plaintextEqualityProof", plaintextEqualityProofNode);
-		voteNode.put("electionPublicKey", electionPublicKey);
 
 		rootNode.set("encryptedVerifiableVote", voteNode);
 

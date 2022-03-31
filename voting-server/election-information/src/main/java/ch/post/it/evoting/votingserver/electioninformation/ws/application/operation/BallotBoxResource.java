@@ -36,8 +36,6 @@ import ch.post.it.evoting.votingserver.commons.ui.ws.rs.persistence.ErrorCodes;
 import ch.post.it.evoting.votingserver.commons.util.JsonUtils;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformation;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformationRepository;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKeyRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.validation.ElectionValidationRequest;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.service.ballotbox.BallotBoxService;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.service.election.ElectionService;
@@ -48,30 +46,25 @@ import ch.post.it.evoting.votingserver.electioninformation.services.domain.servi
 @Path("/ballotboxes")
 @Stateless
 public class BallotBoxResource {
+	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxResource.class);
 
 	private static final String RESOURCE_NAME = "ballotboxes";
-
 	private static final String QUERY_PARAMETER_TENANT_ID = "tenantId";
-
 	private static final String QUERY_PARAMETER_ELECTION_EVENT_ID = "electionEventId";
-
 	private static final String QUERY_PARAMETER_BALLOT_BOX_ID = "ballotBoxId";
 
-	private static final String JSON_PARAMETER_ELECTORAL_AUTHORITY_ID = "electoralAuthorityId";
-
-	private static final String JSON_NAME_ELECTION_PUBLIC_KEY = "electionPublicKey";
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxResource.class);
 	private final Gson gson = new Gson();
+
 	// The track id instance
 	@Inject
 	private TrackIdInstance trackIdInstance;
+
 	@EJB
 	private BallotBoxInformationRepository ballotBoxInformationRepository;
-	@EJB
-	private ElectionPublicKeyRepository electionPublicKeyRepository;
+
 	@Inject
 	private BallotBoxService ballotBoxService;
+
 	@Inject
 	private ElectionService electionService;
 
@@ -109,43 +102,19 @@ public class BallotBoxResource {
 		validateParameters(tenantId, electionEventId, ballotBoxId);
 
 		// search ballot information
-		LOGGER.info("Getting ballot box information for ballotBoxId: {}, electionEventId: {}, and tenantId: {}.", ballotBoxId, electionEventId,
+		LOGGER.info("Getting ballot box information... [ballotBoxId: {}, electionEventId: {}, tenantId: {}]", ballotBoxId, electionEventId,
 				tenantId);
 
-		final BallotBoxInformation ballotBoxInformation = ballotBoxInformationRepository
-				.findByTenantIdElectionEventIdBallotBoxId(tenantId, electionEventId, ballotBoxId);
+		final BallotBoxInformation ballotBoxInformation = ballotBoxInformationRepository.findByTenantIdElectionEventIdBallotBoxId(tenantId,
+				electionEventId, ballotBoxId);
 
-		LOGGER.info("Ballot box information for ballotBoxId: {}, electionEventId: {}, and tenantId: {} found.", ballotBoxId, electionEventId,
+		LOGGER.info("Ballot box information found. [ballotBoxId: {}, electionEventId: {}, tenantId: {}]", ballotBoxId, electionEventId,
 				tenantId);
 
 		final JsonObject bbInfoJsonObject = JsonUtils.getJsonObject(ballotBoxInformation.getJson());
 
-		final String electoralAuthorityId = bbInfoJsonObject.getString(JSON_PARAMETER_ELECTORAL_AUTHORITY_ID);
-
-		// search election public key information
-		LOGGER.info("Getting election public key information for electoralAuthorityId: {}, electionEventId: {}, and tenantId: {}.",
-				electoralAuthorityId, electionEventId, tenantId);
-
-		final ElectionPublicKey electionPublicKey = electionPublicKeyRepository
-				.findByTenantIdElectionEventIdElectoralAuthorityId(tenantId, electionEventId, electoralAuthorityId);
-
-		LOGGER.info("Election public key for electoralAuthorityId: {}, electionEventId: {}, and tenantId: {} found.", electoralAuthorityId,
-				electionEventId, tenantId);
-
-		final JsonObject electionPublicKeyJson = JsonUtils.getJsonObject(electionPublicKey.getJson());
-
-		// enrich bb info json
-		final JsonObject bbInfoWithEAInfoJsonObject = JsonUtils.jsonObjectToBuilder(bbInfoJsonObject)
-				.add(JSON_NAME_ELECTION_PUBLIC_KEY, electionPublicKeyJson).build();
-
-		final String bbInfoWithEAInfo = bbInfoWithEAInfoJsonObject.toString();
-
-		// convert to string
-		final String bbInfoWithEAInfoJson = gson.toJson(bbInfoWithEAInfo);
-
-		// send json value of ballot information enriched with the electoral
-		// authority json
-		return Response.ok().entity(bbInfoWithEAInfoJson).build();
+		// send json value of ballot information
+		return Response.ok().entity(gson.toJson(bbInfoJsonObject.toString())).build();
 	}
 
 	/**

@@ -17,15 +17,11 @@ import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.cert.X509Certificate;
-import java.util.Base64;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
-import javax.json.Json;
-import javax.json.JsonObject;
 import javax.naming.InvalidNameException;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -41,21 +37,17 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalKeyPair;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.domain.election.model.ballotbox.BallotBoxIdImpl;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.CleansedBallotBoxServiceException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
-import ch.post.it.evoting.votingserver.commons.sign.CryptoTestData;
 import ch.post.it.evoting.votingserver.commons.sign.TestCertificateGenerator;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformation;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.BallotBoxInformationRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBox;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.ballotbox.CleansedBallotBoxRepository;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKey;
-import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.content.ElectionPublicKeyRepository;
 import ch.post.it.evoting.votingserver.electioninformation.services.domain.model.tenant.EiTenantSystemKeys;
 
 import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
@@ -67,7 +59,6 @@ class CleansedBallotBoxServiceImplIntegrationTest {
 
 	private static final short TESTING_VOTE_SET_MAX_SIZE = 10;
 	private static final BallotBoxIdImpl ballotBoxId = new BallotBoxIdImpl(TENANT_ID, ELECTION_EVENT_ID, BALLOT_BOX_ID);
-	private static final ElectionPublicKeyRepository ELECTION_PUBLIC_KEY_REPOSITORY = mock(ElectionPublicKeyRepository.class);
 	private static final CleansedBallotBoxRepository cleansedBallotBoxRepository = mock(CleansedBallotBoxRepository.class);
 	private static final BallotBoxInformationRepository ballotBoxInformationRepository = mock(BallotBoxInformationRepository.class);
 	private static final EiTenantSystemKeys eiTenantSystemKeys = mock(EiTenantSystemKeys.class);
@@ -78,10 +69,6 @@ class CleansedBallotBoxServiceImplIntegrationTest {
 	private static EnvironmentVariables environmentVariables;
 
 	@Spy
-	@InjectMocks
-	private CleansedBallotBoxServiceImpl cleansedBallotBoxService;
-
-	@Spy
 	private static AsymmetricServiceAPI asymmetricService;
 
 	@Spy
@@ -89,6 +76,10 @@ class CleansedBallotBoxServiceImplIntegrationTest {
 
 	@Mock
 	private HashService hashService;
+
+	@Spy
+	@InjectMocks
+	private CleansedBallotBoxServiceImpl cleansedBallotBoxService;
 
 	@BeforeAll
 	public static void setUpAll() throws GeneralCryptoLibException, IOException, InvalidNameException, ResourceNotFoundException {
@@ -101,7 +92,6 @@ class CleansedBallotBoxServiceImplIntegrationTest {
 		// Initialise mocks.
 		setUpEiTenantSystemKeysMock();
 		setUpBallotBoxInformationRepositoryMock();
-		setUpElectoralAuthorityRepositoryMock();
 
 		environmentVariables.set("VOTE_SET_MAX_SIZE", TESTING_VOTE_SET_MAX_SIZE);
 	}
@@ -130,21 +120,6 @@ class CleansedBallotBoxServiceImplIntegrationTest {
 		final BallotBoxInformation bbi = mock(BallotBoxInformation.class);
 		when(bbi.getJson()).thenReturn(jsonString);
 		when(ballotBoxInformationRepository.findByTenantIdElectionEventIdBallotBoxId(anyString(), anyString(), anyString())).thenReturn(bbi);
-	}
-
-	private static void setUpElectoralAuthorityRepositoryMock() throws GeneralCryptoLibException, ResourceNotFoundException {
-		final ElGamalKeyPair electoralAuthorityKeyPair = CryptoTestData.generateElGamalKeyPair(1);
-
-		final String elGamalPublicKeyJson = electoralAuthorityKeyPair.getPublicKeys().toJson();
-		final String base64PublicKey = Base64.getEncoder().encodeToString(elGamalPublicKeyJson.getBytes(StandardCharsets.UTF_8));
-
-		final JsonObject jsonObject = Json.createObjectBuilder().add("publicKey", base64PublicKey).build();
-
-		final ElectionPublicKey entity = mock(ElectionPublicKey.class);
-		when(entity.getJson()).thenReturn(jsonObject.toString());
-		when(ELECTION_PUBLIC_KEY_REPOSITORY.findByTenantIdElectionEventIdElectoralAuthorityId(anyString(), anyString(), anyString()))
-				.thenReturn(entity);
-
 	}
 
 	@Test

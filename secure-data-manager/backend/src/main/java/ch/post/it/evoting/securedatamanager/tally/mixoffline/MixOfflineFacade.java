@@ -7,17 +7,13 @@ import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidat
 import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
 import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
 import static com.google.common.base.Preconditions.checkArgument;
-import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 import java.math.BigInteger;
-import java.nio.charset.StandardCharsets;
-import java.security.PrivateKey;
-import java.security.cert.X509Certificate;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Base64;
+import java.util.Collections;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -27,9 +23,6 @@ import org.springframework.stereotype.Service;
 
 import com.google.common.collect.ImmutableList;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetFinalPayload;
@@ -37,20 +30,17 @@ import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
-import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.securedatamanager.services.application.exception.CheckedIllegalStateException;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotBoxService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
-import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.MixingKeys;
 import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.PrimeFactors;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -75,8 +65,6 @@ public class MixOfflineFacade {
 	private final VotePrimeFactorsFileRepository votePrimeFactorsFileRepository;
 	private final BallotService ballotService;
 	private final MixDecryptService mixDecryptService;
-	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
-	private final AdminBoardService adminBoardService;
 	private final MixnetShufflePayloadService mixnetShufflePayloadService;
 
 	@Autowired
@@ -84,9 +72,7 @@ public class MixOfflineFacade {
 			final MixnetShufflePayloadFileRepository shufflePayloadFileRepository, final MixnetFinalPayloadFileRepository finalPayloadFileRepository,
 			final ConfigurationEntityStatusService configurationEntityStatusService, final FactorizeService factorizeService,
 			final VotePrimeFactorsFileRepository votePrimeFactorsFileRepository, final BallotService ballotService,
-			final MixDecryptService mixDecryptService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
-			final AdminBoardService adminBoardService, final MixnetShufflePayloadService mixnetShufflePayloadService) {
+			final MixDecryptService mixDecryptService, final MixnetShufflePayloadService mixnetShufflePayloadService) {
 		this.ballotBoxService = ballotBoxService;
 		this.ballotBoxRepository = ballotBoxRepository;
 		this.shufflePayloadFileRepository = shufflePayloadFileRepository;
@@ -96,8 +82,6 @@ public class MixOfflineFacade {
 		this.votePrimeFactorsFileRepository = votePrimeFactorsFileRepository;
 		this.ballotService = ballotService;
 		this.mixDecryptService = mixDecryptService;
-		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
-		this.adminBoardService = adminBoardService;
 		this.mixnetShufflePayloadService = mixnetShufflePayloadService;
 	}
 
@@ -106,54 +90,34 @@ public class MixOfflineFacade {
 	 *
 	 * @param electionEventId the id of the election event for which we want to mix a ballot box. Not null
 	 * @param ballotBoxId     the id of the ballot box to mix. Not null
-	 * @param mixingKeys      the mixing keys for decrypting the ballot and signing the result. Not null.
 	 * @throws ResourceNotFoundException    if no ballot can be found for this ballot box id
 	 * @throws CheckedIllegalStateException if the ballot box has not been downloaded prior
 	 */
-	public void mixOffline(final String electionEventId, final String ballotBoxId, final MixingKeys mixingKeys)
-			throws ResourceNotFoundException, CheckedIllegalStateException {
-
-		checkNotNull(electionEventId);
-		checkNotNull(ballotBoxId);
-		checkNotNull(mixingKeys);
+	public void mixOffline(final String electionEventId, final String ballotBoxId) throws ResourceNotFoundException, CheckedIllegalStateException {
 		validateUUID(electionEventId);
 		validateUUID(ballotBoxId);
 
 		final String ballotId = ballotBoxService.getBallotId(ballotBoxId);
 
 		if (!ballotBoxService.isDownloaded(ballotBoxId)) {
-			throw new CheckedIllegalStateException(String.format("Ballot box %s has not been downloaded, hence it cannot be mixed.", ballotBoxId));
-		}
-
-		final PrivateKey administrationBoardPrivateKey;
-		try {
-			administrationBoardPrivateKey = PemUtils.privateKeyFromPem(mixingKeys.getAdministrationBoardPrivateKeyPEM());
-		} catch (final GeneralCryptoLibException e) {
-			throw new IllegalArgumentException("Cannot decode a private key from the provided string.", e);
-		}
-
-		final ElGamalPrivateKey electoralBoardPrivateKey = decodePrivateKey(mixingKeys.getElectoralBoardPrivateKey());
-
-		final X509Certificate[] signingCertificateChain;
-		try {
-			signingCertificateChain = adminBoardService.getCertificateChain(mixingKeys.getAdminBoardId());
-		} catch (final CertificateManagementException e) {
-			throw new IllegalArgumentException("Cannot extract certificate chain for the provided admin board Id.", e);
+			throw new CheckedIllegalStateException(String.format(
+					"Ballot box has not been downloaded, hence it cannot be mixed. [electionEventId: %s, ballotId: %s, ballotBoxId: %S]",
+					electionEventId, ballotId, ballotBoxId));
 		}
 
 		if (!ballotBoxService.isDownloadedBallotBoxEmpty(electionEventId, ballotId, ballotBoxId) && ballotBoxService
 				.hasDownloadedBallotBoxConfirmedVotes(electionEventId, ballotId, ballotBoxId)) {
 
-			LOGGER.info("Mixing and decrypting election {}, ballot {}, ballot box {}", electionEventId, ballotId, ballotBoxId);
+			LOGGER.info("Mixing and decrypting. [electionEventId: {}, ballotId: {}, ballotBoxId: {}]", electionEventId, ballotId, ballotBoxId);
 
 			checkArgument(mixnetShufflePayloadService.areOnlinePayloadSignaturesValid(electionEventId, ballotId, ballotBoxId),
-					String.format("The signatures verifications failed for election %s, ballot %s and ballot box %s.", electionEventId, ballotId,
-							ballotBoxId));
+					String.format("The signatures verifications failed. [electionEventId: %s, ballotId: %s, ballotBoxId: %s]", electionEventId,
+							ballotId, ballotBoxId));
 
-			final MixnetFinalPayload payload = mixDecrypt(electionEventId, ballotId, ballotBoxId, electoralBoardPrivateKey,
-					administrationBoardPrivateKey, signingCertificateChain);
+			final MixnetFinalPayload payload = mixDecrypt(electionEventId, ballotId, ballotBoxId);
 
-			LOGGER.info("Persisting final payload for election {}, ballot {}, ballot box {}.", electionEventId, ballotId, ballotBoxId);
+			LOGGER.info("Persisting final payload. [electionEventId: {}, ballotId: {}, ballotBoxId: {}]", electionEventId, ballotId, ballotBoxId);
+
 			finalPayloadFileRepository.savePayload(electionEventId, ballotId, ballotBoxId, payload);
 
 			final GroupVector<ElGamalMultiRecipientMessage, GqGroup> decryptedVotes = payload.getVerifiablePlaintextDecryption().getDecryptedVotes();
@@ -162,17 +126,18 @@ public class MixOfflineFacade {
 			final List<GqElement> encodedVotingOptions = getVoteOptions(payload.getEncryptionGroup(), ballot);
 			final int numberOfSelections = getNumberOfSelections(ballot);
 
-			LOGGER.info("Factorizing voter selections");
+			LOGGER.info("Factorizing voter selections. [electionEventId: {}, ballotId: {}, ballotBoxId: {}]", electionEventId, ballotId, ballotBoxId);
 			final List<PrimeFactors> voterSelections = factorizeService.factorize(encodedVoterSelections, encodedVotingOptions, numberOfSelections);
 
-			LOGGER.info("Persisting decompressed votes");
-			votePrimeFactorsFileRepository
-					.saveDecompressedVotes(voterSelections, electionEventId, ballotId, ballotBoxId, administrationBoardPrivateKey);
+			LOGGER.info("Persisting decompressed votes. [electionEventId: {}, ballotId: {}, ballotBoxId: {}]", electionEventId, ballotId,
+					ballotBoxId);
+			votePrimeFactorsFileRepository.saveDecompressedVotes(voterSelections, electionEventId, ballotId, ballotBoxId);
 
 		} else {
-			LOGGER.info("Persisting an empty decompressed votes. There are no votes in the ballot box.");
-			votePrimeFactorsFileRepository
-					.saveDecompressedVotes(new ArrayList<>(), electionEventId, ballotId, ballotBoxId, administrationBoardPrivateKey);
+			LOGGER.info(
+					"Persisting an empty decompressed votes. There are no votes in the ballot box. [electionEventId: {}, ballotId: {}, ballotBoxId: {}]",
+					electionEventId, ballotId, ballotBoxId);
+			votePrimeFactorsFileRepository.saveDecompressedVotes(new ArrayList<>(), electionEventId, ballotId, ballotBoxId);
 		}
 
 		configurationEntityStatusService.update(Status.DECRYPTED.name(), ballotBoxId, ballotBoxRepository);
@@ -198,13 +163,11 @@ public class MixOfflineFacade {
 	/**
 	 * Mixes and decrypts the votes in the specified ballot box.
 	 *
-	 * @param electionEventId          identifier of the election event.
-	 * @param ballotBoxId              identifier of the ballot box to mix and decrypt.
-	 * @param electoralBoardPrivateKey the private key used to decrypt the votes.
+	 * @param electionEventId identifier of the election event.
+	 * @param ballotBoxId     identifier of the ballot box to mix and decrypt.
 	 * @return the result of the mixing and decryption as a MixnetPayload object.
 	 */
-	private MixnetFinalPayload mixDecrypt(final String electionEventId, final String ballotId, final String ballotBoxId, final ElGamalPrivateKey electoralBoardPrivateKey,
-			final PrivateKey administrationBoardSigningKey, final X509Certificate[] signingCertificateChain) {
+	private MixnetFinalPayload mixDecrypt(final String electionEventId, final String ballotId, final String ballotBoxId) {
 
 		final MixnetShufflePayload lastPayload = shufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, 3);
 
@@ -212,37 +175,19 @@ public class MixOfflineFacade {
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> ciphertexts = GroupVector.from(lastPayload.getEncryptedVotes());
 		final ElGamalMultiRecipientPublicKey remainingElectionPublicKey = lastPayload.getRemainingElectionPublicKey();
 
-		final ElGamalMultiRecipientKeyPair electoralBoardKeyPair = CryptoAdapters.toElGamalMultiRecipientKeyPair(electoralBoardPrivateKey);
+		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(encryptionGroup));
+		final ElGamalMultiRecipientPrivateKey electoralBoardPrivateKey =
+				new ElGamalMultiRecipientPrivateKey(Collections.singletonList(zeroZqElement));
+
+		final ElGamalMultiRecipientKeyPair electoralBoardKeyPair =
+				ElGamalMultiRecipientKeyPair.from(electoralBoardPrivateKey, encryptionGroup.getGenerator());
 
 		final Instant start = Instant.now();
 		final MixDecryptService.Result mixingResult = mixDecryptService
 				.mixDecryptOffline(ciphertexts, remainingElectionPublicKey, electoralBoardKeyPair, electionEventId, ballotBoxId);
 		LOGGER.info("Mixing duration was {}", Duration.between(start, Instant.now()));
 
-		final MixnetFinalPayload payload = new MixnetFinalPayload(encryptionGroup, mixingResult.getVerifiableShuffle().orElse(null),
+		return new MixnetFinalPayload(encryptionGroup, mixingResult.getVerifiableShuffle().orElse(null),
 				mixingResult.getVerifiablePlaintextDecryption(), remainingElectionPublicKey);
-
-		try {
-  			cryptolibPayloadSignatureService.sign(payload, administrationBoardSigningKey, signingCertificateChain);
-		} catch (final PayloadSignatureException e) {
-			throw new IllegalArgumentException("Cannot create payload signature", e);
-		}
-
-		return payload;
-	}
-
-	/*
-	 	Decodes the string representation of the private key into a ElGamalPrivateKey object.
-	 */
-	private ElGamalPrivateKey decodePrivateKey(final String encodedElectoralBoardPrivateKey) {
-		final byte[] electoralBoardPrivateKeyJsonBytes = Base64.getDecoder().decode(encodedElectoralBoardPrivateKey);
-		final String electoralBoardPrivateKeyJson = new String(electoralBoardPrivateKeyJsonBytes, StandardCharsets.UTF_8);
-		final ElGamalPrivateKey privateKeyCryptoLib;
-		try {
-			privateKeyCryptoLib = ElGamalPrivateKey.fromJson(electoralBoardPrivateKeyJson);
-		} catch (final GeneralCryptoLibException e) {
-			throw new IllegalArgumentException("Could not retrieve the electoral board secret key from the json format", e);
-		}
-		return privateKeyCryptoLib;
 	}
 }

@@ -7,12 +7,10 @@ import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validate
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,7 +19,6 @@ import ch.post.it.evoting.securedatamanager.services.application.exception.Check
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
 import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
 import ch.post.it.evoting.securedatamanager.services.domain.common.IdleState;
-import ch.post.it.evoting.securedatamanager.services.domain.model.mixing.MixingKeys;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -36,14 +33,15 @@ import io.swagger.annotations.ApiResponses;
 @RequestMapping("/sdm-backend/mixing")
 @Api(value = "Mixing REST API")
 public class MixDecryptController {
-
 	private static final Logger LOGGER = LoggerFactory.getLogger(MixDecryptController.class);
 
-	@Autowired
-	private IdleStatusService idleStatusService;
+	private final IdleStatusService idleStatusService;
+	private final MixOfflineFacade mixOfflineFacade;
 
-	@Autowired
-	private MixOfflineFacade mixOfflineFacade;
+	public MixDecryptController(final IdleStatusService idleStatusService, final MixOfflineFacade mixOfflineFacade) {
+		this.idleStatusService = idleStatusService;
+		this.mixOfflineFacade = mixOfflineFacade;
+	}
 
 	/**
 	 * Performs the mixing of a specific ballot box
@@ -56,15 +54,10 @@ public class MixDecryptController {
 	public ResponseEntity<IdleState> mixOffline(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-			final
-			String electionEventId,
+			final String electionEventId,
 			@ApiParam(value = "String", required = true)
 			@PathVariable
-			final
-			String ballotBoxId,
-			@ApiParam(value = "MixingData", required = true)
-			@RequestBody
-			final MixingKeys mixingKeys) {
+			final String ballotBoxId) {
 
 		try {
 			validateUUID(electionEventId);
@@ -82,7 +75,7 @@ public class MixDecryptController {
 		}
 
 		try {
-			mixOfflineFacade.mixOffline(electionEventId, ballotBoxId, mixingKeys);
+			mixOfflineFacade.mixOffline(electionEventId, ballotBoxId);
 		} catch (final ResourceNotFoundException e) {
 			LOGGER.error("This ballot box could not be found", e);
 			idleStatusService.freeIdLock(ballotBoxId);

@@ -26,7 +26,6 @@
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotBoxRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.BallotTextRepositoryDecorator</class>
-		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.ElectionPublicKeyRepositoryDecorator</class>
 		<class>ch.post.it.evoting.votingserver.electioninformation.services.infrastructure.persistence.VoteCastCodeRepositoryDecorator</class>
 	</decorators>
 </beans>

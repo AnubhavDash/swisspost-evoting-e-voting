@@ -82,7 +82,7 @@ class MixDecryptMessageConsumerTest {
 	@BeforeEach
 	void setup() throws PayloadSignatureException, KeyManagementException {
 		final List<ElGamalMultiRecipientCiphertext> encryptedVotes = new ArrayList<>(elGamalGenerator.genRandomCiphertextVector(2, 1));
-		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalGenerator.genRandomPublicKey(2);
+		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalGenerator.genRandomPublicKey(1);
 
 		payload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, encryptedVotes, electionPublicKey);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
@@ -139,7 +139,7 @@ class MixDecryptMessageConsumerTest {
 
 		final ElGamalGenerator otherGenerator = new ElGamalGenerator(otherGqGroup);
 		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(otherGenerator.genRandomCiphertextVector(2, 1));
-		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(2);
+		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(1);
 		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();

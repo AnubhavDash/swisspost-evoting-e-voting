@@ -34,9 +34,8 @@ module.exports = (function () {
 		const encryptionParameters = new GqGroup(p, q, g);
 
 		// Election public key
-		const electionPublicKeyFromSignature = jsrsasign.jws.JWS.parse(ballotBox.electionPublicKey.signature).payloadObj.objectToSign;
-		const serializedElectionEncryptionKey = codec.utf8Decode(codec.base64Decode(electionPublicKeyFromSignature.publicKey));
-		const electionElGamalMultiRecipientPublicKey = jsonToElGamalMultiRecipientPublicKey(serializedElectionEncryptionKey, encryptionParameters);
+		const identityElementArr = [GqElement.fromValue(ImmutableBigInteger.ONE, encryptionParameters)]
+		const electionPublicKey = new ElGamalMultiRecipientPublicKey(identityElementArr);
 
 		// Verification card secret key
 		const parsedVerificationCard = OV.parseVerificationCard(
@@ -55,21 +54,10 @@ module.exports = (function () {
 		 * @property {GqGroup} encryptionGroup, the encryption group
 		 */
 		return {
-			electionPublicKey: electionElGamalMultiRecipientPublicKey,
+			electionPublicKey: electionPublicKey,
 			verificationCardSecretKey: verificationCardSecretKey,
 			encryptionGroup: encryptionParameters
 		};
-	}
-
-	function jsonToElGamalMultiRecipientPublicKey(json, group) {
-		const parsed = JSON.parse(json).publicKey;
-
-		const elements = parsed.elements.map(value => {
-			const immutableValue = byteArrayToInteger(ImmutableUint8Array.from(codec.base64Decode(value)));
-			return GqElement.fromValue(immutableValue, group);
-		});
-
-		return new ElGamalMultiRecipientPublicKey(elements);
 	}
 
 	return parsePrimitivesParams;

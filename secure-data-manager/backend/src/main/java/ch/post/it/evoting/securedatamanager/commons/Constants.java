@@ -65,13 +65,9 @@ public final class Constants {
 
 	public static final String CONFIG_FILE_NAME_ELECTION_OPTION_REPRESENTATIONS = "electionOptionRepresentations.csv";
 
-	public static final String CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON = "electionPublicKey.json";
-
 	public static final String CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON = "elections_config.json";
 
 	public static final String CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON_SIGN = CONFIG_FILE_NAME_ELECTIONS_CONFIG_JSON + ".p7";
-
-	public static final String CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON = "electoralAuthorityPublicKey.json";
 
 	public static final String CONFIG_FILE_NAME_ENCRYPTION_PARAMETERS_JSON = "encryptionParameters.json";
 
@@ -94,11 +90,6 @@ public final class Constants {
 	public static final String CONFIG_FILE_NAME_SIGNED_AUTH_VOTER_DATA = CONFIG_FILE_NAME_AUTH_VOTER_DATA + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SIGNED_BALLOTBOX_JSON = CONFIG_DIR_NAME_BALLOTBOX_JSON + SIGN;
-
-	public static final String CONFIG_FILE_NAME_SIGNED_ELECTION_PUBLIC_KEY_JSON = CONFIG_FILE_NAME_ELECTION_PUBLIC_KEY_JSON + SIGN;
-
-	public static final String CONFIG_FILE_NAME_SIGNED_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON =
-			CONFIG_FILE_NAME_ELECTORAL_AUTHORITY_PUBLIC_KEY_JSON + SIGN;
 
 	public static final String CONFIG_FILE_NAME_SUFFIX_CHOICE_CODE_GENERATION_REQUEST_PAYLOAD = ".json";
 
@@ -153,8 +144,6 @@ public final class Constants {
 	public static final String CONFIG_DIR_NAME_CUSTOMER = "CUSTOMER";
 
 	public static final String CONFIG_DIR_NAME_ELECTIONINFORMATION = "electionInformation";
-
-	public static final String CONFIG_DIR_NAME_ELECTORAL_AUTHORITY = "electoralAuthorities";
 
 	public static final String CONFIG_DIR_NAME_OFFLINE = "OFFLINE";
 
@@ -227,8 +216,6 @@ public final class Constants {
 	public static final String BALLOT_ID = "ballotId";
 
 	public static final String BASE_PATH = "basePath";
-
-	public static final String C_ID = "c_id";
 
 	public static final String CERT_CN = "cert_cn";
 
@@ -314,8 +301,6 @@ public final class Constants {
 
 	public static final String VALIDITY_PERIOD_START = "validityPeriodStart";
 
-	public static final String VCS_SIZE = "vcs_size";
-
 	public static final String VERIFC_ID = "verifc_id";
 
 	public static final String VERIFCS_ID = "verifcs_id";
@@ -347,8 +332,6 @@ public final class Constants {
 	public static final int RANDOM_SALT_LENGTH = 32;
 
 	public static final String ADMINISTRATION_BOARD_LABEL = "administrationBoard";
-
-	public static final String ELECTORAL_BOARD_LABEL = "electoralBoard";
 
 	public static final String MINIMUM_THRESHOLD = "minimumThreshold";
 
