@@ -78,6 +78,10 @@ public class VerificationCardStateEntity {
 		return confirmationAttempts;
 	}
 
+	public boolean isConfirmed() {
+		return confirmed;
+	}
+
 	public void setPartiallyDecrypted(boolean partiallyDecrypted) {
 		this.partiallyDecrypted = partiallyDecrypted;
 	}

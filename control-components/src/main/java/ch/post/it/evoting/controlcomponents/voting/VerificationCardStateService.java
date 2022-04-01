@@ -104,4 +104,14 @@ public class VerificationCardStateService {
 		verificationCardState.setConfirmationAttempts(++confirmationAttempts);
 		verificationCardStateEntityRepository.save(verificationCardState);
 	}
+
+	public boolean isNotConfirmed(final String electionEventId, final String verificationCardSetId, final String verificationCardId) {
+		checkNotNull(electionEventId);
+		checkNotNull(verificationCardSetId);
+		checkNotNull(verificationCardId);
+
+		final VerificationCardStateEntity verificationCardState = find(electionEventId, verificationCardSetId, verificationCardId);
+
+		return !verificationCardState.isConfirmed();
+	}
 }

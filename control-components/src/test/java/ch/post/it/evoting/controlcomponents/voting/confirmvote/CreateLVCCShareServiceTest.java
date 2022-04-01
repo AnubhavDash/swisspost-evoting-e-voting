@@ -93,6 +93,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 
 
 			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+			when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
 
 			final Exponent exponent = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey);
 			final Exponent derivedKey = CryptoAdapters.convert(zqGroupGenerator.genRandomZqElementMember());
@@ -159,6 +160,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 		@DisplayName("max confirmation attempts exceeded throws IllegalArgumentException")
 		void exceededAttempts() {
 			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+			when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
 			when(verificationCardStateServiceMock.getConfirmationAttempts(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(
 					MAX_CONFIRMATION_ATTEMPTS);
 
