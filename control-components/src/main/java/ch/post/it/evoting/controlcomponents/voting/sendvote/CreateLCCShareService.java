@@ -46,20 +46,20 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProo
 @Service
 public class CreateLCCShareService {
 
-    private final HashService hashService;
+	private final HashService hashService;
 	private final AllowListRepository allowListRepository;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final VerificationCardStateService verificationCardStateService;
 	private final KDFService kdfService;
+
 	public CreateLCCShareService(
 			final HashService hashService,
 			final AllowListRepository allowListRepository,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
-			VerificationCardStateService verificationCardStateService,
-			KDFService kdfService
-			) {
+			final VerificationCardStateService verificationCardStateService,
+			final KDFService kdfService) {
 
 		this.hashService = hashService;
 		this.allowListRepository = allowListRepository;
@@ -134,6 +134,7 @@ public class CreateLCCShareService {
 
 		// Variables.
 		final String vc_id = verificationCardId;
+		final String vcs = context.getVerificationCardSetId();
 		final ZqElement k_prime_j = ccrjReturnCodesGenerationSecretKey;
 		final GqElement g = partialChoiceReturnCodes.getGroup().getGenerator();
 		final String ee = electionEventId;
@@ -144,7 +145,7 @@ public class CreateLCCShareService {
 
 		// Operation.
 		final byte[] PRK = integerToByteArray(k_prime_j.getValue());
-		final ImmutableList<String> info    = ImmutableList.of("VoterChoiceReturnCodeGeneration", ee, vc_id);
+		final ImmutableList<String> info = ImmutableList.of("VoterChoiceReturnCodeGeneration", ee, vcs, vc_id);
 		final BigInteger q = k_prime_j.getGroup().getQ();
 		final ZqElement k_j_id = kdfService.KDFToZq(PRK, info, q);
 		final GqElement K_j_id = g.exponentiate(k_j_id);

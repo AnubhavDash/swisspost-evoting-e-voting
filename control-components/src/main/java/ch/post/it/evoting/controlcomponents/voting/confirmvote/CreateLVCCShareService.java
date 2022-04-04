@@ -53,8 +53,7 @@ public class CreateLVCCShareService {
 			final int nodeID, final HashService hashService,
 			final ZeroKnowledgeProof zeroKnowledgeProofService,
 			final VerificationCardStateService verificationCardStateService,
-			final KDFService kdfService
-	) {
+			final KDFService kdfService) {
 
 		this.nodeID = nodeID;
 		this.hashService = hashService;
@@ -106,6 +105,7 @@ public class CreateLVCCShareService {
 		// Variables.
 		final GqElement g = confirmationKey.getGroup().getGenerator();
 		final String vc_id = verificationCardId;
+		final String vcs = verificationCardSetId;
 		final GqElement CK_id = confirmationKey;
 		final String ee = electionEventId;
 		final String vcs = verificationCardSetId;

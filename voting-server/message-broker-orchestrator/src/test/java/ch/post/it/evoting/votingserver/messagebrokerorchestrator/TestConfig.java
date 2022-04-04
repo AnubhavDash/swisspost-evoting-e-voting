@@ -10,7 +10,6 @@ import org.springframework.web.filter.CommonsRequestLoggingFilter;
 @Configuration
 public class TestConfig {
 
-
 	@Bean
 	public CommonsRequestLoggingFilter requestLoggingFilter() {
 		final CommonsRequestLoggingFilter loggingFilter = new CommonsRequestLoggingFilter();

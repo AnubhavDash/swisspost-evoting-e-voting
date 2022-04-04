@@ -6,7 +6,10 @@ package ch.post.it.evoting.controlcomponents.domain;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Repository;
 
@@ -42,11 +45,39 @@ public class VerificationCardPublicKeyExtendedRepository {
 				verificationCardPublicKeyExtendedRawRepository.save(toVerificationCardPublicKeyExtendedRaw(verificationCardPublicKeyExtended)));
 	}
 
+	public List<VerificationCardPublicKeyExtended> saveAll(final List<VerificationCardPublicKeyExtended> items) {
+
+		final List<VerificationCardPublicKeyExtended> result = new ArrayList<>();
+
+		verificationCardPublicKeyExtendedRawRepository
+				.saveAll(items.stream().map(this::toVerificationCardPublicKeyExtendedRaw).collect(Collectors.toList()))
+				.forEach(item -> result.add(toVerificationCardPublicKeyExtended(item)));
+
+		return result;
+	}
+
 	public Optional<VerificationCardPublicKeyExtended> findById(final String electionEventId, final String verificationCardId,
 			final String verificationCardSetId) {
 		return verificationCardPublicKeyExtendedRawRepository.findById(
 						new VerificationCardPublicKeyExtendedRawPrimaryKey(electionEventId, verificationCardSetId, verificationCardId))
 				.map(this::toVerificationCardPublicKeyExtended);
+	}
+
+	public boolean existsByIds(final List<VerificationCardPublicKeyExtended> ids) {
+		return ids.stream()
+				.map(this::toVerificationCardPublicKeyExtendedRawPrimaryKey)
+				.map(verificationCardPublicKeyExtendedRawRepository::existsById)
+				.reduce(false, (result, value) -> result || value);
+	}
+
+	private VerificationCardPublicKeyExtendedRawPrimaryKey toVerificationCardPublicKeyExtendedRawPrimaryKey(
+			final VerificationCardPublicKeyExtended verificationCardPublicKeyExtended) {
+
+		final String electionEventId = verificationCardPublicKeyExtended.getElectionEventId();
+		final String verificationCardId = verificationCardPublicKeyExtended.getVerificationCardId();
+		final String verificationCardSetId = verificationCardPublicKeyExtended.getVerificationCardSetId();
+
+		return new VerificationCardPublicKeyExtendedRawPrimaryKey(electionEventId, verificationCardSetId, verificationCardId);
 	}
 
 	private VerificationCardPublicKeyExtendedRaw toVerificationCardPublicKeyExtendedRaw(

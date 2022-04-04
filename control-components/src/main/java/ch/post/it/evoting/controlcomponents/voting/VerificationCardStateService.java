@@ -5,6 +5,8 @@ package ch.post.it.evoting.controlcomponents.voting;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,6 +18,10 @@ public class VerificationCardStateService {
 		VerificationCardStateEntity verificationCardStateEntity = new VerificationCardStateEntity(electionEventId, verificationCardSetId,
 				verificationCardId);
 		verificationCardStateEntityRepository.save(verificationCardStateEntity);
+	}
+
+	public void saveAll(final List<VerificationCardStateEntity> items) {
+		verificationCardStateEntityRepository.saveAll(items);
 	}
 
 	public VerificationCardStateService(final VerificationCardStateEntityRepository verificationCardStateEntityRepository) {

@@ -78,7 +78,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 	static void setUpAll() {
 		createLCCShareService = new CreateLCCShareService(hashService, allowListRepositoryMock, zeroKnowledgeProofService,
 				combinedCorrectnessInformationRepositoryMock,
-				 verificationCardStateServiceMock, kdfService);
+				verificationCardStateServiceMock, kdfService);
 	}
 
 	@Nested

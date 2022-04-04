@@ -53,7 +53,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("The input is null")
 		void testWithNullInput() {
 			final Exception exception = assertThrows(NullPointerException.class, () ->
-				combineEncLongCodeSharesService.combineEncLongCodeShares(null)
+					combineEncLongCodeSharesService.combineEncLongCodeShares(null)
 			);
 
 			final String expectedMessage = "The input cannot be null";
@@ -151,16 +151,19 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 			exponentiatedEncryptedPartialChoiceReturnCodesMatrix_2x2 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(2, 2, NUMBER_OF_VOTING_OPTIONS);
 			exponentiatedEncryptedPartialChoiceReturnCodesMatrix_3x4 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(3, 4, NUMBER_OF_VOTING_OPTIONS);
 			exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(4, 4, NUMBER_OF_VOTING_OPTIONS);
-			exponentiatedEncryptedPartialConfirmationKeysMatrix_3x2 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(3, 2, CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
-			exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(4, 4, CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
-			exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4_grp_2 = elGamalGeneratorGrp2.genRandomCiphertextMatrix(4, 4, CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
+			exponentiatedEncryptedPartialConfirmationKeysMatrix_3x2 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(3, 2,
+					CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
+			exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4 = elGamalGeneratorGrp1.genRandomCiphertextMatrix(4, 4,
+					CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
+			exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4_grp_2 = elGamalGeneratorGrp2.genRandomCiphertextMatrix(4, 4,
+					CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
 		}
 
 		@Test()
 		@DisplayName("Constructor with both matrix null")
 		void inputWithBothMatrixNull() {
 			final Exception exception = assertThrows(NullPointerException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(null, null)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(null, null)
 			);
 
 			final String expectedMessage = "Matrix of exponentiated, encrypted partial Choice Return Codes must not be null";
@@ -173,7 +176,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Constructor with Matrix of Confirmation Keys null")
 		void inputWithNullMatrixConfirmationKeys() {
 			final Exception exception = assertThrows(NullPointerException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_2x2, null)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_2x2, null)
 			);
 
 			final String expectedMessage = "Matrix of exponentiated, encrypted Confirmation Keys must not be null";
@@ -186,8 +189,8 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Constructor with Matrix of partial Choice Return Codes with columns != 4")
 		void inputWithMatrixChoiceReturnCodes_ofColsSizeDifferentThan4() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_2x2,
-						exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_2x2,
+							exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4)
 			);
 
 			final String expectedMessage = "The Matrix of exponentiated, encrypted partial Choice Return Codes must have exactly 4 columns";
@@ -200,8 +203,8 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Constructor with Matrix of Confirmation Keys with columns != 4")
 		void inputWithMatrixConfirmationKeys_ofDifferentRowSize() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4,
-						exponentiatedEncryptedPartialConfirmationKeysMatrix_3x2)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4,
+							exponentiatedEncryptedPartialConfirmationKeysMatrix_3x2)
 			);
 
 			final String expectedMessage = "The Matrix of exponentiated, encrypted Confirmation Keys must have exactly 4 columns";
@@ -214,8 +217,8 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Constructor with matrix with different row numbers")
 		void inputWithMatrix_ofDifferentSize() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_3x4,
-						exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_3x4,
+							exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4)
 			);
 
 			final String expectedMessage = "must have the same number of rows";
@@ -228,8 +231,8 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Constructor with matrix different Gq groups")
 		void inputWithMatrix_ofDifferentGroups() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4,
-						exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4_grp_2)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesInput(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4,
+							exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4_grp_2)
 			);
 
 			final String expectedMessage = "input must have the same Gq group";
@@ -247,8 +250,10 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 			assertNotNull(input);
 
-			assertEquals(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4, input.getExponentiatedEncryptedPartialChoiceReturnCodesMatrix(), "choiceReturnCodesMatrix expected");
-			assertEquals(exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4, input.getExponentiatedEncryptedConfirmationKeysMatrix(), "confirmationKeysMatrix expected");
+			assertEquals(exponentiatedEncryptedPartialChoiceReturnCodesMatrix_4x4, input.getExponentiatedEncryptedPartialChoiceReturnCodesMatrix(),
+					"choiceReturnCodesMatrix expected");
+			assertEquals(exponentiatedEncryptedPartialConfirmationKeysMatrix_4x4, input.getExponentiatedEncryptedConfirmationKeysMatrix(),
+					"confirmationKeysMatrix expected");
 		}
 	}
 
@@ -289,7 +294,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("The Vector pre-Choice Return Codes and Vector pre-Choice Return Codes null")
 		void outputWithVector_preChoiceReturnCodes_and_preVoteCastReturnCodes_are_null() {
 			final Exception exception = assertThrows(NullPointerException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(null, null)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(null, null)
 			);
 
 			final String expectedMessage = "The Vector of pre-Choice Return Codes is null";
@@ -302,7 +307,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("The Vector pre-Choice Return Codes null")
 		void outputWithVector_preVoteCastReturnCodes_is_null() {
 			final Exception exception = assertThrows(NullPointerException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(EMPTY, null)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(EMPTY, null)
 			);
 
 			final String expectedMessage = "The Vector of pre-Vote Cast Return Codes is null";
@@ -315,7 +320,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("The Vector pre-Choice Return Codes empty")
 		void outputWithVector_preChoiceReturnCodes_empty() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(EMPTY, preVoteCastReturnCodes_3)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(EMPTY, preVoteCastReturnCodes_3)
 			);
 
 			final String expectedMessage = "Vector of pre-Choice Return Codes must have more than zero elements";
@@ -328,7 +333,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("The Vector of pre-Vote Cast Return Codes empty")
 		void outputWithVector_preVoteCastReturnCodes_empty() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, EMPTY)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, EMPTY)
 			);
 
 			final String expectedMessage = "Vector of pre-Vote Cast Return Codes must have more than zero elements";
@@ -341,7 +346,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes with different size")
 		void buildInputWithChoiceReturnodesMatrix_colsDiff4() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, preVoteCastReturnCodes_3)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, preVoteCastReturnCodes_3)
 			);
 
 			final String expectedMessage = "The Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes must be of the same size";
@@ -354,7 +359,7 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 		@DisplayName("the Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes have different Gd groups")
 		void buildInputWithConfirmationKeysMatrix_rowSize() {
 			final Exception exception = assertThrows(IllegalArgumentException.class, () ->
-				new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, preVoteCastReturnCodes_4_g2)
+					new CombineEncLongCodeSharesService.CombineEncLongCodeSharesOutput(preChoiceReturnCodes_4, preVoteCastReturnCodes_4_g2)
 			);
 
 			final String expectedMessage = "Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes do not have the same group";

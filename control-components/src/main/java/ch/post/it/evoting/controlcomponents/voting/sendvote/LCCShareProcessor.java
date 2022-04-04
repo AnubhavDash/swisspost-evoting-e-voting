@@ -154,7 +154,6 @@ public class LCCShareProcessor {
 					String.format("[contextIds: %s]", contextIds));
 		}
 
-
 		// Retrieve the partially decrypted encrypted PCC previously computed.
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		final Optional<Command> command = commandRepository.findByContextIdAndContextAndNodeId(contextId,

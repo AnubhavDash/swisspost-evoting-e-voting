@@ -83,7 +83,8 @@ public class EncryptedVerifiableVoteService {
 
 		EncryptedVerifiableVoteEntity encryptedVerifiableVoteEntity = encryptedVerifiableVoteEntityRepository.findById(
 						encryptedVerifiableVotePrimayKey)
-				.orElseThrow(() -> new IllegalStateException(String.format("No entity found for the given id. [id: %s]", encryptedVerifiableVotePrimayKey)));
+				.orElseThrow(() -> new IllegalStateException(
+						String.format("No entity found for the given id. [id: %s]", encryptedVerifiableVotePrimayKey)));
 
 		ElGamalMultiRecipientCiphertext encryptedVote;
 		ElGamalMultiRecipientCiphertext exponentiatedEncryptedVote;

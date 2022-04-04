@@ -91,7 +91,6 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			confirmationKey = gqGroupGenerator.genMember();
 			ccrjReturnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
 
-
 			when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
 			when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
 

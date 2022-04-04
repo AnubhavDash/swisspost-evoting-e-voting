@@ -84,8 +84,8 @@ public class GenCMTableService {
 	}
 
 	/**
-	 * Generates the Return Codes Mapping table CMtable that allows the voting server to retrieve the short Choice Return Codes and the short
-	 * Vote Cast Return Code.
+	 * Generates the Return Codes Mapping table CMtable that allows the voting server to retrieve the short Choice Return Codes and the short Vote
+	 * Cast Return Code.
 	 *
 	 * @param context the {@link GenCMTableContext} containing necessary ids, keys and group. Non-null.
 	 * @param input   the {@link GenCMTableInput} containing all needed inputs. Non-null.
@@ -208,7 +208,8 @@ public class GenCMTableService {
 		 * @throws FailedValidationException if the {@code electionEventId}, {@code ballotId} and {@code votingCardSetId} do not comply with the UUID
 		 *                                   format.
 		 */
-		public GenCMTableContext(final GqGroup encryptionGroup, final String electionEventId, final String ballotId, final String verificationCardSetId,
+		public GenCMTableContext(final GqGroup encryptionGroup, final String electionEventId, final String ballotId,
+				final String verificationCardSetId,
 				final ElGamalMultiRecipientPrivateKey setupSecretKey) {
 			checkNotNull(encryptionGroup);
 			validateUUID(electionEventId);

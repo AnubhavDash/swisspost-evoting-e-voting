@@ -4,10 +4,10 @@
 
 package ch.post.it.evoting.controlcomponents.configuration.setupvoting;
 
-import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToByteArray;
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.math.BigInteger;
@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import org.slf4j.Logger;
@@ -26,6 +27,7 @@ import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtended;
 import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
+import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateEntity;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
@@ -42,15 +44,14 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProo
 public class GenEncLongCodeSharesService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(GenEncLongCodeSharesService.class);
 
-	private final KDFService kdfService;
 	private final ZeroKnowledgeProof zeroKnowledgeProofService;
+	private final KDFService kdfService;
 	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
-
-	private VerificationCardStateService verificationCardStateService;
+	private final VerificationCardStateService verificationCardStateService;
 
 	public GenEncLongCodeSharesService(final ZeroKnowledgeProof zeroKnowledgeProofService, final KDFService kdfService,
 			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
-			VerificationCardStateService verificationCardStateService) {
+			final VerificationCardStateService verificationCardStateService) {
 		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.kdfService = kdfService;
 		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
@@ -64,47 +65,61 @@ public class GenEncLongCodeSharesService {
 	 * @param input   the {@link GenEncLongCodeSharesInput} input, contains the verification card id, the encrypted hashed partial choice return codes
 	 *                and the encrypted hashed confirmation key of a specific voter. Non-null.
 	 * @return output the {@link GenEncLongCodeSharesOutput}, contains the output for each verification card.
-	 * @throws NullPointerException if any of the context or input are null.
+	 * @throws NullPointerException     if any of the context or input are null.
+	 * @throws IllegalArgumentException if any of the voting cards has already been generated.
 	 */
 	public GenEncLongCodeSharesOutput genEncLongCodeShares(final GenEncLongCodeSharesContext context, final GenEncLongCodeSharesInput input) {
 
 		checkNotNull(context);
 		checkNotNull(input);
 
-		final String ee = context.getElectionEventId();
+		// Context
 		final int j = context.getNodeID();
+		final String ee = context.getElectionEventId();
+		final String vcs = context.getVerificationCardSetId();
 		final GqElement g = context.getGqGroup().getGenerator();
 
-		LOGGER.info("Service: nodeID: {}, ccr#: {}", context.getNodeID(), input.getReturnCodesGenerationSecretKey());
+		LOGGER.info("Starting GenEncLongCodeShares algorithm... [nodeID: {}, electionEventId: {}, verificationCardSetId: {}]", j, ee, vcs);
 
+		// Input
+		final ZqElement k_prime_j = input.getReturnCodesGenerationSecretKey();
 		final List<String> vc = input.getVerificationCardIDs();
-		final List<ElGamalMultiRecipientPublicKey> vc_public_keys = input.getVerificationCardPublicKeys();
 		final List<ElGamalMultiRecipientCiphertext> c_pCC = input.getEncryptedHashedPartialChoiceReturnCodes();
 		final List<ElGamalMultiRecipientCiphertext> c_ck = input.getEncryptedHashedConfirmationKeys();
-		final int N_E = vc.size();
-		final ZqElement k_prime_j = input.getReturnCodesGenerationSecretKey();
-		final BigInteger q = k_prime_j.getGroup().getQ();
 
-		final List<GqElement> voterChoiceReturnCodeGenerationPublicKeys = new ArrayList<>();
-		final List<GqElement> voterVoteCastReturnCodeGenerationPublicKeys = new ArrayList<>();
-		final List<ElGamalMultiRecipientCiphertext> exponentiatedEncryptedHashedPartialChoiceReturnCodes = new ArrayList<>();
-		final List<ExponentiationProof> proofsCorrectExponentiationPartialChoiceReturnCodes = new ArrayList<>();
-		final List<ElGamalMultiRecipientCiphertext> exponentiatedEncryptedHashedConfirmationKeys = new ArrayList<>();
-		final List<ExponentiationProof> proofsCorrectExponentiationConfirmationKeys = new ArrayList<>();
+		final int N_E = vc.size();
+		final BigInteger q = g.getGroup().getQ();
+		final List<GqElement> K_j = new ArrayList<>();
+		final List<GqElement> Kc_j = new ArrayList<>();
+		final List<ElGamalMultiRecipientCiphertext> c_expPCC_j = new ArrayList<>();
+		final List<ExponentiationProof> pi_expPCC_j = new ArrayList<>();
+		final List<ElGamalMultiRecipientCiphertext> c_expCK_j = new ArrayList<>();
+		final List<ExponentiationProof> pi_expCK_j = new ArrayList<>();
+		final List<VerificationCardPublicKeyExtended> L_genVC_j = new ArrayList<>();
+
+		final List<ElGamalMultiRecipientPublicKey> vcPublicKeys = input.getVerificationCardPublicKeys();
+		final List<VerificationCardPublicKeyExtended> ids =
+				IntStream.range(0, N_E)
+						.mapToObj(id -> new VerificationCardPublicKeyExtended(ee, vc.get(id), vcs, vcPublicKeys.get(id)))
+						.collect(Collectors.toList());
+
+		// Require
+		checkArgument(!alreadyGenerated(ids), "Voting cards have already been generated.");
 
 		// Algorithm.
+		final byte[] PRK = integerToByteArray(k_prime_j.getValue());
+
 		for (int id = 0; id < N_E; id++) {
 
-			final byte[] PRK = integerToByteArray(k_prime_j.getValue());
-
 			final String vc_id = vc.get(id);
-			final ImmutableList<String> info = ImmutableList.of("VoterChoiceReturnCodeGeneration", ee, vc_id);
+
+			final ImmutableList<String> info = ImmutableList.of("VoterChoiceReturnCodeGeneration", ee, vcs, vc_id);
 
 			final ZqElement k_j_id = kdfService.KDFToZq(PRK, info, q);
 
 			final GqElement K_j_id = g.exponentiate(k_j_id);
 
-			final ImmutableList<String> info_CK = ImmutableList.of("VoterVoteCastReturnCodeGeneration", ee, vc_id);
+			final ImmutableList<String> info_CK = ImmutableList.of("VoterVoteCastReturnCodeGeneration", ee, vcs, vc_id);
 
 			final ZqElement kc_j_id = kdfService.KDFToZq(PRK, info_CK, q);
 
@@ -128,161 +143,38 @@ public class GenEncLongCodeSharesService {
 			final GroupVector<GqElement, GqGroup> exponentiationsCK = GroupVector.from(exponentiations);
 			final ExponentiationProof pi_expCK_j_id = zeroKnowledgeProofService.genExponentiationProof(basesCK, kc_j_id, exponentiationsCK, i_aux);
 
+			L_genVC_j.add(new VerificationCardPublicKeyExtended(ee, vc_id, vcs, vcPublicKeys.get(id)));
+
 			// Output.
-			voterChoiceReturnCodeGenerationPublicKeys.add(K_j_id);
-			voterVoteCastReturnCodeGenerationPublicKeys.add(Kc_j_id);
-			exponentiatedEncryptedHashedPartialChoiceReturnCodes.add(c_expPCC_j_id);
-			proofsCorrectExponentiationPartialChoiceReturnCodes.add(pi_expPCC_j_id);
-			exponentiatedEncryptedHashedConfirmationKeys.add(c_expCK_j_id);
-			proofsCorrectExponentiationConfirmationKeys.add(pi_expCK_j_id);
-
-			final ElGamalMultiRecipientPublicKey vc_id_public_key = vc_public_keys.get(id);
-
-			String verificationCardSetId = context.getVerificationCardSetId();
-			verificationCardStateService.save(ee, verificationCardSetId, vc_id);
-			verificationCardPublicKeyExtendedRepository.save(
-					new VerificationCardPublicKeyExtended(ee, vc_id, verificationCardSetId, vc_id_public_key));
+			K_j.add(K_j_id);
+			Kc_j.add(Kc_j_id);
+			c_expPCC_j.add(c_expPCC_j_id);
+			pi_expPCC_j.add(pi_expPCC_j_id);
+			c_expCK_j.add(c_expCK_j_id);
+			pi_expCK_j.add(pi_expCK_j_id);
 		}
 
-		return new GenEncLongCodeSharesOutput(
-				voterChoiceReturnCodeGenerationPublicKeys,
-				voterVoteCastReturnCodeGenerationPublicKeys,
-				exponentiatedEncryptedHashedPartialChoiceReturnCodes,
-				proofsCorrectExponentiationPartialChoiceReturnCodes,
-				exponentiatedEncryptedHashedConfirmationKeys,
-				proofsCorrectExponentiationConfirmationKeys
-		);
+		verificationCardStateService.saveAll(toVerificationCardStateEntity(L_genVC_j));
+		verificationCardPublicKeyExtendedRepository.saveAll(L_genVC_j);
+
+		return new GenEncLongCodeSharesOutput.Builder()
+				.setVoterChoiceReturnCodeGenerationPublicKeys(K_j)
+				.setVoterVoteCastReturnCodeGenerationPublicKeys(Kc_j)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodes(GroupVector.from(c_expPCC_j))
+				.setProofsCorrectExponentiationPartialChoiceReturnCodes(pi_expPCC_j)
+				.setExponentiatedEncryptedHashedConfirmationKeys(GroupVector.from(c_expCK_j))
+				.setProofsCorrectExponentiationConfirmationKeys(pi_expCK_j)
+				.build();
 	}
 
-	/**
-	 * Regroups the context values needed by the GenEncLongCodeShares algorithm.
-	 */
-	public static class GenEncLongCodeSharesContext {
-		private final String electionEventId;
-		private final String verificationCardSetId;
-		private final GqGroup gqGroup;
-		private final int nodeID;
-
-		public GenEncLongCodeSharesContext(final String electionEventId, final String verificationCardSetId, final GqGroup gqGroup,
-				final int nodeID) {
-			this.electionEventId = checkNotNull(electionEventId);
-			this.verificationCardSetId = checkNotNull(verificationCardSetId);
-			this.gqGroup = checkNotNull(gqGroup);
-			this.nodeID = nodeID;
-
-			validateUUID(electionEventId);
-			validateUUID(verificationCardSetId);
-		}
-
-		public int getNodeID() {
-			return nodeID;
-		}
-
-		public String getElectionEventId() {
-			return electionEventId;
-		}
-
-		public String getVerificationCardSetId() {
-			return verificationCardSetId;
-		}
-
-		public GqGroup getGqGroup() {
-			return gqGroup;
-		}
+	private List<VerificationCardStateEntity> toVerificationCardStateEntity(final List<VerificationCardPublicKeyExtended> LgenVCj) {
+		return LgenVCj.stream()
+				.map(item -> new VerificationCardStateEntity(item.getElectionEventId(), item.getVerificationCardSetId(),
+						item.getVerificationCardId()))
+				.collect(Collectors.toList());
 	}
 
-	/**
-	 * Regroups the input values needed by the GenEncLongCodeShares algorithm.
-	 */
-	public static class GenEncLongCodeSharesInput {
-		private final ZqElement returnCodesGenerationSecretKey;
-		private final List<String> verificationCardIDs;
-		private final List<ElGamalMultiRecipientPublicKey> verificationCardPublicKeys;
-		private final List<ElGamalMultiRecipientCiphertext> encryptedHashedPartialChoiceReturnCodes;
-		private final List<ElGamalMultiRecipientCiphertext> encryptedHashedConfirmationKeys;
-
-		public GenEncLongCodeSharesInput(
-				final ZqElement returnCodesGenerationSecretKey,
-				final List<String> verificationCardIDs,
-				final List<ElGamalMultiRecipientPublicKey> verificationCardPublicKeys,
-				final List<ElGamalMultiRecipientCiphertext> encryptedHashedPartialChoiceReturnCodes,
-				final List<ElGamalMultiRecipientCiphertext> encryptedHashedConfirmationKeys) {
-			this.returnCodesGenerationSecretKey = checkNotNull(returnCodesGenerationSecretKey);
-			this.verificationCardIDs = checkNotNull(verificationCardIDs);
-			this.verificationCardPublicKeys = checkNotNull(verificationCardPublicKeys);
-			this.encryptedHashedPartialChoiceReturnCodes = checkNotNull(encryptedHashedPartialChoiceReturnCodes);
-			this.encryptedHashedConfirmationKeys = checkNotNull(encryptedHashedConfirmationKeys);
-		}
-
-		public ZqElement getReturnCodesGenerationSecretKey() {
-			return returnCodesGenerationSecretKey;
-		}
-
-		public List<String> getVerificationCardIDs() {
-			return verificationCardIDs;
-		}
-
-		public List<ElGamalMultiRecipientPublicKey> getVerificationCardPublicKeys() {
-			return verificationCardPublicKeys;
-		}
-
-		public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedPartialChoiceReturnCodes() {
-			return encryptedHashedPartialChoiceReturnCodes;
-		}
-
-		public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedConfirmationKeys() {
-			return encryptedHashedConfirmationKeys;
-		}
-	}
-
-	/**
-	 * Regroups the output values returned by the GenEncLongCodeShares algorithm.
-	 */
-	public static class GenEncLongCodeSharesOutput {
-		private final List<GqElement> voterChoiceReturnCodeGenerationPublicKeys = new ArrayList<>();
-		private final List<GqElement> voterVoteCastReturnCodeGenerationPublicKeys = new ArrayList<>();
-		private final List<ElGamalMultiRecipientCiphertext> exponentiatedEncryptedHashedPartialChoiceReturnCodes = new ArrayList<>();
-		private final List<ExponentiationProof> proofsCorrectExponentiationPartialChoiceReturnCodes = new ArrayList<>();
-		private final List<ElGamalMultiRecipientCiphertext> exponentiatedEncryptedHashedConfirmationKeys = new ArrayList<>();
-		private final List<ExponentiationProof> proofsCorrectExponentiationConfirmationKeys = new ArrayList<>();
-
-		public GenEncLongCodeSharesOutput(
-				final List<GqElement> K_j_id,
-				final List<GqElement> Kc_j_id,
-				final List<ElGamalMultiRecipientCiphertext> c_expPCC_j_id,
-				final List<ExponentiationProof> pi_expPCC_j_id,
-				final List<ElGamalMultiRecipientCiphertext> c_expCK_j_id,
-				final List<ExponentiationProof> pi_expCK_j_id) {
-			this.voterChoiceReturnCodeGenerationPublicKeys.addAll(checkNotNull(K_j_id));
-			this.voterVoteCastReturnCodeGenerationPublicKeys.addAll(checkNotNull(Kc_j_id));
-			this.exponentiatedEncryptedHashedPartialChoiceReturnCodes.addAll(checkNotNull(c_expPCC_j_id));
-			this.proofsCorrectExponentiationPartialChoiceReturnCodes.addAll(checkNotNull(pi_expPCC_j_id));
-			this.exponentiatedEncryptedHashedConfirmationKeys.addAll(checkNotNull(c_expCK_j_id));
-			this.proofsCorrectExponentiationConfirmationKeys.addAll(checkNotNull(pi_expCK_j_id));
-		}
-
-		public final List<GqElement> getVoterChoiceReturnCodeGenerationPublicKeys() {
-			return ImmutableList.copyOf(voterChoiceReturnCodeGenerationPublicKeys);
-		}
-
-		public final List<GqElement> getVoterVoteCastReturnCodeGenerationPublicKeys() {
-			return ImmutableList.copyOf(voterVoteCastReturnCodeGenerationPublicKeys);
-		}
-
-		public final List<ElGamalMultiRecipientCiphertext> getExponentiatedEncryptedHashedPartialChoiceReturnCodes() {
-			return exponentiatedEncryptedHashedPartialChoiceReturnCodes;
-		}
-
-		public final List<ExponentiationProof> getProofsCorrectExponentiationPartialChoiceReturnCodes() {
-			return ImmutableList.copyOf(proofsCorrectExponentiationPartialChoiceReturnCodes);
-		}
-
-		public final List<ElGamalMultiRecipientCiphertext> getExponentiatedEncryptedHashedConfirmationKeys() {
-			return exponentiatedEncryptedHashedConfirmationKeys;
-		}
-
-		public final List<ExponentiationProof> getProofsCorrectExponentiationConfirmationKeys() {
-			return ImmutableList.copyOf(proofsCorrectExponentiationConfirmationKeys);
-		}
+	private boolean alreadyGenerated(final List<VerificationCardPublicKeyExtended> ids) {
+		return verificationCardPublicKeyExtendedRepository.existsByIds(ids);
 	}
 }
