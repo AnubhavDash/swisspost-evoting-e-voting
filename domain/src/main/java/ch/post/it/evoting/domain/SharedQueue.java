@@ -25,6 +25,9 @@ public class SharedQueue {
 	public static final String SETUP_TALLY_CCM_REQUEST_PATTERN = "configuration.mixing.SetupTallyCCMRequest.";
 	public static final String SETUP_TALLY_CCM_RESPONSE_PATTERN = "configuration.mixing.SetupTallyCCMResponse.";
 
+	public static final String ELECTION_CONTEXT_REQUEST_PATTERN = "configuration.electioncontext.ElectionContextRequest.";
+	public static final String ELECTION_CONTEXT_RESPONSE_PATTERN = "configuration.electioncontext.ElectionContextResponse.";
+
 	private SharedQueue() {
 		// static usage only.
 	}

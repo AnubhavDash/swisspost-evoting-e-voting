@@ -57,6 +57,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.test.annotation.DirtiesContext;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -70,11 +71,11 @@ import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.Context;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 
 @DisplayName("PartialDecryptProcessor consuming")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 	private static byte[] encryptedVotePayloadBytes;

@@ -7,6 +7,7 @@ import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidat
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -23,8 +24,8 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 
-@JsonPropertyOrder({ "electionEventId", "verificationCardSetContexts",
-		"combinedControlComponentPublicKeys,electoralBoardPublicKey,electionPublicKey, choiceReturnCodesPublicKey" })
+@JsonPropertyOrder({ "electionEventId", "verificationCardSetContexts", "combinedControlComponentPublicKeys", "electoralBoardPublicKey",
+		"electionPublicKey", "choiceReturnCodesEncryptionPublicKey", "startTime", "finishTime" })
 public class ElectionEventContext implements HashableList {
 
 	@JsonProperty
@@ -43,7 +44,13 @@ public class ElectionEventContext implements HashableList {
 	private final ElGamalMultiRecipientPublicKey electionPublicKey;
 
 	@JsonProperty
-	private final ElGamalMultiRecipientPublicKey choiceReturnCodesPublicKey;
+	private final ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey;
+
+	@JsonProperty
+	private final LocalDateTime startTime;
+
+	@JsonProperty
+	private final LocalDateTime finishTime;
 
 	@JsonCreator
 	public ElectionEventContext(
@@ -57,15 +64,21 @@ public class ElectionEventContext implements HashableList {
 					ElGamalMultiRecipientPublicKey electoralBoardPublicKey,
 			@JsonProperty("electionPublicKey")
 					ElGamalMultiRecipientPublicKey electionPublicKey,
-			@JsonProperty("choiceReturnCodesPublicKey")
-					ElGamalMultiRecipientPublicKey choiceReturnCodesPublicKey
+			@JsonProperty("choiceReturnCodesEncryptionPublicKey")
+					ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey,
+			@JsonProperty("startTime")
+					LocalDateTime startTime,
+			@JsonProperty("finishTime")
+					LocalDateTime finishTime
 
 	) {
 		checkNotNull(electoralBoardPublicKey);
 		checkNotNull(electionPublicKey);
-		checkNotNull(choiceReturnCodesPublicKey);
+		checkNotNull(choiceReturnCodesEncryptionPublicKey);
 		checkNotNull(verificationCardSetContexts);
 		checkNotNull(combinedControlComponentPublicKeys);
+		checkNotNull(startTime);
+		checkNotNull(finishTime);
 
 		checkNotNull(electionEventId);
 		validateUUID(electionEventId);
@@ -76,6 +89,8 @@ public class ElectionEventContext implements HashableList {
 				== verificationCardSetContextsSize, "VerificationCardSetContexts cannot contain duplicate BallotBoxIds.");
 		checkArgument(verificationCardSetContexts.stream().map(VerificationCardSetContext::getVerificationCardSetId).distinct().count()
 				== verificationCardSetContextsSize, "VerificationCardSetContexts cannot contain duplicate VerificationCardSetIds.");
+		checkArgument(verificationCardSetContexts.stream().map(VerificationCardSetContext::getNumberOfWriteInFields).allMatch(n -> n >= 0),
+				"VerificationCardSetContexts cannot contain negative numberOfWriteInFields.");
 
 		int combinedControlComponentPublicKeysSize = combinedControlComponentPublicKeys.size();
 		checkArgument(combinedControlComponentPublicKeysSize > 0, "CombinedControlComponentPublicKeys cannot be empty.");
@@ -96,7 +111,7 @@ public class ElectionEventContext implements HashableList {
 					return elementOne.multiply(elementTwo).multiply(elementThree).multiply(elementFour);
 				}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
 
-		checkArgument(choiceReturnCodesPublicKey.equals(combinedCCrChoiceReturnCodesPublicKeys),
+		checkArgument(choiceReturnCodesEncryptionPublicKey.equals(combinedCCrChoiceReturnCodesPublicKeys),
 				"Multiplication of the ccrChoiceReturnCodesPublicKeys must equal the choiceReturnCodesPublicKey");
 
 		List<ElGamalMultiRecipientPublicKey> ccmElectionPublicKeys = combinedControlComponentPublicKeys.stream()
@@ -117,7 +132,9 @@ public class ElectionEventContext implements HashableList {
 		this.combinedControlComponentPublicKeys = combinedControlComponentPublicKeys;
 		this.electoralBoardPublicKey = electoralBoardPublicKey;
 		this.electionPublicKey = electionPublicKey;
-		this.choiceReturnCodesPublicKey = choiceReturnCodesPublicKey;
+		this.choiceReturnCodesEncryptionPublicKey = choiceReturnCodesEncryptionPublicKey;
+		this.startTime = startTime;
+		this.finishTime = finishTime;
 	}
 
 	public String getElectionEventId() {
@@ -132,6 +149,26 @@ public class ElectionEventContext implements HashableList {
 		return combinedControlComponentPublicKeys;
 	}
 
+	public ElGamalMultiRecipientPublicKey getElectoralBoardPublicKey() {
+		return electoralBoardPublicKey;
+	}
+
+	public ElGamalMultiRecipientPublicKey getElectionPublicKey() {
+		return electionPublicKey;
+	}
+
+	public ElGamalMultiRecipientPublicKey getChoiceReturnCodesEncryptionPublicKey() {
+		return choiceReturnCodesEncryptionPublicKey;
+	}
+
+	public LocalDateTime getStartTime() {
+		return startTime;
+	}
+
+	public LocalDateTime getFinishTime() {
+		return finishTime;
+	}
+
 	@Override
 	public ImmutableList<? extends Hashable> toHashableForm() {
 		return ImmutableList.of(HashableString.from(electionEventId),
@@ -139,7 +176,9 @@ public class ElectionEventContext implements HashableList {
 				HashableList.from(combinedControlComponentPublicKeys),
 				electoralBoardPublicKey,
 				electionPublicKey,
-				choiceReturnCodesPublicKey);
+				choiceReturnCodesEncryptionPublicKey,
+				HashableString.from(startTime.toString()),
+				HashableString.from(finishTime.toString()));
 	}
 
 	@Override
@@ -153,14 +192,14 @@ public class ElectionEventContext implements HashableList {
 		ElectionEventContext that = (ElectionEventContext) o;
 		return electionEventId.equals(that.electionEventId) && verificationCardSetContexts.equals(that.verificationCardSetContexts)
 				&& combinedControlComponentPublicKeys.equals(that.combinedControlComponentPublicKeys) && electoralBoardPublicKey.equals(
-				that.electoralBoardPublicKey) && electionPublicKey.equals(that.electionPublicKey) && choiceReturnCodesPublicKey.equals(
-				that.choiceReturnCodesPublicKey);
+				that.electoralBoardPublicKey) && electionPublicKey.equals(that.electionPublicKey) && choiceReturnCodesEncryptionPublicKey.equals(
+				that.choiceReturnCodesEncryptionPublicKey) && startTime.equals(that.startTime) && finishTime.equals(that.finishTime);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(electionEventId, verificationCardSetContexts, combinedControlComponentPublicKeys, electoralBoardPublicKey,
 				electionPublicKey,
-				choiceReturnCodesPublicKey);
+				choiceReturnCodesEncryptionPublicKey, startTime, finishTime);
 	}
 }

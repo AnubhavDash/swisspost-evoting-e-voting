@@ -16,7 +16,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 
-@JsonPropertyOrder({ "verificationCardSetId", "ballotBoxId" })
+@JsonPropertyOrder({ "verificationCardSetId", "ballotBoxId", "testBallotBox", "NumberOfWriteInFields" })
 public class VerificationCardSetContext implements HashableList {
 
 	@JsonProperty
@@ -25,6 +25,12 @@ public class VerificationCardSetContext implements HashableList {
 	@JsonProperty
 	private final String ballotBoxId;
 
+	@JsonProperty
+	private final boolean testBallotBox;
+
+	@JsonProperty
+	private final Integer numberOfWriteInFields;
+
 	@JsonCreator
 	public VerificationCardSetContext(
 
@@ -32,11 +38,18 @@ public class VerificationCardSetContext implements HashableList {
 					String verificationCardSetId,
 
 			@JsonProperty("ballotBoxId")
-					String ballotBoxId) {
+					String ballotBoxId,
+
+			@JsonProperty("testBallotBox")
+					boolean testBallotBox,
+
+			@JsonProperty("numberOfWriteInFields")
+					Integer numberOfWriteInFields) {
 
 		this.verificationCardSetId = checkNotNull(verificationCardSetId);
 		this.ballotBoxId = checkNotNull(ballotBoxId);
-
+		this.testBallotBox = testBallotBox;
+		this.numberOfWriteInFields = checkNotNull(numberOfWriteInFields);
 	}
 
 	public String getVerificationCardSetId() {
@@ -47,9 +60,18 @@ public class VerificationCardSetContext implements HashableList {
 		return ballotBoxId;
 	}
 
+	public boolean getTestBallotBox() {
+		return testBallotBox;
+	}
+
+	public Integer getNumberOfWriteInFields() {
+		return numberOfWriteInFields;
+	}
+
 	@Override
 	public ImmutableList<? extends Hashable> toHashableForm() {
-		return ImmutableList.of(HashableString.from(verificationCardSetId), HashableString.from(ballotBoxId));
+		return ImmutableList.of(HashableString.from(verificationCardSetId), HashableString.from(ballotBoxId),
+				HashableString.from(String.valueOf(testBallotBox)), HashableString.from(String.valueOf(numberOfWriteInFields)));
 	}
 
 	@Override
@@ -61,11 +83,12 @@ public class VerificationCardSetContext implements HashableList {
 			return false;
 		}
 		VerificationCardSetContext that = (VerificationCardSetContext) o;
-		return verificationCardSetId.equals(that.verificationCardSetId) && ballotBoxId.equals(that.ballotBoxId);
+		return testBallotBox == that.testBallotBox && verificationCardSetId.equals(that.verificationCardSetId) && ballotBoxId.equals(that.ballotBoxId)
+				&& numberOfWriteInFields.equals(that.numberOfWriteInFields);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(verificationCardSetId, ballotBoxId);
+		return Objects.hash(verificationCardSetId, ballotBoxId, testBallotBox, numberOfWriteInFields);
 	}
 }

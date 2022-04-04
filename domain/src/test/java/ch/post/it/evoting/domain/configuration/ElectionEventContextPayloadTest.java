@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.security.cert.X509Certificate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,10 +38,10 @@ class ElectionEventContextPayloadTest {
 
 	private static final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
 	private static final HashService hashService = HashService.getInstance();
-	private static ElectionEventContextPayload electionEventContextPayload;
-	private static ObjectNode rootNode;
 	private final static GqGroup encryptionGroup = SerializationUtils.getGqGroup();
 	private static final CryptoPrimitives cryptoPrimitives = CryptoPrimitivesService.get();
+	private static ElectionEventContextPayload electionEventContextPayload;
+	private static ObjectNode rootNode;
 
 	@BeforeAll
 	static void setupAll() {
@@ -85,8 +86,11 @@ class ElectionEventContextPayloadTest {
 			return elementOne.multiply(elementTwo).multiply(elementThree).multiply(electoralBoardPublicKey.get(index));
 		}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
 
+		LocalDateTime startTime = LocalDateTime.now();
+		LocalDateTime finishTime = startTime.plusWeeks(1);
+
 		ElectionEventContext electionEventContext = new ElectionEventContext(electionEventId, verificationCardSetContexts,
-				combinedControlComponentPublicKeys, electoralBoardPublicKey, electionPublicKey, choiceReturnCodesPublicKey);
+				combinedControlComponentPublicKeys, electoralBoardPublicKey, electionPublicKey, choiceReturnCodesPublicKey, startTime, finishTime);
 
 		electionEventContextPayload = new ElectionEventContextPayload(encryptionGroup, electionEventContext);
 
@@ -110,6 +114,8 @@ class ElectionEventContextPayloadTest {
 			ObjectNode verificationCardSetContextNode = mapper.createObjectNode();
 			verificationCardSetContextNode.put("verificationCardSetId", verificationCardSetContext.getVerificationCardSetId());
 			verificationCardSetContextNode.put("ballotBoxId", verificationCardSetContext.getBallotBoxId());
+			verificationCardSetContextNode.put("testBallotBox", verificationCardSetContext.getTestBallotBox());
+			verificationCardSetContextNode.put("numberOfWriteInFields", verificationCardSetContext.getNumberOfWriteInFields());
 			verificationCardSetContextsNodes.add(verificationCardSetContextNode);
 		}
 		electionEventContextNode.set("verificationCardSetContexts", verificationCardSetContextsNodes);
@@ -155,7 +161,27 @@ class ElectionEventContextPayloadTest {
 		for (GqElement element : choiceReturnCodesPublicKey.getKeyElements()) {
 			choiceReturnCodesPublicKeyNodeElements.add("0x" + element.toHashableForm());
 		}
-		electionEventContextNode.set("choiceReturnCodesPublicKey", choiceReturnCodesPublicKeyNodeElements);
+		electionEventContextNode.set("choiceReturnCodesEncryptionPublicKey", choiceReturnCodesPublicKeyNodeElements);
+
+		ArrayNode startTimeNodeElements = mapper.createArrayNode();
+		startTimeNodeElements.add(startTime.getYear());
+		startTimeNodeElements.add(startTime.getMonthValue());
+		startTimeNodeElements.add(startTime.getDayOfMonth());
+		startTimeNodeElements.add(startTime.getHour());
+		startTimeNodeElements.add(startTime.getMinute());
+		startTimeNodeElements.add(startTime.getSecond());
+		startTimeNodeElements.add(startTime.getNano());
+		electionEventContextNode.set("startTime", startTimeNodeElements);
+
+		ArrayNode finishTimeNodeElements = mapper.createArrayNode();
+		finishTimeNodeElements.add(finishTime.getYear());
+		finishTimeNodeElements.add(finishTime.getMonthValue());
+		finishTimeNodeElements.add(finishTime.getDayOfMonth());
+		finishTimeNodeElements.add(finishTime.getHour());
+		finishTimeNodeElements.add(finishTime.getMinute());
+		finishTimeNodeElements.add(finishTime.getSecond());
+		finishTimeNodeElements.add(finishTime.getNano());
+		electionEventContextNode.set("finishTime", finishTimeNodeElements);
 
 		rootNode.set("electionEventContext", electionEventContextNode);
 
@@ -195,16 +221,21 @@ class ElectionEventContextPayloadTest {
 	private static VerificationCardSetContext generatedVerificationCardSetContext() {
 		String verificationCardSetId = cryptoPrimitives.genRandomBase16String(32);
 		String ballotBoxId = cryptoPrimitives.genRandomBase16String(32);
-		return new VerificationCardSetContext(verificationCardSetId, ballotBoxId);
+		boolean testBallotBox = Math.random() < 0.5;
+		Integer numberOfWriteInFields = 4;
+		return new VerificationCardSetContext(verificationCardSetId, ballotBoxId, testBallotBox, numberOfWriteInFields);
 	}
 
 	@Test
 	@DisplayName("test ElectionEventContext constructor validation")
 	void testInvalidElectionEventContext() {
-		VerificationCardSetContext verificationCardSetContextOne = new VerificationCardSetContext("verificationCardSetId1", "ballotBoxId1");
-		VerificationCardSetContext verificationCardSetContextTwo = new VerificationCardSetContext("verificationCardSetId1", "ballotBoxId2");
-		VerificationCardSetContext verificationCardSetContextThree = new VerificationCardSetContext("verificationCardSetId2", "ballotBoxId1");
-		VerificationCardSetContext verificationCardSetContextFour = new VerificationCardSetContext("verificationCardSetId2", "ballotBoxId4");
+		VerificationCardSetContext verificationCardSetContextOne = new VerificationCardSetContext("verificationCardSetId1", "ballotBoxId1", false, 0);
+		VerificationCardSetContext verificationCardSetContextTwo = new VerificationCardSetContext("verificationCardSetId1", "ballotBoxId2", true, 0);
+		VerificationCardSetContext verificationCardSetContextThree = new VerificationCardSetContext("verificationCardSetId2", "ballotBoxId1", false,
+				2);
+		VerificationCardSetContext verificationCardSetContextFour = new VerificationCardSetContext("verificationCardSetId2", "ballotBoxId4", true, 2);
+		VerificationCardSetContext verificationCardSetContextFive = new VerificationCardSetContext("verificationCardSetId2", "ballotBoxId4", true,
+				-2);
 
 		final String electionEventId = cryptoPrimitives.genRandomBase16String(32).toLowerCase();
 
@@ -214,9 +245,11 @@ class ElectionEventContextPayloadTest {
 		ElGamalMultiRecipientPublicKey testElectoralBoardPublicKey = SerializationUtils.getPublicKey();
 		ElGamalMultiRecipientPublicKey testElectionPublicKey = SerializationUtils.getPublicKey();
 		ElGamalMultiRecipientPublicKey testChoiceReturnCodesPublicKey = SerializationUtils.getPublicKey();
+		LocalDateTime start = LocalDateTime.now();
+		LocalDateTime finish = start.plusWeeks(1);
 		final IllegalArgumentException emptyIllegalArgumentException = assertThrows(IllegalArgumentException.class,
 				() -> new ElectionEventContext(electionEventId, duplicateVerificationCardSetIds, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertEquals("VerificationCardSetContexts cannot be empty.", emptyIllegalArgumentException.getMessage());
 
 		duplicateVerificationCardSetIds.add(verificationCardSetContextOne);
@@ -224,7 +257,7 @@ class ElectionEventContextPayloadTest {
 
 		final IllegalArgumentException duplicateVerificationCardSetIdsIllegalArgumentException = assertThrows(IllegalArgumentException.class,
 				() -> new ElectionEventContext(electionEventId, duplicateVerificationCardSetIds, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertEquals("VerificationCardSetContexts cannot contain duplicate VerificationCardSetIds.",
 				duplicateVerificationCardSetIdsIllegalArgumentException.getMessage());
 
@@ -234,9 +267,18 @@ class ElectionEventContextPayloadTest {
 
 		final IllegalArgumentException duplicateBallotBoxIdsIllegalArgumentException = assertThrows(IllegalArgumentException.class,
 				() -> new ElectionEventContext(electionEventId, duplicateBallotBoxIds, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertEquals("VerificationCardSetContexts cannot contain duplicate BallotBoxIds.",
 				duplicateBallotBoxIdsIllegalArgumentException.getMessage());
+
+		List<VerificationCardSetContext> negativeNumberOfWriteInFields = new ArrayList<>();
+		negativeNumberOfWriteInFields.add(verificationCardSetContextOne);
+		negativeNumberOfWriteInFields.add(verificationCardSetContextFive);
+		final IllegalArgumentException negativeNumberOfWriteInFieldsIllegalArgumentException = assertThrows(IllegalArgumentException.class,
+				() -> new ElectionEventContext(electionEventId, negativeNumberOfWriteInFields, emptyCombinedContoleComponentPublicKeys,
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
+		assertEquals("VerificationCardSetContexts cannot contain negative numberOfWriteInFields.",
+				negativeNumberOfWriteInFieldsIllegalArgumentException.getMessage());
 
 		List<VerificationCardSetContext> correctVerificationCardSetContexts = new ArrayList<>();
 		correctVerificationCardSetContexts.add(verificationCardSetContextOne);
@@ -245,29 +287,33 @@ class ElectionEventContextPayloadTest {
 		List<ControlComponentPublicKeys> controlComponentPublicKeys = new ArrayList<>();
 		final IllegalArgumentException emptyCombinedControlComponentPublicKeysIllegalArgumentException = assertThrows(IllegalArgumentException.class,
 				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, controlComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey));
-
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertEquals("CombinedControlComponentPublicKeys cannot be empty.",
 				emptyCombinedControlComponentPublicKeysIllegalArgumentException.getMessage());
 
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(null, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(electionEventId, null, emptyCombinedContoleComponentPublicKeys, testElectoralBoardPublicKey,
-						testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, null, testElectoralBoardPublicKey,
-						testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys, null,
-						testElectionPublicKey, testChoiceReturnCodesPublicKey));
+						testElectionPublicKey, testChoiceReturnCodesPublicKey, start, finish));
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, null, testChoiceReturnCodesPublicKey));
+						testElectoralBoardPublicKey, null, testChoiceReturnCodesPublicKey, start, finish));
 		assertThrows(NullPointerException.class,
 				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys,
-						testElectoralBoardPublicKey, testElectionPublicKey, null));
-
+						testElectoralBoardPublicKey, testElectionPublicKey, null, start, finish));
+		assertThrows(NullPointerException.class,
+				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys,
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, null, finish));
+		assertThrows(NullPointerException.class,
+				() -> new ElectionEventContext(electionEventId, correctVerificationCardSetContexts, emptyCombinedContoleComponentPublicKeys,
+						testElectoralBoardPublicKey, testElectionPublicKey, testChoiceReturnCodesPublicKey, start, null));
 	}
 }
