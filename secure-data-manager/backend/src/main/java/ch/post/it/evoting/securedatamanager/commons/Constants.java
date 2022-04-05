@@ -191,7 +191,7 @@ public final class Constants {
 
 	public static final int SMART_CARD_LABEL_MAX_LENGTH = 32;
 
-	public static final int SVK_LENGTH = 20;
+	public static final int SVK_LENGTH = 24;
 
 	public static final String SVK_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 
