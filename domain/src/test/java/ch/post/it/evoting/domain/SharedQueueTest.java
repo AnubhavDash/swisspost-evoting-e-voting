@@ -5,6 +5,7 @@ package ch.post.it.evoting.domain;
 
 import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_RESPONSE_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.CREATE_LVCC_SHARE_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.ELECTION_CONTEXT_RESPONSE_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -25,7 +26,8 @@ class SharedQueueTest {
 		assertAll(
 				() -> assertEquals(CREATE_LVCC_SHARE_RESPONSE_PATTERN, SharedQueue.fromName("CREATE_LVCC_SHARE_RESPONSE_PATTERN")),
 				() -> assertEquals(CREATE_LCC_SHARE_RESPONSE_PATTERN, SharedQueue.fromName("CREATE_LCC_SHARE_RESPONSE_PATTERN")),
-				() -> assertEquals(PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN, SharedQueue.fromName("PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN"))
+				() -> assertEquals(PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN, SharedQueue.fromName("PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN")),
+				() -> assertEquals(ELECTION_CONTEXT_RESPONSE_PATTERN, SharedQueue.fromName("ELECTION_CONTEXT_RESPONSE_PATTERN"))
 		);
 	}
 }

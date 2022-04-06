@@ -3,11 +3,14 @@
  */
 package ch.post.it.evoting.controlcomponents.configuration.electioncontext;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.UncheckedIOException;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 
 @Service
+@Transactional
 public class ElectionContextService {
 
 	private final ObjectMapper objectMapper;
@@ -56,5 +60,14 @@ public class ElectionContextService {
 				.setFinishTime(electionEventContext.getFinishTime())
 				.build();
 		electionContextRepository.save(electionContextEntity);
+	}
+
+	public ElectionContextEntity load(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final Optional<ElectionContextEntity> electionContextEntity = electionContextRepository.findById(electionEventId);
+
+		return electionContextEntity.orElseThrow(
+				() -> new IllegalStateException(String.format("Election context entity not found. [electionEventId: %s]", electionEventId)));
 	}
 }

@@ -82,6 +82,24 @@ public abstract class IntegrationTestSupport {
 	protected static final String GEN_KEYS_RESPONSE_QUEUE_4 = "configuration.return-codes.GenKeysCCRResponse.4";
 
 
+	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY_1 = "configuration.electioncontext.ElectionContextRequest.1";
+	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_1 = "configuration.electioncontext.ElectionContextResponse.1";
+	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY_2 = "configuration.electioncontext.ElectionContextRequest.2";
+	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_2 = "configuration.electioncontext.ElectionContextResponse.2";
+	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY_3 = "configuration.electioncontext.ElectionContextRequest.3";
+	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_3 = "configuration.electioncontext.ElectionContextResponse.3";
+	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY_4 = "configuration.electioncontext.ElectionContextRequest.4";
+	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_4 = "configuration.electioncontext.ElectionContextResponse.4";
+
+	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE_1 = "configuration.electioncontext.ElectionContextRequest.1";
+	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_1 = "configuration.electioncontext.ElectionContextResponse.1";
+	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE_2 = "configuration.electioncontext.ElectionContextRequest.2";
+	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_2 = "configuration.electioncontext.ElectionContextResponse.2";
+	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE_3 = "configuration.electioncontext.ElectionContextRequest.3";
+	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_3 = "configuration.electioncontext.ElectionContextResponse.3";
+	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE_4 = "configuration.electioncontext.ElectionContextRequest.4";
+	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_4 = "configuration.electioncontext.ElectionContextResponse.4";
+
 
 	// These must match the ids in the test jsons.
 	protected static final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
@@ -136,6 +154,15 @@ public abstract class IntegrationTestSupport {
 			.withQueue(GEN_KEYS_REQUEST_QUEUE_4, false, true, new HashMap<>())
 			.withQueue(GEN_KEYS_RESPONSE_QUEUE_4, false, true, new HashMap<>())
 
+			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE_1, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE_1, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE_2, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE_2, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE_3, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE_3, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE_4, false, true, new HashMap<>())
+			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE_4, false, true, new HashMap<>())
+
 			.withExchange(RABBITMQ_EXCHANGE, "direct", false, false, true, new HashMap<>())
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_REQUEST_QUEUE_1, new HashMap<>(), PARTIAL_DECRYPT_REQUEST_ROUTING_KEY_1, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_RESPONSE_QUEUE_1, new HashMap<>(), PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY_1, DESTINATION_TYPE)
@@ -145,6 +172,15 @@ public abstract class IntegrationTestSupport {
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_RESPONSE_QUEUE_3, new HashMap<>(), PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY_3, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_REQUEST_QUEUE_4, new HashMap<>(), PARTIAL_DECRYPT_REQUEST_ROUTING_KEY_4, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_RESPONSE_QUEUE_4, new HashMap<>(), PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY_4, DESTINATION_TYPE)
+
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE_1, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY_1, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE_1, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_1, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE_2, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY_2, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE_2, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_2, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE_3, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY_3, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE_3, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_3, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE_4, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY_4, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE_4, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_4, DESTINATION_TYPE)
 			.withUser("user", "password")
 			.waitingFor(Wait.forListeningPort());
 

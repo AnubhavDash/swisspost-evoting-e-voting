@@ -7,10 +7,13 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -19,10 +22,7 @@ import java.util.stream.IntStream;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -40,6 +40,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandRepository;
+import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVotePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.IntegrationTestSupport;
@@ -47,16 +48,13 @@ import ch.post.it.evoting.votingserver.messagebrokerorchestrator.IntegrationTest
 @DisplayName("ReturnCodesPartialDecryptContributionsControllerIT end to end integration test")
 class ReturnCodesPartialDecryptContributionsControllerIT extends IntegrationTestSupport {
 
+	private static ObjectMapper domainMapper;
 	@Autowired
 	CommandRepository commandRepository;
-
 	@Autowired
 	private WebTestClient webTestClient;
-
 	@Autowired
 	private RabbitTemplate rabbitTemplate;
-
-	private static ObjectMapper domainMapper;
 
 	@BeforeAll
 	public static void setup() {
@@ -66,6 +64,9 @@ class ReturnCodesPartialDecryptContributionsControllerIT extends IntegrationTest
 	@Test
 	@DisplayName("Process EncryptedVerifiableVotePayload, happy path")
 	void firstTimeCommand() throws IOException, InterruptedException {
+
+		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
+		final Context context = Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC;
 
 		final CountDownLatch webClientCountDownLatch = new CountDownLatch(1);
 
@@ -95,9 +96,11 @@ class ReturnCodesPartialDecryptContributionsControllerIT extends IntegrationTest
 		});
 
 		//Wait until the outbound (direction message broker) requests have been saved in the database
-		await().atMost(300, SECONDS).until(() -> commandRepository.findAll().iterator().hasNext());
+		await().atMost(300, SECONDS).until(() -> commandRepository.existsByContextIdAndContext(contextId, context.toString()));
 
-		final Command command = commandRepository.findAll().iterator().next();
+		final Optional<Command> optionalCommand = commandRepository.findByContextIdAndContextAndNodeId(contextId, context.toString(), 1);
+		assertTrue(optionalCommand.isPresent());
+		final Command command = optionalCommand.get();
 		final String correlationId = command.getCorrelationId();
 
 		final Resource ccPayloadsResource = new ClassPathResource("voting/sendvote/partially-decrypted-encrypted-pcc-payloads.json");

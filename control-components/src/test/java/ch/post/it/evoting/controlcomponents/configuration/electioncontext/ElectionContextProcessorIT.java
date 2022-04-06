@@ -65,9 +65,6 @@ class ElectionContextProcessorIT extends VotingIntegrationTestBase {
 	@SpyBean
 	private ElectionContextService electionContextService;
 
-	@SpyBean
-	private ElectionContextRepository electionContextRepository;
-
 	@BeforeAll
 	static void setUpAll(
 			@Autowired
@@ -105,16 +102,6 @@ class ElectionContextProcessorIT extends VotingIntegrationTestBase {
 
 		verify(electionContextProcessor, after(5000).times(1)).onMessage(any());
 		verify(electionContextService, times(1)).save(any());
-		verify(electionContextRepository, times(1)).save(any());
-
-		final Optional<ElectionContextEntity> electionContextEntity = electionContextRepository.findById(electionEventId);
-		assertTrue(electionContextEntity.isPresent());
-		assertNotNull(electionContextEntity.get().getElectionPublicKey());
-		assertNotNull(electionContextEntity.get().getCombinedControlComponentPublicKeys());
-		assertNotNull(electionContextEntity.get().getChoiceReturnCodesEncryptionPublicKey());
-		assertNotNull(electionContextEntity.get().getElectoralBoardPublicKey());
-		assertNotNull(electionContextEntity.get().getStartTime());
-		assertNotNull(electionContextEntity.get().getFinishTime());
 
 		final CommandId commandId =
 				new CommandId.Builder()
