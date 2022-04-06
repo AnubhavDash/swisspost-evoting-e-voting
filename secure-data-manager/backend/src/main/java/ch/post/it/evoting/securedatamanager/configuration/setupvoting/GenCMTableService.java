@@ -134,35 +134,31 @@ public class GenCMTableService {
 
 		for (int id = 0; id < N_E; id++) {
 
+			final List<String> CC_id = randomService.genUniqueDecimalStrings(L_CC, n);
 			final ElGamalMultiRecipientMessage pC_id = elGamalService.getMessage(c_pC.get(id), sk_setup);
 
 			final String vc_id = vc.get(id);
-			final List<String> CC_id = new ArrayList<>();
 
 			for (int k = 0; k < n; k++) {
 				final GqElement pC_id_k = pC_id.get(k);
 				final byte[] lCC_id_k = hashService.recursiveHash(pC_id_k, HashableString.from(vc_id), HashableString.from(ee),
 						HashableString.from(combinedCorrectnessInformation.getCorrectnessIdForVotingOptionIndex(k)));
 
-				final String CC_id_k = randomService.genRandomBase10String(L_CC);
-
 				final byte[] skcc_id_k = kdfService.KDF(lCC_id_k, ImmutableList.of(), KEY_DERIVATION_BYTE_LENGTH);
 
-				final SymmetricCiphertext ctCC_id_k = symmetricService.genCiphertextSymmetric(skcc_id_k, stringToByteArray(CC_id_k),
+				final SymmetricCiphertext ctCC_id_k = symmetricService.genCiphertextSymmetric(skcc_id_k, stringToByteArray(CC_id.get(k)),
 						Collections.emptyList());
 
 				final String lCC_id_k_HB64 = Base64.getEncoder().encodeToString(hashService.recursiveHash(HashableByteArray.from(lCC_id_k)));
 				final String ctCC_id_k_B64 = Base64.getEncoder().encodeToString(Bytes.concat(ctCC_id_k.getCiphertext(), ctCC_id_k.getNonce()));
 				CMtable.put(lCC_id_k_HB64, ctCC_id_k_B64);
-
-				CC_id.add(CC_id_k);
 			}
 
 			final ElGamalMultiRecipientMessage pVCC_id = elGamalService.getMessage(c_pVCC.get(id), sk_setup);
 
 			final byte[] lVCC_id = hashService.recursiveHash(pVCC_id, HashableString.from(vc_id), HashableString.from(ee));
 
-			final String VCC_id = randomService.genRandomBase10String(L_VCC);
+			final String VCC_id = randomService.genUniqueDecimalStrings(L_VCC, 1).get(0);
 
 			final byte[] skvcc_id = kdfService.KDF(lVCC_id, ImmutableList.of(), KEY_DERIVATION_BYTE_LENGTH);
 

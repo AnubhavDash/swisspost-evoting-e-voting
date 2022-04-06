@@ -375,7 +375,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 			String BCK_id;
 
 			do {
-				BCK_id = cryptoPrimitives.genRandomBase10String(l_BCK);
+				BCK_id = cryptoPrimitives.genUniqueDecimalStrings(l_BCK, 1).get(0);
 			} while (stringToInteger(BCK_id).equals(BigInteger.ZERO));
 
 			// Compute c_ck_id.
