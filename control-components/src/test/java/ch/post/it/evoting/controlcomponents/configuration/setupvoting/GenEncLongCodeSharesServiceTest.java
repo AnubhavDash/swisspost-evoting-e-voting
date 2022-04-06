@@ -28,7 +28,7 @@ import org.junit.jupiter.api.TestInstance;
 
 import com.google.common.base.Throwables;
 
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
+import ch.post.it.evoting.controlcomponents.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -84,8 +84,8 @@ class GenEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 	@BeforeEach
 	void setup() {
-		genEncLongCodeSharesService = new GenEncLongCodeSharesService(zeroKnowledgeProofService, kdfService,
-				verificationCardPublicKeyExtendedRepository, verificationCardStateService);
+		genEncLongCodeSharesService = new GenEncLongCodeSharesService(kdfService, zeroKnowledgeProofService, verificationCardStateService,
+				verificationCardPublicKeyExtendedRepository);
 
 		returnCodesGenerationSecretKey = zqGroupGenerator.genRandomZqElementMember();
 		verificationCardIDs = VERIFICATION_CARD_IDS;

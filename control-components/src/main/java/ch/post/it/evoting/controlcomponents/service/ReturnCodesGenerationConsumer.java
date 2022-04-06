@@ -31,6 +31,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeys;
+import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeysService;
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.configuration.setupvoting.GenEncLongCodeSharesContext;
@@ -43,11 +45,10 @@ import ch.post.it.evoting.controlcomponents.domain.AllowListRepository;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtended;
 import ch.post.it.evoting.controlcomponents.domain.CombinedCorrectnessInformationExtendedRepository;
 import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnessInformationExtendedPrimaryKey;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
+import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.service.exception.MissingSignatureException;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.Exponent;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ChoiceCodeGenerationDTO;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
@@ -59,8 +60,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKe
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
-import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
-import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.domain.election.model.messaging.InvalidSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
@@ -78,35 +77,39 @@ public class ReturnCodesGenerationConsumer {
 	private static final int l_HB64 = 44;
 
 	private final RabbitTemplate rabbitTemplate;
-	private final ReturnCodesKeyRepository returnCodesKeyRepository;
+	private final KeysManager keysManager;
 	private final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final ObjectMapper objectMapper;
 	private final AllowListRepository allowListRepository;
 	private final ElectionSigningKeysService electionSigningKeysService;
-	@Value("${keys.nodeId:defCcxId}")
-	private String controlComponentId;
-	@Value("${nodeID}")
-	private int nodeID;
+	private final CcrjReturnCodesKeysService ccrjReturnCodesKeysService;
 	private final GenEncLongCodeSharesService genEncLongCodeSharesService;
 
+	@Value("${keys.nodeId:defCcxId}")
+	private String controlComponentId;
+
+	@Value("${nodeID}")
+	private int nodeID;
+
 	public ReturnCodesGenerationConsumer(final RabbitTemplate rabbitTemplate,
-			final ReturnCodesKeyRepository returnCodesKeyRepository,
+			final KeysManager keysManager,
 			final CombinedCorrectnessInformationExtendedRepository combinedCorrectnessInformationExtendedRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final ObjectMapper objectMapper,
 			final AllowListRepository allowListRepository,
 			final ElectionSigningKeysService electionSigningKeysService,
+			final CcrjReturnCodesKeysService ccrjReturnCodesKeysService,
 			final GenEncLongCodeSharesService genEncLongCodeSharesService) {
 
 		this.rabbitTemplate = rabbitTemplate;
-		this.returnCodesKeyRepository = returnCodesKeyRepository;
+		this.keysManager = keysManager;
 		this.combinedCorrectnessInformationExtendedRepository = combinedCorrectnessInformationExtendedRepository;
 		this.payloadSignatureService = payloadSignatureService;
 		this.objectMapper = objectMapper;
 		this.allowListRepository = allowListRepository;
-
 		this.electionSigningKeysService = electionSigningKeysService;
+		this.ccrjReturnCodesKeysService = ccrjReturnCodesKeysService;
 		this.genEncLongCodeSharesService = genEncLongCodeSharesService;
 	}
 
@@ -128,13 +131,10 @@ public class ReturnCodesGenerationConsumer {
 
 		try {
 			validateSignature(payload);
-
 			final String electionEventId = payload.getElectionEventId();
 			final String verificationCardSetId = payload.getVerificationCardSetId();
-			final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey = getCcrjReturnCodesGenerationSecretKey(electionEventId,
-					verificationCardSetId);
-			final ZpSubgroup group = ccrjReturnCodesGenerationSecretKey.getGroup();
-			final GqGroup gqGroup = new GqGroup(group.getP(), group.getQ(), group.getG());
+			final CcrjReturnCodesKeys ccrjReturnCodesKeys = ccrjReturnCodesKeysService.load(nodeID, electionEventId);
+			final GqGroup gqGroup = ccrjReturnCodesKeys.getCcrjChoiceReturnCodesEncryptionKeyPair().getGroup();
 
 			final GenEncLongCodeSharesContext context = new GenEncLongCodeSharesContext.Builder()
 					.electionEventId(electionEventId)
@@ -144,7 +144,7 @@ public class ReturnCodesGenerationConsumer {
 					.build();
 
 			final GenEncLongCodeSharesInput input = new GenEncLongCodeSharesInput.Builder()
-					.returnCodesGenerationSecretKey(toZqElement(ccrjReturnCodesGenerationSecretKey))
+					.returnCodesGenerationSecretKey(ccrjReturnCodesKeys.getCcrjReturnCodesGenerationSecretKey())
 					.verificationCardIDs(getVerificationCardIDs(payload))
 					.verificationCardPublicKeys(getVerificationCardPublicKeys(payload))
 					.encryptedHashedPartialChoiceReturnCodes(getEncryptedHashedPartialChoiceReturnCodes(payload))
@@ -238,12 +238,6 @@ public class ReturnCodesGenerationConsumer {
 		return returnCodeGenerationOutputs;
 	}
 
-	private ZqElement toZqElement(final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey) {
-		final Exponent exponent = checkNotNull(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
-
-		return ZqElement.create(exponent.getValue(), new ZqGroup(exponent.getQ()));
-	}
-
 	private List<String> getVerificationCardIDs(final ReturnCodeGenerationRequestPayload payload) {
 		final List<ReturnCodeGenerationInput> returnCodeGenerationInputs = payload.getReturnCodeGenerationInputs();
 
@@ -285,7 +279,7 @@ public class ReturnCodesGenerationConsumer {
 			throw new MissingSignatureException(payloadId);
 		}
 
-		final boolean isPayloadSignatureValid = payloadSignatureService.verify(payload, returnCodesKeyRepository.getPlatformCACertificate());
+		final boolean isPayloadSignatureValid = payloadSignatureService.verify(payload, keysManager.getPlatformCACertificate());
 
 		if (!isPayloadSignatureValid) {
 			LOGGER.warn("REJECTED payload {} because the signature is not valid.", payloadId);
@@ -312,12 +306,6 @@ public class ReturnCodesGenerationConsumer {
 		return payloadAllowList;
 	}
 
-	private ElGamalPrivateKey getCcrjReturnCodesGenerationSecretKey(final String electionEventId, final String verificationCardSetId)
-			throws KeyManagementException {
-
-		return returnCodesKeyRepository.getCcrjReturnCodesGenerationSecretKey(electionEventId, verificationCardSetId);
-	}
-
 	private void sendResponse(final String electionEventId, final String verificationCardSetId, final GqGroup gqGroup,
 			final ChoiceCodeGenerationDTO<ReturnCodeGenerationRequestPayload> choiceCodeGenerationDTO,
 			final List<ReturnCodeGenerationOutput> returnCodeGenerationOutputList) throws KeyManagementException, PayloadSignatureException {
@@ -329,9 +317,9 @@ public class ReturnCodesGenerationConsumer {
 				returnCodeGenerationOutputList, nodeID);
 
 		// Sign response payload.
-		final ReturnCodeGenerationResponsePayload signedPayload = payloadSignatureService.sign(responsePayload,
-				electionSigningKeysService.getElectionSigningPrivateKey(electionEventId),
-				electionSigningKeysService.getElectionSigningCertificateChain(electionEventId));
+		final ElectionSigningKeys electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
+		final ReturnCodeGenerationResponsePayload signedPayload = payloadSignatureService.sign(responsePayload, electionSigningKeys.privateKey(),
+				electionSigningKeys.certificateChain());
 
 		LOGGER.info(
 				"Successfully signed the payload after the Return Code generation for electionEventId {}, verificationCardSetId {} and chunkID {}.",

@@ -14,7 +14,7 @@ import javax.persistence.Table;
 import javax.persistence.Version;
 
 @Entity
-@Table(name = "CC_ALLOW_LIST")
+@Table(name = "ALLOW_LIST")
 @IdClass(AllowListEntityPrimaryKey.class)
 public class AllowListEntity {
 

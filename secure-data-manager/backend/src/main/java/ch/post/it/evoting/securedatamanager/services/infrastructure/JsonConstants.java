@@ -46,6 +46,8 @@ public final class JsonConstants {
 
 	public static final String STATUS = "status";
 
+	public static final String HOST_MODE = "hostMode";
+
 	public static final String TEST = "test";
 
 	public static final String ELECTION_EVENT = "electionEvent";

@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
@@ -39,10 +38,12 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
-import ch.post.it.evoting.securedatamanager.commons.PathResolver;
+import ch.post.it.evoting.securedatamanager.configuration.ControlComponentPublicKeysService;
 import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenSetupEncryptionKeysService;
+import ch.post.it.evoting.securedatamanager.services.application.exception.CCKeysNotExistException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.generator.DataGeneratorResponse;
 import ch.post.it.evoting.securedatamanager.services.domain.service.ElectionEventDataGeneratorService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.PathResolver;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
 /**
@@ -65,6 +66,8 @@ class ElectionEventServiceTest {
 	private ConfigurationEntityStatusService configurationEntityStatusService;
 	@Mock
 	private ElectionEventDataGeneratorService electionEventDataGeneratorServiceMock;
+	@Mock
+	private ControlComponentPublicKeysService controlComponentPublicKeysService;
 
 	@InjectMocks
 	private ElectionEventService electionEventService;
@@ -82,11 +85,13 @@ class ElectionEventServiceTest {
 	}
 
 	@Test
-	void createElectionEventGenerateFails() throws IOException {
+	void createElectionEventGenerateFails() throws IOException, CCKeysNotExistException {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 
-			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(Paths.get("test"));
+			when(controlComponentPublicKeysService.exist(anyString())).thenReturn(true);
+
+			when(pathResolver.resolveOfflinePath(anyString())).thenReturn(Paths.get("test"));
 
 			final BigInteger p = new BigInteger("11");
 			final BigInteger q = new BigInteger("5");
@@ -109,13 +114,15 @@ class ElectionEventServiceTest {
 	@Test
 	void create(
 			@TempDir
-			final Path tempDir) throws IOException {
+			final Path tempDir) throws IOException, CCKeysNotExistException {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 
-			when(pathResolver.resolve(eq(Constants.CONFIG_FILES_BASE_DIR), anyString())).thenReturn(tempDir);
-			final Path outputPath = tempDir.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
-			Files.createDirectories(outputPath);
+			when(controlComponentPublicKeysService.exist(anyString())).thenReturn(true);
+
+			final Path offlinePath = tempDir.resolve(Constants.CONFIG_DIR_NAME_OFFLINE);
+			Files.createDirectories(offlinePath);
+			when(pathResolver.resolveOfflinePath(anyString())).thenReturn(offlinePath);
 
 			final BigInteger p = BigInteger.valueOf(11);
 			final BigInteger q = BigInteger.valueOf(5);
@@ -132,7 +139,7 @@ class ElectionEventServiceTest {
 			when(configurationEntityStatusService.update(anyString(), anyString(), any())).thenReturn("");
 
 			assertTrue(electionEventService.create("").isSuccessful());
-			assertTrue(Files.exists(outputPath.resolve(Constants.SETUP_SECRET_KEY_FILE_NAME)));
+			assertTrue(Files.exists(offlinePath.resolve(Constants.SETUP_SECRET_KEY_FILE_NAME)));
 		}
 	}
 }

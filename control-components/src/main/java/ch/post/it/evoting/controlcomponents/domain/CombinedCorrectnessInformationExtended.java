@@ -19,7 +19,7 @@ import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnes
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 
 @Entity
-@Table(name = "CC_COMBINED_CORRECTNESS_INFORMATION")
+@Table(name = "COMBINED_CORRECTNESS_INFORMATION")
 @IdClass(CombinedCorrectnessInformationExtendedPrimaryKey.class)
 public class CombinedCorrectnessInformationExtended {
 

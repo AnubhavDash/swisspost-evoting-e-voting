@@ -36,10 +36,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeyServicesMock;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.controlcomponents.keymanagement.NodeKeysActivator;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetState;
@@ -62,17 +62,23 @@ class MixDecryptMessageConsumerTest {
 			BigInteger.valueOf(2));
 
 	private static final ElGamalGenerator elGamalGenerator = new ElGamalGenerator(gqGroup);
-	@Autowired
-	NodeKeysActivator nodeKeysActivator;
+
+	private static ElGamalMultiRecipientPublicKey electionPublicKey;
+
 	private MixnetInitialPayload payload;
+
 	@Autowired
 	private KeysManager keysManager;
+
 	@Autowired
 	private ObjectMapper objectMapper;
+
 	@Autowired
 	private MixDecryptMessageConsumer mixDecryptMessageConsumer;
+
 	@Autowired
 	private CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
+
 	@MockBean
 	private RabbitTemplate rabbitTemplate;
 
@@ -82,12 +88,13 @@ class MixDecryptMessageConsumerTest {
 	@BeforeEach
 	void setup() throws PayloadSignatureException, KeyManagementException {
 		final List<ElGamalMultiRecipientCiphertext> encryptedVotes = new ArrayList<>(elGamalGenerator.genRandomCiphertextVector(2, 1));
-		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalGenerator.genRandomPublicKey(1);
+		electionPublicKey = elGamalGenerator.genRandomPublicKey(1);
 
 		payload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, encryptedVotes, electionPublicKey);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
-		payload = cryptolibPayloadSignatureService.sign(payload, electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID), certificateChain);
+		final ElectionSigningKeys electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(ELECTION_EVENT_ID);
+		payload = cryptolibPayloadSignatureService.sign(payload, electionSigningKeys.privateKey(), certificateChain);
 	}
 
 	@Test
@@ -131,21 +138,14 @@ class MixDecryptMessageConsumerTest {
 	@Test
 	void onMessageWithIncompatibleArguments()
 			throws IOException, KeyManagementException, PayloadSignatureException {
-		final GqGroup otherGqGroup = new GqGroup(new BigInteger(
-				"22588801568735561413035633152679913053449200833478689904902877673687016391844561133376032309307885537704777240609087377993341380751697605235541131273868440070920362148431866829787784445019147999379498503693247429579480289226602748397335327890884464685051682703709742724121783217827040722415360103179289160056581759372475845985438977307323570530753362027145384124771826114651710264766437273044759690955051982839684910462609395741692689616014805965573558015387956017183286848440036954926101719205598449898400180082053755864070690174202432196678045052744337832802051787273056312757384654145455745603262082348042780103679"),
-				new BigInteger(
-						"11294400784367780706517816576339956526724600416739344952451438836843508195922280566688016154653942768852388620304543688996670690375848802617770565636934220035460181074215933414893892222509573999689749251846623714789740144613301374198667663945442232342525841351854871362060891608913520361207680051589644580028290879686237922992719488653661785265376681013572692062385913057325855132383218636522379845477525991419842455231304697870846344808007402982786779007693978008591643424220018477463050859602799224949200090041026877932035345087101216098339022526372168916401025893636528156378692327072727872801631041174021390051839"),
-				BigInteger.valueOf(2));
 
-		final ElGamalGenerator otherGenerator = new ElGamalGenerator(otherGqGroup);
-		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(otherGenerator.genRandomCiphertextVector(2, 1));
-		final ElGamalMultiRecipientPublicKey otherElectionPublicKey = otherGenerator.genRandomPublicKey(1);
-		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, otherGqGroup, otherEncryptedVotes, otherElectionPublicKey);
+		final List<ElGamalMultiRecipientCiphertext> otherEncryptedVotes = new ArrayList<>(elGamalGenerator.genRandomCiphertextVector(2, 2));
+		final MixnetInitialPayload otherPayload = new MixnetInitialPayload(ELECTION_EVENT_ID, BALLOT_BOX_ID, gqGroup, otherEncryptedVotes,
+				electionPublicKey);
 		final X509Certificate[] certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 		final MixnetInitialPayload otherSignedPayload = cryptolibPayloadSignatureService.sign(otherPayload,
-				electionSigningKeysService.getElectionSigningPrivateKey(ELECTION_EVENT_ID),
-				certificateChain);
+				electionSigningKeysService.getElectionSigningKeys(ELECTION_EVENT_ID).privateKey(), certificateChain);
 
 		final MixnetState mixnetState = new MixnetState(1, otherSignedPayload, 5, null);
 		final Message message = createMessage(mixnetState);
@@ -154,7 +154,7 @@ class MixDecryptMessageConsumerTest {
 
 		final MixnetState outputMixnetState = getOutputMixnetState();
 		assertErrorMessage(mixnetState, outputMixnetState,
-				"Incompatible input arguments: The remaining election public key and the ccm election key must have the same group.");
+				"Incompatible input arguments: The ciphertexts size must be equal to the number of allowed write-ins + 1.");
 	}
 
 	/**
@@ -215,7 +215,7 @@ class MixDecryptMessageConsumerTest {
 
 		@Bean
 		@Primary
-		public KeysManager getMockKeyManager() throws GeneralCryptoLibException, KeyManagementException {
+		public KeysManager getMockKeyManager() throws GeneralCryptoLibException {
 			return KEY_SERVICES_MOCK.keyManager();
 		}
 

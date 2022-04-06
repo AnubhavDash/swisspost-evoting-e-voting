@@ -1,7 +1,6 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-
 package ch.post.it.evoting.controlcomponents.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
@@ -18,15 +17,13 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Streams;
 
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtended;
-import ch.post.it.evoting.controlcomponents.domain.VerificationCardPublicKeyExtendedRepository;
+import ch.post.it.evoting.controlcomponents.VerificationCardPublicKeyExtended;
+import ch.post.it.evoting.controlcomponents.VerificationCardPublicKeyExtendedRepository;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateEntity;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -42,20 +39,21 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProo
 @SuppressWarnings("java:S117")
 @Service
 public class GenEncLongCodeSharesService {
-	private static final Logger LOGGER = LoggerFactory.getLogger(GenEncLongCodeSharesService.class);
 
-	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final KDFService kdfService;
-	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
+	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 	private final VerificationCardStateService verificationCardStateService;
+	private final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository;
 
-	public GenEncLongCodeSharesService(final ZeroKnowledgeProof zeroKnowledgeProofService, final KDFService kdfService,
-			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository,
-			final VerificationCardStateService verificationCardStateService) {
-		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
+	public GenEncLongCodeSharesService(
+			final KDFService kdfService,
+			final ZeroKnowledgeProof zeroKnowledgeProofService,
+			final VerificationCardStateService verificationCardStateService,
+			final VerificationCardPublicKeyExtendedRepository verificationCardPublicKeyExtendedRepository) {
 		this.kdfService = kdfService;
-		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
+		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 		this.verificationCardStateService = verificationCardStateService;
+		this.verificationCardPublicKeyExtendedRepository = verificationCardPublicKeyExtendedRepository;
 	}
 
 	/**
@@ -78,8 +76,6 @@ public class GenEncLongCodeSharesService {
 		final String ee = context.getElectionEventId();
 		final String vcs = context.getVerificationCardSetId();
 		final GqElement g = context.getGqGroup().getGenerator();
-
-		LOGGER.info("Starting GenEncLongCodeShares algorithm... [nodeID: {}, electionEventId: {}, verificationCardSetId: {}]", j, ee, vcs);
 
 		// Input
 		final ZqElement k_prime_j = input.getReturnCodesGenerationSecretKey();

@@ -9,6 +9,7 @@ import static ch.post.it.evoting.domain.SharedQueue.CREATE_LVCC_SHARE_RESPONSE_P
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.security.KeyManagementException;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
@@ -29,12 +30,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.EncryptionParametersService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.Context;
@@ -54,13 +55,13 @@ public class LVCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LVCCShareProcessor.class);
 
-	private final KeysManager keysManager;
+	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
 	private final LVCCShareService lvccShareService;
-	private final ElectionSigningKeysService electionSigningKeysService;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final ObjectMapper objectMapper;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ElectionSigningKeysService electionSigningKeysService;
+	private final EncryptionParametersService encryptionParametersService;
+	private final CryptolibPayloadSignatureService payloadSignatureService;
 
 	private String responseQueue;
 
@@ -68,19 +69,19 @@ public class LVCCShareProcessor {
 	private int nodeId;
 
 	LVCCShareProcessor(
-			final ObjectMapper mapper,
-			final KeysManager keysManager,
+			final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
 			final LVCCShareService lvccShareService,
 			final ElectionSigningKeysService electionSigningKeysService,
+			final EncryptionParametersService encryptionParametersService,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final ExactlyOnceProcessor exactlyOnceProcessor) {
-		this.objectMapper = mapper;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lvccShareService = lvccShareService;
-		this.keysManager = keysManager;
+		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.electionSigningKeysService = electionSigningKeysService;
+		this.encryptionParametersService = encryptionParametersService;
 		this.payloadSignatureService = payloadSignatureService;
 	}
 
@@ -101,14 +102,13 @@ public class LVCCShareProcessor {
 		verifyPayloadSignature(confirmationKeyPayload);
 		verifyPayloadConsistency(confirmationKeyPayload);
 
-		// Construct request command and save it.
 		final ContextIds contextIds = confirmationKeyPayload.getConfirmationKey().getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
 		final String verificationCardId = contextIds.getVerificationCardId();
 
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
-		LOGGER.info("Received  create LVCC share request. [contextId: {}, correlationId: {}, nodeId {}]", contextId, correlationId, nodeId);
+		LOGGER.info("Received create LVCC share request. [contextId: {}, correlationId: {}, nodeId {}]", contextId, correlationId, nodeId);
 
 		// Compute the Long Vote Cast Return Code shares.
 		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder()
@@ -123,7 +123,7 @@ public class LVCCShareProcessor {
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.debug("Create LVCC shares response sent. [contextIds: {}]", contextIds);
+		LOGGER.info("Create LVCC shares response sent. [contextIds: {}]", contextIds);
 	}
 
 	private void verifyPayloadSignature(final ConfirmationKeyPayload confirmationKeyPayload) {
@@ -139,14 +139,8 @@ public class LVCCShareProcessor {
 		final ContextIds contextIds = confirmationKeyPayload.getConfirmationKey().getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
-		final ElGamalEncryptionParameters encryptionParameters;
-		try {
-			encryptionParameters = keysManager.getEncryptionParameters(electionEventId, verificationCardSetId);
-		} catch (KeyManagementException e) {
-			throw new IllegalStateException(String.format("Could not retrieve encryption parameters. [electionEventId: %s, verificationCardSetId: %s]",
-					electionEventId, verificationCardSetId));
-		}
-		final GqGroup ccGqGroup = new GqGroup(encryptionParameters.getP(), encryptionParameters.getQ(), encryptionParameters.getG());
+
+		final GqGroup ccGqGroup = encryptionParametersService.load(electionEventId);
 
 		if (!ccGqGroup.equals(confirmationKeyPayload.getEncryptionGroup())) {
 			throw new IllegalStateException(String.format(
@@ -168,29 +162,27 @@ public class LVCCShareProcessor {
 
 		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longVoteCastReturnCodesShare);
 
-		final PrivateKey signingKey;
-		final X509Certificate[] certificateChain;
+		final ElectionSigningKeys electionSigningKeys;
 		try {
-			signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
-			certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
-		} catch (KeyManagementException e) {
-			final String errorMessage = String.format("Could not retrieve election signing private key and certificate chain [election event Id: %s]",
-					electionEventId);
-			throw new IllegalStateException(errorMessage, e);
+			electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
+		} catch (final KeyManagementException e) {
+			throw new IllegalStateException(String.format("Could not retrieve election signing keys. [contextIds: %s]", electionEventId));
 		}
+		final PrivateKey signingKey = electionSigningKeys.privateKey();
+		final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
 
 		final LongReturnCodesSharePayload signedPayload;
 		try {
 			signedPayload = payloadSignatureService.sign(payload, signingKey, certificateChain);
-		} catch (PayloadSignatureException e) {
-			throw new IllegalStateException("Could not sign payload.", e);
+		} catch (final PayloadSignatureException e) {
+			throw new IllegalStateException(String.format("Could not sign payload. [contextIds: %s]", contextIds), e);
 		}
 		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
 
 		try {
 			return objectMapper.writeValueAsBytes(signedPayload);
-		} catch (JsonProcessingException e) {
-			throw new IllegalStateException("Could not serialize long return codes share payload", e);
+		} catch (final JsonProcessingException e) {
+			throw new UncheckedIOException("Could not serialize long return codes share payload", e);
 		}
 	}
 }

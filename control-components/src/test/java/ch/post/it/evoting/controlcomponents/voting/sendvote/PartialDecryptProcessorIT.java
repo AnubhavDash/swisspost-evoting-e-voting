@@ -61,12 +61,12 @@ import org.springframework.test.annotation.DirtiesContext;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.EncryptionParametersService;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.controlcomponents.voting.VotingIntegrationTestBase;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalEncryptionParameters;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
@@ -80,7 +80,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 	private static byte[] encryptedVotePayloadBytes;
 	private static PartiallyDecryptedEncryptedPCCPayload partiallyDecryptedEncryptedPCCPayload;
-	private static ElGamalEncryptionParameters elGamalEncryptionParameters;
+	private static GqGroup encryptionParameters;
 	private static String firstRequestUUID;
 
 	@Value("${nodeID}")
@@ -89,17 +89,20 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@Autowired
 	private RabbitTemplate rabbitTemplate;
 
-	@SpyBean
-	private PartialDecryptProcessor partialDecryptConsumer;
+	@Autowired
+	private RabbitAdmin rabbitAdmin;
 
 	@SpyBean
-	private KeysManager keysManager;
+	private PartialDecryptProcessor partialDecryptProcessor;
 
 	@SpyBean
 	private CommandService commandService;
 
 	@MockBean
 	private ElectionSigningKeysService electionSigningKeysService;
+
+	@MockBean
+	private EncryptionParametersService encryptionParametersService;
 
 	@MockBean
 	private PartialDecryptService partialDecryptService;
@@ -112,11 +115,11 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 			@Autowired
 			final ObjectMapper objectMapper,
 			@Autowired
-			final VerificationCardStateService verificationCardStateService) throws IOException, GeneralCryptoLibException, URISyntaxException {
+			final VerificationCardStateService verificationCardStateService) throws IOException, URISyntaxException {
 
-		String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
-		String verificationCardSetId = "e77dbe3c70874ea584c490a0c6ac0ca4";
-		String verificationCardId = "dd4063884c144446a6dfb63c42eb9e86";
+		final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
+		final String verificationCardSetId = "e77dbe3c70874ea584c490a0c6ac0ca4";
+		final String verificationCardId = "dd4063884c144446a6dfb63c42eb9e86";
 
 		verificationCardStateService.save(electionEventId, verificationCardSetId, verificationCardId);
 
@@ -132,7 +135,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 		partiallyDecryptedEncryptedPCCPayload = objectMapper.readValue(partiallyDecryptedPCCPayloadUrl, PartiallyDecryptedEncryptedPCCPayload.class);
 
 		// Must match the group in the json.
-		elGamalEncryptionParameters = new ElGamalEncryptionParameters(BigInteger.valueOf(59), BigInteger.valueOf(29), BigInteger.valueOf(3));
+		encryptionParameters = new GqGroup(BigInteger.valueOf(59), BigInteger.valueOf(29), BigInteger.valueOf(3));
 
 		// UUID of the first request received.
 		firstRequestUUID = UUID.randomUUID().toString();
@@ -145,13 +148,12 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 		when(partialDecryptService.performPartialDecrypt(any())).thenReturn(
 				partiallyDecryptedEncryptedPCCPayload.getPartiallyDecryptedEncryptedPCC());
 
-		doReturn(elGamalEncryptionParameters).when(keysManager).getEncryptionParameters(electionEventId, verificationCardSetId);
+		doReturn(encryptionParameters).when(encryptionParametersService).load(electionEventId);
 
 		final KeyPair keyPair = KeyPairGenerator.getInstance("RSA").generateKeyPair();
-		doReturn(keyPair.getPrivate()).when(electionSigningKeysService).getElectionSigningPrivateKey(electionEventId);
-
-		final X509Certificate x509Certificate = generateTestCertificate();
-		doReturn(new X509Certificate[] { x509Certificate }).when(electionSigningKeysService).getElectionSigningCertificateChain(electionEventId);
+		final X509Certificate[] x509CertificateChain = new X509Certificate[] { generateTestCertificate() };
+		final ElectionSigningKeys electionSigningKeys = new ElectionSigningKeys(keyPair.getPrivate(), x509CertificateChain);
+		doReturn(electionSigningKeys).when(electionSigningKeysService).getElectionSigningKeys(electionEventId);
 
 		// Send to request queue the EncryptedVerifiableVotePayload.
 		final MessageProperties messageProperties = new MessageProperties();
@@ -186,8 +188,8 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@Test
 	@Order(1)
 	@DisplayName("an identical command does not save request/response and sends previous response")
-	void sendPreviousResponseWithIdenticalCommand() throws KeyManagementException {
-		doReturn(elGamalEncryptionParameters).when(keysManager).getEncryptionParameters(electionEventId, verificationCardSetId);
+	void sendPreviousResponseWithIdenticalCommand() {
+		doReturn(encryptionParameters).when(encryptionParametersService).load(electionEventId);
 
 		// Send to request queue the EncryptedVerifiableVotePayload.
 		final MessageProperties messageProperties = new MessageProperties();
@@ -208,9 +210,8 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 	@Test
 	@Order(2)
 	@DisplayName("an identical command but different payload is rejected")
-	void rejectIdenticalCommandDifferentPayload()
-			throws KeyManagementException, IOException, URISyntaxException {
-		doReturn(elGamalEncryptionParameters).when(keysManager).getEncryptionParameters(electionEventId, verificationCardSetId);
+	void rejectIdenticalCommandDifferentPayload() throws IOException, URISyntaxException {
+		doReturn(encryptionParameters).when(encryptionParametersService).load(electionEventId);
 
 		// Payload with same ids but a different encrypted vote.
 		final Path encryptedVotePayloadPath = Paths.get(
@@ -229,11 +230,8 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 		verify(commandService, times(0)).saveRequest(any(), any());
 		verify(commandService, times(0)).saveResponse(any(), any());
-		verify(partialDecryptConsumer, after(5000).times(1)).onMessage(any());
+		verify(partialDecryptProcessor, after(5000).times(1)).onMessage(any());
 	}
-
-	@Autowired
-	private RabbitAdmin rabbitAdmin;
 
 	private boolean queueIsEmpty(String queue) {
 		return Objects.requireNonNull(rabbitAdmin.getQueueInfo(queue)).getMessageCount() == 0;

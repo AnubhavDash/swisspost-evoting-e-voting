@@ -9,6 +9,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.math.BigInteger;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.google.common.collect.ImmutableList;
@@ -30,15 +31,14 @@ public class ControlComponentPublicKeys implements HashableList {
 	@JsonProperty
 	private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey;
 
+	@JsonCreator
 	public ControlComponentPublicKeys(
 			@JsonProperty("nodeId")
-					int nodeId,
-
+			final int nodeId,
 			@JsonProperty("ccrChoiceReturnCodesEncryptionPublicKey")
-					ElGamalMultiRecipientPublicKey ccrChoiceReturnCodesEncryptionPublicKey,
-
+			final ElGamalMultiRecipientPublicKey ccrChoiceReturnCodesEncryptionPublicKey,
 			@JsonProperty("ccmElectionPublicKey")
-					ElGamalMultiRecipientPublicKey ccmElectionPublicKey) {
+			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey) {
 
 		checkArgument(nodeId >= 1 && nodeId <= 4, "Node Id's should have a value in the range 1 to 4");
 		this.nodeId = nodeId;
@@ -59,14 +59,19 @@ public class ControlComponentPublicKeys implements HashableList {
 	}
 
 	@Override
-	public boolean equals(Object o) {
+	public ImmutableList<? extends Hashable> toHashableForm() {
+		return ImmutableList.of(HashableBigInteger.from(BigInteger.valueOf(nodeId)), ccrChoiceReturnCodesEncryptionPublicKey, ccmElectionPublicKey);
+	}
+
+	@Override
+	public boolean equals(final Object o) {
 		if (this == o) {
 			return true;
 		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		ControlComponentPublicKeys that = (ControlComponentPublicKeys) o;
+		final ControlComponentPublicKeys that = (ControlComponentPublicKeys) o;
 		return nodeId == that.nodeId && ccrChoiceReturnCodesEncryptionPublicKey.equals(that.ccrChoiceReturnCodesEncryptionPublicKey)
 				&& ccmElectionPublicKey.equals(that.ccmElectionPublicKey);
 	}
@@ -74,10 +79,5 @@ public class ControlComponentPublicKeys implements HashableList {
 	@Override
 	public int hashCode() {
 		return Objects.hash(nodeId, ccrChoiceReturnCodesEncryptionPublicKey, ccmElectionPublicKey);
-	}
-
-	@Override
-	public ImmutableList<? extends Hashable> toHashableForm() {
-		return ImmutableList.of(HashableBigInteger.from(BigInteger.valueOf(nodeId)), ccrChoiceReturnCodesEncryptionPublicKey, ccmElectionPublicKey);
 	}
 }

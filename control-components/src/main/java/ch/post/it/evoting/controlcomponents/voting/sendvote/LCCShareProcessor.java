@@ -9,6 +9,7 @@ import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_RESPONSE_PA
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.security.KeyManagementException;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
@@ -34,6 +35,7 @@ import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -79,15 +81,15 @@ public class LCCShareProcessor {
 			final RabbitTemplate rabbitTemplate,
 			final LCCShareService lccShareService,
 			final CommandRepository commandRepository,
+			final ExactlyOnceProcessor exactlyOnceProcessor,
 			final ElectionSigningKeysService electionSigningKeysService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
-			final ExactlyOnceProcessor exactlyOnceProcessor) {
-		this.objectMapper = objectMapper;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
 		this.keysManager = keysManager;
+		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lccShareService = lccShareService;
 		this.commandRepository = commandRepository;
+		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.electionSigningKeysService = electionSigningKeysService;
 		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
 	}
@@ -186,9 +188,7 @@ public class LCCShareProcessor {
 	}
 
 	private byte[] generateLongReturnCodesSharePayload(final CombinedPartiallyDecryptedEncryptedPCCPayload input) {
-
 		final List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads = input.getPartiallyDecryptedEncryptedPCCPayloads();
-
 		final ContextIds contextIds = partiallyDecryptedEncryptedPCCPayloads.get(0).getPartiallyDecryptedEncryptedPCC().getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
 		final GqGroup gqGroup = partiallyDecryptedEncryptedPCCPayloads.get(0).getEncryptionGroup();
@@ -200,27 +200,27 @@ public class LCCShareProcessor {
 		// Create and sign response payload.
 		final LongReturnCodesSharePayload payload = new LongReturnCodesSharePayload(gqGroup, longReturnCodesShare);
 
-		final PrivateKey signingKey;
-		final X509Certificate[] certificateChain;
+		final ElectionSigningKeys electionSigningKeys;
 		try {
-			signingKey = electionSigningKeysService.getElectionSigningPrivateKey(electionEventId);
-			certificateChain = electionSigningKeysService.getElectionSigningCertificateChain(electionEventId);
-		} catch (KeyManagementException e) {
-			throw new IllegalStateException("Could not retrieve election signing private key and certificate chain", e);
+			electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
+		} catch (final KeyManagementException e) {
+			throw new IllegalStateException(String.format("Could not retrieve election signing keys. [contextIds: %s]", electionEventId));
 		}
+		final PrivateKey signingKey = electionSigningKeys.privateKey();
+		final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
 
 		final LongReturnCodesSharePayload signedPayload;
 		try {
 			signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
-		} catch (PayloadSignatureException e) {
-			throw new IllegalStateException("Could not sign payload.", e);
+		} catch (final PayloadSignatureException e) {
+			throw new IllegalStateException(String.format("Could not sign payload. [contextIds: %s]", electionEventId));
 		}
 		LOGGER.info("Successfully signed Long Return Codes Share payload. [contextIds: {}]", contextIds);
 
 		try {
 			return objectMapper.writeValueAsBytes(signedPayload);
-		} catch (JsonProcessingException e) {
-			throw new IllegalStateException("Could not serialize long return codes share payload", e);
+		} catch (final JsonProcessingException e) {
+			throw new UncheckedIOException(String.format("Could not serialize long return codes share payload. [contextIds: %s]", contextIds), e);
 		}
 	}
 

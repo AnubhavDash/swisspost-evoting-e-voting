@@ -29,8 +29,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
-import ch.post.it.evoting.cryptolib.mathematical.groups.impl.ZpSubgroup;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
@@ -50,40 +50,26 @@ public class MixDecryptMessageConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MixDecryptMessageConsumer.class);
 
-	private final CcmjKeyService ccmjKeyService;
 	private final ObjectMapper objectMapper;
-	private final MixDecryptOnlineService mixDecryptOnlineService;
-	private final CryptolibPayloadSignatureService signatureService;
 	private final RabbitTemplate rabbitTemplate;
+	private final MixDecryptOnlineService mixDecryptOnlineService;
+	private final ElectionSigningKeysService electionSigningKeysService;
+	private final CryptolibPayloadSignatureService signatureService;
 
 	@Value("${nodeID}")
-	private int nodeID;
+	private int nodeId;
 
-	public MixDecryptMessageConsumer(final RabbitTemplate rabbitTemplate, final CcmjKeyService ccmjKeyService, final ObjectMapper objectMapper,
-			final MixDecryptOnlineService mixDecryptOnlineService, final CryptolibPayloadSignatureService signatureService) {
-
-		this.rabbitTemplate = rabbitTemplate;
-		this.ccmjKeyService = ccmjKeyService;
+	public MixDecryptMessageConsumer(
+			final ObjectMapper objectMapper,
+			final RabbitTemplate rabbitTemplate,
+			final MixDecryptOnlineService mixDecryptOnlineService,
+			final ElectionSigningKeysService electionSigningKeysService,
+			final CryptolibPayloadSignatureService signatureService) {
 		this.objectMapper = objectMapper;
+		this.rabbitTemplate = rabbitTemplate;
 		this.mixDecryptOnlineService = mixDecryptOnlineService;
+		this.electionSigningKeysService = electionSigningKeysService;
 		this.signatureService = signatureService;
-	}
-
-	/**
-	 * Gets the CCM election {@link ElGamalMultiRecipientKeyPair} of the provided election event id.
-	 *
-	 * @param electionEventId the election event id.
-	 * @return an {@link ElGamalMultiRecipientKeyPair}
-	 */
-	private ElGamalMultiRecipientKeyPair getCCMElectionKeyPair(final String electionEventId) throws KeyManagementException {
-		final ElGamalPrivateKey decryptionKey = ccmjKeyService.getCcmjElectionSecretKey(electionEventId);
-		final ZpSubgroup decryptionKeyGroup = decryptionKey.getGroup();
-		final GqGroup gqGroup = new GqGroup(decryptionKeyGroup.getP(), decryptionKeyGroup.getQ(), decryptionKeyGroup.getG());
-
-		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(gqGroup));
-		final ElGamalMultiRecipientPrivateKey zeroPrivateKey = new ElGamalMultiRecipientPrivateKey(Collections.singletonList(zeroZqElement));
-
-		return ElGamalMultiRecipientKeyPair.from(zeroPrivateKey, gqGroup.getGenerator());
 	}
 
 	private static boolean containsNullFields(final MixnetPayload mixnetPayload) {
@@ -123,15 +109,19 @@ public class MixDecryptMessageConsumer {
 
 		LOGGER.info("Received ballot box {} for election event {} from {} for mixing and decrypting", ballotBoxId, electionEventId, message);
 
-		final ElGamalMultiRecipientKeyPair ccmElectionKeyPair = getCCMElectionKeyPair(electionEventId);
+		final GqGroup gqGroup = remainingPublicKey.getGroup();
+		final ZqElement zeroZqElement = ZqElement.create(BigInteger.ZERO, ZqGroup.sameOrderAs(gqGroup));
+		final ElGamalMultiRecipientPrivateKey zeroPrivateKey = new ElGamalMultiRecipientPrivateKey(Collections.singletonList(zeroZqElement));
+
+		final ElGamalMultiRecipientKeyPair ccmjElectionKeyPair = ElGamalMultiRecipientKeyPair.from(zeroPrivateKey, gqGroup.getGenerator());
 
 		LOGGER.info("Mixing and decryption of {} from control component node {} finished, sending results to {}{}.", ballotBoxId,
-				mixnetState.getNodeToVisit(), MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
+				mixnetState.getNodeToVisit(), MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeId);
 
 		final MixDecryptOutput mixDecryptOutput;
 		try {
-			mixDecryptOutput = mixDecryptOnlineService
-					.mixDecOnline(electionEventId, ballotBoxId, ciphertexts, remainingPublicKey, ccmElectionKeyPair);
+			mixDecryptOutput = mixDecryptOnlineService.mixDecOnline(electionEventId, ballotBoxId, ciphertexts, remainingPublicKey,
+					ccmjElectionKeyPair);
 		} catch (final IllegalArgumentException e) {
 			sendWithError(mixnetState, "Incompatible input arguments: " + e.getMessage());
 			return;
@@ -144,22 +134,23 @@ public class MixDecryptMessageConsumer {
 				mixnetState.getNodeToVisit());
 
 		// Pack result back into a MixnetState
-		final MixnetShufflePayload payload = new MixnetShufflePayload(electionEventId, ballotBoxId, ccmElectionKeyPair.getGroup(),
+		final MixnetShufflePayload payload = new MixnetShufflePayload(electionEventId, ballotBoxId, ccmjElectionKeyPair.getGroup(),
 				mixDecryptOutput.getVerifiableDecryptions(),
 				mixDecryptOutput.getVerifiableShuffle(),
 				mixDecryptOutput.getRemainingElectionPublicKey(),
 				remainingPublicKey,
-				ccmElectionKeyPair.getPublicKey(),
+				ccmjElectionKeyPair.getPublicKey(),
 				mixnetState.getNodeToVisit());
 
 		LOGGER.info("Signing mixnet payload...");
 
-		final PrivateKey ccnSigningKey = ccmjKeyService.getSigningKey(electionEventId);
-		final X509Certificate[] ccnCertificateChain = ccmjKeyService.getVerificationCertificateChain(electionEventId);
+		final ElectionSigningKeys electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
+		final PrivateKey ccnSigningKey = electionSigningKeys.privateKey();
+		final X509Certificate[] ccnCertificateChain = electionSigningKeys.certificateChain();
 
 		MixnetShufflePayload signedPayload = signatureService.sign(payload, ccnSigningKey, ccnCertificateChain);
 
-		LOGGER.info("Payload signed, sending mixnet state to queue {}{}.", MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeID);
+		LOGGER.info("Payload signed, sending mixnet state to queue {}{}.", MIX_DEC_ONLINE_RESPONSE_PATTERN, nodeId);
 
 		mixnetState = new MixnetState(mixnetState.getNodeToVisit(), signedPayload, mixnetState.getRetryCount(), null);
 		send(mixnetState);
@@ -171,13 +162,13 @@ public class MixDecryptMessageConsumer {
 	 * @param mixnetState the MixnetState object to be validated.
 	 * @return a list of error messages, if there are any
 	 */
-	private List<String> validateData(final MixnetState mixnetState) {
+	private List<String> validateData(final MixnetState mixnetState) throws KeyManagementException {
 		final List<String> errors = new ArrayList<>();
 
 		final MixnetPayload payload = mixnetState.getPayload();
 
-		if (mixnetState.getNodeToVisit() != nodeID) {
-			final String errorMessage = String.format("Node to visit is expected to be %d, but was %d", nodeID, mixnetState.getNodeToVisit());
+		if (mixnetState.getNodeToVisit() != nodeId) {
+			final String errorMessage = String.format("Node to visit is expected to be %d, but was %d", nodeId, mixnetState.getNodeToVisit());
 			errors.add(errorMessage);
 			LOGGER.error(errorMessage);
 		}
@@ -191,8 +182,12 @@ public class MixDecryptMessageConsumer {
 			LOGGER.error(errorMessage);
 		} else {
 			LOGGER.info("Verifying signature...");
+			final String electionEventId = mixnetState.getPayload().getElectionEventId();
+			final ElectionSigningKeys electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
+			final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
+			final X509Certificate platformRootCertificate = certificateChain[certificateChain.length - 1];
 			try {
-				final boolean validSignature = signatureService.verify(payload, ccmjKeyService.getPlatformCACertificate());
+				final boolean validSignature = signatureService.verify(payload, platformRootCertificate);
 
 				if (!validSignature) {
 					final String errorMessage = "Invalid signature.";
@@ -225,7 +220,7 @@ public class MixDecryptMessageConsumer {
 			byteContent[0] = 0;
 			System.arraycopy(serializedOutputMixnetState, 0, byteContent, 1, serializedOutputMixnetState.length);
 
-			rabbitTemplate.convertAndSend(MIX_DEC_ONLINE_RESPONSE_PATTERN + nodeID, byteContent);
+			rabbitTemplate.convertAndSend(MIX_DEC_ONLINE_RESPONSE_PATTERN + nodeId, byteContent);
 		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to send the mixing DTO", e);
 		}

@@ -68,7 +68,8 @@ class VotersHolderInitializerTest {
 		final PathResolver pathResolver = new PathResolver(OUTPUT_PATH);
 		final SignatureVerifier signatureVerifier = new SignatureVerifier();
 		final EncryptionParametersFileRepository encryptionParametersFileRepository = new EncryptionParametersFileRepository(new ObjectMapper(),
-				pathResolver, signatureVerifier);
+				pathResolver,
+				signatureVerifier);
 		encryptionParametersService = new EncryptionParametersService(encryptionParametersFileRepository);
 		extendedKeyStoreService = new ExtendedKeyStoreService();
 		x509CertificateLoader = new X509CertificateLoader();

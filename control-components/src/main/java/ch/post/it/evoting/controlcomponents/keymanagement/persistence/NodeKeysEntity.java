@@ -10,7 +10,7 @@ import javax.persistence.Table;
 import javax.persistence.Version;
 
 @Entity
-@Table(name = "CC_NODE_KEYS")
+@Table(name = "NODE_KEYS")
 public class NodeKeysEntity {
 
 	@Id

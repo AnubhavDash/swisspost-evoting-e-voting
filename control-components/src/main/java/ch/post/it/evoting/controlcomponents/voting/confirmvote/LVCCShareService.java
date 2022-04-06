@@ -5,35 +5,32 @@ package ch.post.it.evoting.controlcomponents.voting.confirmvote;
 
 import static ch.post.it.evoting.controlcomponents.voting.confirmvote.CreateLVCCShareService.CreateLVCCShareOutput;
 
-import java.security.KeyManagementException;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeysService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
-import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.domain.ContextIds;
-import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKey;
 import ch.post.it.evoting.domain.voting.sendvote.LongVoteCastReturnCodesShare;
 
 @Service
 public class LVCCShareService {
 
-	private final KeysManager keysManager;
 	private final CreateLVCCShareService createLVCCShareService;
+	private final CcrjReturnCodesKeysService ccrjReturnCodesKeysService;
 
 	@Value("${nodeID}")
 	private int nodeId;
 
 	public LVCCShareService(
-			final KeysManager keysManager,
-			final CreateLVCCShareService createLVCCShareService) {
-		this.keysManager = keysManager;
+			final CreateLVCCShareService createLVCCShareService,
+			final CcrjReturnCodesKeysService ccrjReturnCodesKeysService) {
 		this.createLVCCShareService = createLVCCShareService;
+		this.ccrjReturnCodesKeysService = ccrjReturnCodesKeysService;
 	}
 
 	LongVoteCastReturnCodesShare computeLVCCShares(final ConfirmationKey confirmationKey, final String requestId) {
@@ -43,17 +40,7 @@ public class LVCCShareService {
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
 		final String verificationCardId = contextIds.getVerificationCardId();
 
-		final ElGamalPrivateKey ccrjReturnCodesGenerationSecretKey;
-		try {
-			ccrjReturnCodesGenerationSecretKey = keysManager.getCcrjReturnCodesGenerationSecretKey(electionEventId,
-					verificationCardSetId);
-		} catch (KeyManagementException e) {
-			final String errorMessage = String.format(
-					"Could not retrieve CCR_j return codes generation secret key [election event Id: %s, verification card set Id: %s, verification card Id: %s]",
-					electionEventId, verificationCardSetId, verificationCardId);
-			throw new IllegalStateException(errorMessage, e);
-		}
-		final ZqElement secretKey = CryptoAdapters.convert(ccrjReturnCodesGenerationSecretKey.getKeys().get(0));
+		final ZqElement secretKey = ccrjReturnCodesKeysService.load(nodeId, electionEventId).getCcrjReturnCodesGenerationSecretKey();
 
 		// Long Vote Cast Return Code share computation.
 		final ReturnCodesNodeContext context = new ReturnCodesNodeContext(nodeId, electionEventId, verificationCardSetId, confirmationKey.getElement()

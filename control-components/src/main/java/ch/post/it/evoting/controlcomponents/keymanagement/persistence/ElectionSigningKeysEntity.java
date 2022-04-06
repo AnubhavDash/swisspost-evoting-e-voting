@@ -11,7 +11,7 @@ import javax.persistence.Table;
 import javax.persistence.Version;
 
 @Entity
-@Table(name = "CC_ELECTION_SIGNING_KEYS")
+@Table(name = "ELECTION_SIGNING_KEYS")
 @IdClass(ElectionSigningKeysEntityPrimaryKey.class)
 public class ElectionSigningKeysEntity {
 

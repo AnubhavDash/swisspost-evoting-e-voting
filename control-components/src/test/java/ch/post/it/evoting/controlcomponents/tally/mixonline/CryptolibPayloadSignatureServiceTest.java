@@ -51,7 +51,7 @@ class CryptolibPayloadSignatureServiceTest {
 		private CryptoPrimitivesPayloadSignature signature;
 		private final String value;
 
-		public DummySignedPayload( String value){
+		public DummySignedPayload(String value) {
 			this.value = value;
 		}
 
@@ -76,12 +76,12 @@ class CryptolibPayloadSignatureServiceTest {
 		final KeyServicesMock keyServicesMock = new KeyServicesMock();
 		keysManager = keyServicesMock.keyManager();
 		electionSigningKeysService = keyServicesMock.electionSigningKeysService();
-		signatureService = new CryptolibPayloadSignatureService(ASYMMETRIC_SERVICE,HASH_SERVICE);
+		signatureService = new CryptolibPayloadSignatureService(ASYMMETRIC_SERVICE, HASH_SERVICE);
 	}
 
 	@BeforeEach
 	void setup() throws PayloadSignatureException, KeyManagementException {
-		signingKey = electionSigningKeysService.getElectionSigningPrivateKey("0b88257ec32142bb8ee0ed1bb70f362e");
+		signingKey = electionSigningKeysService.getElectionSigningKeys("0b88257ec32142bb8ee0ed1bb70f362e").privateKey();
 		certificateChain = new X509Certificate[1];
 		certificateChain[0] = keysManager.getPlatformCACertificate();
 
@@ -120,7 +120,7 @@ class CryptolibPayloadSignatureServiceTest {
 
 	@Test
 	@DisplayName("Verify with different certificate returns false")
-	void verifyWithInvalidCertificate() throws GeneralCryptoLibException, KeyManagementException {
+	void verifyWithInvalidCertificate() throws GeneralCryptoLibException {
 		certificateChain[0] = new KeyServicesMock().keyManager().getPlatformCACertificate();
 		final Boolean valid = assertDoesNotThrow(() -> signatureService.verify(payload, certificateChain[0]));
 		assertFalse(valid);
