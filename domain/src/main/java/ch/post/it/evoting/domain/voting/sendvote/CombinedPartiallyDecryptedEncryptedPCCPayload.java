@@ -16,12 +16,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.SignedPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 
 @JsonPropertyOrder({ "partiallyDecryptedEncryptedPCCPayloads", "signature" })
-public class CombinedPartiallyDecryptedEncryptedPCCPayload implements HashableList {
+public class CombinedPartiallyDecryptedEncryptedPCCPayload implements SignedPayload {
 
 	@JsonProperty
 	private List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads;

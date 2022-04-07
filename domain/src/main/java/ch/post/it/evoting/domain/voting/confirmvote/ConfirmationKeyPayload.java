@@ -14,15 +14,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.google.common.collect.ImmutableList;
 
+import ch.post.it.evoting.cryptoprimitives.domain.returncodes.SignedPayload;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 
 @JsonPropertyOrder({ "encryptionGroup", "confirmationKey", "requestId", "signature" })
 @JsonDeserialize(using = ConfirmationKeyPayloadDeserializer.class)
-public class ConfirmationKeyPayload implements HashableList {
+public class ConfirmationKeyPayload implements SignedPayload {
 
 	@JsonProperty
 	private final GqGroup encryptionGroup;
@@ -35,14 +35,14 @@ public class ConfirmationKeyPayload implements HashableList {
 
 	@JsonCreator
 	public ConfirmationKeyPayload(
-					@JsonProperty("encryptionGroup")
-					final GqGroup encryptionGroup,
-					@JsonProperty("confirmationKey")
-					final ConfirmationKey confirmationKey,
-					@JsonProperty("requestId")
-					final String requestId,
-					@JsonProperty("signature")
-					final CryptoPrimitivesPayloadSignature signature) {
+			@JsonProperty("encryptionGroup")
+			final GqGroup encryptionGroup,
+			@JsonProperty("confirmationKey")
+			final ConfirmationKey confirmationKey,
+			@JsonProperty("requestId")
+			final String requestId,
+			@JsonProperty("signature")
+			final CryptoPrimitivesPayloadSignature signature) {
 		checkNotNull(encryptionGroup);
 		checkNotNull(confirmationKey);
 		checkNotNull(requestId);
