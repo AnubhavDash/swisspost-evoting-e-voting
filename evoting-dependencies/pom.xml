@@ -18,7 +18,7 @@
 	<properties>
 		<!-- Internal properties -->
 		<!-- versions -->
-		<config-encryption-parameters-tool.version>${project.version}</config-encryption-parameters-tool.version>
+		<config-cryptographic-parameters-tool.version>${project.version}</config-cryptographic-parameters-tool.version>
 		<config-platformroot.version>${project.version}</config-platformroot.version>
 		<config-tenant.version>${project.version}</config-tenant.version>
 		<control-components.version>${project.version}</control-components.version>

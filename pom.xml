@@ -23,7 +23,7 @@
 		<module>voter-portal</module>
 		<module>tools/tools-commons</module>
 		<module>tools/spf-generator</module>
-		<module>tools/config-encryption-parameters-tool</module>
+		<module>tools/config-cryptographic-parameters-tool</module>
 		<module>database</module>
 	</modules>
 
