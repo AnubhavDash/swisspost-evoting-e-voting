@@ -16,6 +16,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.locks.Lock;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -24,7 +27,10 @@ import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.integration.support.locks.LockRegistry;
 import org.springframework.messaging.MessagingException;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -48,6 +54,7 @@ import ch.post.it.evoting.controlcomponents.domain.primarykey.CombinedCorrectnes
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
+import ch.post.it.evoting.controlcomponents.keymanagement.LockKey;
 import ch.post.it.evoting.controlcomponents.service.exception.MissingSignatureException;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ChoiceCodeGenerationDTO;
@@ -85,6 +92,7 @@ public class ReturnCodesGenerationConsumer {
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final CcrjReturnCodesKeysService ccrjReturnCodesKeysService;
 	private final GenEncLongCodeSharesService genEncLongCodeSharesService;
+	private final LockRegistry nodeLockRegistry;
 
 	@Value("${keys.nodeId:defCcxId}")
 	private String controlComponentId;
@@ -100,7 +108,8 @@ public class ReturnCodesGenerationConsumer {
 			final AllowListRepository allowListRepository,
 			final ElectionSigningKeysService electionSigningKeysService,
 			final CcrjReturnCodesKeysService ccrjReturnCodesKeysService,
-			final GenEncLongCodeSharesService genEncLongCodeSharesService) {
+			final GenEncLongCodeSharesService genEncLongCodeSharesService,
+			LockRegistry nodeLockRegistry) {
 
 		this.rabbitTemplate = rabbitTemplate;
 		this.keysManager = keysManager;
@@ -111,12 +120,13 @@ public class ReturnCodesGenerationConsumer {
 		this.electionSigningKeysService = electionSigningKeysService;
 		this.ccrjReturnCodesKeysService = ccrjReturnCodesKeysService;
 		this.genEncLongCodeSharesService = genEncLongCodeSharesService;
+		this.nodeLockRegistry = nodeLockRegistry;
 	}
 
 	@RabbitListener(queues = GEN_ENC_LONG_CODE_SHARES_REQUEST_PATTERN + "${nodeID}", id =
 			ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 					+ ".generation.computation.request.queue", autoStartup = "false")
-	public void onMessage(final Message message) throws IOException {
+	public void onMessage(final Message message) throws IOException, InterruptedException, TimeoutException {
 		checkNotNull(message);
 
 		final byte[] messageBody = message.getBody();
@@ -174,6 +184,30 @@ public class ReturnCodesGenerationConsumer {
 			final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
 			final Optional<AllowListEntity> existingAllowListEntity = allowListRepository.findById(allowListEntityPrimaryKey);
 
+			updateAllowLists(electionEventId, verificationCardSetId, payloadAllowList, existingAllowListEntity);
+
+			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
+		} catch (final KeyManagementException | MessagingException e) {
+			LOGGER.error("Failed to handle the return code generation request.", e);
+		} catch (final PayloadSignatureException e) {
+			LOGGER.error("Failed to sign the return code generation response.", e);
+		} catch (final MissingSignatureException e) {
+			LOGGER.error("Failed to find a signature in the received request.", e);
+		} catch (final InvalidSignatureException e) {
+			LOGGER.error("The signature of the received request is invalid.", e);
+		} catch (final PayloadVerificationException e) {
+			LOGGER.error("Exception while trying to verify the signature of the received request.", e);
+		}
+	}
+
+	@Retryable(value = TimeoutException.class, maxAttempts = 5, backoff = @Backoff(delay = 1000, multiplier = 2, random = true))
+	private void updateAllowLists(String electionEventId, String verificationCardSetId, List<String> payloadAllowList,
+			Optional<AllowListEntity> existingAllowListEntity) throws TimeoutException, InterruptedException {
+
+		//A node level lock across all instances for this verificationCardSetId.
+		final Lock nodeLock = nodeLockRegistry.obtain(LockKey.NODE_KEY.getKey() + "-" + verificationCardSetId);
+
+		if (nodeLock.tryLock(5, TimeUnit.SECONDS)) {
 			if (existingAllowListEntity.isPresent()) {
 				final List<String> existingAllowList = existingAllowListEntity.get().getAllowList();
 				final List<String> mergedAllowList = new ArrayList<>(existingAllowList);
@@ -188,19 +222,13 @@ public class ReturnCodesGenerationConsumer {
 				LOGGER.info("New Allow list saved. [electionEventId: {}, verificationCardSetId: {}, nodeId: {}]",
 						electionEventId, verificationCardSetId, nodeID);
 			}
-
-			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
-		} catch (final KeyManagementException | MessagingException e) {
-			LOGGER.error("Failed to handle the return code generation request.", e);
-		} catch (final PayloadSignatureException e) {
-			LOGGER.error("Failed to sign the return code generation response.", e);
-		} catch (final MissingSignatureException e) {
-			LOGGER.error("Failed to find a signature in the received request.", e);
-		} catch (final InvalidSignatureException e) {
-			LOGGER.error("The signature of the received request is invalid.", e);
-		} catch (final PayloadVerificationException e) {
-			LOGGER.error("Exception while trying to verify the signature of the received request.", e);
+			nodeLock.unlock();
+		} else {
+			LOGGER.warn("Failed to acquire lock for [electionEventId: {}, verificationCardSetId: {}, nodeId: {}]", electionEventId,
+					verificationCardSetId, nodeID);
+			throw new TimeoutException("Failed to acquire node lock");
 		}
+
 	}
 
 	private List<ReturnCodeGenerationOutput> toReturnCodeGenerationOutput(final ReturnCodeGenerationRequestPayload payload,
