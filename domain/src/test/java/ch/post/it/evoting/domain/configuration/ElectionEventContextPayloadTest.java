@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -23,15 +24,18 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.domain.SerializationUtils;
 
 class ElectionEventContextPayloadTest {
@@ -62,39 +66,30 @@ class ElectionEventContextPayloadTest {
 				}
 		);
 
-		ElGamalMultiRecipientPublicKey electoralBoardPublicKey = SerializationUtils.getPublicKey();
+		final ElGamalMultiRecipientPublicKey electoralBoardPublicKey = SerializationUtils.getPublicKey();
 
-		List<ElGamalMultiRecipientPublicKey> ccrChoiceReturnCodePublicKeys = combinedControlComponentPublicKeys.stream()
-				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey).collect(Collectors.toList());
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccrChoiceReturnCodePublicKeys = combinedControlComponentPublicKeys.stream()
+				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey).collect(GroupVector.toGroupVector());
 
-		ElGamalMultiRecipientPublicKey choiceReturnCodesPublicKey = IntStream.range(0, ccrChoiceReturnCodePublicKeys.get(0).size())
-				.mapToObj(index -> {
-					GqElement elementOne = ccrChoiceReturnCodePublicKeys.get(0).get(index);
-					GqElement elementTwo = ccrChoiceReturnCodePublicKeys.get(1).get(index);
-					GqElement elementThree = ccrChoiceReturnCodePublicKeys.get(2).get(index);
-					GqElement elementFour = ccrChoiceReturnCodePublicKeys.get(3).get(index);
-					return elementOne.multiply(elementTwo).multiply(elementThree).multiply(elementFour);
-				}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		final ElGamalService elGamalService = new ElGamalService();
+		final ElGamalMultiRecipientPublicKey choiceReturnCodesPublicKey = elGamalService.combinePublicKeys(ccrChoiceReturnCodePublicKeys);
 
-		List<ElGamalMultiRecipientPublicKey> ccmElectionPublicKeys = combinedControlComponentPublicKeys.stream()
-				.map(ControlComponentPublicKeys::getCcmElectionPublicKey).collect(Collectors.toList());
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys = Streams.concat(
+				combinedControlComponentPublicKeys.stream()
+						.map(ControlComponentPublicKeys::getCcmElectionPublicKey),
+				Stream.of(electoralBoardPublicKey)).collect(GroupVector.toGroupVector());
 
-		ElGamalMultiRecipientPublicKey electionPublicKey = IntStream.range(0, ccmElectionPublicKeys.get(0).size()).mapToObj(index -> {
-			GqElement elementOne = ccmElectionPublicKeys.get(0).get(index);
-			GqElement elementTwo = ccmElectionPublicKeys.get(1).get(index);
-			GqElement elementThree = ccmElectionPublicKeys.get(2).get(index);
-			return elementOne.multiply(elementTwo).multiply(elementThree).multiply(electoralBoardPublicKey.get(index));
-		}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		final ElGamalMultiRecipientPublicKey electionPublicKey = elGamalService.combinePublicKeys(ccmElectionPublicKeys);
 
-		LocalDateTime startTime = LocalDateTime.now();
-		LocalDateTime finishTime = startTime.plusWeeks(1);
+		final LocalDateTime startTime = LocalDateTime.now();
+		final LocalDateTime finishTime = startTime.plusWeeks(1);
 
-		ElectionEventContext electionEventContext = new ElectionEventContext(electionEventId, verificationCardSetContexts,
+		final ElectionEventContext electionEventContext = new ElectionEventContext(electionEventId, verificationCardSetContexts,
 				combinedControlComponentPublicKeys, electoralBoardPublicKey, electionPublicKey, choiceReturnCodesPublicKey, startTime, finishTime);
 
 		electionEventContextPayload = new ElectionEventContextPayload(encryptionGroup, electionEventContext);
 
-		byte[] payloadHash = hashService.recursiveHash(electionEventContextPayload);
+		final byte[] payloadHash = hashService.recursiveHash(electionEventContextPayload);
 
 		final X509Certificate certificate = SerializationUtils.generateTestCertificate();
 		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(payloadHash, new X509Certificate[] { certificate });

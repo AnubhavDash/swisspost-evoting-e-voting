@@ -6,13 +6,11 @@ package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 
@@ -21,6 +19,12 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
  */
 @Service
 public class GenerateVerificationCardSetKeysService {
+
+	private final ElGamalService elGamalService;
+
+	public GenerateVerificationCardSetKeysService(final ElGamalService elGamalService) {
+		this.elGamalService = elGamalService;
+	}
 
 	/**
 	 * Generates the verification card set keys by combining the CCR<sub>j</sub> Choice Return Codes encryption public keys pk<sub>CCR_j</sub>.
@@ -42,13 +46,8 @@ public class GenerateVerificationCardSetKeysService {
 		final int phi = VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS;
 		checkArgument(ccrjChoiceReturnCodesEncryptionPublicKeys.getElementSize() == phi,
 				"The CCR_j Choice Return Codes encryption public keys must be of size %s", phi);
-		final ElGamalMultiRecipientPublicKey pk_CCR_1 = ccrjChoiceReturnCodesEncryptionPublicKeys.get(0);
-		final ElGamalMultiRecipientPublicKey pk_CCR_2 = ccrjChoiceReturnCodesEncryptionPublicKeys.get(1);
-		final ElGamalMultiRecipientPublicKey pk_CCR_3 = ccrjChoiceReturnCodesEncryptionPublicKeys.get(2);
-		final ElGamalMultiRecipientPublicKey pk_CCR_4 = ccrjChoiceReturnCodesEncryptionPublicKeys.get(3);
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> pk_CCR_vector = ccrjChoiceReturnCodesEncryptionPublicKeys;
 
-		return IntStream.range(0, phi)
-				.mapToObj(i -> pk_CCR_1.get(i).multiply(pk_CCR_2.get(i)).multiply(pk_CCR_3.get(i)).multiply(pk_CCR_4.get(i)))
-				.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		return elGamalService.combinePublicKeys(pk_CCR_vector);
 	}
 }

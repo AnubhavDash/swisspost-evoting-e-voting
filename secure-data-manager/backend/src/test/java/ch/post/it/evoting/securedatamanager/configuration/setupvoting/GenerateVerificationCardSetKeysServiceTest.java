@@ -23,6 +23,7 @@ import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -38,7 +39,7 @@ class GenerateVerificationCardSetKeysServiceTest {
 
 	@BeforeAll
 	static void setup() {
-		generateVerificationCardSetKeysService = new GenerateVerificationCardSetKeysService();
+		generateVerificationCardSetKeysService = new GenerateVerificationCardSetKeysService(new ElGamalService());
 	}
 
 	@Test

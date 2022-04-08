@@ -10,19 +10,21 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
-import ch.post.it.evoting.cryptoprimitives.math.GqElement;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 
 @JsonPropertyOrder({ "electionEventId", "verificationCardSetContexts", "combinedControlComponentPublicKeys", "electoralBoardPublicKey",
 		"electionPublicKey", "choiceReturnCodesEncryptionPublicKey", "startTime", "finishTime" })
@@ -83,7 +85,7 @@ public class ElectionEventContext implements HashableList {
 		checkNotNull(electionEventId);
 		validateUUID(electionEventId);
 
-		int verificationCardSetContextsSize = verificationCardSetContexts.size();
+		final int verificationCardSetContextsSize = verificationCardSetContexts.size();
 		checkArgument(verificationCardSetContextsSize > 0, "VerificationCardSetContexts cannot be empty.");
 		checkArgument(verificationCardSetContexts.stream().map(VerificationCardSetContext::getBallotBoxId).distinct().count()
 				== verificationCardSetContextsSize, "VerificationCardSetContexts cannot contain duplicate BallotBoxIds.");
@@ -92,37 +94,28 @@ public class ElectionEventContext implements HashableList {
 		checkArgument(verificationCardSetContexts.stream().map(VerificationCardSetContext::getNumberOfWriteInFields).allMatch(n -> n >= 0),
 				"VerificationCardSetContexts cannot contain negative numberOfWriteInFields.");
 
-		int combinedControlComponentPublicKeysSize = combinedControlComponentPublicKeys.size();
+		final int combinedControlComponentPublicKeysSize = combinedControlComponentPublicKeys.size();
 		checkArgument(combinedControlComponentPublicKeysSize > 0, "CombinedControlComponentPublicKeys cannot be empty.");
 		checkArgument(combinedControlComponentPublicKeysSize == 4,
 				"CombinedControlComponentPublicKeys must contain four ControlComponentPublicKeys.");
 		checkArgument(combinedControlComponentPublicKeys.stream().map(ControlComponentPublicKeys::getNodeId).distinct().count() == 4,
 				"CombinedControlComponentPublicKeys must contain a key for each node [1..4].");
 
-		List<ElGamalMultiRecipientPublicKey> ccrChoiceReturnCodePublicKeys = combinedControlComponentPublicKeys.stream()
-				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey).collect(Collectors.toList());
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccrChoiceReturnCodePublicKeys = combinedControlComponentPublicKeys.stream()
+				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey).collect(GroupVector.toGroupVector());
 
-		ElGamalMultiRecipientPublicKey combinedCCrChoiceReturnCodesPublicKeys = IntStream.range(0, ccrChoiceReturnCodePublicKeys.get(0).size())
-				.mapToObj(index -> {
-					GqElement elementOne = ccrChoiceReturnCodePublicKeys.get(0).get(index);
-					GqElement elementTwo = ccrChoiceReturnCodePublicKeys.get(1).get(index);
-					GqElement elementThree = ccrChoiceReturnCodePublicKeys.get(2).get(index);
-					GqElement elementFour = ccrChoiceReturnCodePublicKeys.get(3).get(index);
-					return elementOne.multiply(elementTwo).multiply(elementThree).multiply(elementFour);
-				}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		final ElGamalService elGamalService = new ElGamalService();
+		final ElGamalMultiRecipientPublicKey combinedCCrChoiceReturnCodesPublicKeys = elGamalService.combinePublicKeys(ccrChoiceReturnCodePublicKeys);
 
 		checkArgument(choiceReturnCodesEncryptionPublicKey.equals(combinedCCrChoiceReturnCodesPublicKeys),
 				"Multiplication of the ccrChoiceReturnCodesPublicKeys must equal the choiceReturnCodesPublicKey");
 
-		List<ElGamalMultiRecipientPublicKey> ccmElectionPublicKeys = combinedControlComponentPublicKeys.stream()
-				.map(ControlComponentPublicKeys::getCcmElectionPublicKey).collect(Collectors.toList());
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys = Streams.concat(
+				combinedControlComponentPublicKeys.stream()
+						.map(ControlComponentPublicKeys::getCcmElectionPublicKey),
+				Stream.of(electoralBoardPublicKey)).collect(GroupVector.toGroupVector());
 
-		ElGamalMultiRecipientPublicKey combinedCCmElectionPublicKeys = IntStream.range(0, ccmElectionPublicKeys.get(0).size()).mapToObj(index -> {
-			GqElement elementOne = ccmElectionPublicKeys.get(0).get(index);
-			GqElement elementTwo = ccmElectionPublicKeys.get(1).get(index);
-			GqElement elementThree = ccmElectionPublicKeys.get(2).get(index);
-			return elementOne.multiply(elementTwo).multiply(elementThree).multiply(electoralBoardPublicKey.get(index));
-		}).collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		final ElGamalMultiRecipientPublicKey combinedCCmElectionPublicKeys = elGamalService.combinePublicKeys(ccmElectionPublicKeys);
 
 		checkArgument(electionPublicKey.equals(combinedCCmElectionPublicKeys),
 				"Multiplication of the ccmElectionPublicKeys times the electoralBoardPublicKey equals the electionPublicKey");

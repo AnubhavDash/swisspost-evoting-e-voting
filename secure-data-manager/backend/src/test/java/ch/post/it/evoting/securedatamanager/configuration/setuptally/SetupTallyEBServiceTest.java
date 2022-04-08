@@ -17,6 +17,7 @@ import org.junit.jupiter.api.TestInstance;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
@@ -36,7 +37,7 @@ class SetupTallyEBServiceTest {
 
 	@BeforeAll
 	static void setUpAll() {
-		setupTallyEBService = new SetupTallyEBService(new RandomService());
+		setupTallyEBService = new SetupTallyEBService(new RandomService(), new ElGamalService());
 		gqGroup = GroupTestData.getGqGroup();
 		gqGroupGenerator = new GqGroupGenerator(gqGroup);
 
@@ -46,8 +47,10 @@ class SetupTallyEBServiceTest {
 				new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 		final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3 =
 				new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
+		final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4 =
+				new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 
-		ccmElectionPublicKeys = GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3);
+		ccmElectionPublicKeys = GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3, ccmElectionPublicKey4);
 	}
 
 	@Test
@@ -111,26 +114,28 @@ class SetupTallyEBServiceTest {
 		}
 
 		@Test
-		@DisplayName("a number election public keys different than 3 throws an IllegalArgumentException.")
+		@DisplayName("a number election public keys different than 4 throws an IllegalArgumentException.")
 		void nonValidNumberOfEPKThrowsAnIllegalArgumentr() {
 
 			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey1 =
 					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey2 =
 					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
+			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3 =
+					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 			final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> smallCcmElectionPublicKeys =
-					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2);
+					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3);
 
 			assertThrows(IllegalArgumentException.class,
 					() -> new SetupTallyEBService.SetupTallyEBInput(smallCcmElectionPublicKeys, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
 
-			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3 =
-					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4 =
+					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
+			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey5 =
 					new ElGamalMultiRecipientPublicKey(gqGroupGenerator.genRandomGqElementVector(MU));
 
 			final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> bigCcmElectionPublicKeys =
-					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3, ccmElectionPublicKey4);
+					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3, ccmElectionPublicKey4, ccmElectionPublicKey5);
 
 			assertThrows(IllegalArgumentException.class,
 					() -> new SetupTallyEBService.SetupTallyEBInput(bigCcmElectionPublicKeys, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));

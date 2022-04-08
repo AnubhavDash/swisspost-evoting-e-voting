@@ -65,8 +65,8 @@
 			"0x9"
 		],
 		"electionPublicKey": [
-			"0x3",
-			"0x5"
+			"0x1",
+			"0x1"
 		],
 		"choiceReturnCodesEncryptionPublicKey": [
 			"0x3",

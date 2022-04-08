@@ -68,7 +68,8 @@ class MixnetShufflePayloadFileRepositoryTest {
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = Mockito.mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			// Read payload and check
-			final MixnetShufflePayload actualMixnetPayload = mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId, nodeId);
+			final MixnetShufflePayload actualMixnetPayload = mixnetShufflePayloadFileRepository.getPayload(electionEventId, ballotId, ballotBoxId,
+					nodeId);
 
 			assertEquals(expectedMixnetPayload, actualMixnetPayload);
 		}

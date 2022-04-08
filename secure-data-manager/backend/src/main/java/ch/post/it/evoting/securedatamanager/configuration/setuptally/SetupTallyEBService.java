@@ -7,14 +7,12 @@ import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientK
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
@@ -28,9 +26,11 @@ public class SetupTallyEBService {
 	private static final int MU = VotingOptionsConstants.MAXIMUM_NUMBER_OF_WRITE_IN_OPTIONS + 1;
 
 	private final RandomService randomService;
+	private final ElGamalService elGamalService;
 
-	public SetupTallyEBService(final RandomService randomService) {
+	public SetupTallyEBService(final RandomService randomService, final ElGamalService elGamalService) {
 		this.randomService = randomService;
+		this.elGamalService = elGamalService;
 	}
 
 	/**
@@ -50,6 +50,7 @@ public class SetupTallyEBService {
 		final ElGamalMultiRecipientPublicKey EL_pk_1 = input.getCcmElectionPublicKey1();
 		final ElGamalMultiRecipientPublicKey EL_pk_2 = input.getCcmElectionPublicKey2();
 		final ElGamalMultiRecipientPublicKey EL_pk_3 = input.getCcmElectionPublicKey3();
+		final ElGamalMultiRecipientPublicKey EL_pk_4 = input.getCcmElectionPublicKey4();
 		final int delta = input.getMaxWriteInsInAllVerificationCardSets() + 1;
 		final GqGroup group = input.getGroup();
 
@@ -63,11 +64,12 @@ public class SetupTallyEBService {
 		final ElGamalMultiRecipientPublicKey EL_pk_1_prime = new ElGamalMultiRecipientPublicKey(EL_pk_1.getKeyElements().subList(0, delta));
 		final ElGamalMultiRecipientPublicKey EL_pk_2_prime = new ElGamalMultiRecipientPublicKey(EL_pk_2.getKeyElements().subList(0, delta));
 		final ElGamalMultiRecipientPublicKey EL_pk_3_prime = new ElGamalMultiRecipientPublicKey(EL_pk_3.getKeyElements().subList(0, delta));
+		final ElGamalMultiRecipientPublicKey EL_pk_4_prime = new ElGamalMultiRecipientPublicKey(EL_pk_4.getKeyElements().subList(0, delta));
 
-		final ElGamalMultiRecipientPublicKey EL_pk =
-				IntStream.range(0, delta)
-						.mapToObj(i -> EL_pk_1_prime.get(i).multiply(EL_pk_2_prime.get(i)).multiply(EL_pk_3_prime.get(i)).multiply(EB_pk.get(i)))
-						.collect(Collectors.collectingAndThen(Collectors.toList(), ElGamalMultiRecipientPublicKey::new));
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> EL_pk_prime_vector = GroupVector.of(EL_pk_1_prime, EL_pk_2_prime, EL_pk_3_prime,
+				EL_pk_4_prime, EB_pk);
+
+		final ElGamalMultiRecipientPublicKey EL_pk = elGamalService.combinePublicKeys(EL_pk_prime_vector);
 
 		// Output.
 		return new SetupTallyEBOutput(EL_pk, electoralBoardKeyPair);
@@ -84,18 +86,19 @@ public class SetupTallyEBService {
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey1;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey2;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3;
+		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4;
 		private final int maxWriteInsInAllVerificationCardSets;
 
 		/**
 		 * Constructor for a SetupTallyEBInput.
 		 *
-		 * @param ccmElectionPublicKeys                (EL<sub>pk,1</sub>, EL<sub>pk,2</sub>, EL<sub>pk,3</sub>), the CCM election public keys as a
-		 *                                             {@link GroupVector}. Non-null.
+		 * @param ccmElectionPublicKeys                (EL<sub>pk,1</sub>, EL<sub>pk,2</sub>, EL<sub>pk,3</sub>, EL<sub>pk,4</sub>), the CCM election
+		 *                                             public keys as a {@link GroupVector}. Non-null.
 		 * @param maxWriteInsInAllVerificationCardSets δ - 1, the maximum number of write-ins in all verification card sets. Non-negative.
 		 * @throws NullPointerException     if the CCM election public keys input parameter is null.
 		 * @throws IllegalArgumentException if
 		 *                                  <ul>
-		 *                                      <li>there are more than 3 or less than 3 CCM election public keys provided in the ccmElectionPublicKeys vector.</li>
+		 *                                      <li>there are not exactly 4 CCM election public keys provided in the ccmElectionPublicKeys vector.</li>
 		 *                                      <li>EL<sub>pk,1</sub>, EL<sub>pk,2</sub> and EL<sub>pk,3</sub> are not of size μ.</li>
 		 *                                      <li>δ is strictly negative.</li>
 		 *                                  </ul>
@@ -103,7 +106,7 @@ public class SetupTallyEBService {
 		public SetupTallyEBInput(final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys,
 				final int maxWriteInsInAllVerificationCardSets) {
 			checkNotNull(ccmElectionPublicKeys);
-			checkArgument(ccmElectionPublicKeys.size() == 3, "There must be exactly 3 CCM election public keys.");
+			checkArgument(ccmElectionPublicKeys.size() == 4, "There must be exactly 3 CCM election public keys.");
 			checkArgument(ccmElectionPublicKeys.get(0).size() == MU, "The CCM election public keys must all be of size mu.");
 			checkArgument(maxWriteInsInAllVerificationCardSets >= 0,
 					"The maximum number of write-ins in all verification card sets must be a non-negative number.");
@@ -111,6 +114,7 @@ public class SetupTallyEBService {
 			this.ccmElectionPublicKey1 = ccmElectionPublicKeys.get(0);
 			this.ccmElectionPublicKey2 = ccmElectionPublicKeys.get(1);
 			this.ccmElectionPublicKey3 = ccmElectionPublicKeys.get(2);
+			this.ccmElectionPublicKey4 = ccmElectionPublicKeys.get(3);
 			this.maxWriteInsInAllVerificationCardSets = maxWriteInsInAllVerificationCardSets;
 		}
 
@@ -124,6 +128,10 @@ public class SetupTallyEBService {
 
 		public ElGamalMultiRecipientPublicKey getCcmElectionPublicKey3() {
 			return this.ccmElectionPublicKey3;
+		}
+
+		public ElGamalMultiRecipientPublicKey getCcmElectionPublicKey4() {
+			return ccmElectionPublicKey4;
 		}
 
 		public int getMaxWriteInsInAllVerificationCardSets() {

@@ -62,7 +62,8 @@ class FactorizeServiceTest {
 		final PrimeFactors factors = factorizeService.factorize(x, encodingPrimes, psi);
 		assertEquals(psi, factors.size());
 
-		final PrimeFactors expectedFactors = Stream.of(BigInteger.valueOf(3), BigInteger.valueOf(7)).map(value -> GqElementFactory.fromValue(value, gqGroup))
+		final PrimeFactors expectedFactors = Stream.of(BigInteger.valueOf(3), BigInteger.valueOf(7))
+				.map(value -> GqElementFactory.fromValue(value, gqGroup))
 				.collect(Collectors.collectingAndThen(toImmutableList(), PrimeFactors::new));
 		assertEquals(expectedFactors, factors);
 	}
