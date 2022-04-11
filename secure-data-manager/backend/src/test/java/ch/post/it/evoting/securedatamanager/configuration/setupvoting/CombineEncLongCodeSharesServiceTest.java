@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -43,7 +42,6 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 	private static final List<String> VERIFICATION_CARD_IDS = ImmutableList.of("e3318008e47d439a92577fcb2c738192", "4f51188102c2421385d250bf48b8b8dd",
 			"9b5be5f5068a499d9998d48cb394aee1", "f51188102c2421385d250bf48b845b8a");
 
-	private final SecureRandom secureRandom = new SecureRandom();
 	private final GqGroup qgroup1 = GroupTestData.getGqGroup();
 	private final GqGroup qgroup2 = GroupTestData.getDifferentGqGroup(qgroup1);
 	private final ElGamalGenerator elGamalGeneratorGrp2 = new ElGamalGenerator(qgroup2);
@@ -52,36 +50,30 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 	@Nested
 	@DisplayName("calling combineEncLongCodeShares with")
 	class CombineEncLongCodeSharesTest {
-		private final int ROWS_MAX = 255; // An arbitrary value for testing
 		private final int NUM_ROWS = 4;//2 + secureRandom.nextInt(ROWS_MAX);
 		private final int NUM_COLS = 4;
-
-		private final HashService hashService = HashService.getInstance();
-		private final ElGamalService elGamalService = new ElGamalService();
-		private final CombineEncLongCodeSharesService combineEncLongCodeSharesService = new CombineEncLongCodeSharesService(hashService,
-				elGamalService);
-
-		private final String electionEventID = "0123456789abcdef0123456789abcdef";
-		private final String verificationCardSetID = "abcdef0123456789abcdef0123456789";
-		private final ElGamalMultiRecipientPrivateKey setupSecretKey = elGamalGeneratorGrp1.genRandomPrivateKey(1);
-
-		private final CombineEncLongCodeSharesContext context =
-				new CombineEncLongCodeSharesContext.Builder()
-						.electionEventID(electionEventID)
-						.verificationCardSetID(verificationCardSetID)
-						.setupSecretKey(setupSecretKey)
-						.build();
-
 		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedPartialChoiceReturnCodesMatrix =
 				elGamalGeneratorGrp1.genRandomCiphertextMatrix(NUM_ROWS, NUM_COLS, NUMBER_OF_VOTING_OPTIONS);
 		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedConfirmationKeysMatrix =
 				elGamalGeneratorGrp1.genRandomCiphertextMatrix(NUM_ROWS, NUM_COLS, CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
-
 		private final CombineEncLongCodeSharesInput input =
 				new CombineEncLongCodeSharesInput.Builder()
 						.exponentiatedEncryptedChoiceReturnCodesMatrix(exponentiatedEncryptedPartialChoiceReturnCodesMatrix)
 						.exponentiatedEncryptedConfirmationKeysMatrix(exponentiatedEncryptedConfirmationKeysMatrix)
 						.verificationCardIDs(VERIFICATION_CARD_IDS)
+						.build();
+		private final HashService hashService = HashService.getInstance();
+		private final ElGamalService elGamalService = new ElGamalService();
+		private final CombineEncLongCodeSharesService combineEncLongCodeSharesService = new CombineEncLongCodeSharesService(hashService,
+				elGamalService);
+		private final String electionEventID = "0123456789abcdef0123456789abcdef";
+		private final String verificationCardSetID = "abcdef0123456789abcdef0123456789";
+		private final ElGamalMultiRecipientPrivateKey setupSecretKey = elGamalGeneratorGrp1.genRandomPrivateKey(1);
+		private final CombineEncLongCodeSharesContext context =
+				new CombineEncLongCodeSharesContext.Builder()
+						.electionEventID(electionEventID)
+						.verificationCardSetID(verificationCardSetID)
+						.setupSecretKey(setupSecretKey)
 						.build();
 
 		@Test()
@@ -131,8 +123,6 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 	@Nested
 	@DisplayName("CombineEncLongCodeSharesContext with")
 	class CombineEncLongCodeSharesContextTest {
-
-		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> EMPTY = GroupVector.from(Collections.emptyList());
 
 		private final String electionEventID = "0123456789abcdef0123456789abcdef";
 		private final String verificationCardSetID = "abcdef0123456789abcdef0123456789";
@@ -198,8 +188,9 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 			final FailedValidationException exception = assertThrows(FailedValidationException.class, builder::build);
 
-			final String expectedMessage = String.format("The given string (%s) does not comply with the required UUID format "
-					+ "(^[0123456789abcdef]{32}$).", invalidElectionEventID);
+			final String expectedMessage = String.format(
+					"The given string does not comply with the required UUID format. [string: %s, format: ^[0123456789abcdef]{32}$].",
+					invalidElectionEventID);
 			final String actualMessage = exception.getMessage();
 
 			assertEquals(expectedMessage, actualMessage);
@@ -217,8 +208,9 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 			final FailedValidationException exception = assertThrows(FailedValidationException.class, builder::build);
 
-			final String expectedMessage = String.format("The given string (%s) does not comply with the required UUID format "
-					+ "(^[0123456789abcdef]{32}$).", invalidVerificationCardSetID);
+			final String expectedMessage = String.format(
+					"The given string does not comply with the required UUID format. [string: %s, format: ^[0123456789abcdef]{32}$].",
+					invalidVerificationCardSetID);
 			final String actualMessage = exception.getMessage();
 
 			assertEquals(expectedMessage, actualMessage);
@@ -327,8 +319,9 @@ class CombineEncLongCodeSharesServiceTest extends TestGroupSetup {
 
 			final FailedValidationException exception = assertThrows(FailedValidationException.class, builder::build);
 
-			final String expectedMessage = String.format("The given string (%s) does not comply with the required UUID format "
-					+ "(^[0123456789abcdef]{32}$).", verificationCardID_invalid);
+			final String expectedMessage = String.format(
+					"The given string does not comply with the required UUID format. [string: %s, format: ^[0123456789abcdef]{32}$].",
+					verificationCardID_invalid);
 			final String actualMessage = exception.getMessage();
 
 			assertEquals(expectedMessage, actualMessage);
