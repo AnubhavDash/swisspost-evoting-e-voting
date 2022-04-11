@@ -18,7 +18,7 @@ msgstr ""
 
 #: views\legal\legalTerms.tpl.html:57
 msgid ""
-"A desktop computer with a recent version of Windows and one of the latest version of MS Edge, Internet Explorer, Chrome\r\n"
+"A desktop computer with a recent version of Windows and one of the latest version of MS Edge, Internet Explorer, Chrome\n"
 "\t\t\t\t\tor Firefox"
 msgstr ""
 
@@ -523,7 +523,7 @@ msgstr ""
 
 #: contests\components\list-finder.tpl.html:33
 msgid ""
-"No Results Found. Try again using\r\n"
+"No Results Found. Try again using\n"
 "\t\t\t\tanother search"
 msgstr ""
 
@@ -541,14 +541,14 @@ msgstr ""
 
 #: views\modals\sendVoteConfirm.tpl.html:25
 msgid ""
-"No, change\r\n"
+"No, change\n"
 "\t\t\tselection"
 msgstr ""
 
 #: views\modals\abandon.tpl.html:24
 #: views\modals\abandonValidate.tpl.html:23
 msgid ""
-"No, continue\r\n"
+"No, continue\n"
 "\t\t\tvoting"
 msgstr ""
 
@@ -629,7 +629,7 @@ msgstr ""
 
 #: views\modals\sendVoteConfirm.tpl.html:20
 msgid ""
-"Please note that you still need to confirm your choices in the next step, before your vote will be definitely stored in the\r\n"
+"Please note that you still need to confirm your choices in the next step, before your vote will be definitely stored in the\n"
 "\t\t\tballot box."
 msgstr ""
 
@@ -1001,8 +1001,19 @@ msgstr ""
 msgid "Voter Portal"
 msgstr ""
 
-#: views\identification\ident-svk.tpl.html:92
 #: views\review\review.tpl.html:101
+msgid ""
+"We are experiencing an internal server error. Please try again later or contact the Support\n"
+"\t\t\t\t\t\t\tteam"
+msgstr ""
+
+#: views\review\review.tpl.html:117
+msgid ""
+"We are experiencing an internal server error. Please try again later or contact the Support\n"
+"\t\t\t\t\t\tteam"
+msgstr ""
+
+#: views\identification\ident-svk.tpl.html:92
 #: views\validate\validate.tpl.html:72
 msgid ""
 "We are experiencing an internal server error. Please try again later or contact the Support\r\n"
@@ -1010,7 +1021,6 @@ msgid ""
 msgstr ""
 
 #: views\identification\ident-svk.tpl.html:108
-#: views\review\review.tpl.html:117
 #: views\validate\validate.tpl.html:88
 msgid ""
 "We are experiencing an internal server error. Please try again later or contact the Support\r\n"
@@ -1247,7 +1257,7 @@ msgstr ""
 
 #: views\legal\legalTerms.tpl.html:17
 msgid ""
-"attempts to destroy, destroy, modify or alter ballot papers, registers or other materials used to determine the results\r\n"
+"attempts to destroy, destroy, modify or alter ballot papers, registers or other materials used to determine the results\n"
 "\t\t\t\t\tof votes, in whole or in part."
 msgstr ""
 
@@ -1297,7 +1307,7 @@ msgstr ""
 
 #: contests\components\contest-chooser.tpl.html:6
 msgid ""
-"{{getSelectedCandidatesCount()}} of\r\n"
+"{{getSelectedCandidatesCount()}} of\n"
 "\t\t\t\t{{contest.candidatesQuestion.maxChoices}} seats filled"
 msgstr ""
 

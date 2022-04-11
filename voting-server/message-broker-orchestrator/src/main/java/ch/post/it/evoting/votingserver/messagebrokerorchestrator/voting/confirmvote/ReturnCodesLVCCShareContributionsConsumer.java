@@ -49,7 +49,7 @@ public class ReturnCodesLVCCShareContributionsConsumer {
 				Arrays.asList(longReturnCodesShare.getElectionEventId(), longReturnCodesShare.getVerificationCardSetId(),
 						longReturnCodesShare.getVerificationCardId()));
 
-		final Integer nodeId = longReturnCodesShare.getNodeId();
+		final int nodeId = longReturnCodesShare.getNodeId();
 		commandFacade.saveResponse(encodedResponse, correlationId, contextId, Context.VOTING_RETURN_CODES_CREATE_LVCC_SHARE, nodeId);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, contextId);

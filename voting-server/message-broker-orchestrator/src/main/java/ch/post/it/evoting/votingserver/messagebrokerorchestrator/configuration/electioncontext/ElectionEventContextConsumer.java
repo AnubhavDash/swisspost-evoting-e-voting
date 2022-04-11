@@ -12,33 +12,30 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.distributedprocessing.commands.CommandId;
-import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.aggregator.AggregatorService;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.CommandFacade;
 
 @Component
 public class ElectionEventContextConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectionEventContextConsumer.class);
 
-	private final CommandService commandService;
+	private final CommandFacade commandFacade;
 	private final ObjectMapper objectMapper;
 	private final AggregatorService aggregatorService;
 
-	public ElectionEventContextConsumer(final CommandService commandService, final ObjectMapper objectMapper,
+	public ElectionEventContextConsumer(final CommandFacade commandFacade, final ObjectMapper objectMapper,
 			final AggregatorService aggregatorService) {
-		this.commandService = commandService;
+		this.commandFacade = commandFacade;
 		this.objectMapper = objectMapper;
 		this.aggregatorService = aggregatorService;
 	}
 
-	@Transactional
 	@RabbitListener(queues = "#{queueNameResolver.get(\"ELECTION_CONTEXT_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) throws IOException {
 
@@ -53,13 +50,7 @@ public class ElectionEventContextConsumer {
 
 		LOGGER.info("Received election context response [electionEventId: {}, correlationId: {}, nodeId: {}]", electionEventId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId.Builder()
-				.contextId(electionEventId)
-				.context(Context.CONFIGURATION_ELECTION_CONTEXT.toString())
-				.correlationId(correlationId)
-				.nodeId(nodeId)
-				.build();
-		commandService.saveResponse(commandId, encodedResponse);
+		commandFacade.saveResponse(encodedResponse, correlationId, electionEventId, Context.CONFIGURATION_ELECTION_CONTEXT, nodeId);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, electionEventId);
 	}

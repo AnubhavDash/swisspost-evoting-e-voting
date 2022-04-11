@@ -28,7 +28,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.benmanes.caffeine.cache.Cache;
 
 import ch.post.it.evoting.distributedprocessing.commands.Command;
-import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.MessageBrokerOrchestratorApplication;
@@ -45,6 +44,7 @@ public class BroadcastProducerService {
 
 	private final RabbitTemplate rabbitTemplate;
 	private final ObjectMapper objectMapper;
+	private final CommandFacade commandFacade;
 	private final CommandService commandService;
 	private final Cache<String, CompletableFuture<String>> inFlightRequests;
 
@@ -52,10 +52,12 @@ public class BroadcastProducerService {
 	private int controllerCompletableFutureTimeout;
 
 	public BroadcastProducerService(final RabbitTemplate rabbitTemplate,
-			final ObjectMapper objectMapper, final CommandService commandService,
+			final ObjectMapper objectMapper, final CommandFacade commandFacade,
+			final CommandService commandService,
 			final Cache<String, CompletableFuture<String>> inFlightRequests) {
 		this.rabbitTemplate = rabbitTemplate;
 		this.objectMapper = objectMapper;
+		this.commandFacade = commandFacade;
 		this.commandService = commandService;
 		this.inFlightRequests = inFlightRequests;
 	}
@@ -95,11 +97,7 @@ public class BroadcastProducerService {
 
 		LOGGER.info("All nodes have completed their calculations. [contextId: {}, correlationId: {}]", contextId, correlationId);
 
-		final List<Command> allMessagesWithCorrelationId = commandService.findAllCommandsWithResponsePayload(correlationId);
-		if (allMessagesWithCorrelationId.size() != MessageBrokerOrchestratorApplication.NODE_IDS.size()) {
-			throw new IllegalStateException(String.format("The number of node response is invalid. [expected: %s, actual: %s]",
-					MessageBrokerOrchestratorApplication.NODE_IDS.size(), allMessagesWithCorrelationId.size()));
-		}
+		final List<Command> allMessagesWithCorrelationId = commandFacade.getAllNodesResponses(correlationId);
 
 		return allMessagesWithCorrelationId.stream()
 				.map(Command::getResponsePayload)
@@ -138,14 +136,7 @@ public class BroadcastProducerService {
 
 		MessageBrokerOrchestratorApplication.NODE_IDS
 				.forEach(nodeId -> {
-					CommandId commandId =
-							new CommandId.Builder()
-									.contextId(contextId)
-									.context(context.toString())
-									.correlationId(correlationId)
-									.nodeId(nodeId).build();
-
-					commandService.saveRequest(commandId, payload);
+					commandFacade.saveRequest(contextId, context, correlationId, payload, nodeId);
 					MessageProperties messageProperties = new MessageProperties();
 					messageProperties.setCorrelationId(correlationId);
 					Message message = new Message(payload, messageProperties);
@@ -153,4 +144,6 @@ public class BroadcastProducerService {
 					LOGGER.debug("Message sent. [contextId: {}, context: {}, nodeId: {}]", contextId, context, nodeId);
 				});
 	}
+
+
 }

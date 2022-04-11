@@ -74,6 +74,16 @@ public class CommandService {
 		return commandRepository.findAllByCorrelationIdAndResponsePayloadIsNotNull(correlationId);
 	}
 
+	/**
+	 * Count the number of commands with a response payload for this correlationId.
+	 *
+	 * @param correlationId the correlationId to aggregate on
+	 * @return the count
+	 */
+	public Integer countAllCommandsWithResponsePayload(final String correlationId) {
+		return commandRepository.countByCorrelationIdAndResponsePayloadIsNotNull(correlationId);
+	}
+
 	public Optional<Command> findIdenticalCommand(final CommandId commandId) {
 		checkNotNull(commandId);
 

@@ -31,6 +31,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -65,6 +66,7 @@ class ElectionEventContextControllerIT extends IntegrationTestSupport {
 
 	@Test
 	@DisplayName("Process ElectionEventContextPayload")
+	@Transactional
 	void firstTimeCommand() throws IOException, InterruptedException {
 
 		final Context context = Context.CONFIGURATION_ELECTION_CONTEXT;

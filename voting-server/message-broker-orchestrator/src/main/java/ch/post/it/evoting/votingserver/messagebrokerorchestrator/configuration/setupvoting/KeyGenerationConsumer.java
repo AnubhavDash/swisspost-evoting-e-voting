@@ -13,32 +13,30 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.distributedprocessing.commands.CommandId;
-import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
 import ch.post.it.evoting.votingserver.messagebrokerorchestrator.aggregator.AggregatorService;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.CommandFacade;
 
 @Component
 public class KeyGenerationConsumer {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(KeyGenerationConsumer.class);
 
-	private final CommandService commandService;
+	private final CommandFacade commandFacade;
 	private final ObjectMapper objectMapper;
 	private final AggregatorService aggregatorService;
 
-	public KeyGenerationConsumer(final CommandService commandService, final ObjectMapper objectMapper, final AggregatorService aggregatorService) {
-		this.commandService = commandService;
+	public KeyGenerationConsumer(CommandFacade commandFacade,
+			final ObjectMapper objectMapper, final AggregatorService aggregatorService) {
+		this.commandFacade = commandFacade;
 		this.objectMapper = objectMapper;
 		this.aggregatorService = aggregatorService;
 	}
 
-	@Transactional
 	@RabbitListener(queues = "#{queueNameResolver.get(\"GEN_KEYS_CCR_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) throws IOException {
 
@@ -48,19 +46,13 @@ public class KeyGenerationConsumer {
 		final byte[] encodedResponse = message.getBody();
 		final ControlComponentPublicKeysPayload controlComponentPublicKeysPayload = objectMapper.readValue(encodedResponse, ControlComponentPublicKeysPayload.class);
 
-		final Integer nodeId = controlComponentPublicKeysPayload.getControlComponentPublicKeys().getNodeId();
+		final int nodeId = controlComponentPublicKeysPayload.getControlComponentPublicKeys().getNodeId();
 
 		final String contextId = controlComponentPublicKeysPayload.getElectionEventId();
 
 		LOGGER.info("Received Key Generation calculation response [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final CommandId commandId = new CommandId.Builder()
-				.contextId(contextId)
-				.context(Context.CONFIGURATION_RETURN_CODES_GEN_KEYS_CCR.toString())
-				.correlationId(correlationId)
-				.nodeId(nodeId)
-				.build();
-		commandService.saveResponse(commandId, encodedResponse);
+		commandFacade.saveResponse(encodedResponse, correlationId, contextId, Context.CONFIGURATION_RETURN_CODES_GEN_KEYS_CCR, nodeId);
 
 		aggregatorService.notifyPartialResponseReceived(correlationId, contextId);
 	}
