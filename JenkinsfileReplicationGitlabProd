@@ -1,6 +1,6 @@
 #!/bin/bash +x
 /*
- * Copyright 2022 by Swiss Post, Information Technology Services
+ * (c) Copyright 2022 Swiss Post Ltd.
  *
  */
 @Library(['pipeline-library@master', 'evoting-pipeline@master']) _
