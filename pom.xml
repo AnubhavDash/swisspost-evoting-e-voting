@@ -5,7 +5,7 @@
 
 	<groupId>ch.post.it.evoting</groupId>
 	<artifactId>evoting</artifactId>
-	<version>0.13.0.2-SNAPSHOT</version>
+	<version>0.14.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>evoting</name>
 
@@ -40,7 +40,7 @@
 		<maven-release-plugin.version>3.0.0-M5</maven-release-plugin.version>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.build.outputTimestamp>2022-02-23T15:04:48+02:00</project.build.outputTimestamp>
+		<project.build.outputTimestamp>2022-04-11T18:03:43+02:00</project.build.outputTimestamp>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
 		<!-- Sonar -->
@@ -120,14 +120,14 @@
 		</plugins>
 	</build>
 
-  <profiles>
-    <profile>
-      <id>with-final-packaging</id>
-      <activation>
-        <activeByDefault>false</activeByDefault>
-      </activation>
-      <modules>
-      </modules>
-    </profile>
-  </profiles>
+	<profiles>
+		<profile>
+			<id>with-final-packaging</id>
+			<activation>
+				<activeByDefault>false</activeByDefault>
+			</activation>
+			<modules>
+			</modules>
+		</profile>
+	</profiles>
 </project>
