@@ -9,9 +9,6 @@ import java.util.List;
 
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.ech.converter.model.output.ElectionEventAliasToIdCsvRow;
-import ch.post.it.evoting.ech.converter.model.output.SIVDecryptionCSVRow;
-import ch.post.it.evoting.ech.converter.model.output.SIVOutputCSVRow;
-import ch.post.it.evoting.ech.converter.model.output.SVVOutputCSVRow;
 import ch.post.it.evoting.ech.converter.model.output.VotingCardsCSVRow;
 import ch.post.it.evoting.tools.commons.constants.Constants;
 import ch.post.it.evoting.tools.commons.exception.BaseException;
@@ -127,127 +124,6 @@ public class Generator {
 			}
 		} else {
 			LogHelper.log(LogAction.ELECTION_IMPORT_KO, "Output paths (jsonPath and/or dataConfigPath) are empty", LogSeverity.ERROR);
-		}
-	}
-
-	/**
-	 * Generate svv file.
-	 *
-	 * @param votingCardAliasToIdPath
-	 * @param ballotsSourcePath
-	 * @param svvFileName
-	 * @param svvPath
-	 * @param privateKey
-	 * @param csrPath
-	 * @param electionExportPath
-	 * @param electionEventId
-	 * @param abCaChainPath
-	 * @param ballotBoxFilename
-	 * @param electionInformationContentPath
-	 * @param verifySign
-	 * @param sign
-	 */
-	public void generateSVV(final String votingCardAliasToIdPath, final String ballotsSourcePath, final String svvFileName, final String svvPath,
-			String privateKey, final String csrPath, final String electionExportPath, final String electionEventId, final List<String> abCaChainPath,
-			final String ballotBoxFilename, final String electionInformationContentPath, final boolean verifySign, final boolean sign) {
-
-		try {
-			// Verify voting_card_alias_to_id file
-			if (verifySign) {
-				LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
-				verifierMd.verifySignatureOfFiles(electionExportPath, csrPath, electionEventId, abCaChainPath, votingCardAliasToIdPath);
-			}
-
-			List<SVVOutputCSVRow> rows = SVVBuilder
-					.buildSVVOutputCSVRows(votingCardAliasToIdPath, ballotsSourcePath, svvFileName, csrPath, electionExportPath, electionEventId,
-							ballotBoxFilename, electionInformationContentPath, abCaChainPath, verifySign);
-
-			CsvFileUtils.writeCsvFile(rows, svvPath, null);
-
-			if (sign) {
-				signer.signFile(privateKey, svvPath);
-			}
-
-			LogHelper.log(LogAction.SVV_OK, svvPath + " file generated correctly", ErrorCode.SUCCESS, LogSeverity.INFO);
-		} catch (BaseException e) {
-			LogHelper.log(LogAction.SVV_KO, e, e.getErrorCode(), LogSeverity.ERROR);
-		}
-	}
-
-	/**
-	 * Generate siv file.
-	 *
-	 * @param votingCardAliasToIdPath
-	 * @param ballotsSourcePath
-	 * @param sivFileName
-	 * @param sivPath
-	 * @param privateKey
-	 * @param csrPath
-	 * @param electionExportPath
-	 * @param electionEventId
-	 * @param abCaChainPath
-	 * @param ballotBoxFilename
-	 * @param electionInformationContentPath
-	 * @param verifySign
-	 * @param sign
-	 */
-	public void generateSIV(final String votingCardAliasToIdPath, final String ballotsSourcePath, final String sivFileName, final String sivPath,
-			String privateKey, final String csrPath, final String electionExportPath, final String electionEventId, final List<String> abCaChainPath,
-			final String ballotBoxFilename, final String electionInformationContentPath, final boolean verifySign, boolean sign) {
-
-		try {
-			// Verify voting_card_alias_to_id file
-			if (verifySign) {
-				LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
-				verifierMd.verifySignatureOfFiles(electionExportPath, csrPath, electionEventId, abCaChainPath, votingCardAliasToIdPath);
-			}
-
-			List<SIVOutputCSVRow> rows = SIVBuilder
-					.buildSIVOutputCSVRows(votingCardAliasToIdPath, ballotsSourcePath, sivFileName, csrPath, electionExportPath, electionEventId,
-							ballotBoxFilename, electionInformationContentPath, abCaChainPath, verifySign);
-
-			CsvFileUtils.writeCsvFile(rows, sivPath, null);
-
-			if (sign) {
-				signer.signFile(privateKey, sivPath);
-			}
-
-			LogHelper.log(LogAction.SIV_OK, sivPath + " file generated correctly", ErrorCode.SUCCESS, LogSeverity.INFO);
-		} catch (BaseException e) {
-			LogHelper.log(LogAction.SIV_KO, e, e.getErrorCode(), LogSeverity.ERROR);
-		}
-	}
-
-	/**
-	 * Generate siv from decryption file.
-	 *
-	 * @param ballotsSourcePath
-	 * @param decryptionFileNamePrefix
-	 * @param sivPath
-	 * @param privateKey
-	 * @param csrPath
-	 * @param electionExportPath
-	 * @param electionEventId
-	 * @param abCaChainPath
-	 * @param verifySign
-	 */
-	public void generateSIVFromDecryption(final String ballotsSourcePath, final String decryptionFileNamePrefix, final String sivPath,
-			final String privateKey, final String csrPath, final String electionExportPath, final String electionEventId,
-			final List<String> abCaChainPath, final boolean verifySign, final boolean sign) {
-
-		try {
-			List<SIVDecryptionCSVRow> sivRows = SIVFromDecryptionBuilder
-					.buildSIVDecryptionCsvRows(ballotsSourcePath, decryptionFileNamePrefix, csrPath, electionExportPath, electionEventId,
-							abCaChainPath, verifySign);
-
-			CsvFileUtils.writeCsvFile(sivRows, sivPath, null);
-			if (sign) {
-				signer.signFile(privateKey, sivPath);
-			}
-
-			LogHelper.log(LogAction.SIV_FROM_DECRYPTION_OK, sivPath + " file generated correctly", ErrorCode.SUCCESS, LogSeverity.INFO);
-		} catch (BaseException e) {
-			LogHelper.log(LogAction.SIV_FROM_DECRYPTION_KO, e, e.getErrorCode(), LogSeverity.ERROR);
 		}
 	}
 

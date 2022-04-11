@@ -3,11 +3,11 @@
  */
 package ch.post.it.evoting.config.utils;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.nio.charset.StandardCharsets;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-
-import org.junit.Assert;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
@@ -19,11 +19,11 @@ public class KeyPairValidator {
 
 		final AsymmetricServiceAPI asymService = new AsymmetricService();
 
-		final String testString = "word to be tested by foo hahaha bar";
+		final String testString = "sentence to be tested by foo bar";
 		final byte[] encryptedTestString = asymService.encrypt(publicKey, testString.getBytes(StandardCharsets.UTF_8));
 		final byte[] decryptedTestString = asymService.decrypt(privateKey, encryptedTestString);
 		final String decrypted = new String(decryptedTestString, StandardCharsets.UTF_8);
 
-		Assert.assertEquals(testString, decrypted);
+		assertEquals(testString, decrypted);
 	}
 }

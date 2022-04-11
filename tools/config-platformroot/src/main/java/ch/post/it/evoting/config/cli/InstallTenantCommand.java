@@ -18,6 +18,8 @@ import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.google.common.annotations.VisibleForTesting;
+
 import ch.post.it.evoting.config.commons.ConfigPlatformRootKeyLoader;
 import ch.post.it.evoting.config.commons.exception.ConfigPlatformRootException;
 import ch.post.it.evoting.config.commons.exception.InstallTenantCommandException;
@@ -81,7 +83,8 @@ public class InstallTenantCommand implements Command {
 		throw new InstallTenantCommandException("Error while trying to obtain a system keystore");
 	}
 
-	private static Properties getProperties(String path) {
+	@VisibleForTesting
+	static Properties getProperties(String path) {
 		final Properties props = new Properties();
 		try (InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(path)) {
 			props.load(input);
@@ -157,45 +160,10 @@ public class InstallTenantCommand implements Command {
 
 		LOGGER.info("Beginning process of installing tenant to all the services");
 
-		boolean result = true;
-
-		// install tenant on AU
-		boolean thisResult = sendKeystoreToService(tenantID, systemKeystoresFolder, "AU", requestSigningKey);
-		if (thisResult) {
-			LOGGER.info("Uploaded tenant {} to service AU", tenantID);
-		} else {
-			LOGGER.error("Failed to upload tenant {} to service AU", tenantID);
-		}
-		result = result && thisResult;
-
-		// install tenant on EI
-		thisResult = sendKeystoreToService(tenantID, systemKeystoresFolder, "EI", requestSigningKey);
-		if (thisResult) {
-			LOGGER.info("Uploaded tenant {} to service EI", tenantID);
-		} else {
-			LOGGER.error("Failed to upload tenant {} to service EI", tenantID);
-		}
-		result = result && thisResult;
-
-		// install tenant on VV
-		thisResult = sendKeystoreToService(tenantID, systemKeystoresFolder, "VV", requestSigningKey);
-		if (thisResult) {
-			LOGGER.info("Uploaded tenant {} to service VV", tenantID);
-		} else {
-			LOGGER.error("Failed to upload tenant {} to service VV", tenantID);
-		}
-		result = result && thisResult;
-
-		// install tenant on CR
-		thisResult = sendCertificateToCertificateRegistry(tenantID, tenantCertAsPem, requestSigningKey);
-		if (thisResult) {
-			LOGGER.info("Uploaded tenant {} to service CR", tenantID);
-		} else {
-			LOGGER.error("Failed to upload tenant {} to service CR", tenantID);
-		}
-		result = result && thisResult;
-
-		return result;
+		// install tenant on AU, EI, and CR
+		return sendKeystoreToService(tenantID, systemKeystoresFolder, "AU", requestSigningKey)
+				&& sendKeystoreToService(tenantID, systemKeystoresFolder, "EI", requestSigningKey)
+				&& sendCertificateToCertificateRegistry(tenantID, tenantCertAsPem, requestSigningKey);
 	}
 
 	private boolean sendKeystoreToService(final String tenantID, final String systemKeystoresFolder, final String service,
@@ -226,15 +194,12 @@ public class InstallTenantCommand implements Command {
 		} catch (RetrofitException e) {
 			// in case of connection error (invalid host, etc..)
 			if (e.getErrorBody() != null && e.getErrorBody().contentLength() == 0) {
-				LOGGER.error("Network failure sending data to service.", e);
+				LOGGER.error("Network failure sending data to service {}.", service, e);
 			} else {
-				switch (e.getHttpCode()) {
-				case 409:
+				if (e.getHttpCode() == 409) {
 					LOGGER.error("The keystore already existed in the repository.", e);
-					break;
-				default:
+				} else {
 					LOGGER.error("An error occurred trying to upload the keystore.", e);
-					break;
 				}
 
 			}
@@ -264,7 +229,7 @@ public class InstallTenantCommand implements Command {
 		} catch (RetrofitException e) {
 			// in case of connection error (invalid host, etc..)
 			if (e.getErrorBody() != null && e.getErrorBody().contentLength() == 0) {
-				LOGGER.error("Network failure sending data to service.", e);
+				LOGGER.error("Network failure sending data to service CR.", e);
 			} else {
 				switch (e.getHttpCode()) {
 				case 404:

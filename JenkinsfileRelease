@@ -1,6 +1,6 @@
 #!groovy
 /*
- * Copyright 2022 by Swiss Post, Information Technology Services
+ * (c) Copyright 2022 Swiss Post Ltd.
  *
  */
 
@@ -61,7 +61,7 @@ pipeline {
 					def evotingReleasePipelineLib = load 'jenkins-release-evoting.groovy'
 
 					withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
-						evotingReleasePipelineLib.performRelease(PROJECT_NAME, SCM_URL, BRANCH_NAME, AUTO_MERGE, 'clean deploy', '-Pdoc,pack-native-libraries -DskipTests --settings ${EVOTING_HOME}/.mvn/settings.xml', WORKSPACE, RELEASE_VERSION, NEW_SNAPSHOT_VERSION, "spoc-dev-evoting@post.ch", false, PROJECT_NAME, RELEASE_MESSAGE)
+						evotingReleasePipelineLib.performRelease(PROJECT_NAME, SCM_URL, BRANCH_NAME, AUTO_MERGE, 'clean deploy', '-Pdoc,pack-native-libraries,with-final-packaging -DskipTests --settings ${EVOTING_HOME}/.mvn/settings.xml', WORKSPACE, RELEASE_VERSION, NEW_SNAPSHOT_VERSION, "spoc-dev-evoting@post.ch", false, PROJECT_NAME, RELEASE_MESSAGE)
 					}
 				}
 			}

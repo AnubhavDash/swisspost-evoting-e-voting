@@ -20,8 +20,6 @@ public class BallotBox {
 
 	private EncryptionParameters encryptionParameters;
 
-	private String ballotBoxCert;
-
 	private String electoralAuthorityId;
 
 	private String startDate;
@@ -62,14 +60,6 @@ public class BallotBox {
 
 	public void setBid(final String bid) {
 		this.bid = bid;
-	}
-
-	public String getBallotBoxCert() {
-		return ballotBoxCert;
-	}
-
-	public void setBallotBoxCert(final String ballotBoxCert) {
-		this.ballotBoxCert = ballotBoxCert;
 	}
 
 	public String getId() {

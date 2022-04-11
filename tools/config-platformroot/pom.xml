@@ -6,26 +6,19 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.13.0.1</version>
+		<version>0.14.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-platformroot</artifactId>
-	<version>0.13.0.1</version>
+	<version>0.14.0.0</version>
 
 	<name>Configuration - Platformroot</name>
 
 	<properties>
 		<appassembler-maven-plugin.version>2.1.0</appassembler-maven-plugin.version>
 		<build-helper-maven-plugin.version>3.2.0</build-helper-maven-plugin.version>
-		<jmockit.version>1.17</jmockit.version>
-		<maven-surefire-plugin.version>2.19.1</maven-surefire-plugin.version>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<sonar.skip>true</sonar.skip>
-		<surefire.extra.args>-Xmx2048m
-			-XX:CompileCommand="dontinline,java/lang/System.currentTimeMillis"
-			-javaagent:"${settings.localRepository}${file.separator}org${file.separator}jmockit${file.separator}jmockit${file.separator}${jmockit.version}${file.separator}jmockit-${jmockit.version}.jar"
-		</surefire.extra.args>
 	</properties>
 
 	<dependencies>
@@ -83,8 +76,13 @@
 
 		<!-- Test dependencies -->
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-junit-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -93,8 +91,8 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.jmockit</groupId>
-			<artifactId>jmockit</artifactId>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-inline</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -121,19 +119,6 @@
 				</excludes>
 			</resource>
 		</resources>
-
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-surefire-plugin</artifactId>
-					<version>${maven-surefire-plugin.version}</version>
-					<configuration>
-						<argLine>${surefire.extra.args}</argLine>
-					</configuration>
-				</plugin>
-			</plugins>
-		</pluginManagement>
 
 		<plugins>
 			<plugin>

@@ -3,23 +3,25 @@
  */
 package ch.post.it.evoting.config.cli;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.mockito.Mockito.when;
+
 import java.security.KeyPair;
-import java.security.PrivateKey;
 import java.util.Map;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.config.commons.ConfigPlatformRootKeyLoader;
+import ch.post.it.evoting.config.commons.exception.ConfigPlatformRootException;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 
-import mockit.Mock;
-import mockit.MockUp;
-
-@RunWith(MockitoJUnitRunner.class)
-public class InstallTenantCommandContextTest {
+@ExtendWith(MockitoExtension.class)
+class InstallTenantCommandContextTest {
 
 	private static final String TENANT_CERT = "src/test/resources/testMaterial/tenantCAandKS/tenant_manolo.pem";
 
@@ -29,23 +31,23 @@ public class InstallTenantCommandContextTest {
 
 	private static Map<String, String> params2values;
 
-	@BeforeClass
-	public static void setUp() {
-
+	@BeforeAll
+	static void setUp() {
 		String[] inputParams = { "-tenantid", "100", "-tenantcert", TENANT_CERT, "-systemkeys", SYSTEM_KEYS, "-password", PASSWORD };
 		params2values = Action.INSTALL_TENANT.validateAndArrange(inputParams);
 	}
 
 	@Test
-	public void installPlatformToContexts() {
-		new MockUp<ConfigPlatformRootKeyLoader>() {
-			@Mock
-			PrivateKey getPrivateKeyFromKeystore(final String password) {
-				AsymmetricService asymmetricService = new AsymmetricService();
-				KeyPair keyPair = asymmetricService.getKeyPairForSigning();
-				return keyPair.getPrivate();
-			}
-		};
-		new InstallTenantCommand().execute(params2values);
+	void installPlatformToContexts() throws ConfigPlatformRootException {
+		try (MockedStatic<ConfigPlatformRootKeyLoader> configPlatformRootKeyLoaderMockedStatic = Mockito.mockStatic(
+				ConfigPlatformRootKeyLoader.class)) {
+			final ConfigPlatformRootKeyLoader mock = Mockito.mock(ConfigPlatformRootKeyLoader.class);
+			configPlatformRootKeyLoaderMockedStatic.when(ConfigPlatformRootKeyLoader::getInstance).thenReturn(mock);
+			AsymmetricService asymmetricService = new AsymmetricService();
+			KeyPair keyPair = asymmetricService.getKeyPairForSigning();
+			when(mock.getPrivateKeyFromKeystore(Mockito.anyString())).thenReturn(keyPair.getPrivate());
+
+			assertDoesNotThrow(() -> new InstallTenantCommand().execute(params2values));
+		}
 	}
 }

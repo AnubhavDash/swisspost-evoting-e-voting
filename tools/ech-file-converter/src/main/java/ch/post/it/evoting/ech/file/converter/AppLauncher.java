@@ -66,20 +66,6 @@ public class AppLauncher {
 					generator.updateDataConfigWithPrimeNumbers(settings.getDataConfigPath(), settings.getElectionExportIn(), settings.getOutput(),
 							settings.getPrivateKey(), settings.getIntegrationCaPath(), verifySign, sign);
 					break;
-				case Actions.SVV:
-					generator.generateSVV(settings.getVotingCardAliasToIdIn(), settings.getFolder(), settings.getFilename(), settings.getOutput(),
-							settings.getPrivateKey(), settings.getCsrPath(), settings.getElectionExportIn(), settings.getEeId(),
-							settings.getAbCaPath(), settings.getBbFilename(), settings.getEicPath(), verifySign, sign);
-					break;
-				case Actions.SIV:
-					generator.generateSIV(settings.getVotingCardAliasToIdIn(), settings.getFolder(), settings.getFilename(), settings.getOutput(),
-							settings.getPrivateKey(), settings.getCsrPath(), settings.getElectionExportIn(), settings.getEeId(),
-							settings.getAbCaPath(), settings.getBbFilename(), settings.getEicPath(), verifySign, sign);
-					break;
-				case Actions.SIV_FROM_DECRYPTION:
-					generator.generateSIVFromDecryption(settings.getFolder(), settings.getPattern(), settings.getOutput(), settings.getPrivateKey(),
-							settings.getCsrPath(), settings.getElectionExportIn(), settings.getEeId(), settings.getAbCaPath(), verifySign, sign);
-					break;
 				case Actions.SDF:
 					generator.generateSDF(settings.getFolder(), settings.getFilename(), settings.getDataConfigPath(), settings.getOutput(),
 							settings.getPrivateKey(), settings.getAbCaPath(), settings.getCsrPath(), settings.getElectionExportIn(),

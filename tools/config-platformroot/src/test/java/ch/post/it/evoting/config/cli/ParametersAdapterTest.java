@@ -3,11 +3,12 @@
  */
 package ch.post.it.evoting.config.cli;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class ParametersAdapterTest {
+import org.junit.jupiter.api.Test;
+
+class ParametersAdapterTest {
 
 	private static final String OUTPUT_PATH = "target/foo";
 	private static final String DUMMY_PASSWORD = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
@@ -20,39 +21,28 @@ public class ParametersAdapterTest {
 	private static final String[] installTenantParams = { "-tenantid", "100", "-tenantcert", "SOME_VALID_PATH/tenantCert.pem", "-systemkeys",
 			"SOME_VALID_PATH/systemKeys", "-password", DUMMY_PASSWORD };
 
-	@Rule
-	public ExpectedException exception = ExpectedException.none();
-
 	@Test
-	public void throwAnExceptionWhenLackingParams() {
-
-		exception.expect(IllegalArgumentException.class);
-		Action.GEN_ROOT.validateAndArrange(lackingParams);
+	void throwAnExceptionWhenLackingParams() {
+		assertThrows(IllegalArgumentException.class, () -> Action.GEN_ROOT.validateAndArrange(lackingParams));
 	}
 
 	@Test
-	public void throwAnExceptionWhenInvalidParamsWithNull() {
-
-		exception.expect(IllegalArgumentException.class);
-		Action.GEN_ROOT.validateAndArrange(invalidParamsNull);
+	void throwAnExceptionWhenInvalidParamsWithNull() {
+		assertThrows(IllegalArgumentException.class, () -> Action.GEN_ROOT.validateAndArrange(invalidParamsNull));
 	}
 
 	@Test
-	public void throwAnExceptionWhenInvalidEmptyParams() {
-
-		exception.expect(IllegalArgumentException.class);
-		Action.GEN_ROOT.validateAndArrange(invalidParamsEmpty);
+	void throwAnExceptionWhenInvalidEmptyParams() {
+		assertThrows(IllegalArgumentException.class, () -> Action.GEN_ROOT.validateAndArrange(invalidParamsEmpty));
 	}
 
 	@Test
-	public void whenCorrectParametersForPlatformInstallationThenOk() {
-
-		Action.INSTALL_PLATFORM.validateAndArrange(installPlatformParams);
+	void whenCorrectParametersForPlatformInstallationThenOk() {
+		assertDoesNotThrow(() -> Action.INSTALL_PLATFORM.validateAndArrange(installPlatformParams));
 	}
 
 	@Test
-	public void whenCorrectParametersForTenantInstallationThenOk() {
-
-		Action.INSTALL_TENANT.validateAndArrange(installTenantParams);
+	void whenCorrectParametersForTenantInstallationThenOk() {
+		assertDoesNotThrow(() -> Action.INSTALL_TENANT.validateAndArrange(installTenantParams));
 	}
 }

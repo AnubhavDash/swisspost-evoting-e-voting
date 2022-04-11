@@ -4,9 +4,6 @@
 
 package ch.post.it.evoting.ech.converter.utils;
 
-import java.io.File;
-import java.nio.file.Paths;
-import java.security.cert.Certificate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,13 +13,8 @@ import java.util.Set;
 
 import ch.post.it.evoting.ech.converter.constants.Attributes;
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
-import ch.post.it.evoting.tools.commons.exception.BaseException;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
-import ch.post.it.evoting.tools.commons.exception.FileHandlingException;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
-import ch.post.it.evoting.tools.commons.log.LogAction;
-import ch.post.it.evoting.tools.commons.log.LogHelper;
-import ch.post.it.evoting.tools.commons.log.LogSeverity;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationObjectType;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
@@ -35,11 +27,6 @@ import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoterType;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ExtraDataTypes;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Type1;
-import ch.post.it.evoting.tools.commons.model.product.BallotBox;
-import ch.post.it.evoting.tools.commons.model.product.ElectionInformationContents;
-import ch.post.it.evoting.tools.commons.utils.JsonFileUtils;
-import ch.post.it.evoting.tools.commons.utils.signature.SignatureUtils;
-import ch.post.it.evoting.tools.commons.utils.signature.VerifierJson;
 
 public class BuildersUtils {
 
@@ -347,8 +334,7 @@ public class BuildersUtils {
 	}
 
 	/**
-	 * This method returns a map of apparentments. TypeApparentment parameter
-	 * indicates if it returns apparentements or sousApparentments.
+	 * This method returns a map of apparentments. TypeApparentment parameter indicates if it returns apparentements or sousApparentments.
 	 *
 	 * @param electionInformation
 	 * @param typeApparentment
@@ -370,63 +356,5 @@ public class BuildersUtils {
 		}
 
 		return unionListsByIdApp;
-	}
-
-	/**
-	 * This method returns the included certificate in the ballot box json file.
-	 *
-	 * @param ballotBoxPath
-	 * @param csrPath
-	 * @param electionExportPath
-	 * @param electionEventId
-	 * @param ballotBoxFilename
-	 * @param electionInformationContentPath
-	 * @param abCaChainPath
-	 * @return
-	 * @throws BaseException
-	 */
-	public static Map<String, String[]> getCertificateFromBallotBox(String ballotBoxPath, final String csrPath, final String electionExportPath,
-			final String electionEventId, final String ballotBoxFilename, final String electionInformationContentPath,
-			final List<String> abCaChainPath) throws BaseException {
-
-		Map<String, String[]> certificateMap = new HashMap<>();
-		VerifierJson verifierBB = new VerifierJson();
-
-		// Get AB certificate
-		String abCertificatePath = SignatureUtils.getCertificatePath(electionExportPath, electionEventId, csrPath);
-		Certificate abCertificate = SignatureUtils.getCertificateFromPath(abCertificatePath);
-
-		// Verify ballot box json
-		String ballotBoxJsonPath = ballotBoxPath + File.separator + ballotBoxFilename;
-		verifierBB.verifySignedJson(abCertificate, Paths.get(ballotBoxJsonPath), BallotBox.class, abCaChainPath);
-
-		// Verify election information content json
-		verifierBB.verifySignedJson(abCertificate, Paths.get(electionInformationContentPath), ElectionInformationContents.class, abCaChainPath);
-
-		JsonFileUtils jsonUtils = new JsonFileUtils();
-		try {
-			// Ballot box
-			BallotBox bb = jsonUtils.readFromFile(Paths.get(ballotBoxJsonPath), BallotBox.class);
-			String[] signerCertificate = { bb.getBallotBoxCert() };
-			certificateMap.put(ConverterConstants.SIGNER_CERTIFICATE, signerCertificate);
-
-		} catch (FileHandlingException e) {
-			String msg = "Getting certificate from:" + ballotBoxJsonPath + ". Cause: " + e.getLocalizedMessage();
-			LogHelper.log(LogAction.SVV_KO, msg, LogSeverity.ERROR);
-			throw new ValidationException(msg, ErrorCode.CONTENT_NOT_VALID);
-
-		}
-
-		try {
-			// Election Information Content
-			ElectionInformationContents eic = jsonUtils.readFromFile(Paths.get(electionInformationContentPath), ElectionInformationContents.class);
-			String[] chainCertificates = { eic.getServicesCA(), eic.getElectionRootCA() };
-			certificateMap.put(ConverterConstants.CHAIN_CERTIFICATES, chainCertificates);
-		} catch (FileHandlingException e) {
-			String msg = "Getting certificates from: " + electionInformationContentPath + ". Cause: " + e.getLocalizedMessage();
-			LogHelper.log(LogAction.SVV_KO, msg, LogSeverity.ERROR);
-			throw new ValidationException(msg, ErrorCode.CONTENT_NOT_VALID);
-		}
-		return certificateMap;
 	}
 }

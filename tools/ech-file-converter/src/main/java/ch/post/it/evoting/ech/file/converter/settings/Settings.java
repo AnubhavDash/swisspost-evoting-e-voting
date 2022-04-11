@@ -125,15 +125,8 @@ public class Settings {
 		case Actions.VOTING_CARD_ALIAS_TO_ID:
 			validateVotingCardAliasToIdArguments();
 			break;
-		case Actions.SIV:
-		case Actions.SVV:
-			validateSvvSivArguments();
-			break;
 		case Actions.SDF:
 			validateSdfArguments();
-			break;
-		case Actions.SIV_FROM_DECRYPTION:
-			validateSivFromDecryption();
 			break;
 		case Actions.VOTING_CARD_ALIAS_EA_CODE:
 			validateVotingCardAliasEaArguments();
@@ -475,29 +468,6 @@ public class Settings {
 		}
 	}
 
-	private void validateSvvSivArguments() throws ArgumentException {
-
-		try {
-			validateVotingCardAliasToIdArgument();
-			validateFolderArgument();
-			validateFilenameArgument();
-			validatePrivateKey();
-			validateCsrPathArgument();
-			validateEeIdArgument();
-			validateElectionExportArgument();
-			validateBallotBoxFilenameArgument();
-			validateElectionInformationContentArgument();
-
-			validateNoElectoralAuthoritiesArgument();
-			validateNoPatternArgument();
-			validateNoVotingCardAliasArgument();
-			validateNoEvotingConfigArgument();
-			validateNoDataConfigArgument();
-		} catch (ArgumentException e) {
-			throw new ArgumentException(e, null);
-		}
-	}
-
 	private void validateSdfArguments() throws ArgumentException {
 
 		try {
@@ -514,27 +484,6 @@ public class Settings {
 			validateNoPatternArgument();
 			validateNoVotingCardAliasArgument();
 			validateNoVotingCardAliasToIdArgument();
-		} catch (ArgumentException e) {
-			throw new ArgumentException(e, null);
-		}
-	}
-
-	private void validateSivFromDecryption() throws ArgumentException {
-
-		try {
-			validateFolderArgument();
-			validatePatternArgument();
-			validatePrivateKey();
-			validateCsrPathArgument();
-			validateEeIdArgument();
-			validateElectionExportArgument();
-
-			validateNoElectoralAuthoritiesArgument();
-			validateNoFilenameArgument();
-			validateNoVotingCardAliasArgument();
-			validateNoVotingCardAliasToIdArgument();
-			validateNoEvotingConfigArgument();
-			validateNoDataConfigArgument();
 		} catch (ArgumentException e) {
 			throw new ArgumentException(e, null);
 		}
@@ -616,30 +565,6 @@ public class Settings {
 			throwArgumentException(Arguments.INTEGRATION_CA_PATH);
 		}
 		LogHelper.log(LogAction.APP, "Parameter " + Arguments.INTEGRATION_CA_PATH + " : " + getIntegrationCaPath(), LogSeverity.INFO);
-	}
-
-	/**
-	 * Method to validate ballot box filename
-	 *
-	 * @throws ArgumentException
-	 */
-	private void validateBallotBoxFilenameArgument() throws ArgumentException {
-		if (getBbFilename().isEmpty()) {
-			throwArgumentException(Arguments.BALLOT_BOX_FILENAME);
-		}
-		LogHelper.log(LogAction.APP, "Parameter " + Arguments.BALLOT_BOX_FILENAME + " : " + getBbFilename(), LogSeverity.INFO);
-	}
-
-	/**
-	 * Method to validate election information content path.
-	 *
-	 * @throws ArgumentException
-	 */
-	private void validateElectionInformationContentArgument() throws ArgumentException {
-		if (getEicPath().isEmpty()) {
-			throwArgumentException(Arguments.ELECTION_INFORMATION_CONTENT_PATH);
-		}
-		LogHelper.log(LogAction.APP, "Parameter " + Arguments.ELECTION_INFORMATION_CONTENT_PATH + " : " + getEicPath(), LogSeverity.INFO);
 	}
 
 	/**

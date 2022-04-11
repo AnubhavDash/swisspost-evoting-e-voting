@@ -1,6 +1,6 @@
 #!groovy
 /*
- * Copyright 2022 by Swiss Post, Information Technology Services
+ * (c) Copyright 2022 Swiss Post Ltd.
 *
 */
 
@@ -13,11 +13,14 @@ def PROJECT_NAME = 'evoting'
 def MAVEN_RELEASE_REPO = 'libs-release-evoting-local'
 def MAVEN_SNAPSHOT_REPO = 'libs-snapshot-evoting-local'
 def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
-def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress'
+def MAVEN_PARAMS_PARALLEL = '-U --settings .mvn/settings.xml --no-transfer-progress -T 1.5C'
+def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress -P with-final-packaging'
 
 // Tools					 
 def NODEJS = 'node-8.16.2'
-def MAVEN = 'maven-3.8.4'
+def MAVEN = 'maven-3'
+
+def PR_ID = env.BRANCH_NAME.replace('PR-', '')
 
 pipeline {
 
@@ -30,6 +33,11 @@ pipeline {
 		buildDiscarder(logRotator(numToKeepStr: '10'))
 		ansiColor('xterm')
 		timestamps()
+	}
+
+	tools {
+		nodejs "${NODEJS}"
+		maven "${MAVEN}"
 	}
 
 	stages {
@@ -72,7 +80,7 @@ pipeline {
 
 			steps {
 				withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
-					mvnBuild(buildInfo: BUILD_INFO, mavenTool: MAVEN, nodeTool: NODEJS, mavenParams: MAVEN_PARAMS, releaseRepo: MAVEN_RELEASE_REPO, snapshotRepo: MAVEN_SNAPSHOT_REPO, resolveRepo: MAVEN_RESOLVE_REPO, deployArtifacts: 'false')
+					mvnBuild(buildInfo: BUILD_INFO, mavenTool: MAVEN, nodeTool: NODEJS, mavenParams: MAVEN_PARAMS_PARALLEL, releaseRepo: MAVEN_RELEASE_REPO, snapshotRepo: MAVEN_SNAPSHOT_REPO, resolveRepo: MAVEN_RESOLVE_REPO, deployArtifacts: 'false')
 				}
 			}
 		}
@@ -112,8 +120,14 @@ pipeline {
 
 		stage('Sonar') {
 			steps {
-				withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
-					sh "mvn --settings ${EVOTING_HOME}/.mvn/settings.xml sonar:sonar -Dsonar.branch.name=$BRANCH_NAME"
+				script {
+					withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
+						if (env.BRANCH_NAME.startsWith('PR-')) {
+							sh "mvn --settings ${EVOTING_HOME}/.mvn/settings.xml sonar:sonar -Dsonar.projectName=${PROJECT_NAME} -Dsonar.projectVersion=1.0 -Dsonar.pullrequest.key=${PR_ID} -Dsonar.pullrequest.branch=${env.CHANGE_BRANCH} -Dsonar.pullrequest.base=${env.CHANGE_TARGET}"
+						} else {
+							sh "mvn --settings ${EVOTING_HOME}/.mvn/settings.xml sonar:sonar -Dsonar.branch.name=$BRANCH_NAME"
+						}
+					}
 				}
 			}
 		}

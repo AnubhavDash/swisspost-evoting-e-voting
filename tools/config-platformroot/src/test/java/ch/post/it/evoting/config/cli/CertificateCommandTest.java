@@ -11,8 +11,10 @@ import java.nio.file.Paths;
 import java.security.cert.Certificate;
 import java.util.Map;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.bean.X509CertificateType;
@@ -22,16 +24,13 @@ import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreSer
 import ch.post.it.evoting.tools.commons.utils.ChainValidator;
 import ch.post.it.evoting.tools.commons.utils.PasswordReaderUtils;
 
-import mockit.Mock;
-import mockit.MockUp;
+class CertificateCommandTest {
 
-public class CertificateCommandTest {
+	private static final String OUTPUT_PATH = "target/certificateCSR/";
 
-	public static final String OUTPUT_PATH = "target/certificateCSR/";
+	private static final char[] ROOT_PASSWORD = "1111111111111111".toCharArray();
 
-	public static final char[] ROOT_PASSWORD = "1111111111111111".toCharArray();
-
-	public static final String PRIVATE_KEY_ALIAS = "privatekey";
+	private static final String PRIVATE_KEY_ALIAS = "privatekey";
 
 	private static final String ROOT_KS_PATH = "src/test/resources/testMaterial/platformRoot/swisspostRootCA.sks";
 
@@ -39,8 +38,8 @@ public class CertificateCommandTest {
 
 	private static Map<String, String> params2values;
 
-	@BeforeClass
-	public static void setUp() {
+	@BeforeAll
+	static void setUp() {
 
 		String[] inputParams = { "-out", OUTPUT_PATH, "-ks", ROOT_KS_PATH, "-csr", CSR_PATH };
 		params2values = Action.CERT_TENANT.validateAndArrange(inputParams);
@@ -48,28 +47,21 @@ public class CertificateCommandTest {
 	}
 
 	@Test
-	public void certificateTheTenant() throws IOException, GeneralCryptoLibException {
+	void certificateTheTenant() throws IOException, GeneralCryptoLibException {
+		try (MockedStatic<PasswordReaderUtils> passwordReaderUtilsMockedStatic = Mockito.mockStatic(PasswordReaderUtils.class)) {
+			passwordReaderUtilsMockedStatic.when(PasswordReaderUtils::readPasswordFromConsole).thenReturn("1111111111111111".toCharArray());
 
-		CertificateCommand certificateCommand = new CertificateCommand();
+			CertificateCommand certificateCommand = new CertificateCommand();
+			certificateCommand.execute(params2values);
 
-		new MockUp<PasswordReaderUtils>() {
+			Path pathCertificate = Paths.get(OUTPUT_PATH, "tenant_manolo.pem");
 
-			@Mock
-			public char[] readPasswordFromConsole() {
-				return "1111111111111111".toCharArray();
-			}
-		};
+			Certificate certificate = PemUtils.certificateFromPem(new String(Files.readAllBytes(pathCertificate), StandardCharsets.UTF_8));
+			CryptoAPIExtendedKeyStore rootKeyStore = new ExtendedKeyStoreService().loadKeyStore(Paths.get(ROOT_KS_PATH), ROOT_PASSWORD);
+			Certificate platformRootCA = rootKeyStore.getCertificateChain(PRIVATE_KEY_ALIAS)[0];
 
-		certificateCommand.execute(params2values);
-
-		Path pathCertificate = Paths.get(OUTPUT_PATH, "tenant_manolo.pem");
-
-		Certificate certificate = PemUtils.certificateFromPem(new String(Files.readAllBytes(pathCertificate), StandardCharsets.UTF_8));
-		CryptoAPIExtendedKeyStore rootKeyStore = new ExtendedKeyStoreService().loadKeyStore(Paths.get(ROOT_KS_PATH), ROOT_PASSWORD);
-		Certificate platformRootCA = rootKeyStore.getCertificateChain(PRIVATE_KEY_ALIAS)[0];
-
-		ChainValidator.validateChain(platformRootCA, certificate, X509CertificateType.CERTIFICATE_AUTHORITY);
-
+			ChainValidator.validateChain(platformRootCA, certificate, X509CertificateType.CERTIFICATE_AUTHORITY);
+		}
 	}
 
 }

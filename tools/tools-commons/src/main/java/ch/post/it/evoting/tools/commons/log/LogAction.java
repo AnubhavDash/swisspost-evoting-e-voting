@@ -65,19 +65,6 @@ public enum LogAction {
 	ELECTION_IMPORT_KO("Failure creating AP_election_import.json", "{}"),
 
 	/**
-	 * Siv log action.
-	 */
-	SIV("Processing", "{}"),
-	/**
-	 * The Siv ok.
-	 */
-	SIV_OK("Successful creation of SIV file", "{}"),
-	/**
-	 * The Siv ko.
-	 */
-	SIV_KO("Failure creating SIV file", "{}"),
-
-	/**
 	 * Election event alias to id log action.
 	 */
 	ELECTION_EVENT_ALIAS_TO_ID("Processing", "{}"),
@@ -89,19 +76,6 @@ public enum LogAction {
 	 * The Election event alias to id ko.
 	 */
 	ELECTION_EVENT_ALIAS_TO_ID_KO("Failure creating election event alias to id file", "{}"),
-
-	/**
-	 * Svv log action.
-	 */
-	SVV("Processing", "{}"),
-	/**
-	 * The Svv ok.
-	 */
-	SVV_OK("Successful creation of SVV file", "{}"),
-	/**
-	 * The Svv ko.
-	 */
-	SVV_KO("Failure creating SVV file", "{}"),
 
 	/**
 	 * Voting card alias log action.
@@ -141,19 +115,6 @@ public enum LogAction {
 	 * The Sdf ko.
 	 */
 	SDF_KO("Failure creating evoting-decrypt file", "{}"),
-
-	/**
-	 * Siv from decryption log action.
-	 */
-	SIV_FROM_DECRYPTION("Processing", "{}"),
-	/**
-	 * The Siv from decryption ok.
-	 */
-	SIV_FROM_DECRYPTION_OK("Successful creation of siv from decryption file", "{}"),
-	/**
-	 * The Siv from decryption ko.
-	 */
-	SIV_FROM_DECRYPTION_KO("Failure creating siv from decryption file", "{}"),
 
 	/**
 	 * The Election export ok.

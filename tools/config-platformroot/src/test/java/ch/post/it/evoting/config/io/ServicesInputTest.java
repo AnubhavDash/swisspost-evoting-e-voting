@@ -3,23 +3,23 @@
  */
 package ch.post.it.evoting.config.io;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters.Type;
 
-public class ServicesInputTest {
+class ServicesInputTest {
 
 	private static final String JSON = "{\"AU\":[\"ENCRYPTION\",\"SIGN\"],\"EA\":[\"ENCRYPTION\"]}";
 
 	@Test
-	public void testDeserialization() throws IOException {
+	void testDeserialization() throws IOException {
 		ServicesInput sut = new ObjectMapper().readValue(JSON, ServicesInput.class);
 
 		assertTrue(sut.getServiceNames().contains("AU"));
