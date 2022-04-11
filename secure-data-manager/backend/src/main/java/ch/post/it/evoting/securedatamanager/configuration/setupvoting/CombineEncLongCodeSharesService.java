@@ -4,19 +4,26 @@
 
 package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
-import static ch.post.it.evoting.cryptoprimitives.utils.Validations.allEqual;
+import static ch.post.it.evoting.cryptoprimitives.hashing.HashableString.from;
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.Base64;
 import java.util.List;
-import java.util.function.Function;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
+import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -27,6 +34,17 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 @Service
 public class CombineEncLongCodeSharesService {
 
+	private final HashService hashService;
+	private final ElGamalService elGamalService;
+
+	public CombineEncLongCodeSharesService(
+			@Qualifier("cryptoPrimitivesHashService")
+			final HashService hashService,
+			final ElGamalService elGamalService) {
+		this.hashService = hashService;
+		this.elGamalService = elGamalService;
+	}
+
 	/**
 	 * Combines the control components’ encrypted long return code shares.
 	 *
@@ -35,161 +53,78 @@ public class CombineEncLongCodeSharesService {
 	 * @throws NullPointerException if the input parameter is null.
 	 */
 	@SuppressWarnings("java:S117")
-	public CombineEncLongCodeSharesOutput combineEncLongCodeShares(final CombineEncLongCodeSharesInput input) {
+	public CombineEncLongCodeSharesOutput combineEncLongCodeShares(final CombineEncLongCodeSharesContext context,
+			final CombineEncLongCodeSharesInput input) {
+		checkNotNull(context, "The context cannot be null.");
 		checkNotNull(input, "The input cannot be null.");
 
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expPCC = input.getExponentiatedEncryptedPartialChoiceReturnCodesMatrix();
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expCK = input.getExponentiatedEncryptedConfirmationKeysMatrix();
+		// Context
+		final String ee = context.getElectionEventID();
+		final String vcs = context.getVerificationCardSetID();
+		final ElGamalMultiRecipientPrivateKey sk_setup = context.getSetupSecretKey();
 
-		final List<ElGamalMultiRecipientCiphertext> c_pC = new ArrayList<>(Collections.emptyList());
-		final List<ElGamalMultiRecipientCiphertext> c_pVCC = new ArrayList<>();
+		// Input
+		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expPCC = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix();
+		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expCK = input.getExponentiatedEncryptedHashedConfirmationKeysMatrix();
+		final List<String> vc = input.getVerificationCardIDs();
 
 		final int N_E = C_expPCC.numRows();
 		final int n = C_expPCC.get(0, 0).size();
 		final GqGroup group = C_expPCC.getGroup();
+		final List<ElGamalMultiRecipientCiphertext> c_pC = new ArrayList<>();
+		final List<GqElement> pVCC = new ArrayList<>();
+
+		// Algorithm
+		final List<String> L_lVCC = new ArrayList<>();
 
 		for (int id = 0; id < N_E; id++) {
+
 			ElGamalMultiRecipientCiphertext c_pC_id = ElGamalMultiRecipientCiphertext.neutralElement(n, group);
-			ElGamalMultiRecipientCiphertext c_pVCC_id = ElGamalMultiRecipientCiphertext.neutralElement(1, group);
+			final String vc_id = vc.get(id);
+
+			final List<GqElement> lVCC_id = new ArrayList<>();
+			final List<HashableString> hlVCC_id = new ArrayList<>();
 
 			for (int j = 0; j < 4; j++) {
 				c_pC_id = c_pC_id.multiply(C_expPCC.get(id, j));
-				c_pVCC_id = c_pVCC_id.multiply(C_expCK.get(id, j));
+
+				final ElGamalMultiRecipientCiphertext C_expCK_j_id = C_expCK.get(id, j);
+
+				final GqElement lVCC_id_j = getMessage(C_expCK_j_id, sk_setup);
+
+				final HashableList i_aux_1 = HashableList.of(from("CreateLVCCShare"), from(ee), from(vcs), HashableString.from(vc_id),
+						from(integerToString(j)));
+
+				final HashableString hlVCC_id_j = from(Base64.getEncoder().encodeToString(hashService.recursiveHash(i_aux_1, lVCC_id_j)));
+
+				lVCC_id.add(lVCC_id_j);
+				hlVCC_id.add(hlVCC_id_j);
 			}
+
+			final GqElement pVCC_id = lVCC_id.stream().reduce(group.getIdentity(), GqElement::multiply);
+
+			final HashableList i_aux_2 = HashableList.of(from("VerifyLVCCHash"), from(ee), from(vcs), from(vc_id));
+
+			final String hhlVCC_id = Base64.getEncoder().encodeToString(hashService.recursiveHash(i_aux_2, HashableList.from(hlVCC_id)));
+
 			c_pC.add(c_pC_id);
-			c_pVCC.add(c_pVCC_id);
+			pVCC.add(pVCC_id);
+			L_lVCC.add(hhlVCC_id);
 		}
 
-		return new CombineEncLongCodeSharesOutput(GroupVector.from(c_pC), GroupVector.from(c_pVCC));
+		return new CombineEncLongCodeSharesOutput.Builder()
+				.encryptedPreChoiceReturnCodesVector(GroupVector.from(c_pC))
+				.preVoteCastReturnCodesVector(GroupVector.from(pVCC))
+				.longVoteCastReturnCodesVector(L_lVCC)
+				.build();
 	}
 
-	/**
-	 * Regroups the inputs needed by the CombineEncLongCodeShares algorithm.
-	 */
-	public static class CombineEncLongCodeSharesInput {
+	private GqElement getMessage(final ElGamalMultiRecipientCiphertext ciphertext, final ElGamalMultiRecipientPrivateKey secretKey) {
+		final ElGamalMultiRecipientMessage message = elGamalService.getMessage(ciphertext, secretKey);
 
-		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedPartialChoiceReturnCodesMatrix;
-		private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedConfirmationKeysMatrix;
+		checkArgument(message.getElements().size() == 1, "The message must have only one element.");
 
-		/**
-		 * Creates the CombineEncLongCodeSharesInput. All fields must have been set and be non-null.
-		 *
-		 * @throws NullPointerException     if any of the fields is null.
-		 * @throws IllegalArgumentException if
-		 *                                  <ul>
-		 *                                      <li>The Matrix of partial Choice Return Codes does not have exactly four elements.</li>
-		 *                                      <li>The Matrix of Confirmation Keys does not have exactly four elements.</li>
-		 *                                      <li>The Matrix of partial Choice Return Codes does not have any rows.</li>
-		 *                                      <li>The Matrix of Confirmation Keys does not have any rows.</li>
-		 *                                      <li>The partial Choice Return Codes Matrix and Confirmation Keys Matrix do not have the same number of rows.</li>
-		 *                                      <li>All inputs do not have the same Gq group.</li>
-		 *                                  </ul>
-		 */
-		public CombineEncLongCodeSharesInput(
-				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedChoiceReturnCodesMatrix,
-				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedConfirmationKeysMatrix) {
-
-			final int NUM_COLUMNS = 4;
-			final int EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE = 1;
-
-			checkNotNull(exponentiatedEncryptedChoiceReturnCodesMatrix,
-					"The Matrix of exponentiated, encrypted partial Choice Return Codes must not be null");
-			checkNotNull(exponentiatedEncryptedConfirmationKeysMatrix, "The Matrix of exponentiated, encrypted Confirmation Keys must not be null");
-
-			// Size checks.
-			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numColumns() == NUM_COLUMNS,
-					"The Matrix of exponentiated, encrypted partial Choice Return Codes must have exactly %s columns. [cols: %s]",
-					NUM_COLUMNS, exponentiatedEncryptedChoiceReturnCodesMatrix.numColumns());
-			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix.numColumns() == NUM_COLUMNS,
-					"The Matrix of exponentiated, encrypted Confirmation Keys must have exactly %s columns. [cols: %s]",
-					NUM_COLUMNS, exponentiatedEncryptedConfirmationKeysMatrix.numColumns());
-
-			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numRows() > 0,
-					"The Matrix of exponentiated, encrypted partial Choice Return Codes must have more than zero rows.");
-			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix.numRows() > 0,
-					"The Matrix of exponentiated, encrypted Confirmation Keys must have more than zero rows.");
-
-			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.numRows() == exponentiatedEncryptedConfirmationKeysMatrix.numRows(),
-					"The Matrix of exponentiated, encrypted partial Choice Return Codes and Matrix of exponentiated, encrypted Confirmation Keys must have the same number of rows. [rows: 1): %s, 2): %s]",
-					exponentiatedEncryptedChoiceReturnCodesMatrix.numRows(),
-					exponentiatedEncryptedConfirmationKeysMatrix.numRows());
-
-			final int ciphertextSize = exponentiatedEncryptedChoiceReturnCodesMatrix.get(0, 0).size();
-
-			checkArgument(exponentiatedEncryptedChoiceReturnCodesMatrix.rowStream()
-							.noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != ciphertextSize)),
-					"The size of each of the ciphertexts in the Matrix of exponentiated, encrypted partial Choice Return Codes must be the same.");
-
-			checkArgument(exponentiatedEncryptedConfirmationKeysMatrix.rowStream()
-							.noneMatch(cols -> cols.stream().anyMatch(c -> c.getPhi().size() != EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE)),
-					"The size of each of the ciphertexts in the Matrix of exponentiated, encrypted Confirmation Keys must be %s.",
-					EXPONENTIATED_ENCRYPTED_CONFIRMATION_KEYS_CIPHERTEXT_SIZE);
-
-			// Cross group checks.
-			final List<GqGroup> gqGroups = Arrays.asList(exponentiatedEncryptedChoiceReturnCodesMatrix.getGroup(),
-					exponentiatedEncryptedConfirmationKeysMatrix.getGroup());
-			checkArgument(allEqual(gqGroups.stream(), Function.identity()), "All input must have the same Gq group.");
-
-			this.exponentiatedEncryptedPartialChoiceReturnCodesMatrix = exponentiatedEncryptedChoiceReturnCodesMatrix;
-			this.exponentiatedEncryptedConfirmationKeysMatrix = exponentiatedEncryptedConfirmationKeysMatrix;
-		}
-
-		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedPartialChoiceReturnCodesMatrix() {
-			return this.exponentiatedEncryptedPartialChoiceReturnCodesMatrix;
-		}
-
-		public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedConfirmationKeysMatrix() {
-			return this.exponentiatedEncryptedConfirmationKeysMatrix;
-		}
+		return message.getElements().get(0);
 	}
 
-	/**
-	 * Holds the output of the CombineEncLongCodeShares algorithm.
-	 *
-	 * @throws NullPointerException     if any of the fields is null.
-	 * @throws IllegalArgumentException if
-	 * <ul>
-	 *     <li>The Vector of pre-Choice Return Codes does not have any rows.</li>
-	 *     <li>The Vector of pre-Vote Cast Return Codes does not have any rows.</li>
-	 *     <li>The Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes do not have the same number of elements.</li>
-	 *     <li>All inputs do not have the same Gq group.</li>
-	 * </ul>
-	 */
-	public static class CombineEncLongCodeSharesOutput {
-
-		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedPreChoiceReturnCodesVector;
-		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedPreVoteCastReturnCodesVector;
-
-		public CombineEncLongCodeSharesOutput(final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedPreChoiceReturnCodesVector,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedPreVoteCastReturnCodesVector) {
-
-			checkNotNull(encryptedPreChoiceReturnCodesVector, "The Vector of pre-Choice Return Codes is null.");
-			checkNotNull(encryptedPreVoteCastReturnCodesVector, "The Vector of pre-Vote Cast Return Codes is null.");
-
-			// Size checks.
-
-			checkArgument(!encryptedPreChoiceReturnCodesVector.isEmpty(), "The Vector of pre-Choice Return Codes must have more than zero elements.");
-			checkArgument(!encryptedPreVoteCastReturnCodesVector.isEmpty(),
-					"The Vector of pre-Vote Cast Return Codes must have more than zero elements.");
-
-			checkArgument(encryptedPreChoiceReturnCodesVector.size() == encryptedPreVoteCastReturnCodesVector.size(),
-					"The Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes must be of the same size. [cpC: %s, cpVCC]",
-					encryptedPreChoiceReturnCodesVector.size(), encryptedPreVoteCastReturnCodesVector.size());
-
-			// Cross group checks.
-			checkArgument(encryptedPreChoiceReturnCodesVector.getGroup().hasSameOrderAs(encryptedPreVoteCastReturnCodesVector.getGroup()),
-					"The Vector of pre-Choice Return Codes and the Vector of pre-Vote Cast Return Codes do not have the same group order.");
-
-			this.encryptedPreChoiceReturnCodesVector = encryptedPreChoiceReturnCodesVector;
-			this.encryptedPreVoteCastReturnCodesVector = encryptedPreVoteCastReturnCodesVector;
-		}
-
-		public GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> getEncryptedPreChoiceReturnCodesVector() {
-			return encryptedPreChoiceReturnCodesVector;
-		}
-
-		public GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> getEncryptedPreVoteCastReturnCodesVector() {
-			return encryptedPreVoteCastReturnCodesVector;
-		}
-	}
 }
