@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 by Swiss Post, Information Technology
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.controlcomponents.configuration.setupvoting;
@@ -48,7 +48,7 @@ public class GenEncLongCodeSharesInput {
 		this.encryptedHashedConfirmationKeys = encryptedHashedConfirmationKeys;
 	}
 
-	public ZqElement getReturnCodesGenerationSecretKey() {
+	ZqElement getReturnCodesGenerationSecretKey() {
 		return returnCodesGenerationSecretKey;
 	}
 
@@ -56,15 +56,15 @@ public class GenEncLongCodeSharesInput {
 		return verificationCardIDs;
 	}
 
-	public List<ElGamalMultiRecipientPublicKey> getVerificationCardPublicKeys() {
+	List<ElGamalMultiRecipientPublicKey> getVerificationCardPublicKeys() {
 		return verificationCardPublicKeys;
 	}
 
-	public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedPartialChoiceReturnCodes() {
+	List<ElGamalMultiRecipientCiphertext> getEncryptedHashedPartialChoiceReturnCodes() {
 		return encryptedHashedPartialChoiceReturnCodes;
 	}
 
-	public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedConfirmationKeys() {
+	List<ElGamalMultiRecipientCiphertext> getEncryptedHashedConfirmationKeys() {
 		return encryptedHashedConfirmationKeys;
 	}
 

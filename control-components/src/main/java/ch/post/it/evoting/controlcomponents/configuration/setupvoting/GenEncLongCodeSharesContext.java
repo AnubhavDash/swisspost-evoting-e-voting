@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 by Swiss Post, Information Technology
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 
 package ch.post.it.evoting.controlcomponents.configuration.setupvoting;
@@ -58,22 +58,22 @@ public class GenEncLongCodeSharesContext {
 		private GqGroup gqGroup;
 		private int nodeID;
 
-		public Builder electionEventId(String electionEventId) {
+		public Builder electionEventId(final String electionEventId) {
 			this.electionEventId = electionEventId;
 			return this;
 		}
 
-		public Builder verificationCardSetId(String verificationCardSetId) {
+		public Builder verificationCardSetId(final String verificationCardSetId) {
 			this.verificationCardSetId = verificationCardSetId;
 			return this;
 		}
 
-		public Builder gqGroup(GqGroup gqGroup) {
+		public Builder gqGroup(final GqGroup gqGroup) {
 			this.gqGroup = gqGroup;
 			return this;
 		}
 
-		public Builder nodeID(int nodeID) {
+		public Builder nodeID(final int nodeID) {
 			this.nodeID = nodeID;
 			return this;
 		}

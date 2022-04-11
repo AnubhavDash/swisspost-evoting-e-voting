@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress;
 
@@ -141,7 +141,7 @@ public abstract class GenericProgressManagerService<T extends GenericJobStatus> 
 					.filter(job -> !(BatchStatus.COMPLETED.equals(jobMap.get(job.getJobId()).getProgressStatus().getStatus())
 							|| BatchStatus.FAILED.equals(jobMap.get(job.getJobId()).getProgressStatus().getStatus())))
 					.forEach(this::processJobStatus);
-		} catch (RestClientException e) {
+		} catch (final RestClientException e) {
 			LOGGER.error("Failed to retrieve job progress status. Check if the server is up and running. Retrying...", e);
 		}
 	}

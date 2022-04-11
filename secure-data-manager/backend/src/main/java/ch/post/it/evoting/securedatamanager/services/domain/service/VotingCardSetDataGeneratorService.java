@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 by Swiss Post, Information Technology
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service;
 
@@ -97,7 +97,7 @@ public class VotingCardSetDataGeneratorService {
 	}
 
 	public DataGeneratorResponse generate(final String id, final String electionEventId) {
-		DataGeneratorResponse result = new DataGeneratorResponse();
+		final DataGeneratorResponse result = new DataGeneratorResponse();
 
 		try {
 
@@ -107,7 +107,7 @@ public class VotingCardSetDataGeneratorService {
 				return result;
 			}
 
-			String votingCardSetAsJson = votingCardSetRepository.find(id);
+			final String votingCardSetAsJson = votingCardSetRepository.find(id);
 			// simple check if there is a voting card set data returned
 			if (JsonConstants.EMPTY_OBJECT.equals(votingCardSetAsJson)) {
 				result.setSuccessful(false);
@@ -115,21 +115,21 @@ public class VotingCardSetDataGeneratorService {
 			}
 
 			// create the list of parameters to call the configuration json
-			JsonObject votingCardSet = JsonUtils.getJsonObject(votingCardSetAsJson);
-			String verificationCardSetId = votingCardSet.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
-			Path configPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR);
-			Path configElectionEventPath = configPath.resolve(electionEventId);
-			String ballotBoxId = votingCardSet.getJsonObject(JsonConstants.BALLOT_BOX).getString(JsonConstants.ID);
-			String ballotBoxAsJson = ballotBoxRepository.find(ballotBoxId);
-			JsonObject ballotBox = JsonUtils.getJsonObject(ballotBoxAsJson);
-			String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
-			String electoralAuthorityId = ballotBox.getJsonObject(JsonConstants.ELECTORAL_AUTHORITY).getString(JsonConstants.ID);
-			JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
-			Path destinationBallotFilePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
+			final JsonObject votingCardSet = JsonUtils.getJsonObject(votingCardSetAsJson);
+			final String verificationCardSetId = votingCardSet.getString(JsonConstants.VERIFICATION_CARD_SET_ID);
+			final Path configPath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR);
+			final Path configElectionEventPath = configPath.resolve(electionEventId);
+			final String ballotBoxId = votingCardSet.getJsonObject(JsonConstants.BALLOT_BOX).getString(JsonConstants.ID);
+			final String ballotBoxAsJson = ballotBoxRepository.find(ballotBoxId);
+			final JsonObject ballotBox = JsonUtils.getJsonObject(ballotBoxAsJson);
+			final String ballotId = ballotBox.getJsonObject(JsonConstants.BALLOT).getString(JsonConstants.ID);
+			final String electoralAuthorityId = ballotBox.getJsonObject(JsonConstants.ELECTORAL_AUTHORITY).getString(JsonConstants.ID);
+			final JsonObject electionEvent = JsonUtils.getJsonObject(electionEventRepository.find(electionEventId));
+			final Path destinationBallotFilePath = pathResolver.resolve(Constants.CONFIG_FILES_BASE_DIR).resolve(electionEventId)
 					.resolve(Constants.CONFIG_DIR_NAME_ONLINE).resolve(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION)
 					.resolve(Constants.CONFIG_DIR_NAME_BALLOTS).resolve(ballotId).resolve(Constants.CONFIG_FILE_NAME_BALLOT_JSON);
 
-			CreateVotingCardSetInput createVotingCardSetInput = new CreateVotingCardSetInput();
+			final CreateVotingCardSetInput createVotingCardSetInput = new CreateVotingCardSetInput();
 			createVotingCardSetInput.setStart(ballotBox.getString(JsonConstants.DATE_FROM));
 			createVotingCardSetInput.setElectoralAuthorityID(electoralAuthorityId);
 			createVotingCardSetInput.setEnd(ballotBox.getString(JsonConstants.DATE_TO));
@@ -151,7 +151,7 @@ public class VotingCardSetDataGeneratorService {
 			final StartVotingCardGenerationJobResponse startJobResponse;
 			try {
 				startJobResponse = configurationService.startVotingCardGenerationJob(tenantId, electionEventId, holder);
-			} catch (Exception e) {
+			} catch (final Exception e) {
 				LOGGER.error(String.format("Failed to start voting card generation job. [electionEventId=%s, ballotId=%s, ballotBoxId=%s]",
 						electionEventId, ballotId, ballotBoxId), e);
 				result.setSuccessful(false);
@@ -166,10 +166,10 @@ public class VotingCardSetDataGeneratorService {
 			result.setResult(jobId);
 			result.setSuccessful(true);
 
-		} catch (DatabaseException e) {
+		} catch (final DatabaseException e) {
 			LOGGER.error("Error storing in database", e);
 			result.setSuccessful(false);
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			LOGGER.error("Error processing request", e);
 			result.setSuccessful(false);
 		}
@@ -182,10 +182,10 @@ public class VotingCardSetDataGeneratorService {
 		LOGGER.info(" {}", credentialAuthCertificateProperties);
 		LOGGER.info(" {}", verificationCardSetCertificateProperties);
 
-		CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
+		final CreateVotingCardSetCertificatePropertiesContainer createVotingCardSetCertificateProperties = new CreateVotingCardSetCertificatePropertiesContainer();
 
-		Properties loadedCredentialAuthCertificateProperties = getCertificateParameters(credentialAuthCertificateProperties);
-		Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificateProperties);
+		final Properties loadedCredentialAuthCertificateProperties = getCertificateParameters(credentialAuthCertificateProperties);
+		final Properties loadedVerificationCardSetCertificateProperties = getCertificateParameters(verificationCardSetCertificateProperties);
 
 		createVotingCardSetCertificateProperties.setCredentialAuthCertificateProperties(loadedCredentialAuthCertificateProperties);
 		createVotingCardSetCertificateProperties.setVerificationCardSetCertificateProperties(loadedVerificationCardSetCertificateProperties);
@@ -195,9 +195,9 @@ public class VotingCardSetDataGeneratorService {
 		return createVotingCardSetCertificateProperties;
 	}
 
-	private Properties getCertificateParameters(String path) throws IOException {
+	private Properties getCertificateParameters(final String path) throws IOException {
 		final Properties props = new Properties();
-		try (FileInputStream fis = new FileInputStream(path)) {
+		try (final FileInputStream fis = new FileInputStream(path)) {
 			props.load(fis);
 		}
 		return props;
@@ -216,10 +216,10 @@ public class VotingCardSetDataGeneratorService {
 				} else {
 					LOGGER.error("Voting card generation job failed to complete. Response: {}", votingCardGenerationJobStatus);
 				}
-			} catch (InterruptedException e) {
+			} catch (final InterruptedException e) {
 				LOGGER.error("We got interrupted while waiting for job completion.");
 				Thread.currentThread().interrupt();
-			} catch (ExecutionException e) {
+			} catch (final ExecutionException e) {
 				LOGGER.error("Unexpected exception while waiting for job completion.", e);
 			}
 		});

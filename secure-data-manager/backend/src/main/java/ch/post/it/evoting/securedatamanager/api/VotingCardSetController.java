@@ -1,5 +1,5 @@
 	/*
-	 * Copyright 2022 by Swiss Post, Information Technology
+	 * (c) Copyright 2022 Swiss Post Ltd.
 	 */
 	package ch.post.it.evoting.securedatamanager.api;
 
@@ -147,7 +147,7 @@
 					response = new ResponseEntity<>("Status is not supported", HttpStatus.BAD_REQUEST);
 				}
 
-			} catch (InvalidStatusTransitionException e) {
+			} catch (final InvalidStatusTransitionException e) {
 				LOGGER.info("Error trying to set voting card set status.", e);
 				response = ResponseEntity.badRequest().build();
 			}
@@ -177,7 +177,7 @@
 			validateUUID(electionEventId);
 			validateUUID(votingCardSetId);
 
-			DataGeneratorResponse response = votingCardSetService.generate(votingCardSetId, electionEventId);
+			final DataGeneratorResponse response = votingCardSetService.generate(votingCardSetId, electionEventId);
 
 			if (response.isSuccessful()) {
 				final URI uri = uriBuilder.path("/electionevent/{electionEventId}/progress/{jobId}")
@@ -210,11 +210,11 @@
 			validateUUID(electionEventId);
 			validateUUID(votingCardSetId);
 
-			Map<String, Object> attributeValueMap = new HashMap<>();
+			final Map<String, Object> attributeValueMap = new HashMap<>();
 			attributeValueMap.put(JsonConstants.ID, votingCardSetId);
 			attributeValueMap.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
-			String result = votingCardSetRepository.find(attributeValueMap);
-			JsonObject jsonObject = JsonUtils.getJsonObject(result);
+			final String result = votingCardSetRepository.find(attributeValueMap);
+			final JsonObject jsonObject = JsonUtils.getJsonObject(result);
 			if (!jsonObject.isEmpty()) {
 				return new ResponseEntity<>(result, HttpStatus.OK);
 			}
@@ -232,11 +232,12 @@
 		@ApiOperation(value = "List voting card sets", notes = "Service to retrieve the list of voting card sets.", response = String.class)
 		public String getVotingCardSets(
 				@PathVariable
-						String electionEventId) {
+				final
+				String electionEventId) {
 
 			validateUUID(electionEventId);
 
-			Map<String, Object> attributeValueMap = new HashMap<>();
+			final Map<String, Object> attributeValueMap = new HashMap<>();
 			attributeValueMap.put(JsonConstants.ELECTION_EVENT_DOT_ID, electionEventId);
 			return votingCardSetRepository.list(attributeValueMap);
 		}
@@ -249,14 +250,14 @@
 		 * @return HTTP status code 200 - If the voting card set is successfully signed. HTTP status code 404 - If the resource is not found. HTTP status
 		 * code 412 - If the votig card set is already signed.
 		 */
-		private HttpStatus signVotingCardSet(String electionEventId, String votingCardSetId, String privateKeyPEM) {
+		private HttpStatus signVotingCardSet(final String electionEventId, final String votingCardSetId, final String privateKeyPEM) {
 
 			if (!idleStatusService.getIdLock(votingCardSetId)) {
 				return HttpStatus.OK;
 			}
 
-			String fetchingErrorMessage = "An error occurred while fetching the given voting card set to sign";
-			String signingErrorMessage = "An error occurred while signing the given voting card set";
+			final String fetchingErrorMessage = "An error occurred while fetching the given voting card set to sign";
+			final String signingErrorMessage = "An error occurred while signing the given voting card set";
 			try {
 				if (votingCardSetService.sign(electionEventId, votingCardSetId, privateKeyPEM)) {
 					return HttpStatus.OK;
@@ -265,10 +266,10 @@
 
 					return HttpStatus.PRECONDITION_FAILED;
 				}
-			} catch (ResourceNotFoundException e) {
+			} catch (final ResourceNotFoundException e) {
 				LOGGER.error(fetchingErrorMessage, e);
 				return HttpStatus.NOT_FOUND;
-			} catch (GeneralCryptoLibException | IOException e) {
+			} catch (final GeneralCryptoLibException | IOException e) {
 				LOGGER.error(signingErrorMessage, e);
 
 				return HttpStatus.PRECONDITION_FAILED;
@@ -290,10 +291,12 @@
 		public ResponseEntity<VotingCardGenerationJobStatus> getJobProgress(
 				@ApiParam(value = "String", required = true)
 				@PathVariable
-						String electionEventId,
+				final
+				String electionEventId,
 				@ApiParam(value = "String", required = true)
 				@PathVariable
-						String jobId) {
+				final
+				String jobId) {
 
 			validateUUID(electionEventId);
 			validateUUID(jobId);
@@ -312,7 +315,8 @@
 		@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 412, message = "Precondition Failed") })
 		public ResponseEntity<List<VotingCardGenerationJobStatus>> getJobsProgress(
 				@RequestParam(value = "status", required = false)
-						String jobStatus) {
+				final
+				String jobStatus) {
 
 			final List<VotingCardGenerationJobStatus> jobsProgressByStatus = StringUtils.isBlank(jobStatus) ?
 					progressManagerService.getAll() :

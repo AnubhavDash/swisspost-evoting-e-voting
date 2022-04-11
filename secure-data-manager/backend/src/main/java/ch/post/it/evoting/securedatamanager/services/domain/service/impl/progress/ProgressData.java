@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2021 Swiss Post Ltd.
+ * (c) Copyright 2022 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.services.domain.service.impl.progress;
 
@@ -9,7 +9,7 @@ public class ProgressData<T> {
 	private final CompletableFuture<T> future;
 	private T progressStatus;
 
-	ProgressData(CompletableFuture<T> future, T progressStatus) {
+	ProgressData(final CompletableFuture<T> future, final T progressStatus) {
 		this.future = future;
 		this.progressStatus = progressStatus;
 	}
@@ -22,7 +22,7 @@ public class ProgressData<T> {
 		return progressStatus;
 	}
 
-	public void setProgressStatus(T status) {
+	public void setProgressStatus(final T status) {
 		this.progressStatus = status;
 	}
 }
