@@ -119,5 +119,15 @@ public class VerificationCardStateService {
 		final VerificationCardStateEntity verificationCardState = find(electionEventId, verificationCardSetId, verificationCardId);
 
 		return !verificationCardState.isConfirmed();
+
+	}
+
+	public void setConfirmed(final String electionEventId, final String verificationCardSetId, final String verificationCardId) {
+		checkNotNull(electionEventId);
+		checkNotNull(verificationCardSetId);
+		checkNotNull(verificationCardId);
+
+		final VerificationCardStateEntity verificationCardState = find(electionEventId, verificationCardSetId, verificationCardId);
+		verificationCardState.setConfirmed(true);
 	}
 }
