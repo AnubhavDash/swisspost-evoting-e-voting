@@ -1,8 +1,9 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.configuration;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_AUTHENTICATION;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_DIR_NAME_ONLINE;
 import static ch.post.it.evoting.securedatamanager.commons.Constants.CONFIG_FILES_BASE_DIR;
@@ -47,24 +48,32 @@ public class ElectoralBoardService {
 	private final ConfigurationEntityStatusService statusService;
 	private final PathResolver pathResolver;
 	private final ConfigObjectMapper configObjectMapper;
+	private final ElectoralBoardConstitutionService electoralBoardConstitutionService;
 
 	public ElectoralBoardService(final ElectoralAuthorityRepository electoralAuthorityRepository,
-			final ConfigurationEntityStatusService statusService, final PathResolver pathResolver, final ConfigObjectMapper configObjectMapper) {
+			final ConfigurationEntityStatusService statusService, final PathResolver pathResolver, final ConfigObjectMapper configObjectMapper,
+			final ElectoralBoardConstitutionService electoralBoardConstitutionService) {
 		this.electoralAuthorityRepository = electoralAuthorityRepository;
 		this.statusService = statusService;
 		this.pathResolver = pathResolver;
 		this.configObjectMapper = configObjectMapper;
+		this.electoralBoardConstitutionService = electoralBoardConstitutionService;
 	}
 
 	/**
-	 * Constitute.
+	 * Constitutes the electoral board and updates the electoral authority status.
 	 *
 	 * @param electionEventId      the election event id
 	 * @param electoralAuthorityId the electoral authority id
-	 * @return true if the constitute operation was successful, false otherwise.
+	 * @return true if constitution and update operations were successful, false otherwise.
 	 */
 	public boolean constitute(final String electionEventId, final String electoralAuthorityId) {
-		LOGGER.info("Constituting electoral board... [electionEventId: {}, electoralAuthorityId: {}]", electionEventId, electoralAuthorityId);
+		validateUUID(electionEventId);
+		validateUUID(electoralAuthorityId);
+
+		LOGGER.debug("Constituting electoral board... [electionEventId: {}, electoralAuthorityId: {}]", electionEventId, electoralAuthorityId);
+
+		electoralBoardConstitutionService.constitute(electionEventId);
 
 		if (updateElectoralAuthorityStatus(electoralAuthorityId)) {
 			LOGGER.info("Constitute electoral board successful. [electionEventId: {}, electoralAuthorityId: {}]", electionEventId,
@@ -73,9 +82,8 @@ public class ElectoralBoardService {
 		} else {
 			LOGGER.error("Constitute electoral board unsuccessful. [electionEventId: {}, electoralAuthorityId: {}]", electionEventId,
 					electoralAuthorityId);
+			return false;
 		}
-
-		return false;
 	}
 
 	/**

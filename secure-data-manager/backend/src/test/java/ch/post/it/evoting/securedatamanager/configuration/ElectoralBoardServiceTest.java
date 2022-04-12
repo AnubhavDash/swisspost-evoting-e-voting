@@ -1,12 +1,13 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.services.application.service;
+package ch.post.it.evoting.securedatamanager.configuration;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
@@ -22,14 +23,14 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
+import ch.post.it.evoting.securedatamanager.config.commons.utils.ConfigObjectMapper;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
+import ch.post.it.evoting.securedatamanager.services.application.service.SigningTestData;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority.ElectoralAuthorityRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.service.ConfigurationEntityStatusService;
 
@@ -58,25 +59,25 @@ class ElectoralBoardServiceTest {
 	private static JsonObject electoralAuthorityRepositoryReadyJson;
 	private static JsonObject electoralAuthorityRepositoryLockedJson;
 
-	@InjectMocks
-	private ElectoralBoardService electoralBoardService;
+	private static final ElectoralAuthorityRepository electoralAuthorityRepositoryMock = mock(ElectoralAuthorityRepository.class);
+	private static final ConfigurationEntityStatusService statusService = mock(ConfigurationEntityStatusService.class);
+	private static final PathResolver pathResolver = mock(PathResolver.class);
+	private static final ConfigObjectMapper configObjectMapper = new ConfigObjectMapper();
+	private static final ElectoralBoardConstitutionService constituteService = mock(ElectoralBoardConstitutionService.class);
 
-	@Mock
-	private ElectoralAuthorityRepository electoralAuthorityRepositoryMock;
-
-	@Mock
-	private PathResolver pathResolver;
-
-	@Mock
-	private ConfigurationEntityStatusService statusService;
+	private static ElectoralBoardService electoralBoardService;
 
 	@BeforeAll
 	static void setUp() throws IOException, URISyntaxException {
+
 		final Path pathReady = Paths.get(ElectoralBoardServiceTest.class.getClassLoader().getResource(ELECTORAL_AUTHORITY_READY_JSON).toURI());
 		electoralAuthorityRepositoryReadyJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(pathReady), StandardCharsets.UTF_8));
 
 		final Path pathLocked = Paths.get(ElectoralBoardServiceTest.class.getClassLoader().getResource(ELECTORAL_AUTHORITY_LOCKED_JSON).toURI());
 		electoralAuthorityRepositoryLockedJson = JsonUtils.getJsonObject(new String(Files.readAllBytes(pathLocked), StandardCharsets.UTF_8));
+
+		electoralBoardService = new ElectoralBoardService(electoralAuthorityRepositoryMock, statusService, pathResolver, configObjectMapper,
+				constituteService);
 	}
 
 	@Test

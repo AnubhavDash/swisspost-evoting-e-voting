@@ -3,11 +3,16 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.PrivateKey;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -162,6 +167,18 @@ public class ElectionEventService {
 	public List<String> getAllElectionEventIds() {
 
 		return electionEventRepository.listIds();
+	}
+
+	public LocalDateTime getDateFrom(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		return LocalDateTime.parse(electionEventRepository.getDateFrom(electionEventId), DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneOffset.UTC));
+	}
+
+	public LocalDateTime getDateTo(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		return LocalDateTime.parse(electionEventRepository.getDateTo(electionEventId), DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneOffset.UTC));
 	}
 
 	/**
