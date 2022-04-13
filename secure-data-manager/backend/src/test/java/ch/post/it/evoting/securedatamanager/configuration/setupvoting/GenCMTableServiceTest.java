@@ -45,6 +45,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
@@ -72,7 +73,7 @@ class GenCMTableServiceTest {
 	private static ElGamalGenerator elGamalGenerator;
 	private static ElGamalGenerator otherElGamalGenerator;
 	private static GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preChoiceReturnCodesVector;
-	private static GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preVoteCastReturnCodesVector;
+	private static GroupVector<GqElement, GqGroup> preVoteCastReturnCodesVector;
 	private static HashMap<String, String> CMtable;
 	private static List<List<String>> shortCC;
 	private static List<String> shortVCC;
@@ -90,7 +91,8 @@ class GenCMTableServiceTest {
 		otherElGamalGenerator = new ElGamalGenerator(otherGroup);
 
 		preChoiceReturnCodesVector = elGamalGenerator.genRandomCiphertextVector(3, 1);
-		preVoteCastReturnCodesVector = elGamalGenerator.genRandomCiphertextVector(3, 1);
+		preVoteCastReturnCodesVector = GroupVector.from(elGamalGenerator.genRandomCiphertextVector(3, 1)
+				.stream().map(ElGamalMultiRecipientCiphertext::getGamma).collect(Collectors.toList()));
 
 		CMtable = new HashMap<>();
 		CMtable.put(randomService.genRandomBase64String(BASE64_ENCODE_HASH_OUTPUT_LENGTH), "hash1");
@@ -208,7 +210,7 @@ class GenCMTableServiceTest {
 		@DisplayName("calling GenCMTableInput constructor with null values throws NullPointerException")
 		void genCMTableInputWithNullValuesThrows(final List<String> verificationCardIds,
 				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preChoiceReturnCodes,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preVoteCastReturnCodes) {
+				final GroupVector<GqElement, GqGroup> preVoteCastReturnCodes) {
 			assertThrows(NullPointerException.class,
 					() -> new GenCMTableService.GenCMTableInput(verificationCardIds, preChoiceReturnCodes, preVoteCastReturnCodes));
 		}
@@ -236,7 +238,7 @@ class GenCMTableServiceTest {
 		@DisplayName("calling GenCMTableInput constructor with empty elements size throws IllegalArgumentException")
 		void genCMTableInputWithEmptyElementSizeThrows(final List<String> verificationCardIds,
 				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preChoiceReturnCodes,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preVoteCastReturnCodes) {
+				final GroupVector<GqElement, GqGroup> preVoteCastReturnCodes) {
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> new GenCMTableService.GenCMTableInput(verificationCardIds, preChoiceReturnCodes, preVoteCastReturnCodes));
@@ -262,7 +264,7 @@ class GenCMTableServiceTest {
 		@DisplayName("calling GenCMTableInput constructor with incorrect elements size throws IllegalArgumentException")
 		void genCMTableInputWithIncorrectElementSizeThrows(final List<String> verificationCardIds,
 				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preChoiceReturnCodes,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> preVoteCastReturnCodes) {
+				final GroupVector<GqElement, GqGroup> preVoteCastReturnCodes) {
 
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> new GenCMTableService.GenCMTableInput(verificationCardIds, preChoiceReturnCodes, preVoteCastReturnCodes));
@@ -273,7 +275,8 @@ class GenCMTableServiceTest {
 		@Test
 		@DisplayName("calling GenCMTableInput constructor with incorrect group throws IllegalArgumentException")
 		void genCMTableInputWithIncorrectGroupThrows() {
-			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> otherVector = otherElGamalGenerator.genRandomCiphertextVector(3, 1);
+			final GroupVector<GqElement, GqGroup> otherVector = GroupVector.from(otherElGamalGenerator.genRandomCiphertextVector(3, 1)
+					.stream().map(ElGamalMultiRecipientCiphertext::getGamma).collect(Collectors.toList()));
 			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 					() -> new GenCMTableService.GenCMTableInput(VERIFICATION_CARD_IDS, preChoiceReturnCodesVector, otherVector));
 			assertEquals("All inputs must have the same Gq group.", exception.getMessage());
@@ -293,7 +296,7 @@ class GenCMTableServiceTest {
 					preChoiceReturnCodesVector, preVoteCastReturnCodesVector);
 			assertEquals(VERIFICATION_CARD_IDS, genCMTableInput.getVerificationCardIds());
 			assertEquals(preChoiceReturnCodesVector, genCMTableInput.getEncryptedPreChoiceReturnCodes());
-			assertEquals(preVoteCastReturnCodesVector, genCMTableInput.getEncryptedPreVoteCastReturnCodes());
+			assertEquals(preVoteCastReturnCodesVector, genCMTableInput.getPreVoteCastReturnCodes());
 			assertEquals(preChoiceReturnCodesVector.getGroup(), genCMTableInput.getGroup());
 		}
 	}
@@ -430,20 +433,18 @@ class GenCMTableServiceTest {
 	class GenCMTableTest {
 
 		private GenCMTableService genCMTableService;
-		private KDFService kdfService;
 		private BallotService ballotService;
-		private ElGamalService elGamalService;
-		private SymmetricService symmetricService;
 
 		@BeforeAll
 		void setup() {
-			kdfService = KDFService.getInstance();
-			ballotService = mock(BallotService.class);
-			elGamalService = new ElGamalService();
-			symmetricService = new SymmetricService();
+			final KDFService kdfService = KDFService.getInstance();
+			final HashService hashService = HashService.getInstance();
+			final ElGamalService elGamalService = new ElGamalService();
+			final SymmetricService symmetricService = new SymmetricService();
 
-			genCMTableService = new GenCMTableService(kdfService, HashService.getInstance(), ballotService, randomService, elGamalService,
-					symmetricService);
+			ballotService = mock(BallotService.class);
+
+			genCMTableService = new GenCMTableService(kdfService, hashService, ballotService, randomService, elGamalService, symmetricService);
 		}
 
 		@Test
@@ -458,8 +459,9 @@ class GenCMTableServiceTest {
 		void genCMTableWithInconsistentGroupThrows() {
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> otherPreChoiceReturnCodesVector = otherElGamalGenerator.genRandomCiphertextVector(
 					3, 1);
-			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> otherPreVoteCastReturnCodesVector = otherElGamalGenerator.genRandomCiphertextVector(
-					3, 1);
+			final GroupVector<GqElement, GqGroup> otherPreVoteCastReturnCodesVector =
+					GroupVector.from(otherElGamalGenerator.genRandomCiphertextVector(3, 1)
+							.stream().map(ElGamalMultiRecipientCiphertext::getGamma).collect(Collectors.toList()));
 			final GenCMTableService.GenCMTableInput otherGenCMTableInput = new GenCMTableService.GenCMTableInput(VERIFICATION_CARD_IDS,
 					otherPreChoiceReturnCodesVector, otherPreVoteCastReturnCodesVector);
 
