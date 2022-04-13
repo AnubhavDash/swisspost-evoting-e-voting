@@ -27,7 +27,6 @@ import com.fasterxml.jackson.databind.ObjectReader;
 
 import ch.post.it.evoting.cryptolib.api.asymmetric.AsymmetricServiceAPI;
 import ch.post.it.evoting.cryptolib.api.certificates.CertificatesServiceAPI;
-import ch.post.it.evoting.cryptolib.api.elgamal.ElGamalServiceAPI;
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.api.extendedkeystore.KeyStoreService;
 import ch.post.it.evoting.cryptolib.api.primitives.PrimitivesServiceAPI;
@@ -41,7 +40,6 @@ import ch.post.it.evoting.cryptolib.certificates.factory.builders.CertificateDat
 import ch.post.it.evoting.cryptolib.certificates.service.CertificatesServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptolibPayloadSigningCertificateValidator;
 import ch.post.it.evoting.cryptolib.certificates.utils.PayloadSigningCertificateValidator;
-import ch.post.it.evoting.cryptolib.elgamal.service.ElGamalServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreService;
 import ch.post.it.evoting.cryptolib.extendedkeystore.service.ExtendedKeyStoreServiceFactoryHelper;
 import ch.post.it.evoting.cryptolib.keystore.KeyStoreReader;
@@ -106,17 +104,6 @@ public class SecureDataManagerConfig {
 	public AsymmetricServiceAPI asymmetricServiceAPI(final ServiceFactory<AsymmetricServiceAPI> asymmetricServiceAPIServiceFactory)
 			throws GeneralCryptoLibException {
 		return asymmetricServiceAPIServiceFactory.create();
-	}
-
-	@Bean
-	public ServiceFactory<ElGamalServiceAPI> elGamalServiceAPIServiceFactory(final GenericObjectPoolConfig genericObjectPoolConfig) {
-		return ElGamalServiceFactoryHelper.getFactoryOfThreadSafeServices(genericObjectPoolConfig);
-	}
-
-	@Bean
-	public ElGamalServiceAPI elGamalServiceAPI(final ServiceFactory<ElGamalServiceAPI> elGamalServiceAPIServiceFactory)
-			throws GeneralCryptoLibException {
-		return elGamalServiceAPIServiceFactory.create();
 	}
 
 	@Bean
@@ -218,14 +205,13 @@ public class SecureDataManagerConfig {
 	@Bean
 	public VerificationCardCredentialDataPackGenerator verificationCardCredentialDataPackGenerator(final PrimitivesServiceAPI primitivesService,
 			@Qualifier("asymmetricServiceAPI")
-			final AsymmetricServiceAPI asymmetricService, final X509CertificateGenerator certificatesGenerator,
-			final ElGamalServiceAPI elgamalService) {
+			final AsymmetricServiceAPI asymmetricService, final X509CertificateGenerator certificatesGenerator) {
 
 		final ExtendedKeyStoreService keyStoreService = new ExtendedKeyStoreService();
 		final CryptoAPIRandomString cryptoRandomString = primitivesService.get32CharAlphabetCryptoRandomString();
 
-		return new VerificationCardCredentialDataPackGenerator(asymmetricService, cryptoRandomString, certificatesGenerator, keyStoreService,
-				elgamalService);
+		return new VerificationCardCredentialDataPackGenerator(asymmetricService, cryptoRandomString, certificatesGenerator, keyStoreService
+		);
 	}
 
 	@Bean
