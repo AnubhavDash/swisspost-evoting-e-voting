@@ -5,7 +5,7 @@
 
 	<groupId>ch.post.it.evoting</groupId>
 	<artifactId>evoting</artifactId>
-	<version>0.14.0.1-SNAPSHOT</version>
+	<version>0.14.0.2-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>evoting</name>
 
