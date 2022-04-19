@@ -113,6 +113,26 @@ public class PathResolver {
 	}
 
 	/**
+	 * Provides the verification card set directory path in the SDM workspace for the given election event and verification card set.
+	 * <p>
+	 * The path corresponds to the location {@value Constants#CONFIG_FILES_BASE_DIR}/{@code electionEventId}/{@value
+	 * Constants#CONFIG_DIR_NAME_ONLINE}/{@value Constants#CONFIG_DIR_NAME_VOTEVERIFICATION}/{@code verificationCardSetId}.
+	 *
+	 * @param electionEventId       the election event the ballot box belongs to. Must be non-null and a valid UUID.
+	 * @param verificationCardSetId the expected verification card set. Must be non-null and a valid UUID.
+	 * @return the verification card set path in the SDM workspace.
+	 * @throws NullPointerException      if any of the inputs is null.
+	 * @throws FailedValidationException if any of the inputs is not valid.
+	 */
+	public Path resolveVerificationCardSetPath(final String electionEventId, final String verificationCardSetId) {
+		validateUUID(electionEventId);
+		validateUUID(verificationCardSetId);
+
+		return Paths.get(workspace, Constants.CONFIG_FILES_BASE_DIR, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
+				Constants.CONFIG_DIR_NAME_VOTEVERIFICATION, verificationCardSetId);
+	}
+
+	/**
 	 * Provides the election event printing directory path in the SDM workspace for the given election event.
 	 * <p>
 	 * The path corresponds to the location {@value Constants#CONFIG_FILES_BASE_DIR}/{@code electionEventId}/{@value

@@ -161,7 +161,7 @@ public final class Constants {
 
 	public static final String CONFIG_DIR_NAME_VOTERMATERIAL = "voterMaterial";
 
-	public static final String CONFIG_DIR_NAME_VOTERVERIFICATION = "voteVerification";
+	public static final String CONFIG_DIR_NAME_VOTEVERIFICATION = "voteVerification";
 
 	public static final String CONFIG_FILE_EXTENDED_AUTHENTICATION_DATA = "extendedAuthentication";
 

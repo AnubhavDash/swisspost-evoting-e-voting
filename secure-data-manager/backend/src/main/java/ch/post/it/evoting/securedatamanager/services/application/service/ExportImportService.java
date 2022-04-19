@@ -367,7 +367,7 @@ public class ExportImportService {
 		// electionInformation and printing
 		final Set<String> exceptions = new HashSet<>();
 		exceptions.add(Constants.CONFIG_DIR_NAME_VOTERMATERIAL);
-		exceptions.add(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+		exceptions.add(Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		exceptions.add(Constants.CONFIG_DIR_NAME_ELECTIONINFORMATION);
 		exceptions.add(Constants.CONFIG_DIR_NAME_PRINTING);
 		filter = file -> !exceptions.contains(file.getFileName().toString());
@@ -392,9 +392,9 @@ public class ExportImportService {
 
 		// Copy verificationCardSetData.json
 		final Path voteVerificationFolder = configFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
-				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+				.resolve(Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		final Path voteVerificationUsbFolder = toConfigFolder.resolve(eeId).resolve(Constants.CONFIG_DIR_NAME_ONLINE)
-				.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+				.resolve(Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		copyFolder(voteVerificationFolder, voteVerificationUsbFolder, filter, false);
 
 	}
@@ -450,8 +450,8 @@ public class ExportImportService {
 		copyFolder(voterMaterialFolder, usbVoterMaterialFolder, filter, false);
 
 		// Copy voteVerification folder
-		final Path voteVerification = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
-		final Path usbVoteVerificationFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+		final Path voteVerification = sdmOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
+		final Path usbVoteVerificationFolder = usbOnlineFolder.resolve(Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		copyFolder(voteVerification, usbVoteVerificationFolder, filter, false);
 	}
 
@@ -577,10 +577,10 @@ public class ExportImportService {
 	public void exportComputedChoiceCodes(final String usbDrive, final String electionEventId, final String eeAlias) throws IOException {
 		final Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId,
 				Constants.CONFIG_DIR_NAME_ONLINE,
-				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+				Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		final Path destinationFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
-						Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+						Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 
 		final String json = votingCardSetRepository.listByElectionEvent(electionEventId);
 		final JsonObject object = JsonUtils.getJsonObject(json);
@@ -619,10 +619,10 @@ public class ExportImportService {
 	public void exportPreComputedChoiceCodes(final String usbDrive, final String electionEventId, final String eeAlias) throws IOException {
 		final Path sourceFolder = pathResolver.resolve(Constants.SDM_DIR_NAME, Constants.CONFIG_DIR_NAME, electionEventId,
 				Constants.CONFIG_DIR_NAME_ONLINE,
-				Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+				Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 		final Path destinationFolder = absolutePathResolver
 				.resolve(usbDrive, SDM + eeAlias, Constants.CONFIG_DIR_NAME, electionEventId, Constants.CONFIG_DIR_NAME_ONLINE,
-						Constants.CONFIG_DIR_NAME_VOTERVERIFICATION);
+						Constants.CONFIG_DIR_NAME_VOTEVERIFICATION);
 
 		final String json = votingCardSetRepository.listByElectionEvent(electionEventId);
 		final JsonObject object = JsonUtils.getJsonObject(json);

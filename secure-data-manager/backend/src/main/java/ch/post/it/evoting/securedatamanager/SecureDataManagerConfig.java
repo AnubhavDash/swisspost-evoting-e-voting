@@ -4,6 +4,10 @@
 package ch.post.it.evoting.securedatamanager;
 
 import java.util.Base64;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 import javax.annotation.PostConstruct;
 
@@ -20,6 +24,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.env.Environment;
+import org.springframework.integration.util.CallerBlocksPolicy;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -322,5 +327,18 @@ public class SecureDataManagerConfig {
 	@Bean
 	SymmetricService symmetricService() {
 		return new SymmetricService();
+	}
+
+	@Bean
+	ExecutorService executorService() {
+		final CallerBlocksPolicy policy = new CallerBlocksPolicy(1000000000);
+		final int numberOfThreads = 20;
+		return new ThreadPoolExecutor(
+				numberOfThreads,
+				numberOfThreads,
+				0L,
+				TimeUnit.MILLISECONDS,
+				new LinkedBlockingQueue<>(),
+				policy);
 	}
 }

@@ -1,76 +1,55 @@
 /*
- * (c) Copyright 2022 Swiss Post Ltd.
+ * (c) Copyright 2022. Swiss Post Ltd
  */
-package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
+package ch.post.it.evoting.securedatamanager.services.application.service;
 
 import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 import static ch.post.it.evoting.cryptoprimitives.math.GqElement.GqElementFactory;
-import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.stringToInteger;
-import static com.google.common.base.Preconditions.checkArgument;
-import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
-import java.util.Base64;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.collect.ImmutableList;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPrivateKey;
 import ch.post.it.evoting.cryptolib.elgamal.bean.ElGamalPublicKey;
-import ch.post.it.evoting.cryptoprimitives.CryptoPrimitives;
 import ch.post.it.evoting.cryptoprimitives.domain.election.Ballot;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationInput;
 import ch.post.it.evoting.cryptoprimitives.domain.returncodes.ReturnCodeGenerationRequestPayload;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
-import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientMessage;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
-import ch.post.it.evoting.cryptoprimitives.math.RandomService;
-import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
-import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.domain.cryptoadapters.CryptoAdapters;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.securedatamanager.EncryptionParametersService;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.commons.VerificationCardSet;
+import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenVerDatOutput;
+import ch.post.it.evoting.securedatamanager.configuration.setupvoting.GenVerDatService;
 import ch.post.it.evoting.securedatamanager.services.application.exception.ResourceNotFoundException;
-import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardService;
-import ch.post.it.evoting.securedatamanager.services.application.service.BallotService;
-import ch.post.it.evoting.securedatamanager.services.application.service.BaseVotingCardSetService;
-import ch.post.it.evoting.securedatamanager.services.application.service.CertificateManagementException;
-import ch.post.it.evoting.securedatamanager.services.application.service.IdleStatusService;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
@@ -84,20 +63,19 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.service.Conf
  * It implements the GenVerDat algorithm described in the cryptographic protocol.
  */
 @Service
-public class GenerateVerificationData extends BaseVotingCardSetService {
+public class VotingCardSetPrecomputationService extends BaseVotingCardSetService {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(GenerateVerificationData.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetPrecomputationService.class);
 
-	private final CryptoPrimitives cryptoPrimitives;
+	private final BallotService ballotService;
+	private final GenVerDatService genVerDatService;
+	private final AdminBoardService adminBoardService;
 	private final IdleStatusService idleStatusService;
 	private final BallotBoxRepository ballotBoxRepository;
-	private final ConfigurationEntityStatusService configurationEntityStatusService;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
-	private final AdminBoardService adminBoardService;
-	private final BallotService ballotService;
 	private final EncryptionParametersService encryptionParametersService;
-	private final HashService hashService;
+	private final CryptolibPayloadSignatureService payloadSignatureService;
+	private final ConfigurationEntityStatusService configurationEntityStatusService;
+	private final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository;
 
 	@Value("${tenantID}")
 	private String tenantId;
@@ -108,25 +86,26 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 	private ElGamalMultiRecipientPublicKey setupPublicKey;
 
 	@Autowired
-	public GenerateVerificationData(final CryptoPrimitives cryptoPrimitives, final IdleStatusService idleStatusService,
-			final BallotBoxRepository ballotBoxRepository, final ConfigurationEntityStatusService configurationEntityStatusService,
-			final CryptolibPayloadSignatureService payloadSignatureService,
-			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository,
-			final AdminBoardService adminBoardService, final BallotService ballotService,
+	public VotingCardSetPrecomputationService(
+			final BallotService ballotService,
+			final GenVerDatService genVerDatService,
+			final AdminBoardService adminBoardService,
+			final IdleStatusService idleStatusService,
+			final BallotBoxRepository ballotBoxRepository,
 			final EncryptionParametersService encryptionParametersService,
-			@Qualifier("cryptoPrimitivesHashService")
-			final HashService hashService) {
+			final CryptolibPayloadSignatureService payloadSignatureService,
+			final ConfigurationEntityStatusService configurationEntityStatusService,
+			final ReturnCodeGenerationRequestPayloadFileSystemRepository returnCodeGenerationRequestPayloadRepository) {
 
-		this.cryptoPrimitives = cryptoPrimitives;
+		this.ballotService = ballotService;
+		this.genVerDatService = genVerDatService;
+		this.adminBoardService = adminBoardService;
 		this.idleStatusService = idleStatusService;
 		this.ballotBoxRepository = ballotBoxRepository;
-		this.configurationEntityStatusService = configurationEntityStatusService;
 		this.payloadSignatureService = payloadSignatureService;
-		this.returnCodeGenerationRequestPayloadRepository = returnCodeGenerationRequestPayloadRepository;
-		this.adminBoardService = adminBoardService;
-		this.ballotService = ballotService;
 		this.encryptionParametersService = encryptionParametersService;
-		this.hashService = hashService;
+		this.configurationEntityStatusService = configurationEntityStatusService;
+		this.returnCodeGenerationRequestPayloadRepository = returnCodeGenerationRequestPayloadRepository;
 	}
 
 	/**
@@ -174,8 +153,8 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		checkVotingCardSetStatusTransition(precomputeContext.getElectionEventId(), precomputeContext.getVotingCardSetId(), fromStatus, toStatus);
 
-		final int numberOfVotingCardsToGenerate = votingCardSetRepository
-				.getNumberOfVotingCards(precomputeContext.getElectionEventId(), precomputeContext.getVotingCardSetId());
+		final int numberOfVotingCardsToGenerate = votingCardSetRepository.getNumberOfVotingCards(precomputeContext.getElectionEventId(),
+				precomputeContext.getVotingCardSetId());
 
 		LOGGER.info("Generating {} voting cards for votingCardSetId {}...", numberOfVotingCardsToGenerate, precomputeContext.getVotingCardSetId());
 
@@ -221,7 +200,7 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		// but rather with the chunk size as input of the algorithm.
 		LOGGER.debug("Generating verification data for verificationCardSet {} and chunk {}...", precomputeContext.getVerificationCardSetId(),
 				chunkId);
-		final GenVerDatOutput genVerDatOutput = genVerDat(chunkSize, encodedVotingOptions, precomputeContext);
+		final GenVerDatOutput genVerDatOutput = genVerDatService.genVerDat(chunkSize, encodedVotingOptions, precomputeContext, setupPublicKey);
 
 		// Persist casting keys and verification card key pairs.
 		persistBallotCastingKeys(precomputeContext, genVerDatOutput);
@@ -298,119 +277,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 
 		// Hash and sign the payload.
 		payloadSignatureService.sign(payload, signingKey, certificateChain);
-	}
-
-	/**
-	 * Initialize the control components' computation of the return codes.
-	 *
-	 * @param eligibleVoters       N<sub>E</sub>, the number of eligible voters. Must be strictly greater than 0.
-	 * @param encodedVotingOptions p&#771;, the encoded voting options as prime numbers. Must no contain any null.
-	 * @param verificationCardSet  the corresponding verification card set.
-	 * @return the generated verification data as a {@link GenVerDatOutput}.
-	 * @throws NullPointerException     if {@code encodedVotingOptions} is null.
-	 * @throws IllegalArgumentException if
-	 *                                  <ul>
-	 *                                      <li>{@code encodedVotingOptions} contains any null</li>
-	 *                                      <li>{@code eligibleVoters} is not strictly greater than 0</li>
-	 *                                      <li>The number of voting options is greater than the secret key length</li>
-	 *                                  </ul>
-	 */
-	@SuppressWarnings("java:S117")
-	private GenVerDatOutput genVerDat(final int eligibleVoters, final List<GqElement> encodedVotingOptions,
-			final VerificationCardSet verificationCardSet) {
-		checkNotNull(encodedVotingOptions);
-		checkNotNull(verificationCardSet);
-		checkArgument(eligibleVoters > 0, "The number of eligible voters must be strictly greater than 0.");
-		checkArgument(encodedVotingOptions.stream().allMatch(Objects::nonNull), "The encoded voting options must not contain any null elements.");
-
-		final int N_E = eligibleVoters;
-		final String ee = verificationCardSet.getElectionEventId();
-		final int l_ID = Constants.BASE16_ID_LENGTH;
-		final ImmutableList<GqElement> p_tilde = ImmutableList.copyOf(encodedVotingOptions);
-		final ElGamalMultiRecipientPublicKey pk_setup = setupPublicKey;
-		final int n = p_tilde.size();
-		final int omega = pk_setup.size();
-		checkArgument(n <= omega, "The number of voting options must be smaller than or equal to the setup secret key length.");
-
-		final GqGroup gqGroup = pk_setup.getGroup();
-		final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
-		final RandomService randomService = new RandomService();
-		final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(getBallot(verificationCardSet));
-
-		// Output variables.
-		final List<String> vc = new ArrayList<>();
-		final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs = new ArrayList<>();
-		final List<String> BCK = new ArrayList<>();
-		final List<ElGamalMultiRecipientCiphertext> c_pCC = new ArrayList<>();
-		final List<ElGamalMultiRecipientCiphertext> c_ck = new ArrayList<>();
-
-		// Algorithm.
-		List<String> L_pCC = new ArrayList<>();
-		for (int i = 0; i < N_E; i++) {
-			final String vc_id = cryptoPrimitives.genRandomBase16String(l_ID).toLowerCase();
-			final ElGamalMultiRecipientKeyPair verificationCardKeyPair = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, 1, randomService);
-
-			// Compute hpCC_id.
-			final List<GqElement> hpCC_id_elements = new ArrayList<>();
-			final ZqElement k_id = verificationCardKeyPair.getPrivateKey().get(0);
-			for (int k = 0; k < n; k++) {
-				final GqElement p_k = p_tilde.get(k);
-				final GqElement pCC_id_k = p_k.exponentiate(k_id);
-				final GqElement hpCC_id_k = hashService.hashAndSquare(pCC_id_k.getValue(), gqGroup);
-				final String ci = combinedCorrectnessInformation.getCorrectnessIdForVotingOptionIndex(k);
-				final byte[] lpCC_id_k = hashService.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee),
-						HashableString.from(ci));
-				L_pCC.add(Base64.getEncoder().encodeToString(lpCC_id_k));
-
-				hpCC_id_elements.add(hpCC_id_k);
-			}
-			final ElGamalMultiRecipientMessage hpCC_id = new ElGamalMultiRecipientMessage(hpCC_id_elements);
-
-			// Compute c_pCC_id.
-			final ZqElement hpCC_id_exponent = ZqElement.create(cryptoPrimitives.genRandomInteger(gqGroup.getQ()), zqGroup);
-			final ElGamalMultiRecipientCiphertext c_pCC_id = ElGamalMultiRecipientCiphertext.getCiphertext(hpCC_id, hpCC_id_exponent, pk_setup);
-
-			// Generate BCK_id.
-			final int l_BCK = 9;
-			String BCK_id;
-
-			do {
-				BCK_id = cryptoPrimitives.genUniqueDecimalStrings(l_BCK, 1).get(0);
-			} while (stringToInteger(BCK_id).equals(BigInteger.ZERO));
-
-			// Compute c_ck_id.
-			final GqElement hBCK_id = hashService.hashAndSquare(stringToInteger(BCK_id), gqGroup);
-			final GqElement CK_id = hBCK_id.exponentiate(k_id);
-
-			final ElGamalMultiRecipientMessage hCK_id = new ElGamalMultiRecipientMessage(
-					Collections.singletonList(hashService.hashAndSquare(CK_id.getValue(), gqGroup)));
-
-			final ZqElement hCKExponent = ZqElement.create(cryptoPrimitives.genRandomInteger(gqGroup.getQ()), zqGroup);
-			final ElGamalMultiRecipientCiphertext c_ck_id = ElGamalMultiRecipientCiphertext.getCiphertext(hCK_id, hCKExponent, pk_setup);
-
-			// Outputs.
-			vc.add(vc_id);
-			verificationCardKeyPairs.add(verificationCardKeyPair);
-			BCK.add(BCK_id);
-			c_pCC.add(c_pCC_id);
-			c_ck.add(c_ck_id);
-		}
-		L_pCC = order(L_pCC);
-
-		return new GenVerDatOutput(vc, verificationCardKeyPairs, L_pCC, BCK, GroupVector.from(c_pCC), GroupVector.from(c_ck));
-	}
-
-	/**
-	 * Orders a list of strings lexicographically.
-	 *
-	 * @param toOrder the list to order.
-	 * @return the lexicographically ordered list of strings.
-	 */
-	@VisibleForTesting
-	protected List<String> order(final List<String> toOrder) {
-		Collections.sort(toOrder);
-
-		return toOrder;
 	}
 
 	private void persistVerificationCardKeyPairs(final VerificationCardSet precomputeContext, final GenVerDatOutput genVerDatOutput) {
@@ -524,104 +390,6 @@ public class GenerateVerificationData extends BaseVotingCardSetService {
 		} catch (final IOException e) {
 			throw new UncheckedIOException("Failed to deserialize setup secret key.", e);
 		}
-	}
-
-	/**
-	 * Holds the output of the genVerData algorithm.
-	 */
-	@SuppressWarnings("java:S115")
-	static class GenVerDatOutput {
-
-		private static final int l_HB64 = 44;
-
-		private final int size;
-		private final GqGroup gqGroup;
-
-		private final List<String> verificationCardIds;
-		private final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs;
-		private final List<String> partialChoiceReturnCodesAllowList;
-		private final List<String> ballotCastingKeys;
-		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedPartialChoiceReturnCodes;
-		private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys;
-
-		GenVerDatOutput(final List<String> verificationCardIds, final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs,
-				final List<String> partialChoiceReturnCodesAllowList, final List<String> ballotCastingKeys,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedPartialChoiceReturnCodes,
-				final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys) {
-
-			checkNotNull(verificationCardIds);
-			checkNotNull(verificationCardKeyPairs);
-			checkNotNull(partialChoiceReturnCodesAllowList);
-			checkNotNull(ballotCastingKeys);
-			checkNotNull(encryptedHashedConfirmationKeys);
-			final List<String> verificationCardIdsCopy = ImmutableList.copyOf(verificationCardIds);
-			final List<ElGamalMultiRecipientKeyPair> verificationCardKeyPairsCopy = ImmutableList.copyOf(verificationCardKeyPairs);
-			final List<String> partialChoiceReturnCodesAllowListCopy = ImmutableList.copyOf(partialChoiceReturnCodesAllowList);
-			final List<String> ballotCastingKeysCopy = ImmutableList.copyOf(ballotCastingKeys);
-
-			checkArgument(!verificationCardIdsCopy.isEmpty(), "The output must not be empty.");
-
-			this.size = verificationCardIdsCopy.size();
-			checkArgument(size() == verificationCardKeyPairsCopy.size() && this.size == ballotCastingKeysCopy.size()
-							&& this.size == encryptedHashedPartialChoiceReturnCodes.size() && this.size == encryptedHashedConfirmationKeys.size(),
-					"All vectors must have the same size.");
-
-			final int n = encryptedHashedPartialChoiceReturnCodes.getElementSize();
-			checkArgument(partialChoiceReturnCodesAllowListCopy.size() == n * this.size,
-					String.format("There must be %d elements in the allow list.", n * this.size));
-
-			partialChoiceReturnCodesAllowListCopy.forEach(element -> checkArgument(element.length() == l_HB64,
-					String.format("Elements in allowList must be of length %s.", l_HB64)));
-
-			final GqGroup group = verificationCardKeyPairsCopy.get(0).getGroup();
-			checkArgument(group.equals(encryptedHashedPartialChoiceReturnCodes.get(0).getGroup()) && group
-					.equals(encryptedHashedConfirmationKeys.get(0).getGroup()), "All vectors must belong to the same group.");
-
-			if (new HashSet<>(verificationCardIdsCopy).size() != this.size) {
-				throw new IllegalStateException("The verificationCardId is duplicated.");
-			}
-
-			this.gqGroup = group;
-			this.verificationCardIds = verificationCardIdsCopy;
-			this.verificationCardKeyPairs = verificationCardKeyPairsCopy;
-			this.partialChoiceReturnCodesAllowList = partialChoiceReturnCodesAllowListCopy;
-			this.ballotCastingKeys = ballotCastingKeysCopy;
-			this.encryptedHashedPartialChoiceReturnCodes = encryptedHashedPartialChoiceReturnCodes;
-			this.encryptedHashedConfirmationKeys = encryptedHashedConfirmationKeys;
-		}
-
-		public List<String> getVerificationCardIds() {
-			return verificationCardIds;
-		}
-
-		public List<ElGamalMultiRecipientKeyPair> getVerificationCardKeyPairs() {
-			return verificationCardKeyPairs;
-		}
-
-		public List<String> getPartialChoiceReturnCodesAllowList() {
-			return partialChoiceReturnCodesAllowList;
-		}
-
-		public List<String> getBallotCastingKeys() {
-			return ballotCastingKeys;
-		}
-
-		public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedPartialChoiceReturnCodes() {
-			return encryptedHashedPartialChoiceReturnCodes;
-		}
-
-		public List<ElGamalMultiRecipientCiphertext> getEncryptedHashedConfirmationKeys() {
-			return encryptedHashedConfirmationKeys;
-		}
-
-		private int size() {
-			return this.size;
-		}
-
-		private GqGroup getGroup() {
-			return this.gqGroup;
-		}
-
 	}
 
 }
