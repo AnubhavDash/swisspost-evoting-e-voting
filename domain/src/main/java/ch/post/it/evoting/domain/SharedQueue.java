@@ -44,6 +44,8 @@ public class SharedQueue {
 			return PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 		case "ELECTION_CONTEXT_RESPONSE_PATTERN":
 			return ELECTION_CONTEXT_RESPONSE_PATTERN;
+		case "MIX_DEC_ONLINE_RESPONSE_PATTERN":
+			return MIX_DEC_ONLINE_RESPONSE_PATTERN;
 		default:
 			throw new IllegalArgumentException(String.format("Unknown shared queue name provided. [provided name: %s]", name));
 		}
