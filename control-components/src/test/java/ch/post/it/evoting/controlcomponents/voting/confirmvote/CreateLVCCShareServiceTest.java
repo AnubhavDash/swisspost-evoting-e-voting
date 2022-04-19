@@ -106,7 +106,7 @@ class CreateLVCCShareServiceTest extends TestGroupSetup {
 			final CreateLVCCShareOutput output = createLVCCShareService.createLVCCShare(confirmationKey, ccrjReturnCodesGenerationSecretKey,
 					verificationCardId, returnCodesNodeContext);
 
-			assertEquals(1, output.getConfirmationAttempts());
+			assertEquals(0, output.getConfirmationAttempts());
 			assertEquals(gqGroup, output.getHashedSquaredConfirmationKey().getGroup());
 			assertEquals(gqGroup, output.getLongVoteCastReturnCodeShare().getGroup());
 			assertEquals(gqGroup, output.getVoterVoteCastReturnCodeGenerationPublicKey().getGroup());

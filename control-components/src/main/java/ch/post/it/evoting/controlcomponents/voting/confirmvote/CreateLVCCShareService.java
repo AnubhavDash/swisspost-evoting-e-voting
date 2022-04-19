@@ -132,7 +132,7 @@ public class CreateLVCCShareService {
 
 		verificationCardStateService.incrementConfirmationAttempts(electionEventId, verificationCardSetId, verificationCardId);
 
-		return new CreateLVCCShareOutput(attempts_id + 1, hCK_id, lVCC_id_j, hlVCC_id_j, Kc_j_id, pi_expLVCC_j_id);
+		return new CreateLVCCShareOutput(attempts_id, hCK_id, lVCC_id_j, hlVCC_id_j, Kc_j_id, pi_expLVCC_j_id);
 	}
 
 	public static class CreateLVCCShareOutput {
