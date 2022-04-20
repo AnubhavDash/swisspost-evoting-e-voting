@@ -1,3 +1,6 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
 package ch.post.it.evoting.votingserver.voteverification.ws.application.operation;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -72,7 +75,7 @@ class ElectionEventContextResourceTest {
 				"/electionEventContextServiceTest/election-event-context-payload.json");
 		final URL electionContextResponsePayloadUrl = ElectionEventContextResourceTest.class.getResource(
 				"/electionEventContextServiceTest/election-context-response-payloads.json");
-		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			electionEventContextPayload = mapper.readValue(electionContextPayloadUrl, ElectionEventContextPayload.class);
 			electionContextResponsePayloads = Arrays.asList(

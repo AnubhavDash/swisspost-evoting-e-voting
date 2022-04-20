@@ -1,3 +1,6 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
 package ch.post.it.evoting.votingserver.voteverification.infrastructure.persistence;
 
 import static org.junit.Assert.assertNotNull;
@@ -22,11 +25,9 @@ import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncon
 @RunWith(MockitoJUnitRunner.class)
 public class ElectionEventContextRepositoryImplTest extends BaseRepositoryImplTest<ElectionEventContextEntity, Integer> {
 
-	private final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
-
 	@InjectMocks
 	private static final ElectionEventContextRepository electionEventContextRepository = new ElectionEventContextRepositoryImpl();
-
+	private final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
 	@Mock
 	private TypedQuery<ElectionEventContextEntity> queryMock;
 
