@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 
+import ch.post.it.evoting.controlcomponents.VerificationCardEntity;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteEntity;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
@@ -52,6 +53,7 @@ public class MixnetInitialPayloadService {
 	public MixnetInitialPayload getMixnetInitialPayload(final String electionEventId, final String ballotBoxId,
 			final int numberOfAllowedWriteInsPlusOne, final List<EncryptedVerifiableVoteEntity> controlComponentsListOfConfirmedVotes,
 			final ElGamalMultiRecipientPublicKey electionPublicKey) {
+
 		final String ee = validateUUID(electionEventId);
 		final String bb = validateUUID(ballotBoxId);
 		checkArgument(numberOfAllowedWriteInsPlusOne >= 1, "The number of allowed write-ins + 1 must be at least 1.");
@@ -63,12 +65,15 @@ public class MixnetInitialPayloadService {
 		final int N_C = L_confirmedVotes_j.size();
 		final ElGamalMultiRecipientPublicKey EL_pk = checkNotNull(electionPublicKey);
 		final GqGroup gqGroup = EL_pk.getGroup();
+		final VerificationCardEntity verificationCardEntity = controlComponentsListOfConfirmedVotes.get(0).getVerificationCardEntity();
+		final String verificationCardId = verificationCardEntity.getVerificationCardId();
+		final String verificationCardSetId = verificationCardEntity.getVerificationCardSetEntity().getVerificationCardSetId();
 
 		// Operation
 		final Stream<EncryptedVerifiableVoteEntity> L_orderedVotes_j = order(L_confirmedVotes_j);
 		final List<ElGamalMultiRecipientCiphertext> c_init_j = L_orderedVotes_j
-				.map(entity -> new ContextIds(entity.getElectionEventId(), entity.getVerificationCardSetId(), entity.getVerificationCardId()))
-				.map(contextIds -> encryptedVerifiableVoteService.getEncryptedVerifiableVoteEntity(contextIds, gqGroup))
+				.map(entity -> new ContextIds(ee, verificationCardSetId, verificationCardId))
+				.map(contextIds -> encryptedVerifiableVoteService.getEncryptedVerifiableVote(verificationCardId))
 				.map(EncryptedVerifiableVote::getEncryptedVote)
 				.collect(Collectors.toList());
 
@@ -85,6 +90,7 @@ public class MixnetInitialPayloadService {
 
 	private Stream<EncryptedVerifiableVoteEntity> order(final List<EncryptedVerifiableVoteEntity> listOfConfirmedVotes) {
 		return listOfConfirmedVotes.stream()
-				.sorted(Comparator.comparing(EncryptedVerifiableVoteEntity::getVerificationCardId));
+				.sorted(Comparator.comparing(
+						encryptedVerifiableVoteEntity -> encryptedVerifiableVoteEntity.getVerificationCardEntity().getVerificationCardId()));
 	}
 }

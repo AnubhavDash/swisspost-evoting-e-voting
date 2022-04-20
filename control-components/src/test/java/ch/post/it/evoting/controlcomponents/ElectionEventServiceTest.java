@@ -32,11 +32,11 @@ import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
 import uk.org.webcompere.systemstubs.jupiter.SystemStub;
 import uk.org.webcompere.systemstubs.jupiter.SystemStubsExtension;
 
-@SpringBootTest(properties = { "spring.datasource.url=jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;Mode=Oracle;DB_CLOSE_ON_EXIT=FALSE" })
+@SpringBootTest
 @ActiveProfiles("test")
 @ExtendWith(SystemStubsExtension.class)
-@DisplayName("EncryptionParametersService")
-class EncryptionParametersServiceTest {
+@DisplayName("ElectionEventService")
+class ElectionEventServiceTest {
 
 	private static final CryptoPrimitives cryptoPrimitives = CryptoPrimitivesService.get();
 
@@ -47,10 +47,10 @@ class EncryptionParametersServiceTest {
 	private GqGroup encryptionGroup;
 
 	@Autowired
-	private EncryptionParametersService encryptionParametersService;
+	private ElectionEventService electionEventService;
 
 	@SpyBean
-	private EncryptionParametersRepository encryptionParametersRepository;
+	private ElectionEventRepository electionEventRepository;
 
 	@BeforeAll
 	static void setUpAll() {
@@ -59,10 +59,10 @@ class EncryptionParametersServiceTest {
 
 	@BeforeEach
 	void setUp() {
-		electionEventId = cryptoPrimitives.genRandomBase32String(32);
+		electionEventId = cryptoPrimitives.genRandomBase16String(32).toLowerCase();
 		encryptionGroup = GroupTestData.getGqGroup();
 
-		reset(encryptionParametersRepository);
+		reset(electionEventRepository);
 	}
 
 	@Nested
@@ -72,15 +72,15 @@ class EncryptionParametersServiceTest {
 		@Test
 		@DisplayName("with any null parameter throws NullPointerException")
 		void saveNullParams() {
-			assertThrows(NullPointerException.class, () -> encryptionParametersService.save(null, encryptionGroup));
-			assertThrows(NullPointerException.class, () -> encryptionParametersService.save(electionEventId, null));
+			assertThrows(NullPointerException.class, () -> electionEventService.save(null, encryptionGroup));
+			assertThrows(NullPointerException.class, () -> electionEventService.save(electionEventId, null));
 		}
 
 		@Test
 		@DisplayName("new encryption parameters saves to database")
 		void save() {
-			encryptionParametersService.save(electionEventId, encryptionGroup);
-			verify(encryptionParametersRepository).save(any());
+			electionEventService.save(electionEventId, encryptionGroup);
+			verify(electionEventRepository).save(any());
 		}
 
 	}
@@ -92,38 +92,38 @@ class EncryptionParametersServiceTest {
 		@Test
 		@DisplayName("with null parameter throws NullPointerException")
 		void loadNullParam() {
-			assertThrows(NullPointerException.class, () -> encryptionParametersService.load(null));
+			assertThrows(NullPointerException.class, () -> electionEventService.getEncryptionGroup(null));
 		}
 
 		@Test
 		@DisplayName("for the first time calls database")
 		void firstTimeLoad() {
-			encryptionParametersService.save(electionEventId, encryptionGroup);
+			electionEventService.save(electionEventId, encryptionGroup);
 
-			final GqGroup loadedGroup = encryptionParametersService.load(electionEventId);
+			final GqGroup loadedGroup = electionEventService.getEncryptionGroup(electionEventId);
 			assertEquals(encryptionGroup, loadedGroup);
 
-			verify(encryptionParametersRepository).findById(electionEventId);
+			verify(electionEventRepository).findByElectionEventId(electionEventId);
 		}
 
 		@Test
 		@DisplayName("for the second time uses cache")
 		void secondLoadUsesCache() {
-			encryptionParametersService.save(electionEventId, encryptionGroup);
+			electionEventService.save(electionEventId, encryptionGroup);
 
-			encryptionParametersService.load(electionEventId);
-			encryptionParametersService.load(electionEventId);
+			electionEventService.getEncryptionGroup(electionEventId);
+			electionEventService.getEncryptionGroup(electionEventId);
 
-			verify(encryptionParametersRepository, times(1)).findById(electionEventId);
+			verify(electionEventRepository, times(1)).findByElectionEventId(electionEventId);
 		}
 
 		@Test
 		@DisplayName("non existent election throws IllegalStateException")
 		void nonExistentElection() {
-			final String nonExistentId = "nonExistentId";
+			final String nonExistentId = cryptoPrimitives.genRandomBase16String(32).toLowerCase();
 
 			final IllegalStateException exception = assertThrows(IllegalStateException.class,
-					() -> encryptionParametersService.load(nonExistentId));
+					() -> electionEventService.getEncryptionGroup(nonExistentId));
 
 			final String expectedMessage = String.format("Encryption group not found. [electionEventId: %s]", nonExistentId);
 			assertEquals(expectedMessage, Throwables.getRootCause(exception).getMessage());

@@ -14,7 +14,6 @@ import static org.mockito.Mockito.when;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -25,9 +24,8 @@ import org.junit.jupiter.api.Test;
 
 import com.google.common.collect.ImmutableList;
 
-import ch.post.it.evoting.controlcomponents.domain.AllowListEntity;
-import ch.post.it.evoting.controlcomponents.domain.AllowListEntityPrimaryKey;
-import ch.post.it.evoting.controlcomponents.domain.AllowListRepository;
+import ch.post.it.evoting.controlcomponents.VerificationCardSetEntity;
+import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.controlcomponents.voting.VerificationCardStateService;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
@@ -46,7 +44,7 @@ class VerifyLVCCHashServiceTest {
 
 	private static final int NODE_ID = 1;
 	private static final HashService hashService = spy(HashService.class);
-	private static final AllowListRepository allowListRepositoryMock = mock(AllowListRepository.class);
+	private static final VerificationCardSetService verificationCardSetServiceMock = mock(VerificationCardSetService.class);
 	private static final VerificationCardStateService verificationCardStateServiceMock = mock(VerificationCardStateService.class);
 
 	private static VerifyLVCCHashService verifyLVCCHashService;
@@ -58,7 +56,7 @@ class VerifyLVCCHashServiceTest {
 
 	@BeforeAll
 	static void setupAll() {
-		verifyLVCCHashService = new VerifyLVCCHashService(NODE_ID, hashService, allowListRepositoryMock, verificationCardStateServiceMock);
+		verifyLVCCHashService = new VerifyLVCCHashService(NODE_ID, hashService, verificationCardSetServiceMock, verificationCardStateServiceMock);
 	}
 
 	@BeforeEach
@@ -102,16 +100,15 @@ class VerifyLVCCHashServiceTest {
 	@Test
 	@DisplayName("verifyLVCCHash with LCC Share not created throws an IllegalArgumentException")
 	void verifyLVCCHashWithLCCSharesNotCreated() {
-		final String electionEventId = context.getElectionEventId();
 		final String verificationCardSetId = context.getVerificationCardSetId();
 
-		when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(false);
-		when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isLCCShareCreated(verificationCardId)).thenReturn(false);
+		when(verificationCardStateServiceMock.isNotConfirmed(verificationCardId)).thenReturn(true);
 
 		final List<String> allowList = Collections.singletonList("");
-		final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, allowList);
-		final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
-		when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
+		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
+		verificationCardSetEntity.setAllowList(allowList);
+		when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> verifyLVCCHashService.verifyLVCCHash(hlVCC1, otherCCRhlVCC, verificationCardId, context));
@@ -122,16 +119,15 @@ class VerifyLVCCHashServiceTest {
 	@Test
 	@DisplayName("verifyLVCCHash with vote confirmed throws an IllegalArgumentException")
 	void verifyLVCCHashWithVoteConfirmed() {
-		final String electionEventId = context.getElectionEventId();
 		final String verificationCardSetId = context.getVerificationCardSetId();
 
-		when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
-		when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(false);
+		when(verificationCardStateServiceMock.isLCCShareCreated(verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isNotConfirmed(verificationCardId)).thenReturn(false);
 
 		final List<String> allowList = Collections.singletonList("");
-		final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, allowList);
-		final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
-		when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
+		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
+		verificationCardSetEntity.setAllowList(allowList);
+		when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 				() -> verifyLVCCHashService.verifyLVCCHash(hlVCC1, otherCCRhlVCC, verificationCardId, context));
@@ -145,8 +141,8 @@ class VerifyLVCCHashServiceTest {
 		final String electionEventId = context.getElectionEventId();
 		final String verificationCardSetId = context.getVerificationCardSetId();
 
-		when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
-		when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isLCCShareCreated(verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isNotConfirmed(verificationCardId)).thenReturn(true);
 
 		final List<HashableString> i_aux_list = Stream.of("VerifyLVCCHash", electionEventId, verificationCardSetId, verificationCardId)
 				.map(HashableString::from)
@@ -158,9 +154,9 @@ class VerifyLVCCHashServiceTest {
 		final HashableString hlVCC_id_4 = HashableString.from(otherCCRhlVCC.get(2));
 		final String hhlVCC_id = Base64.getEncoder().encodeToString(hashService.recursiveHash(i_aux, hlVCC_id_1, hlVCC_id_2, hlVCC_id_3, hlVCC_id_4));
 		final List<String> allowList = Collections.singletonList(hhlVCC_id);
-		final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, allowList);
-		final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
-		when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
+		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
+		verificationCardSetEntity.setAllowList(allowList);
+		when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
 		assertTrue(verifyLVCCHashService.verifyLVCCHash(hlVCC1, otherCCRhlVCC, verificationCardId, context));
 	}
@@ -168,16 +164,15 @@ class VerifyLVCCHashServiceTest {
 	@Test
 	@DisplayName("verifyLVCCHash with hash not present in list returns false")
 	void verifyLVCCHashWithHashsNotPresentInAllowList() {
-		final String electionEventId = context.getElectionEventId();
 		final String verificationCardSetId = context.getVerificationCardSetId();
 
-		when(verificationCardStateServiceMock.isLCCShareCreated(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
-		when(verificationCardStateServiceMock.isNotConfirmed(electionEventId, verificationCardSetId, verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isLCCShareCreated(verificationCardId)).thenReturn(true);
+		when(verificationCardStateServiceMock.isNotConfirmed(verificationCardId)).thenReturn(true);
 
 		final List<String> allowList = Collections.singletonList("");
-		final AllowListEntity allowListEntity = new AllowListEntity(electionEventId, verificationCardSetId, allowList);
-		final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
-		when(allowListRepositoryMock.findById(allowListEntityPrimaryKey)).thenReturn(Optional.of(allowListEntity));
+		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
+		verificationCardSetEntity.setAllowList(allowList);
+		when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
 		assertFalse(verifyLVCCHashService.verifyLVCCHash(hlVCC1, otherCCRhlVCC, verificationCardId, context));
 	}

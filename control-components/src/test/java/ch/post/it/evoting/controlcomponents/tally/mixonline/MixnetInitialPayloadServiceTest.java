@@ -15,7 +15,6 @@ import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,8 +24,13 @@ import org.junit.jupiter.api.Test;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
+import ch.post.it.evoting.controlcomponents.ElectionEventService;
+import ch.post.it.evoting.controlcomponents.VerificationCardEntity;
+import ch.post.it.evoting.controlcomponents.VerificationCardService;
+import ch.post.it.evoting.controlcomponents.VerificationCardSetEntity;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteEntity;
-import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteEntityRepository;
+import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteRepository;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetInitialPayload;
@@ -52,9 +56,9 @@ class MixnetInitialPayloadServiceTest {
 	private static final SecureRandom RANDOM = new SecureRandom();
 
 	private static ObjectMapper objectMapper;
-	private static EncryptedVerifiableVoteEntityRepository encryptedVerifiableVoteEntityRepository;
-	private static EncryptedVerifiableVoteService encryptedVerifiableVoteService;
+	private static EncryptedVerifiableVoteRepository encryptedVerifiableVoteRepository;
 	private static MixnetInitialPayloadService mixnetInitialPayloadService;
+	private static ElectionEventService electionEventService;
 
 	private ElGamalGenerator elGamalGenerator;
 	private String electionEventId;
@@ -65,9 +69,12 @@ class MixnetInitialPayloadServiceTest {
 
 	@BeforeAll
 	static void setupAll() {
-		encryptedVerifiableVoteEntityRepository = mock(EncryptedVerifiableVoteEntityRepository.class);
+		encryptedVerifiableVoteRepository = mock(EncryptedVerifiableVoteRepository.class);
 		objectMapper = DomainObjectMapper.getNewInstance();
-		encryptedVerifiableVoteService = new EncryptedVerifiableVoteService(objectMapper, encryptedVerifiableVoteEntityRepository);
+		electionEventService = mock(ElectionEventService.class);
+		final VerificationCardService verificationCardService = mock(VerificationCardService.class);
+		final EncryptedVerifiableVoteService encryptedVerifiableVoteService = new EncryptedVerifiableVoteService(objectMapper, electionEventService,
+				verificationCardService, encryptedVerifiableVoteRepository);
 		mixnetInitialPayloadService = new MixnetInitialPayloadService(encryptedVerifiableVoteService);
 	}
 
@@ -76,24 +83,29 @@ class MixnetInitialPayloadServiceTest {
 		electionEventId = RANDOM_SERVICE.genRandomBase16String(32).toLowerCase();
 		ballotBoxId = RANDOM_SERVICE.genRandomBase16String(32).toLowerCase();
 		numberOfWriteInsPlusOne = RANDOM.nextInt(10) + 1;
-		final String verificationCardSetId = UUID.randomUUID().toString();
-		final String verificationCardId = UUID.randomUUID().toString();
+		final String verificationCardSetId = RANDOM_SERVICE.genRandomBase16String(32).toLowerCase();
+		final String verificationCardId = RANDOM_SERVICE.genRandomBase16String(32).toLowerCase();
 		final ContextIds contextIds = new ContextIds(electionEventId, verificationCardSetId, verificationCardId);
 		final GqGroup gqGroup = GroupTestData.getGqGroup();
 		elGamalGenerator = new ElGamalGenerator(gqGroup);
 		final EncryptedVerifiableVote encryptedVerifiableVote = genEncryptedVerifiableVote(elGamalGenerator, contextIds);
+
+		final ElectionEventEntity electionEventEntity = new ElectionEventEntity(electionEventId, gqGroup);
+		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity(verificationCardSetId, electionEventEntity);
+		final VerificationCardEntity verificationCardEntity = new VerificationCardEntity(verificationCardId, verificationCardSetEntity,
+				new byte[] {});
+
 		listOfConfirmedVotes = Collections.singletonList(new EncryptedVerifiableVoteEntity.Builder()
-				.setElectionEventId(electionEventId)
-				.setVerificationCardSetId(verificationCardSetId)
-				.setVerificationCardId(verificationCardId)
 				.setContextIds(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getContextIds()))
 				.setEncryptedVote(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getEncryptedVote()))
 				.setExponentiatedEncryptedVote(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getExponentiatedEncryptedVote()))
 				.setEncryptedPartialChoiceReturnCodes(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes()))
 				.setExponentiationProof(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getExponentiationProof()))
 				.setPlaintextEqualityProof(objectMapper.writeValueAsBytes(encryptedVerifiableVote.getPlaintextEqualityProof()))
+				.setVerificationCardEntity(verificationCardEntity)
 				.build());
 		electionPublicKey = elGamalGenerator.genRandomPublicKey(numberOfWriteInsPlusOne);
+		when(electionEventService.getEncryptionGroup(any())).thenReturn(gqGroup);
 	}
 
 	@Test
@@ -134,7 +146,7 @@ class MixnetInitialPayloadServiceTest {
 	@Test
 	@DisplayName("getMixnetInitialPayload with valid input gets valid MixnetInitialPayload")
 	void getMixnetInitialPayloadWithValidInputGeneratesValidOutput() {
-		when(encryptedVerifiableVoteEntityRepository.findById(any())).thenReturn(Optional.of(listOfConfirmedVotes.get(0)));
+		when(encryptedVerifiableVoteRepository.findByVerificationCardId(any())).thenReturn(Optional.of(listOfConfirmedVotes.get(0)));
 		final MixnetInitialPayload mixnetInitialPayload = assertDoesNotThrow(
 				() -> mixnetInitialPayloadService.getMixnetInitialPayload(electionEventId, ballotBoxId, numberOfWriteInsPlusOne, listOfConfirmedVotes,
 						electionPublicKey));

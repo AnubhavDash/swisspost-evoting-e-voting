@@ -1,7 +1,9 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.domain;
+package ch.post.it.evoting.controlcomponents;
+
+import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
@@ -26,8 +28,10 @@ public class AllowListConverter implements AttributeConverter<List<String>, byte
 
 	@Override
 	public byte[] convertToDatabaseColumn(final List<String> allowList) {
+		checkNotNull(allowList);
+
 		try {
-			return objectMapper.writeValueAsString(allowList).getBytes(StandardCharsets.UTF_8);
+			return objectMapper.writeValueAsBytes(allowList);
 		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(e);
 		}
@@ -35,6 +39,8 @@ public class AllowListConverter implements AttributeConverter<List<String>, byte
 
 	@Override
 	public List<String> convertToEntityAttribute(final byte[] allowList) {
+		checkNotNull(allowList);
+
 		try {
 			return Arrays.asList(objectMapper.readValue(new String(allowList, StandardCharsets.UTF_8), String[].class));
 		} catch (final JsonProcessingException e) {
