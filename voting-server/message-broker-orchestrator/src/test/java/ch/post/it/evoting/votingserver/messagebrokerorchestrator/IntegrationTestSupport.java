@@ -83,14 +83,14 @@ public abstract class IntegrationTestSupport {
 	protected static final String GEN_KEYS_REQUEST_QUEUE_4 = "configuration.return-codes.GenKeysCCRRequest.4";
 	protected static final String GEN_KEYS_RESPONSE_QUEUE_4 = "configuration.return-codes.GenKeysCCRResponse.4";
 
-	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_1 = SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN + "1";
-	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_1 = SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN + "1";
-	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_2 = SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN + "2";
-	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_2 = SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN + "2";
-	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_3 = SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN + "3";
-	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_3 = SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN + "3";
-	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_4 = SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN + "4";
-	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_4 = SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN + "4";
+	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_1 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_REQUEST_PATTERN + "1";
+	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_1 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN + "1";
+	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_2 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_REQUEST_PATTERN + "2";
+	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_2 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN + "2";
+	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_3 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_REQUEST_PATTERN + "3";
+	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_3 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN + "3";
+	protected static final String MIX_DEC_ONLINE_REQUEST_QUEUE_4 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_REQUEST_PATTERN + "4";
+	protected static final String MIX_DEC_ONLINE_RESPONSE_QUEUE_4 = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN + "4";
 
 	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY_1 = "configuration.electioncontext.ElectionContextRequest.1";
 	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_1 = "configuration.electioncontext.ElectionContextResponse.1";

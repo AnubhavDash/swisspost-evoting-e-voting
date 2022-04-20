@@ -50,7 +50,7 @@ public class MixDecryptOnlineConsumer {
 		this.mixnetPayloadService = mixnetPayloadService;
 	}
 
-	@RabbitListener(queues = "#{queueNameResolver.get(\"MIX_DEC_ONLINE_RESPONSE_PATTERN\")}")
+	@RabbitListener(queues = "#{queueNameResolver.get(\"NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN\")}")
 	public void consumer(final Message message) {
 		try {
 			final String correlationId = message.getMessageProperties().getCorrelationId();

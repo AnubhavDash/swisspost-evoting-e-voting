@@ -178,7 +178,7 @@ class MixDecryptOnlineControllerIT extends IntegrationTestSupport {
 		return nodeId -> {
 
 			// Wait for request
-			final String queueName = SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN + nodeId;
+			final String queueName = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_REQUEST_PATTERN + nodeId;
 			final Message requestMessage = rabbitTemplate.receive(queueName, 5000);
 
 			LOGGER.debug("Message[nodeId: {}, queueName: {}]: {}", nodeId, queueName, requestMessage);
@@ -296,7 +296,7 @@ class MixDecryptOnlineControllerIT extends IntegrationTestSupport {
 			}
 
 			// Send response
-			final String routingKey = SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN + nodeId;
+			final String routingKey = SharedQueue.NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN + nodeId;
 			assert responseMessage != null;
 			LOGGER.debug("Response[CorrelationId:{}]: {}", responseMessage.getMessageProperties().getCorrelationId(), responseMessage);
 			rabbitTemplate.send(routingKey, responseMessage);
