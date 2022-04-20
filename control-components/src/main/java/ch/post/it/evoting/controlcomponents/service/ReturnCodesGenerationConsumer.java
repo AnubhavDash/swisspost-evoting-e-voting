@@ -60,7 +60,7 @@ import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureExcept
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 
 /**
- * Implements the GenEncLongCodeShares algorithm described in the cryptographic protocol.
+ * Consumer class for the generation of Return Codes in the configuration phase of the Swiss Post Voting Protocol.
  */
 @Service
 public class ReturnCodesGenerationConsumer {

@@ -60,7 +60,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.service.Conf
 /**
  * Service that deals with the pre-computation of voting card sets.
  * <p>
- * It implements the GenVerDat algorithm described in the cryptographic protocol.
+ * The service invokes the GenVerDat algorithm described in the cryptographic protocol.
  */
 @Service
 public class VotingCardSetPrecomputationService extends BaseVotingCardSetService {
