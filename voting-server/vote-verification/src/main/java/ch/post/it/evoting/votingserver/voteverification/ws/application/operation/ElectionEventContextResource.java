@@ -4,6 +4,7 @@
 package ch.post.it.evoting.votingserver.voteverification.ws.application.operation;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static ch.post.it.evoting.votingserver.voteverification.ws.application.operation.ElectionEventContextResource.RESOURCE_PATH;
 
 import java.io.IOException;
 import java.util.List;
@@ -45,16 +46,14 @@ import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventCon
 /**
  * Web service for saving and retrieving the election event context.
  */
-@Path(ElectionEventContextResource.RESOURCE_PATH)
+@Path(RESOURCE_PATH)
 @Stateless
 public class ElectionEventContextResource {
 
-	static final String RESOURCE_PATH = "/configuration/electioncontext";
+	static final String RESOURCE_PATH = "api/v1/configuration/electioncontext";
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectionEventContextResource.class);
-
 	private static final String PARAMETER_VALUE_ELECTION_EVENT_ID = "electionEventId";
-	private static final String RESOURCE_NAME = "configuration/electioncontext";
 
 	@Inject
 	private ElectionEventContextService electionEventContextService;
@@ -65,20 +64,25 @@ public class ElectionEventContextResource {
 	@Inject
 	private ObjectMapper objectMapper;
 
+	@Path("/electionevent/{electionEventId}")
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
 	public Response saveElectionEventContext(
+			@PathParam(PARAMETER_VALUE_ELECTION_EVENT_ID)
+			final String electionEventId,
 			@NotNull
 			@HeaderParam(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
+			final String trackingId,
 			@NotNull
-					ElectionEventContextPayload electionEventContextPayload,
+			final ElectionEventContextPayload electionEventContextPayload,
 			@Context
-					HttpServletRequest request) {
+			final HttpServletRequest request) throws ApplicationException {
+
+		validateInput(electionEventId);
 
 		tackIdInstance.setTrackId(trackingId);
 
-		final String electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
+		LOGGER.info("Saving election event context... [electionEventId: {}]", electionEventId);
 
 		final List<ElectionContextResponsePayload> electionContextResponsePayloads;
 		try {
@@ -102,11 +106,11 @@ public class ElectionEventContextResource {
 	public Response retrieveElectionEventContext(
 			@NotNull
 			@HeaderParam(Constants.PARAMETER_X_REQUEST_ID)
-					String trackingId,
+			final String trackingId,
 			@PathParam(PARAMETER_VALUE_ELECTION_EVENT_ID)
-					String electionEventId,
+			final String electionEventId,
 			@Context
-					HttpServletRequest request) throws IOException, ApplicationException {
+			final HttpServletRequest request) throws IOException, ApplicationException {
 
 		tackIdInstance.setTrackId(trackingId);
 		validateInput(electionEventId);
@@ -129,7 +133,7 @@ public class ElectionEventContextResource {
 		try {
 			validateUUID(electionEventId);
 		} catch (FailedValidationException | NullPointerException e) {
-			throw new ApplicationException(ApplicationExceptionMessages.EXCEPTION_MESSAGE_QUERY_PARAMETER_IS_NULL, RESOURCE_NAME,
+			throw new ApplicationException(ApplicationExceptionMessages.EXCEPTION_MESSAGE_QUERY_PARAMETER_IS_NULL, RESOURCE_PATH,
 					ErrorCodes.MANDATORY_FIELD, PARAMETER_VALUE_ELECTION_EVENT_ID);
 		}
 	}

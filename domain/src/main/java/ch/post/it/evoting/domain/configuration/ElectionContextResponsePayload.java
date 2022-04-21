@@ -37,11 +37,11 @@ public class ElectionContextResponsePayload implements SignedPayload {
 	@JsonCreator
 	public ElectionContextResponsePayload(
 			@JsonProperty("nodeId")
-					int nodeId,
+			final int nodeId,
 			@JsonProperty("electionEventId")
-					String electionEventId,
+			final String electionEventId,
 			@JsonProperty("signature")
-					CryptoPrimitivesPayloadSignature signature
+			final CryptoPrimitivesPayloadSignature signature
 	) {
 		validateUUID(electionEventId);
 
@@ -50,7 +50,7 @@ public class ElectionContextResponsePayload implements SignedPayload {
 		this.signature = checkNotNull(signature);
 	}
 
-	public ElectionContextResponsePayload(int nodeId, String electionEventId) {
+	public ElectionContextResponsePayload(final int nodeId, final String electionEventId) {
 		validateUUID(electionEventId);
 
 		this.nodeId = nodeId;
@@ -71,7 +71,7 @@ public class ElectionContextResponsePayload implements SignedPayload {
 	}
 
 	@Override
-	public void setSignature(CryptoPrimitivesPayloadSignature signature) {
+	public void setSignature(final CryptoPrimitivesPayloadSignature signature) {
 		this.signature = checkNotNull(signature);
 	}
 
@@ -81,14 +81,14 @@ public class ElectionContextResponsePayload implements SignedPayload {
 	}
 
 	@Override
-	public boolean equals(Object o) {
+	public boolean equals(final Object o) {
 		if (this == o) {
 			return true;
 		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		ElectionContextResponsePayload that = (ElectionContextResponsePayload) o;
+		final ElectionContextResponsePayload that = (ElectionContextResponsePayload) o;
 		return nodeId == that.nodeId && electionEventId.equals(that.electionEventId) && Objects.equals(signature, that.signature);
 	}
 

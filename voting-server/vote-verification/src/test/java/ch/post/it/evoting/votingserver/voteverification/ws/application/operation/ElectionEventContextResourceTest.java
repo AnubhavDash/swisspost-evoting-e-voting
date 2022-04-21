@@ -87,11 +87,11 @@ class ElectionEventContextResourceTest {
 
 	@Test
 	@DisplayName("save election event context with valid parameters")
-	void saveElectionEventContextHappyPath() throws ResourceNotFoundException, IOException, DuplicateEntryException {
+	void saveElectionEventContextHappyPath() throws ResourceNotFoundException, DuplicateEntryException, ApplicationException {
 
 		when(electionEventContextService.saveElectionEventContext(electionEventContextPayload)).thenReturn(electionContextResponsePayloads);
 
-		final Response response = electionEventContextResource.saveElectionEventContext(trackingId, electionEventContextPayload, mockServletRequest);
+		final Response response = electionEventContextResource.saveElectionEventContext(electionEventId, trackingId, electionEventContextPayload, mockServletRequest);
 
 		verify(electionEventContextService, times(1)).saveElectionEventContext(any());
 

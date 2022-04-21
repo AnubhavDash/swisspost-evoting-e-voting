@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextRepository;
+import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
+import ch.post.it.evoting.controlcomponents.keymanagement.KeysRepository;
+import ch.post.it.evoting.controlcomponents.keymanagement.persistence.ElectionSigningKeysEntityRepository;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteRepository;
 
 @Service
@@ -33,6 +36,9 @@ public class TestDatabaseCleanUpService {
 	@Autowired
 	private ElectionEventRepository electionEventRepository;
 
+	@Autowired
+	private ElectionSigningKeysEntityRepository electionSigningKeysEntityRepository;
+
 	public void cleanUp() {
 		encryptedVerifiableVoteRepository.deleteAll();
 		verificationCardRepository.deleteAll();
@@ -41,6 +47,7 @@ public class TestDatabaseCleanUpService {
 		ccmjElectionKeysRepository.deleteAll();
 		electionContextRepository.deleteAll();
 		electionEventRepository.deleteAll();
+		electionSigningKeysEntityRepository.deleteAll();
 	}
 
 }

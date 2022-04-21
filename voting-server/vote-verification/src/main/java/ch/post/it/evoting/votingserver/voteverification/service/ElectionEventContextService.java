@@ -59,7 +59,7 @@ public class ElectionEventContextService {
 	 * @throws RetrofitException       if an error occurs while saving from the message broker orchestrator.
 	 */
 	public List<ElectionContextResponsePayload> saveElectionEventContext(final ElectionEventContextPayload electionEventContextPayload)
-			throws DuplicateEntryException, UncheckedIOException, RetrofitException {
+			throws DuplicateEntryException, RetrofitException {
 		checkNotNull(electionEventContextPayload);
 
 		final String electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();

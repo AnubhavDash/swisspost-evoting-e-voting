@@ -3,12 +3,17 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
+import static ch.post.it.evoting.securedatamanager.commons.Constants.NODE_IDS;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.json.Json;
 import javax.json.JsonArray;
@@ -20,9 +25,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
+import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
 import ch.post.it.evoting.securedatamanager.config.commons.utils.JsonUtils;
+import ch.post.it.evoting.securedatamanager.configuration.ElectionEventContextPayloadService;
 import ch.post.it.evoting.securedatamanager.services.application.exception.DatabaseException;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.status.SynchronizeStatus;
@@ -46,14 +54,16 @@ public class ElectoralAuthoritiesUploadService {
 	private final ElectoralAuthorityUploadRepository electoralAuthorityUploadRepository;
 	private final PathResolver pathResolver;
 	private final ElectionEventRepository electionEventRepository;
+	private final ElectionEventContextPayloadService electionEventContextPayloadService;
 
 	public ElectoralAuthoritiesUploadService(final ElectoralAuthorityRepository electoralAuthorityRepository,
 			final ElectoralAuthorityUploadRepository electoralAuthorityUploadRepository, final PathResolver pathResolver,
-			final ElectionEventRepository electionEventRepository) {
+			final ElectionEventRepository electionEventRepository, final ElectionEventContextPayloadService electionEventContextPayloadService) {
 		this.electoralAuthorityRepository = electoralAuthorityRepository;
 		this.electoralAuthorityUploadRepository = electoralAuthorityUploadRepository;
 		this.pathResolver = pathResolver;
 		this.electionEventRepository = electionEventRepository;
+		this.electionEventContextPayloadService = electionEventContextPayloadService;
 	}
 
 	/**
@@ -109,8 +119,38 @@ public class ElectoralAuthoritiesUploadService {
 						"An error occurred while updating the signed electoral authority. [electionEventId: %s, electoralAuthorityId: %s]",
 						electionEventId, electoralAuthorityId), ex);
 			}
+
+			uploadElectionEventContextData(electionEventId);
 		}
 
+	}
+
+	/**
+	 * Uploads the election event context payload to the vote verification.
+	 *
+	 * @param electionEventId the election event id.
+	 */
+	private void uploadElectionEventContextData(final String electionEventId) {
+
+		LOGGER.info("Uploading election event context payload... [electionEventId: {}]", electionEventId);
+
+		final ElectionEventContextPayload electionEventContextPayload = electionEventContextPayloadService.load(electionEventId);
+
+		final List<ElectionContextResponsePayload> electionContextResponsePayloads =
+				electoralAuthorityUploadRepository.uploadElectionEventContextData(electionEventContextPayload);
+
+		// Ensure we received all payloads corresponding to the node ids.
+		final List<Integer> payloadsNodeIds = electionContextResponsePayloads.stream()
+				.map(ElectionContextResponsePayload::getNodeId)
+				.collect(Collectors.toList());
+
+		if (NODE_IDS.size() != payloadsNodeIds.size() || !new HashSet<>(payloadsNodeIds).containsAll(NODE_IDS)) {
+			throw new IllegalStateException(
+					String.format("Wrong number of election event context response payloads. [required node ids: %s, found: %s]", NODE_IDS,
+							payloadsNodeIds));
+		}
+
+		LOGGER.info("Successfully uploaded election event context payload. [electionEventId: {}]", electionEventId);
 	}
 
 	private boolean uploadAuthenticationContextData(final String electionEventId, final String adminBoardId) throws IOException {

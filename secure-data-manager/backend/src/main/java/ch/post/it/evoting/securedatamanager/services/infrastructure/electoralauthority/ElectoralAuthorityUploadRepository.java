@@ -3,7 +3,12 @@
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.electoralauthority;
 
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.security.PrivateKey;
+import java.util.List;
 
 import javax.json.JsonObject;
 import javax.ws.rs.client.ClientBuilder;
@@ -20,7 +25,14 @@ import org.springframework.stereotype.Repository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
+import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
+import ch.post.it.evoting.securedatamanager.services.application.service.KeyStoreService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.RestClientService;
+import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.VoteVerificationClient;
+
+import retrofit2.Retrofit;
 
 /**
  * Implements the repository for electoral authority uploadDataInContext.
@@ -35,11 +47,20 @@ public class ElectoralAuthorityUploadRepository {
 	private static final String TENANT_ID_PARAM = "tenantId";
 	private static final String UPLOAD_ELECTION_EVENT_DATA_URL = "/electioneventdata/tenant/{tenantId}/electionevent/{electionEventId}/adminboard/{adminBoardId}";
 
+	private final KeyStoreService keystoreService;
+
 	@Value("${AU_URL}")
 	private String authenticationURL;
 
+	@Value("${VV_URL}")
+	private String voteVerificationUrl;
+
 	@Value("${tenantID}")
 	private String tenantId;
+
+	public ElectoralAuthorityUploadRepository(final KeyStoreService keystoreService) {
+		this.keystoreService = keystoreService;
+	}
 
 	/**
 	 * Uploads the authentication context data.
@@ -90,5 +111,42 @@ public class ElectoralAuthorityUploadRepository {
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * Uploads the election event context payload to the vote verification.
+	 *
+	 * @param electionEventContextPayload the election event context payload to upload. Must be non-null.
+	 * @return the collected list of {@link ElectionContextResponsePayload} responses.
+	 * @throws NullPointerException if the election event context payload is null.
+	 */
+	public List<ElectionContextResponsePayload> uploadElectionEventContextData(final ElectionEventContextPayload electionEventContextPayload) {
+		checkNotNull(electionEventContextPayload);
+
+		final String electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
+
+		final retrofit2.Response<List<ElectionContextResponsePayload>> response;
+		try {
+			response = getVoteVerificationClient().saveElectionEventContext(electionEventId, electionEventContextPayload).execute();
+		} catch (IOException e) {
+			throw new UncheckedIOException("Failed to communicate with vote verification.", e);
+		}
+
+		if (!response.isSuccessful()) {
+			throw new IllegalStateException(
+					String.format("Request for saving election event context failed. [electionEventId: %s]", electionEventId));
+		}
+
+		return response.body();
+	}
+
+	/**
+	 * Gets the vote verification Retrofit client
+	 */
+	private VoteVerificationClient getVoteVerificationClient() {
+		final PrivateKey privateKey = keystoreService.getPrivateKey();
+		final Retrofit restAdapter = RestClientService.getInstance()
+				.getRestClientWithInterceptorAndJacksonConverter(voteVerificationUrl, privateKey, "SECURE_DATA_MANAGER");
+		return restAdapter.create(VoteVerificationClient.class);
 	}
 }

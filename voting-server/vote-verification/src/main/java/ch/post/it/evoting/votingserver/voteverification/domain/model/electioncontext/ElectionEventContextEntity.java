@@ -8,30 +8,55 @@ import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Table;
 import javax.persistence.Version;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+
+import ch.post.it.evoting.votingserver.commons.domain.model.Constants;
 
 @Entity
 @Table(name = "ELECTION_EVENT_CONTEXT")
 public class ElectionEventContextEntity {
 
 	@Id
+	@Column(name = "ELECTION_EVENT_ID")
+	@NotNull
+	@Size(max = Constants.COLUMN_LENGTH_100)
 	private String electionEventId;
 
+	@Lob
+	@Column(name = "COMBINED_CONTROL_COMPONENT_PUBLIC_KEYS")
+	@NotNull
 	private byte[] combinedControlComponentPublicKeys;
 
+	@Lob
+	@Column(name = "ELECTORAL_BOARD_PUBLIC_KEY")
+	@NotNull
 	private byte[] electoralBoardPublicKey;
 
+	@Lob
+	@Column(name = "ELECTION_PUBLIC_KEY")
+	@NotNull
 	private byte[] electionPublicKey;
 
+	@Lob
+	@Column(name = "CHOICE_RETURN_CODES_ENCRYPTION_PUBLIC_KEY")
+	@NotNull
 	private byte[] choiceReturnCodesEncryptionPublicKey;
 
+	@Column(name = "START_TIME")
+	@NotNull
 	private LocalDateTime startTime;
 
+	@Column(name = "FINISH_TIME")
+	@NotNull
 	private LocalDateTime finishTime;
 
 	@Version
 	@Column(name = "CHANGE_CONTROL_ID")
+	@NotNull
 	private Integer changeControlId;
 
 	public String getElectionEventId() {
