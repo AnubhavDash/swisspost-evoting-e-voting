@@ -54,6 +54,7 @@ public class ReturnCodesMappingTableResource {
 	private TrackIdInstance tackIdInstance;
 
 	@POST
+	@Path("/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")
 	@Consumes(MediaType.APPLICATION_JSON)
 	public Response saveReturnCodesMappingTable(
 			@NotNull
