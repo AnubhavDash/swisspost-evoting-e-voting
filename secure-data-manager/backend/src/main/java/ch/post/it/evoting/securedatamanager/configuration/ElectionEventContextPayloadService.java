@@ -63,7 +63,7 @@ public class ElectionEventContextPayloadService {
 	 * @throws FailedValidationException if {@code electionEventId} is invalid.
 	 * @throws IllegalStateException     if the requested election event context is not present.
 	 */
-	@Cacheable("electionEventContextPayload")
+	@Cacheable("electionEventContextPayloads")
 	public ElectionEventContextPayload load(final String electionEventId) {
 		validateUUID(electionEventId);
 

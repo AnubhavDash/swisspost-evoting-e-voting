@@ -172,7 +172,7 @@ class ElectionEventContextPayloadFileRepositoryTest {
 					"Failed to serialize election event context payload. [electionEventId: %s, path: %s]", EXISTING_ELECTION_EVENT_ID,
 					electionEventContextPath);
 
-			assertEquals(exception.getMessage(), errorMessage);
+			assertEquals(errorMessage, exception.getMessage());
 		}
 
 	}

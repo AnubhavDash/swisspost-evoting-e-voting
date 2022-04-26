@@ -3,7 +3,9 @@
  */
 package ch.post.it.evoting.securedatamanager.configuration;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -21,6 +23,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
@@ -29,6 +32,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
@@ -40,6 +44,7 @@ import ch.post.it.evoting.securedatamanager.services.infrastructure.PathResolver
 import ch.post.it.evoting.securedatamanager.services.infrastructure.ballotbox.BallotBoxRepository;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
 
+@DisplayName("An ElectoralBoardConstitutionService")
 @ExtendWith(MockitoExtension.class)
 class ElectoralBoardConstitutionServiceTest {
 
@@ -99,26 +104,48 @@ class ElectoralBoardConstitutionServiceTest {
 		when(electionEventServiceMock.getDateFrom(any())).thenReturn(LocalDateTime.now());
 		when(electionEventServiceMock.getDateTo(any())).thenReturn(LocalDateTime.now());
 
-		Files.createDirectories(tempDir.resolve("sdm/config").resolve(ELECTION_EVENT_ID));
-		pathResolver = new PathResolver(tempDir.toString());
+		Files.createDirectories(tempDir.resolve("sdm/config").resolve(ELECTION_EVENT_ID).resolve("OFFLINE"));
 
+		pathResolver = new PathResolver(tempDir.toString());
 		final ElectionEventContextPayloadFileRepository electionEventContextPayloadFileRepository = new ElectionEventContextPayloadFileRepository(
+				objectMapper, pathResolver);
+		final ElectoralBoardKeyPairPayloadFileRepository electoralBoardKeyPairPayloadFileRepository = new ElectoralBoardKeyPairPayloadFileRepository(
 				objectMapper, pathResolver);
 
 		final ElectionEventContextPayloadService electionEventContextPayloadService = new ElectionEventContextPayloadService(
 				electionEventContextPayloadFileRepository);
 
+		final ElectoralBoardKeyPairPayloadService electoralBoardKeyPairPayloadService = new ElectoralBoardKeyPairPayloadService(
+				electoralBoardKeyPairPayloadFileRepository);
+
+		final ElectoralBoardPersistenceService electoralBoardPersistenceService = new ElectoralBoardPersistenceService(votingCardSetRepositoryMock,
+				ballotBoxRepositoryMock, electionEventContextPayloadService, electionEventServiceMock, electoralBoardKeyPairPayloadService);
+
 		electoralBoardConstitutionService = new ElectoralBoardConstitutionService(
-				controlComponentPublicKeysServiceMock, generateVerificationCardSetKeysService, setupTallyEBService, votingCardSetRepositoryMock,
-				ballotBoxRepositoryMock, electionEventContextPayloadService, electionEventServiceMock);
+				controlComponentPublicKeysServiceMock, generateVerificationCardSetKeysService, setupTallyEBService, electoralBoardPersistenceService);
 	}
 
+	@DisplayName("constitutes successfully and persists the payloads.")
 	@Test
 	void constituteHappyPath() {
 		assertDoesNotThrow(() -> electoralBoardConstitutionService.constitute(ELECTION_EVENT_ID));
 
 		assertTrue(Files.exists(
-				pathResolver.resolveElectionEventPath(ELECTION_EVENT_ID).resolve(ElectionEventContextPayloadFileRepository.PAYLOAD_FILE_NAME)));
+				pathResolver.resolveElectionEventPath(ELECTION_EVENT_ID)
+						.resolve(ElectionEventContextPayloadFileRepository.PAYLOAD_FILE_NAME)));
+
+		assertTrue(Files.exists(
+				pathResolver.resolveOfflinePath(ELECTION_EVENT_ID)
+						.resolve(ElectoralBoardKeyPairPayloadFileRepository.PAYLOAD_FILE_NAME)));
+	}
+
+	@DisplayName("provided with non-valid election event id throws.")
+	@Test
+	void nonValidElectionEventId() {
+		assertAll(
+				() -> assertThrows(NullPointerException.class, () -> electoralBoardConstitutionService.constitute(null)),
+				() -> assertThrows(FailedValidationException.class, () -> electoralBoardConstitutionService.constitute("invalid"))
+		);
 	}
 
 }
