@@ -200,7 +200,7 @@ public class ReturnCodesGenerationConsumer {
 		}
 	}
 
-	@Retryable(value = TimeoutException.class, maxAttempts = 5, backoff = @Backoff(delay = 1000, multiplier = 2, random = true))
+	@Retryable(value = TimeoutException.class, maxAttempts = 500, backoff = @Backoff(delay = 1000, multiplier = 2, maxDelay = 10000, random = true))
 	private void updateAllowLists(String electionEventId, String verificationCardSetId, List<String> payloadAllowList,
 			Optional<AllowListEntity> existingAllowListEntity) throws TimeoutException, InterruptedException {
 
