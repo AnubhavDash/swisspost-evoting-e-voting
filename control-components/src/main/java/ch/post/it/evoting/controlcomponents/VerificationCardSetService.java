@@ -65,7 +65,7 @@ public class VerificationCardSetService {
 	}
 
 	@Transactional
-	@Retryable(value = TimeoutException.class, maxAttempts = 5, backoff = @Backoff(delay = 1000, multiplier = 2, random = true))
+	@Retryable(value = TimeoutException.class, maxAttempts = 500, backoff = @Backoff(delay = 1000, multiplier = 2, maxDelay = 10000, random = true))
 	public VerificationCardSetEntity updateAllowList(final String electionEventId, final String verificationCardSetId,
 			final List<String> payloadAllowList, final CombinedCorrectnessInformation combinedCorrectnessInformation) throws TimeoutException {
 
