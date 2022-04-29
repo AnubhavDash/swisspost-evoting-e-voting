@@ -14,11 +14,10 @@ import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.text.StringTokenizer;
+import org.apache.commons.text.matcher.StringMatcherFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
-import jdk.nashorn.internal.runtime.QuotedStringTokenizer;
 
 @Service
 public class SequentialExecutor {
@@ -37,11 +36,10 @@ public class SequentialExecutor {
 
 				// Tokenize the command while ignoring quoted parameters. Needed for example for the PRIVATE_KEY, which contains spaces and carriage
 				// returns.
-				final QuotedStringTokenizer stringTokenizer = new QuotedStringTokenizer(fullCommand, " \t\n\r\f");
-				final String[] cmdarray = new String[stringTokenizer.countTokens()];
-				for (int i = 0; stringTokenizer.hasMoreTokens(); i++) {
-					cmdarray[i] = stringTokenizer.nextToken();
-				}
+				final StringTokenizer stringTokenizer = new StringTokenizer(fullCommand);
+				stringTokenizer.setDelimiterMatcher(StringMatcherFactory.INSTANCE.charSetMatcher(" \t\n\r\f"));
+				stringTokenizer.setQuoteMatcher(StringMatcherFactory.INSTANCE.doubleQuoteMatcher());
+				final String[] cmdarray = stringTokenizer.getTokenArray();
 
 				// Remove unwanted environment variable that will be inherited by the child process.
 				final String[] envp = buildCommandEnv();
