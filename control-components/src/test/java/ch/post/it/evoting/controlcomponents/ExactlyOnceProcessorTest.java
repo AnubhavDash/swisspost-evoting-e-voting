@@ -19,9 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.SpyBean;
-import org.springframework.test.context.ActiveProfiles;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -33,10 +31,8 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 
-@ActiveProfiles("test")
-@SpringBootTest
 @DisplayName("ExactlyOnceProcessor calling")
-class ExactlyOnceProcessorTest {
+class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 
 	private static final String BAD_INPUT_ID = "Bad input";
 	private static final RandomService randomService = new RandomService();

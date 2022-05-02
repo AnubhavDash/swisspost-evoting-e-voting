@@ -18,6 +18,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.SignatureException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -37,14 +38,14 @@ import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
-import ch.post.it.evoting.securedatamanager.commons.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.PathResolver;
 
 import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
@@ -66,9 +67,8 @@ class ControlComponentPublicKeysServiceTest {
 	private static GqGroup gqGroup;
 	private static ObjectMapper objectMapper;
 	private static ElGamalGenerator elGamalGenerator;
-	private static CryptolibPayloadSignatureService signatureServiceMock;
-	private static PlatformRootCertificateService platformRootCertificateService;
 	private static ControlComponentPublicKeysService controlComponentPublicKeysService;
+	private static SignatureKeystoreService<Alias> signatureKeystoreServiceMock;
 
 	@SystemStub
 	private static EnvironmentVariables environmentVariables;
@@ -85,13 +85,10 @@ class ControlComponentPublicKeysServiceTest {
 		final ControlComponentPublicKeysPayloadFileRepository controlComponentPublicKeysPayloadFileRepository = new ControlComponentPublicKeysPayloadFileRepository(
 				objectMapper, pathResolver);
 
-		final PlatformRootCertificateFileRepository platformRootCertificateFileRepository = new PlatformRootCertificateFileRepository(pathResolver);
-		platformRootCertificateService = new PlatformRootCertificateService(platformRootCertificateFileRepository);
+		signatureKeystoreServiceMock = mock(SignatureKeystoreService.class);
 
-		signatureServiceMock = mock(CryptolibPayloadSignatureService.class);
-
-		controlComponentPublicKeysService = new ControlComponentPublicKeysService(platformRootCertificateService, signatureServiceMock,
-				controlComponentPublicKeysPayloadFileRepository);
+		controlComponentPublicKeysService = new ControlComponentPublicKeysService(controlComponentPublicKeysPayloadFileRepository,
+				signatureKeystoreServiceMock);
 	}
 
 	@Nested
@@ -114,8 +111,8 @@ class ControlComponentPublicKeysServiceTest {
 			final ControlComponentPublicKeysPayloadFileRepository controlComponentPublicKeysPayloadFileRepositoryTemp = new ControlComponentPublicKeysPayloadFileRepository(
 					objectMapper, pathResolver);
 
-			controlComponentPublicKeysServiceTemp = new ControlComponentPublicKeysService(platformRootCertificateService, signatureServiceMock,
-					controlComponentPublicKeysPayloadFileRepositoryTemp);
+			controlComponentPublicKeysServiceTemp = new ControlComponentPublicKeysService(controlComponentPublicKeysPayloadFileRepositoryTemp,
+					signatureKeystoreServiceMock);
 		}
 
 		@BeforeEach
@@ -181,8 +178,8 @@ class ControlComponentPublicKeysServiceTest {
 	class LoadTest {
 
 		@BeforeEach
-		void setUp() throws PayloadVerificationException {
-			when(signatureServiceMock.verify(any(), any())).thenReturn(true);
+		void setUp() throws SignatureException {
+			when(signatureKeystoreServiceMock.verifySignature(any(), any(), any(), any())).thenReturn(true);
 		}
 
 		@Test
@@ -228,8 +225,8 @@ class ControlComponentPublicKeysServiceTest {
 
 		@Test
 		@DisplayName("payload with invalid signature throws IllegalStateException")
-		void loadInvalidPayloadSignature() throws PayloadVerificationException {
-			when(signatureServiceMock.verify(any(), any())).thenReturn(false);
+		void loadInvalidPayloadSignature() throws SignatureException {
+			when(signatureKeystoreServiceMock.verifySignature(any(), any(), any(), any())).thenReturn(false);
 
 			final IllegalStateException exception = assertThrows(IllegalStateException.class,
 					() -> controlComponentPublicKeysService.load(ELECTION_EVENT_ID));

@@ -10,9 +10,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.math.BigInteger;
 import java.security.KeyManagementException;
-import java.security.PrivateKey;
-import java.security.cert.X509Certificate;
+import java.security.SignatureException;
 
 import javax.annotation.PostConstruct;
 
@@ -28,18 +28,21 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.ControlComponentKeyGenerationRequestPayload;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 
 @Service
 public class KeyGenerationProcessor {
@@ -51,7 +54,7 @@ public class KeyGenerationProcessor {
 	private final KeyGenerationService keyGenerationService;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
 	private final ElectionEventService electionEventService;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
+	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	@Value("${nodeID}")
 	private int nodeId;
@@ -64,13 +67,13 @@ public class KeyGenerationProcessor {
 			final KeyGenerationService keyGenerationService,
 			final ExactlyOnceProcessor exactlyOnceProcessor,
 			final ElectionEventService electionEventService,
-			final CryptolibPayloadSignatureService payloadSignatureService) {
+			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.keyGenerationService = keyGenerationService;
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.electionEventService = electionEventService;
-		this.payloadSignatureService = payloadSignatureService;
+		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	@PostConstruct
@@ -121,28 +124,26 @@ public class KeyGenerationProcessor {
 		final ControlComponentPublicKeysPayload controlComponentPublicKeysPayload = new ControlComponentPublicKeysPayload(encryptionParameters,
 				electionEventId, controlComponentPublicKeys);
 
-		// Create and sign payload.
-		final ElectionSigningKeys electionSigningKeys;
 		try {
-			electionSigningKeys = keyGenerationService.generateElectionSigningKeys(electionEventId);
+			keyGenerationService.generateElectionSigningKeys(electionEventId);
 		} catch (final KeyManagementException e) {
 			throw new IllegalStateException(String.format("Could not retrieve election signing keys. [contextIds: %s]", electionEventId));
 		}
 
-		final PrivateKey signingKey = electionSigningKeys.privateKey();
-		final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
+		// Create and sign payload.
+		HashableList additionalContextData = HashableList.of(HashableString.from("OnlineCC keys"),
+				HashableBigInteger.from(BigInteger.valueOf(nodeId)), HashableString.from(electionEventId));
 
-		final ControlComponentPublicKeysPayload signedPayload;
 		try {
-			signedPayload = payloadSignatureService.sign(controlComponentPublicKeysPayload, signingKey,
-					certificateChain);
-		} catch (final PayloadSignatureException e) {
+			byte[] signature = signatureKeystoreService.generateSignature(controlComponentPublicKeysPayload, additionalContextData);
+			controlComponentPublicKeysPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
+
+			LOGGER.info("Successfully signed control component public keys payload. [contextIds: {}]", electionEventId);
+
+			return objectMapper.writeValueAsBytes(controlComponentPublicKeysPayload);
+
+		} catch (final SignatureException e) {
 			throw new IllegalStateException(String.format("Could not sign control component public keys payload. [contextIds: %s]", electionEventId));
-		}
-		LOGGER.info("Successfully signed control component public keys payload. [contextIds: {}]", electionEventId);
-
-		try {
-			return objectMapper.writeValueAsBytes(signedPayload);
 		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(
 					String.format("Could not serialize control component public keys payload. [contextIds: %s]", electionEventId), e);

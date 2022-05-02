@@ -26,15 +26,15 @@ import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.RabbitMQContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 
-@ActiveProfiles("test")
+import ch.post.it.evoting.controlcomponents.WithKeyStoreTest;
+
 @SpringBootTest(properties = { "application.bootstrap.enabled=true", "mixing.rabbitmq.listeners.enabled=false" })
-public abstract class VotingIntegrationTestBase {
+public abstract class VotingIntegrationTestBase extends WithKeyStoreTest {
 
 	protected static final String RABBITMQ_EXCHANGE = "evoting-exchange";
 	protected static final String PARTIAL_DECRYPT_REQUEST_ROUTING_KEY = PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + "1";
