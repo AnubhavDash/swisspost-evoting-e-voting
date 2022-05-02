@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.voting;
+package ch.post.it.evoting.controlcomponents;
 
 import javax.persistence.AttributeConverter;
 import javax.persistence.Converter;
