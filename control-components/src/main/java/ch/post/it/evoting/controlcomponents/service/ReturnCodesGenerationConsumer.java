@@ -180,11 +180,7 @@ public class ReturnCodesGenerationConsumer {
 			final List<String> payloadAllowList = validateAllowList(payload);
 
 			// When chunking occurs, we merge the partial Choice Return Codes allow list of the chunks for the same (eeid, vcsid) into the existing one.
-
-			final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
-			final Optional<AllowListEntity> existingAllowListEntity = allowListRepository.findById(allowListEntityPrimaryKey);
-
-			updateAllowLists(electionEventId, verificationCardSetId, payloadAllowList, existingAllowListEntity);
+			updateAllowLists(electionEventId, verificationCardSetId, payloadAllowList);
 
 			sendResponse(electionEventId, verificationCardSetId, gqGroup, choiceCodeGenerationDTO, returnCodeGenerationOutputs);
 		} catch (final KeyManagementException | MessagingException e) {
@@ -201,13 +197,17 @@ public class ReturnCodesGenerationConsumer {
 	}
 
 	@Retryable(value = TimeoutException.class, maxAttempts = 500, backoff = @Backoff(delay = 1000, multiplier = 2, maxDelay = 10000, random = true))
-	private void updateAllowLists(String electionEventId, String verificationCardSetId, List<String> payloadAllowList,
-			Optional<AllowListEntity> existingAllowListEntity) throws TimeoutException, InterruptedException {
+	private void updateAllowLists(String electionEventId, String verificationCardSetId, List<String> payloadAllowList)
+			throws TimeoutException, InterruptedException {
 
 		//A node level lock across all instances for this verificationCardSetId.
 		final Lock nodeLock = nodeLockRegistry.obtain(LockKey.NODE_KEY.getKey() + "-" + verificationCardSetId);
 
 		if (nodeLock.tryLock(5, TimeUnit.SECONDS)) {
+
+			final AllowListEntityPrimaryKey allowListEntityPrimaryKey = new AllowListEntityPrimaryKey(electionEventId, verificationCardSetId);
+			final Optional<AllowListEntity> existingAllowListEntity = allowListRepository.findById(allowListEntityPrimaryKey);
+
 			if (existingAllowListEntity.isPresent()) {
 				final List<String> existingAllowList = existingAllowListEntity.get().getAllowList();
 				final List<String> mergedAllowList = new ArrayList<>(existingAllowList);
