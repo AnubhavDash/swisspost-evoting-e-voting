@@ -31,6 +31,9 @@ public class SharedQueue {
 	public static final String ELECTION_CONTEXT_REQUEST_PATTERN = "configuration.electioncontext.ElectionContextRequest.";
 	public static final String ELECTION_CONTEXT_RESPONSE_PATTERN = "configuration.electioncontext.ElectionContextResponse.";
 
+	public static final String LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN = "configuration.setup-voting.longVoteCastReturnCodesAllowListsRequest.";
+	public static final String LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN = "configuration.setup-voting.longVoteCastReturnCodesAllowListsResponse.";
+
 	private SharedQueue() {
 		// static usage only.
 	}
@@ -47,6 +50,8 @@ public class SharedQueue {
 			return PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 		case "ELECTION_CONTEXT_RESPONSE_PATTERN":
 			return ELECTION_CONTEXT_RESPONSE_PATTERN;
+		case "LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN":
+			return LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN;
 		case "NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN":
 			return NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN;
 		default:

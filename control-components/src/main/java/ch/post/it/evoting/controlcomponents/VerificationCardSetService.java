@@ -96,10 +96,10 @@ public class VerificationCardSetService {
 				final VerificationCardSetEntity verificationCardSetEntity = getVerificationCardSet(verificationCardSetId);
 
 				// Update allow list.
-				final List<String> existingAllowList = verificationCardSetEntity.getAllowList();
+				final List<String> existingAllowList = verificationCardSetEntity.getPartialChoiceReturnCodesAllowList();
 				final List<String> mergedAllowList = new ArrayList<>(existingAllowList);
 				mergedAllowList.addAll(payloadAllowList);
-				verificationCardSetEntity.setAllowList(mergedAllowList);
+				verificationCardSetEntity.setPartialChoiceReturnCodesAllowList(mergedAllowList);
 
 				final VerificationCardSetEntity savedVerificationCardSetEntity = save(verificationCardSetEntity);
 				LOGGER.info("Allow list updated. [electionEventId: {}, verificationCardSetId: {}]", electionEventId, verificationCardSetId);
@@ -115,7 +115,7 @@ public class VerificationCardSetService {
 				newVerificationCardSetEntity.setCombinedCorrectnessInformation(combinedCorrectnessInformation);
 
 				// Set allow list.
-				newVerificationCardSetEntity.setAllowList(payloadAllowList);
+				newVerificationCardSetEntity.setPartialChoiceReturnCodesAllowList(payloadAllowList);
 
 				final VerificationCardSetEntity savedVerificationCardSetEntity = save(newVerificationCardSetEntity);
 				LOGGER.info("New verification card set saved. [electionEventId: {}, verificationCardSetId: {}]", electionEventId,

@@ -13,6 +13,8 @@ import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_REQ
 import static ch.post.it.evoting.domain.SharedQueue.GEN_ENC_LONG_CODE_SHARES_RESPONSE_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.GEN_KEYS_CCR_RESPONSE_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN;
+import static ch.post.it.evoting.domain.SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN;
 import static java.time.temporal.ChronoUnit.SECONDS;
@@ -41,6 +43,10 @@ public abstract class VotingIntegrationTestBase extends WithKeyStoreTest {
 	protected static final String PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY = PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN + "1";
 	protected static final String ELECTION_CONTEXT_REQUEST_ROUTING_KEY = ELECTION_CONTEXT_REQUEST_PATTERN + "1";
 	protected static final String ELECTION_CONTEXT_RESPONSE_ROUTING_KEY = ELECTION_CONTEXT_RESPONSE_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY =
+			LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY =
+			LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "1";
 	protected static final String DESTINATION_TYPE = "queue";
 	protected static final String PARTIAL_DECRYPT_REQUEST_QUEUE = PARTIAL_DECRYPT_PCC_REQUEST_PATTERN + "1";
 	protected static final String PARTIAL_DECRYPT_RESPONSE_QUEUE = PARTIAL_DECRYPT_PCC_RESPONSE_PATTERN + "1";
@@ -54,6 +60,8 @@ public abstract class VotingIntegrationTestBase extends WithKeyStoreTest {
 	protected static final String GEN_KEYS_RESPONSE_QUEUE = GEN_KEYS_CCR_RESPONSE_PATTERN + "1";
 	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE = ELECTION_CONTEXT_REQUEST_PATTERN + "1";
 	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE = ELECTION_CONTEXT_RESPONSE_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE = LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE = LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "1";
 
 	// These must match the ids in the test jsons.
 	protected static final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
@@ -76,11 +84,17 @@ public abstract class VotingIntegrationTestBase extends WithKeyStoreTest {
 			.withQueue(GEN_KEYS_RESPONSE_QUEUE, false, true, new HashMap<>())
 			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE, false, true, new HashMap<>())
 			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE, false, true, new HashMap<>())
 			.withExchange(RABBITMQ_EXCHANGE, "direct", false, false, true, new HashMap<>())
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_REQUEST_QUEUE, new HashMap<>(), PARTIAL_DECRYPT_REQUEST_ROUTING_KEY, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_RESPONSE_QUEUE, new HashMap<>(), PARTIAL_DECRYPT_RESPONSE_ROUTING_KEY, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY, DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY, DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY, DESTINATION_TYPE)
 			.withUser("user", "password")
 			.waitingFor(Wait.forListeningPort());
 

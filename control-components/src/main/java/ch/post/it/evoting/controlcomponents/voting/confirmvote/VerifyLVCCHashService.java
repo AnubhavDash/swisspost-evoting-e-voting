@@ -56,7 +56,7 @@ public class VerifyLVCCHashService {
 		final String vc_id = verificationCardId;
 		checkArgument(otherCCRsHashedLongVoteCastReturnCodes.size() == 3, "There must be exactly 3 other CCRs hashed long vote cast return codes.");
 		final List<String> hlVCC = createHashedLongVoteCastReturnCodesList(hashedLongVoteCastReturnCode, otherCCRsHashedLongVoteCastReturnCodes);
-		final List<String> L_lVCC = verificationCardSetService.getVerificationCardSet(vcs).getAllowList();
+		final List<String> L_lVCC = verificationCardSetService.getVerificationCardSet(vcs).getPartialChoiceReturnCodesAllowList();
 
 		checkArgument(verificationCardStateService.isLCCShareCreated(vc_id),
 				String.format("The CCR_j did not compute the long Choice Return Code shares for verification card %s.", verificationCardId));

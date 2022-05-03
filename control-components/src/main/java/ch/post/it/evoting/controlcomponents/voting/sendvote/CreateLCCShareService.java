@@ -166,7 +166,7 @@ public class CreateLCCShareService {
 
 	private List<String> getAllowList(final String verificationCardSetId) {
 		final VerificationCardSetEntity verificationCardSetEntity = verificationCardSetService.getVerificationCardSet(verificationCardSetId);
-		final List<String> allowList = verificationCardSetEntity.getAllowList();
+		final List<String> allowList = verificationCardSetEntity.getPartialChoiceReturnCodesAllowList();
 
 		checkState(!allowList.isEmpty(),
 				"The partial Choice Return Codes allow list must exist for verification card set. [verificationCardSetId: %s]",

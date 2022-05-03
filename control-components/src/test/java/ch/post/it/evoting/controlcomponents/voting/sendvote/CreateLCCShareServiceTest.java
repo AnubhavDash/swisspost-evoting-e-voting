@@ -122,7 +122,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 			final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
-			verificationCardSetEntity.setAllowList(allowList);
+			verificationCardSetEntity.setPartialChoiceReturnCodesAllowList(allowList);
 			verificationCardSetEntity.setCombinedCorrectnessInformation(combinedCorrectnessInformation);
 			when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
@@ -230,7 +230,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 			final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
-			verificationCardSetEntity.setAllowList(allowList);
+			verificationCardSetEntity.setPartialChoiceReturnCodesAllowList(allowList);
 			verificationCardSetEntity.setCombinedCorrectnessInformation(combinedCorrectnessInformation);
 			when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 
@@ -263,7 +263,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 			final CombinedCorrectnessInformation combinedCorrectnessInformation = new CombinedCorrectnessInformation(
 					Collections.singletonList(new CorrectnessInformation(CORRECTNESS_ID, PSI, PSI)));
 			final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
-			verificationCardSetEntity.setAllowList(Collections.emptyList());
+			verificationCardSetEntity.setPartialChoiceReturnCodesAllowList(Collections.emptyList());
 			verificationCardSetEntity.setCombinedCorrectnessInformation(combinedCorrectnessInformation);
 			when(verificationCardSetServiceMock.getVerificationCardSet(verificationCardSetId)).thenReturn(verificationCardSetEntity);
 

@@ -1,0 +1,69 @@
+/*
+ * (c) Copyright 2022 Swiss Post Ltd.
+ */
+package ch.post.it.evoting.votingserver.messagebrokerorchestrator.configuration.setupvoting;
+
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static ch.post.it.evoting.domain.SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeoutException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.post.it.evoting.domain.Context;
+import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
+import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastProducerService;
+
+@RestController
+@RequestMapping("/api/v1/configuration/setupvoting")
+public class LongVoteCastReturnCodesAllowListsController {
+	private static final Logger LOGGER = LoggerFactory.getLogger(LongVoteCastReturnCodesAllowListsController.class);
+
+	private final ObjectMapper objectMapper;
+	private final BroadcastProducerService broadcastProducerService;
+
+	public LongVoteCastReturnCodesAllowListsController(final ObjectMapper objectMapper, final BroadcastProducerService broadcastProducerService) {
+		this.objectMapper = objectMapper;
+		this.broadcastProducerService = broadcastProducerService;
+	}
+
+	@PostMapping("/longvotecastreturncodesallowlists/electionevent/{electionEventId}")
+	public List<LongVoteCastReturnCodesAllowListsResponsePayload> uploadLongVoteCastReturnCodesAllowLists(
+			@PathVariable
+			final String electionEventId,
+			@RequestBody
+			final LongVoteCastReturnCodesAllowListsPayload longVoteCastReturnCodesAllowListsPayload)
+			throws ExecutionException, InterruptedException, TimeoutException {
+
+		validateUUID(electionEventId);
+		final String correlationId = UUID.randomUUID().toString();
+		LOGGER.info("Transferring long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId, correlationId);
+
+		return broadcastProducerService.sendMessagesAwaitingNotification(
+				electionEventId,
+				Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS,
+				longVoteCastReturnCodesAllowListsPayload, LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN, this::deserializePayload);
+	}
+
+	private LongVoteCastReturnCodesAllowListsResponsePayload deserializePayload(final byte[] payload) {
+		try {
+			return objectMapper.readValue(payload, LongVoteCastReturnCodesAllowListsResponsePayload.class);
+		} catch (final IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+}

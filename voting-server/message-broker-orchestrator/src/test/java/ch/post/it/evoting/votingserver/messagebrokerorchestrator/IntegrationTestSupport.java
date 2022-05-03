@@ -52,8 +52,6 @@ public abstract class IntegrationTestSupport {
 	protected static final String LCC_REQUEST_QUEUE_4 = "voting.return-codes.CreateLCCShareRequest.4";
 	protected static final String LCC_RESPONSE_QUEUE_4 = "voting.return-codes.CreateLCCShareResponse.4";
 
-
-
 	protected static final String LVCC_REQUEST_QUEUE_1 = "voting.return-codes.CreateLVCCShareRequest.1";
 	protected static final String LVCC_RESPONSE_QUEUE_1 = "voting.return-codes.CreateLVCCShareResponse.1";
 	protected static final String LVCC_REQUEST_QUEUE_2 = "voting.return-codes.CreateLVCCShareRequest.2";
@@ -62,8 +60,6 @@ public abstract class IntegrationTestSupport {
 	protected static final String LVCC_RESPONSE_QUEUE_3 = "voting.return-codes.CreateLVCCShareResponse.3";
 	protected static final String LVCC_REQUEST_QUEUE_4 = "voting.return-codes.CreateLVCCShareRequest.4";
 	protected static final String LVCC_RESPONSE_QUEUE_4 = "voting.return-codes.CreateLVCCShareResponse.4";
-
-
 
 	protected static final String GEN_ENC_REQUEST_QUEUE_1 = "configuration.return-codes.GenEncLongCodeSharesRequest.1";
 	protected static final String GEN_ENC_RESPONSE_QUEUE_1 = "configuration.return-codes.GenEncLongCodeSharesResponse.1";
@@ -109,6 +105,40 @@ public abstract class IntegrationTestSupport {
 	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_3 = "configuration.electioncontext.ElectionContextResponse.3";
 	protected static final String ELECTION_CONTEXT_REQUEST_QUEUE_4 = "configuration.electioncontext.ElectionContextRequest.4";
 	protected static final String ELECTION_CONTEXT_RESPONSE_QUEUE_4 = "configuration.electioncontext.ElectionContextResponse.4";
+
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_1 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_1 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_2 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "2";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_2 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "2";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_3 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "3";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_3 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "3";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_4 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "4";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_4 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "4";
+
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_1 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_1 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "1";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_2 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "2";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_2 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "2";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_3 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "3";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_3 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "3";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_4 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + "4";
+	protected static final String LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_4 =
+			SharedQueue.LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN + "4";
 
 	// These must match the ids in the test jsons.
 	protected static final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
@@ -181,6 +211,15 @@ public abstract class IntegrationTestSupport {
 			.withQueue(ELECTION_CONTEXT_REQUEST_QUEUE_4, false, true, new HashMap<>())
 			.withQueue(ELECTION_CONTEXT_RESPONSE_QUEUE_4, false, true, new HashMap<>())
 
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_1, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_1, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_2, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_2, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_3, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_3, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_4, false, true, new HashMap<>())
+			.withQueue(LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_4, false, true, new HashMap<>())
+
 			.withExchange(RABBITMQ_EXCHANGE, "direct", false, false, true, new HashMap<>())
 
 			.withBinding(RABBITMQ_EXCHANGE, PARTIAL_DECRYPT_REQUEST_QUEUE_1, new HashMap<>(), PARTIAL_DECRYPT_REQUEST_ROUTING_KEY_1, DESTINATION_TYPE)
@@ -211,6 +250,31 @@ public abstract class IntegrationTestSupport {
 			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_REQUEST_QUEUE_4, new HashMap<>(), ELECTION_CONTEXT_REQUEST_ROUTING_KEY_4,
 					DESTINATION_TYPE)
 			.withBinding(RABBITMQ_EXCHANGE, ELECTION_CONTEXT_RESPONSE_QUEUE_4, new HashMap<>(), ELECTION_CONTEXT_RESPONSE_ROUTING_KEY_4,
+					DESTINATION_TYPE)
+
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_1, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_1,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_1, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_1,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_2, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_2,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_2, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_2,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_3, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_3,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_3, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_3,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_QUEUE_4, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_REQUEST_ROUTING_KEY_4,
+					DESTINATION_TYPE)
+			.withBinding(RABBITMQ_EXCHANGE, LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_QUEUE_4, new HashMap<>(),
+					LONG_VOTE_CAST_RETURN_CODES_LIST_RESPONSE_ROUTING_KEY_4,
 					DESTINATION_TYPE)
 
 			.withBinding(RABBITMQ_EXCHANGE, MIX_DEC_ONLINE_REQUEST_QUEUE_1, new HashMap<>(), MIX_DEC_ONLINE_REQUEST_QUEUE_1, DESTINATION_TYPE)

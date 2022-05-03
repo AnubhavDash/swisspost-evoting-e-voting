@@ -216,7 +216,7 @@ class ConcurrentDatabaseAccessIT extends WithKeyStoreTest {
 		// Save verification card set.
 		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity(verificationCardSetId,
 				savedElectionEventEntity);
-		verificationCardSetEntity.setAllowList(Collections.emptyList());
+		verificationCardSetEntity.setPartialChoiceReturnCodesAllowList(Collections.emptyList());
 		verificationCardSetEntity.setCombinedCorrectnessInformation(new CombinedCorrectnessInformation(Collections.emptyList()));
 		verificationCardSetService.save(verificationCardSetEntity);
 

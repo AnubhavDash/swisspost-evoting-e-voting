@@ -8,7 +8,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.List;
 
-import javax.persistence.Column;
 import javax.persistence.Convert;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -39,8 +38,7 @@ public class VerificationCardSetEntity {
 	private ElectionEventEntity electionEventEntity;
 
 	@Convert(converter = AllowListConverter.class)
-	@Column(name = "ALLOW_LIST_JSON")
-	private List<String> allowList;
+	private List<String> partialChoiceReturnCodesAllowList;
 
 	@Convert(converter = CombinedCorrectnessInformationConverter.class)
 	private CombinedCorrectnessInformation combinedCorrectnessInformation;
@@ -64,12 +62,12 @@ public class VerificationCardSetEntity {
 		return electionEventEntity;
 	}
 
-	public List<String> getAllowList() {
-		return allowList;
+	public List<String> getPartialChoiceReturnCodesAllowList() {
+		return partialChoiceReturnCodesAllowList;
 	}
 
-	public void setAllowList(final List<String> allowList) {
-		this.allowList = checkNotNull(allowList);
+	public void setPartialChoiceReturnCodesAllowList(final List<String> allowList) {
+		this.partialChoiceReturnCodesAllowList = checkNotNull(allowList);
 	}
 
 	public void setCombinedCorrectnessInformation(final CombinedCorrectnessInformation combinedCorrectnessInformation) {
