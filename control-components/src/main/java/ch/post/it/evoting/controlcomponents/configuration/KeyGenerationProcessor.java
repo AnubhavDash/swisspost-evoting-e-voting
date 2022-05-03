@@ -10,7 +10,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.math.BigInteger;
 import java.security.KeyManagementException;
 import java.security.SignatureException;
 
@@ -34,11 +33,9 @@ import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.ControlComponentKeyGenerationRequestPayload;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
@@ -131,11 +128,9 @@ public class KeyGenerationProcessor {
 		}
 
 		// Create and sign payload.
-		final HashableList additionalContextData = HashableList.of(HashableString.from("OnlineCC keys"),
-				HashableBigInteger.from(BigInteger.valueOf(nodeId)), HashableString.from(electionEventId));
-
 		try {
-			final byte[] signature = signatureKeystoreService.generateSignature(controlComponentPublicKeysPayload, additionalContextData);
+			final byte[] signature = signatureKeystoreService.generateSignature(controlComponentPublicKeysPayload,
+					ChannelSecurityContextData.onlineCCKeys(nodeId, electionEventId));
 			controlComponentPublicKeysPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
 
 			LOGGER.info("Successfully signed control component public keys payload. [contextIds: {}]", electionEventId);

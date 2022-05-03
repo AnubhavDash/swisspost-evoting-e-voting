@@ -7,7 +7,6 @@ import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidat
 import static ch.post.it.evoting.securedatamanager.commons.Constants.NODE_IDS;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import java.math.BigInteger;
 import java.security.SignatureException;
 import java.util.Comparator;
 import java.util.List;
@@ -21,10 +20,8 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableBigInteger;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
@@ -119,12 +116,10 @@ public class ControlComponentPublicKeysService {
 	private void validateSignature(final ControlComponentPublicKeysPayload controlComponentPublicKeysPayload, final String electionEventId) {
 
 		int nodeId = controlComponentPublicKeysPayload.getControlComponentPublicKeys().getNodeId();
-		final HashableList additionalContextData = HashableList.of(HashableString.from("OnlineCC keys"),
-				HashableBigInteger.from(BigInteger.valueOf(nodeId)), HashableString.from(electionEventId));
 
 		try {
 			final boolean signaturesValid = signatureKeystoreService.verifySignature(Alias.getControlComponentByNodeId(nodeId),
-					controlComponentPublicKeysPayload, additionalContextData,
+					controlComponentPublicKeysPayload, ChannelSecurityContextData.onlineCCKeys(nodeId, electionEventId),
 					controlComponentPublicKeysPayload.getSignature().getSignatureContents());
 
 			if (!signaturesValid) {
