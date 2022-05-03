@@ -16,6 +16,9 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.SchnorrProof;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.securedatamanager.configuration.setuptally.SetupTallyEBService;
 import ch.post.it.evoting.securedatamanager.configuration.setuptally.SetupTallyEBService.SetupTallyEBInput;
@@ -63,8 +66,15 @@ public class ElectoralBoardConstitutionService {
 				.map(ControlComponentPublicKeys::getCcmElectionPublicKey)
 				.collect(GroupVector.toGroupVector());
 
+		final GqGroup gqGroup = ccmElectionPublicKeys.getGroup();
+		final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
+		final ZqElement e = ZqElement.create(2, zqGroup);
+		final ZqElement z = ZqElement.create(2, zqGroup);
+		final SchnorrProof schnorrProof = new SchnorrProof(e, z);
+
 		final SetupTallyEBOutput setupTallyEBOutput =
-				setupTallyEBService.setupTallyEB(new SetupTallyEBInput(ccmElectionPublicKeys, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
+				setupTallyEBService.setupTallyEB(
+						new SetupTallyEBInput(ccmElectionPublicKeys, schnorrProof, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS), electionEventId);
 		final ElGamalMultiRecipientPublicKey electionPublicKey = setupTallyEBOutput.getElectionPublicKey();
 		final ElGamalMultiRecipientKeyPair electoralBoardKeyPair = setupTallyEBOutput.getElectoralBoardKeyPair();
 

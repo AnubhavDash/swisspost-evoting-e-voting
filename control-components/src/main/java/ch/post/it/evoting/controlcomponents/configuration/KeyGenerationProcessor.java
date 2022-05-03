@@ -131,11 +131,11 @@ public class KeyGenerationProcessor {
 		}
 
 		// Create and sign payload.
-		HashableList additionalContextData = HashableList.of(HashableString.from("OnlineCC keys"),
+		final HashableList additionalContextData = HashableList.of(HashableString.from("OnlineCC keys"),
 				HashableBigInteger.from(BigInteger.valueOf(nodeId)), HashableString.from(electionEventId));
 
 		try {
-			byte[] signature = signatureKeystoreService.generateSignature(controlComponentPublicKeysPayload, additionalContextData);
+			final byte[] signature = signatureKeystoreService.generateSignature(controlComponentPublicKeysPayload, additionalContextData);
 			controlComponentPublicKeysPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
 
 			LOGGER.info("Successfully signed control component public keys payload. [contextIds: {}]", electionEventId);

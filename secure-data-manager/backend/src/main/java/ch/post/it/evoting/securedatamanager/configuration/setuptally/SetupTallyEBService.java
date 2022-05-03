@@ -16,6 +16,8 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.SchnorrProof;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 
 /**
  * Implements the SetupTallyEB algorithm.
@@ -24,13 +26,16 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 public class SetupTallyEBService {
 
 	private static final int MU = VotingOptionsConstants.MAXIMUM_NUMBER_OF_WRITE_IN_OPTIONS + 1;
-
+	private static final String SETUP_TALLY_CCM = "SetupTallyCCM";
 	private final RandomService randomService;
 	private final ElGamalService elGamalService;
+	private final ZeroKnowledgeProof zeroKnowledgeProofService;
 
-	public SetupTallyEBService(final RandomService randomService, final ElGamalService elGamalService) {
+	public SetupTallyEBService(final RandomService randomService, final ElGamalService elGamalService,
+			final ZeroKnowledgeProof zeroKnowledgeProofService) {
 		this.randomService = randomService;
 		this.elGamalService = elGamalService;
+		this.zeroKnowledgeProofService = zeroKnowledgeProofService;
 	}
 
 	/**
@@ -43,8 +48,11 @@ public class SetupTallyEBService {
 	 * @throws IllegalArgumentException if δ is not smaller or equal to μ.
 	 */
 	@SuppressWarnings("java:S117")
-	public SetupTallyEBOutput setupTallyEB(final SetupTallyEBInput input) {
+	public SetupTallyEBOutput setupTallyEB(final SetupTallyEBInput input, final String electionEventId) {
 		checkNotNull(input);
+
+		// Context.
+		final String ee = electionEventId;
 
 		// Variables.
 		final ElGamalMultiRecipientPublicKey EL_pk_1 = input.getCcmElectionPublicKey1();
@@ -53,6 +61,7 @@ public class SetupTallyEBService {
 		final ElGamalMultiRecipientPublicKey EL_pk_4 = input.getCcmElectionPublicKey4();
 		final int delta = input.getMaxWriteInsInAllVerificationCardSets() + 1;
 		final GqGroup group = input.getGroup();
+		final SchnorrProof schnorrProof = input.getSchnorrProof();
 
 		// Require.
 		checkArgument(delta <= MU, "Requires delta <= mu.");
@@ -87,6 +96,7 @@ public class SetupTallyEBService {
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey2;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4;
+		private final SchnorrProof schnorrProof;
 		private final int maxWriteInsInAllVerificationCardSets;
 
 		/**
@@ -104,8 +114,10 @@ public class SetupTallyEBService {
 		 *                                  </ul>
 		 */
 		public SetupTallyEBInput(final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys,
+				final SchnorrProof schnorrProof,
 				final int maxWriteInsInAllVerificationCardSets) {
 			checkNotNull(ccmElectionPublicKeys);
+			checkNotNull(schnorrProof);
 			checkArgument(ccmElectionPublicKeys.size() == 4, "There must be exactly 3 CCM election public keys.");
 			checkArgument(ccmElectionPublicKeys.get(0).size() == MU, "The CCM election public keys must all be of size mu.");
 			checkArgument(maxWriteInsInAllVerificationCardSets >= 0,
@@ -115,6 +127,7 @@ public class SetupTallyEBService {
 			this.ccmElectionPublicKey2 = ccmElectionPublicKeys.get(1);
 			this.ccmElectionPublicKey3 = ccmElectionPublicKeys.get(2);
 			this.ccmElectionPublicKey4 = ccmElectionPublicKeys.get(3);
+			this.schnorrProof = schnorrProof;
 			this.maxWriteInsInAllVerificationCardSets = maxWriteInsInAllVerificationCardSets;
 		}
 
@@ -132,6 +145,10 @@ public class SetupTallyEBService {
 
 		public ElGamalMultiRecipientPublicKey getCcmElectionPublicKey4() {
 			return ccmElectionPublicKey4;
+		}
+
+		public final SchnorrProof getSchnorrProof() {
+			return schnorrProof;
 		}
 
 		public int getMaxWriteInsInAllVerificationCardSets() {

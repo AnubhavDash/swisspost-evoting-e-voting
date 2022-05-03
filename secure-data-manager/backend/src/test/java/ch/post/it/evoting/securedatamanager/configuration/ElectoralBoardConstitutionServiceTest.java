@@ -35,6 +35,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
 import ch.post.it.evoting.securedatamanager.configuration.setuptally.SetupTallyEBService;
@@ -61,7 +62,8 @@ class ElectoralBoardConstitutionServiceTest {
 	private static final ControlComponentPublicKeysService controlComponentPublicKeysServiceMock = mock(ControlComponentPublicKeysService.class);
 	private static final GenerateVerificationCardSetKeysService generateVerificationCardSetKeysService =
 			new GenerateVerificationCardSetKeysService(new ElGamalService());
-	private static final SetupTallyEBService setupTallyEBService = new SetupTallyEBService(new RandomService(), new ElGamalService());
+	private static final SetupTallyEBService setupTallyEBService = new SetupTallyEBService(new RandomService(), new ElGamalService(),
+			new ZeroKnowledgeProofService());
 
 	private static final VotingCardSetRepository votingCardSetRepositoryMock = mock(VotingCardSetRepository.class);
 	private static final BallotBoxRepository ballotBoxRepositoryMock = mock(BallotBoxRepository.class);

@@ -29,6 +29,7 @@ import ch.post.it.evoting.cryptoprimitives.mixnet.SingleValueProductArgument;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
+import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.SchnorrProof;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.VerificationCardSetContext;
@@ -39,11 +40,13 @@ class VerifyMixDecOnlineHelper {
 	private static final CryptoPrimitives cryptoPrimitivesService = CryptoPrimitivesService.get();
 	private static final ElGamalService elGamalService = new ElGamalService();
 
+	private final GqGroup gqGroup;
 	private final ElGamalGenerator elGamalGenerator;
 	private final GqGroupGenerator gqGroupGenerator;
 	private final ZqGroupGenerator zqGroupGenerator;
 
 	VerifyMixDecOnlineHelper(final GqGroup gqGroup) {
+		this.gqGroup = gqGroup;
 		this.elGamalGenerator = new ElGamalGenerator(gqGroup);
 		this.gqGroupGenerator = new GqGroupGenerator(gqGroup);
 		this.zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(gqGroup));
@@ -126,7 +129,13 @@ class VerifyMixDecOnlineHelper {
 		final ElGamalMultiRecipientPublicKey ccrChoiceReturnCodesEncryptionPublicKey = elGamalGenerator.genRandomPublicKey(l);
 		final ElGamalMultiRecipientPublicKey ccmElectionPublicKey = elGamalGenerator.genRandomPublicKey(l);
 
-		return new ControlComponentPublicKeys(nodeId, ccrChoiceReturnCodesEncryptionPublicKey, ccmElectionPublicKey);
+		final ZqGroup zqGroup = ZqGroup.sameOrderAs(gqGroup);
+		final ZqElement e = ZqElement.create(2, zqGroup);
+		final ZqElement z = ZqElement.create(2, zqGroup);
+		final SchnorrProof schnorrProof = new SchnorrProof(e, z);
+		final GroupVector<SchnorrProof, ZqGroup> schnorrProofs = Collections.nCopies(5, schnorrProof).stream().collect(GroupVector.toGroupVector());
+
+		return new ControlComponentPublicKeys(nodeId, ccrChoiceReturnCodesEncryptionPublicKey, ccmElectionPublicKey, schnorrProofs);
 	}
 
 }
