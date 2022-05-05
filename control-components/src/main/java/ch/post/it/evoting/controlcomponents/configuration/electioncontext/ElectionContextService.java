@@ -6,7 +6,10 @@ package ch.post.it.evoting.controlcomponents.configuration.electioncontext;
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -17,6 +20,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
+import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 
 @Service
@@ -38,10 +43,10 @@ public class ElectionContextService {
 	public void save(final ElectionEventContext electionEventContext) {
 		checkNotNull(electionEventContext);
 
-		byte[] serializedCombinedControlComponentPublicKeys;
-		byte[] serializedElectoralBoardPublicKey;
-		byte[] serializedElectionPublicKey;
-		byte[] serializedChoiceReturnCodesPublicKey;
+		final byte[] serializedCombinedControlComponentPublicKeys;
+		final byte[] serializedElectoralBoardPublicKey;
+		final byte[] serializedElectionPublicKey;
+		final byte[] serializedChoiceReturnCodesPublicKey;
 		try {
 			serializedCombinedControlComponentPublicKeys = objectMapper.writeValueAsBytes(
 					electionEventContext.getCombinedControlComponentPublicKeys());
@@ -67,13 +72,46 @@ public class ElectionContextService {
 		electionContextRepository.save(electionContextEntity);
 	}
 
-	@Transactional
-	public ElectionContextEntity getElectionContextEntity(final String electionEventId) {
+	private ElectionContextEntity getElectionContextEntity(final String electionEventId) {
 		validateUUID(electionEventId);
 
 		final Optional<ElectionContextEntity> electionContextEntity = electionContextRepository.findByElectionEventId(electionEventId);
 
 		return electionContextEntity.orElseThrow(
 				() -> new IllegalStateException(String.format("Election context entity not found. [electionEventId: %s]", electionEventId)));
+	}
+
+	@Transactional
+	public ElGamalMultiRecipientPublicKey getChoiceReturnCodesEncryptionPublicKey(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final ElectionContextEntity electionContextEntity = getElectionContextEntity(electionEventId);
+		final ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey;
+		try {
+			choiceReturnCodesEncryptionPublicKey = objectMapper.reader()
+					.withAttribute("group", electionEventService.getEncryptionGroup(electionEventId))
+					.readValue(electionContextEntity.getChoiceReturnCodesEncryptionPublicKey(), ElGamalMultiRecipientPublicKey.class);
+		} catch (final IOException e) {
+			throw new UncheckedIOException(
+					String.format("Failed to deserialize choice return codes encryption public key. [electionEventId: %s]", electionEventId), e);
+		}
+		return choiceReturnCodesEncryptionPublicKey;
+	}
+
+	@Transactional
+	public List<ControlComponentPublicKeys> getCombinedControlComponentPublicKeys(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final ElectionContextEntity electionContextEntity = getElectionContextEntity(electionEventId);
+		final ControlComponentPublicKeys[] controlComponentsPublicKeys;
+		try {
+			controlComponentsPublicKeys = objectMapper
+					.reader().withAttribute("group", electionEventService.getEncryptionGroup(electionEventId))
+					.readValue(electionContextEntity.getCombinedControlComponentPublicKeys(), ControlComponentPublicKeys[].class);
+		} catch (final IOException e) {
+			throw new UncheckedIOException(
+					String.format("Failed to deserialize combined control component public keys. [electionEventId: %s]", electionEventId), e);
+		}
+		return Arrays.asList(controlComponentsPublicKeys);
 	}
 }

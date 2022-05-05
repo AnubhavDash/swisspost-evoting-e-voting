@@ -94,6 +94,10 @@ public class ElectionContextEntity {
 		return finishTime;
 	}
 
+	public ElectionEventEntity getElectionEventEntity() {
+		return electionEventEntity;
+	}
+
 	public static class Builder {
 
 		private ElectionEventEntity electionEventEntity;

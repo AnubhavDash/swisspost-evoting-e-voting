@@ -4,7 +4,7 @@
 package ch.post.it.evoting.votingserver.voteverification.ws.application.operation;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
-import static ch.post.it.evoting.votingserver.voteverification.ws.application.operation.ElectionEventContextResource.RESOURCE_PATH;
+import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.util.List;
@@ -27,8 +27,7 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
+import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
@@ -40,20 +39,18 @@ import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.Retr
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;
 import ch.post.it.evoting.votingserver.commons.ui.Constants;
 import ch.post.it.evoting.votingserver.commons.ui.ws.rs.persistence.ErrorCodes;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventContextEntity;
+import ch.post.it.evoting.votingserver.voteverification.domain.common.VotingClientPublicKeys;
 import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventContextService;
 
 /**
- * Web service for saving and retrieving the election event context.
+ * Web service for saving the election event context and retrieving the voting client public keys.
  */
-@Path(RESOURCE_PATH)
 @Stateless
 public class ElectionEventContextResource {
 
 	static final String RESOURCE_PATH = "api/v1/configuration/electioncontext";
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectionEventContextResource.class);
-	private static final String PARAMETER_VALUE_ELECTION_EVENT_ID = "electionEventId";
 
 	@Inject
 	private ElectionEventContextService electionEventContextService;
@@ -61,14 +58,11 @@ public class ElectionEventContextResource {
 	@Inject
 	private TrackIdInstance tackIdInstance;
 
-	@Inject
-	private ObjectMapper objectMapper;
-
-	@Path("/electionevent/{electionEventId}")
+	@Path("api/v1/configuration/electioncontext/electionevent/{electionEventId}")
 	@POST
 	@Consumes(MediaType.APPLICATION_JSON)
 	public Response saveElectionEventContext(
-			@PathParam(PARAMETER_VALUE_ELECTION_EVENT_ID)
+			@PathParam(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
 			final String electionEventId,
 			@NotNull
 			@HeaderParam(Constants.PARAMETER_X_REQUEST_ID)
@@ -78,11 +72,9 @@ public class ElectionEventContextResource {
 			@Context
 			final HttpServletRequest request) throws ApplicationException {
 
-		validateInput(electionEventId);
+		validateInput(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID, electionEventId);
 
 		tackIdInstance.setTrackId(trackingId);
-
-		LOGGER.info("Saving election event context... [electionEventId: {}]", electionEventId);
 
 		final List<ElectionContextResponsePayload> electionContextResponsePayloads;
 		try {
@@ -100,41 +92,55 @@ public class ElectionEventContextResource {
 		return Response.ok(electionContextResponsePayloads).build();
 	}
 
-	@Path("/electionevent/{electionEventId}")
+	@Path("/electioncontext/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")
 	@GET
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response retrieveElectionEventContext(
+	public Response getVotingClientPublicKeys(
 			@NotNull
 			@HeaderParam(Constants.PARAMETER_X_REQUEST_ID)
 			final String trackingId,
-			@PathParam(PARAMETER_VALUE_ELECTION_EVENT_ID)
+			@PathParam(Constants.PARAMETER_VALUE_TENANT_ID)
+			final String tenantId,
+			@PathParam(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
 			final String electionEventId,
+			@PathParam(Constants.PARAMETER_VALUE_VERIFICATION_CARD_SET_ID)
+			final String verificationCardSetId,
 			@Context
 			final HttpServletRequest request) throws IOException, ApplicationException {
 
-		tackIdInstance.setTrackId(trackingId);
-		validateInput(electionEventId);
+		validateInput(tenantId);
+		validateInput(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID, electionEventId);
+		validateInput(Constants.PARAMETER_VALUE_VERIFICATION_CARD_SET_ID, verificationCardSetId);
 
-		final ElectionEventContextEntity electionEventContextEntity;
+		tackIdInstance.setTrackId(trackingId);
+
+		final VotingClientPublicKeys votingClientPublicKeys;
 		try {
-			electionEventContextEntity = electionEventContextService.retrieveElectionEventContext(electionEventId);
+			votingClientPublicKeys = electionEventContextService.getVotingClientPublicKeys(tenantId, electionEventId, verificationCardSetId);
 		} catch (ResourceNotFoundException e) {
-			LOGGER.warn("No election event context retrieved. [electionEventId: {}]", electionEventId);
+			LOGGER.warn("No voting client public keys found. [electionEventId: {}]", electionEventId);
 			return Response.noContent().build();
 		}
 
-		LOGGER.info("Successfully retrieved the election event context. [electionEventId: {}]", electionEventId);
-
-		String jsonElectionEventContext = objectMapper.writeValueAsString(electionEventContextEntity);
-		return Response.ok().entity(jsonElectionEventContext).build();
+		final String jsonVotingClientPublicKeys = DomainObjectMapper.getNewInstance().writeValueAsString(votingClientPublicKeys);
+		return Response.ok().entity(jsonVotingClientPublicKeys).build();
 	}
 
-	private void validateInput(String electionEventId) throws ApplicationException {
+	private void validateInput(final String field, final String pathId) throws ApplicationException {
 		try {
-			validateUUID(electionEventId);
+			validateUUID(pathId);
 		} catch (FailedValidationException | NullPointerException e) {
 			throw new ApplicationException(ApplicationExceptionMessages.EXCEPTION_MESSAGE_QUERY_PARAMETER_IS_NULL, RESOURCE_PATH,
-					ErrorCodes.MANDATORY_FIELD, PARAMETER_VALUE_ELECTION_EVENT_ID);
+					ErrorCodes.MANDATORY_FIELD, field);
+		}
+	}
+
+	private void validateInput(final String tenantId) throws ApplicationException {
+		try {
+			checkNotNull(tenantId);
+		} catch (FailedValidationException | NullPointerException e) {
+			throw new ApplicationException(ApplicationExceptionMessages.EXCEPTION_MESSAGE_QUERY_PARAMETER_IS_NULL, RESOURCE_PATH,
+					ErrorCodes.MANDATORY_FIELD, Constants.PARAMETER_VALUE_TENANT_ID);
 		}
 	}
 }

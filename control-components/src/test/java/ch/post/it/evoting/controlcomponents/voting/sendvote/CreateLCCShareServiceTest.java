@@ -250,7 +250,7 @@ class CreateLCCShareServiceTest extends TestGroupSetup {
 					zqGroupGenerator.genRandomZqElementMember());
 			doReturn(exponentiationProof).when(zeroKnowledgeProofService).genExponentiationProof(any(), any(), any(), any());
 
-			final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> createLCCShareService
+			final IllegalStateException exception = assertThrows(IllegalStateException.class, () -> createLCCShareService
 					.createLCCShare(partialChoiceReturnCodes, ccrjReturnCodesGenerationSecretKey, verificationCardId, context));
 			assertEquals("The partial Choice Return Codes allow list does not contain the partial Choice Return Code.", exception.getMessage());
 		}

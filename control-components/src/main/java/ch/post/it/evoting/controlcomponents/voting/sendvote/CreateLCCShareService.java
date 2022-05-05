@@ -73,6 +73,7 @@ public class CreateLCCShareService {
 	 * @return the hashed partial Choice Return Codes, the long Choice Return Code share, the Voter Choice Return Code Generation public key and the
 	 * exponentiation proof encapsulated in a {@link CreateLCCShareOutput}.
 	 * @throws NullPointerException     if any input parameter is null.
+	 * @throws IllegalStateException	if the partial Choice Return Codes allow list does not contain the partial Choice Return Code.
 	 * @throws IllegalArgumentException if
 	 *                                  <ul>
 	 *                                      <li>The partial choice return codes and the CCR_J Return Codes Generation secret key do not have the same group order.</li>
@@ -143,7 +144,7 @@ public class CreateLCCShareService {
 			final byte[] lpCC_id_id = hashService.recursiveHash(hpCC_id_i, HashableString.from(vc_id), HashableString.from(ee),
 					HashableString.from(ci));
 			if (!allowList.contains(Base64.getEncoder().encodeToString(lpCC_id_id))) {
-				throw new IllegalArgumentException("The partial Choice Return Codes allow list does not contain the partial Choice Return Code.");
+				throw new IllegalStateException("The partial Choice Return Codes allow list does not contain the partial Choice Return Code.");
 			} else {
 				final GqElement lCC_j_id_i = hpCC_id_i.exponentiate(k_j_id);
 				lCC_j_id_elements.add(lCC_j_id_i);

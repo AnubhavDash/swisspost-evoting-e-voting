@@ -30,6 +30,7 @@ import com.google.common.base.Throwables;
 import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevelConfig;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
@@ -52,21 +53,23 @@ class ElectionContextServiceTest {
 		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
 		final URL electionContextPayloadUrl = ElectionContextServiceTest.class.getResource(
 				"/configuration/electioncontext/election-event-context-payload.json");
+		final GqGroup encryptionParameters;
 		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			final ElectionEventContextPayload electionEventContextPayload = mapper.readValue(electionContextPayloadUrl,
 					ElectionEventContextPayload.class);
 			electionEventContext = electionEventContextPayload.getElectionEventContext();
+			encryptionParameters = electionEventContextPayload.getEncryptionGroup();
 		}
 		electionEventId = electionEventContext.getElectionEventId();
-		final ElectionEventEntity electionEventEntity = new ElectionEventEntity();
+		final ElectionEventEntity electionEventEntity = new ElectionEventEntity(electionEventId, encryptionParameters);
 
 		electionContextEntity = new ElectionContextEntity.Builder()
 				.setElectionEventEntity(electionEventEntity)
-				.setCombinedControlComponentPublicKey(electionEventId.getBytes(StandardCharsets.UTF_8))
-				.setElectoralBoardPublicKey(electionEventId.getBytes(StandardCharsets.UTF_8))
+				.setCombinedControlComponentPublicKey(mapper.writeValueAsBytes(electionEventContext.getCombinedControlComponentPublicKeys()))
+				.setElectoralBoardPublicKey(mapper.writeValueAsBytes(electionEventContext.getElectoralBoardPublicKey()))
 				.setElectionPublicKey(electionEventId.getBytes(StandardCharsets.UTF_8))
-				.setChoiceReturnCodesEncryptionPublicKey(electionEventId.getBytes(StandardCharsets.UTF_8))
+				.setChoiceReturnCodesEncryptionPublicKey(mapper.writeValueAsBytes(electionEventContext.getChoiceReturnCodesEncryptionPublicKey()))
 				.setStartTime(electionEventContext.getStartTime())
 				.setFinishTime(electionEventContext.getFinishTime()).build();
 
@@ -74,34 +77,43 @@ class ElectionContextServiceTest {
 		when(electionContextRepository.findByElectionEventId(electionEventContext.getElectionEventId())).thenReturn(
 				Optional.ofNullable(electionContextEntity));
 		when(electionEventService.getElectionEventEntity(electionEventId)).thenReturn(electionEventEntity);
+		when(electionEventService.getEncryptionGroup(any())).thenReturn(encryptionParameters);
 
-		electionContextService = new ElectionContextService(objectMapper, electionEventService, electionContextRepository);
+		electionContextService = new ElectionContextService(mapper, electionEventService, electionContextRepository);
 	}
 
 	@Test
 	@DisplayName("saving with failed serialization of ElectionEventContext throws UncheckedIOException")
 	void failedToSerializeElectionEventContextThrows() throws JsonProcessingException {
 		when(objectMapper.writeValueAsBytes(any())).thenThrow(JsonProcessingException.class);
+		electionContextService = new ElectionContextService(objectMapper, electionEventService, electionContextRepository);
 		final UncheckedIOException exception = assertThrows(UncheckedIOException.class, () -> electionContextService.save(electionEventContext));
 		assertEquals("Failed to serialize election event context.", exception.getMessage());
 	}
 
 	@Test
 	@DisplayName("loading non existing ElectionEventContext throws IllegalStateException")
-	void loadNonExisting() {
+	void loadNonExistingThrows() {
 		final String nonExistingElectionId = "e77dbe3c70874ea584c490a0c6ac0ca4";
+		final IllegalStateException exceptionCcr = assertThrows(IllegalStateException.class,
+				() -> electionContextService.getChoiceReturnCodesEncryptionPublicKey(nonExistingElectionId));
+		assertEquals(String.format("Election context entity not found. [electionEventId: %s]", nonExistingElectionId),
+				Throwables.getRootCause(exceptionCcr).getMessage());
+
 		final IllegalStateException exception = assertThrows(IllegalStateException.class,
-				() -> electionContextService.getElectionContextEntity(nonExistingElectionId));
+				() -> electionContextService.getCombinedControlComponentPublicKeys(nonExistingElectionId));
 		assertEquals(String.format("Election context entity not found. [electionEventId: %s]", nonExistingElectionId),
 				Throwables.getRootCause(exception).getMessage());
 	}
 
 	@Test
 	@DisplayName("saving with valid ElectionEventContext does not throw")
-	void validElectionEventContextDoesNotThrow() throws JsonProcessingException {
-		when(objectMapper.writeValueAsBytes(any())).thenReturn(electionEventId.getBytes(StandardCharsets.UTF_8));
+	void savingValidElectionEventContextDoesNotThrow() {
 		electionContextService.save(electionEventContext);
 		verify(electionContextRepository, times(1)).save(any());
-		assertEquals(electionContextEntity, electionContextService.getElectionContextEntity(electionEventId));
+		assertEquals(electionEventContext.getChoiceReturnCodesEncryptionPublicKey(),
+				electionContextService.getChoiceReturnCodesEncryptionPublicKey(electionEventId));
+		assertEquals(electionEventContext.getCombinedControlComponentPublicKeys(),
+				electionContextService.getCombinedControlComponentPublicKeys(electionEventId));
 	}
 }

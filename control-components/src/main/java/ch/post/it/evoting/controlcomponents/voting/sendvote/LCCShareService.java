@@ -7,13 +7,10 @@ import static ch.post.it.evoting.controlcomponents.voting.sendvote.CreateLCCShar
 import static ch.post.it.evoting.controlcomponents.voting.sendvote.DecryptPCCService.DecryptPPCInput;
 import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
 
-import java.math.BigInteger;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeys;
 import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeysService;
+import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextService;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
@@ -33,6 +31,7 @@ import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.domain.ContextIds;
+import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
 import ch.post.it.evoting.domain.voting.sendvote.LongChoiceReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
@@ -53,6 +52,7 @@ public class LCCShareService {
 	private final CreateLCCShareService createLCCShareService;
 	private final CcrjReturnCodesKeysService ccrjReturnCodesKeysService;
 	private final EncryptedVerifiableVoteService encryptedVerifiableVoteService;
+	private final ElectionContextService electionContextService;
 
 	@Value("${nodeID}")
 	private int nodeId;
@@ -61,11 +61,13 @@ public class LCCShareService {
 			final DecryptPCCService decryptPCCService,
 			final CreateLCCShareService createLCCShareService,
 			final CcrjReturnCodesKeysService ccrjReturnCodesKeysService,
-			final EncryptedVerifiableVoteService encryptedVerifiableVoteService) {
+			final EncryptedVerifiableVoteService encryptedVerifiableVoteService,
+			final ElectionContextService electionContextService) {
 		this.decryptPCCService = decryptPCCService;
 		this.createLCCShareService = createLCCShareService;
 		this.ccrjReturnCodesKeysService = ccrjReturnCodesKeysService;
 		this.encryptedVerifiableVoteService = encryptedVerifiableVoteService;
+		this.electionContextService = electionContextService;
 	}
 
 	/**
@@ -106,6 +108,7 @@ public class LCCShareService {
 			final ContextIds contextIds, final GqGroup gqGroup) {
 
 		final String verificationCardId = contextIds.getVerificationCardId();
+		final String electionEventId = contextIds.getElectionEventId();
 
 		final PartiallyDecryptedEncryptedPCC partiallyDecryptedEncryptedPCC = partiallyDecryptedEncryptedPCCPayloads.stream()
 				.map(PartiallyDecryptedEncryptedPCCPayload::getPartiallyDecryptedEncryptedPCC)
@@ -128,18 +131,18 @@ public class LCCShareService {
 
 		final EncryptedVerifiableVote encryptedVerifiableVote = encryptedVerifiableVoteService.getEncryptedVerifiableVote(verificationCardId);
 
-		// Keys will be provided by sdm configuration in the future. For now, use dummy keys and skip proof verification in DecryptPCC_j.
-		final ElGamalMultiRecipientPublicKey dummyOtherCcrEncryptionPublicKey = new ElGamalMultiRecipientPublicKey(
-				Stream.generate(() -> GqElement.GqElementFactory.fromValue(BigInteger.valueOf(4), gqGroup))
-						.limit(PHI)
-						.collect(Collectors.toList()));
+		final List<ControlComponentPublicKeys> combinedControlComponentPublicKeys = electionContextService.getCombinedControlComponentPublicKeys(electionEventId);
+		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> otherCcrEncryptionPublicKeys = combinedControlComponentPublicKeys.stream()
+				.filter(ccpk -> ccpk.getNodeId() != nodeId)
+				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey)
+				.collect(GroupVector.toGroupVector());
 
 		return new DecryptPPCInput.Builder()
 				.addVerificationCardId(verificationCardId)
 				.addExponentiatedGammaElements(exponentiatedGammas)
 				.addOtherCcrExponentiatedGammaElements(otherCcrExponentiatedGammas)
 				.addOtherCcrExponentiationProofs(otherCcrExponentiationProofs)
-				.addOtherCcrChoiceReturnCodesEncryptionKeys(GroupVector.from(Collections.nCopies(3, dummyOtherCcrEncryptionPublicKey)))
+				.addOtherCcrChoiceReturnCodesEncryptionKeys(otherCcrEncryptionPublicKeys)
 				.addEncryptedVote(encryptedVerifiableVote.getEncryptedVote())
 				.addExponentiatedEncryptedVote(encryptedVerifiableVote.getExponentiatedEncryptedVote())
 				.addEncryptedPartialChoiceReturnCodes(encryptedVerifiableVote.getEncryptedPartialChoiceReturnCodes())
