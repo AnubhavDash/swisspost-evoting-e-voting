@@ -11,9 +11,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
-import java.security.cert.X509Certificate;
+import java.security.SignatureException;
 import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.Collections;
@@ -38,6 +37,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
+import ch.post.it.evoting.controlcomponents.KeystoreRepository;
 import ch.post.it.evoting.controlcomponents.TestDatabaseCleanUpService;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetEntity;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
@@ -45,8 +45,12 @@ import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysSer
 import ch.post.it.evoting.controlcomponents.voting.VotingIntegrationTestBase;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowList;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
@@ -81,7 +85,11 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 			@Autowired
 			final VerificationCardSetService verificationCardSetService,
 			@Autowired
-			final ElectionSigningKeysService electionSigningKeysService) throws KeyManagementException {
+			final ElectionSigningKeysService electionSigningKeysService,
+			@Autowired
+			final KeystoreRepository repository,
+			@Autowired
+			final HashService hashService) throws KeyManagementException, SignatureException, IOException {
 
 		// Save election event.
 		final ElectionEventEntity electionEventEntity = electionEventService.save(electionEventId, GroupTestData.getGqGroup());
@@ -98,9 +106,13 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 		final List<LongVoteCastReturnCodesAllowList> longVoteCastReturnCodesAllowLists = verificationCardSetIds.stream()
 				.map(e -> new LongVoteCastReturnCodesAllowList(e, Collections.singletonList("singleElement")))
 				.collect(Collectors.toList());
-		signedLongVoteCastReturnCodesAllowListsPayload = new LongVoteCastReturnCodesAllowListsPayload(electionEventId,
-				longVoteCastReturnCodesAllowLists,
-				new CryptoPrimitivesPayloadSignature("".getBytes(StandardCharsets.UTF_8), new X509Certificate[] {}));
+		signedLongVoteCastReturnCodesAllowListsPayload =
+				new LongVoteCastReturnCodesAllowListsPayload(electionEventId, longVoteCastReturnCodesAllowLists);
+		final SignatureKeystoreService<Alias> sdmSignatureKeystoreService = new SignatureKeystoreService<>(repository.getKeyStore(), "JKS",
+				repository.getKeystorePassword(), Alias.SDM_CONFIG, hashService);
+		final byte[] signature = sdmSignatureKeystoreService.generateSignature(signedLongVoteCastReturnCodesAllowListsPayload,
+				ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId));
+		signedLongVoteCastReturnCodesAllowListsPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
 
 		final ZonedDateTime validFrom = ZonedDateTime.now();
 		final ZonedDateTime validTo = validFrom.plusSeconds(1);
@@ -143,8 +155,8 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 			assertNotNull(longVoteCastReturnCodesAllowListService.getLongVoteCastReturnCodesAllowList(verificationCardSetId));
 		}
 
-		final LongVoteCastReturnCodesAllowListsResponsePayload longVoteCastReturnCodesAllowListsResponsePayload = objectMapper.readValue(
-				responseMessage.getBody(), LongVoteCastReturnCodesAllowListsResponsePayload.class);
+		final LongVoteCastReturnCodesAllowListsResponsePayload longVoteCastReturnCodesAllowListsResponsePayload =
+				objectMapper.readValue(responseMessage.getBody(), LongVoteCastReturnCodesAllowListsResponsePayload.class);
 
 		assertEquals(1, longVoteCastReturnCodesAllowListsResponsePayload.getNodeId());
 		assertEquals(electionEventId, longVoteCastReturnCodesAllowListsResponsePayload.getElectionEventId());

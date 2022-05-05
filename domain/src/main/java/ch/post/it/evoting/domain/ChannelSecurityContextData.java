@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.domain;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+
 import java.math.BigInteger;
 
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
@@ -54,14 +56,13 @@ public final class ChannelSecurityContextData {
 	}
 
 	/**
-	 * @param electionEventId       ee, the election event ID.
-	 * @param verificationCardSetId vcs, the ID of the verification card set.
+	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
 	 * @return The additional context data for the message LlVCC.
 	 */
-	public static Hashable lvccAllowList(String electionEventId, String verificationCardSetId) {
+	public static Hashable longVoteCastReturnCodesAllowLists(final String electionEventId) {
+		validateUUID(electionEventId);
 
-		return HashableList.of(HashableString.from("lvcc allow list"), HashableString.from(electionEventId),
-				HashableString.from(verificationCardSetId));
+		return HashableList.of(HashableString.from("lvcc allow list"), HashableString.from(electionEventId));
 	}
 
 	/**

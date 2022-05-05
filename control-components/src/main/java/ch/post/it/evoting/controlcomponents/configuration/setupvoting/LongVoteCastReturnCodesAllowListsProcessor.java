@@ -10,9 +10,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.security.KeyManagementException;
-import java.security.PrivateKey;
-import java.security.cert.X509Certificate;
+import java.security.SignatureException;
 
 import javax.annotation.PostConstruct;
 
@@ -28,18 +26,17 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 
 @Service
 public class LongVoteCastReturnCodesAllowListsProcessor {
@@ -50,8 +47,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 	private final RabbitTemplate rabbitTemplate;
 	private final LongVoteCastReturnCodesAllowListService longVoteCastCodeAllowListService;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
-	private final ElectionSigningKeysService electionSigningKeysService;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
+	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	private String responseQueue;
 
@@ -60,14 +56,13 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 
 	public LongVoteCastReturnCodesAllowListsProcessor(final ObjectMapper objectMapper, final RabbitTemplate rabbitTemplate,
 			final LongVoteCastReturnCodesAllowListService longVoteCastCodeAllowListService, final ExactlyOnceProcessor exactlyOnceProcessor,
-			final ElectionSigningKeysService electionSigningKeysService, final CryptolibPayloadSignatureService payloadSignatureService) {
+			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.longVoteCastCodeAllowListService = longVoteCastCodeAllowListService;
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
-		this.electionSigningKeysService = electionSigningKeysService;
-		this.payloadSignatureService = payloadSignatureService;
+		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	@PostConstruct
@@ -88,11 +83,11 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 		final LongVoteCastReturnCodesAllowListsPayload longVoteCastReturnCodesAllowListsPayload = objectMapper.readValue(messageBytes,
 				LongVoteCastReturnCodesAllowListsPayload.class);
 
-		verifyPayloadSignature(longVoteCastReturnCodesAllowListsPayload);
-
 		final String electionEventId = longVoteCastReturnCodesAllowListsPayload.getElectionEventId();
-		LOGGER.info("Received long vote cast return codes allow list request. [electionEventId: {}, correlationId: {}, nodeId: {}]", electionEventId,
+		LOGGER.info("Received long vote cast return codes allow lists request. [electionEventId: {}, correlationId: {}, nodeId: {}]", electionEventId,
 				correlationId, nodeId);
+
+		verifyPayloadSignature(longVoteCastReturnCodesAllowListsPayload);
 
 		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder().setCorrelationId(correlationId).setContextId(electionEventId)
 				.setContext(Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS.toString())
@@ -105,16 +100,35 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
 
-		LOGGER.info("Long vote cast return codes allow lists response sent. [electionEventId: {}]", electionEventId);
+		LOGGER.info("Long vote cast return codes allow lists response sent. [electionEventId: {}, nodeId: {}]", electionEventId, nodeId);
 	}
 
 	private void verifyPayloadSignature(final LongVoteCastReturnCodesAllowListsPayload longVoteCastReturnCodesAllowListsPayload) {
+		final String electionEventId = longVoteCastReturnCodesAllowListsPayload.getElectionEventId();
 		final CryptoPrimitivesPayloadSignature signature = longVoteCastReturnCodesAllowListsPayload.getSignature();
+
 		if (signature == null) {
-			final String electionEventId = longVoteCastReturnCodesAllowListsPayload.getElectionEventId();
-			throw new InvalidPayloadSignatureException(LongVoteCastReturnCodesAllowListsPayload.class,
-					String.format("[electionEventId: %s]", electionEventId));
+			throw new IllegalStateException(String.format(
+					"The signature of long vote cast return codes allow lists payload is null. [electionEventId: %s, nodeId: %s]",
+					electionEventId, nodeId));
 		}
+
+		try {
+			boolean isSignatureValid = signatureKeystoreService.verifySignature(Alias.SDM_CONFIG, longVoteCastReturnCodesAllowListsPayload,
+					ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId), signature.getSignatureContents());
+
+			if (!isSignatureValid) {
+				throw new InvalidPayloadSignatureException(LongVoteCastReturnCodesAllowListsPayload.class,
+						String.format("[electionEventId: %s, nodeId: %s]", electionEventId, nodeId));
+			}
+		} catch (SignatureException e) {
+			throw new IllegalStateException(
+					String.format("Cannot verify the signature of long vote cast return codes allow lists payload. [electionEventId: %s, nodeId: %s]",
+							electionEventId, nodeId), e);
+		}
+
+		LOGGER.info("Successfully verified long vote cast return codes allow lists payload signature. [electionEventId: {}, nodeId: {}]",
+				electionEventId, nodeId);
 	}
 
 	private byte[] createLongVoteCastReturnCodesAllowListResponse(final LongVoteCastReturnCodesAllowListsPayload longVoteCastCodeAllowListsPayload) {
@@ -122,36 +136,30 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 
 		longVoteCastCodeAllowListService.save(longVoteCastCodeAllowListsPayload.getLongVoteCastReturnCodesAllowLists());
 
-		LOGGER.info("Saved long vote return codes code allow lists. [electionEventId: {}]", electionEventId);
+		LOGGER.info("Saved long vote return codes code allow lists. [electionEventId: {}, nodeId: {}]", electionEventId, nodeId);
 
-		final ElectionSigningKeys electionSigningKeys;
+		final LongVoteCastReturnCodesAllowListsResponsePayload longVoteCastReturnCodesAllowListsResponsePayload =
+				new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId);
+
 		try {
-			electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
-		} catch (KeyManagementException e) {
-			throw new IllegalStateException(String.format("Could not retrieve election signing keys. [electionEventId: %s]", electionEventId));
-		}
-
-		final PrivateKey signingKey = electionSigningKeys.privateKey();
-		final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
-
-		final LongVoteCastReturnCodesAllowListsResponsePayload signedLongVoteCastReturnCodesAllowListsResponsePayload;
-		try {
-			signedLongVoteCastReturnCodesAllowListsResponsePayload = payloadSignatureService.sign(
-					new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId), signingKey, certificateChain);
-		} catch (final PayloadSignatureException e) {
+			final byte[] signature = signatureKeystoreService.generateSignature(longVoteCastReturnCodesAllowListsResponsePayload,
+					ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId));
+			longVoteCastReturnCodesAllowListsResponsePayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
+		} catch (SignatureException e) {
 			throw new IllegalStateException(
-					String.format("Could not sign long vote cast return codes allow lists response payload. [electionEventId: %s]",
-							electionEventId));
+					String.format("Could not sign long vote cast return codes allow lists response payload. [electionEventId: %s, nodeId: %s]",
+							electionEventId, nodeId));
 		}
 
-		LOGGER.info("Successfully signed long vote cast return codes allow lists response payload. [electionEventId: {}]", electionEventId);
+		LOGGER.info("Successfully signed long vote cast return codes allow lists response payload. [electionEventId: {}, nodeId: {}]",
+				electionEventId, nodeId);
 
 		try {
-			return objectMapper.writeValueAsBytes(signedLongVoteCastReturnCodesAllowListsResponsePayload);
+			return objectMapper.writeValueAsBytes(longVoteCastReturnCodesAllowListsResponsePayload);
 		} catch (JsonProcessingException e) {
 			throw new UncheckedIOException(
-					String.format("Could not serialize long vote cast return codes allow lists response payload. [electionEventId: %s]",
-							electionEventId), e);
+					String.format("Could not serialize long vote cast return codes allow lists response payload. [electionEventId: %s, nodeId: %s]",
+							electionEventId, nodeId), e);
 		}
 	}
 

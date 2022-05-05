@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.domain.election.model.messaging;
+package ch.post.it.evoting.securedatamanager.batch.batch.exceptions;
 
 /**
  * Implementation of the invalid signature exception

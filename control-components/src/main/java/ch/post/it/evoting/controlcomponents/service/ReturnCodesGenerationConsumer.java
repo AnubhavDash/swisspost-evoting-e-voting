@@ -55,7 +55,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
-import ch.post.it.evoting.domain.election.model.messaging.InvalidSignatureException;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 
@@ -159,8 +159,6 @@ public class ReturnCodesGenerationConsumer {
 			LOGGER.error("Failed to sign the return code generation response.", e);
 		} catch (final MissingSignatureException e) {
 			LOGGER.error("Failed to find a signature in the received request.", e);
-		} catch (final InvalidSignatureException e) {
-			LOGGER.error("The signature of the received request is invalid.", e);
 		} catch (final PayloadVerificationException e) {
 			LOGGER.error("Exception while trying to verify the signature of the received request.", e);
 		}
@@ -231,7 +229,7 @@ public class ReturnCodesGenerationConsumer {
 	}
 
 	private void validateSignature(final ReturnCodeGenerationRequestPayload payload)
-			throws MissingSignatureException, InvalidSignatureException, PayloadVerificationException {
+			throws MissingSignatureException, PayloadVerificationException {
 
 		final String payloadId = String.format("[electionEventId:%s, verificationCardSetId:%s, chunkID:%s]", payload.getElectionEventId(),
 				payload.getVerificationCardSetId(), payload.getChunkId());
@@ -247,7 +245,7 @@ public class ReturnCodesGenerationConsumer {
 
 		if (!isPayloadSignatureValid) {
 			LOGGER.warn("REJECTED payload {} because the signature is not valid.", payloadId);
-			throw new InvalidSignatureException(controlComponentId, payloadId);
+			throw new InvalidPayloadSignatureException(ReturnCodeGenerationRequestPayload.class, payloadId);
 		}
 
 		LOGGER.info("Signature of payload {} accepted for generation.", payloadId);
