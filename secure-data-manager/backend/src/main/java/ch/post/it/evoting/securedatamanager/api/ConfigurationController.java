@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import ch.post.it.evoting.securedatamanager.configuration.setupvoting.LongVoteCastReturnCodesAllowListsUploadService;
 import ch.post.it.evoting.securedatamanager.services.application.service.AdminBoardUploadService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotBoxInformationUploadService;
 import ch.post.it.evoting.securedatamanager.services.application.service.BallotUploadService;
@@ -46,6 +47,7 @@ public class ConfigurationController {
 	private final VotingCardSetUploadService votingCardSetUploadService;
 	private final BallotBoxInformationUploadService ballotBoxInformationUploadService;
 	private final ElectoralAuthoritiesUploadService electoralAuthoritiesUploadService;
+	private final LongVoteCastReturnCodesAllowListsUploadService longVoteCastReturnCodesAllowListsUploadService;
 
 	@Value("${voting.portal.enabled}")
 	private boolean isVoterPortalEnabled;
@@ -56,13 +58,15 @@ public class ConfigurationController {
 			final AdminBoardUploadService adminBoardUploadService,
 			final VotingCardSetUploadService votingCardSetUploadService,
 			final BallotBoxInformationUploadService ballotBoxInformationUploadService,
-			final ElectoralAuthoritiesUploadService electoralAuthoritiesUploadService) {
+			final ElectoralAuthoritiesUploadService electoralAuthoritiesUploadService,
+			final LongVoteCastReturnCodesAllowListsUploadService longVoteCastReturnCodesAllowListsUploadService) {
 		this.keystoreService = keystoreService;
 		this.ballotUploadService = ballotUploadService;
 		this.adminBoardUploadService = adminBoardUploadService;
 		this.votingCardSetUploadService = votingCardSetUploadService;
 		this.ballotBoxInformationUploadService = ballotBoxInformationUploadService;
 		this.electoralAuthoritiesUploadService = electoralAuthoritiesUploadService;
+		this.longVoteCastReturnCodesAllowListsUploadService = longVoteCastReturnCodesAllowListsUploadService;
 	}
 
 	/**
@@ -118,7 +122,8 @@ public class ConfigurationController {
 		votingCardSetUploadService.uploadSynchronizableVotingCardSets(electionEventId);
 		LOGGER.info("Uploading electoral authorities");
 		electoralAuthoritiesUploadService.uploadSynchronizableElectoralAuthorities(electionEventId);
-
+		LOGGER.info("Uploading long vote cast return codes allow lists");
+		longVoteCastReturnCodesAllowListsUploadService.upload(electionEventId);
 	}
 
 }

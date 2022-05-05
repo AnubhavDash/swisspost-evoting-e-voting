@@ -13,7 +13,6 @@ import static org.mockito.Mockito.verify;
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.SignatureException;
-import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -41,7 +40,6 @@ import ch.post.it.evoting.controlcomponents.KeystoreRepository;
 import ch.post.it.evoting.controlcomponents.TestDatabaseCleanUpService;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetEntity;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.voting.VotingIntegrationTestBase;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
@@ -85,8 +83,6 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 			@Autowired
 			final VerificationCardSetService verificationCardSetService,
 			@Autowired
-			final ElectionSigningKeysService electionSigningKeysService,
-			@Autowired
 			final KeystoreRepository repository,
 			@Autowired
 			final HashService hashService) throws KeyManagementException, SignatureException, IOException {
@@ -113,11 +109,6 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 		final byte[] signature = sdmSignatureKeystoreService.generateSignature(signedLongVoteCastReturnCodesAllowListsPayload,
 				ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId));
 		signedLongVoteCastReturnCodesAllowListsPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
-
-		final ZonedDateTime validFrom = ZonedDateTime.now();
-		final ZonedDateTime validTo = validFrom.plusSeconds(1);
-
-		electionSigningKeysService.createElectionSigningKeys(electionEventId, validFrom, validTo);
 	}
 
 	@AfterAll
