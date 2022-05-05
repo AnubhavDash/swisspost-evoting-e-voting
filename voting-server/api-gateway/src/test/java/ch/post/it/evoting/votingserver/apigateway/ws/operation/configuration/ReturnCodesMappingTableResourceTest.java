@@ -32,8 +32,6 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.slf4j.Logger;
 
-import com.google.gson.JsonArray;
-
 import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote.admin.VoteVerificationAdminClient;
 import ch.post.it.evoting.votingserver.apigateway.ws.proxy.XForwardedForFactoryImpl;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdGenerator;
@@ -70,10 +68,9 @@ public class ReturnCodesMappingTableResourceTest extends JerseyTest {
 		final String verificationCardSetId = "e3e3c2fd8a16489291c5c24e7b74b26e";
 		final String trackId = "trackId";
 		final String X_FORWARDER_VALUE = "localhost,";
-		final JsonArray response = new JsonArray();
-		response.add(electionEventId);
-		final Call<JsonArray> call = (Call<JsonArray>) Mockito.mock(Call.class);
-		when(call.execute()).thenReturn(Response.success(response));
+
+		final Call<Void> callMock = (Call<Void>) Mockito.mock(Call.class);
+		when(callMock.execute()).thenReturn(Response.success(null));
 
 		when(servletRequest.getHeader(XForwardedForFactoryImpl.HEADER)).thenReturn("localhost");
 		when(servletRequest.getRemoteAddr()).thenReturn("");
@@ -81,7 +78,7 @@ public class ReturnCodesMappingTableResourceTest extends JerseyTest {
 		when(trackIdGenerator.generate()).thenReturn(trackId);
 		when(voteVerificationAdminClient
 				.saveReturnCodesMappingTable(eq(electionEventId), eq(verificationCardSetId), any(), any(), any(), eq(X_FORWARDER_VALUE), eq(trackId)))
-				.thenReturn(call);
+				.thenReturn(callMock);
 
 		final int status = target(
 				"/vv/api/v1/configuration/returncodesmappingtable/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")

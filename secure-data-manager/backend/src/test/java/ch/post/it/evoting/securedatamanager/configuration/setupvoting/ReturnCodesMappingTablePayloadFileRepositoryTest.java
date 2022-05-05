@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2022. Swiss Post Ltd
+ * (c) Copyright 2022 Swiss Post Ltd
  */
 package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -38,6 +39,7 @@ class ReturnCodesMappingTablePayloadFileRepositoryTest {
 
 	private static final String ELECTION_EVENT_ID = "8b733b29be224c01b4d1f82fe2a5fbea";
 	private static final String CORRUPTED_ELECTION_EVENT_ID = "1b733b29be224c01b4d1f82fe2a5fbea";
+	private static final String EMPTY_ELECTION_EVENT_ID = "2b733b29be224c01b4d1f82fe2a5fbea";
 	private static final String VERIFICATION_CARD_SET_ID = "0b5bf763c0d44d66b775399d08ae4811";
 	private static final String CORRUPTED_VERIFICATION_CARD_SET_ID = "1b5bf763c0d44d66b775399d08ae4811";
 	private static final String NON_EXISTING_ID = "abcdef0123456789abcdef0123456789";
@@ -151,6 +153,50 @@ class ReturnCodesMappingTablePayloadFileRepositoryTest {
 			final UncheckedIOException exception = assertThrows(UncheckedIOException.class,
 					() -> returnCodesMappingTablePayloadFileRepository.findByElectionEventIdAndVerificationCardSetId(CORRUPTED_ELECTION_EVENT_ID,
 							CORRUPTED_VERIFICATION_CARD_SET_ID));
+
+			final String errorMessage = String.format(
+					"Failed to deserialize return codes mapping table payload. [electionEventId: %s, verificationCardSetId: %s]",
+					CORRUPTED_ELECTION_EVENT_ID, CORRUPTED_VERIFICATION_CARD_SET_ID);
+
+			assertEquals(errorMessage, exception.getMessage());
+		}
+
+	}
+
+	@Nested
+	@DisplayName("calling findAll")
+	@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+	class FindAllTest {
+
+		@Test
+		@DisplayName("for existing payload returns it")
+		void existingPayload() {
+			final List<ReturnCodesMappingTablePayload> result = returnCodesMappingTablePayloadFileRepository.findAllByElectionEventId(
+					ELECTION_EVENT_ID);
+			assertEquals(1, result.size());
+		}
+
+		@Test
+		@DisplayName("for empty verification card set folder returns empty")
+		void emptyFolder() {
+			final List<ReturnCodesMappingTablePayload> result = returnCodesMappingTablePayloadFileRepository.findAllByElectionEventId(
+					EMPTY_ELECTION_EVENT_ID);
+			assertEquals(0, result.size());
+		}
+
+		@Test
+		@DisplayName("for not existing payload return empty list")
+		void nonExistingPayload() {
+			final List<ReturnCodesMappingTablePayload> result = returnCodesMappingTablePayloadFileRepository.findAllByElectionEventId(
+					NON_EXISTING_ID);
+			assertTrue(result.isEmpty());
+		}
+
+		@Test
+		@DisplayName("for corrupted payload throws UncheckedIOException")
+		void corruptedPayload() {
+			final UncheckedIOException exception = assertThrows(UncheckedIOException.class,
+					() -> returnCodesMappingTablePayloadFileRepository.findAllByElectionEventId(CORRUPTED_ELECTION_EVENT_ID));
 
 			final String errorMessage = String.format(
 					"Failed to deserialize return codes mapping table payload. [electionEventId: %s, verificationCardSetId: %s]",

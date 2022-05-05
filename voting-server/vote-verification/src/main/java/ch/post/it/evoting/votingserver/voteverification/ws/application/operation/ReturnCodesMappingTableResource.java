@@ -51,7 +51,7 @@ public class ReturnCodesMappingTableResource {
 	private ReturnCodesMappingTableService returnCodesMappingTableService;
 
 	@Inject
-	private TrackIdInstance tackIdInstance;
+	private TrackIdInstance trackIdInstance;
 
 	@POST
 	@Path("/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")
@@ -69,7 +69,7 @@ public class ReturnCodesMappingTableResource {
 			@Context
 			final HttpServletRequest request) throws ApplicationException {
 
-		tackIdInstance.setTrackId(trackingId);
+		trackIdInstance.setTrackId(trackingId);
 
 		validateInput(PARAMETER_VALUE_ELECTION_EVENT_ID, electionEventId, returnCodesMappingTablePayload.getElectionEventId());
 		validateInput(PARAMETER_VALUE_VERIFICATION_CARD_SET_ID, verificationCardSetId, returnCodesMappingTablePayload.getVerificationCardSetId());

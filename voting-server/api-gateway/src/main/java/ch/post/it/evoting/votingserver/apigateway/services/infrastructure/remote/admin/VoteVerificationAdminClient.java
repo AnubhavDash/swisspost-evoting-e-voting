@@ -130,7 +130,7 @@ public interface VoteVerificationAdminClient {
 
 	@POST("api/v1/configuration/returncodesmappingtable/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")
 	@Headers("Accept:" + MediaType.APPLICATION_JSON)
-	Call<JsonArray> saveReturnCodesMappingTable(
+	Call<Void> saveReturnCodesMappingTable(
 			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
 			final String electionEventId,
 			@Path(Constants.PARAMETER_VALUE_VERIFICATION_CARD_SET_ID)

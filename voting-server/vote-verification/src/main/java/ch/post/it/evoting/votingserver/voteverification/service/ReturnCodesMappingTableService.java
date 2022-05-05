@@ -64,7 +64,7 @@ public class ReturnCodesMappingTableService {
 		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException("Failed to serialize return codes mapping table.", e);
 		}
-		returnCodesMappingTableEntity.setReturnCodesMappingTable(serializedReturnCodesMappingTable);
+		returnCodesMappingTableEntity.setMappingTable(serializedReturnCodesMappingTable);
 
 		// save return codes mapping table in vote verification
 		returnCodesMappingTableRepository.save(returnCodesMappingTableEntity);

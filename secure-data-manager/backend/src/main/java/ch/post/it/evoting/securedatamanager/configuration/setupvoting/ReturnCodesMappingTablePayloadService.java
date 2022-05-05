@@ -143,6 +143,26 @@ public class ReturnCodesMappingTablePayloadService {
 				payload.getVerificationCardSetId());
 	}
 
+	/**
+	 * Loads the {@link ReturnCodesMappingTablePayload} for the given the election event and verification card set.
+	 *
+	 * @param electionEventId,       the election event id. Must be non-null and a valid UUID.
+	 * @param verificationCardSetId, the verification card set id. Must be non-null and a valid UUID.
+	 * @return a {@link ReturnCodesMappingTablePayload}.
+	 * @throws FailedValidationException if {@code electionEventId} or {@code verificationCardSetId} is invalid.
+	 * @throws IllegalStateException     if the requested return codes mapping table payload is not present.
+	 */
+	public ReturnCodesMappingTablePayload load(final String electionEventId, final String verificationCardSetId) {
+		validateUUID(electionEventId);
+		validateUUID(verificationCardSetId);
+
+		return returnCodesMappingTablePayloadFileRepository.findByElectionEventIdAndVerificationCardSetId(
+						electionEventId, verificationCardSetId)
+				.orElseThrow(() -> new IllegalStateException(
+						String.format("Requested return codes mapping table payload is not present. [electionEventId: %s, verificationCardSetId: %s]",
+								electionEventId, verificationCardSetId)));
+	}
+
 	private CombineEncLongCodeSharesInput prepareCombineEncLongCodeSharesInput(
 			final EncryptedNodeLongReturnCodeShares encryptedNodeLongReturnCodeShares) {
 

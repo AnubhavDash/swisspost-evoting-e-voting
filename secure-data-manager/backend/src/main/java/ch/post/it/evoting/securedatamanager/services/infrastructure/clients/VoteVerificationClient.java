@@ -10,6 +10,7 @@ import javax.ws.rs.core.MediaType;
 
 import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
+import ch.post.it.evoting.domain.configuration.ReturnCodesMappingTablePayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 
 import okhttp3.RequestBody;
@@ -68,4 +69,14 @@ public interface VoteVerificationClient {
 			final String electionEventId,
 			@Body
 			final ElectionEventContextPayload electionEventContextPayload);
+
+	@POST("api/v1/configuration/returncodesmappingtable/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")
+	@Headers("Accept:" + MediaType.APPLICATION_JSON)
+	Call<ResponseBody> saveReturnCodeMappingTable(
+			@Path(Constants.ELECTION_EVENT_ID)
+			final String electionEventId,
+			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
+			final String verificationCardSetId,
+			@Body
+			final ReturnCodesMappingTablePayload returnCodesMappingTablePayload);
 }
