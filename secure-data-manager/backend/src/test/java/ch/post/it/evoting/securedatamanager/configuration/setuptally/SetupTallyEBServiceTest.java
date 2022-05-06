@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Collections;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -42,12 +44,12 @@ class SetupTallyEBServiceTest {
 	private static ZqGroup zqGroup;
 	private static ZqElement e;
 	private static ZqElement z;
-	private static SchnorrProof schnorrProof;
+	private static GroupVector<GroupVector<SchnorrProof, ZqGroup>, ZqGroup> schnorrProofs;
 
 	@BeforeAll
 	static void setUpAll() {
 		setupTallyEBService = new SetupTallyEBService(new RandomService(), new ElGamalService(), new ZeroKnowledgeProofService());
-		gqGroup = GroupTestData.getGqGroup();
+		gqGroup = GroupTestData.getLargeGqGroup();
 		gqGroupGenerator = new GqGroupGenerator(gqGroup);
 
 		final ElGamalMultiRecipientPublicKey ccmElectionPublicKey1 =
@@ -64,14 +66,22 @@ class SetupTallyEBServiceTest {
 		zqGroup = ZqGroup.sameOrderAs(gqGroup);
 		e = ZqElement.create(2, zqGroup);
 		z = ZqElement.create(2, zqGroup);
-		schnorrProof = new SchnorrProof(e, z);
+		final SchnorrProof schnorrProof = new SchnorrProof(e, z);
+
+		final GroupVector<SchnorrProof, ZqGroup> schnorrProofCopies = Collections.nCopies(4, schnorrProof).stream()
+				.collect(GroupVector.toGroupVector());
+
+		schnorrProofs = Collections.nCopies(5, schnorrProofCopies).stream()
+				.collect(GroupVector.toGroupVector());
 	}
 
 	@Test
 	@DisplayName("a valid SetupTallyEBInput does not throw any Exception.")
 	void validParamDoesNotThrow() {
+
 		final SetupTallyEBService.SetupTallyEBInput input =
-				new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProof, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS);
+				new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProofs,
+						MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS);
 
 		assertDoesNotThrow(() -> setupTallyEBService.setupTallyEB(input, electionEventId));
 	}
@@ -80,7 +90,8 @@ class SetupTallyEBServiceTest {
 	@DisplayName("a valid SetupTallyEBInput returns a non-null SetupTallyEBOutput with expected content.")
 	void nonNullOutput() {
 		final SetupTallyEBService.SetupTallyEBInput input =
-				new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProof, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS);
+				new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProofs,
+						MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS);
 
 		final SetupTallyEBService.SetupTallyEBOutput output = setupTallyEBService.setupTallyEB(input, electionEventId);
 		final ElGamalMultiRecipientPublicKey electionPublicKey = output.getElectionPublicKey();
@@ -107,7 +118,8 @@ class SetupTallyEBServiceTest {
 		@DisplayName("null election public keys throws a NullPointerException.")
 		void nullEPKThrowsANullPointer() {
 			assertThrows(NullPointerException.class,
-					() -> new SetupTallyEBService.SetupTallyEBInput(null, schnorrProof, MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
+					() -> new SetupTallyEBService.SetupTallyEBInput(null, schnorrProofs,
+							MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
 		}
 
 		@Test
@@ -124,7 +136,7 @@ class SetupTallyEBServiceTest {
 					new ElGamalMultiRecipientPublicKey(otherGqGroupGenerator.genRandomGqElementVector(otherSize)));
 
 			assertThrows(IllegalArgumentException.class,
-					() -> new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeysOtherSize, schnorrProof,
+					() -> new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeysOtherSize, schnorrProofs,
 							MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
 		}
 
@@ -142,7 +154,7 @@ class SetupTallyEBServiceTest {
 					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3);
 
 			assertThrows(IllegalArgumentException.class,
-					() -> new SetupTallyEBService.SetupTallyEBInput(smallCcmElectionPublicKeys, schnorrProof,
+					() -> new SetupTallyEBService.SetupTallyEBInput(smallCcmElectionPublicKeys, schnorrProofs,
 							MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
 
 			final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4 =
@@ -154,7 +166,7 @@ class SetupTallyEBServiceTest {
 					GroupVector.of(ccmElectionPublicKey1, ccmElectionPublicKey2, ccmElectionPublicKey3, ccmElectionPublicKey4, ccmElectionPublicKey5);
 
 			assertThrows(IllegalArgumentException.class,
-					() -> new SetupTallyEBService.SetupTallyEBInput(bigCcmElectionPublicKeys, schnorrProof,
+					() -> new SetupTallyEBService.SetupTallyEBInput(bigCcmElectionPublicKeys, schnorrProofs,
 							MAX_WRITE_INS_IN_ALL_VERIFICATION_CARD_SETS));
 		}
 
@@ -165,7 +177,7 @@ class SetupTallyEBServiceTest {
 			final int nonValidMaxWriteInsInAllVerificationCardSets = -1;
 
 			assertThrows(IllegalArgumentException.class,
-					() -> new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProof,
+					() -> new SetupTallyEBService.SetupTallyEBInput(ccmElectionPublicKeys, schnorrProofs,
 							nonValidMaxWriteInsInAllVerificationCardSets));
 		}
 	}

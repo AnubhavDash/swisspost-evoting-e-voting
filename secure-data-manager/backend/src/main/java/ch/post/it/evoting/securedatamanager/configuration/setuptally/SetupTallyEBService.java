@@ -4,8 +4,12 @@
 package ch.post.it.evoting.securedatamanager.configuration.setuptally;
 
 import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair.genKeyPair;
+import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
+
+import java.util.Arrays;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -16,6 +20,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.SchnorrProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 
@@ -61,7 +66,7 @@ public class SetupTallyEBService {
 		final ElGamalMultiRecipientPublicKey EL_pk_4 = input.getCcmElectionPublicKey4();
 		final int delta = input.getMaxWriteInsInAllVerificationCardSets() + 1;
 		final GqGroup group = input.getGroup();
-		final SchnorrProof schnorrProof = input.getSchnorrProof();
+		final GroupVector<GroupVector<SchnorrProof, ZqGroup>, ZqGroup> pi_EL_pk = input.getSchnorrProofs();
 
 		// Require.
 		checkArgument(delta <= MU, "Requires delta <= mu.");
@@ -75,8 +80,25 @@ public class SetupTallyEBService {
 		final ElGamalMultiRecipientPublicKey EL_pk_3_prime = new ElGamalMultiRecipientPublicKey(EL_pk_3.getKeyElements().subList(0, delta));
 		final ElGamalMultiRecipientPublicKey EL_pk_4_prime = new ElGamalMultiRecipientPublicKey(EL_pk_4.getKeyElements().subList(0, delta));
 
+		final List<String> i_aux_1 = Arrays.asList(ee, SETUP_TALLY_CCM, integerToString(1));
+		final List<String> i_aux_2 = Arrays.asList(ee, SETUP_TALLY_CCM, integerToString(2));
+		final List<String> i_aux_3 = Arrays.asList(ee, SETUP_TALLY_CCM, integerToString(3));
+		final List<String> i_aux_4 = Arrays.asList(ee, SETUP_TALLY_CCM, integerToString(4));
+
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> EL_pk_prime_vector = GroupVector.of(EL_pk_1_prime, EL_pk_2_prime, EL_pk_3_prime,
 				EL_pk_4_prime, EB_pk);
+
+		final GroupVector<SchnorrProof, ZqGroup> pi_EL_pk_1 = pi_EL_pk.get(0);
+		final GroupVector<SchnorrProof, ZqGroup> pi_EL_pk_2 = pi_EL_pk.get(1);
+		final GroupVector<SchnorrProof, ZqGroup> pi_EL_pk_3 = pi_EL_pk.get(2);
+		final GroupVector<SchnorrProof, ZqGroup> pi_EL_pk_4 = pi_EL_pk.get(3);
+
+		for (int i = 0; i < delta; i++) {
+			zeroKnowledgeProofService.verifySchnorrProof(pi_EL_pk_1.get(i), EL_pk_1_prime.get(i), i_aux_1);
+			zeroKnowledgeProofService.verifySchnorrProof(pi_EL_pk_2.get(i), EL_pk_2_prime.get(i), i_aux_2);
+			zeroKnowledgeProofService.verifySchnorrProof(pi_EL_pk_3.get(i), EL_pk_3_prime.get(i), i_aux_3);
+			zeroKnowledgeProofService.verifySchnorrProof(pi_EL_pk_4.get(i), EL_pk_4_prime.get(i), i_aux_4);
+		}
 
 		final ElGamalMultiRecipientPublicKey EL_pk = elGamalService.combinePublicKeys(EL_pk_prime_vector);
 
@@ -96,7 +118,7 @@ public class SetupTallyEBService {
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey2;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey3;
 		private final ElGamalMultiRecipientPublicKey ccmElectionPublicKey4;
-		private final SchnorrProof schnorrProof;
+		private final GroupVector<GroupVector<SchnorrProof, ZqGroup>, ZqGroup> schnorrProofs;
 		private final int maxWriteInsInAllVerificationCardSets;
 
 		/**
@@ -114,10 +136,10 @@ public class SetupTallyEBService {
 		 *                                  </ul>
 		 */
 		public SetupTallyEBInput(final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys,
-				final SchnorrProof schnorrProof,
+				final GroupVector<GroupVector<SchnorrProof, ZqGroup>, ZqGroup> schnorrProofs,
 				final int maxWriteInsInAllVerificationCardSets) {
 			checkNotNull(ccmElectionPublicKeys);
-			checkNotNull(schnorrProof);
+			checkNotNull(schnorrProofs);
 			checkArgument(ccmElectionPublicKeys.size() == 4, "There must be exactly 3 CCM election public keys.");
 			checkArgument(ccmElectionPublicKeys.get(0).size() == MU, "The CCM election public keys must all be of size mu.");
 			checkArgument(maxWriteInsInAllVerificationCardSets >= 0,
@@ -127,7 +149,7 @@ public class SetupTallyEBService {
 			this.ccmElectionPublicKey2 = ccmElectionPublicKeys.get(1);
 			this.ccmElectionPublicKey3 = ccmElectionPublicKeys.get(2);
 			this.ccmElectionPublicKey4 = ccmElectionPublicKeys.get(3);
-			this.schnorrProof = schnorrProof;
+			this.schnorrProofs = schnorrProofs;
 			this.maxWriteInsInAllVerificationCardSets = maxWriteInsInAllVerificationCardSets;
 		}
 
@@ -147,8 +169,8 @@ public class SetupTallyEBService {
 			return ccmElectionPublicKey4;
 		}
 
-		public final SchnorrProof getSchnorrProof() {
-			return schnorrProof;
+		public final GroupVector<GroupVector<SchnorrProof, ZqGroup>, ZqGroup> getSchnorrProofs() {
+			return schnorrProofs;
 		}
 
 		public int getMaxWriteInsInAllVerificationCardSets() {
