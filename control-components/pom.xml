@@ -62,6 +62,12 @@
 			<artifactId>domain</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>ch.post.it.evoting.domain</groupId>
+			<artifactId>domain</artifactId>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
 			<groupId>ch.post.it.evoting.cryptolib</groupId>
 			<artifactId>cryptolib</artifactId>
 		</dependency>

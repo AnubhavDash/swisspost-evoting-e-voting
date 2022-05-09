@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.tally.mixonline;
+package ch.post.it.evoting.domain.tally;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -34,7 +34,7 @@ import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.VerificationCardSetContext;
 
-class VerifyMixDecOnlineHelper {
+public class VerifyMixDecHelper {
 
 	private static final int l_ID = 32;
 	private static final CryptoPrimitives cryptoPrimitivesService = CryptoPrimitivesService.get();
@@ -45,17 +45,16 @@ class VerifyMixDecOnlineHelper {
 	private final GqGroupGenerator gqGroupGenerator;
 	private final ZqGroupGenerator zqGroupGenerator;
 
-	VerifyMixDecOnlineHelper(final GqGroup gqGroup) {
+	public VerifyMixDecHelper(final GqGroup gqGroup) {
 		this.gqGroup = gqGroup;
 		this.elGamalGenerator = new ElGamalGenerator(gqGroup);
 		this.gqGroupGenerator = new GqGroupGenerator(gqGroup);
 		this.zqGroupGenerator = new ZqGroupGenerator(ZqGroup.sameOrderAs(gqGroup));
 	}
 
-	ElectionEventContext createElectionEventContext(final String electionEventId, final String ballotBoxId, final int l) {
+	public ElectionEventContext createElectionEventContext(final String electionEventId, final String ballotBoxId, final int l) {
 		final String verificationCardSetId = cryptoPrimitivesService.genRandomBase16String(l_ID).toLowerCase();
-		final VerificationCardSetContext verificationCardSetContext = new VerificationCardSetContext(verificationCardSetId, ballotBoxId, true, 0);
-
+		final VerificationCardSetContext verificationCardSetContext = new VerificationCardSetContext(verificationCardSetId, ballotBoxId, true, l-1);
 		final List<ControlComponentPublicKeys> combinedControlComponentPublicKeys = new ArrayList<>();
 
 		IntStream.rangeClosed(1, 4)
@@ -82,7 +81,7 @@ class VerifyMixDecOnlineHelper {
 				electoralBoardPublicKey, electionPublicKey, choiceReturnCodesPublicKey, startTime, finishTime);
 	}
 
-	ShuffleArgument createShuffleArgument(final int N, final int l) {
+	public ShuffleArgument createShuffleArgument(final int N, final int l) {
 		// N = m*n
 		final GqElement randomGqElement = gqGroupGenerator.genMember();
 		final ZqElement randomZqElement = zqGroupGenerator.genRandomZqElementMember();
