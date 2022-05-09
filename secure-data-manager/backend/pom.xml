@@ -17,7 +17,7 @@
 		<build.finalName>sdm-${project.artifactId}</build.finalName>
 		<httpcore.version>4.4.15</httpcore.version>
 		<javax.xml.bind.version>2.2.11</javax.xml.bind.version>
-		<jaxb2-maven-plugin.version>2.5.0</jaxb2-maven-plugin.version>
+		<maven-jaxb2-plugin.version>0.15.1</maven-jaxb2-plugin.version>
 		<orientdb.version>3.1.16</orientdb.version>
 		<swagger-maven-plugin.version>3.1.8</swagger-maven-plugin.version>
 		<system-lambda.version>1.2.1</system-lambda.version>
@@ -519,32 +519,27 @@
 				</configuration>
 			</plugin>
 			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>jaxb2-maven-plugin</artifactId>
-				<version>${jaxb2-maven-plugin.version}</version>
+				<groupId>org.jvnet.jaxb2.maven2</groupId>
+				<artifactId>maven-jaxb2-plugin</artifactId>
+				<version>${maven-jaxb2-plugin.version}</version>
 				<configuration>
-					<!-- The schema directory or xsd files. -->
-					<sources>
-						<source>${basedir}/src/main/resources/xsd</source>
-					</sources>
-					<!-- The package in which the source files will be generated. -->
-					<packageName>ch.post.it.evoting.securedatamanager.integration.plugin</packageName>
-					<!-- The working directory to create the generated java source files. -->
-					<outputDirectory>${basedir}/target/generated-sources/java</outputDirectory>
-					<clearOutputDir>false</clearOutputDir>
+					<schemaDirectory>${basedir}/src/main/resources/xsd</schemaDirectory>
+					<generateDirectory>${basedir}/target/generated-sources/java</generateDirectory>
+					<generatePackage>ch.post.it.evoting.securedatamanager.integration.plugin</generatePackage>
+					<episode>false</episode>
 				</configuration>
 				<executions>
 					<execution>
-						<id>election</id>
 						<goals>
-							<goal>xjc</goal>
+							<goal>generate</goal>
 						</goals>
-						<phase>generate-sources</phase>
 					</execution>
 				</executions>
 			</plugin>
+			<plugin>
+				<groupId>io.github.zlika</groupId>
+				<artifactId>reproducible-build-maven-plugin</artifactId>
+			</plugin>
 		</plugins>
-
 	</build>
-
 </project>

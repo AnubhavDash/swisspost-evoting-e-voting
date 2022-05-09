@@ -828,6 +828,7 @@
 						<execution>
 							<goals>
 								<goal>strip-jar</goal>
+								<goal>strip-jaxb</goal>
 							</goals>
 						</execution>
 					</executions>
@@ -845,11 +846,6 @@
 				</property>
 			</activation>
 			<properties>
-
-				<!-- nwjs -->
-				<nwjs.win64.name>nwjs-sdk-v0.51.2-win-x64</nwjs.win64.name>
-				<nwjs.win64.sha256>9875397da371e0f9cb68d9d71fdb53cc6937ef064d97d845fdd1ffa47d76bb73</nwjs.win64.sha256>
-				<nwjs.win64.url>https://dl.nwjs.io/v0.51.2/nwjs-sdk-v0.51.2-win-x64.zip</nwjs.win64.url>
 
 				<!-- OpenJDK -->
 				<openjdk-jre.version>jdk8u312-b07-jre</openjdk-jre.version>
