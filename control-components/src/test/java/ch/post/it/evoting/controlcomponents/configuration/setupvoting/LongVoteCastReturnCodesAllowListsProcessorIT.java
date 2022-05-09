@@ -105,7 +105,7 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 		signedLongVoteCastReturnCodesAllowListsPayload =
 				new LongVoteCastReturnCodesAllowListsPayload(electionEventId, longVoteCastReturnCodesAllowLists);
 		final SignatureKeystoreService<Alias> sdmSignatureKeystoreService = new SignatureKeystoreService<>(repository.getKeyStore(), "JKS",
-				repository.getKeystorePassword(), Alias.SDM_CONFIG, hashService);
+				repository.getKeystorePassword(), keystore -> true, Alias.SDM_CONFIG, hashService);
 		final byte[] signature = sdmSignatureKeystoreService.generateSignature(signedLongVoteCastReturnCodesAllowListsPayload,
 				ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId));
 		signedLongVoteCastReturnCodesAllowListsPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));

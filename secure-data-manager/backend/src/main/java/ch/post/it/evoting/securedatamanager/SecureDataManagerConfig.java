@@ -345,14 +345,16 @@ public class SecureDataManagerConfig {
 
 	@Bean
 	SignatureKeystoreService<Alias> keystoreServiceSdmConfig(final KeystoreRepository repository, HashService hashService) throws IOException {
-		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS", repository.getKeystorePassword(), Alias.SDM_CONFIG,
-				hashService);
+		Alias sdmConfig = Alias.SDM_CONFIG;
+		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS", repository.getKeystorePassword(),
+				keystore -> KeyStoreValidator.validateKeyStore(keystore, sdmConfig), sdmConfig, hashService);
 	}
 
 	@Bean
 	SignatureKeystoreService<Alias> keystoreServiceSdmTally(final KeystoreRepository repository, HashService hashService) throws IOException {
-		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS", repository.getKeystorePassword(), Alias.SDM_TALLY,
-				hashService);
+		Alias sdmTally = Alias.SDM_TALLY;
+		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS", repository.getKeystorePassword(),
+				keystore -> KeyStoreValidator.validateKeyStore(keystore, sdmTally), sdmTally, hashService);
 	}
 
 	@Bean
@@ -365,5 +367,4 @@ public class SecureDataManagerConfig {
 				.getRestClientWithInterceptorAndJacksonConverter(orchestratorUrl, privateKey, "SECURE_DATA_MANAGER");
 		return restAdapter.create(MessageBrokerOrchestratorClient.class);
 	}
-
 }

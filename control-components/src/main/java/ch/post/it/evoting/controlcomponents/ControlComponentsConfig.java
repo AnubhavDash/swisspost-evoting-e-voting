@@ -135,7 +135,7 @@ public class ControlComponentsConfig {
 
 	@Bean
 	SignatureKeystoreService<Alias> keystoreService(final KeystoreRepository repository, HashService hashService) throws IOException {
-		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS",
-				repository.getKeystorePassword(), repository.getKeystoreAlias(), hashService);
+		return new SignatureKeystoreService<>(repository.getKeyStore(), "JKS", repository.getKeystorePassword(),
+				keystore -> KeyStoreValidator.validateKeyStore(keystore, repository.getKeystoreAlias()), repository.getKeystoreAlias(), hashService);
 	}
 }
