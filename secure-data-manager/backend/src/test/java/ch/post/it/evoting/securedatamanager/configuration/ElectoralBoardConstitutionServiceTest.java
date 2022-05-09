@@ -16,6 +16,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.SignatureException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
@@ -33,8 +34,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalService;
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
@@ -68,6 +71,8 @@ class ElectoralBoardConstitutionServiceTest {
 	private static final VotingCardSetRepository votingCardSetRepositoryMock = mock(VotingCardSetRepository.class);
 	private static final BallotBoxRepository ballotBoxRepositoryMock = mock(BallotBoxRepository.class);
 	private static final ElectionEventService electionEventServiceMock = mock(ElectionEventService.class);
+	private static final SignatureKeystoreService<Alias> signatureKeystoreServiceSdmConfigMock = mock(SignatureKeystoreService.class);
+	private static final SignatureKeystoreService<Alias> signatureKeystoreServiceSdmTallyMock = mock(SignatureKeystoreService.class);
 
 	private static PathResolver pathResolver;
 	private static ElectoralBoardConstitutionService electoralBoardConstitutionService;
@@ -75,7 +80,7 @@ class ElectoralBoardConstitutionServiceTest {
 	@BeforeAll
 	static void setUp(
 			@TempDir
-			final Path tempDir) throws IOException, URISyntaxException {
+			final Path tempDir) throws IOException, URISyntaxException, SignatureException {
 
 		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 
@@ -118,7 +123,8 @@ class ElectoralBoardConstitutionServiceTest {
 				electionEventContextPayloadFileRepository);
 
 		final ElectoralBoardKeyPairPayloadService electoralBoardKeyPairPayloadService = new ElectoralBoardKeyPairPayloadService(
-				electoralBoardKeyPairPayloadFileRepository);
+				electoralBoardKeyPairPayloadFileRepository, signatureKeystoreServiceSdmConfigMock, signatureKeystoreServiceSdmTallyMock);
+		when(signatureKeystoreServiceSdmConfigMock.generateSignature(any(), any())).thenReturn(new byte[]{1, 2});
 
 		final ElectoralBoardPersistenceService electoralBoardPersistenceService = new ElectoralBoardPersistenceService(votingCardSetRepositoryMock,
 				ballotBoxRepositoryMock, electionEventContextPayloadService, electionEventServiceMock, electoralBoardKeyPairPayloadService);
