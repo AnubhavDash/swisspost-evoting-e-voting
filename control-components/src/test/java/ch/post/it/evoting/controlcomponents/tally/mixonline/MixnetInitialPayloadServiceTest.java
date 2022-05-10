@@ -139,7 +139,8 @@ class MixnetInitialPayloadServiceTest {
 		final int numberOfWriteInsPlusOneTmp = 5;
 		final ElGamalMultiRecipientPublicKey tooShortElectionPublicKey = elGamalGenerator.genRandomPublicKey(numberOfWriteInsPlusOneTmp - 1);
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-				() -> mixnetInitialPayloadService.getMixnetInitialPayload(electionEventId, ballotBoxId, numberOfWriteInsPlusOneTmp, listOfConfirmedVotes,
+				() -> mixnetInitialPayloadService.getMixnetInitialPayload(electionEventId, ballotBoxId, numberOfWriteInsPlusOneTmp,
+						listOfConfirmedVotes,
 						tooShortElectionPublicKey));
 		assertEquals("The election public key must have at least as many elements as the number of allowed write-ins + 1.", exception.getMessage());
 	}

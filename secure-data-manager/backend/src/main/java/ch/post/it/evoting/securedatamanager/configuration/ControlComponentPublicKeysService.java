@@ -28,8 +28,8 @@ import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 
 /**
- * Allows saving, retrieving and finding existing control component public keys. The control components list is defined by {@link
- * Constants#NODE_IDS}.
+ * Allows saving, retrieving and finding existing control component public keys. The control components list is defined by
+ * {@link Constants#NODE_IDS}.
  */
 @Service
 public class ControlComponentPublicKeysService {

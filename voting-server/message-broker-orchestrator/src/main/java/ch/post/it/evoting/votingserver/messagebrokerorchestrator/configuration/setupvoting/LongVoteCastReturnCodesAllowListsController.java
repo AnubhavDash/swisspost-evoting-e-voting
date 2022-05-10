@@ -58,7 +58,8 @@ public class LongVoteCastReturnCodesAllowListsController {
 				Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS,
 				longVoteCastReturnCodesAllowListsPayload, LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN, this::deserializePayload);
 
-		LOGGER.info("Successfully transferred long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId, correlationId);
+		LOGGER.info("Successfully transferred long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId,
+				correlationId);
 	}
 
 	private LongVoteCastReturnCodesAllowListsResponsePayload deserializePayload(final byte[] payload) {

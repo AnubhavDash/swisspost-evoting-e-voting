@@ -90,18 +90,18 @@ public class ElectoralBoardKeyPairPayloadService {
 	}
 
 	/**
-	 * Loads the electoral board key pair for the given {@code electionEventId}. Should be done only from the SDM Tally.
-	 * The result of this method is cached.
+	 * Loads the electoral board key pair for the given {@code electionEventId}. Should be done only from the SDM Tally. The result of this method is
+	 * cached.
 	 *
 	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
 	 * @return the electoral board key pair for this {@code electionEventId}.
-	 * @throws FailedValidationException if {@code electionEventId} is invalid.
+	 * @throws FailedValidationException        if {@code electionEventId} is invalid.
 	 * @throws InvalidPayloadSignatureException if the signature of the electoral board key pair payload is invalid.
-	 * @throws IllegalStateException     if
-	 * 									<ul>
-	 * 									    <li> The requested electoral board key pair payload is not present. </li>
-	 * 									    <li> The signature verification of the electoral board key pair was not possible. </li>
-	 * 									</ul>
+	 * @throws IllegalStateException            if
+	 *                                          <ul>
+	 *                                              <li> The requested electoral board key pair payload is not present. </li>
+	 *                                              <li> The signature verification of the electoral board key pair was not possible. </li>
+	 *                                          </ul>
 	 */
 	@Cacheable("electoralBoardKeyPairPayloads")
 	public ElGamalMultiRecipientKeyPair load(final String electionEventId) {

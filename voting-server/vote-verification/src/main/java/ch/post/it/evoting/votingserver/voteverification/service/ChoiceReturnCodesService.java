@@ -7,6 +7,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 
 import java.io.IOException;
 import java.math.BigInteger;
+import java.security.SignatureException;
 import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.List;
@@ -22,23 +23,23 @@ import org.slf4j.LoggerFactory;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
-import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.PlaintextEqualityProof;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
@@ -72,15 +73,15 @@ public class ChoiceReturnCodesService {
 	private final HashService hashService;
 	private final ObjectMapper objectMapper;
 	private final ExtractCRCService extractCRCService;
-	private final PlatformCARepository platformCARepository;
 	private final VerificationRepository verificationRepository;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
+	private final PlatformCARepository platformCARepository;
 	private final VerificationContentRepository verificationContentRepository;
+	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
+	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	@Inject
-	ChoiceReturnCodesService(
-			final HashService hashService,
+	ChoiceReturnCodesService(final HashService hashService,
 			final ObjectMapper objectMapper,
 			final ExtractCRCService extractCRCService,
 			@VvPlatformCARepository
@@ -88,7 +89,8 @@ public class ChoiceReturnCodesService {
 			final VerificationRepository verificationRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final VerificationContentRepository verificationContentRepository,
-			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
+			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient,
+			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 
 		this.hashService = hashService;
 		this.objectMapper = objectMapper;
@@ -98,6 +100,7 @@ public class ChoiceReturnCodesService {
 		this.payloadSignatureService = payloadSignatureService;
 		this.verificationContentRepository = verificationContentRepository;
 		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
+		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	/**
@@ -254,8 +257,7 @@ public class ChoiceReturnCodesService {
 	 * Asks the control components to compute the Long Choice Return Codes.
 	 */
 	private List<LongReturnCodesSharePayload> retrieveLongChoiceReturnCodesShares(final ContextIds contextIds,
-			final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPartiallyDecryptedEncryptedPCCPayload)
-			throws ResourceNotFoundException {
+			final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPartiallyDecryptedEncryptedPCCPayload) throws ResourceNotFoundException {
 
 		final String electionEventId = contextIds.getElectionEventId();
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
@@ -277,21 +279,24 @@ public class ChoiceReturnCodesService {
 	 */
 	private void verifySharesPayloadSignatures(final ContextIds contextIds, final List<LongReturnCodesSharePayload> longReturnCodesSharePayloads) {
 
-		final X509Certificate rootCertificate;
-		try {
-			rootCertificate = (X509Certificate) PemUtils.certificateFromPem(platformCARepository.getRootCACertificate().getCertificateContent());
-		} catch (final GeneralCryptoLibException | ResourceNotFoundException e) {
-			throw new IllegalArgumentException("Failed to retrieve root certificate to verify payload signature.", e);
-		}
-
 		for (final LongReturnCodesSharePayload payload : longReturnCodesSharePayloads) {
-			final byte[] payloadHash = hashService.recursiveHash(payload);
 
+			final int nodeId = payload.getLongReturnCodesShare().getNodeId();
 			final boolean signatureValid;
+
 			try {
-				signatureValid = payloadSignatureService.verify(payload.getSignature(), rootCertificate, payloadHash);
-			} catch (final PayloadVerificationException e) {
-				throw new IllegalArgumentException("Failed to verify payload signature.", e);
+				signatureValid = signatureKeystoreService.verifySignature(
+						Alias.getControlComponentByNodeId(nodeId),
+						payload,
+						ChannelSecurityContextData.lccShare(
+								nodeId,
+								contextIds.getElectionEventId(),
+								contextIds.getVerificationCardSetId(),
+								contextIds.getVerificationCardId()),
+						payload.getSignature().getSignatureContents());
+
+			} catch (final SignatureException e) {
+				throw new InvalidPayloadSignatureException(LongReturnCodesSharePayload.class);
 			}
 
 			if (!signatureValid) {
@@ -314,5 +319,4 @@ public class ChoiceReturnCodesService {
 
 		return choiceCodes;
 	}
-
 }

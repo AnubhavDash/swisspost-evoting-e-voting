@@ -6,6 +6,7 @@ package ch.post.it.evoting.votingserver.voteverification.service;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -15,6 +16,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.security.SignatureException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -30,7 +32,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
 import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
@@ -58,6 +62,7 @@ class ChoiceReturnCodesServiceTest {
 	private static VerificationContentRepository mockVerificationContentRepository;
 	private static MessageBrokerOrchestratorClient mockMessageBrokerOrchestratorClient;
 	private static PlatformCARepository mockPlatformCARepository;
+	private static SignatureKeystoreService<Alias> mockSignatureKeystoreService;
 
 	private static InputStream getResourceAsStream(final String name) {
 		return ChoiceReturnCodesServiceTest.class.getResourceAsStream("/choiceReturnCodesServiceTest/" + name);
@@ -71,16 +76,18 @@ class ChoiceReturnCodesServiceTest {
 		mockMessageBrokerOrchestratorClient = mock(MessageBrokerOrchestratorClient.class);
 		final ExtractCRCService mockExtractCRCService = mock(ExtractCRCService.class);
 		mockPlatformCARepository = mock(PlatformCARepository.class);
+		mockSignatureKeystoreService = mock(SignatureKeystoreService.class);
 
 		choiceReturnCodesService = new ChoiceReturnCodesService(HashService.getInstance(), objectMapper, mockExtractCRCService,
 				mockPlatformCARepository,
 				mockVerificationRepository, new CryptolibPayloadSignatureService(new AsymmetricService(), HashService.getInstance()),
-				mockVerificationContentRepository, mockMessageBrokerOrchestratorClient);
+				mockVerificationContentRepository, mockMessageBrokerOrchestratorClient, mockSignatureKeystoreService);
 	}
 
 	@Test
 	@DisplayName("retrieveShortChoiceReturnCodes with valid parameters and happy path")
-	void retrieveShortChoiceReturnCodesHappyPath() throws CryptographicOperationException, IOException, ResourceNotFoundException {
+	void retrieveShortChoiceReturnCodesHappyPath() throws CryptographicOperationException, IOException, ResourceNotFoundException,
+			SignatureException {
 
 		final String tenantId = "100";
 		final String electionEventId = "2ab0f89bb1b242f4be9857fbd1dd6c3d";
@@ -129,6 +136,9 @@ class ChoiceReturnCodesServiceTest {
 		when(mockVerificationContentRepository.findByTenantIdElectionEventIdVerificationCardSetId(tenantId, electionEventId, verificationCardSetId))
 				.thenReturn(verificationContent);
 
+		when(mockSignatureKeystoreService.verifySignature(any(), any(), any(), any()))
+				.thenReturn(true);
+
 		final Call<List<PartiallyDecryptedEncryptedPCCPayload>> callMockPartiallyDecryptedEncryptedPCCPayload = (Call<List<PartiallyDecryptedEncryptedPCCPayload>>) mock(
 				Call.class);
 		final Response<List<PartiallyDecryptedEncryptedPCCPayload>> partiallyDecryptedSuccess = Response.success(
@@ -141,15 +151,12 @@ class ChoiceReturnCodesServiceTest {
 		when(callMockLongReturnCodesSharePayload.execute()).thenReturn(longReturnCodesSuccess);
 
 		when(mockMessageBrokerOrchestratorClient.getChoiceReturnCodesPartialDecryptContributions(eq(electionEventId), eq(verificationCardSetId),
-				eq(verificationCardId), any()))
-				.thenReturn(callMockPartiallyDecryptedEncryptedPCCPayload);
+				eq(verificationCardId), any())).thenReturn(callMockPartiallyDecryptedEncryptedPCCPayload);
 
 		when(mockMessageBrokerOrchestratorClient.getLongChoiceReturnCodesContributions(eq(electionEventId), eq(verificationCardSetId),
-				eq(verificationCardId), any()))
-				.thenReturn(callMockLongReturnCodesSharePayload);
+				eq(verificationCardId), any())).thenReturn(callMockLongReturnCodesSharePayload);
 
-		when(mockPlatformCARepository.getRootCACertificate())
-				.thenReturn(platformCAEntity);
+		when(mockPlatformCARepository.getRootCACertificate()).thenReturn(platformCAEntity);
 
 		/* Execution */
 		final ShortChoiceReturnCodeAndComputeResults shortChoiceReturnCodeAndComputeResultsResponse = choiceReturnCodesService.retrieveShortChoiceReturnCodes(
@@ -157,6 +164,7 @@ class ChoiceReturnCodesServiceTest {
 
 		/* Verification */
 		verify(mockVerificationRepository).findByTenantIdElectionEventIdVerificationCardId(tenantId, electionEventId, verificationCardId);
+		verify(mockSignatureKeystoreService, atLeast(1)).verifySignature(any(), any(), any(), any());
 
 		assertNotNull(shortChoiceReturnCodeAndComputeResultsResponse);
 		assertNotNull(shortChoiceReturnCodeAndComputeResultsResponse.getComputationResults());
