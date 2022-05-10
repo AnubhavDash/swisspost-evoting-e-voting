@@ -12,7 +12,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 
 public class LongVoteCastReturnCodesAllowListsResponsePayloadDeserializer extends JsonDeserializer<LongVoteCastReturnCodesAllowListsResponsePayload> {
 
@@ -25,8 +24,7 @@ public class LongVoteCastReturnCodesAllowListsResponsePayloadDeserializer extend
 		final JsonNode node = mapper.readTree(parser);
 		final int nodeId = node.get("nodeId").asInt();
 		final String electionEventId = mapper.readValue(node.get("electionEventId").toString(), String.class);
-		final CryptoPrimitivesPayloadSignature signature = mapper.readValue(node.get("signature").toString(), CryptoPrimitivesPayloadSignature.class);
 
-		return new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId, signature);
+		return new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId);
 	}
 }

@@ -8,7 +8,6 @@ import static ch.post.it.evoting.domain.SharedQueue.LONG_VOTE_CAST_RETURN_CODES_
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
@@ -42,7 +41,7 @@ public class LongVoteCastReturnCodesAllowListsController {
 	}
 
 	@PostMapping("/longvotecastreturncodesallowlists/electionevent/{electionEventId}")
-	public List<LongVoteCastReturnCodesAllowListsResponsePayload> uploadLongVoteCastReturnCodesAllowLists(
+	public void uploadLongVoteCastReturnCodesAllowLists(
 			@PathVariable
 			final String electionEventId,
 			@RequestBody
@@ -51,12 +50,15 @@ public class LongVoteCastReturnCodesAllowListsController {
 
 		validateUUID(electionEventId);
 		final String correlationId = UUID.randomUUID().toString();
-		LOGGER.info("Transferring long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId, correlationId);
 
-		return broadcastProducerService.sendMessagesAwaitingNotification(
+		LOGGER.info("Transferring long vote cast return codes allow lists... [contextId: {}, correlationId: {}]", electionEventId, correlationId);
+
+		broadcastProducerService.sendMessagesAwaitingNotification(
 				electionEventId,
 				Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS,
 				longVoteCastReturnCodesAllowListsPayload, LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN, this::deserializePayload);
+
+		LOGGER.info("Successfully transferred long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId, correlationId);
 	}
 
 	private LongVoteCastReturnCodesAllowListsResponsePayload deserializePayload(final byte[] payload) {

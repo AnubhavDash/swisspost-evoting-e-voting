@@ -21,7 +21,6 @@ import java.util.stream.IntStream;
 
 import javax.transaction.Transactional;
 
-import org.hamcrest.Matchers;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -86,10 +85,7 @@ class LongVoteCastReturnCodesAllowListsControllerIT extends IntegrationTestSuppo
 					.accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML)
 					.bodyValue(payload)
 					.exchange()
-					.expectStatus().isOk()
-					.expectBody()
-					.jsonPath("$..electionEventId").hasJsonPath()
-					.jsonPath("$..nodeId").value(Matchers.hasSize(4));
+					.expectStatus().isOk();
 			webClientCountDownLatch.countDown();
 		});
 
@@ -105,8 +101,8 @@ class LongVoteCastReturnCodesAllowListsControllerIT extends IntegrationTestSuppo
 			final String requestQueue = LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN + nodeId;
 			rabbitTemplate.receive(requestQueue, 5000);
 
-			final LongVoteCastReturnCodesAllowListsResponsePayload responseCCPayload = new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId,
-					electionEventId, new CryptoPrimitivesPayloadSignature("".getBytes(StandardCharsets.UTF_8), new X509Certificate[] {}));
+			final LongVoteCastReturnCodesAllowListsResponsePayload responseCCPayload =
+					new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId);
 
 			final MessageProperties messageProperties = new MessageProperties();
 			messageProperties.setCorrelationId(correlationId);

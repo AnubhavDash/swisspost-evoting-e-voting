@@ -11,7 +11,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import java.io.IOException;
-import java.security.KeyManagementException;
 import java.security.SignatureException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -85,7 +84,7 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 			@Autowired
 			final KeystoreRepository repository,
 			@Autowired
-			final HashService hashService) throws KeyManagementException, SignatureException, IOException {
+			final HashService hashService) throws SignatureException, IOException {
 
 		// Save election event.
 		final ElectionEventEntity electionEventEntity = electionEventService.save(electionEventId, GroupTestData.getGqGroup());
@@ -151,6 +150,5 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 
 		assertEquals(1, longVoteCastReturnCodesAllowListsResponsePayload.getNodeId());
 		assertEquals(electionEventId, longVoteCastReturnCodesAllowListsResponsePayload.getElectionEventId());
-		assertNotNull(longVoteCastReturnCodesAllowListsResponsePayload.getSignature());
 	}
 }

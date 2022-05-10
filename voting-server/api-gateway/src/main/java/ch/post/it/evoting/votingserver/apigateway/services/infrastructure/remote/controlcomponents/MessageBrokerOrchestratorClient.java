@@ -41,7 +41,7 @@ public interface MessageBrokerOrchestratorClient {
 
 	@POST("api/v1/configuration/setupvoting/longvotecastreturncodesallowlists/electionevent/{electionEventId}")
 	@Headers("Accept:" + MediaType.APPLICATION_JSON)
-	Call<JsonArray> uploadLongVoteCastReturnCodesAllowLists(
+	Call<Void> uploadLongVoteCastReturnCodesAllowLists(
 			@Path(Constants.PARAMETER_VALUE_ELECTION_EVENT_ID)
 			final String electionEventId,
 			@Body

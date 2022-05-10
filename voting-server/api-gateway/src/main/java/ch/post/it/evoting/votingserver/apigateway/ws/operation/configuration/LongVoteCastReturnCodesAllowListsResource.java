@@ -24,8 +24,6 @@ import javax.ws.rs.core.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.google.gson.JsonArray;
-
 import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote.controlcomponents.MessageBrokerOrchestratorClient;
 import ch.post.it.evoting.votingserver.apigateway.ws.RestApplication;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.InputStreamTypedOutput;
@@ -82,17 +80,15 @@ public class LongVoteCastReturnCodesAllowListsResource {
 
 		final RequestBody body = new InputStreamTypedOutput(MediaType.APPLICATION_JSON, longVoteCastReturnCodesAllowListsRequestPayload);
 
-		final JsonArray response;
 		try {
-			response = RetrofitConsumer.processResponse(
+			RetrofitConsumer.processResponse(
 					messageBrokerOrchestratorClient.uploadLongVoteCastReturnCodesAllowLists(electionEventId, body));
 
-			return Response.ok().entity(response.toString()).build();
+			return Response.ok().build();
+		} catch (final RetrofitException e) {
+			LOGGER.error("Error trying to upload long vote cast return codes allow lists.", e);
 
-		} catch (final RetrofitException rfE) {
-			LOGGER.error("Error trying upload long vote cast return codes allow lists.", rfE);
-
-			return Response.status(rfE.getHttpCode()).build();
+			return Response.status(e.getHttpCode()).build();
 		}
 	}
 }

@@ -92,8 +92,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder().setCorrelationId(correlationId).setContextId(electionEventId)
 				.setContext(Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS.toString())
 				.setTask(() -> createLongVoteCastReturnCodesAllowListResponse(longVoteCastReturnCodesAllowListsPayload))
-				.setRequestContent(messageBytes)
-				.build();
+				.setRequestContent(messageBytes).build();
 		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
@@ -108,9 +107,9 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 		final CryptoPrimitivesPayloadSignature signature = longVoteCastReturnCodesAllowListsPayload.getSignature();
 
 		if (signature == null) {
-			throw new IllegalStateException(String.format(
-					"The signature of long vote cast return codes allow lists payload is null. [electionEventId: %s, nodeId: %s]",
-					electionEventId, nodeId));
+			throw new IllegalStateException(
+					String.format("The signature of long vote cast return codes allow lists payload is null. [electionEventId: %s, nodeId: %s]",
+							electionEventId, nodeId));
 		}
 
 		try {
@@ -141,26 +140,19 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 		final LongVoteCastReturnCodesAllowListsResponsePayload longVoteCastReturnCodesAllowListsResponsePayload =
 				new LongVoteCastReturnCodesAllowListsResponsePayload(nodeId, electionEventId);
 
+		byte[] longVoteCastReturnCodesAllowListsResponsePayloadBytes;
 		try {
-			final byte[] signature = signatureKeystoreService.generateSignature(longVoteCastReturnCodesAllowListsResponsePayload,
-					ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId));
-			longVoteCastReturnCodesAllowListsResponsePayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
-		} catch (SignatureException e) {
-			throw new IllegalStateException(
-					String.format("Could not sign long vote cast return codes allow lists response payload. [electionEventId: %s, nodeId: %s]",
-							electionEventId, nodeId));
-		}
-
-		LOGGER.info("Successfully signed long vote cast return codes allow lists response payload. [electionEventId: {}, nodeId: {}]",
-				electionEventId, nodeId);
-
-		try {
-			return objectMapper.writeValueAsBytes(longVoteCastReturnCodesAllowListsResponsePayload);
+			longVoteCastReturnCodesAllowListsResponsePayloadBytes = objectMapper.writeValueAsBytes(longVoteCastReturnCodesAllowListsResponsePayload);
 		} catch (JsonProcessingException e) {
 			throw new UncheckedIOException(
 					String.format("Could not serialize long vote cast return codes allow lists response payload. [electionEventId: %s, nodeId: %s]",
 							electionEventId, nodeId), e);
 		}
+
+		LOGGER.debug("Successfully serialized long vote return codes code allow lists response payload. [electionEventId: {}, nodeId: {}]",
+				electionEventId, nodeId);
+
+		return longVoteCastReturnCodesAllowListsResponsePayloadBytes;
 	}
 
 }

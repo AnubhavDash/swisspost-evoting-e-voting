@@ -4,30 +4,18 @@
 package ch.post.it.evoting.securedatamanager.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
-import static ch.post.it.evoting.securedatamanager.commons.Constants.NODE_IDS;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.security.SignatureException;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
-import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
-import ch.post.it.evoting.domain.ChannelSecurityContextData;
-import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
-import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.clients.MessageBrokerOrchestratorClient;
 
 @Service
@@ -37,16 +25,12 @@ public class LongVoteCastReturnCodesAllowListsUploadService {
 
 	private final LongVoteCastReturnCodesAllowListsPayloadService longVoteCastReturnCodesAllowListsPayloadService;
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
-	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	public LongVoteCastReturnCodesAllowListsUploadService(
 			final LongVoteCastReturnCodesAllowListsPayloadService longVoteCastReturnCodesAllowListsPayloadService,
-			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient,
-			@Qualifier("keystoreServiceSdmConfig")
-			final SignatureKeystoreService<Alias> signatureKeystoreService) {
+			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
 		this.longVoteCastReturnCodesAllowListsPayloadService = longVoteCastReturnCodesAllowListsPayloadService;
 		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
-		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	/**
@@ -76,54 +60,21 @@ public class LongVoteCastReturnCodesAllowListsUploadService {
 			return;
 		}
 
-		final List<LongVoteCastReturnCodesAllowListsResponsePayload> longVoteCastReturnCodesAllowListResponsePayloads =
-				uploadLongVoteCastReturnCodesAllowListsPayload(optionalLongVoteCastReturnCodesAllowListsPayload.get());
+		final boolean isUploaded = uploadLongVoteCastReturnCodesAllowListsPayload(optionalLongVoteCastReturnCodesAllowListsPayload.get());
 
-		// Ensure we received all payloads corresponding to the node ids.
-		final Set<Integer> payloadsNodeIds = longVoteCastReturnCodesAllowListResponsePayloads.stream()
-				.map(LongVoteCastReturnCodesAllowListsResponsePayload::getNodeId)
-				.collect(Collectors.toSet());
-		if (!new HashSet<>(NODE_IDS).equals(payloadsNodeIds)) {
+		if (!isUploaded) {
 			throw new IllegalStateException(
-					String.format("Invalid number of long vote cast return codes allow list response payloads. [required node ids: %s, found: %s]",
-							NODE_IDS, payloadsNodeIds));
+					String.format("Request for uploading long vote cast return codes allow lists failed. [electionEventId: %s]", electionEventId));
 		}
-
-		verifyPayloadsSignature(electionEventId, longVoteCastReturnCodesAllowListResponsePayloads);
 
 		LOGGER.info("Successfully uploaded long vote cast return codes allow lists payload. [electionEventId: {}]", electionEventId);
 	}
 
-	private void verifyPayloadsSignature(final String electionEventId,
-			final List<LongVoteCastReturnCodesAllowListsResponsePayload> longVoteCastReturnCodesAllowListResponsePayloads) {
-		for (final LongVoteCastReturnCodesAllowListsResponsePayload payload : longVoteCastReturnCodesAllowListResponsePayloads) {
-			final int nodeId = payload.getNodeId();
-
-			try {
-				final boolean isSignatureValid = signatureKeystoreService.verifySignature(Alias.getControlComponentByNodeId(nodeId), payload,
-						ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId), payload.getSignature().getSignatureContents());
-
-				if (!isSignatureValid) {
-					throw new InvalidPayloadSignatureException(LongVoteCastReturnCodesAllowListsResponsePayload.class,
-							String.format("[electionEventId: %s, nodeId: %s]", electionEventId, nodeId));
-				}
-			} catch (SignatureException e) {
-				throw new IllegalStateException(
-						String.format(
-								"Cannot verify the signature of long vote cast return codes allow list response payload. [electionEventId: %s, nodeId: %s]",
-								electionEventId, nodeId));
-			}
-
-			LOGGER.info("Successfully verified long vote cast return codes allow list response payload signature. [electionEventId: {}, nodeId: {}]",
-					electionEventId, nodeId);
-		}
-	}
-
-	private List<LongVoteCastReturnCodesAllowListsResponsePayload> uploadLongVoteCastReturnCodesAllowListsPayload(
+	private boolean uploadLongVoteCastReturnCodesAllowListsPayload(
 			final LongVoteCastReturnCodesAllowListsPayload longVoteCastReturnCodesAllowListsPayload) {
 		final String electionEventId = longVoteCastReturnCodesAllowListsPayload.getElectionEventId();
 
-		final retrofit2.Response<List<LongVoteCastReturnCodesAllowListsResponsePayload>> response;
+		final retrofit2.Response<Void> response;
 		try {
 			response = messageBrokerOrchestratorClient.uploadLongVoteCastReturnCodesAllowLists(electionEventId,
 					longVoteCastReturnCodesAllowListsPayload).execute();
@@ -131,19 +82,7 @@ public class LongVoteCastReturnCodesAllowListsUploadService {
 			throw new UncheckedIOException("Failed to communicate with message broker orchestrator.", e);
 		}
 
-		if (!response.isSuccessful()) {
-			throw new IllegalStateException(
-					String.format("Request for uploading long vote cast return codes allow lists failed. [electionEventId: %s]", electionEventId));
-		}
-
-		final List<LongVoteCastReturnCodesAllowListsResponsePayload> longVoteCastReturnCodesAllowListsResponsePayloads = response.body();
-		if (longVoteCastReturnCodesAllowListsResponsePayloads == null) {
-			throw new IllegalStateException(
-					String.format("Response body of uploading long vote cast return codes allow lists is absent. [electionEventId: %s]",
-							electionEventId));
-		}
-
-		return longVoteCastReturnCodesAllowListsResponsePayloads;
+		return response.isSuccessful();
 	}
 
 }

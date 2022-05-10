@@ -4,8 +4,8 @@
 
 package ch.post.it.evoting.votingserver.apigateway.ws.operation.configuration;
 
+import static javax.ws.rs.core.Response.Status.OK;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
@@ -35,19 +35,16 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.slf4j.Logger;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.JsonArray;
-
-import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowList;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
-import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
 import ch.post.it.evoting.votingserver.apigateway.services.infrastructure.remote.controlcomponents.MessageBrokerOrchestratorClient;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RestClientInterceptor;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdGenerator;
 
 import retrofit2.Call;
+import retrofit2.Response;
 import uk.org.webcompere.systemstubs.environment.EnvironmentVariables;
 import uk.org.webcompere.systemstubs.jupiter.SystemStub;
 import uk.org.webcompere.systemstubs.jupiter.SystemStubsExtension;
@@ -61,21 +58,21 @@ class LongVoteCastReturnCodesAllowListsResourceTest extends JerseyTest {
 	@SystemStub
 	public static EnvironmentVariables environmentVariables = new EnvironmentVariables();
 
-	private static final ObjectMapper domainMapper = DomainObjectMapper.getNewInstance();
-
 	@Mock
 	private TrackIdGenerator trackIdGenerator;
+
 	@Mock
 	private HttpServletRequest servletRequest;
+
 	@Mock
 	private MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@InjectMocks
-	private LongVoteCastReturnCodesAllowListsResource sut;
+	private LongVoteCastReturnCodesAllowListsResource longVoteCastReturnCodesAllowListsResource;
 
 	@Override
 	protected Application configure() {
-		try (final AutoCloseable closable = MockitoAnnotations.openMocks(this)) {
+		try (final AutoCloseable ignored = MockitoAnnotations.openMocks(this)) {
 
 			final AbstractBinder binder = new AbstractBinder() {
 				@Override
@@ -89,7 +86,7 @@ class LongVoteCastReturnCodesAllowListsResourceTest extends JerseyTest {
 
 			forceSet(TestProperties.CONTAINER_PORT, "0");
 
-			return new ResourceConfig().register(sut).register(binder);
+			return new ResourceConfig().register(longVoteCastReturnCodesAllowListsResource).register(binder);
 		} catch (final Exception ex) {
 			throw new RuntimeException("Problem creating configuration of JAX_RS Application", ex);
 		}
@@ -106,26 +103,18 @@ class LongVoteCastReturnCodesAllowListsResourceTest extends JerseyTest {
 	@Test
 	void uploadLongVoteCastReturnCodesAllowLists() throws IOException {
 		final String path = "/mo/" + LongVoteCastReturnCodesAllowListsResource.LONG_VOTE_ALLOW_LIST_PATH;
-		final String electionEventId = "e3e3c2fd8a16489291c5c24e7b74b26e";
-		final List<String> elements = Arrays.asList("1", "2");
-		final LongVoteCastReturnCodesAllowList longVoteCastReturnCodesAllowList = new LongVoteCastReturnCodesAllowList(
-				"e3e3c2fd8a16483591c5c24e7b74c26e", elements);
-		final List<LongVoteCastReturnCodesAllowList> longVoteCastReturnCodesAllowListList = new ArrayList<>();
-		longVoteCastReturnCodesAllowListList.add(longVoteCastReturnCodesAllowList);
-		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(new byte[0], new X509Certificate[0]);
+		final String electionEventId = CryptoPrimitivesService.get().genRandomBase16String(32).toLowerCase();
 
-		final LongVoteCastReturnCodesAllowListsPayload request =
-				new LongVoteCastReturnCodesAllowListsPayload(electionEventId, longVoteCastReturnCodesAllowListList, signature);
+		final List<LongVoteCastReturnCodesAllowList> longVoteCastReturnCodesAllowLists = new ArrayList<>();
+		longVoteCastReturnCodesAllowLists.add(
+				new LongVoteCastReturnCodesAllowList(CryptoPrimitivesService.get().genRandomBase16String(32).toLowerCase(), Arrays.asList("1", "2")));
 
-		final LongVoteCastReturnCodesAllowListsResponsePayload reply = new LongVoteCastReturnCodesAllowListsResponsePayload(1,
-				electionEventId, signature);
-		final String replyJson = domainMapper.writeValueAsString(reply);
+		final LongVoteCastReturnCodesAllowListsPayload request = new LongVoteCastReturnCodesAllowListsPayload(electionEventId,
+				longVoteCastReturnCodesAllowLists, new CryptoPrimitivesPayloadSignature(new byte[0], new X509Certificate[0]));
+
 		@SuppressWarnings("unchecked")
-		final Call<JsonArray> callMock = (Call<JsonArray>) Mockito.mock(Call.class, invocation -> {
-			final JsonArray result = new JsonArray();
-			result.add(replyJson);
-			return retrofit2.Response.success(result);
-		});
+		final Call<Void> callMock = (Call<Void>) Mockito.mock(Call.class);
+		when(callMock.execute()).thenReturn(Response.success(null));
 
 		commonMockPreparation();
 
@@ -135,8 +124,7 @@ class LongVoteCastReturnCodesAllowListsResourceTest extends JerseyTest {
 		final WebTarget webTarget = target(path).resolveTemplate("electionEventId", electionEventId);
 
 		try (final javax.ws.rs.core.Response response = webTarget.request().post(Entity.entity(request, MediaType.APPLICATION_JSON_TYPE))) {
-			assertEquals(javax.ws.rs.core.Response.Status.OK.getStatusCode(), response.getStatus());
-			assertTrue(response.hasEntity());
+			assertEquals(OK.getStatusCode(), response.getStatus());
 		}
 	}
 
