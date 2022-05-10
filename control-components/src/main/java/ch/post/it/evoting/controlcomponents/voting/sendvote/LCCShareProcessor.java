@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.security.KeyManagementException;
 import java.security.PrivateKey;
+import java.security.SignatureException;
 import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.List;
@@ -37,16 +38,16 @@ import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
-import ch.post.it.evoting.controlcomponents.keymanagement.KeysManager;
-import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
 import ch.post.it.evoting.distributedprocessing.commands.CommandRepository;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadVerificationException;
 import ch.post.it.evoting.domain.voting.sendvote.CombinedPartiallyDecryptedEncryptedPCCPayload;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
@@ -61,7 +62,6 @@ public class LCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareProcessor.class);
 
-	private final KeysManager keysManager;
 	private final CommandRepository commandRepository;
 	private final RabbitTemplate rabbitTemplate;
 	private final LCCShareService lccShareService;
@@ -69,6 +69,7 @@ public class LCCShareProcessor {
 	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
 	private final ObjectMapper objectMapper;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	private String responseQueue;
 
@@ -76,15 +77,14 @@ public class LCCShareProcessor {
 	private int nodeId;
 
 	public LCCShareProcessor(
-			final KeysManager keysManager,
 			final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
 			final LCCShareService lccShareService,
 			final CommandRepository commandRepository,
 			final ExactlyOnceProcessor exactlyOnceProcessor,
 			final ElectionSigningKeysService electionSigningKeysService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
-		this.keysManager = keysManager;
+			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService,
+			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lccShareService = lccShareService;
@@ -92,6 +92,7 @@ public class LCCShareProcessor {
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.electionSigningKeysService = electionSigningKeysService;
 		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
+		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	@PostConstruct
@@ -101,7 +102,7 @@ public class LCCShareProcessor {
 
 	@RabbitListener(queues = CREATE_LCC_SHARE_REQUEST_PATTERN + "${nodeID}", id = ControlComponentsApplicationBootstrap.CHOICE_CODES_CONTAINER_PREFIX
 			+ ".voting.createLccShare.request.queue", autoStartup = "false")
-	public void onMessage(final Message message) throws IOException, PayloadVerificationException {
+	public void onMessage(final Message message) throws IOException {
 
 		final String correlationId = message.getMessageProperties().getCorrelationId();
 		checkNotNull(correlationId, "Correlation Id must not be null.");
@@ -140,7 +141,7 @@ public class LCCShareProcessor {
 	}
 
 	private void verifyPayload(final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPartiallyDecryptedEncryptedPCCPayload)
-			throws IOException, PayloadVerificationException {
+			throws IOException {
 
 		final ContextIds contextIds = combinedPartiallyDecryptedEncryptedPCCPayload.getPartiallyDecryptedEncryptedPCCPayloads().get(0)
 				.getPartiallyDecryptedEncryptedPCC().getContextIds();
@@ -148,13 +149,8 @@ public class LCCShareProcessor {
 		final String verificationCardSetId = contextIds.getVerificationCardSetId();
 		final String verificationCardId = contextIds.getVerificationCardId();
 
-		// Verify signature of combined payload.
-		// Currently, we do not have a signing key in the vote-verification.
-		final CryptoPrimitivesPayloadSignature signature = combinedPartiallyDecryptedEncryptedPCCPayload.getSignature();
-		if (signature == null) {
-			throw new InvalidPayloadSignatureException(CombinedPartiallyDecryptedEncryptedPCCPayload.class,
-					String.format("[contextIds: %s]", contextIds));
-		}
+		// Verify signature of the received PartiallyDecryptedEncryptedPCCPayloads.
+		combinedPartiallyDecryptedEncryptedPCCPayload.getPartiallyDecryptedEncryptedPCCPayloads().forEach(this::verifySignature);
 
 		// Retrieve the partially decrypted encrypted PCC previously computed.
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
@@ -176,15 +172,25 @@ public class LCCShareProcessor {
 		if (!previouslyComputedPCCPayload.equals(receivedPCCPayload.getPartiallyDecryptedEncryptedPCC())) {
 			throw new IllegalStateException("The received partially decrypted encrypted PCC is not equal to the previously computed one.");
 		}
+	}
 
-		// Verify signature of the received PartiallyDecryptedEncryptedPCCPayload.
-		final X509Certificate platformCACertificate = keysManager.getPlatformCACertificate();
-		final boolean signatureValid = cryptolibPayloadSignatureService.verify(receivedPCCPayload, platformCACertificate);
-
+	private void verifySignature(final PartiallyDecryptedEncryptedPCCPayload payload) {
+		final PartiallyDecryptedEncryptedPCC partiallyDecryptedEncryptedPCC = payload.getPartiallyDecryptedEncryptedPCC();
+		final ContextIds contextIds = partiallyDecryptedEncryptedPCC.getContextIds();
+		final int otherNodeId = partiallyDecryptedEncryptedPCC.getNodeId();
+		final boolean signatureValid;
+		try {
+			signatureValid = signatureKeystoreService.verifySignature(Alias.getControlComponentByNodeId(otherNodeId), payload,
+					ChannelSecurityContextData.partialDecrypt(otherNodeId, contextIds.getElectionEventId(),
+							contextIds.getVerificationCardSetId(), contextIds.getVerificationCardId()),
+					payload.getSignature().getSignatureContents());
+		} catch (final SignatureException e) {
+			throw new IllegalStateException(
+					String.format("Could not verify the signature of the partially decrypted encrypted PCC payload. [contextIds: %s]", contextIds));
+		}
 		if (!signatureValid) {
 			throw new InvalidPayloadSignatureException(PartiallyDecryptedEncryptedPCCPayload.class, String.format("[contextIds: %s]", contextIds));
 		}
-
 	}
 
 	private byte[] generateLongReturnCodesSharePayload(final CombinedPartiallyDecryptedEncryptedPCCPayload input) {

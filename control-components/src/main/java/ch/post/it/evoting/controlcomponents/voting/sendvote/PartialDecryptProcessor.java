@@ -10,9 +10,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.security.KeyManagementException;
-import java.security.PrivateKey;
-import java.security.cert.X509Certificate;
+import java.security.SignatureException;
 import java.util.Arrays;
 
 import javax.annotation.PostConstruct;
@@ -29,19 +27,18 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
-import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
+import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
+import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
-import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVote;
 import ch.post.it.evoting.domain.voting.sendvote.EncryptedVerifiableVotePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
@@ -59,10 +56,9 @@ public class PartialDecryptProcessor {
 	private final RabbitTemplate rabbitTemplate;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
 	private final PartialDecryptService partialDecryptService;
-	private final ElectionSigningKeysService electionSigningKeysService;
 	private final ElectionEventService electionEventService;
 	private final EncryptedVerifiableVoteService encryptedVerifiableVoteService;
-	private final CryptolibPayloadSignatureService cryptolibPayloadSignatureService;
+	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	private String responseQueue;
 
@@ -74,18 +70,16 @@ public class PartialDecryptProcessor {
 			final RabbitTemplate rabbitTemplate,
 			final ExactlyOnceProcessor exactlyOnceProcessor,
 			final PartialDecryptService partialDecryptService,
-			final ElectionSigningKeysService electionSigningKeysService,
 			final ElectionEventService electionEventService,
 			final EncryptedVerifiableVoteService encryptedVerifiableVoteService,
-			final CryptolibPayloadSignatureService cryptolibPayloadSignatureService) {
+			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.partialDecryptService = partialDecryptService;
-		this.electionSigningKeysService = electionSigningKeysService;
 		this.electionEventService = electionEventService;
 		this.encryptedVerifiableVoteService = encryptedVerifiableVoteService;
-		this.cryptolibPayloadSignatureService = cryptolibPayloadSignatureService;
+		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
 	@PostConstruct
@@ -158,6 +152,8 @@ public class PartialDecryptProcessor {
 		final EncryptedVerifiableVote encryptedVerifiableVote = encryptedVerifiableVotePayload.getEncryptedVerifiableVote();
 		final ContextIds contextIds = encryptedVerifiableVote.getContextIds();
 		final String electionEventId = contextIds.getElectionEventId();
+		final String verificationCardSetId = contextIds.getVerificationCardSetId();
+		final String verificationCardId = contextIds.getVerificationCardId();
 		final GqGroup gqGroup = encryptedVerifiableVote.getEncryptedVote().getGroup();
 
 		encryptedVerifiableVoteService.save(encryptedVerifiableVote);
@@ -167,31 +163,25 @@ public class PartialDecryptProcessor {
 		final PartiallyDecryptedEncryptedPCC partiallyDecryptedEncryptedPCC = partialDecryptService.performPartialDecrypt(encryptedVerifiableVote);
 
 		// Create and sign response payload.
-		final PartiallyDecryptedEncryptedPCCPayload payload = new PartiallyDecryptedEncryptedPCCPayload(gqGroup, partiallyDecryptedEncryptedPCC,
-				encryptedVerifiableVotePayload.getRequestId());
+		final PartiallyDecryptedEncryptedPCCPayload partiallyDecryptedEncryptedPCCPayload =
+				new PartiallyDecryptedEncryptedPCCPayload(gqGroup, partiallyDecryptedEncryptedPCC, encryptedVerifiableVotePayload.getRequestId());
 
-		final ElectionSigningKeys electionSigningKeys;
+		final byte[] signature;
 		try {
-			electionSigningKeys = electionSigningKeysService.getElectionSigningKeys(electionEventId);
-		} catch (final KeyManagementException e) {
-			throw new IllegalStateException(String.format("Could not retrieve election signing keys. [contextIds: %s]", electionEventId), e);
+			signature = signatureKeystoreService.generateSignature(partiallyDecryptedEncryptedPCCPayload,
+					ChannelSecurityContextData.partialDecrypt(nodeId, electionEventId, verificationCardSetId, verificationCardId));
+		} catch (final SignatureException e) {
+			throw new IllegalStateException(String.format("Could not sign control component public keys payload. [contextIds: %s]", contextIds));
 		}
-		final PrivateKey signingKey = electionSigningKeys.privateKey();
-		final X509Certificate[] certificateChain = electionSigningKeys.certificateChain();
+		partiallyDecryptedEncryptedPCCPayload.setSignature(new CryptoPrimitivesPayloadSignature(signature, null));
 
-		final PartiallyDecryptedEncryptedPCCPayload signedPayload;
-		try {
-			signedPayload = cryptolibPayloadSignatureService.sign(payload, signingKey, certificateChain);
-		} catch (final PayloadSignatureException e) {
-			throw new IllegalStateException(String.format("Could not sign payload. [contextIds: %s]", electionEventId));
-		}
 		LOGGER.info("Successfully signed partially decrypted encrypted pcc payload. [contextIds: {}]", contextIds);
 
 		try {
-			return objectMapper.writeValueAsBytes(signedPayload);
+			return objectMapper.writeValueAsBytes(partiallyDecryptedEncryptedPCCPayload);
 		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(
-					String.format("Could not serialize partially decrypted encrypted PCC payload. [contextIds: %s]", electionEventId), e);
+					String.format("Could not serialize partially decrypted encrypted PCC payload. [contextIds: %s]", contextIds), e);
 		}
 	}
 

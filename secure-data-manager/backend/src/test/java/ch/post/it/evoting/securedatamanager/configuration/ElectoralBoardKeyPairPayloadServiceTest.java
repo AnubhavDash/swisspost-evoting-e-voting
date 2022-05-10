@@ -43,6 +43,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.SerializationUtils;
 import ch.post.it.evoting.domain.configuration.ElectoralBoardKeyPairPayload;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.PathResolver;
@@ -215,15 +216,15 @@ class ElectoralBoardKeyPairPayloadServiceTest {
 		@DisplayName("invalidate signature throws IllegalStateException and does not load")
 		void loadInvalidSignatureThrows() throws SignatureException {
 			when(signatureKeystoreServiceSdmTallyMock.verifySignature(any(), any(), any(), any())).thenReturn(false);
-			final IllegalStateException exception = assertThrows(IllegalStateException.class,
+			final InvalidPayloadSignatureException exception = assertThrows(InvalidPayloadSignatureException.class,
 					() -> electoralBoardKeyPairPayloadService.load(ELECTION_EVENT_ID));
 
 			// only the SDM Tally should load the electoral board key pair
 			verify(signatureKeystoreServiceSdmTallyMock, atLeast(1)).verifySignature(any(), any(), any(), any());
 			verify(signatureKeystoreServiceSdmConfigMock, times(0)).verifySignature(any(), any(), any(), any());
 
-			final String errorMessage = String.format("The signature of the electoral board key pair is invalid. [electionEventId: %s]",
-					ELECTION_EVENT_ID);
+			final String errorMessage = String.format("Signature of payload %s is invalid. [electionEventId: %s]",
+					ElectoralBoardKeyPairPayload.class.getSimpleName(), ELECTION_EVENT_ID);
 			assertEquals(errorMessage, Throwables.getRootCause(exception).getMessage());
 		}
 

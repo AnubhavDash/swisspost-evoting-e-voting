@@ -20,6 +20,7 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.ChannelSecurityContextData;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.configuration.ElectoralBoardKeyPairPayload;
 
 /**
@@ -95,10 +96,10 @@ public class ElectoralBoardKeyPairPayloadService {
 	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
 	 * @return the electoral board key pair for this {@code electionEventId}.
 	 * @throws FailedValidationException if {@code electionEventId} is invalid.
+	 * @throws InvalidPayloadSignatureException if the signature of the electoral board key pair payload is invalid.
 	 * @throws IllegalStateException     if
 	 * 									<ul>
 	 * 									    <li> The requested electoral board key pair payload is not present. </li>
-	 * 									    <li> The signature of the electoral board key pair is invalid. </li>
 	 * 									    <li> The signature verification of the electoral board key pair was not possible. </li>
 	 * 									</ul>
 	 */
@@ -121,8 +122,7 @@ public class ElectoralBoardKeyPairPayloadService {
 					String.format("Could not verify the signature of the electoral board key pair payload. [electionEventId: %s]", electionEventId));
 		}
 		if (!signatureValid) {
-			throw new IllegalStateException(
-					String.format("The signature of the electoral board key pair is invalid. [electionEventId: %s]", electionEventId));
+			throw new InvalidPayloadSignatureException(ElectoralBoardKeyPairPayload.class, String.format("[electionEventId: %s]", electionEventId));
 		}
 
 		LOGGER.info("Validated signature of electoral board key pair payload. [electionEventId: {}]", electionEventId);

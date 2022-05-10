@@ -22,13 +22,14 @@ import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValida
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.ChannelSecurityContextData;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 
 /**
- * Allows saving, retrieving and finding existing control component public keys. The control components list is defined by
- * {@link Constants#NODE_IDS}.
+ * Allows saving, retrieving and finding existing control component public keys. The control components list is defined by {@link
+ * Constants#NODE_IDS}.
  */
 @Service
 public class ControlComponentPublicKeysService {
@@ -123,9 +124,8 @@ public class ControlComponentPublicKeysService {
 					controlComponentPublicKeysPayload.getSignature().getSignatureContents());
 
 			if (!signaturesValid) {
-				throw new IllegalStateException(
-						String.format("The signature of the control component public keys payload is invalid. [electionEventId: %s, nodeId: %s]",
-								electionEventId, nodeId));
+				throw new InvalidPayloadSignatureException(ControlComponentPublicKeysPayload.class,
+						String.format("[electionEventId: %s, nodeId: %s]", electionEventId, nodeId));
 			}
 		} catch (final SignatureException e) {
 			throw new IllegalStateException("Cannot verify the signature.", e);

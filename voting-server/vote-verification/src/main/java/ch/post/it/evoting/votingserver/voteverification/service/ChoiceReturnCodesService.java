@@ -158,7 +158,8 @@ public class ChoiceReturnCodesService {
 					contextIds, encryptedVerifiableVotePayload);
 
 			// Combine response payloads.
-			final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPCCPayloads = combinePCCPayloads(partiallyDecryptedEncryptedPCCPayloads);
+			final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPCCPayloads = new CombinedPartiallyDecryptedEncryptedPCCPayload(
+					partiallyDecryptedEncryptedPCCPayloads);
 
 			// Ask the control components to compute the Long Choice Return Codes shares. The DecryptPCC_j will be done at same time by the CCs.
 			longChoiceReturnCodesSharePayloads = retrieveLongChoiceReturnCodesShares(contextIds, combinedPCCPayloads);
@@ -235,54 +236,7 @@ public class ChoiceReturnCodesService {
 						verificationCardId, encryptedVerifiableVotePayload));
 		LOGGER.info("Partial decryptions received from the control-components. contextIds: {}]", contextIds);
 
-		// Verify response payloads signatures and consistency.
-		verifyPCCPayloads(contextIds, partiallyDecryptedEncryptedPCCPayloads);
-
 		return partiallyDecryptedEncryptedPCCPayloads;
-	}
-
-	/**
-	 * Verifies the signatures and consistency of the received {@link PartiallyDecryptedEncryptedPCCPayload}s.
-	 */
-	private void verifyPCCPayloads(final ContextIds contextIds, final List<PartiallyDecryptedEncryptedPCCPayload> pCCPayloads) {
-
-		final X509Certificate rootCertificate;
-		try {
-			rootCertificate = (X509Certificate) PemUtils.certificateFromPem(platformCARepository.getRootCACertificate().getCertificateContent());
-		} catch (final GeneralCryptoLibException | ResourceNotFoundException e) {
-			throw new IllegalArgumentException("Failed to retrieve root certificate to verify payload signature.", e);
-		}
-
-		for (final PartiallyDecryptedEncryptedPCCPayload payload : pCCPayloads) {
-			final byte[] payloadHash = hashService.recursiveHash(payload);
-
-			final boolean signatureValid;
-			try {
-				signatureValid = payloadSignatureService.verify(payload.getSignature(), rootCertificate, payloadHash);
-			} catch (final PayloadVerificationException e) {
-				throw new IllegalArgumentException("Failed to verify payload signature.", e);
-			}
-
-			if (!signatureValid) {
-				throw new InvalidPayloadSignatureException(PartiallyDecryptedEncryptedPCCPayload.class,
-						String.format("[contextIds: %s]", contextIds));
-			}
-		}
-
-	}
-
-	/**
-	 * Combines the control components contributions into a {@link CombinedPartiallyDecryptedEncryptedPCCPayload}.
-	 */
-	private CombinedPartiallyDecryptedEncryptedPCCPayload combinePCCPayloads(final List<PartiallyDecryptedEncryptedPCCPayload> pCCPayloads) {
-		final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPayload = new CombinedPartiallyDecryptedEncryptedPCCPayload(pCCPayloads);
-
-		// Sign combined payload.
-		// Currently, we do not have a signing key in the vote-verification.
-		final CryptoPrimitivesPayloadSignature signature = new CryptoPrimitivesPayloadSignature(new byte[] {}, new X509Certificate[] {});
-		combinedPayload.setSignature(signature);
-
-		return combinedPayload;
 	}
 
 	/**

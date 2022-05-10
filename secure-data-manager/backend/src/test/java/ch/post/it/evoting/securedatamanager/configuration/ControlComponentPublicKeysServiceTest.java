@@ -41,12 +41,13 @@ import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValida
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
+import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.SchnorrProof;
+import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.SerializationUtils;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeysPayload;
@@ -233,12 +234,12 @@ class ControlComponentPublicKeysServiceTest {
 		void loadInvalidPayloadSignature() throws SignatureException {
 			when(signatureKeystoreServiceMock.verifySignature(any(), any(), any(), any())).thenReturn(false);
 
-			final IllegalStateException exception = assertThrows(IllegalStateException.class,
+			final InvalidPayloadSignatureException exception = assertThrows(InvalidPayloadSignatureException.class,
 					() -> controlComponentPublicKeysService.load(ELECTION_EVENT_ID));
 
 			final String errorMessage = String.format(
-					"The signature of the control component public keys payload is invalid. [electionEventId: %s, nodeId: %s]",
-					ELECTION_EVENT_ID, 1);
+					"Signature of payload %s is invalid. [electionEventId: %s, nodeId: %s]",
+					ControlComponentPublicKeysPayload.class.getSimpleName(), ELECTION_EVENT_ID, 1);
 			assertEquals(errorMessage, Throwables.getRootCause(exception).getMessage());
 		}
 
