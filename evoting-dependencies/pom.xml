@@ -75,6 +75,7 @@
 		<jsoup.version>1.14.3</jsoup.version>
 		<junit.version>4.13.2</junit.version>
 		<junit-jupiter.version>5.8.2</junit-jupiter.version>
+		<junit-platform-suite.version>1.8.2</junit-platform-suite.version>
 		<log4j.version>2.17.2</log4j.version>
 		<logback.version>1.2.10</logback.version>
 		<maven-antrun-plugin.version>3.0.0</maven-antrun-plugin.version>
@@ -302,6 +303,11 @@
 				<groupId>org.junit.vintage</groupId>
 				<artifactId>junit-vintage-engine</artifactId>
 				<version>${junit-jupiter.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.junit.platform</groupId>
+				<artifactId>junit-platform-suite</artifactId>
+				<version>${junit-platform-suite.version}</version>
 			</dependency>
 			<!-- Needed for now because junit-vintage works only for JUnit 4.12+ -->
 			<dependency>

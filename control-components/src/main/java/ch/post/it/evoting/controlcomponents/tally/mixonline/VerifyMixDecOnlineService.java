@@ -81,8 +81,7 @@ class VerifyMixDecOnlineService {
 
 		final int delta = input.getElectionPublicKey().size();
 		// Ciphertext size positivity ensured by ElGamalCiphertext.
-		checkArgument(l <= delta, "The ciphertexts size must be smaller or equal to the election public key size.");
-		// Public keys consistency ensured by ElectionEventContext.
+		// Public keys consistency ensured by VerifyMixDecInput.
 
 		// Size checks.
 		final int j = context.getNodeId();
@@ -133,7 +132,7 @@ class VerifyMixDecOnlineService {
 			final ShuffleArgument pi_mix_k = input.getPrecedingVerifiableShuffledVotes().get(k).getShuffleArgument();
 			final boolean shuffleVerif_k = mixnetService.verifyShuffle(c_dec_k_minus_one, c_mix_k, pi_mix_k, EL_pk_bar).isVerified();
 
-			final List<String> i_aux_k = Arrays.asList(ee, bb, MIX_DEC_ONLINE, integerToString(k));
+			final List<String> i_aux_k = Arrays.asList(ee, bb, MIX_DEC_ONLINE, integerToString(k + 1));
 			final VerifiableDecryptions dec_k = input.getPrecedingVerifiableDecryptedVotes().get(k);
 			final ElGamalMultiRecipientPublicKey EL_pk_k = ccmElectionPublicKeys.get(k);
 			final boolean decryptVerif_k = zeroKnowledgeProofService.verifyDecryptions(c_mix_k, EL_pk_k, dec_k, i_aux_k).isVerified();

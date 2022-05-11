@@ -18,8 +18,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeysService;
+import ch.post.it.evoting.controlcomponents.ElectionContextService;
 import ch.post.it.evoting.controlcomponents.VerificationCardService;
-import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientKeyPair;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;

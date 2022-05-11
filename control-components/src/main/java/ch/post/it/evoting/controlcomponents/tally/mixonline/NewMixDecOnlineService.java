@@ -76,7 +76,7 @@ public class NewMixDecOnlineService {
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> c_dec_j_minus_one = input.getPartiallyDecryptedVotes();
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> EL_pk = input.getCcmElectionPublicKeys();
 		final ElGamalMultiRecipientPublicKey EB_pk = input.getElectoralBoardPublicKey();
-		final ElGamalMultiRecipientPublicKey EL_pk_j = EL_pk.get(j-1);
+		final ElGamalMultiRecipientPublicKey EL_pk_j = EL_pk.get(j - 1);
 		final ElGamalMultiRecipientPrivateKey EL_sk_j = input.getCcmjElectionSecretKey();
 		final ElGamalMultiRecipientKeyPair EL_pk_j_EL_sk_j = ElGamalMultiRecipientKeyPair.from(EL_sk_j, EL_pk_j.getGroup().getGenerator());
 		checkArgument(EL_pk_j.equals(EL_pk_j_EL_sk_j.getPublicKey()),
@@ -99,7 +99,7 @@ public class NewMixDecOnlineService {
 				.map(EL_pk_k -> new ElGamalMultiRecipientPublicKey(EL_pk_k.getKeyElements().subList(0, delta)))
 				.collect(Collectors.toList());
 		final ElGamalMultiRecipientPublicKey EL_pk_bar = elGamal.combinePublicKeys(
-				Streams.concat(EL_pk_prime.stream(), Stream.of(EB_pk)).collect(GroupVector.toGroupVector()));
+				Streams.concat(EL_pk_prime.subList(j - 1, EL_pk_prime.size()).stream(), Stream.of(EB_pk)).collect(GroupVector.toGroupVector()));
 		final List<String> i_aux = Arrays.asList(ee, bb, MIX_DEC_ONLINE, integerToString(j));
 		final VerifiableShuffle cAndPi_mix_j = mixnet.genVerifiableShuffle(c_dec_j_minus_one, EL_pk_bar);
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> c_mix_j = cAndPi_mix_j.getShuffledCiphertexts();

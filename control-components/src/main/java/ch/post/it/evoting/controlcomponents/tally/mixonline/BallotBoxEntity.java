@@ -4,6 +4,7 @@
 package ch.post.it.evoting.controlcomponents.tally.mixonline;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import javax.persistence.Convert;
@@ -39,6 +40,8 @@ public class BallotBoxEntity {
 	@Convert(converter = BooleanConverter.class)
 	private boolean testBallotBox;
 
+	private int numberOfWriteInsPlusOne;
+
 	@Version
 	private Integer changeControlId;
 
@@ -47,11 +50,14 @@ public class BallotBoxEntity {
 		this.testBallotBox = false;
 	}
 
-	public BallotBoxEntity(final String ballotBoxId, final VerificationCardSetEntity verificationCardSetEntity, final boolean testBallotBox) {
+	public BallotBoxEntity(final String ballotBoxId, final VerificationCardSetEntity verificationCardSetEntity, final boolean testBallotBox,
+			final int numberOfWriteInsPlusOne) {
 		this.ballotBoxId = validateUUID(ballotBoxId);
 		this.verificationCardSetEntity = checkNotNull(verificationCardSetEntity);
 		this.mixed = false;
 		this.testBallotBox = testBallotBox;
+		checkArgument(numberOfWriteInsPlusOne > 0);
+		this.numberOfWriteInsPlusOne = numberOfWriteInsPlusOne;
 	}
 
 	public Long getId() {
@@ -80,5 +86,9 @@ public class BallotBoxEntity {
 
 	public boolean isTestBallotBox() {
 		return testBallotBox;
+	}
+
+	public int getNumberOfWriteInsPlusOne() {
+		return numberOfWriteInsPlusOne;
 	}
 }

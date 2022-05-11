@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.configuration.electioncontext;
+package ch.post.it.evoting.controlcomponents;
 
 import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -18,24 +18,31 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
-import ch.post.it.evoting.controlcomponents.ElectionEventService;
+import ch.post.it.evoting.controlcomponents.tally.mixonline.BallotBoxService;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 
 @Service
 public class ElectionContextService {
 
+	private static final String GROUP = "group";
+
 	private final ObjectMapper objectMapper;
+	private final BallotBoxService ballotBoxService;
 	private final ElectionEventService electionEventService;
 	private final ElectionContextRepository electionContextRepository;
 
-	public ElectionContextService(final ObjectMapper objectMapper,
+	public ElectionContextService(
+			final ObjectMapper objectMapper,
+			final BallotBoxService ballotBoxService,
 			final ElectionEventService electionEventService,
 			final ElectionContextRepository electionContextRepository) {
-		this.electionEventService = electionEventService;
 		this.objectMapper = objectMapper;
+		this.ballotBoxService = ballotBoxService;
+		this.electionEventService = electionEventService;
 		this.electionContextRepository = electionContextRepository;
 	}
 
@@ -43,10 +50,11 @@ public class ElectionContextService {
 	public void save(final ElectionEventContext electionEventContext) {
 		checkNotNull(electionEventContext);
 
-		final byte[] serializedCombinedControlComponentPublicKeys;
-		final byte[] serializedElectoralBoardPublicKey;
-		final byte[] serializedElectionPublicKey;
-		final byte[] serializedChoiceReturnCodesPublicKey;
+		// Save election event context entity.
+		byte[] serializedCombinedControlComponentPublicKeys;
+		byte[] serializedElectoralBoardPublicKey;
+		byte[] serializedElectionPublicKey;
+		byte[] serializedChoiceReturnCodesPublicKey;
 		try {
 			serializedCombinedControlComponentPublicKeys = objectMapper.writeValueAsBytes(
 					electionEventContext.getCombinedControlComponentPublicKeys());
@@ -70,15 +78,67 @@ public class ElectionContextService {
 				.setFinishTime(electionEventContext.getFinishTime())
 				.build();
 		electionContextRepository.save(electionContextEntity);
+
+		// Save ballot box entities.
+		ballotBoxService.saveFromContexts(electionEventContext.getVerificationCardSetContexts());
 	}
 
-	private ElectionContextEntity getElectionContextEntity(final String electionEventId) {
+	@Transactional
+	public ElGamalMultiRecipientPublicKey getElectionPublicKey(final String electionEventId) {
 		validateUUID(electionEventId);
 
-		final Optional<ElectionContextEntity> electionContextEntity = electionContextRepository.findByElectionEventId(electionEventId);
+		final GqGroup encryptionGroup = electionEventService.getElectionEventEntity(electionEventId).getEncryptionGroup();
+		final ElectionContextEntity electionContextEntity = getElectionContextEntity(electionEventId);
+		final byte[] electionPublicKeyBytes = electionContextEntity.getElectionPublicKey();
 
-		return electionContextEntity.orElseThrow(
-				() -> new IllegalStateException(String.format("Election context entity not found. [electionEventId: %s]", electionEventId)));
+		try {
+			return objectMapper.reader()
+					.withAttribute(GROUP, encryptionGroup)
+					.readValue(electionPublicKeyBytes, ElGamalMultiRecipientPublicKey.class);
+		} catch (final IOException e) {
+			throw new UncheckedIOException(String.format("Failed to deserialize election public key. [electionEventId: %s]", electionEventId), e);
+		}
+	}
+
+	@Transactional
+	public GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> getCcmElectionPublicKeys(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final GqGroup encryptionGroup = electionEventService.getElectionEventEntity(electionEventId).getEncryptionGroup();
+		final ElectionContextEntity electionContextEntity = getElectionContextEntity(electionEventId);
+		final byte[] combinedControlComponentPublicKeys = electionContextEntity.getCombinedControlComponentPublicKeys();
+
+		final List<ControlComponentPublicKeys> controlComponentPublicKeys;
+		try {
+			controlComponentPublicKeys = Arrays.asList(objectMapper.reader()
+					.withAttribute(GROUP, encryptionGroup)
+					.readValue(combinedControlComponentPublicKeys, ControlComponentPublicKeys[].class));
+		} catch (final IOException e) {
+			throw new UncheckedIOException(
+					String.format("Failed to deserialize control components public keys. [electionEventId: %s]", electionEventId), e);
+		}
+
+		return controlComponentPublicKeys.stream()
+				.map(ControlComponentPublicKeys::getCcmElectionPublicKey)
+				.collect(GroupVector.toGroupVector());
+	}
+
+	@Transactional
+	public ElGamalMultiRecipientPublicKey getElectoralBoardPublicKey(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final GqGroup encryptionGroup = electionEventService.getElectionEventEntity(electionEventId).getEncryptionGroup();
+		final ElectionContextEntity electionContextEntity = getElectionContextEntity(electionEventId);
+		final byte[] electoralBoardPublicKey = electionContextEntity.getElectoralBoardPublicKey();
+
+		try {
+			return objectMapper.reader()
+					.withAttribute(GROUP, encryptionGroup)
+					.readValue(electoralBoardPublicKey, ElGamalMultiRecipientPublicKey.class);
+		} catch (IOException e) {
+			throw new UncheckedIOException(String.format("Failed to deserialize electoral board public key. [electionEventId: %s]", electionEventId),
+					e);
+		}
 	}
 
 	@Transactional
@@ -89,7 +149,7 @@ public class ElectionContextService {
 		final ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey;
 		try {
 			choiceReturnCodesEncryptionPublicKey = objectMapper.reader()
-					.withAttribute("group", electionEventService.getEncryptionGroup(electionEventId))
+					.withAttribute(GROUP, electionEventService.getEncryptionGroup(electionEventId))
 					.readValue(electionContextEntity.getChoiceReturnCodesEncryptionPublicKey(), ElGamalMultiRecipientPublicKey.class);
 		} catch (final IOException e) {
 			throw new UncheckedIOException(
@@ -106,12 +166,22 @@ public class ElectionContextService {
 		final ControlComponentPublicKeys[] controlComponentsPublicKeys;
 		try {
 			controlComponentsPublicKeys = objectMapper
-					.reader().withAttribute("group", electionEventService.getEncryptionGroup(electionEventId))
+					.reader().withAttribute(GROUP, electionEventService.getEncryptionGroup(electionEventId))
 					.readValue(electionContextEntity.getCombinedControlComponentPublicKeys(), ControlComponentPublicKeys[].class);
 		} catch (final IOException e) {
 			throw new UncheckedIOException(
 					String.format("Failed to deserialize combined control component public keys. [electionEventId: %s]", electionEventId), e);
 		}
 		return Arrays.asList(controlComponentsPublicKeys);
+	}
+
+	@Transactional
+	public ElectionContextEntity getElectionContextEntity(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		final Optional<ElectionContextEntity> electionContextEntity = electionContextRepository.findByElectionEventId(electionEventId);
+
+		return electionContextEntity.orElseThrow(
+				() -> new IllegalStateException(String.format("Election context entity not found. [electionEventId: %s]", electionEventId)));
 	}
 }

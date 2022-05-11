@@ -101,11 +101,12 @@ public class KeyGenerationProcessor {
 				.setRequestContent(messageBytes)
 				.build();
 		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
+		LOGGER.debug("Key generation task successfully processed. [contextId: {}]", electionEventId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("CCR generation key response sent. [contextIds: {}]", electionEventId);
+		LOGGER.info("CCR generation key response sent. [contextId: {}]", electionEventId);
 	}
 
 	private byte[] generateKeysPayload(final ControlComponentKeyGenerationRequestPayload controlComponentKeyGenerationRequestPayload) {

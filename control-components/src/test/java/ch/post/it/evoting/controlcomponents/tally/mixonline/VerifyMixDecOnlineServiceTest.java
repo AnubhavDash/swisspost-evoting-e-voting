@@ -39,8 +39,8 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.VerifiableDecrypt
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofService;
 import ch.post.it.evoting.domain.configuration.ControlComponentPublicKeys;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
-import ch.post.it.evoting.domain.tally.VerifyMixDecInput;
 import ch.post.it.evoting.domain.tally.VerifyMixDecHelper;
+import ch.post.it.evoting.domain.tally.VerifyMixDecInput;
 
 @DisplayName("VerifyMixDecOnlineService calling verifyMixDecOnline with")
 class VerifyMixDecOnlineServiceTest extends TestGroupSetup {
@@ -83,6 +83,7 @@ class VerifyMixDecOnlineServiceTest extends TestGroupSetup {
 				zqGroupGenerator.genRandomZqElementVector(l));
 		final VerifiableDecryptions verifiableDecryptions = new VerifiableDecryptions(ciphertexts, GroupVector.of(decryptionProof, decryptionProof));
 		final ElectionEventContext electionEventContext = verifyMixDecOnlineHelper.createElectionEventContext(electionEventId, ballotBoxId, l);
+
 		final ElGamalMultiRecipientPublicKey electionPublicKey = electionEventContext.getElectionPublicKey();
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys = electionEventContext.getCombinedControlComponentPublicKeys()
 				.stream()
@@ -149,7 +150,7 @@ class VerifyMixDecOnlineServiceTest extends TestGroupSetup {
 
 	@Test
 	@DisplayName("ciphertext size not matching number of write ins throws IllegalArgumentException")
-	void ciphertextSizeNotMatchinWriteInsThrows() {
+	void ciphertextSizeNotMatchingWriteInsThrows() {
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> notMatchingCiphertextSize = elGamalGenerator.genRandomCiphertextVector(N, 2);
 
 		final VerifyMixDecInput notMatchingCiphertextSizeInput = mock(VerifyMixDecInput.class);
@@ -160,28 +161,6 @@ class VerifyMixDecOnlineServiceTest extends TestGroupSetup {
 		final String errorMessage = String.format("The ciphertexts size must be the number of allowed write-ins + 1. [l: %s, delta_hat: %s]", 2,
 				NUMBER_OF_ALLOWED_WRITE_INS_PLUS_ONE);
 		assertEquals(errorMessage, Throwables.getRootCause(exception).getMessage());
-	}
-
-	@Test
-	@DisplayName("ciphertext size bigger than public key throws IllegalArgumentException")
-	void tooLargeCiphertextSizeThrows() {
-		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> tooLargeCiphertextSize = elGamalGenerator.genRandomCiphertextVector(N, 2);
-
-		final VerifyMixDecInput tooLargeCiphertextSizeInput = mock(VerifyMixDecInput.class);
-		when(tooLargeCiphertextSizeInput.getInitialCiphertexts()).thenReturn(tooLargeCiphertextSize);
-		when(tooLargeCiphertextSizeInput.getElectionPublicKey()).thenReturn(input.getElectionPublicKey());
-
-		final VerifyMixDecOnlineContext tooLargeContext = new VerifyMixDecOnlineContext(
-				context.getNodeId(),
-				context.getElectionEventId(),
-				context.getBallotBoxId(),
-				2
-		);
-
-		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-				() -> verifyMixDecOnlineService.verifyMixDecOnline(tooLargeContext, tooLargeCiphertextSizeInput));
-		assertEquals("The ciphertexts size must be smaller or equal to the election public key size.",
-				Throwables.getRootCause(exception).getMessage());
 	}
 
 	@Test

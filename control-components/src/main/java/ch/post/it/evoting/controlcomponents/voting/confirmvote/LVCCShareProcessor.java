@@ -120,11 +120,12 @@ public class LVCCShareProcessor {
 				.setRequestContent(messageBytes)
 				.build();
 		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
+		LOGGER.debug("LVCC share task successfully processed. [contextId: {}]", contextId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Create LVCC shares response sent. [contextIds: {}]", contextIds);
+		LOGGER.info("Create LVCC shares response sent. [contextId: {}]", contextId);
 	}
 
 	private void verifyPayloadSignature(final ConfirmationKeyPayload confirmationKeyPayload) {

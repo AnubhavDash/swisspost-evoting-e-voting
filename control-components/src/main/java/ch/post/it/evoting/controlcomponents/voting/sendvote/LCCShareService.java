@@ -19,10 +19,9 @@ import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeys;
 import ch.post.it.evoting.controlcomponents.CcrjReturnCodesKeysService;
-import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextService;
+import ch.post.it.evoting.controlcomponents.ElectionContextService;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.controlcomponents.voting.ReturnCodesNodeContext;
-import ch.post.it.evoting.cryptoprimitives.domain.VotingOptionsConstants;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -45,8 +44,6 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCP
 public class LCCShareService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareService.class);
-
-	private static final int PHI = VotingOptionsConstants.MAXIMUM_NUMBER_OF_SELECTABLE_VOTING_OPTIONS;
 
 	private final DecryptPCCService decryptPCCService;
 	private final CreateLCCShareService createLCCShareService;
@@ -89,7 +86,7 @@ public class LCCShareService {
 
 		// Decrypt.
 		final ReturnCodesNodeContext context = new ReturnCodesNodeContext(nodeId, electionEventId, verificationCardSetId, gqGroup);
-		final DecryptPPCInput decryptPPCInput = buildDecryptPPCInput(partiallyDecryptedEncryptedPCCPayloads, contextIds, gqGroup);
+		final DecryptPPCInput decryptPPCInput = buildDecryptPPCInput(partiallyDecryptedEncryptedPCCPayloads, contextIds);
 
 		final GroupVector<GqElement, GqGroup> decryptedPartialChoiceCodes = decryptPCCService.decryptPCC(context, decryptPPCInput);
 
@@ -105,7 +102,7 @@ public class LCCShareService {
 	}
 
 	private DecryptPPCInput buildDecryptPPCInput(final List<PartiallyDecryptedEncryptedPCCPayload> partiallyDecryptedEncryptedPCCPayloads,
-			final ContextIds contextIds, final GqGroup gqGroup) {
+			final ContextIds contextIds) {
 
 		final String verificationCardId = contextIds.getVerificationCardId();
 		final String electionEventId = contextIds.getElectionEventId();
@@ -131,7 +128,8 @@ public class LCCShareService {
 
 		final EncryptedVerifiableVote encryptedVerifiableVote = encryptedVerifiableVoteService.getEncryptedVerifiableVote(verificationCardId);
 
-		final List<ControlComponentPublicKeys> combinedControlComponentPublicKeys = electionContextService.getCombinedControlComponentPublicKeys(electionEventId);
+		final List<ControlComponentPublicKeys> combinedControlComponentPublicKeys = electionContextService.getCombinedControlComponentPublicKeys(
+				electionEventId);
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> otherCcrEncryptionPublicKeys = combinedControlComponentPublicKeys.stream()
 				.filter(ccpk -> ccpk.getNodeId() != nodeId)
 				.map(ControlComponentPublicKeys::getCcrChoiceReturnCodesEncryptionPublicKey)

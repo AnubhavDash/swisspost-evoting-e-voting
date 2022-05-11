@@ -3,7 +3,9 @@
  */
 package ch.post.it.evoting.controlcomponents.tally.mixonline;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +27,7 @@ class BallotBoxEntityTest {
 	void constructWithValidParametersDoesNotThrow() {
 		final String ballotBoxId = RANDOM_SERVICE.genRandomBase16String(32).toLowerCase();
 		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
-		final BallotBoxEntity ballotBoxEntity = new BallotBoxEntity(ballotBoxId, verificationCardSetEntity, true);
+		final BallotBoxEntity ballotBoxEntity = new BallotBoxEntity(ballotBoxId, verificationCardSetEntity, true, 1);
 		assertEquals(ballotBoxId, ballotBoxEntity.getBallotBoxId());
 		assertEquals(verificationCardSetEntity, ballotBoxEntity.getVerificationCardSetEntity());
 		assertFalse(ballotBoxEntity.isMixed());

@@ -6,7 +6,6 @@ package ch.post.it.evoting.controlcomponents;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextRepository;
 import ch.post.it.evoting.controlcomponents.keymanagement.persistence.ElectionSigningKeysEntityRepository;
 import ch.post.it.evoting.controlcomponents.tally.mixonline.BallotBoxRepository;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteRepository;

@@ -29,6 +29,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
+import ch.post.it.evoting.controlcomponents.ElectionContextService;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
@@ -62,9 +63,13 @@ public class ElectionContextProcessor {
 	@Value("${nodeID}")
 	private int nodeId;
 
-	public ElectionContextProcessor(final ObjectMapper objectMapper, final RabbitTemplate rabbitTemplate,
-			final ElectionContextService electionContextService, final ExactlyOnceProcessor exactlyOnceProcessor,
-			final ElectionSigningKeysService electionSigningKeysService, final CryptolibPayloadSignatureService payloadSignatureService) {
+	public ElectionContextProcessor(
+			final ObjectMapper objectMapper,
+			final RabbitTemplate rabbitTemplate,
+			final ElectionContextService electionContextService,
+			final ExactlyOnceProcessor exactlyOnceProcessor,
+			final ElectionSigningKeysService electionSigningKeysService,
+			final CryptolibPayloadSignatureService payloadSignatureService) {
 
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
@@ -99,11 +104,12 @@ public class ElectionContextProcessor {
 				.setTask(() -> createElectionContextResponse(electionEventContextPayload.getElectionEventContext())).setRequestContent(messageBytes)
 				.build();
 		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
+		LOGGER.debug("Election context task successfully processed. [contextId: {}]", electionEventId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Election event context response sent. [electionEventId: {}]", electionEventId);
+		LOGGER.info("Election event context response sent. [contextId: {}]", electionEventId);
 	}
 
 	private void verifyPayloadSignature(final ElectionEventContextPayload electionEventContextPayload) {

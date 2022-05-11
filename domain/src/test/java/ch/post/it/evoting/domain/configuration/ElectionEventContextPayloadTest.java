@@ -221,8 +221,8 @@ class ElectionEventContextPayloadTest {
 	}
 
 	private static VerificationCardSetContext generatedVerificationCardSetContext() {
-		final String verificationCardSetId = cryptoPrimitives.genRandomBase16String(32);
-		final String ballotBoxId = cryptoPrimitives.genRandomBase16String(32);
+		final String verificationCardSetId = cryptoPrimitives.genRandomBase16String(32).toLowerCase();
+		final String ballotBoxId = cryptoPrimitives.genRandomBase16String(32).toLowerCase();
 		final boolean testBallotBox = Math.random() < 0.5;
 		final int numberOfWriteInFields = 1;
 		return new VerificationCardSetContext(verificationCardSetId, ballotBoxId, testBallotBox, numberOfWriteInFields);

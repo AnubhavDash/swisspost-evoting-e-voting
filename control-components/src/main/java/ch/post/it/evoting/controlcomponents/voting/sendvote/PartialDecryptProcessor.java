@@ -119,11 +119,12 @@ public class PartialDecryptProcessor {
 				.setRequestContent(messageBytes)
 				.build();
 		final byte[] payloadBytes = exactlyOnceProcessor.process(partiallyDecryptInput);
+		LOGGER.debug("Partial decrypt task successfully processed. [contextId: {}]", electionEventId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Partial decryption response sent. [contextIds: {}]", contextIds);
+		LOGGER.info("Partial decryption response sent. [contextId: {}]", contextId);
 	}
 
 	private void verifyPayload(final EncryptedVerifiableVotePayload encryptedVerifiableVotePayload) {

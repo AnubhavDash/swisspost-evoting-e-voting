@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.configuration.electioncontext;
+package ch.post.it.evoting.controlcomponents;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -27,8 +28,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
-import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
-import ch.post.it.evoting.controlcomponents.ElectionEventService;
+import ch.post.it.evoting.controlcomponents.tally.mixonline.BallotBoxService;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevel;
@@ -42,10 +42,10 @@ class ElectionContextServiceTest {
 	private static final ObjectMapper objectMapper = mock(ObjectMapper.class);
 	private static final ElectionContextRepository electionContextRepository = mock(ElectionContextRepository.class);
 	private static final ElectionEventService electionEventService = mock(ElectionEventService.class);
+	private static final BallotBoxService ballotBoxService = mock(BallotBoxService.class);
 
 	private static ElectionContextService electionContextService;
 	private static ElectionEventContext electionEventContext;
-	private static ElectionContextEntity electionContextEntity;
 	private static String electionEventId;
 
 	@BeforeAll
@@ -64,7 +64,7 @@ class ElectionContextServiceTest {
 		electionEventId = electionEventContext.getElectionEventId();
 		final ElectionEventEntity electionEventEntity = new ElectionEventEntity(electionEventId, encryptionParameters);
 
-		electionContextEntity = new ElectionContextEntity.Builder()
+		final ElectionContextEntity electionContextEntity = new ElectionContextEntity.Builder()
 				.setElectionEventEntity(electionEventEntity)
 				.setCombinedControlComponentPublicKey(mapper.writeValueAsBytes(electionEventContext.getCombinedControlComponentPublicKeys()))
 				.setElectoralBoardPublicKey(mapper.writeValueAsBytes(electionEventContext.getElectoralBoardPublicKey()))
@@ -77,16 +77,17 @@ class ElectionContextServiceTest {
 		when(electionContextRepository.findByElectionEventId(electionEventContext.getElectionEventId())).thenReturn(
 				Optional.ofNullable(electionContextEntity));
 		when(electionEventService.getElectionEventEntity(electionEventId)).thenReturn(electionEventEntity);
+		when(ballotBoxService.saveFromContexts(any())).thenReturn(Collections.emptyList());
 		when(electionEventService.getEncryptionGroup(any())).thenReturn(encryptionParameters);
 
-		electionContextService = new ElectionContextService(mapper, electionEventService, electionContextRepository);
+		electionContextService = new ElectionContextService(mapper, ballotBoxService, electionEventService, electionContextRepository);
 	}
 
 	@Test
 	@DisplayName("saving with failed serialization of ElectionEventContext throws UncheckedIOException")
 	void failedToSerializeElectionEventContextThrows() throws JsonProcessingException {
 		when(objectMapper.writeValueAsBytes(any())).thenThrow(JsonProcessingException.class);
-		electionContextService = new ElectionContextService(objectMapper, electionEventService, electionContextRepository);
+		electionContextService = new ElectionContextService(objectMapper, ballotBoxService, electionEventService, electionContextRepository);
 		final UncheckedIOException exception = assertThrows(UncheckedIOException.class, () -> electionContextService.save(electionEventContext));
 		assertEquals("Failed to serialize election event context.", exception.getMessage());
 	}

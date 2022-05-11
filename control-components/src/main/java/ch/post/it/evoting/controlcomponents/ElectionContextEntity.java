@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.controlcomponents.configuration.electioncontext;
+package ch.post.it.evoting.controlcomponents;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -17,8 +17,6 @@ import javax.persistence.MapsId;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Version;
-
-import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
 
 @Entity
 @Table(name = "ELECTION_EVENT_CONTEXT")
