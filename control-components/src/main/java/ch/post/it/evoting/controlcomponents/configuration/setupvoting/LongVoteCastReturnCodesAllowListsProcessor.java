@@ -29,6 +29,7 @@ import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstra
 import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
 import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
 import ch.post.it.evoting.controlcomponents.Messages;
+import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
@@ -45,7 +46,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
-	private final LongVoteCastReturnCodesAllowListService longVoteCastCodeAllowListService;
+	private final VerificationCardSetService verificationCardSetService;
 	private final ExactlyOnceProcessor exactlyOnceProcessor;
 	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
@@ -55,12 +56,12 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 	private int nodeId;
 
 	public LongVoteCastReturnCodesAllowListsProcessor(final ObjectMapper objectMapper, final RabbitTemplate rabbitTemplate,
-			final LongVoteCastReturnCodesAllowListService longVoteCastCodeAllowListService, final ExactlyOnceProcessor exactlyOnceProcessor,
+			final VerificationCardSetService verificationCardSetService, final ExactlyOnceProcessor exactlyOnceProcessor,
 			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
-		this.longVoteCastCodeAllowListService = longVoteCastCodeAllowListService;
+		this.verificationCardSetService = verificationCardSetService;
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.signatureKeystoreService = signatureKeystoreService;
 	}
@@ -133,7 +134,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 	private byte[] createLongVoteCastReturnCodesAllowListResponse(final LongVoteCastReturnCodesAllowListsPayload longVoteCastCodeAllowListsPayload) {
 		final String electionEventId = longVoteCastCodeAllowListsPayload.getElectionEventId();
 
-		longVoteCastCodeAllowListService.save(longVoteCastCodeAllowListsPayload.getLongVoteCastReturnCodesAllowLists());
+		verificationCardSetService.setLongVoteCastReturnCodesAllowLists(longVoteCastCodeAllowListsPayload.getLongVoteCastReturnCodesAllowLists());
 
 		LOGGER.info("Saved long vote return codes code allow lists. [electionEventId: {}, nodeId: {}]", electionEventId, nodeId);
 

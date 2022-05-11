@@ -7,8 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.controlcomponents.configuration.electioncontext.ElectionContextRepository;
-import ch.post.it.evoting.controlcomponents.configuration.setupvoting.LongVoteCastReturnCodesAllowListRepository;
 import ch.post.it.evoting.controlcomponents.keymanagement.persistence.ElectionSigningKeysEntityRepository;
+import ch.post.it.evoting.controlcomponents.tally.mixonline.BallotBoxRepository;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteRepository;
 
 @Service
@@ -27,10 +27,10 @@ public class TestDatabaseCleanUpService {
 	private VerificationCardRepository verificationCardRepository;
 
 	@Autowired
-	private VerificationCardSetRepository verificationCardSetRepository;
+	private BallotBoxRepository ballotBoxRepository;
 
 	@Autowired
-	private LongVoteCastReturnCodesAllowListRepository longVoteCastReturnCodesAllowListRepository;
+	private VerificationCardSetRepository verificationCardSetRepository;
 
 	@Autowired
 	private EncryptedVerifiableVoteRepository encryptedVerifiableVoteRepository;
@@ -44,7 +44,7 @@ public class TestDatabaseCleanUpService {
 	public void cleanUp() {
 		encryptedVerifiableVoteRepository.deleteAll();
 		verificationCardRepository.deleteAll();
-		longVoteCastReturnCodesAllowListRepository.deleteAll();
+		ballotBoxRepository.deleteAll();
 		verificationCardSetRepository.deleteAll();
 		ccrjReturnCodesKeysRepository.deleteAll();
 		ccmjElectionKeysRepository.deleteAll();

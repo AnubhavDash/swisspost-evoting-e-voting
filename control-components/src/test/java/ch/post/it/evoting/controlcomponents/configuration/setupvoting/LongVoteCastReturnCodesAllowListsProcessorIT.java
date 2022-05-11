@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.after;
 import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import java.io.IOException;
@@ -73,7 +72,7 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 	private LongVoteCastReturnCodesAllowListsProcessor longVoteCastReturnCodesAllowListsProcessor;
 
 	@SpyBean
-	private LongVoteCastReturnCodesAllowListService longVoteCastReturnCodesAllowListService;
+	private VerificationCardSetService verificationCardSetService;
 
 	@BeforeAll
 	static void setUpAll(
@@ -139,10 +138,9 @@ class LongVoteCastReturnCodesAllowListsProcessorIT extends VotingIntegrationTest
 		assertEquals(correlationId, responseMessage.getMessageProperties().getCorrelationId());
 
 		verify(longVoteCastReturnCodesAllowListsProcessor, after(5000).times(1)).onMessage(any());
-		verify(longVoteCastReturnCodesAllowListService, times(1)).save(any());
 
 		for (final String verificationCardSetId : verificationCardSetIds) {
-			assertNotNull(longVoteCastReturnCodesAllowListService.getLongVoteCastReturnCodesAllowList(verificationCardSetId));
+			assertNotNull(verificationCardSetService.getVerificationCardSet(verificationCardSetId).getLongVoteCastReturnCodesAllowList());
 		}
 
 		final LongVoteCastReturnCodesAllowListsResponsePayload longVoteCastReturnCodesAllowListsResponsePayload =

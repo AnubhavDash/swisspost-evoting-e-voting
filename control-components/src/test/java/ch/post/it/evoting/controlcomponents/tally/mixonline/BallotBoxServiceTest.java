@@ -7,11 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.reset;
 
 import java.security.SecureRandom;
 import java.util.Collections;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,12 +20,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.test.context.ActiveProfiles;
 
 import ch.post.it.evoting.controlcomponents.ElectionEventEntity;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
-import ch.post.it.evoting.controlcomponents.VerificationCardService;
+import ch.post.it.evoting.controlcomponents.TestDatabaseCleanUpService;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetEntity;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
@@ -53,12 +52,12 @@ class BallotBoxServiceTest {
 	@SystemStub
 	private static EnvironmentVariables environmentVariables;
 
-	@SpyBean
-	private BallotBoxRepository ballotBoxRepository;
 	@Autowired
 	private BallotBoxService ballotBoxService;
+
 	@Autowired
 	private ElectionEventService electionEventService;
+
 	@Autowired
 	private VerificationCardSetService verificationCardSetService;
 
@@ -84,12 +83,18 @@ class BallotBoxServiceTest {
 		verificationCardSetId = RANDOM_SERVICE.genRandomBase16String(ID_LENGTH).toLowerCase();
 		encryptionGroup = GroupTestData.getGqGroup();
 		testBallotBox = RANDOM.nextBoolean();
-		reset(ballotBoxRepository);
+	}
+
+	@AfterAll
+	static void cleanUpAll(
+			@Autowired
+			final TestDatabaseCleanUpService testDatabaseCleanUpService) {
+
+		testDatabaseCleanUpService.cleanUp();
 	}
 
 	@Test
 	void testSaveWithBadArgumentThrows() {
-		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();
 		assertThrows(NullPointerException.class, () -> ballotBoxService.save(null, verificationCardSetId, testBallotBox));
 		assertThrows(NullPointerException.class, () -> ballotBoxService.save(ballotBoxId, null, testBallotBox));
 	}
@@ -123,8 +128,6 @@ class BallotBoxServiceTest {
 	@Test
 	void testGetBallotBoxWithValidArgumentDoesNotThrow() {
 		setUpElection();
-		final BallotBoxEntity expectedBallotBoxEntity = new BallotBoxEntity(ballotBoxId,
-				new VerificationCardSetEntity(verificationCardSetId, new ElectionEventEntity(electionEventId, encryptionGroup)), testBallotBox);
 		final BallotBoxEntity ballotBoxEntity = ballotBoxService.getBallotBox(ballotBoxId);
 		assertEquals(ballotBoxId, ballotBoxEntity.getBallotBoxId());
 		assertEquals(testBallotBox, ballotBoxEntity.isTestBallotBox());

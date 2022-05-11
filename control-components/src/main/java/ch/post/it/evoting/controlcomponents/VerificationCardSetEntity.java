@@ -20,6 +20,8 @@ import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 import javax.persistence.Version;
 
+import com.google.common.collect.ImmutableList;
+
 import ch.post.it.evoting.cryptoprimitives.domain.election.CombinedCorrectnessInformation;
 
 @Entity
@@ -39,6 +41,9 @@ public class VerificationCardSetEntity {
 
 	@Convert(converter = AllowListConverter.class)
 	private List<String> partialChoiceReturnCodesAllowList;
+
+	@Convert(converter = NullableListConverter.class)
+	private List<String> longVoteCastReturnCodesAllowList;
 
 	@Convert(converter = CombinedCorrectnessInformationConverter.class)
 	private CombinedCorrectnessInformation combinedCorrectnessInformation;
@@ -66,8 +71,21 @@ public class VerificationCardSetEntity {
 		return partialChoiceReturnCodesAllowList;
 	}
 
-	public void setPartialChoiceReturnCodesAllowList(final List<String> allowList) {
-		this.partialChoiceReturnCodesAllowList = checkNotNull(allowList);
+	public void setPartialChoiceReturnCodesAllowList(final List<String> partialChoiceReturnCodesAllowList) {
+		this.partialChoiceReturnCodesAllowList = checkNotNull(partialChoiceReturnCodesAllowList);
+	}
+
+	public List<String> getLongVoteCastReturnCodesAllowList() {
+		return ImmutableList.copyOf(longVoteCastReturnCodesAllowList);
+	}
+
+	public void setLongVoteCastReturnCodesAllowList(final List<String> longVoteCastReturnCodesAllowList) {
+		if (this.longVoteCastReturnCodesAllowList != null) {
+			throw new IllegalStateException(
+					String.format("Long vote cast return codes allow list already exists for verification card set. [verificationCardSetId: %s]",
+							verificationCardSetId));
+		}
+		this.longVoteCastReturnCodesAllowList = ImmutableList.copyOf(checkNotNull(longVoteCastReturnCodesAllowList));
 	}
 
 	public void setCombinedCorrectnessInformation(final CombinedCorrectnessInformation combinedCorrectnessInformation) {
