@@ -47,11 +47,16 @@ public class ReturnCodesMappingTableResource {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReturnCodesMappingTableResource.class);
 	private static final String RESOURCE_NAME = "returncodesmappingtable";
 
-	@Inject
-	private ReturnCodesMappingTableService returnCodesMappingTableService;
+	private final TrackIdInstance trackIdInstance;
+	private final ReturnCodesMappingTableService returnCodesMappingTableService;
 
 	@Inject
-	private TrackIdInstance trackIdInstance;
+	public ReturnCodesMappingTableResource(
+			final TrackIdInstance trackIdInstance,
+			final ReturnCodesMappingTableService returnCodesMappingTableService) {
+		this.trackIdInstance = trackIdInstance;
+		this.returnCodesMappingTableService = returnCodesMappingTableService;
+	}
 
 	@POST
 	@Path("/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")

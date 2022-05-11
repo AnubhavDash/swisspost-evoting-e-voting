@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
 import java.util.List;
+import java.util.SortedMap;
 import java.util.stream.Collectors;
 
 import javax.ejb.Stateless;
@@ -23,7 +24,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
-import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptolib.certificates.utils.PemUtils;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -50,6 +50,10 @@ import ch.post.it.evoting.votingserver.voteverification.domain.model.platform.Vv
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.VerificationRepository;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
+import ch.post.it.evoting.votingserver.voteverification.voting.confirmvote.ExtractVCCContext;
+import ch.post.it.evoting.votingserver.voteverification.voting.confirmvote.ExtractVCCInput;
+import ch.post.it.evoting.votingserver.voteverification.voting.confirmvote.ExtractVCCOutput;
+import ch.post.it.evoting.votingserver.voteverification.voting.confirmvote.ExtractVCCService;
 
 /**
  * Generate the short vote cast return code based on the confirmation message - in interaction with the control components.
@@ -68,6 +72,7 @@ public class VoteCastReturnCodeService {
 	private final VerificationRepository verificationRepository;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
 	private final VerificationContentRepository verificationContentRepository;
+	private final ReturnCodesMappingTableService returnCodesMappingTableService;
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@Inject
@@ -80,6 +85,7 @@ public class VoteCastReturnCodeService {
 			final VerificationRepository verificationRepository,
 			final CryptolibPayloadSignatureService payloadSignatureService,
 			final VerificationContentRepository verificationContentRepository,
+			final ReturnCodesMappingTableService returnCodesMappingTableService,
 			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
 		this.hashService = hashService;
 		this.objectMapper = objectMapper;
@@ -88,6 +94,7 @@ public class VoteCastReturnCodeService {
 		this.verificationRepository = verificationRepository;
 		this.payloadSignatureService = payloadSignatureService;
 		this.verificationContentRepository = verificationContentRepository;
+		this.returnCodesMappingTableService = returnCodesMappingTableService;
 		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
 	}
 
@@ -101,9 +108,10 @@ public class VoteCastReturnCodeService {
 	 * @param confirmationMessage The confirmation message received by the voting client
 	 * @return An object cast code message that contains the short vote cast return code
 	 */
+	@SuppressWarnings("java:S117")
 	public ShortVoteCastReturnCodeAndComputeResults retrieveShortVoteCastCode(final String tenantId, final String electionEventId,
 			final String verificationCardId, final TraceableConfirmationMessage confirmationMessage)
-			throws ResourceNotFoundException, CryptographicOperationException, IOException {
+			throws ResourceNotFoundException, IOException {
 
 		final Verification verification = verificationRepository.findByTenantIdElectionEventIdVerificationCardId(tenantId, electionEventId,
 				verificationCardId);
@@ -124,14 +132,23 @@ public class VoteCastReturnCodeService {
 		final List<GqElement> lVCCShares = longVoteCastReturnCodesShares.stream()
 				.map(LongVoteCastReturnCodesShare::getLongVoteCastReturnCodeShare)
 				.collect(Collectors.toList());
-		final String voteCastReturnCode = extractVCCService.extractVCC(lVCCShares, verificationCardId, electionEventId, tenantId);
+
+		final ExtractVCCContext extractVCCContext = new ExtractVCCContext(confirmationKeyPayload.getEncryptionGroup(), electionEventId);
+
+		final SortedMap<String, String> CMtable = returnCodesMappingTableService.retrieveReturnCodesMappingTable(verificationCardSetId);
+		final ExtractVCCInput extractVCCInput = new ExtractVCCInput.Builder()
+				.setLongVoteCastReturnCodeShares(lVCCShares)
+				.setVerificationCardId(verificationCardId)
+				.setReturnCodesMappingTable(CMtable)
+				.build();
+		final ExtractVCCOutput voteCastReturnCodeOutput = extractVCCService.extractVCC(extractVCCContext, extractVCCInput);
 
 		// Prepare response.
-		final ShortVoteCastReturnCodeAndComputeResults castCodeMessage = new ShortVoteCastReturnCodeAndComputeResults();
-		castCodeMessage.setShortVoteCastReturnCode(voteCastReturnCode);
-		castCodeMessage.setComputationResults(objectMapper.writeValueAsString(longVoteCastReturnCodesShares));
+		final ShortVoteCastReturnCodeAndComputeResults shortVoteCastReturnCodeComputeResults = new ShortVoteCastReturnCodeAndComputeResults();
+		shortVoteCastReturnCodeComputeResults.setShortVoteCastReturnCode(voteCastReturnCodeOutput.getShortVoteCastReturnCode());
+		shortVoteCastReturnCodeComputeResults.setComputationResults(objectMapper.writeValueAsString(longVoteCastReturnCodesShares));
 
-		return castCodeMessage;
+		return shortVoteCastReturnCodeComputeResults;
 	}
 
 	private ConfirmationKeyPayload createConfirmationKeyPayload(final String tenantId, final TraceableConfirmationMessage confirmationMessage,

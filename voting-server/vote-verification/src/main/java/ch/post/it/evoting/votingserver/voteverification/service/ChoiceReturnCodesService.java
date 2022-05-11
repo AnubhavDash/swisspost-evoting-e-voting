@@ -11,6 +11,7 @@ import java.security.SignatureException;
 import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.List;
+import java.util.SortedMap;
 import java.util.stream.Collectors;
 
 import javax.ejb.Stateless;
@@ -22,13 +23,12 @@ import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.common.annotations.VisibleForTesting;
 
-import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.CryptoPrimitivesService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -51,15 +51,17 @@ import ch.post.it.evoting.domain.voting.sendvote.LongChoiceReturnCodesShare;
 import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
-import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCARepository;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitException;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContent;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContentRepository;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.platform.VvPlatformCARepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.VerificationRepository;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCContext;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCInput;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCOutput;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCService;
 
 /**
  * Generate the short choice return codes based on the encrypted partial choice return codes - in interaction with the control components.
@@ -70,37 +72,31 @@ public class ChoiceReturnCodesService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ChoiceReturnCodesService.class);
 	private static final String GROUP_ATTRIBUTE = "group";
 
-	private final HashService hashService;
 	private final ObjectMapper objectMapper;
 	private final ExtractCRCService extractCRCService;
 	private final VerificationRepository verificationRepository;
-	private final PlatformCARepository platformCARepository;
-	private final VerificationContentRepository verificationContentRepository;
-	private final CryptolibPayloadSignatureService payloadSignatureService;
-	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 	private final SignatureKeystoreService<Alias> signatureKeystoreService;
+	private final VerificationContentRepository verificationContentRepository;
+	private final ReturnCodesMappingTableService returnCodesMappingTableService;
+	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@Inject
-	ChoiceReturnCodesService(final HashService hashService,
+	ChoiceReturnCodesService(
 			final ObjectMapper objectMapper,
 			final ExtractCRCService extractCRCService,
-			@VvPlatformCARepository
-			final PlatformCARepository platformCARepository,
 			final VerificationRepository verificationRepository,
-			final CryptolibPayloadSignatureService payloadSignatureService,
+			final SignatureKeystoreService<Alias> signatureKeystoreService,
 			final VerificationContentRepository verificationContentRepository,
-			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient,
-			final SignatureKeystoreService<Alias> signatureKeystoreService) {
+			final ReturnCodesMappingTableService returnCodesMappingTableService,
+			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
 
-		this.hashService = hashService;
 		this.objectMapper = objectMapper;
 		this.extractCRCService = extractCRCService;
-		this.platformCARepository = platformCARepository;
 		this.verificationRepository = verificationRepository;
-		this.payloadSignatureService = payloadSignatureService;
-		this.verificationContentRepository = verificationContentRepository;
-		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
 		this.signatureKeystoreService = signatureKeystoreService;
+		this.verificationContentRepository = verificationContentRepository;
+		this.returnCodesMappingTableService = returnCodesMappingTableService;
+		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
 	}
 
 	/**
@@ -111,13 +107,12 @@ public class ChoiceReturnCodesService {
 	 * @param verificationCardId    the verification card id.
 	 * @param voteAndComputeResults the object containing the vote and optionally previous computation results.
 	 * @return the Short Choice Return Codes.
-	 * @throws IOException                     if any deserialization error occurs.
-	 * @throws CryptographicOperationException if there is an error computing the Short Choice Return Codes.
-	 * @throws ResourceNotFoundException       if an error occurs while accessing the database or calling the orchestrator.
+	 * @throws IOException               if any deserialization error occurs.
+	 * @throws ResourceNotFoundException if an error occurs while accessing the database or calling the orchestrator.
 	 */
+	@SuppressWarnings("java:S117")
 	public ShortChoiceReturnCodeAndComputeResults retrieveShortChoiceReturnCodes(final String tenantId, final String electionEventId,
-			final String verificationCardId, final VoteAndComputeResults voteAndComputeResults)
-			throws IOException, CryptographicOperationException, ResourceNotFoundException {
+			final String verificationCardId, final VoteAndComputeResults voteAndComputeResults) throws IOException, ResourceNotFoundException {
 
 		final Vote vote = voteAndComputeResults.getVote();
 		final Verification verification = verificationRepository.findByTenantIdElectionEventIdVerificationCardId(tenantId, electionEventId,
@@ -130,7 +125,6 @@ public class ChoiceReturnCodesService {
 
 		final ContextIds contextIds = new ContextIds(electionEventId, verificationCardSetId, verificationCardId);
 
-		final List<String> shortChoiceReturnCodes;
 		final List<LongReturnCodesSharePayload> longChoiceReturnCodesSharePayloads;
 
 		final ComputeResults computeResults = voteAndComputeResults.getComputeResults();
@@ -170,12 +164,24 @@ public class ChoiceReturnCodesService {
 
 		// Retrieve short Choice Return Codes by combining CCR shares and looking up the CMTable.
 		final List<GroupVector<GqElement, GqGroup>> lCCShares = getLCCShares(longChoiceReturnCodesSharePayloads);
-		shortChoiceReturnCodes = extractCRCService.extractCRC(lCCShares, verificationCardId, vote);
+		final ExtractCRCContext extractCRCContext = new ExtractCRCContext.Builder()
+				.setEncryptionGroup(lCCShares.get(0).getGroup())
+				.setTenantId(tenantId)
+				.setElectionEventId(electionEventId)
+				.setBallotId(vote.getBallotId())
+				.build();
 
-		LOGGER.info("Short Choice Return Codes successfully retrieved. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}]",
-				electionEventId, verificationCardSetId, verificationCardId);
+		final SortedMap<String, String> CMtable = returnCodesMappingTableService.retrieveReturnCodesMappingTable(verificationCardSetId);
+		final ExtractCRCInput extractCRCInput = new ExtractCRCInput.Builder()
+				.setLongChoiceReturnCodeShares(lCCShares)
+				.setVerificationCardId(verificationCardId)
+				.setReturnCodesMappingTable(CMtable)
+				.build();
+		final ExtractCRCOutput shortChoiceReturnCodesOutput = extractCRCService.extractCRC(extractCRCContext, extractCRCInput);
 
-		return createResponse(shortChoiceReturnCodes, longChoiceReturnCodesSharePayloads);
+		LOGGER.info("Short Choice Return Codes successfully retrieved. [contextIds: {}]", contextIds);
+
+		return createResponse(shortChoiceReturnCodesOutput.getShortChoiceReturnCodes(), longChoiceReturnCodesSharePayloads);
 	}
 
 	/**
@@ -245,7 +251,8 @@ public class ChoiceReturnCodesService {
 	/**
 	 * Extracts the lCC shares from the contributions.
 	 */
-	private List<GroupVector<GqElement, GqGroup>> getLCCShares(final List<LongReturnCodesSharePayload> longReturnCodesSharePayloads) {
+	@VisibleForTesting
+	List<GroupVector<GqElement, GqGroup>> getLCCShares(final List<LongReturnCodesSharePayload> longReturnCodesSharePayloads) {
 		return longReturnCodesSharePayloads.stream()
 				.map(LongReturnCodesSharePayload::getLongReturnCodesShare)
 				.map(LongChoiceReturnCodesShare.class::cast)
@@ -311,12 +318,13 @@ public class ChoiceReturnCodesService {
 	private ShortChoiceReturnCodeAndComputeResults createResponse(final List<String> shortChoiceReturnCodes,
 			final List<LongReturnCodesSharePayload> longReturnCodesSharePayloads) throws JsonProcessingException {
 
-		final ShortChoiceReturnCodeAndComputeResults choiceCodes = new ShortChoiceReturnCodeAndComputeResults();
-		choiceCodes.setComputationResults(objectMapper.writeValueAsString(longReturnCodesSharePayloads));
+		final ShortChoiceReturnCodeAndComputeResults shortChoiceReturnCodesComputeResults = new ShortChoiceReturnCodeAndComputeResults();
+		shortChoiceReturnCodesComputeResults.setComputationResults(objectMapper.writeValueAsString(longReturnCodesSharePayloads));
 
 		final String serializedShortChoiceReturnCodes = StringUtils.join(shortChoiceReturnCodes, ';');
-		choiceCodes.setShortChoiceReturnCodes(serializedShortChoiceReturnCodes);
+		shortChoiceReturnCodesComputeResults.setShortChoiceReturnCodes(serializedShortChoiceReturnCodes);
 
-		return choiceCodes;
+		return shortChoiceReturnCodesComputeResults;
 	}
+
 }

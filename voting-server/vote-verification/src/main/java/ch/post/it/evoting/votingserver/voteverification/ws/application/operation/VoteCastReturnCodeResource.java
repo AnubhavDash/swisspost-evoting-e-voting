@@ -24,7 +24,6 @@ import javax.ws.rs.core.Response;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.election.model.confirmation.TraceableConfirmationMessage;
 import ch.post.it.evoting.domain.returncodes.ShortVoteCastReturnCodeAndComputeResults;
@@ -89,8 +88,7 @@ public class VoteCastReturnCodeResource {
 			final Reader confirmationMessageReader,
 			@Context
 			final HttpServletRequest request)
-			throws SyntaxErrorException, SemanticErrorException, IOException, ResourceNotFoundException,
-			CryptographicOperationException {
+			throws SyntaxErrorException, SemanticErrorException, IOException, ResourceNotFoundException {
 
 		// Set the track id to be logged.
 		tackIdInstance.setTrackId(trackingId);

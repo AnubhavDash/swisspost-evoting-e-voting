@@ -15,9 +15,9 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,7 +28,6 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.common.collect.ImmutableMap;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.domain.configuration.ReturnCodesMappingTablePayload;
@@ -80,15 +79,14 @@ class ReturnCodesMappingTablePayloadFileRepositoryTest {
 
 		@BeforeEach
 		void setUp() {
-			final Map<String, String> map = new HashMap<>();
+			final SortedMap<String, String> map = new TreeMap<>();
 			map.put("HASH", "VALUE");
-			final ImmutableMap<String, String> immutableMap = ImmutableMap.copyOf(map);
 
 			// Create payload.
 			returnCodesMappingTablePayload = new ReturnCodesMappingTablePayload.Builder()
 					.setElectionEventId(ELECTION_EVENT_ID)
 					.setVerificationCardSetId(VERIFICATION_CARD_SET_ID)
-					.setReturnCodesMappingTable(immutableMap)
+					.setReturnCodesMappingTable(map)
 					.build();
 		}
 

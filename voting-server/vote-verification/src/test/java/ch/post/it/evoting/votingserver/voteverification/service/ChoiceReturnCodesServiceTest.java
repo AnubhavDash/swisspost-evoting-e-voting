@@ -17,6 +17,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.security.SignatureException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,11 +30,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ch.post.it.evoting.cryptolib.asymmetric.service.AsymmetricService;
-import ch.post.it.evoting.cryptolib.certificates.utils.CryptographicOperationException;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
-import ch.post.it.evoting.cryptoprimitives.hashing.HashService;
+import ch.post.it.evoting.cryptoprimitives.math.GqElement;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
@@ -42,12 +43,13 @@ import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCAEntity;
-import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCARepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContent;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContentRepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.VerificationRepository;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCOutput;
+import ch.post.it.evoting.votingserver.voteverification.voting.sendvote.ExtractCRCService;
 
 import retrofit2.Call;
 import retrofit2.Response;
@@ -57,12 +59,13 @@ import retrofit2.Response;
 class ChoiceReturnCodesServiceTest {
 
 	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static ExtractCRCService mockExtractCRCService;
 	private static ChoiceReturnCodesService choiceReturnCodesService;
 	private static VerificationRepository mockVerificationRepository;
-	private static VerificationContentRepository mockVerificationContentRepository;
-	private static MessageBrokerOrchestratorClient mockMessageBrokerOrchestratorClient;
-	private static PlatformCARepository mockPlatformCARepository;
 	private static SignatureKeystoreService<Alias> mockSignatureKeystoreService;
+	private static VerificationContentRepository mockVerificationContentRepository;
+	private static ReturnCodesMappingTableService mockReturnCodesMappingTableService;
+	private static MessageBrokerOrchestratorClient mockMessageBrokerOrchestratorClient;
 
 	private static InputStream getResourceAsStream(final String name) {
 		return ChoiceReturnCodesServiceTest.class.getResourceAsStream("/choiceReturnCodesServiceTest/" + name);
@@ -70,24 +73,27 @@ class ChoiceReturnCodesServiceTest {
 
 	@BeforeAll
 	static void setUpAll() {
-		// mockPlatformCARepository
+		mockExtractCRCService = mock(ExtractCRCService.class);
 		mockVerificationRepository = mock(VerificationRepository.class);
-		mockVerificationContentRepository = mock(VerificationContentRepository.class);
-		mockMessageBrokerOrchestratorClient = mock(MessageBrokerOrchestratorClient.class);
-		final ExtractCRCService mockExtractCRCService = mock(ExtractCRCService.class);
-		mockPlatformCARepository = mock(PlatformCARepository.class);
 		mockSignatureKeystoreService = mock(SignatureKeystoreService.class);
+		mockVerificationContentRepository = mock(VerificationContentRepository.class);
+		mockReturnCodesMappingTableService = mock(ReturnCodesMappingTableService.class);
+		mockMessageBrokerOrchestratorClient = mock(MessageBrokerOrchestratorClient.class);
 
-		choiceReturnCodesService = new ChoiceReturnCodesService(HashService.getInstance(), objectMapper, mockExtractCRCService,
-				mockPlatformCARepository,
-				mockVerificationRepository, new CryptolibPayloadSignatureService(new AsymmetricService(), HashService.getInstance()),
-				mockVerificationContentRepository, mockMessageBrokerOrchestratorClient, mockSignatureKeystoreService);
+		choiceReturnCodesService = new ChoiceReturnCodesService(
+				objectMapper,
+				mockExtractCRCService,
+				mockVerificationRepository,
+				mockSignatureKeystoreService,
+				mockVerificationContentRepository,
+				mockReturnCodesMappingTableService,
+				mockMessageBrokerOrchestratorClient
+		);
 	}
 
 	@Test
 	@DisplayName("retrieveShortChoiceReturnCodes with valid parameters and happy path")
-	void retrieveShortChoiceReturnCodesHappyPath() throws CryptographicOperationException, IOException, ResourceNotFoundException,
-			SignatureException {
+	void retrieveShortChoiceReturnCodesHappyPath() throws IOException, ResourceNotFoundException, SignatureException {
 
 		final String tenantId = "100";
 		final String electionEventId = "2ab0f89bb1b242f4be9857fbd1dd6c3d";
@@ -156,7 +162,10 @@ class ChoiceReturnCodesServiceTest {
 		when(mockMessageBrokerOrchestratorClient.getLongChoiceReturnCodesContributions(eq(electionEventId), eq(verificationCardSetId),
 				eq(verificationCardId), any())).thenReturn(callMockLongReturnCodesSharePayload);
 
-		when(mockPlatformCARepository.getRootCACertificate()).thenReturn(platformCAEntity);
+		final List<GroupVector<GqElement, GqGroup>> lccShares = choiceReturnCodesService.getLCCShares(longReturnCodesSharePayload);
+
+		when(mockExtractCRCService.extractCRC(any(), any())).thenReturn(getExtractCRCOutput(lccShares.get(0).size()));
+
 
 		/* Execution */
 		final ShortChoiceReturnCodeAndComputeResults shortChoiceReturnCodeAndComputeResultsResponse = choiceReturnCodesService.retrieveShortChoiceReturnCodes(
@@ -169,5 +178,13 @@ class ChoiceReturnCodesServiceTest {
 		assertNotNull(shortChoiceReturnCodeAndComputeResultsResponse);
 		assertNotNull(shortChoiceReturnCodeAndComputeResultsResponse.getComputationResults());
 
+	}
+
+	private ExtractCRCOutput getExtractCRCOutput(int psi) {
+		final List<String> shortChoiceReturnCodes = new ArrayList<>();
+		for (int i = 0; i < psi; i++) {
+			shortChoiceReturnCodes.add("1234");
+		}
+		return new ExtractCRCOutput(shortChoiceReturnCodes, psi);
 	}
 }
