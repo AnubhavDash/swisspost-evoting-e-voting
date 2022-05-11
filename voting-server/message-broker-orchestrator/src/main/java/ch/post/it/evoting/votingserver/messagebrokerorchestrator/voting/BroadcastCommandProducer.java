@@ -12,7 +12,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -36,9 +35,9 @@ import ch.post.it.evoting.votingserver.messagebrokerorchestrator.MessageBrokerOr
  * Provides functionality for sending requests and collecting the contributions.
  */
 @Service
-public class BroadcastProducerService {
+public class BroadcastCommandProducer {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(BroadcastProducerService.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(BroadcastCommandProducer.class);
 
 	private static final String RABBITMQ_EXCHANGE = "evoting-exchange";
 
@@ -51,7 +50,7 @@ public class BroadcastProducerService {
 	@Value("${controller.completable.future.timeout.seconds}")
 	private int controllerCompletableFutureTimeout;
 
-	public BroadcastProducerService(final RabbitTemplate rabbitTemplate,
+	public BroadcastCommandProducer(final RabbitTemplate rabbitTemplate,
 			final ObjectMapper objectMapper, final CommandFacade commandFacade,
 			final CommandService commandService,
 			final Cache<String, CompletableFuture<String>> inFlightRequests) {
@@ -65,44 +64,36 @@ public class BroadcastProducerService {
 	/**
 	 * Sends a request for the calculation of the contributions to the queues with the given name pattern and collects the responses.
 	 *
-	 * @param contextId      the context id for which to collect the contributions. Must be non-null.
-	 * @param context        the context in which the contributions are collected. Must be non-null.
-	 * @param requestPayload the payload used for calculating the contributions. Must be non-null.
-	 * @param queuePattern   the name pattern of the queues to which the request has to be sent. Must be non-null.
-	 * @param deserialization a function to deserialize the returned payload
+	 * @param command contains the data for request for the calculation of the contributions. Must be non-null.
 	 * @return a list of the collected contributions
 	 * @throws ExecutionException   if the handling of the requests encountered an exception.
 	 * @throws InterruptedException if the waiting was interrupted.
 	 * @throws TimeoutException     if the defined limit of waiting was exceeded without receiving all the responses.
 	 * @throws NullPointerException if any of the inputs is null.
 	 */
-	public <R> List<R> sendMessagesAwaitingNotification(final String contextId,
-			final Context context, final Object requestPayload, final String queuePattern, final Function<byte[], R> deserialization)
+	public <R> List<R> sendMessagesAwaitingNotification(BroadcastCommand<R> command)
 			throws ExecutionException, InterruptedException, TimeoutException {
-		checkNotNull(contextId, "Context Id must not be null");
-		checkNotNull(context, "Context must not be null");
-		checkNotNull(requestPayload, "Payload must not be null");
-		checkNotNull(queuePattern, "Queue pattern must not be null");
+		checkNotNull(command, "Command must not be null");
 		final String correlationId = UUID.randomUUID().toString();
 
-		LOGGER.info("Starting calculations. [contextId: {}, correlationId: {}]", contextId, correlationId);
+		LOGGER.info("Starting calculations. [contextId: {}, correlationId: {}]", command.getContextId(), correlationId);
 
 		final CompletableFuture<String> completableFuture = new CompletableFuture<>();
 		inFlightRequests.put(correlationId, completableFuture);
 
-		sendAllMessages(contextId, context, correlationId, requestPayload, queuePattern);
+		sendAllMessages(command.getContextId(), command.getContext(), correlationId, command.getPayload(), command.getPattern());
 
 		//Wait for all contributions to have returned or timeout
 		completableFuture.get(controllerCompletableFutureTimeout, TimeUnit.SECONDS);
 		inFlightRequests.invalidate(correlationId);
 
-		LOGGER.info("All nodes have completed their calculations. [contextId: {}, correlationId: {}]", contextId, correlationId);
+		LOGGER.info("All nodes have completed their calculations. [contextId: {}, correlationId: {}]", command.getContextId(), correlationId);
 
 		final List<Command> allMessagesWithCorrelationId = commandFacade.getAllNodesResponses(correlationId);
 
 		return allMessagesWithCorrelationId.stream()
 				.map(Command::getResponsePayload)
-				.map(deserialization)
+				.map(command.getDeserialization())
 				.collect(Collectors.toList());
 	}
 
@@ -131,7 +122,7 @@ public class BroadcastProducerService {
 		byte[] payload;
 		try {
 			payload = objectMapper.writeValueAsBytes(requestPayload);
-		} catch (JsonProcessingException e) {
+		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException(e);
 		}
 
@@ -145,6 +136,5 @@ public class BroadcastProducerService {
 					LOGGER.debug("Message sent. [contextId: {}, context: {}, nodeId: {}]", contextId, context, nodeId);
 				});
 	}
-
 
 }

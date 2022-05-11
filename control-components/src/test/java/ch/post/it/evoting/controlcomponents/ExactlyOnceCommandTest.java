@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 
-class ExactlyOnceTaskTest {
+class ExactlyOnceCommandTest {
 	private static final RandomService randomService = new RandomService();
 	private static final int RANDOM_SIZE = 32;
 
@@ -40,7 +40,7 @@ class ExactlyOnceTaskTest {
 	@DisplayName("")
 	void testBuildWithNullParametersThrowsNullPointerException(final String correlationId, final String contextId, final String context,
 			final Callable<byte[]> callable) {
-		final ExactlyOnceTask.Builder builder = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand.Builder builder = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)

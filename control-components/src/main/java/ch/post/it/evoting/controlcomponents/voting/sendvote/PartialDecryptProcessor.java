@@ -28,8 +28,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.controlcomponents.voting.EncryptedVerifiableVoteService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
@@ -54,7 +54,7 @@ public class PartialDecryptProcessor {
 
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 	private final PartialDecryptService partialDecryptService;
 	private final ElectionEventService electionEventService;
 	private final EncryptedVerifiableVoteService encryptedVerifiableVoteService;
@@ -68,14 +68,14 @@ public class PartialDecryptProcessor {
 	public PartialDecryptProcessor(
 			final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
-			final ExactlyOnceProcessor exactlyOnceProcessor,
+			final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor,
 			final PartialDecryptService partialDecryptService,
 			final ElectionEventService electionEventService,
 			final EncryptedVerifiableVoteService encryptedVerifiableVoteService,
 			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 		this.partialDecryptService = partialDecryptService;
 		this.electionEventService = electionEventService;
 		this.encryptedVerifiableVoteService = encryptedVerifiableVoteService;
@@ -111,20 +111,19 @@ public class PartialDecryptProcessor {
 		LOGGER.info("Received partial decrypt request. [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
 		// Perform the partial decryption and create response payload.
-		final ExactlyOnceTask partiallyDecryptInput = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand partiallyDecryptInput = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
 				.setTask(() -> generatePartiallyDecryptedEncryptedPayload(encryptedVerifiableVotePayload))
 				.setRequestContent(messageBytes)
 				.build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(partiallyDecryptInput);
-		LOGGER.debug("Partial decrypt task successfully processed. [contextId: {}]", electionEventId);
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(partiallyDecryptInput);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Partial decryption response sent. [contextId: {}]", contextId);
+		LOGGER.info("Partial decryption response sent. [contextIds: {}]", contextIds);
 	}
 
 	private void verifyPayload(final EncryptedVerifiableVotePayload encryptedVerifiableVotePayload) {

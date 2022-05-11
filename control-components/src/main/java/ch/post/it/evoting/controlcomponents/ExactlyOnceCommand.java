@@ -7,7 +7,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.concurrent.Callable;
 
-public class ExactlyOnceTask {
+public class ExactlyOnceCommand {
 
 	private final String correlationId;
 	private final String contextId;
@@ -15,7 +15,7 @@ public class ExactlyOnceTask {
 	private final Callable<byte[]> task;
 	private final byte[] requestContent;
 
-	private ExactlyOnceTask(String correlationId, String contextId, String context, Callable<byte[]> task, final byte[] requestContent) {
+	private ExactlyOnceCommand(String correlationId, String contextId, String context, Callable<byte[]> task, final byte[] requestContent) {
 		this.correlationId = correlationId;
 		this.contextId = contextId;
 		this.context = context;
@@ -53,10 +53,10 @@ public class ExactlyOnceTask {
 		/**
 		 * Sets the correlation id which is identical for all subtask of a business operation execution.
 		 * <p>
-		 *     The combination of correlation id, context id and context uniquely identify this task.
+		 * The combination of correlation id, context id and context uniquely identify this task.
 		 * </p>
 		 *
-		 * @param correlationId The correlation id to be used for building the ExactlyOnceTask.
+		 * @param correlationId The correlation id to be used for building the ExactlyOnceCommand.
 		 * @return this Builder with the correlationId set.
 		 */
 		public Builder setCorrelationId(String correlationId) {
@@ -67,10 +67,10 @@ public class ExactlyOnceTask {
 		/**
 		 * Sets the context id which uniquely identifies the resource being operated on.
 		 * <p>
-		 *     The combination of correlation id, context id and context uniquely identify this task.
+		 * The combination of correlation id, context id and context uniquely identify this task.
 		 * </p>
 		 *
-		 * @param contextId The context id to be used for building the ExactlyOnceTask.
+		 * @param contextId The context id to be used for building the ExactlyOnceCommand.
 		 * @return this Builder with the contextId set.
 		 */
 		public Builder setContextId(String contextId) {
@@ -81,10 +81,10 @@ public class ExactlyOnceTask {
 		/**
 		 * Sets the context which identifies the business operation being executed.
 		 * <p>
-		 *     The combination of correlation id, context id and context uniquely identify this task.
+		 * The combination of correlation id, context id and context uniquely identify this task.
 		 * </p>
 		 *
-		 * @param context The context to be used for building the ExactlyOnceTask.
+		 * @param context The context to be used for building the ExactlyOnceCommand.
 		 * @return this Builder with the context set.
 		 */
 		public Builder setContext(String context) {
@@ -95,7 +95,7 @@ public class ExactlyOnceTask {
 		/**
 		 * Sets the task that is guaranteed to be successfully processed exactly once. If the task fails, it is guaranteed not to be persisted.
 		 *
-		 * @param task The task to be executed in the ExactlyOnceTask.
+		 * @param task The task to be executed in the ExactlyOnceCommand.
 		 * @return the Builder with the task set.
 		 */
 		public Builder setTask(Callable<byte[]> task) {
@@ -106,7 +106,7 @@ public class ExactlyOnceTask {
 		/**
 		 * Sets the request content which is the input to the process.
 		 *
-		 * @param requestContent The message to be processed in the ExactlyOnceTask.
+		 * @param requestContent The message to be processed in the ExactlyOnceCommand.
 		 * @return the Builder with the message set.
 		 */
 		public Builder setRequestContent(byte[] requestContent) {
@@ -115,19 +115,19 @@ public class ExactlyOnceTask {
 		}
 
 		/**
-		 * Instantiates an ExactlyOnceTask with the fields set according to the Builder's fields.
+		 * Instantiates an ExactlyOnceCommand with the fields set according to the Builder's fields.
 		 *
-		 * @return an ExactlyOnceTask.
+		 * @return an ExactlyOnceCommand.
 		 * @throws NullPointerException if any of the Builder's fields is null
 		 */
-		public ExactlyOnceTask build() {
+		public ExactlyOnceCommand build() {
 			checkNotNull(correlationId);
 			checkNotNull(contextId);
 			checkNotNull(context);
 			checkNotNull(task);
 			checkNotNull(requestContent);
 
-			return new ExactlyOnceTask(correlationId, contextId, context, task, requestContent);
+			return new ExactlyOnceCommand(correlationId, contextId, context, task, requestContent);
 		}
 	}
 }

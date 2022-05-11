@@ -26,7 +26,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
-import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastProducerService;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastCommand;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastCommandProducer;
 
 @RestController
 @RequestMapping("api/v1/configuration/electioncontext")
@@ -35,12 +36,10 @@ public class ElectionEventContextController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ElectionEventContextController.class);
 
 	private final ObjectMapper objectMapper;
-	private final BroadcastProducerService broadcastProducerService;
+	private final BroadcastCommandProducer broadcastCommandProducer;
 
-	public ElectionEventContextController(
-			final ObjectMapper objectMapper,
-			final BroadcastProducerService broadcastProducerService) {
-		this.broadcastProducerService = broadcastProducerService;
+	public ElectionEventContextController(final ObjectMapper objectMapper, final BroadcastCommandProducer broadcastCommandProducer) {
+		this.broadcastCommandProducer = broadcastCommandProducer;
 		this.objectMapper = objectMapper;
 	}
 
@@ -58,8 +57,15 @@ public class ElectionEventContextController {
 
 		LOGGER.info("Uploading election event context... [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
 
-		broadcastProducerService.sendMessagesAwaitingNotification(electionEventId, Context.CONFIGURATION_ELECTION_CONTEXT,
-				electionEventContextPayload, ELECTION_CONTEXT_REQUEST_PATTERN, this::deserializePayload);
+		final BroadcastCommand<ElectionContextResponsePayload> broadcastCommand = new BroadcastCommand.Builder<ElectionContextResponsePayload>()
+				.contextId(electionEventId)
+				.context(Context.CONFIGURATION_ELECTION_CONTEXT)
+				.payload(electionEventContextPayload)
+				.pattern(ELECTION_CONTEXT_REQUEST_PATTERN)
+				.deserialization(this::deserializePayload)
+				.build();
+
+		broadcastCommandProducer.sendMessagesAwaitingNotification(broadcastCommand);
 
 		LOGGER.info("Successfully uploaded election event context. [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
 	}
@@ -67,7 +73,7 @@ public class ElectionEventContextController {
 	private ElectionContextResponsePayload deserializePayload(final byte[] payload) {
 		try {
 			return objectMapper.readValue(payload, ElectionContextResponsePayload.class);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new UncheckedIOException(e);
 		}
 	}

@@ -26,8 +26,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.controlcomponents.VerificationCardSetService;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
@@ -47,7 +47,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
 	private final VerificationCardSetService verificationCardSetService;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 
 	private String responseQueue;
@@ -56,13 +56,13 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 	private int nodeId;
 
 	public LongVoteCastReturnCodesAllowListsProcessor(final ObjectMapper objectMapper, final RabbitTemplate rabbitTemplate,
-			final VerificationCardSetService verificationCardSetService, final ExactlyOnceProcessor exactlyOnceProcessor,
+			final VerificationCardSetService verificationCardSetService, final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor,
 			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.verificationCardSetService = verificationCardSetService;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
@@ -90,13 +90,14 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 
 		verifyPayloadSignature(longVoteCastReturnCodesAllowListsPayload);
 
-		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand exactlyOnceCommand = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(electionEventId)
 				.setContext(Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS.toString())
 				.setTask(() -> createLongVoteCastReturnCodesAllowListResponse(longVoteCastReturnCodesAllowListsPayload))
 				.setRequestContent(messageBytes).build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
+
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(exactlyOnceCommand);
 
 		LOGGER.debug("Long vote cast return codes allow lists task successfully processed. [electionEventId: {}", electionEventId);
 
@@ -118,7 +119,7 @@ public class LongVoteCastReturnCodesAllowListsProcessor {
 		}
 
 		try {
-			boolean isSignatureValid = signatureKeystoreService.verifySignature(Alias.SDM_CONFIG, longVoteCastReturnCodesAllowListsPayload,
+			final boolean isSignatureValid = signatureKeystoreService.verifySignature(Alias.SDM_CONFIG, longVoteCastReturnCodesAllowListsPayload,
 					ChannelSecurityContextData.longVoteCastReturnCodesAllowLists(electionEventId), signature.getSignatureContents());
 
 			if (!isSignatureValid) {

@@ -25,7 +25,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsPayload;
 import ch.post.it.evoting.domain.configuration.setupvoting.LongVoteCastReturnCodesAllowListsResponsePayload;
-import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastProducerService;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastCommand;
+import ch.post.it.evoting.votingserver.messagebrokerorchestrator.voting.BroadcastCommandProducer;
 
 @RestController
 @RequestMapping("/api/v1/configuration/setupvoting")
@@ -33,11 +34,11 @@ public class LongVoteCastReturnCodesAllowListsController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(LongVoteCastReturnCodesAllowListsController.class);
 
 	private final ObjectMapper objectMapper;
-	private final BroadcastProducerService broadcastProducerService;
+	private final BroadcastCommandProducer broadcastCommandProducer;
 
-	public LongVoteCastReturnCodesAllowListsController(final ObjectMapper objectMapper, final BroadcastProducerService broadcastProducerService) {
+	public LongVoteCastReturnCodesAllowListsController(final ObjectMapper objectMapper, final BroadcastCommandProducer broadcastCommandProducer) {
 		this.objectMapper = objectMapper;
-		this.broadcastProducerService = broadcastProducerService;
+		this.broadcastCommandProducer = broadcastCommandProducer;
 	}
 
 	@PostMapping("/longvotecastreturncodesallowlists/electionevent/{electionEventId}")
@@ -53,10 +54,15 @@ public class LongVoteCastReturnCodesAllowListsController {
 
 		LOGGER.info("Uploading long vote cast return codes allow lists... [contextId: {}, correlationId: {}]", electionEventId, correlationId);
 
-		broadcastProducerService.sendMessagesAwaitingNotification(
-				electionEventId,
-				Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS,
-				longVoteCastReturnCodesAllowListsPayload, LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN, this::deserializePayload);
+		final BroadcastCommand<LongVoteCastReturnCodesAllowListsResponsePayload> broadcastCommand = new BroadcastCommand.Builder<LongVoteCastReturnCodesAllowListsResponsePayload>()
+				.contextId(electionEventId)
+				.context(Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS)
+				.payload(longVoteCastReturnCodesAllowListsPayload)
+				.pattern(LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN)
+				.deserialization(this::deserializePayload)
+				.build();
+
+		broadcastCommandProducer.sendMessagesAwaitingNotification(broadcastCommand);
 
 		LOGGER.info("Successfully uploaded long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId,
 				correlationId);

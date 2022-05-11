@@ -31,8 +31,8 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomService;
 import ch.post.it.evoting.distributedprocessing.commands.CommandId;
 import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 
-@DisplayName("ExactlyOnceProcessor calling")
-class ExactlyOnceProcessorTest extends WithKeyStoreTest {
+@DisplayName("ExactlyOnceCommandExecutor calling")
+class ExactlyOnceCommandExecutorTest extends WithKeyStoreTest {
 
 	private static final String BAD_INPUT_ID = "Bad input";
 	private static final RandomService randomService = new RandomService();
@@ -48,7 +48,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 	private ObjectMapper objectMapper;
 
 	@SpyBean
-	private ExactlyOnceProcessor processor;
+	private ExactlyOnceCommandExecutor processor;
 
 	private String correlationId;
 	private String contextId;
@@ -84,7 +84,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		final TestPayload payload = new TestPayload(BAD_INPUT_ID);
 		final byte[] payloadBytes = objectMapper.writeValueAsBytes(payload);
 		final Callable<byte[]> callable = () -> getTestPayloadBytes(payload);
-		final ExactlyOnceTask processingInput = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand processingInput = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)
@@ -106,7 +106,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		final TestPayload testPayload = new TestPayload("PayloadToBeSaved1");
 		final byte[] testPayloadBytes = objectMapper.writeValueAsBytes(testPayload);
 		final Callable<byte[]> callable = () -> getTestPayloadBytes(testPayload);
-		final ExactlyOnceTask processingInput = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand processingInput = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)
@@ -146,7 +146,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		assertFalse(commandService.findIdenticalCommand(commandId).isPresent());
 
 		// 1. Call
-		final ExactlyOnceTask task = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand task = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)
@@ -161,7 +161,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		assertEquals(objectMapper.writeValueAsString(testPayload), new String(responseBytes1));
 
 		// 2.call
-		final ExactlyOnceTask throwingTask = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand throwingTask = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)
@@ -184,7 +184,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		final TestPayload payload = new TestPayload("PayloadToBeSaved3");
 		final byte[] payloadBytes = objectMapper.writeValueAsBytes(payload);
 		final Callable<byte[]> callable = () -> getTestPayloadBytes(payload);
-		final ExactlyOnceTask processingInput = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand processingInput = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)
@@ -208,7 +208,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		// 2.call
 		final byte[] differentMessageBytes = new byte[] { 0b0000101 };
 		final Callable<byte[]> differentCallable = () -> differentMessageBytes;
-		final ExactlyOnceTask differentProcessingInput = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand differentProcessingInput = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(context)

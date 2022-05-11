@@ -28,8 +28,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.MixnetShufflePayload;
 import ch.post.it.evoting.domain.Context;
@@ -44,7 +44,7 @@ class MixDecryptProcessor {
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
 	private final MixDecryptService mixDecryptService;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 
 	private String responseQueue;
 
@@ -55,11 +55,11 @@ class MixDecryptProcessor {
 			final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
 			final MixDecryptService mixDecryptService,
-			final ExactlyOnceProcessor exactlyOnceProcessor) {
+			final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.mixDecryptService = mixDecryptService;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 	}
 
 	@PostConstruct
@@ -84,14 +84,14 @@ class MixDecryptProcessor {
 		final String contextId = String.join("-", Arrays.asList(electionEventId, ballotBoxId));
 		LOGGER.info("Received mix decrypt request. [contextId: {}, correlationId: {}]", contextId, correlationId);
 
-		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand exactlyOnceTask = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(Context.MIXING_TALLY_MIX_DEC_ONLINE.toString())
 				.setTask(() -> generateMixDecryptOnlineResponsePayload(mixDecryptOnlineRequestPayload))
 				.setRequestContent(messageBytes)
 				.build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(exactlyOnceTask);
 		LOGGER.debug("Mixing task successfully processed. [contextId: {}]", contextId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);

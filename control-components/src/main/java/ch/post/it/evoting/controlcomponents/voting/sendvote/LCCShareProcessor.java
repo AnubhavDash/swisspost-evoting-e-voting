@@ -29,8 +29,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.Alias;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
@@ -61,7 +61,7 @@ public class LCCShareProcessor {
 	private final RabbitTemplate rabbitTemplate;
 	private final LCCShareService lccShareService;
 	private final ObjectMapper objectMapper;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 	private final SignatureKeystoreService<Alias> signatureKeystoreService;
 	private String responseQueue;
 
@@ -73,13 +73,13 @@ public class LCCShareProcessor {
 			final RabbitTemplate rabbitTemplate,
 			final LCCShareService lccShareService,
 			final CommandService commandService,
-			final ExactlyOnceProcessor exactlyOnceProcessor,
+			final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor,
 			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lccShareService = lccShareService;
 		this.commandService = commandService;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 		this.signatureKeystoreService = signatureKeystoreService;
 	}
 
@@ -113,17 +113,20 @@ public class LCCShareProcessor {
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		LOGGER.info("Received LCC share request. [contextId: {}, correlationId: {}, nodeId: {}]", contextId, correlationId, nodeId);
 
-		final ExactlyOnceTask createLCCShareInput = new ExactlyOnceTask.Builder().setCorrelationId(correlationId).setContextId(contextId)
+		final ExactlyOnceCommand createLCCShareInput = new ExactlyOnceCommand.Builder()
+				.setCorrelationId(correlationId)
+				.setContextId(contextId)
 				.setContext(Context.VOTING_RETURN_CODES_CREATE_LCC_SHARE.toString())
-				.setTask(() -> generateLongReturnCodesSharePayload(combinedPartiallyDecryptedEncryptedPCCPayload)).setRequestContent(messageBytes)
+				.setTask(() -> generateLongReturnCodesSharePayload(combinedPartiallyDecryptedEncryptedPCCPayload))
+				.setRequestContent(messageBytes)
 				.build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(createLCCShareInput);
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(createLCCShareInput);
 		LOGGER.debug("LCC share task successfully processed. [contextId: {}]", electionEventId);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("LCC share response sent. [contextId: {}]", contextId);
+		LOGGER.info("LCC share response sent. [contextIds: {}]", contextIds);
 	}
 
 	private void verifyPayload(final CombinedPartiallyDecryptedEncryptedPCCPayload combinedPartiallyDecryptedEncryptedPCCPayload)

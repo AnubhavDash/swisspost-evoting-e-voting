@@ -31,8 +31,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.CryptolibPayloadSignatureService;
 import ch.post.it.evoting.controlcomponents.ElectionEventService;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeys;
 import ch.post.it.evoting.controlcomponents.keymanagement.ElectionSigningKeysService;
@@ -58,7 +58,7 @@ public class LVCCShareProcessor {
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
 	private final LVCCShareService lvccShareService;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 	private final ElectionSigningKeysService electionSigningKeysService;
 	private final ElectionEventService electionEventService;
 	private final CryptolibPayloadSignatureService payloadSignatureService;
@@ -75,11 +75,11 @@ public class LVCCShareProcessor {
 			final ElectionSigningKeysService electionSigningKeysService,
 			final ElectionEventService electionEventService,
 			final CryptolibPayloadSignatureService payloadSignatureService,
-			final ExactlyOnceProcessor exactlyOnceProcessor) {
+			final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lvccShareService = lvccShareService;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 		this.electionSigningKeysService = electionSigningKeysService;
 		this.electionEventService = electionEventService;
 		this.payloadSignatureService = payloadSignatureService;
@@ -112,20 +112,19 @@ public class LVCCShareProcessor {
 		LOGGER.info("Received create LVCC share request. [contextId: {}, correlationId: {}, nodeId {}]", contextId, correlationId, nodeId);
 
 		// Compute the Long Vote Cast Return Code shares.
-		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder()
+		final ExactlyOnceCommand exactlyOnceCommand = new ExactlyOnceCommand.Builder()
 				.setCorrelationId(correlationId)
 				.setContextId(contextId)
 				.setContext(Context.VOTING_RETURN_CODES_CREATE_LVCC_SHARE.toString())
 				.setTask(() -> generateLongVoteCastReturnCodesSharePayload(confirmationKeyPayload))
 				.setRequestContent(messageBytes)
 				.build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
-		LOGGER.debug("LVCC share task successfully processed. [contextId: {}]", contextId);
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(exactlyOnceCommand);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Create LVCC shares response sent. [contextId: {}]", contextId);
+		LOGGER.info("Create LVCC shares response sent. [contextIds: {}]", contextIds);
 	}
 
 	private void verifyPayloadSignature(final ConfirmationKeyPayload confirmationKeyPayload) {

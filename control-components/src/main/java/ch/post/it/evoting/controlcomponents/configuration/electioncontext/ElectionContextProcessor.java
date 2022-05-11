@@ -26,8 +26,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.controlcomponents.ControlComponentsApplicationBootstrap;
 import ch.post.it.evoting.controlcomponents.ElectionContextService;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceProcessor;
-import ch.post.it.evoting.controlcomponents.ExactlyOnceTask;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommand;
+import ch.post.it.evoting.controlcomponents.ExactlyOnceCommandExecutor;
 import ch.post.it.evoting.controlcomponents.Messages;
 import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayloadSignature;
 import ch.post.it.evoting.domain.Context;
@@ -47,23 +47,22 @@ public class ElectionContextProcessor {
 	private final ObjectMapper objectMapper;
 	private final RabbitTemplate rabbitTemplate;
 	private final ElectionContextService electionContextService;
-	private final ExactlyOnceProcessor exactlyOnceProcessor;
+	private final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor;
 
 	private String responseQueue;
 
 	@Value("${nodeID}")
 	private int nodeId;
 
-	public ElectionContextProcessor(
-			final ObjectMapper objectMapper,
+	public ElectionContextProcessor(final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
 			final ElectionContextService electionContextService,
-			final ExactlyOnceProcessor exactlyOnceProcessor) {
+			final ExactlyOnceCommandExecutor exactlyOnceCommandExecutor) {
 
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.electionContextService = electionContextService;
-		this.exactlyOnceProcessor = exactlyOnceProcessor;
+		this.exactlyOnceCommandExecutor = exactlyOnceCommandExecutor;
 	}
 
 	@PostConstruct
@@ -75,7 +74,7 @@ public class ElectionContextProcessor {
 			+ ".electioncontext.request.queue", autoStartup = "false")
 	public void onMessage(final Message message) throws IOException {
 		final String correlationId = message.getMessageProperties().getCorrelationId();
-		checkNotNull(correlationId);
+		checkNotNull(correlationId, "Correlation Id must not be null.");
 
 		final byte[] messageBytes = message.getBody();
 		final ElectionEventContextPayload electionEventContextPayload = objectMapper.readValue(messageBytes, ElectionEventContextPayload.class);
@@ -83,21 +82,20 @@ public class ElectionContextProcessor {
 		verifyPayloadSignature(electionEventContextPayload);
 
 		final String electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
-		LOGGER.info("Received election event context request. [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
+		LOGGER.info("Received election event context request. [electionEventId: {}, correlationId: {}, nodeId: {}]", electionEventId, correlationId,
+				nodeId);
 
-		final ExactlyOnceTask exactlyOnceTask = new ExactlyOnceTask.Builder()
-				.setCorrelationId(correlationId)
-				.setContextId(electionEventId)
+		final ExactlyOnceCommand exactlyOnceCommand = new ExactlyOnceCommand.Builder()
+				.setCorrelationId(correlationId).setContextId(electionEventId)
 				.setContext(Context.CONFIGURATION_ELECTION_CONTEXT.toString())
 				.setTask(() -> createElectionContextResponse(electionEventContextPayload.getElectionEventContext())).setRequestContent(messageBytes)
 				.build();
-		final byte[] payloadBytes = exactlyOnceProcessor.process(exactlyOnceTask);
-		LOGGER.debug("Election context task successfully processed. [contextId: {}]", electionEventId);
+		final byte[] payloadBytes = exactlyOnceCommandExecutor.process(exactlyOnceCommand);
 
 		final Message responseMessage = Messages.createMessage(correlationId, payloadBytes);
 
 		rabbitTemplate.send(RABBITMQ_EXCHANGE, responseQueue, responseMessage);
-		LOGGER.info("Election event context response sent. [contextId: {}]", electionEventId);
+		LOGGER.info("Election event context response sent. [electionEventId: {}]", electionEventId);
 	}
 
 	private void verifyPayloadSignature(final ElectionEventContextPayload electionEventContextPayload) {

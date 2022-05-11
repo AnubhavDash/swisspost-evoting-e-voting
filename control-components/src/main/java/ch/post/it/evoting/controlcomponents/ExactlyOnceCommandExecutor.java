@@ -23,13 +23,13 @@ import ch.post.it.evoting.distributedprocessing.commands.CommandService;
  * Class for processing requests exactly once.
  */
 @Service
-public class ExactlyOnceProcessor {
+public class ExactlyOnceCommandExecutor {
 
 	private final CommandService commandService;
 	@Value("${nodeID}")
 	private int nodeId;
 
-	public ExactlyOnceProcessor(final CommandService commandService) {
+	public ExactlyOnceCommandExecutor(final CommandService commandService) {
 		this.commandService = commandService;
 	}
 
@@ -41,19 +41,19 @@ public class ExactlyOnceProcessor {
 	 * <li>Otherwise the request is processed and the response is persisted and returned.</li>
 	 * </ul>
 	 *
-	 * @param exactlyOnceTask The exactlyOnceTask to be processed.
+	 * @param exactlyOnceCommand The exactlyOnceCommand to be processed.
 	 * @return the result of the processing as a byte array.
-	 * @throws NullPointerException  if the exactlyOnceTask is null.
+	 * @throws NullPointerException  if the exactlyOnceCommand is null.
 	 * @throws IllegalStateException if the request could not be processed correctly.
 	 */
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
-	public byte[] process(final ExactlyOnceTask exactlyOnceTask) {
-		checkNotNull(exactlyOnceTask);
-		final String correlationId = exactlyOnceTask.getCorrelationId();
-		final String contextId = exactlyOnceTask.getContextId();
-		final String context = exactlyOnceTask.getContext();
-		final Callable<byte[]> task = exactlyOnceTask.getTask();
-		final byte[] requestContent = exactlyOnceTask.getRequestContent();
+	public byte[] process(final ExactlyOnceCommand exactlyOnceCommand) {
+		checkNotNull(exactlyOnceCommand);
+		final String correlationId = exactlyOnceCommand.getCorrelationId();
+		final String contextId = exactlyOnceCommand.getContextId();
+		final String context = exactlyOnceCommand.getContext();
+		final Callable<byte[]> task = exactlyOnceCommand.getTask();
+		final byte[] requestContent = exactlyOnceCommand.getRequestContent();
 
 		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)

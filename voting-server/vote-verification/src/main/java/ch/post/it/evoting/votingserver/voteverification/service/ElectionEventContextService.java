@@ -66,7 +66,6 @@ public class ElectionEventContextService {
 	 * Saves the election event context and uploads it to the control components.
 	 *
 	 * @param electionEventContextPayload the request payload.
-	 * @return the ElectionContextResponsePayloads of all the control components.
 	 * @throws DuplicateEntryException if the election event context is already saved in the database.
 	 * @throws UncheckedIOException    if an error occurs while serializing the election event context.
 	 * @throws RetrofitException       if an error occurs while saving from the message broker orchestrator.
