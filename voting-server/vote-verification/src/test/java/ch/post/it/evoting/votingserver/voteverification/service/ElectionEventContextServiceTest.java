@@ -17,8 +17,6 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -32,7 +30,6 @@ import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevelConfig;
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
@@ -58,7 +55,6 @@ class ElectionEventContextServiceTest {
 
 	private static ElectionEventContextService electionEventContextService;
 	private static ElectionEventContextPayload electionEventContextPayload;
-	private static List<ElectionContextResponsePayload> electionContextResponsePayloads;
 	private static ElectionEventContext electionEventContext;
 	private static String tenantId;
 	private static String electionEventId;
@@ -69,13 +65,9 @@ class ElectionEventContextServiceTest {
 		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
 		final URL electionContextPayloadUrl = ElectionEventContextServiceTest.class.getResource(
 				"/electionEventContextServiceTest/election-event-context-payload.json");
-		final URL electionContextResponsePayloadUrl = ElectionEventContextServiceTest.class.getResource(
-				"/electionEventContextServiceTest/election-context-response-payloads.json");
 		try (MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			electionEventContextPayload = mapper.readValue(electionContextPayloadUrl, ElectionEventContextPayload.class);
-			electionContextResponsePayloads = Arrays.asList(
-					mapper.readValue(electionContextResponsePayloadUrl, ElectionContextResponsePayload[].class));
 		}
 		electionEventContext = electionEventContextPayload.getElectionEventContext();
 		electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
@@ -128,19 +120,15 @@ class ElectionEventContextServiceTest {
 	@Test
 	@DisplayName("Saving a valid election event context does not throw")
 	void savingValidElectionEventContextDoesNotThrow() throws IOException, DuplicateEntryException {
-		final Response<List<ElectionContextResponsePayload>> electionContextResponsePayloadsSuccess = Response.success(
-				electionContextResponsePayloads);
-		final Call<List<ElectionContextResponsePayload>> callMockElectionContextResponsePayloads = (Call<List<ElectionContextResponsePayload>>) mock(
-				Call.class);
-		when(callMockElectionContextResponsePayloads.execute()).thenReturn(electionContextResponsePayloadsSuccess);
-		when(messageBrokerOrchestratorClient.saveElectionEventContext(any(), any())).thenReturn(callMockElectionContextResponsePayloads);
+		@SuppressWarnings("unchecked")
+		final Call<Void> callMockElectionContextResponsePayloads = (Call<Void>) mock(Call.class);
+		when(callMockElectionContextResponsePayloads.execute()).thenReturn(Response.success(null));
+		when(messageBrokerOrchestratorClient.uploadElectionEventContext(any(), any())).thenReturn(callMockElectionContextResponsePayloads);
 
-		final List<ElectionContextResponsePayload> result = assertDoesNotThrow(
-				() -> electionEventContextService.saveElectionEventContext(electionEventContextPayload));
+		assertDoesNotThrow(() -> electionEventContextService.saveElectionEventContext(electionEventContextPayload));
 
 		verify(electionEventContextRepository, times(1)).save(any());
-		verify(messageBrokerOrchestratorClient, times(1)).saveElectionEventContext(any(), any());
-		assertEquals(electionContextResponsePayloads, result);
+		verify(messageBrokerOrchestratorClient, times(1)).uploadElectionEventContext(any(), any());
 	}
 
 	@Test
@@ -170,7 +158,7 @@ class ElectionEventContextServiceTest {
 
 	@Test
 	@DisplayName("Retrieving the voting client public keys for a saved election event context does not throw")
-	void retrievingSavedElectionEventContextDoesNotThrow() throws ResourceNotFoundException, JsonProcessingException {
+	void retrievingSavedElectionEventContextDoesNotThrow() throws ResourceNotFoundException {
 		final VotingClientPublicKeys expected = new VotingClientPublicKeys(electionEventContextPayload.getEncryptionGroup(),
 				electionEventContext.getElectionPublicKey(), electionEventContext.getChoiceReturnCodesEncryptionPublicKey());
 

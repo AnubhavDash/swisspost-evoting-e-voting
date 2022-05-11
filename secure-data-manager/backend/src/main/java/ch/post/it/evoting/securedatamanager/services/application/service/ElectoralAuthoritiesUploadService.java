@@ -3,17 +3,12 @@
  */
 package ch.post.it.evoting.securedatamanager.services.application.service;
 
-import static ch.post.it.evoting.securedatamanager.commons.Constants.NODE_IDS;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import javax.json.Json;
 import javax.json.JsonArray;
@@ -25,7 +20,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
 import ch.post.it.evoting.securedatamanager.commons.PathResolver;
@@ -136,18 +130,11 @@ public class ElectoralAuthoritiesUploadService {
 
 		final ElectionEventContextPayload electionEventContextPayload = electionEventContextPayloadService.load(electionEventId);
 
-		final List<ElectionContextResponsePayload> electionContextResponsePayloads =
-				electoralAuthorityUploadRepository.uploadElectionEventContextData(electionEventContextPayload);
+		final boolean isUploaded = electoralAuthorityUploadRepository.uploadElectionEventContextData(electionEventContextPayload);
 
-		// Ensure we received all payloads corresponding to the node ids.
-		final List<Integer> payloadsNodeIds = electionContextResponsePayloads.stream()
-				.map(ElectionContextResponsePayload::getNodeId)
-				.collect(Collectors.toList());
-
-		if (NODE_IDS.size() != payloadsNodeIds.size() || !new HashSet<>(payloadsNodeIds).containsAll(NODE_IDS)) {
+		if (!isUploaded) {
 			throw new IllegalStateException(
-					String.format("Wrong number of election event context response payloads. [required node ids: %s, found: %s]", NODE_IDS,
-							payloadsNodeIds));
+					String.format("Request for uploading election event context failed. [electionEventId: %s]", electionEventId));
 		}
 
 		LOGGER.info("Successfully uploaded election event context payload. [electionEventId: {}]", electionEventId);

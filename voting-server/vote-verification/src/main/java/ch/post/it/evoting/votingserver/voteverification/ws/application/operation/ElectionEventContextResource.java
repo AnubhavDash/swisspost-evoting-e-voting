@@ -7,7 +7,6 @@ import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidat
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
-import java.util.List;
 
 import javax.ejb.Stateless;
 import javax.inject.Inject;
@@ -29,7 +28,6 @@ import org.slf4j.LoggerFactory;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mixnet.exceptions.FailedValidationException;
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationExceptionMessages;
@@ -76,9 +74,8 @@ public class ElectionEventContextResource {
 
 		tackIdInstance.setTrackId(trackingId);
 
-		final List<ElectionContextResponsePayload> electionContextResponsePayloads;
 		try {
-			electionContextResponsePayloads = electionEventContextService.saveElectionEventContext(electionEventContextPayload);
+			electionEventContextService.saveElectionEventContext(electionEventContextPayload);
 		} catch (DuplicateEntryException e) {
 			LOGGER.warn("Duplicate entry tried to be inserted. [electionEventId: {}]", electionEventId);
 			return Response.noContent().build();
@@ -87,9 +84,9 @@ public class ElectionEventContextResource {
 			return Response.status(e.getHttpCode()).build();
 		}
 
-		LOGGER.info("Successfully saved the election event context. [electionEventId: {}]", electionEventId);
+		LOGGER.info("Successfully uploaded and saved the election event context. [electionEventId: {}]", electionEventId);
 
-		return Response.ok(electionContextResponsePayloads).build();
+		return Response.ok().build();
 	}
 
 	@Path("/electioncontext/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}")

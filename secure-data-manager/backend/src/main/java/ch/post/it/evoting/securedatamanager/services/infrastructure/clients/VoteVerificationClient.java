@@ -3,12 +3,9 @@
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.clients;
 
-import java.util.List;
-
 import javax.validation.constraints.NotNull;
 import javax.ws.rs.core.MediaType;
 
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.domain.configuration.ReturnCodesMappingTablePayload;
 import ch.post.it.evoting.securedatamanager.commons.Constants;
@@ -26,45 +23,48 @@ public interface VoteVerificationClient {
 	@POST("codesmappingdata/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
 	Call<ResponseBody> saveCodesMappingData(
 			@Path(Constants.TENANT_ID)
-					String tenantId,
+			final String tenantId,
 			@Path(Constants.ELECTION_EVENT_ID)
-					String electionEventId,
+			final String electionEventId,
 			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
-					String verificationCardSetId,
+			final String verificationCardSetId,
 			@Path(Constants.ADMIN_BOARD_ID)
-					String adminBoardId, @NotNull
-	@Body
-			RequestBody body);
+			final String adminBoardId,
+			@NotNull
+			@Body
+			final RequestBody body);
 
 	@POST("verificationcarddata/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
 	Call<ResponseBody> saveVerificationCardData(
 			@Path(Constants.TENANT_ID)
-					String tenantId,
+			final String tenantId,
 			@Path(Constants.ELECTION_EVENT_ID)
-					String electionEventId,
+			final String electionEventId,
 			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
-					String votingCardSetId,
+			final String votingCardSetId,
 			@Path(Constants.ADMIN_BOARD_ID)
-					String adminBoardId, @NotNull
-	@Body
-			RequestBody body);
+			final String adminBoardId,
+			@NotNull
+			@Body
+			final RequestBody body);
 
 	@POST("verificationcardsetdata/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
 	Call<ResponseBody> saveVerificationCardSetData(
 			@Path(Constants.TENANT_ID)
-					String tenantId,
+			final String tenantId,
 			@Path(Constants.ELECTION_EVENT_ID)
-					String electionEventId,
+			final String electionEventId,
 			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
-					String votingCardSetId,
+			final String votingCardSetId,
 			@Path(Constants.ADMIN_BOARD_ID)
-					String adminBoardId, @NotNull
-	@Body
-			RequestBody body);
+			final String adminBoardId,
+			@NotNull
+			@Body
+			final RequestBody body);
 
 	@POST("api/v1/configuration/electioncontext/electionevent/{electionEventId}")
 	@Headers("Accept:" + MediaType.APPLICATION_JSON)
-	Call<List<ElectionContextResponsePayload>> saveElectionEventContext(
+	Call<Void> uploadElectionEventContext(
 			@Path(Constants.ELECTION_EVENT_ID)
 			final String electionEventId,
 			@Body

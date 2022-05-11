@@ -51,14 +51,14 @@ public class LongVoteCastReturnCodesAllowListsController {
 		validateUUID(electionEventId);
 		final String correlationId = UUID.randomUUID().toString();
 
-		LOGGER.info("Transferring long vote cast return codes allow lists... [contextId: {}, correlationId: {}]", electionEventId, correlationId);
+		LOGGER.info("Uploading long vote cast return codes allow lists... [contextId: {}, correlationId: {}]", electionEventId, correlationId);
 
 		broadcastProducerService.sendMessagesAwaitingNotification(
 				electionEventId,
 				Context.CONFIGURATION_SETUP_VOTING_LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS,
 				longVoteCastReturnCodesAllowListsPayload, LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_REQUEST_PATTERN, this::deserializePayload);
 
-		LOGGER.info("Successfully transferred long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId,
+		LOGGER.info("Successfully uploaded long vote cast return codes allow lists. [contextId: {}, correlationId: {}]", electionEventId,
 				correlationId);
 	}
 

@@ -8,7 +8,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.security.PrivateKey;
-import java.util.List;
 
 import javax.json.JsonObject;
 import javax.ws.rs.client.ClientBuilder;
@@ -25,7 +24,6 @@ import org.springframework.stereotype.Repository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.domain.election.validation.ValidationResult;
 import ch.post.it.evoting.securedatamanager.services.application.service.KeyStoreService;
@@ -117,27 +115,22 @@ public class ElectoralAuthorityUploadRepository {
 	 * Uploads the election event context payload to the vote verification.
 	 *
 	 * @param electionEventContextPayload the election event context payload to upload. Must be non-null.
-	 * @return the collected list of {@link ElectionContextResponsePayload} responses.
+	 * @return true if the upload was successful, false otherwise.
 	 * @throws NullPointerException if the election event context payload is null.
 	 */
-	public List<ElectionContextResponsePayload> uploadElectionEventContextData(final ElectionEventContextPayload electionEventContextPayload) {
+	public boolean uploadElectionEventContextData(final ElectionEventContextPayload electionEventContextPayload) {
 		checkNotNull(electionEventContextPayload);
 
 		final String electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
 
-		final retrofit2.Response<List<ElectionContextResponsePayload>> response;
+		final retrofit2.Response<Void> response;
 		try {
-			response = getVoteVerificationClient().saveElectionEventContext(electionEventId, electionEventContextPayload).execute();
+			response = getVoteVerificationClient().uploadElectionEventContext(electionEventId, electionEventContextPayload).execute();
 		} catch (IOException e) {
 			throw new UncheckedIOException("Failed to communicate with vote verification.", e);
 		}
 
-		if (!response.isSuccessful()) {
-			throw new IllegalStateException(
-					String.format("Request for saving election event context failed. [electionEventId: %s]", electionEventId));
-		}
-
-		return response.body();
+		return response.isSuccessful();
 	}
 
 	/**

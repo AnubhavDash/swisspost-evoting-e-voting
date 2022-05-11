@@ -3,12 +3,12 @@
  */
 package ch.post.it.evoting.votingserver.messagebrokerorchestrator.configuration.setupvoting;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
 import static ch.post.it.evoting.domain.SharedQueue.ELECTION_CONTEXT_REQUEST_PATTERN;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
@@ -45,21 +45,23 @@ public class ElectionEventContextController {
 	}
 
 	@PostMapping("/electionevent/{electionEventId}")
-	public List<ElectionContextResponsePayload> getElectionContextPayloads(
+	public void uploadElectionEventContextPayload(
 			@PathVariable
 			final String electionEventId,
 			@RequestBody
-			final ElectionEventContextPayload electionEventContextPayload)
-			throws ExecutionException, InterruptedException, TimeoutException {
+			final ElectionEventContextPayload electionEventContextPayload) throws ExecutionException, InterruptedException, TimeoutException {
 
-		checkNotNull(electionEventId, "Election event Id must not be null");
-		checkNotNull(electionEventContextPayload, "Election event context payload must not be null");
+		validateUUID(electionEventId);
+		checkNotNull(electionEventContextPayload);
+
 		final String correlationId = UUID.randomUUID().toString();
 
-		LOGGER.info("Processing election event context. [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
+		LOGGER.info("Uploading election event context... [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
 
-		return broadcastProducerService.sendMessagesAwaitingNotification(electionEventId, Context.CONFIGURATION_ELECTION_CONTEXT,
+		broadcastProducerService.sendMessagesAwaitingNotification(electionEventId, Context.CONFIGURATION_ELECTION_CONTEXT,
 				electionEventContextPayload, ELECTION_CONTEXT_REQUEST_PATTERN, this::deserializePayload);
+
+		LOGGER.info("Successfully uploaded election event context. [electionEventId: {}, correlationId: {}]", electionEventId, correlationId);
 	}
 
 	private ElectionContextResponsePayload deserializePayload(final byte[] payload) {

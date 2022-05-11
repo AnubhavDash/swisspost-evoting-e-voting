@@ -75,10 +75,7 @@ class ElectionEventContextControllerIT extends IntegrationTestSupport {
 					.accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML)
 					.bodyValue(requestPayload)
 					.exchange()
-					.expectStatus().isOk()
-					.expectBody()
-					.jsonPath("$..electionEventId").hasJsonPath()
-					.jsonPath("$..nodeId").value(Matchers.hasSize(4));
+					.expectStatus().isOk();
 
 			webClientCountDownLatch.countDown();
 		});

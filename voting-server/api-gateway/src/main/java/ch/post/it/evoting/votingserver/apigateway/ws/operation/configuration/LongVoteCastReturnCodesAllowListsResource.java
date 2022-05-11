@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.votingserver.apigateway.ws.operation.configuration;
 
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.UUIDValidations.validateUUID;
+
 import java.io.InputStream;
 
 import javax.ejb.Stateless;
@@ -77,6 +79,7 @@ public class LongVoteCastReturnCodesAllowListsResource {
 			final InputStream longVoteCastReturnCodesAllowListsRequestPayload,
 			@Context
 			final HttpServletRequest request) {
+		validateUUID(electionEventId);
 
 		final RequestBody body = new InputStreamTypedOutput(MediaType.APPLICATION_JSON, longVoteCastReturnCodesAllowListsRequestPayload);
 

@@ -16,8 +16,6 @@ import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.Response;
@@ -36,7 +34,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevelConfig;
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ApplicationException;
@@ -51,7 +48,6 @@ import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventCon
 class ElectionEventContextResourceTest {
 
 	private static ElectionEventContextPayload electionEventContextPayload;
-	private static List<ElectionContextResponsePayload> electionContextResponsePayloads;
 	private static String tenantId;
 	private static String electionEventId;
 	private static String verificationCardSetId;
@@ -74,13 +70,9 @@ class ElectionEventContextResourceTest {
 		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
 		final URL electionContextPayloadUrl = ElectionEventContextResourceTest.class.getResource(
 				"/electionEventContextServiceTest/election-event-context-payload.json");
-		final URL electionContextResponsePayloadUrl = ElectionEventContextResourceTest.class.getResource(
-				"/electionEventContextServiceTest/election-context-response-payloads.json");
 		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
 			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevel.TESTING_ONLY);
 			electionEventContextPayload = mapper.readValue(electionContextPayloadUrl, ElectionEventContextPayload.class);
-			electionContextResponsePayloads = Arrays.asList(
-					mapper.readValue(electionContextResponsePayloadUrl, ElectionContextResponsePayload[].class));
 		}
 
 		electionEventId = electionEventContextPayload.getElectionEventContext().getElectionEventId();
@@ -92,15 +84,12 @@ class ElectionEventContextResourceTest {
 	@DisplayName("save election event context with valid parameters")
 	void saveElectionEventContextHappyPath() throws ResourceNotFoundException, DuplicateEntryException, ApplicationException {
 
-		when(electionEventContextService.saveElectionEventContext(electionEventContextPayload)).thenReturn(electionContextResponsePayloads);
-
 		final Response response = electionEventContextResource.saveElectionEventContext(electionEventId, trackingId, electionEventContextPayload,
 				mockServletRequest);
 
 		verify(electionEventContextService, times(1)).saveElectionEventContext(any());
 
 		assertNotNull(response);
-		assertEquals(electionContextResponsePayloads, response.getEntity());
 		assertEquals(200, response.getStatus());
 	}
 

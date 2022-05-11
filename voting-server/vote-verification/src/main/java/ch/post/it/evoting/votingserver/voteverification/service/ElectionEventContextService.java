@@ -9,7 +9,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.math.BigInteger;
-import java.util.List;
 
 import javax.ejb.Stateless;
 import javax.inject.Inject;
@@ -22,7 +21,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.domain.configuration.ElectionContextResponsePayload;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
 import ch.post.it.evoting.domain.election.EncryptionParameters;
@@ -65,7 +63,7 @@ public class ElectionEventContextService {
 	}
 
 	/**
-	 * Saves the election event context.
+	 * Saves the election event context and uploads it to the control components.
 	 *
 	 * @param electionEventContextPayload the request payload.
 	 * @return the ElectionContextResponsePayloads of all the control components.
@@ -73,7 +71,7 @@ public class ElectionEventContextService {
 	 * @throws UncheckedIOException    if an error occurs while serializing the election event context.
 	 * @throws RetrofitException       if an error occurs while saving from the message broker orchestrator.
 	 */
-	public List<ElectionContextResponsePayload> saveElectionEventContext(final ElectionEventContextPayload electionEventContextPayload)
+	public void saveElectionEventContext(final ElectionEventContextPayload electionEventContextPayload)
 			throws DuplicateEntryException, RetrofitException {
 		checkNotNull(electionEventContextPayload);
 
@@ -83,12 +81,11 @@ public class ElectionEventContextService {
 		electionEventContextRepository.save(getElectionEventContextEntity(electionEventContextPayload.getElectionEventContext()));
 		LOGGER.info("Election event context successfully saved in vote verification. [electionEventId: {}]", electionEventId);
 
-		// save election event context in control components
-		List<ElectionContextResponsePayload> electionContextResponsePayloads = RetrofitConsumer.processResponse(
-				messageBrokerOrchestratorClient.saveElectionEventContext(electionEventId, electionEventContextPayload));
-		LOGGER.info("Election event context successfully saved in control components. [electionEventId: {}]", electionEventId);
+		// upload election event context to control components
+		RetrofitConsumer.processResponse(
+				messageBrokerOrchestratorClient.uploadElectionEventContext(electionEventId, electionEventContextPayload));
 
-		return electionContextResponsePayloads;
+		LOGGER.info("Election event context successfully uploaded to the control components. [electionEventId: {}]", electionEventId);
 	}
 
 	/**
