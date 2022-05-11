@@ -42,10 +42,10 @@ import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.election.model.messaging.PayloadSignatureException;
+import ch.post.it.evoting.domain.voting.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKey;
 import ch.post.it.evoting.domain.voting.confirmvote.ConfirmationKeyPayload;
-import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
-import ch.post.it.evoting.domain.voting.sendvote.LongVoteCastReturnCodesShare;
+import ch.post.it.evoting.domain.voting.confirmvote.LongVoteCastReturnCodesShare;
 
 /**
  * Consumes the messages asking for the Long Vote Cast Return Codes Share.

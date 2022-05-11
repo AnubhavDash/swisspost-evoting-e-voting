@@ -39,7 +39,7 @@ import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
 import ch.post.it.evoting.domain.returncodes.VoteAndComputeResults;
-import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
+import ch.post.it.evoting.domain.voting.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.domain.model.platform.PlatformCAEntity;

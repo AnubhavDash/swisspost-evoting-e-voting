@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.domain.voting.sendvote;
+package ch.post.it.evoting.domain.voting;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -36,7 +36,7 @@ public abstract class LongReturnCodesShare extends CorrelatedSupport implements 
 	@JsonProperty
 	private final int nodeId;
 
-	LongReturnCodesShare(final UUID correlationId, final String electionEventId, final String verificationCardSetId,
+	public LongReturnCodesShare(final UUID correlationId, final String electionEventId, final String verificationCardSetId,
 			final String verificationCardId, final String requestId, final boolean isCastCode, final int nodeId) {
 
 		super(checkNotNull(correlationId));

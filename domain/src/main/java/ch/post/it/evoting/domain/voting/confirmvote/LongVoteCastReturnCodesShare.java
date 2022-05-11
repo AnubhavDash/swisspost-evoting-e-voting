@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.domain.voting.sendvote;
+package ch.post.it.evoting.domain.voting.confirmvote;
 
 import static ch.post.it.evoting.cryptoprimitives.utils.ConversionService.integerToString;
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -19,6 +19,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
+import ch.post.it.evoting.domain.voting.LongReturnCodesShare;
 
 @JsonDeserialize(as = LongVoteCastReturnCodesShare.class)
 @JsonPropertyOrder({ "correlationId", "electionEventId", "verificationCardSetId", "verificationCardId", "requestId", "isCastCode", "nodeId",

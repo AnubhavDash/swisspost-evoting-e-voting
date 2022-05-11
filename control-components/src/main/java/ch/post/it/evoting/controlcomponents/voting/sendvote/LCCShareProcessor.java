@@ -7,13 +7,13 @@ import static ch.post.it.evoting.controlcomponents.ControlComponentsApplicationB
 import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.CREATE_LCC_SHARE_RESPONSE_PATTERN;
 import static com.google.common.base.Preconditions.checkNotNull;
+import static com.google.common.base.Preconditions.checkState;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.security.SignatureException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import javax.annotation.PostConstruct;
 
@@ -37,14 +37,15 @@ import ch.post.it.evoting.cryptoprimitives.domain.signature.CryptoPrimitivesPayl
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystoreService;
 import ch.post.it.evoting.distributedprocessing.commands.Command;
-import ch.post.it.evoting.distributedprocessing.commands.CommandRepository;
+import ch.post.it.evoting.distributedprocessing.commands.CommandId;
+import ch.post.it.evoting.distributedprocessing.commands.CommandService;
 import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.Context;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
+import ch.post.it.evoting.domain.voting.LongReturnCodesShare;
+import ch.post.it.evoting.domain.voting.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.CombinedPartiallyDecryptedEncryptedPCCPayload;
-import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesShare;
-import ch.post.it.evoting.domain.voting.sendvote.LongReturnCodesSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCPayload;
 
@@ -56,7 +57,7 @@ public class LCCShareProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LCCShareProcessor.class);
 
-	private final CommandRepository commandRepository;
+	private final CommandService commandService;
 	private final RabbitTemplate rabbitTemplate;
 	private final LCCShareService lccShareService;
 	private final ObjectMapper objectMapper;
@@ -71,13 +72,13 @@ public class LCCShareProcessor {
 			final ObjectMapper objectMapper,
 			final RabbitTemplate rabbitTemplate,
 			final LCCShareService lccShareService,
-			final CommandRepository commandRepository,
+			final CommandService commandService,
 			final ExactlyOnceProcessor exactlyOnceProcessor,
 			final SignatureKeystoreService<Alias> signatureKeystoreService) {
 		this.objectMapper = objectMapper;
 		this.rabbitTemplate = rabbitTemplate;
 		this.lccShareService = lccShareService;
-		this.commandRepository = commandRepository;
+		this.commandService = commandService;
 		this.exactlyOnceProcessor = exactlyOnceProcessor;
 		this.signatureKeystoreService = signatureKeystoreService;
 	}
@@ -139,11 +140,18 @@ public class LCCShareProcessor {
 
 		// Retrieve the partially decrypted encrypted PCC previously computed.
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
-		final Optional<Command> command = commandRepository.findByContextIdAndContextAndNodeId(contextId,
-				Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString(), nodeId);
-		final PartiallyDecryptedEncryptedPCC previouslyComputedPCCPayload = objectMapper.readValue(
-				command.orElseThrow(() -> new IllegalStateException(String.format("Command not found. [contextIds: %s]", contextIds)))
-						.getResponsePayload(), PartiallyDecryptedEncryptedPCCPayload.class).getPartiallyDecryptedEncryptedPCC();
+		final CommandId commandId = CommandId.builder()
+				.contextId(contextId)
+				.context(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
+				.nodeId(nodeId)
+				.build();
+		final List<Command> command = commandService.findSemanticallyIdenticalCommand(commandId);
+		checkState(command.size() == 1,
+				"There was a problem with exactly once processing, multiple semantically identical partial decrypt PCC were saved. "
+						+ "[contextId: {}, nodeId: {}]", contextId, nodeId);
+		final PartiallyDecryptedEncryptedPCC previouslyComputedPCCPayload = objectMapper.readValue(command.get(0).getResponsePayload(),
+						PartiallyDecryptedEncryptedPCCPayload.class)
+				.getPartiallyDecryptedEncryptedPCC();
 
 		// Get the partially decrypted encrypted PCC corresponding to this node id.
 		final PartiallyDecryptedEncryptedPCCPayload receivedPCCPayload = combinedPartiallyDecryptedEncryptedPCCPayload.getPartiallyDecryptedEncryptedPCCPayloads()

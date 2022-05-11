@@ -72,7 +72,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 	@DisplayName("processExactlyOnce with process throwing an exception does roll back correctly")
 	void testProcessExactlyOnceWithProcessThrowingExceptionRollsBackCorrectly() throws JsonProcessingException {
 
-		final CommandId commandId = new CommandId.Builder()
+		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)
 				.context(context)
 				.correlationId(correlationId)
@@ -114,7 +114,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 				.setRequestContent(testPayloadBytes)
 				.build();
 
-		final CommandId commandId = new CommandId.Builder()
+		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)
 				.context(context)
 				.correlationId(correlationId)
@@ -136,7 +136,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 		final byte[] testPayloadBytes = objectMapper.writeValueAsBytes(testPayload);
 		final Callable<byte[]> callable = () -> getTestPayloadBytes(testPayload);
 
-		final CommandId commandId = new CommandId.Builder()
+		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)
 				.context(context)
 				.correlationId(correlationId)
@@ -192,7 +192,7 @@ class ExactlyOnceProcessorTest extends WithKeyStoreTest {
 				.setRequestContent(payloadBytes)
 				.build();
 
-		final CommandId commandId = new CommandId.Builder()
+		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)
 				.context(context)
 				.correlationId(correlationId)

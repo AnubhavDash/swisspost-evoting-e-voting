@@ -7,6 +7,12 @@ public class SharedQueue {
 	public static final String CREATE_LVCC_SHARE_REQUEST_PATTERN = "voting.return-codes.CreateLVCCShareRequest.";
 	public static final String CREATE_LVCC_SHARE_RESPONSE_PATTERN = "voting.return-codes.CreateLVCCShareResponse.";
 
+	public static final String CREATE_LVCC_SHARE_HASH_REQUEST_PATTERN = "voting.return-codes.CreateLVCCShareHashRequest.";
+	public static final String CREATE_LVCC_SHARE_HASH_RESPONSE_PATTERN = "voting.return-codes.CreateLVCCShareHashResponse.";
+
+	public static final String VERIFY_LVCC_SHARE_HASH_REQUEST_PATTERN = "voting.return-codes.VerifyLVCCShareHashRequest.";
+	public static final String VERIFY_LVCC_SHARE_HASH_RESPONSE_PATTERN = "voting.return-codes.VerifyLVCCShareHashResponse.";
+
 	public static final String CREATE_LCC_SHARE_REQUEST_PATTERN = "voting.return-codes.CreateLCCShareRequest.";
 	public static final String CREATE_LCC_SHARE_RESPONSE_PATTERN = "voting.return-codes.CreateLCCShareResponse.";
 
@@ -54,6 +60,10 @@ public class SharedQueue {
 			return LONG_VOTE_CAST_RETURN_CODES_ALLOW_LISTS_RESPONSE_PATTERN;
 		case "NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN":
 			return NEW_ORCHESTRATOR_MIX_DEC_ONLINE_RESPONSE_PATTERN;
+		case "CREATE_LVCC_SHARE_HASH_RESPONSE_PATTERN":
+			return CREATE_LVCC_SHARE_HASH_RESPONSE_PATTERN;
+		case "VERIFY_LVCC_SHARE_HASH_RESPONSE_PATTERN":
+			return VERIFY_LVCC_SHARE_HASH_RESPONSE_PATTERN;
 		default:
 			throw new IllegalArgumentException(String.format("Unknown shared queue name provided. [provided name: %s]", name));
 		}

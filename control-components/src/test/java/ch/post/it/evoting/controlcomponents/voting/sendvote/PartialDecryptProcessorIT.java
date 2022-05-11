@@ -172,7 +172,7 @@ class PartialDecryptProcessorIT extends VotingIntegrationTestBase {
 
 		final String contextId = String.join("-", Arrays.asList(electionEventId, verificationCardSetId, verificationCardId));
 		final CommandId commandId =
-				new CommandId.Builder()
+				CommandId.builder()
 						.contextId(contextId)
 						.context(Context.VOTING_RETURN_CODES_PARTIAL_DECRYPT_PCC.toString())
 						.correlationId(correlationId)

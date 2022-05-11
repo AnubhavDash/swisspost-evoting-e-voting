@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.votingserver.messagebrokerorchestrator.configuration.electioncontext;
+package ch.post.it.evoting.votingserver.messagebrokerorchestrator.configuration.setupvoting;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 

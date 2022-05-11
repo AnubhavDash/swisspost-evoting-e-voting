@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-package ch.post.it.evoting.domain.voting.sendvote;
+package ch.post.it.evoting.domain.voting;
 
 import java.io.IOException;
 
@@ -13,6 +13,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.domain.voting.confirmvote.LongVoteCastReturnCodesShare;
+import ch.post.it.evoting.domain.voting.sendvote.LongChoiceReturnCodesShare;
 
 public class LongReturnCodesShareDeserializer extends JsonDeserializer<LongReturnCodesShare> {
 

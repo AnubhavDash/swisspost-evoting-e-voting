@@ -139,7 +139,7 @@ class ElectionContextProcessorIT extends VotingIntegrationTestBase {
 		verify(electionContextService, times(1)).save(any());
 
 		final CommandId commandId =
-				new CommandId.Builder()
+				CommandId.builder()
 						.contextId(electionEventId)
 						.context(Context.CONFIGURATION_ELECTION_CONTEXT.toString())
 						.correlationId(correlationId)

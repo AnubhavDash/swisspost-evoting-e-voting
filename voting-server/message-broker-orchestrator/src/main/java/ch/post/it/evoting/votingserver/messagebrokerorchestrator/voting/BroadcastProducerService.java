@@ -69,6 +69,7 @@ public class BroadcastProducerService {
 	 * @param context        the context in which the contributions are collected. Must be non-null.
 	 * @param requestPayload the payload used for calculating the contributions. Must be non-null.
 	 * @param queuePattern   the name pattern of the queues to which the request has to be sent. Must be non-null.
+	 * @param deserialization a function to deserialize the returned payload
 	 * @return a list of the collected contributions
 	 * @throws ExecutionException   if the handling of the requests encountered an exception.
 	 * @throws InterruptedException if the waiting was interrupted.

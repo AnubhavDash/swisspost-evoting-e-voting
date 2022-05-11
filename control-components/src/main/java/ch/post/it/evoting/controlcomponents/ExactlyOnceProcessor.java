@@ -4,9 +4,10 @@
 package ch.post.it.evoting.controlcomponents;
 
 import static com.google.common.base.Preconditions.checkNotNull;
+import static com.google.common.base.Preconditions.checkState;
 
 import java.util.Arrays;
-import java.util.Optional;
+import java.util.List;
 import java.util.concurrent.Callable;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -54,20 +55,21 @@ public class ExactlyOnceProcessor {
 		final Callable<byte[]> task = exactlyOnceTask.getTask();
 		final byte[] requestContent = exactlyOnceTask.getRequestContent();
 
-		final CommandId commandId = new CommandId.Builder()
+		final CommandId commandId = CommandId.builder()
 				.contextId(contextId)
 				.context(context)
 				.correlationId(correlationId)
 				.nodeId(nodeId)
 				.build();
-		final Optional<Command> identicalCommand = commandService.findSemanticallyIdenticalCommand(commandId);
+		final List<Command> identicalCommand = commandService.findSemanticallyIdenticalCommand(commandId);
+		checkState(identicalCommand.size() <= 1, "There was a problem with exactly once processing, multiple semantically identical commands exist.");
 
 		byte[] result;
-		if (identicalCommand.isPresent()) {
-			final byte[] requestPayload = identicalCommand.get().getRequestPayload();
+		if (identicalCommand.size() == 1) {
+			final byte[] requestPayload = identicalCommand.get(0).getRequestPayload();
 			// Check if the identical command request payload is the same as the new request payload.
 			if (Arrays.equals(requestContent, requestPayload)) {
-				return identicalCommand.get().getResponsePayload();
+				return identicalCommand.get(0).getResponsePayload();
 			} else {
 				final String errorMessage = String.format(
 						"Similar request previously treated but for different request payload. [correlationId: %s, contextId: %s, context: %s, nodeId: %s]",
