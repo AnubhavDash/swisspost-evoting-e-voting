@@ -8,7 +8,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.math.BigInteger;
 
 import javax.ejb.Stateless;
 import javax.inject.Inject;
@@ -23,17 +22,14 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKe
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
 import ch.post.it.evoting.domain.configuration.ElectionEventContextPayload;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryException;
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitException;
 import ch.post.it.evoting.votingserver.voteverification.domain.common.VotingClientPublicKeys;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContent;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContentRepository;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventContextEntity;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventContextRepository;
+import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventEntity;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
 
 /**
@@ -48,17 +44,17 @@ public class ElectionEventContextService {
 
 	private final ObjectMapper objectMapper;
 	private final ElectionEventContextRepository electionEventContextRepository;
-	private final VerificationContentRepository verificationContentRepository;
+	private final ElectionEventService encryptionParametersService;
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@Inject
 	ElectionEventContextService(final ObjectMapper objectMapper,
 			final ElectionEventContextRepository electionEventContextRepository,
-			final VerificationContentRepository verificationContentRepository,
+			final ElectionEventService encryptionParametersService,
 			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
 		this.objectMapper = objectMapper;
 		this.electionEventContextRepository = electionEventContextRepository;
-		this.verificationContentRepository = verificationContentRepository;
+		this.encryptionParametersService = encryptionParametersService;
 		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
 	}
 
@@ -100,18 +96,18 @@ public class ElectionEventContextService {
 	 *                                   	<li>There is no election event context with the given election event id.</li>
 	 *                                   	<li>There is no verification content with the given tenant id, election event id and verification card set id.</li>
 	 *                                   </ul>
-	 * @throws JsonProcessingException   if the vote verification context data could not be deserialized.
 	 */
 	public VotingClientPublicKeys getVotingClientPublicKeys(final String tenantId, final String electionEventId,
-			final String verificationCardSetId) throws ResourceNotFoundException, JsonProcessingException {
+			final String verificationCardSetId) throws ResourceNotFoundException {
 		checkNotNull(tenantId);
 		validateUUID(electionEventId);
 		validateUUID(verificationCardSetId);
 
 		// retrieve the election event context
 		final ElectionEventContextEntity electionEventContextEntity;
+		final ElectionEventEntity encryptionParametersEntity = encryptionParametersService.retrieveElectionEventEncryptionParameters(electionEventId);
 		try {
-			electionEventContextEntity = electionEventContextRepository.findByElectionEventId(electionEventId);
+			electionEventContextEntity = electionEventContextRepository.findByElectionEventId(encryptionParametersEntity);
 			LOGGER.info("Election event context found. [electionEventId: {}]", electionEventId);
 		} catch (final ResourceNotFoundException e) {
 			LOGGER.error("Election event context not found. [electionEventId: {}]", electionEventId);
@@ -119,24 +115,13 @@ public class ElectionEventContextService {
 		}
 
 		// retrieve group
-		final VerificationContent verificationContent;
+		final byte[] encryptionGroupBytes = encryptionParametersEntity.getEncryptionGroup();
+		final GqGroup gqGroup;
 		try {
-			verificationContent = verificationContentRepository.findByTenantIdElectionEventIdVerificationCardSetId(tenantId, electionEventId,
-					verificationCardSetId);
-			LOGGER.info("Verification content found. [tenantId: {}, electionEventId: {}, verificationCardSetId: {}]", tenantId, electionEventId,
-					verificationCardSetId);
-		} catch (final ResourceNotFoundException e) {
-			LOGGER.error("Verification content not found. [tenantId: {}, electionEventId: {}, verificationCardSetId: {}]", tenantId, electionEventId,
-					verificationCardSetId);
-			throw e;
+			gqGroup = objectMapper.readValue(encryptionGroupBytes, GqGroup.class);
+		} catch (IOException e) {
+			throw new UncheckedIOException("Could not retrieve the group.", e);
 		}
-		final VoteVerificationContextData voteVerificationContextData = objectMapper.readValue(verificationContent.getJson(),
-				VoteVerificationContextData.class);
-		final EncryptionParameters encryptionParameters = voteVerificationContextData.getEncryptionParameters();
-		final BigInteger p = new BigInteger(encryptionParameters.getP());
-		final BigInteger q = new BigInteger(encryptionParameters.getQ());
-		final BigInteger g = new BigInteger(encryptionParameters.getG());
-		final GqGroup gqGroup = new GqGroup(p, q, g);
 		LOGGER.info("Successfully retrieved the group.");
 
 		// deserialize the voting client public keys
@@ -151,7 +136,7 @@ public class ElectionEventContextService {
 					.readValue(electionEventContextEntity.getChoiceReturnCodesEncryptionPublicKey(), ElGamalMultiRecipientPublicKey.class);
 		} catch (final IOException e) {
 			throw new UncheckedIOException(String.format("Failed to deserialize the voting client public keys. [electionEventId: %s]",
-					electionEventContextEntity.getElectionEventId()), e);
+					electionEventContextEntity.getElectionEventEntity().getElectionEventId()), e);
 		}
 
 		LOGGER.info("Voting client public keys recovered. [electionEventId: {}]", electionEventId);
@@ -160,7 +145,6 @@ public class ElectionEventContextService {
 
 	private ElectionEventContextEntity getElectionEventContextEntity(final ElectionEventContext electionEventContext) {
 		final ElectionEventContextEntity electionEventContextEntity = new ElectionEventContextEntity();
-		electionEventContextEntity.setElectionEventId(electionEventContext.getElectionEventId());
 		electionEventContextEntity.setStartTime(electionEventContext.getStartTime());
 		electionEventContextEntity.setFinishTime(electionEventContext.getFinishTime());
 
@@ -168,20 +152,27 @@ public class ElectionEventContextService {
 		final byte[] serializedElectoralBoardPublicKey;
 		final byte[] serializedElectionPublicKey;
 		final byte[] serializedChoiceReturnCodesPublicKey;
+		final ElectionEventEntity electionEventEntity;
 		try {
 			serializedCombinedControlComponentPublicKeys = objectMapper.writeValueAsBytes(
 					electionEventContext.getCombinedControlComponentPublicKeys());
 			serializedElectoralBoardPublicKey = objectMapper.writeValueAsBytes(electionEventContext.getElectoralBoardPublicKey());
 			serializedElectionPublicKey = objectMapper.writeValueAsBytes(electionEventContext.getElectionPublicKey());
 			serializedChoiceReturnCodesPublicKey = objectMapper.writeValueAsBytes(electionEventContext.getChoiceReturnCodesEncryptionPublicKey());
-
+			electionEventEntity = encryptionParametersService.retrieveElectionEventEncryptionParameters(
+					electionEventContext.getElectionEventId());
 		} catch (final JsonProcessingException e) {
 			throw new UncheckedIOException("Failed to serialize election event context.", e);
+		} catch (final ResourceNotFoundException e) {
+			throw new IllegalStateException(
+					String.format("Election event encryption parameters not found. [electionEventId: %s]", electionEventContext.getElectionEventId()),
+					e);
 		}
 		electionEventContextEntity.setCombinedControlComponentPublicKeys(serializedCombinedControlComponentPublicKeys);
 		electionEventContextEntity.setElectoralBoardPublicKey(serializedElectoralBoardPublicKey);
 		electionEventContextEntity.setElectionPublicKey(serializedElectionPublicKey);
 		electionEventContextEntity.setChoiceReturnCodesEncryptionPublicKey(serializedChoiceReturnCodesPublicKey);
+		electionEventContextEntity.setElectionEventEntity(electionEventEntity);
 
 		return electionEventContextEntity;
 	}

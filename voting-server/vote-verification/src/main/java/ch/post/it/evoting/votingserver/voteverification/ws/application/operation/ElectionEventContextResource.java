@@ -39,6 +39,7 @@ import ch.post.it.evoting.votingserver.commons.ui.Constants;
 import ch.post.it.evoting.votingserver.commons.ui.ws.rs.persistence.ErrorCodes;
 import ch.post.it.evoting.votingserver.voteverification.domain.common.VotingClientPublicKeys;
 import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventContextService;
+import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventService;
 
 /**
  * Web service for saving the election event context and retrieving the voting client public keys.
@@ -52,6 +53,9 @@ public class ElectionEventContextResource {
 
 	@Inject
 	private ElectionEventContextService electionEventContextService;
+
+	@Inject
+	private ElectionEventService encryptionParametersService;
 
 	@Inject
 	private TrackIdInstance tackIdInstance;
@@ -75,6 +79,7 @@ public class ElectionEventContextResource {
 		tackIdInstance.setTrackId(trackingId);
 
 		try {
+			encryptionParametersService.save(electionEventId, electionEventContextPayload.getEncryptionGroup());
 			electionEventContextService.saveElectionEventContext(electionEventContextPayload);
 		} catch (DuplicateEntryException e) {
 			LOGGER.warn("Duplicate entry tried to be inserted. [electionEventId: {}]", electionEventId);

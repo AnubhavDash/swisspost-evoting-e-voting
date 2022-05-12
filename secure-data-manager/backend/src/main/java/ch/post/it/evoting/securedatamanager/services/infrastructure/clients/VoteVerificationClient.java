@@ -48,20 +48,6 @@ public interface VoteVerificationClient {
 			@Body
 			final RequestBody body);
 
-	@POST("verificationcardsetdata/tenant/{tenantId}/electionevent/{electionEventId}/verificationcardset/{verificationCardSetId}/adminboard/{adminBoardId}")
-	Call<ResponseBody> saveVerificationCardSetData(
-			@Path(Constants.TENANT_ID)
-			final String tenantId,
-			@Path(Constants.ELECTION_EVENT_ID)
-			final String electionEventId,
-			@Path(Constants.VERIFICATION_CARD_SET_ID_PARAM)
-			final String votingCardSetId,
-			@Path(Constants.ADMIN_BOARD_ID)
-			final String adminBoardId,
-			@NotNull
-			@Body
-			final RequestBody body);
-
 	@POST("api/v1/configuration/electioncontext/electionevent/{electionEventId}")
 	@Headers("Accept:" + MediaType.APPLICATION_JSON)
 	Call<Void> uploadElectionEventContext(

@@ -7,24 +7,27 @@ import java.time.LocalDateTime;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.Lob;
+import javax.persistence.MapsId;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Version;
 import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-
-import ch.post.it.evoting.votingserver.commons.domain.model.Constants;
 
 @Entity
 @Table(name = "ELECTION_EVENT_CONTEXT")
 public class ElectionEventContextEntity {
 
 	@Id
-	@Column(name = "ELECTION_EVENT_ID")
-	@NotNull
-	@Size(max = Constants.COLUMN_LENGTH_100)
-	private String electionEventId;
+	private Long id;
+
+	@OneToOne(fetch = FetchType.LAZY)
+	@MapsId
+	@JoinColumn(name = "ELECTION_EVENT_FK_ID")
+	private ElectionEventEntity electionEventEntity;
 
 	@Lob
 	@Column(name = "COMBINED_CONTROL_COMPONENT_PUBLIC_KEYS")
@@ -59,12 +62,13 @@ public class ElectionEventContextEntity {
 	@NotNull
 	private Integer changeControlId;
 
-	public String getElectionEventId() {
-		return electionEventId;
+	public ElectionEventEntity getElectionEventEntity() {
+		return electionEventEntity;
 	}
 
-	public void setElectionEventId(final String electionEventId) {
-		this.electionEventId = electionEventId;
+	public void setElectionEventEntity(
+			final ElectionEventEntity electionEventEntity) {
+		this.electionEventEntity = electionEventEntity;
 	}
 
 	public byte[] getCombinedControlComponentPublicKeys() {

@@ -7,9 +7,7 @@ import static java.nio.file.Files.newDirectoryStream;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,7 +41,6 @@ public class VotingCardSetUploadService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingCardSetUploadService.class);
 
 	private static final String NULL_ELECTION_EVENT_ID = "";
-	private static final String VOTE_VERIFICATION_CONTEXT_DATA = "voteVerificationContextData";
 
 	private final PathResolver pathResolver;
 	private final SignatureService signatureService;
@@ -183,7 +180,6 @@ public class VotingCardSetUploadService {
 				}
 			}
 		}
-		uploadVerificationCardSetDataFromJSON(electionEventId, verificationCardSetId, adminBoardId, voteVerificationPath);
 	}
 
 	private void uploadVoterInformationFromCSV(final String electionEventId, final String votingCardSetId, final String adminBoardId,
@@ -226,15 +222,4 @@ public class VotingCardSetUploadService {
 		}
 	}
 
-	private void uploadVerificationCardSetDataFromJSON(final String electionEventId, final String verificationCardSetId, final String adminBoardId,
-			final Path filePath) throws IOException {
-		final Path verificationContextPath = filePath.resolve(Constants.CONFIG_FILE_NAME_SIGNED_VERIFICATION_CONTEXT_DATA);
-		final JsonObject verificationContextData = JsonUtils.getJsonObject(
-				new String(Files.readAllBytes(verificationContextPath), StandardCharsets.UTF_8));
-		final JsonObject jsonInput = Json.createObjectBuilder().add(VOTE_VERIFICATION_CONTEXT_DATA, verificationContextData.toString()).build();
-
-		LOGGER.info("Uploading verification context configuration");
-
-		verificationCardSetUploadRepository.uploadVerificationCardSetData(electionEventId, verificationCardSetId, adminBoardId, jsonInput);
-	}
 }

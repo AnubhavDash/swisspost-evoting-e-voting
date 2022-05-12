@@ -6,7 +6,6 @@ package ch.post.it.evoting.votingserver.voteverification.service;
 import static com.google.common.base.Preconditions.checkArgument;
 
 import java.io.IOException;
-import java.math.BigInteger;
 import java.security.SignatureException;
 import java.security.cert.X509Certificate;
 import java.util.Arrays;
@@ -38,8 +37,6 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.PlaintextEquality
 import ch.post.it.evoting.domain.ChannelSecurityContextData;
 import ch.post.it.evoting.domain.ContextIds;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
-import ch.post.it.evoting.domain.election.EncryptionParameters;
-import ch.post.it.evoting.domain.election.VoteVerificationContextData;
 import ch.post.it.evoting.domain.election.model.vote.Vote;
 import ch.post.it.evoting.domain.returncodes.ComputeResults;
 import ch.post.it.evoting.domain.returncodes.ShortChoiceReturnCodeAndComputeResults;
@@ -53,8 +50,7 @@ import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCCP
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitConsumer;
 import ch.post.it.evoting.votingserver.commons.infrastructure.remote.client.RetrofitException;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContent;
-import ch.post.it.evoting.votingserver.voteverification.domain.model.content.VerificationContentRepository;
+import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventEntity;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.Verification;
 import ch.post.it.evoting.votingserver.voteverification.domain.model.verification.VerificationRepository;
 import ch.post.it.evoting.votingserver.voteverification.infrastructure.remote.MessageBrokerOrchestratorClient;
@@ -76,8 +72,8 @@ public class ChoiceReturnCodesService {
 	private final ExtractCRCService extractCRCService;
 	private final VerificationRepository verificationRepository;
 	private final SignatureKeystoreService<Alias> signatureKeystoreService;
-	private final VerificationContentRepository verificationContentRepository;
 	private final ReturnCodesMappingTableService returnCodesMappingTableService;
+	private final ElectionEventService electionEventEncryptionParametersService;
 	private final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient;
 
 	@Inject
@@ -86,7 +82,7 @@ public class ChoiceReturnCodesService {
 			final ExtractCRCService extractCRCService,
 			final VerificationRepository verificationRepository,
 			final SignatureKeystoreService<Alias> signatureKeystoreService,
-			final VerificationContentRepository verificationContentRepository,
+			final ElectionEventService electionEventEncryptionParametersService,
 			final ReturnCodesMappingTableService returnCodesMappingTableService,
 			final MessageBrokerOrchestratorClient messageBrokerOrchestratorClient) {
 
@@ -94,7 +90,7 @@ public class ChoiceReturnCodesService {
 		this.extractCRCService = extractCRCService;
 		this.verificationRepository = verificationRepository;
 		this.signatureKeystoreService = signatureKeystoreService;
-		this.verificationContentRepository = verificationContentRepository;
+		this.electionEventEncryptionParametersService = electionEventEncryptionParametersService;
 		this.returnCodesMappingTableService = returnCodesMappingTableService;
 		this.messageBrokerOrchestratorClient = messageBrokerOrchestratorClient;
 	}
@@ -138,7 +134,7 @@ public class ChoiceReturnCodesService {
 			LOGGER.info("Long Choice Return Codes not previously computed, requesting control components. [contextIds: {}]", contextIds);
 
 			// Transform Vote to EncryptedVerifiableVote.
-			final EncryptedVerifiableVote encryptedVerifiableVote = voteToVerifiableVote(tenantId, electionEventId, verificationCardSetId,
+			final EncryptedVerifiableVote encryptedVerifiableVote = voteToVerifiableVote(electionEventId, verificationCardSetId,
 					verificationCardId, vote);
 
 			// Create and sign EncryptedVerifiableVotePayload with secret signing key.
@@ -187,20 +183,13 @@ public class ChoiceReturnCodesService {
 	/**
 	 * Converts the {@link Vote} to a {@link EncryptedVerifiableVote}.
 	 */
-	private EncryptedVerifiableVote voteToVerifiableVote(final String tenantId, final String electionEventId, final String verificationCardSetId,
+	private EncryptedVerifiableVote voteToVerifiableVote(final String electionEventId, final String verificationCardSetId,
 			final String verificationCardId, final Vote vote) throws IOException, ResourceNotFoundException {
 
 		// Retrieve group.
-		final VerificationContent verificationContent = verificationContentRepository.findByTenantIdElectionEventIdVerificationCardSetId(tenantId,
-				electionEventId, verificationCardSetId);
-		final VoteVerificationContextData voteVerificationContextData = objectMapper.readValue(verificationContent.getJson(),
-				VoteVerificationContextData.class);
-
-		final EncryptionParameters encryptionParameters = voteVerificationContextData.getEncryptionParameters();
-		final BigInteger p = new BigInteger(encryptionParameters.getP());
-		final BigInteger q = new BigInteger(encryptionParameters.getQ());
-		final BigInteger g = new BigInteger(encryptionParameters.getG());
-		final GqGroup gqGroup = new GqGroup(p, q, g);
+		final ElectionEventEntity electionEventEncryptionParametersEntity = electionEventEncryptionParametersService.retrieveElectionEventEncryptionParameters(
+				electionEventId);
+		final GqGroup gqGroup = objectMapper.readValue(electionEventEncryptionParametersEntity.getEncryptionGroup(), GqGroup.class);
 
 		// Read ids, encrypted vote and proofs.
 		final ContextIds contextIds = new ContextIds(electionEventId, verificationCardSetId, verificationCardId);

@@ -29,9 +29,11 @@ import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevel;
 import ch.post.it.evoting.cryptoprimitives.securitylevel.SecurityLevelConfig;
 import ch.post.it.evoting.domain.configuration.ElectionEventContext;
@@ -41,7 +43,9 @@ import ch.post.it.evoting.votingserver.commons.beans.exceptions.DuplicateEntryEx
 import ch.post.it.evoting.votingserver.commons.beans.exceptions.ResourceNotFoundException;
 import ch.post.it.evoting.votingserver.commons.tracking.TrackIdInstance;
 import ch.post.it.evoting.votingserver.voteverification.domain.common.VotingClientPublicKeys;
+import ch.post.it.evoting.votingserver.voteverification.domain.model.electioncontext.ElectionEventEntity;
 import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventContextService;
+import ch.post.it.evoting.votingserver.voteverification.service.ElectionEventService;
 
 @DisplayName("ElectionEventContextResource")
 @ExtendWith(MockitoExtension.class)
@@ -63,6 +67,9 @@ class ElectionEventContextResourceTest {
 	private ElectionEventContextService electionEventContextService;
 
 	@Mock
+	private ElectionEventService encryptionParametersService;
+
+	@Mock
 	private TrackIdInstance trackIdInstance;
 
 	@BeforeAll
@@ -82,7 +89,8 @@ class ElectionEventContextResourceTest {
 
 	@Test
 	@DisplayName("save election event context with valid parameters")
-	void saveElectionEventContextHappyPath() throws ResourceNotFoundException, DuplicateEntryException, ApplicationException {
+	void saveElectionEventContextHappyPath() throws ResourceNotFoundException, DuplicateEntryException, ApplicationException,
+			JsonProcessingException {
 
 		final Response response = electionEventContextResource.saveElectionEventContext(electionEventId, trackingId, electionEventContextPayload,
 				mockServletRequest);
