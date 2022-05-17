@@ -45,6 +45,7 @@ import ch.post.it.evoting.tools.commons.utils.signature.VerifierMetadata;
  */
 public class DecryptFileBuilder {
 
+	private static final String DECOMPRESSED_VOTES_CSV = "decompressedVotes.csv";
 	private int castedBallot = 0;
 
 	private String usedAuth = "";
@@ -106,7 +107,8 @@ public class DecryptFileBuilder {
 	 * @return the list of ballot boxes
 	 * @throws BaseException
 	 */
-	private List<BallotBoxType> getBallotBoxList(final String ballotsPath, final String decryptedOutputName, final DataConfig dataConfig, final String csrPath,
+	private List<BallotBoxType> getBallotBoxList(final String ballotsPath, final String decryptedOutputName, final DataConfig dataConfig,
+			final String csrPath,
 			final String electionExportPath, final String electionEventId, final List<String> abCaChainPath, final boolean verifySign)
 			throws BaseException {
 
@@ -129,7 +131,9 @@ public class DecryptFileBuilder {
 				final File decryptedFile = new File(decryptedFilePath);
 
 				if (decryptedFile.exists()) {
-					if (verifySign) {
+					// Currently, we do not have a signing key in the secure data manager.
+					// The decompressedVotes.csv.metadata is not created at the moment.
+					if (verifySign && !DECOMPRESSED_VOTES_CSV.equals(decryptedOutputName)) {
 						LogHelper.log(LogAction.APP, "Verify signature of files", LogSeverity.DEBUG);
 						final VerifierMetadata verifier = new VerifierMetadata();
 						verifier.verifySignatureOfFiles(electionExportPath, csrPath, electionEventId, abCaChainPath, decryptedFilePath);
@@ -218,7 +222,8 @@ public class DecryptFileBuilder {
 	 * @return the list of counting circles
 	 * @throws ValidationException
 	 */
-	private List<CountingCircleType> getCountingCircleList(final List<DCCountingCircle> ccFromDataConfig, final List<String[]> decryptedContent, final String auth)
+	private List<CountingCircleType> getCountingCircleList(final List<DCCountingCircle> ccFromDataConfig, final List<String[]> decryptedContent,
+			final String auth)
 			throws ValidationException {
 
 		LogHelper.log(LogAction.SDF, "Getting counting circle", LogSeverity.DEBUG);
@@ -247,7 +252,8 @@ public class DecryptFileBuilder {
 	 * @return the list of dois
 	 * @throws ValidationException
 	 */
-	private List<DomainOfInfluenceType> getDomainOfInfluenceList(final List<DCDomainOfInfluence> doiListFromDataConfig, final List<String[]> decryptedContent,
+	private List<DomainOfInfluenceType> getDomainOfInfluenceList(final List<DCDomainOfInfluence> doiListFromDataConfig,
+			final List<String[]> decryptedContent,
 			final String auth) throws ValidationException {
 
 		LogHelper.log(LogAction.SDF, "Getting domain of influence", LogSeverity.DEBUG);
@@ -355,7 +361,8 @@ public class DecryptFileBuilder {
 	 * @param decryptedContent
 	 * @return the list of votes
 	 */
-	private List<BallotVoteType> getBallotVoteList(final Map<String, String> answerByPrimeNumberMap, final List<String[]> decryptedContent, final String auth) {
+	private List<BallotVoteType> getBallotVoteList(final Map<String, String> answerByPrimeNumberMap, final List<String[]> decryptedContent,
+			final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting list of answers", LogSeverity.DEBUG);
 
@@ -541,8 +548,10 @@ public class DecryptFileBuilder {
 	 * @param auth
 	 * @return the list of ballot election
 	 */
-	private List<BallotElectionType> getBallotElectionList(final Map<String, String> listsByPrimeNumberMap, final Map<String, String> candidatesByPrimeNumberMap,
-			final Map<String, String> candidatesListByPrimeNumberMap, final List<String> writeInsOfElection, final List<String[]> decryptedContent, final String auth) {
+	private List<BallotElectionType> getBallotElectionList(final Map<String, String> listsByPrimeNumberMap,
+			final Map<String, String> candidatesByPrimeNumberMap,
+			final Map<String, String> candidatesListByPrimeNumberMap, final List<String> writeInsOfElection, final List<String[]> decryptedContent,
+			final String auth) {
 
 		LogHelper.log(LogAction.SDF, "Getting list of ballot election", LogSeverity.DEBUG);
 
@@ -576,7 +585,8 @@ public class DecryptFileBuilder {
 	 * @param writeInsOfElection
 	 * @param ballot
 	 */
-	private void fillBallot(final String[] pnRow, final Map<String, String> listsByPrimeNumberMap, final Map<String, String> candidatesByPrimeNumberMap,
+	private void fillBallot(final String[] pnRow, final Map<String, String> listsByPrimeNumberMap,
+			final Map<String, String> candidatesByPrimeNumberMap,
 			final Map<String, String> candidatesListByPrimeNumberMap, final List<String> writeInsOfElection, final BallotElectionType ballot) {
 
 		if (pnRow != null) {

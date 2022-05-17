@@ -9,5 +9,5 @@
 // Generated on: 2018.05.10 at 10:20:55 AM CEST 
 //
 
-@javax.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/decrypt/1", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/decrypt/1", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
 package ch.post.it.evoting.tools.commons.model.integration.sdf;

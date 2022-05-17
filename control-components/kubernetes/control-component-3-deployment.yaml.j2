@@ -1,0 +1,69 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: control-component-3
+spec:
+  replicas: {{ env_vars.deployment.replicaCount }}
+  selector:
+    matchLabels:
+      app: control-component-3
+  strategy: { }
+  template:
+    metadata:
+      labels:
+        app: control-component-3
+    spec:
+      containers:
+        - env:
+            - name: JAVA_TOOL_OPTIONS
+              value: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6025
+            - name: KEYSTORE
+              value: CCN_C3.p12
+            - name: KEYSTORE_PASSWORD_FILE
+              value: CCN_C3.txt
+            - name: KEYS_KEYSTORE_DIR
+              value: "file:///home/evote/keystore"
+            - name: KEY_NODE_ID
+              value: ccn_c3
+            - name: NODEID
+              value: "3"
+            - name: VERIFICATION_COMPUTATION_REQUEST_QUEUE
+              value: return-codes.verification.3.ComputationRequest
+            - name: VERIFICATION_COMPUTATION_RESPONSE_QUEUE
+              value: return-codes.verification.3.ComputationResponse
+            - name: VERIFICATION_DECRYPTION_REQUEST_QUEUE
+              value: return-codes.verification.3.DecryptionRequest
+            - name: VERIFICATION_DECRYPTION_RESPONSE_QUEUE
+              value: return-codes.verification.3.DecryptionResponse
+            - name: SPRING_DATASOURCE_DRIVER_CLASS
+              value: org.h2.Driver
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: {{ env_secrets.cc3_spring_datasource_password }}
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=CONTROL_COMPONENT_3
+            - name: SPRING_DATASOURCE_USERNAME
+              value: control_component_3
+            - name: SPRING_RABBITMQ_HOST
+              value: message-broker
+            - name: SPRING_RABBITMQ_PASSWORD
+              value: {{ env_secrets.cc3_spring_rabbitmq_password }}
+            - name: SPRING_RABBITMQ_PORT
+              value: "5671"
+            - name: SPRING_RABBITMQ_USERNAME
+              value: control_components_3
+            - name: SPRING_RABBITMQ_VIRTUAL_HOST
+              value: control-components
+          image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
+          command: [ 'sh', '-c', "mkdir -p /home/evote/keystore && cp /keystore-ro/* /home/evote/keystore && chown -R evote:evote /home/evote/keystore && java -Dloader.path=\"libs\" -jar control-components.jar" ]
+          name: control-component-3
+          volumeMounts:
+            - name: keystore-ro
+              mountPath: "/keystore-ro"
+      hostname: control-component-3
+      serviceAccountName: ""
+      volumes:
+        - name: keystore-ro
+          configMap:
+            name: control-component-3-configmap

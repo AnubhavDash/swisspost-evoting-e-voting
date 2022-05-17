@@ -6,12 +6,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.14.1.0</version>
+		<version>0.14.2.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>config-platformroot</artifactId>
-	<version>0.14.1.0</version>
+	<version>0.14.2.0</version>
 
 	<name>Configuration - Platformroot</name>
 
@@ -73,6 +73,18 @@
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
 		</dependency>
+
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>${jaxb-api.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+			<version>${jaxb-runtime.version}</version>
+		</dependency>
+
 
 		<!-- Test dependencies -->
 		<dependency>

@@ -9,5 +9,5 @@
 // Generated on: 2017.11.15 at 09:48:35 AM CET 
 //
 
-@javax.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/print/1", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/print/1", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
 package ch.post.it.evoting.spf.file.generator.model;

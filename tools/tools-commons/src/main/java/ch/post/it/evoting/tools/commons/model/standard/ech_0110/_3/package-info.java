@@ -9,9 +9,9 @@
 // Generated on: 2016.02.04 a las 03:20:48 PM PET
 //
 
-@javax.xml.bind.annotation.XmlSchema(namespace = "http://www.ech.ch/xmlns/eCH-0110/3", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED, xmlns = {
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "http://www.ech.ch/xmlns/eCH-0110/3", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED, xmlns = {
 		@XmlNs(prefix = "eCH-0110", namespaceURI = "http://www.ech.ch/xmlns/eCH-0110/3") })
 package ch.post.it.evoting.tools.commons.model.standard.ech_0110._3;
 
-import javax.xml.bind.annotation.XmlNs;
+import jakarta.xml.bind.annotation.XmlNs;
 

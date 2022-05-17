@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.List;
 
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 

@@ -16,8 +16,9 @@ def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
 def MAVEN_PARAMS_PARALLEL = '-U --settings .mvn/settings.xml --no-transfer-progress -T 1.5C'
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress -P with-final-packaging'
 
-// Tools					 
-def NODEJS = 'node-8.16.2'
+// Tools
+def JDK = 'jdk-17'
+def NODEJS = 'node-v14.17.0'
 def MAVEN = 'maven-3'
 
 def PR_ID = env.BRANCH_NAME.replace('PR-', '')
@@ -36,11 +37,17 @@ pipeline {
 	}
 
 	tools {
+		jdk "${JDK}"
 		nodejs "${NODEJS}"
 		maven "${MAVEN}"
 	}
 
-	stages {
+    environment {
+        MAVEN_OPTS = '-Xms512m -Xmx768m -Djava.awt.headless=true'
+        //workaround for https://gitit.post.ch/projects/JENKINS/repos/jenkins-slave-selenium/browse/Dockerfile#15
+    }
+
+    stages {
 
 		stage('Prepare') {
 			steps {
@@ -74,6 +81,7 @@ pipeline {
 					anyOf {
 						branch 'develop'
 						branch 'master'
+						branch 'hotfix/*'
 					}
 				}
 			}
@@ -93,6 +101,7 @@ pipeline {
 				anyOf {
 					branch 'develop'
 					branch 'master'
+					branch 'hotfix/*'
 				}
 			}
 			steps {
@@ -108,10 +117,11 @@ pipeline {
 				anyOf {
 					branch 'develop'
 					branch 'master'
+					branch 'hotfix/*'
 				}
 			}
 			steps {
-				build job: "evoting/evoting_docker-service-images/develop",
+				build job: "evoting/evoting_docker-service-and-gatling-images/develop",
 						parameters: [
 								[$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest"]
 						], wait: false
@@ -137,6 +147,7 @@ pipeline {
 				anyOf {
 					branch 'master'
 					branch 'develop'
+					branch 'hotfix/*'
 				}
 			}
 			environment {
@@ -153,6 +164,7 @@ pipeline {
 					anyOf {
 						branch 'master'
 						branch 'develop'
+						branch 'hotfix/*'
 					}
 				}
 			}

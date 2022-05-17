@@ -1,0 +1,9 @@
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ env_vars.name }}-system-keystore-password-configmap
+data:
+  tenant_OR_100.properties: 100_OR={{ env_secrets.orchestrator_or_100 }}
+

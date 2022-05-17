@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: {{ env_vars.name }}
+  name: {{ env_vars.name }}
+spec:
+  replicas: {{ env_vars.deployment.replicaCount }}
+  selector:
+    matchLabels:
+      io.kompose.service: {{ env_vars.name }}
+  strategy: { }
+  template:
+    metadata:
+      labels:
+        io.kompose.service: {{ env_vars.name }}
+    spec:
+      containers:
+        - env:
+            - name: TZ
+              value: Europe/Zurich
+            - name: DATABASE_USER
+              value: EXTENDED_AUTHENTICATION
+            - name: DATABASE_PASSWORD
+              value: {{ env_secrets.extended_authentication_database_password }}
+            - name: DATABASE_URL
+              value: {{ env_vars.deployment.database_url }}
+          image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
+          imagePullPolicy: Always
+          name: {{ env_vars.name }}
+          volumeMounts:
+            - mountPath: /home/evote/docker/testdata/config/keystore
+              name: testdata-config-keystore
+          ports:
+            - containerPort: {{ env_vars.deployment.adminPort }}
+            - containerPort: {{ env_vars.deployment.port }}
+      hostname: {{ env_vars.name }}
+      restartPolicy: Always
+      serviceAccountName: ""
+      volumes:
+        - name: testdata-config-keystore
+          persistentVolumeClaim:
+            claimName: testdata-config-keystore
+status: { }

@@ -5,7 +5,7 @@ package ch.post.it.evoting.tools.commons.model.integration.dataConfig;
 
 import java.io.Serializable;
 
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;

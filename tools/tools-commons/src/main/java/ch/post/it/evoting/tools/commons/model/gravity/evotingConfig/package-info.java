@@ -9,5 +9,5 @@
 // Generated on: 2018.11.30 at 09:37:15 AM CET 
 //
 
-@javax.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/config/4", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "http://www.evoting.ch/xmlns/config/4", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
 package ch.post.it.evoting.tools.commons.model.gravity.evotingConfig;

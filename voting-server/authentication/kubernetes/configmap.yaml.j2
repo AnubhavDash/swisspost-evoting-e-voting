@@ -1,0 +1,8 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ env_vars.name }}-system-password-configmap
+data:
+  tenant_AU_100.properties: |
+    100_AU={{ env_secrets.authentication_tenant_au_100 }}

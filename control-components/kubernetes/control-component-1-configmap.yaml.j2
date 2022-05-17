@@ -1,0 +1,9 @@
+---
+apiVersion: v1
+binaryData:
+  signing_keystore_control_component_1.jks: | {{ signing_certificate_control_component_1 }}
+data:
+  signing_pw_control_component_1.txt: {{ signing_pw_control_component_1 }}
+kind: ConfigMap
+metadata:
+  name: control-component-1-configmap

@@ -5,12 +5,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.14.1.0</version>
+		<version>0.14.2.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>spf-generator</artifactId>
-	<version>0.14.1.0</version>
+	<version>0.14.2.0</version>
 	<packaging>jar</packaging>
 
 	<name>SPF Generator Tool</name>
@@ -87,6 +87,10 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

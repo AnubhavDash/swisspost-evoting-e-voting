@@ -1,0 +1,80 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ env_vars.name }}
+spec:
+  replicas: {{ env_vars.deployment.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ env_vars.name }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: {{ env_vars.name }}
+    spec:
+      initContainers:
+        - name: init-keystore
+          image: busybox:1.28
+          command: [ 'sh', '-c', "cp /system-password-ro/* /data/appl/tomee/conf/password/tenant/ && chmod u+rw /data/appl/tomee/conf/password/tenant/*" ]
+          volumeMounts:
+          - name: system-password-ro
+            mountPath: "/system-password-ro"
+          - name: system-password-rw
+            mountPath: "/data/appl/tomee/conf/password/tenant"
+      containers:
+      - env:
+        - name: {{ env_vars.name }}_CONTEXT_URL
+          value: http://{{ env_vars.name }}:8000/au-ws-rest
+        - name: CERTIFICATES_CONTEXT_URL
+          value: http://certificate-registry:8008/cr-ws-rest
+        - name: DATABASE_DRIVER
+          value: org.h2.Driver
+        - name: DATABASE_PASSWORD
+          value: {{ env_secrets.authentication_database_password }}
+        - name: DATABASE_URL
+          value: {{ env_vars.deployment.database_url }}
+        - name: DATABASE_USER
+          value: {{ env_vars.name }}
+        - name: ELECTION_INFORMATION_CONTEXT_URL
+          value: http://election-information:8001/ei-ws-rest
+        - name: EXTENDED_{{ env_vars.name }}_CONTEXT_URL
+          value: http://extended-{{ env_vars.name }}:8009/ea-ws-rest
+        - name: ORCHESTRATOR_CONTEXT_URL
+          value: http://orchestrator:8010/or-ws-rest
+        - name: TZ
+          value: Europe/Zurich
+        - name: VERIFICATION_CODE_CONTEXT_URL
+          value: http://voting-workflow:8004/vw-ws-rest/votes
+        - name: VERIFICATION_CONTEXT_URL
+          value: http://vote-verification:8003/vv-ws-rest
+        - name: VOTER_MATERIAL_CONTEXT_URL
+          value: http://voter-material:8002/vm-ws-rest
+        - name: VOTING_WORKFLOW_CONTEXT_URL
+          value: http://voting-workflow:8004/vw-ws-rest
+        - name: keystore_location
+          value: /home/evote/keystore
+        image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
+        name: {{ env_vars.name }}
+        ports:
+        - containerPort: {{ env_vars.deployment.port }}
+        volumeMounts:
+          - name: signed-http-headers-certs-configmap
+            mountPath: /home/evote/keystore
+          - name: system-password-rw
+            mountPath: /data/appl/tomee/conf/password/tenant/
+      hostname: {{ env_vars.name }}
+      restartPolicy: Always
+      serviceAccountName: ""
+      volumes:
+        - name: signed-http-headers-certs-configmap
+          configMap:
+            name: signed-http-headers-certs-configmap
+        - name: system-password-rw
+          emptyDir : {}
+        - name: system-password-ro
+          configMap:
+            name: {{ env_vars.name }}-system-password-configmap
