@@ -18,7 +18,7 @@ spec:
       containers:
         - env:
             - name: JAVA_TOOL_OPTIONS
-              value: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6025
+              value: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6025
             - name: KEYSTORE
               value: CCN_C2.p12
             - name: KEYSTORE_PASSWORD_FILE

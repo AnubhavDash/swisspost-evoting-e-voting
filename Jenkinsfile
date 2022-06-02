@@ -13,7 +13,7 @@ def PROJECT_NAME = 'evoting'
 def MAVEN_RELEASE_REPO = 'libs-release-evoting-local'
 def MAVEN_SNAPSHOT_REPO = 'libs-snapshot-evoting-local'
 def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
-def MAVEN_PARAMS_PARALLEL = '-U --settings .mvn/settings.xml --no-transfer-progress -T 1.5C'
+def MAVEN_PARAMS_FEAT_BRANCH = '-U --settings .mvn/settings.xml --no-transfer-progress'
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress -P with-final-packaging'
 
 // Tools
@@ -88,7 +88,7 @@ pipeline {
 
 			steps {
 				withEnv(["EVOTING_HOME=${env.WORKSPACE}"]) {
-					mvnBuild(buildInfo: BUILD_INFO, mavenTool: MAVEN, nodeTool: NODEJS, mavenParams: MAVEN_PARAMS_PARALLEL, releaseRepo: MAVEN_RELEASE_REPO, snapshotRepo: MAVEN_SNAPSHOT_REPO, resolveRepo: MAVEN_RESOLVE_REPO, deployArtifacts: 'false')
+					mvnBuild(buildInfo: BUILD_INFO, mavenTool: MAVEN, nodeTool: NODEJS, mavenParams: MAVEN_PARAMS_FEAT_BRANCH, releaseRepo: MAVEN_RELEASE_REPO, snapshotRepo: MAVEN_SNAPSHOT_REPO, resolveRepo: MAVEN_RESOLVE_REPO, deployArtifacts: 'false')
 				}
 			}
 		}

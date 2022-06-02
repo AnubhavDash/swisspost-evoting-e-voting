@@ -2,18 +2,18 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    io.kompose.service: {{ env_vars.name }}
+    app: {{ env_vars.name }}
   name: {{ env_vars.name }}
 spec:
   replicas: {{ env_vars.deployment.replicaCount }}
   selector:
     matchLabels:
-      io.kompose.service: {{ env_vars.name }}
+      app: {{ env_vars.name }}
   strategy: { }
   template:
     metadata:
       labels:
-        io.kompose.service: {{ env_vars.name }}
+        app: {{ env_vars.name }}
     spec:
       containers:
         - env:

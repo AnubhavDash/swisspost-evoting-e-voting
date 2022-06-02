@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.14.2.0</version>
+		<version>0.14.2.1</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<groupId>ch.post.it.evoting.integration</groupId>
 	<artifactId>tools-commons</artifactId>
-	<version>0.14.2.0</version>
+	<version>0.14.2.1</version>
 	<packaging>jar</packaging>
 
 	<name>Tools Commons</name>
@@ -135,7 +135,7 @@
 
 	<profiles>
 		<profile>
-			<id>disable-java8-doclint</id>
+			<id>disable-java-doclint</id>
 			<activation>
 				<jdk>[1.8,)</jdk>
 			</activation>

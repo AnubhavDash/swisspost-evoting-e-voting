@@ -39,7 +39,7 @@ pipeline {
 		stage('ReworkPom') {
 			steps {
 				removeSubModules(
-						modules: ['online-voting-admin', 'tools\\/ech-counter', 'tools\\/spf-generator', 'tools\\/integration-tools-packager', 'tools\\/ech-file-converter', 'tools\\/tools-commons', 'tools\\/config-tenant', 'tools\\/config-platformroot', 'packaging', 'database'],
+						modules: ['admin-portal', 'tools\\/ech-counter', 'tools\\/spf-generator', 'tools\\/integration-tools-packager', 'tools\\/ech-file-converter', 'tools\\/tools-commons', 'tools\\/config-tenant', 'tools\\/config-platformroot', 'packaging', 'database'],
 						masterBranchName: 'develop')
 			}
 		}
@@ -49,7 +49,7 @@ pipeline {
 				anonymization(
 						gitAnonymousUserName: "SwissPost-Bot",
 						gitAnonymousUserEmail: "evotingspoc@poste.ch",
-						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,online-voting-admin/,packaging/,ide/,database/");
+						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,admin-portal/,packaging/,ide/,database/");
 			}
 		}
 

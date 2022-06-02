@@ -45,8 +45,8 @@ node {
 					sh "rm -rf *"
 					sh "git clone https://${GIT_USER}:${GIT_PASS}@${END_URL} ."
 
-					// For the moment we don't want to analyze these two modules with Fortify : online-voting-admin / tools
-					sh "rm -rf online-voting-admin"
+					// For the moment we don't want to analyze these two modules with Fortify : admin-portal / tools
+					sh "rm -rf admin-portal"
 					sh "rm -rf tools"
 				}
 			}

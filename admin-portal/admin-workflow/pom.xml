@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>ch.post.it.evoting.admin</groupId>
+		<artifactId>admin-portal</artifactId>
+		<version>0.14.2.1</version>
+	</parent>
+
+	<artifactId>admin-workflow</artifactId>
+	<packaging>pom</packaging>
+
+	<name>Online Voting - Admin Workflow</name>
+	<description>Administration module of Scytl Online Voting product</description>
+
+	<modules>
+		<module>admin-election-information</module>
+		<module>admin-webapp</module>
+	</modules>
+
+</project>
