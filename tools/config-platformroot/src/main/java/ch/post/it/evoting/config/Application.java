@@ -20,7 +20,6 @@ import org.slf4j.LoggerFactory;
 import ch.post.it.evoting.config.cli.Action;
 import ch.post.it.evoting.config.cli.Command;
 import ch.post.it.evoting.config.cli.CommandFactory;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 
 public class Application {
 
@@ -51,7 +50,7 @@ public class Application {
 		}
 	}
 
-	private static Command getCommand(final Action action) throws GeneralCryptoLibException {
+	private static Command getCommand(final Action action) {
 		CommandFactory commandFactory = new CommandFactory();
 		return commandFactory.create(action);
 	}
@@ -68,10 +67,6 @@ public class Application {
 
 		if (inputAction.equals(Action.GEN_SYSTEM_KEYS.getActionName())) {
 			return Action.GEN_SYSTEM_KEYS;
-		}
-
-		if (inputAction.equals(Action.GEN_CCN_KEYS.getActionName())) {
-			return Action.GEN_CCN_KEYS;
 		}
 
 		if (inputAction.equals(Action.INSTALL_PLATFORM.getActionName())) {

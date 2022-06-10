@@ -1,8 +1,8 @@
 # Config Platform Root Tool
 
-The Config Platform root tool generates the root certificate authority (CA),
+The Config Platform root tool generates the root certificate authority (CA) and 
 the system keys (encrypt certain data items in the Secure Data Manager before 
-sending them to the voting server), and the control component keys and certificates.
+sending them to the voting server).
 The key material can be used for a certain period of time (usually one to two years);
 one does not have to regenerate it for every election event.
 

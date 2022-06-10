@@ -43,7 +43,6 @@ class CertificateCommandTest {
 
 		String[] inputParams = { "-out", OUTPUT_PATH, "-ks", ROOT_KS_PATH, "-csr", CSR_PATH };
 		params2values = Action.CERT_TENANT.validateAndArrange(inputParams);
-
 	}
 
 	@Test

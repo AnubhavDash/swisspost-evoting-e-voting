@@ -40,22 +40,12 @@ public class CredentialPropertiesProvider {
 	public CredentialProperties getSystemCredentialPropertiesFromClassPath(CertificateParameters.Type type) {
 		CredentialProperties properties;
 
-		switch (type) {
-		case ENCRYPTION:
-			properties = configurationInput.getSystemServicesEncryptionCert();
-			break;
-		case SIGN:
+		if (type == CertificateParameters.Type.SIGN) {
 			properties = configurationInput.getSystemServicesSigningCert();
-			break;
-		default:
+		} else {
 			throw new IllegalArgumentException("No system credential properties for type " + type.name());
 		}
 
 		return properties;
 	}
-
-	public CredentialProperties getControlComponentNodePropertiesFromClassPath() {
-		return configurationInput.getControlComponentNodeCA();
-	}
-
 }

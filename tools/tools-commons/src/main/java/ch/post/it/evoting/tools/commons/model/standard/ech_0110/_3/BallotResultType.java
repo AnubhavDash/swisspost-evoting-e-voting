@@ -14,6 +14,9 @@ package ch.post.it.evoting.tools.commons.model.standard.ech_0110._3;
 import java.io.Serializable;
 import java.math.BigInteger;
 
+import ch.post.it.evoting.tools.commons.model.standard.ech_0155._3.BallotDescriptionInformationType;
+import ch.post.it.evoting.tools.commons.model.standard.ech_0155._3.ExtensionType;
+
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
@@ -21,9 +24,6 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-
-import ch.post.it.evoting.tools.commons.model.standard.ech_0155._3.BallotDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.standard.ech_0155._3.ExtensionType;
 
 /**
  * <p>Java class for ballotResultType complex type.

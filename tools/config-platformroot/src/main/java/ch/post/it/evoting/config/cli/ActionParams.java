@@ -27,9 +27,7 @@ public enum ActionParams {
 
 	TENANT_ID("-tenantid", false),
 
-	PASSWORD("-password", false),
-
-	CONTROL_COMPONENTS_NODES_PATH("-nodes", false);
+	PASSWORD("-password", false);
 
 	private final String name;
 

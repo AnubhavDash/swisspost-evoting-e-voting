@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public enum Action {
 
@@ -29,12 +28,6 @@ public enum Action {
 		@Override
 		public List<ActionParams> getActionParams() {
 			return Arrays.asList(ActionParams.TENANT_NAME, ActionParams.KEYSTORE_PATH, ActionParams.SERVICES_NAMES_PATH, ActionParams.OUTPUT_FOLDER);
-		}
-	},
-	GEN_CCN_KEYS("-controlComponentNodeKeys") {
-		@Override
-		public List<ActionParams> getActionParams() {
-			return Arrays.asList(ActionParams.KEYSTORE_PATH, ActionParams.CONTROL_COMPONENTS_NODES_PATH, ActionParams.OUTPUT_FOLDER);
 		}
 	},
 	INSTALL_PLATFORM("-installPlatform") {
@@ -78,13 +71,13 @@ public enum Action {
 	public abstract List<ActionParams> getActionParams();
 
 	public List<String> getParamsName() {
-		return getActionParams().stream().map(x -> x.getName()).collect(Collectors.toList());
+		return getActionParams().stream().map(ActionParams::getName).toList();
 	}
 
 	public Map<String, String> validateAndArrange(final String[] inputParams) {
 
 		List<ActionParams> actionParams = getActionParams();
-		List<ActionParams> mandatory = actionParams.stream().filter(ap -> !ap.isOptional()).collect(Collectors.toList());
+		List<ActionParams> mandatory = actionParams.stream().filter(ap -> !ap.isOptional()).toList();
 		List<String> paramsNames = getParamsName();
 
 		Map<String, String> parameter2Value = new HashMap<>();

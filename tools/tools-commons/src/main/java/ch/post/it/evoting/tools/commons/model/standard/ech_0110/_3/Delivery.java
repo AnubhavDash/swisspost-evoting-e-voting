@@ -13,13 +13,13 @@ package ch.post.it.evoting.tools.commons.model.standard.ech_0110._3;
 
 import java.io.Serializable;
 
+import ch.post.it.evoting.tools.commons.model.standard.ech_0058._5.HeaderType;
+
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
-
-import ch.post.it.evoting.tools.commons.model.standard.ech_0058._5.HeaderType;
 
 /**
  * <p>

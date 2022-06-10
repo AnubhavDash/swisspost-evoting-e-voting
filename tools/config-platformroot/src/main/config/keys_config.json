@@ -17,15 +17,6 @@
     "parentName": null,
     "credentialType": "INTERMEDIATE"
   },
-  "systemServicesEncryptionCert": {
-    "name": "systemServicesEncryptionCert",
-    "alias": {
-      "privateKey": "encryptionkey"
-    },
-    "propertiesFile": "systemEncryptionX509Certificate.properties",
-    "parentName": null,
-    "credentialType": "ENCRYPTION"
-  },
   "systemServicesSigningCert": {
     "name": "systemServicesSigningCert",
     "alias": {
@@ -34,23 +25,5 @@
     "propertiesFile": "systemSigningX509Certificate.properties",
     "parentName": null,
     "credentialType": "SIGN"
-  },
-  "controlComponentNodeCA": {
-    "name": "controlComponentNodeCA",
-    "alias": {
-      "privateKey": "ccncakey"
-    },
-    "propertiesFile": "controlComponentNodeCAX509Certificate.properties",
-    "parentName": null,
-    "credentialType": "INTERMEDIATE"
-  },
-  "controlComponentNodeSystemEncryption": {
-    "name": "controlComponentNodeSystemEncryption",
-    "alias": {
-      "privateKey": "ccnsystemkey"
-    },
-    "propertiesFile": "controlComponentNodeEncryptionX509Certificate.properties",
-    "parentName": null,
-    "credentialType": "ENCRYPTION"
   }
 }

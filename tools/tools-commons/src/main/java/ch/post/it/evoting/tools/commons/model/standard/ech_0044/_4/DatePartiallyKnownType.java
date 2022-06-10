@@ -13,11 +13,12 @@ package ch.post.it.evoting.tools.commons.model.standard.ech_0044._4;
 
 import java.io.Serializable;
 
+import javax.xml.datatype.XMLGregorianCalendar;
+
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
-import javax.xml.datatype.XMLGregorianCalendar;
 
 /**
  * <p>Java class for datePartiallyKnownType complex type.

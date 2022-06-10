@@ -12,10 +12,6 @@ Generate system keys
  Usage:
  -systemkeys -tenant <tenant name> -ks <platform root CA keystore path> -ser <path of JSON file with list of services> -out <path of output directory>
 
-Generate Control Component Node (CCN) keys and certificates
- Usage:
- -controlComponentNodeKeys -ks <platform root CA keystore path> -nodes <path of JSON file with list of cc nodes> -out <path of output directory>
-
 Install platform to all contexts
  Usage:
  -installPlatform -rootca <platform root CA certificate path> [-rootcaissuer <path of certificate to be used as root CA issuer>] -ser <path of JSON file with list of services> -password <Trusted Build Keystore password>

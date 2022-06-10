@@ -1,21 +1,5 @@
 {
   "AU": [
     "ENCRYPTION"
-  ],
-  "EI": [
-    "ENCRYPTION",
-    "SIGN"
-  ],
-  "VM": [
-    "ENCRYPTION"
-  ],
-  "VV": [
-    "ENCRYPTION"
-  ],
-  "VW": [
-    "ENCRYPTION"
-  ],
-  "CR": [
-    "ENCRYPTION"
   ]
 }

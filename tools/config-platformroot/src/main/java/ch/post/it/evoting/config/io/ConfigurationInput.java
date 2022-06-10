@@ -11,13 +11,7 @@ public class ConfigurationInput {
 
 	private CredentialProperties tenantCA;
 
-	private CredentialProperties systemServicesEncryptionCert;
-
 	private CredentialProperties systemServicesSigningCert;
-
-	private CredentialProperties controlComponentNodeCA;
-
-	private CredentialProperties controlComponentNodeSystemEncryption;
 
 	/**
 	 * Gets platformRootCA.
@@ -56,24 +50,6 @@ public class ConfigurationInput {
 	}
 
 	/**
-	 * Gets systemServicesEncryptionCA.
-	 *
-	 * @return Value of systemServicesEncryptionCA.
-	 */
-	public CredentialProperties getSystemServicesEncryptionCert() {
-		return systemServicesEncryptionCert;
-	}
-
-	/**
-	 * Sets new systemServicesEncryptionCA.
-	 *
-	 * @param systemServicesEncryptionCert New value of systemServicesEncryptionCA.
-	 */
-	public void setSystemServicesEncryptionCert(CredentialProperties systemServicesEncryptionCert) {
-		this.systemServicesEncryptionCert = systemServicesEncryptionCert;
-	}
-
-	/**
 	 * Gets the credential properties for service certificates for signing.
 	 *
 	 * @return the credential properties for service certificates for signing.
@@ -89,41 +65,5 @@ public class ConfigurationInput {
 	 */
 	public void setSystemServicesSigningCert(CredentialProperties systemServicesSigningCert) {
 		this.systemServicesSigningCert = systemServicesSigningCert;
-	}
-
-	/**
-	 * Gets controlComponentNodeCA.
-	 *
-	 * @return controlComponentNodeCA.
-	 */
-	public CredentialProperties getControlComponentNodeCA() {
-		return controlComponentNodeCA;
-	}
-
-	/**
-	 * Sets new controlComponentNodeCA.
-	 *
-	 * @param controlComponentNodeCA
-	 */
-	public void setControlComponentNodeCA(CredentialProperties controlComponentNodeCA) {
-		this.controlComponentNodeCA = controlComponentNodeCA;
-	}
-
-	/**
-	 * Gets controlComponentNodeSystemEncryption.
-	 *
-	 * @return controlComponentNodeSystemEncryption
-	 */
-	public CredentialProperties getControlComponentNodeSystemEncryption() {
-		return controlComponentNodeSystemEncryption;
-	}
-
-	/**
-	 * Sets new controlComponentNodeSystemEncryption.
-	 *
-	 * @param controlComponentNodeSystemEncryption
-	 */
-	public void setControlComponentNodeSystemEncryption(CredentialProperties controlComponentNodeSystemEncryption) {
-		this.controlComponentNodeSystemEncryption = controlComponentNodeSystemEncryption;
 	}
 }
