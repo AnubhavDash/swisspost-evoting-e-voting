@@ -45,11 +45,6 @@ public class ElectoralAuthorityResource {
 	private String description;
 
 	/**
-	 * The minimum threshold.
-	 */
-	private Integer minimumThreshold;
-
-	/**
 	 * The modification date.
 	 */
 	private String modificationDate;
@@ -226,21 +221,4 @@ public class ElectoralAuthorityResource {
 		this.boundBallotBoxes = boundBallotBoxes;
 	}
 
-	/**
-	 * Gets the minimum threshold.
-	 *
-	 * @return Returns the minimumThreshold.
-	 */
-	public Integer getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * Sets the minimum threshold.
-	 *
-	 * @param minimumThreshold The minimumThreshold to set.
-	 */
-	public void setMinimumThreshold(final Integer minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
-	}
 }

@@ -8,13 +8,11 @@ import static org.junit.Assert.assertEquals;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.export.service.bean.ExportData;
@@ -56,7 +54,6 @@ public class ElectoralAuthorityExportResourceListBuilderTest {
 		electoralAuthority.setTitle("title");
 		electoralAuthority.setDescription("description");
 		electoralAuthority.setAlias("alias");
-		electoralAuthority.setMinimumThreshold(2);
 		electoralAuthority.setStatus(Status.LOCKED);
 		final ElectionEvent ee = new ElectionEvent();
 		ee.setId("eeId");
@@ -97,7 +94,6 @@ public class ElectoralAuthorityExportResourceListBuilderTest {
 		assertEquals("title", electoralAuthorityExportResource.getDefaultTitle());
 		assertEquals("description", electoralAuthorityExportResource.getDefaultDescription());
 		assertEquals("alias", electoralAuthorityExportResource.getAlias());
-		assertEquals("2", electoralAuthorityExportResource.getMinimumThreshold());
 		assertEquals("Panos", electoralAuthorityExportResource.getElectoralBoard().get(0));
 		assertEquals("Nikos", electoralAuthorityExportResource.getElectoralBoard().get(1));
 	}

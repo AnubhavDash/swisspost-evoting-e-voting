@@ -12,10 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-
-import ch.post.it.evoting.backoffice.election.information.JsonUtils;
 import ch.post.it.evoting.backoffice.election.information.commons.application.ActionOnResource;
 import ch.post.it.evoting.backoffice.election.information.commons.bean.LockEntitiesResponse;
 import ch.post.it.evoting.backoffice.election.information.commons.bean.ResponseError;

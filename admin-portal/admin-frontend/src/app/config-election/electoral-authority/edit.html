@@ -148,28 +148,6 @@
 
 			</div>
 
-			<p translate>Minimum members required to re-constitute the Electoral Authority key</p>
-
-			<div class="layout-row layout-grid">
-				<div class="flex flex-md-50 flex-gt-md-30" ng-show="data.status!=='Locked'">
-
-					<md-slider aria-label="{{'Minimum members required'|translate}}" class="flex md-primary" id="members-threshold"
-							   max="{{data.electoralBoardMembers.length}}"
-							   min="1" ng-model="data.minimumThreshold"></md-slider>
-
-				</div>
-				<div>
-
-					<input aria-controls="members-threshold" aria-label="{{'Minimum members required'|translate}}" id="input_min_threshold"
-						   max="{{data.electoralBoardMembers.length}}" min="1"
-						   name="threshold" ng-disabled="data.status==='Locked'" ng-model="data.minimumThreshold"
-						   required type="number">
-
-				</div>
-			</div>
-
-		</section>
-
 		<section class="fields fields-relationships">
 
 			<h2 class="md-headline" translate>Related Ballot Boxes</h2>

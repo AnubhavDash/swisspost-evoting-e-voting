@@ -31,11 +31,6 @@ public class ConverterConstants {
 	public static final String ELECTORAL_AUTHORITY = "ea1";
 
 	/**
-	 * The constant BALLOT_BOX_PRE.
-	 */
-	public static final String BALLOT_BOX_PRE = "bb_";
-
-	/**
 	 * The constant MEMBER_1.
 	 */
 	public static final String MEMBER_1 = "Member 1";
@@ -44,71 +39,6 @@ public class ConverterConstants {
 	 * The constant MEMBER_2.
 	 */
 	public static final String MEMBER_2 = "Member 2";
-
-	/**
-	 * The constant MINIMUM_THRESHOLD.
-	 */
-	public static final String MINIMUM_THRESHOLD = "1";
-
-	/**
-	 * The constant CONTEST_TYPE_VOTATION.
-	 */
-	public static final String CONTEST_TYPE_VOTATION = "options";
-
-	/**
-	 * The constant CONTEST_TYPE_ELECTION.
-	 */
-	public static final String CONTEST_TYPE_ELECTION = "election";
-
-	/**
-	 * The constant CONTEST_TYPE_ELECTION_PREFET.
-	 */
-	public static final String CONTEST_TYPE_ELECTION_PREFET = "prefect";
-
-	/**
-	 * The constant SIGNED_BY.
-	 */
-	public static final String SIGNED_BY = "EB_ENV";
-
-	/**
-	 * The constant SIGNED_ITEM.
-	 */
-	public static final String SIGNED_ITEM = "VERIFICATION_DATA";
-
-	/**
-	 * The constant SIGNED_SERIAL_NUMBER.
-	 */
-	public static final String SIGNED_SERIAL_NUMBER = "";
-
-	/**
-	 * The constant OPTION_CANDIDATE.
-	 */
-	public static final String OPTION_CANDIDATE = "candidate";
-
-	/**
-	 * The constant OPTION_LIST.
-	 */
-	public static final String OPTION_LIST = "list";
-
-	/**
-	 * The constant OPTION_LIST_GROUP.
-	 */
-	public static final String OPTION_LIST_GROUP = "listgroup";
-
-	/**
-	 * The constant ALIAS_NOT_FOUND.
-	 */
-	public static final String ALIAS_NOT_FOUND = "alias_not_found";
-
-	/**
-	 * The constant DATE_FORMAT_TO.
-	 */
-	public static final String DATE_FORMAT_TO = "yyyy-MM-dd'T'HH:mm:ss'Z'";
-
-	/**
-	 * The constant DATE_FORMAT_FROM.
-	 */
-	public static final String DATE_FORMAT_FROM = "dd/MM/yyyy HH:mm";
 
 	/**
 	 * The constant DATE_FORMAT_SHORT.
@@ -134,11 +64,6 @@ public class ConverterConstants {
 	 * The constant XML_FILE_EXTENSION.
 	 */
 	public static final String XML_FILE_EXTENSION = ".xml";
-
-	/**
-	 * The constant ZIP_FILE_EXTENSION.
-	 */
-	public static final String ZIP_FILE_EXTENSION = ".zip";
 
 	/**
 	 * The constant LANGUAGE_GERMAN.
@@ -176,11 +101,6 @@ public class ConverterConstants {
 	public static final int LIMIT_DESCRIPTION = 197;
 
 	/**
-	 * The constant BLANK_CANDIDATE_ALIAS_TEMPLATE.
-	 */
-	public static final String BLANK_CANDIDATE_ALIAS_TEMPLATE = "%s_BLC@@@%s";
-
-	/**
 	 * The constant LIST_TYPE_PROPORTIONALL.
 	 */
 	public static final int LIST_TYPE_PROPORTIONAL = 1;
@@ -194,16 +114,6 @@ public class ConverterConstants {
 	 * The constant ANSWER_TYPE_EMPTY
 	 */
 	public static final String ANSWER_TYPE_EMPTY = "EMPTY";
-
-	/**
-	 * The constant ANSWER_TYPE_YES
-	 */
-	public static final String ANSWER_TYPE_YES = "YES";
-
-	/**
-	 * The constant ANSWER_TYPE_NO
-	 */
-	public static final String ANSWER_TYPE_NO = "NO";
 
 	/**
 	 * The constant QUESTION_MAX
@@ -275,10 +185,6 @@ public class ConverterConstants {
 	 */
 	public static final BigInteger POSITION_ON_LIST_ONLY_CAND = BigInteger.ONE;
 
-	public static final String TEMPORARY_SIV = "temporaryFailedVotes.csv";
-
-	public static final String TEMPORARY_SVV = "temporarySuccesfulVotes.csv";
-
 	public static final String description_FR = "Liste description";
 
 	public static final String description_DE = "Liste Beschreibung";
@@ -286,15 +192,6 @@ public class ConverterConstants {
 	public static final String description_IT = "Descrizione di Lista";
 
 	public static final String description_RM = "Liste description";
-
-	public static final String SIGNER_CERTIFICATE = "signerCertificate";
-
-	public static final String CHAIN_CERTIFICATES = "chainCertificate";
-
-	/**
-	 * Number of fields per vote row in file "successfulVotes.csv"
-	 */
-	public static final int NUM_FIELDS_PER_SUCCESSFUL_VOTE_ROW = 3;
 
 	/**
 	 * constructor

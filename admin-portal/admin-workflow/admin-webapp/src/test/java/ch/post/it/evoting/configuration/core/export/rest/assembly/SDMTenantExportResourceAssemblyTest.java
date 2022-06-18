@@ -14,14 +14,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.commons.translation.Translatable;
@@ -283,7 +281,6 @@ public class SDMTenantExportResourceAssemblyTest {
 		electoralAuthority.setStatus(Status.NEW);
 		electoralAuthority.setTitle("EAT");
 		electoralAuthority.setElectionEvent(electionEvent);
-		electoralAuthority.setMinimumThreshold(1);
 
 		final AdministrationBoardMember administrationBoardMember = new AdministrationBoardMember();
 		administrationBoardMember.setId("ABM1");

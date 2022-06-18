@@ -20,7 +20,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.Spy;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -35,8 +34,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.Contest;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ContestsBallots;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEvent;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
-import ch.post.it.evoting.configuration.core.commons.application.ApplicationContextAwareCore;
-import ch.post.it.evoting.configuration.core.commons.error.ErrorResults;
 import ch.post.it.evoting.configuration.core.commons.pagination.ListPagination;
 import ch.post.it.evoting.configuration.core.commons.pagination.ListSorting;
 import ch.post.it.evoting.configuration.core.commons.pagination.PaginationInfo;

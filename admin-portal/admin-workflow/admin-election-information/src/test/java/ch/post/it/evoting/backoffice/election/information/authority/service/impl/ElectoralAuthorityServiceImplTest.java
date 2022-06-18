@@ -21,7 +21,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -323,7 +322,6 @@ public class ElectoralAuthorityServiceImplTest {
 		requestData.setAlias("alias");
 		requestData.setDescription("desc");
 		requestData.setTitle("title");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
@@ -373,7 +371,6 @@ public class ElectoralAuthorityServiceImplTest {
 		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
 		requestData.setAlias("alias");
 		requestData.setTitle("title");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
@@ -423,7 +420,6 @@ public class ElectoralAuthorityServiceImplTest {
 		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
 		requestData.setDescription("desc");
 		requestData.setTitle("title");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
@@ -473,7 +469,6 @@ public class ElectoralAuthorityServiceImplTest {
 		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
 		requestData.setDescription("desc");
 		requestData.setTitle("title");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
@@ -516,7 +511,6 @@ public class ElectoralAuthorityServiceImplTest {
 		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
 		requestData.setAlias("alias");
 		requestData.setDescription("desc");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		/* Expectations */
@@ -545,50 +539,7 @@ public class ElectoralAuthorityServiceImplTest {
 		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
 		requestData.setAlias("alias");
 		requestData.setDescription("desc");
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
-
-		final ElectionEvent electionEvent = new ElectionEvent();
-		electionEvent.setId(electionEventId);
-
-		/* Expectations */
-		Mockito.when(mockElectionEventRepository.findById(electionEventId)).thenReturn(Optional.of(electionEvent));
-
-		/* Execution */
-		final CreateElectoralAuthorityResponse createElectoralAuthorityResponse = classUnderTest.createElectoralAuthority(requestData);
-
-		/* Verify */
-		assertNotNull(createElectoralAuthorityResponse);
-		assertEquals("system.electoralAuthority.could.not.create", createElectoralAuthorityResponse.getErrors().get(0).getCode());
-		assertEquals("ElectoralAuthority", createElectoralAuthorityResponse.getErrors().get(0).getResource());
-		assertEquals("N/A", createElectoralAuthorityResponse.getErrors().get(0).getField());
-
-		Mockito.verify(mockElectionEventRepository).findById(electionEventId);
-
-	}
-
-	/**
-	 * Test create electoral authority null threshold.
-	 */
-	@Test
-	public void testCreateElectoralAuthorityNullThreshold() {
-
-		/* Preparation */
-		final String electionEventId = "1";
-
-		final CreateUpdateElectoralAuthorityRequest requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setAlias("alias");
-		requestData.setDescription("desc");
-		requestData.setTitle("title");
-		requestData.setMinimumThreshold(null);
-		requestData.setElectionEventId(electionEventId);
-
-		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
-		final BoardMember boardMember = new BoardMember();
-		boardMember.setMemberName("Nikos Raptis");
-		boardMember.setOrder(0);
-		boardMembers.add(boardMember);
-		requestData.setElectoralBoardMembers(boardMembers);
 
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
@@ -670,7 +621,6 @@ public class ElectoralAuthorityServiceImplTest {
 		request.setDescription("Description");
 		request.setTitle("Title1");
 		request.setElectionEventId("1");
-		request.setMinimumThreshold("1");
 		final List<BoardMember> boardMembers = new ArrayList<BoardMember>();
 		final BoardMember boardMember = new BoardMember();
 		boardMember.setMemberName("Nikos Raptis");
@@ -706,7 +656,6 @@ public class ElectoralAuthorityServiceImplTest {
 		request.setAlias("Alias");
 		request.setDescription("Description");
 		request.setElectionEventId("1");
-		request.setMinimumThreshold("1");
 
 		final ElectoralAuthority electoralAuthority = prepareElectoralAuthority();
 
@@ -891,7 +840,6 @@ public class ElectoralAuthorityServiceImplTest {
 		ea1.setTitle("Title 1");
 		ea1.setElectionEvent(electionEvent);
 		ea1.setStatus(Status.NEW);
-		ea1.setMinimumThreshold(1);
 
 		final ElectoralAuthority ea2 = new ElectoralAuthority();
 		ea2.setId("2");
@@ -901,7 +849,6 @@ public class ElectoralAuthorityServiceImplTest {
 		ea2.setTitle("Title 2");
 		ea2.setElectionEvent(electionEvent);
 		ea2.setStatus(Status.NEW);
-		ea1.setMinimumThreshold(1);
 
 		electoralAuthorities.add(ea1);
 	}

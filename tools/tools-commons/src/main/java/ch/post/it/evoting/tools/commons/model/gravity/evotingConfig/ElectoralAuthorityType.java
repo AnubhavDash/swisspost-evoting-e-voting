@@ -11,12 +11,9 @@
 
 package ch.post.it.evoting.tools.commons.model.gravity.evotingConfig;
 
-import java.math.BigInteger;
-
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
-import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
@@ -55,7 +52,6 @@ import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  *             &lt;/restriction>
  *           &lt;/simpleType>
  *         &lt;/element>
- *         &lt;element name="electoralAuthorityThresholdValue" type="{http://www.w3.org/2001/XMLSchema}nonNegativeInteger"/>
  *         &lt;element name="electoralAuthorityMembers" type="{http://www.evoting.ch/xmlns/config/4}electoralAuthorityMembersType"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -65,7 +61,7 @@ import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "electoralAuthorityType", propOrder = { "electoralAuthorityIdentification", "electoralAuthorityName", "electoralAuthorityDescription",
-		"electoralAuthorityThresholdValue", "electoralAuthorityMembers" })
+		"electoralAuthorityMembers" })
 public class ElectoralAuthorityType {
 
 	@XmlElement(required = true)
@@ -77,9 +73,6 @@ public class ElectoralAuthorityType {
 	@XmlElement(required = true)
 	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
 	protected String electoralAuthorityDescription;
-	@XmlElement(required = true, defaultValue = "2")
-	@XmlSchemaType(name = "nonNegativeInteger")
-	protected BigInteger electoralAuthorityThresholdValue;
 	@XmlElement(required = true)
 	protected ElectoralAuthorityMembersType electoralAuthorityMembers;
 
@@ -135,24 +128,6 @@ public class ElectoralAuthorityType {
 	 */
 	public void setElectoralAuthorityDescription(String value) {
 		this.electoralAuthorityDescription = value;
-	}
-
-	/**
-	 * Gets the value of the electoralAuthorityThresholdValue property.
-	 *
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getElectoralAuthorityThresholdValue() {
-		return electoralAuthorityThresholdValue;
-	}
-
-	/**
-	 * Sets the value of the electoralAuthorityThresholdValue property.
-	 *
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setElectoralAuthorityThresholdValue(BigInteger value) {
-		this.electoralAuthorityThresholdValue = value;
 	}
 
 	/**

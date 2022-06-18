@@ -254,7 +254,6 @@ CREATE TABLE ovc_electoral_authority (
   created_date       timestamp        NOT NULL,
   last_modified_date timestamp        NOT NULL,
   status             SMALLINT         NOT NULL,
-  minimum_threshold  SMALLINT         NOT NULL,
   CONSTRAINT fk_eau_election_event_id FOREIGN KEY (election_event_id) 
              REFERENCES ovc_election_event (id)
 );

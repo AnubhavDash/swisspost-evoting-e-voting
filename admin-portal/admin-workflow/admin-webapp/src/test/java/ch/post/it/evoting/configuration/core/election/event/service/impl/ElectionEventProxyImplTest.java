@@ -25,7 +25,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.Spy;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -48,7 +47,6 @@ import ch.post.it.evoting.configuration.core.commons.pagination.ListPagination;
 import ch.post.it.evoting.configuration.core.commons.pagination.ListSorting;
 import ch.post.it.evoting.configuration.core.commons.pagination.PaginationInfo;
 import ch.post.it.evoting.configuration.core.commons.validation.PaginationInfoValidator;
-import ch.post.it.evoting.configuration.core.election.event.rest.controller.ElectionEventController;
 import ch.post.it.evoting.configuration.core.election.event.rest.resource.ElectionEventListResource;
 import ch.post.it.evoting.configuration.core.election.event.rest.resource.ElectionEventListResourceWithPagination;
 import ch.post.it.evoting.configuration.core.election.event.service.ElectionEventProxy;

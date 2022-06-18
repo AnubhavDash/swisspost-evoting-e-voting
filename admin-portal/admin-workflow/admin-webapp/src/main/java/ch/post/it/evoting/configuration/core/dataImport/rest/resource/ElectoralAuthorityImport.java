@@ -31,11 +31,6 @@ public class ElectoralAuthorityImport {
 	private String description;
 
 	/**
-	 * The minimum threshold.
-	 */
-	private String minimumThreshold;
-
-	/**
 	 * The electoral board.
 	 */
 	private List<String> electoralBoard;
@@ -92,24 +87,6 @@ public class ElectoralAuthorityImport {
 	 */
 	public void setDescription(final String description) {
 		this.description = description;
-	}
-
-	/**
-	 * Gets the minimum threshold.
-	 *
-	 * @return Returns the minimumThreshold.
-	 */
-	public String getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * Sets the minimum threshold.
-	 *
-	 * @param minimumThreshold The minimumThreshold to set.
-	 */
-	public void setMinimumThreshold(final String minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
 	}
 
 	/**

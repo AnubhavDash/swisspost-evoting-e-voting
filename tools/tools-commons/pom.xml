@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.14.3.0</version>
+		<version>0.15.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<groupId>ch.post.it.evoting.integration</groupId>
 	<artifactId>tools-commons</artifactId>
-	<version>0.14.3.0</version>
+	<version>0.15.0.0</version>
 	<packaging>jar</packaging>
 
 	<name>Tools Commons</name>
@@ -98,15 +98,15 @@
 
 		<dependency>
 			<groupId>org.bouncycastle</groupId>
-			<artifactId>bcprov-jdk15on</artifactId>
+			<artifactId>bcprov-jdk18on</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.bouncycastle</groupId>
-			<artifactId>bcpkix-jdk15on</artifactId>
+			<artifactId>bcpkix-jdk18on</artifactId>
 			<exclusions>
 				<exclusion>
 					<groupId>org.bouncycastle</groupId>
-					<artifactId>bcprov-jdk15on</artifactId>
+					<artifactId>bcprov-jdk18on</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>

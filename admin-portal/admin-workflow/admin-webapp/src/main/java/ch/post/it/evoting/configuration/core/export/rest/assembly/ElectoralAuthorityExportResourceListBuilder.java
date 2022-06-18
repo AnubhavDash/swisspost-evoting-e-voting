@@ -56,7 +56,6 @@ class ElectoralAuthorityExportResourceListBuilder {
 			electoralAuthorityExportResource.setDefaultTitle(electoralAuthority.getTitle());
 			electoralAuthorityExportResource.setDefaultDescription(electoralAuthority.getDescription());
 			electoralAuthorityExportResource.setAlias(electoralAuthority.getAlias());
-			electoralAuthorityExportResource.setMinimumThreshold(electoralAuthority.getMinimumThreshold().toString());
 			electoralAuthorityExportResource.getElectionEvent().setId(electoralAuthority.getElectionEvent().getId());
 			electoralAuthorityExportResource.setStatus(electoralAuthority.getStatus());
 

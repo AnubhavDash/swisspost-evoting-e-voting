@@ -1439,7 +1439,6 @@
           "alias": "ea1",
           "title": "Electoral Authority ",
           "description": "Electoral Authority description",
-          "minimumThreshold": "1",
           "electoralBoard": [
             "EA Name 1",
             "EA Name 2"

@@ -20,7 +20,6 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import ch.post.it.evoting.backoffice.election.information.export.service.ExportService;
 import ch.post.it.evoting.backoffice.election.information.export.service.bean.BallotBundle;
 import ch.post.it.evoting.backoffice.election.information.export.service.bean.ExportData;
 import ch.post.it.evoting.backoffice.election.information.model.entity.AdministrationAuthority;

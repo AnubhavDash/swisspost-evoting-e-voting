@@ -3,7 +3,6 @@
  * (c) Copyright 2022 Swiss Post Ltd.
 *
 */
-
 @Library('pipeline-library@master') _
 
 def BUILD_INFO = Artifactory.newBuildInfo()
@@ -42,12 +41,12 @@ pipeline {
 		maven "${MAVEN}"
 	}
 
-    environment {
-        MAVEN_OPTS = '-Xms512m -Xmx768m -Djava.awt.headless=true'
-        //workaround for https://gitit.post.ch/projects/JENKINS/repos/jenkins-slave-selenium/browse/Dockerfile#15
-    }
+	environment {
+		MAVEN_OPTS = '-Xms512m -Xmx768m -Djava.awt.headless=true'
+		//workaround for https://gitit.post.ch/projects/JENKINS/repos/jenkins-slave-selenium/browse/Dockerfile#15
+	}
 
-    stages {
+	stages {
 
 		stage('Prepare') {
 			steps {

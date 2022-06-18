@@ -3,10 +3,8 @@
  * (c) Copyright 2022 Swiss Post Ltd.
  *
  */
-
 // builds opc and executes JUnit-tests of tt.
 // param: boolean create dcf
-
 properties properties: [
 		disableConcurrentBuilds()
 ]

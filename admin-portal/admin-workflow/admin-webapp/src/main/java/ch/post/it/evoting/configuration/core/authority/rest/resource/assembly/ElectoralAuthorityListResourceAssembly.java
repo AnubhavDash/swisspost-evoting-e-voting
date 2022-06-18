@@ -98,8 +98,6 @@ public class ElectoralAuthorityListResourceAssembly {
 		electoralAuthorityResource.setStatus(electoralAuthority.getStatus().getStatusKeyWord());
 		electoralAuthorityResource.setElectionEventId(electoralAuthority.getElectionEvent().getId());
 
-		electoralAuthorityResource.setMinimumThreshold(electoralAuthority.getMinimumThreshold());
-
 		final String formattedDate = DateTimeHelper.getDateFormattedToUTCWithISO(electoralAuthority.getLastModified());
 		electoralAuthorityResource.setModificationDate(formattedDate);
 

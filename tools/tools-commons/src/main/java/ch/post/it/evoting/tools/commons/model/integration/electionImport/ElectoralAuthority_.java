@@ -21,7 +21,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Generated("org.jsonschema2pojo")
-@JsonPropertyOrder({ "entityId", "alias", "title", "description", "minimumThreshold", "electoralBoard" })
+@JsonPropertyOrder({ "entityId", "alias", "title", "description", "electoralBoard" })
 public class ElectoralAuthority_ implements Serializable {
 
 	/**
@@ -40,9 +40,6 @@ public class ElectoralAuthority_ implements Serializable {
 
 	@JsonProperty("description")
 	private String description;
-
-	@JsonProperty("minimumThreshold")
-	private String minimumThreshold;
 
 	@JsonProperty("electoralBoard")
 	private List<String> electoralBoard = new ArrayList<String>();
@@ -112,22 +109,6 @@ public class ElectoralAuthority_ implements Serializable {
 	@JsonProperty("description")
 	public void setDescription(String description) {
 		this.description = description;
-	}
-
-	/**
-	 * @return The minimumThreshold
-	 */
-	@JsonProperty("minimumThreshold")
-	public String getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * @param minimumThreshold The minimumThreshold
-	 */
-	@JsonProperty("minimumThreshold")
-	public void setMinimumThreshold(String minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
 	}
 
 	/**

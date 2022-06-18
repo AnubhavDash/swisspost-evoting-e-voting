@@ -47,7 +47,6 @@ public class ElectoralAuthorityDefaultDataBuilderImpl implements ElectoralAuthor
 		electoralAuthority.setDescription("Default Electoral Authority Description");
 		electoralAuthority.setCreated(currentDate);
 		electoralAuthority.setLastModified(currentDate);
-		electoralAuthority.setMinimumThreshold(1);
 		electoralAuthority.setStatus(Status.NEW);
 		electoralAuthority.setElectionEvent(electionEvent);
 		electoralAuthority.getElectoralBoardMembers().add(electoralBoardMember1);

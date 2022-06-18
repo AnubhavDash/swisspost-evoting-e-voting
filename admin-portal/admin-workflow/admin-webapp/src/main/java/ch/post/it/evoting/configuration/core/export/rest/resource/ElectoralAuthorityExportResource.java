@@ -33,11 +33,6 @@ public class ElectoralAuthorityExportResource implements Comparable<ElectoralAut
 	private String alias;
 
 	/**
-	 * The minimum threshold.
-	 */
-	private String minimumThreshold;
-
-	/**
 	 * The election event.
 	 */
 	private ResourceId electionEvent;
@@ -189,24 +184,6 @@ public class ElectoralAuthorityExportResource implements Comparable<ElectoralAut
 		final String otherOrderInt = other.getDefaultTitle();
 		final String thisOrderInt = getDefaultTitle();
 		return thisOrderInt.compareTo(otherOrderInt);
-	}
-
-	/**
-	 * Gets the minimum threshold.
-	 *
-	 * @return Returns the minimumThreshold.
-	 */
-	public String getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * Sets the minimum threshold.
-	 *
-	 * @param minimumThreshold The minimumThreshold to set.
-	 */
-	public void setMinimumThreshold(final String minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
 	}
 
 	/**

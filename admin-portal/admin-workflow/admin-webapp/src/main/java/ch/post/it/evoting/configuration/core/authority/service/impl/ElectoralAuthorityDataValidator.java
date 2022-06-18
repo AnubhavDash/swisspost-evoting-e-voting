@@ -5,8 +5,6 @@ package ch.post.it.evoting.configuration.core.authority.service.impl;
 
 import java.util.List;
 
-import org.apache.commons.validator.routines.AbstractNumberValidator;
-import org.apache.commons.validator.routines.IntegerValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.Errors;
@@ -33,61 +31,60 @@ public class ElectoralAuthorityDataValidator {
 	 * The Constant MEMBER_NAME_MAX_LENGTH.
 	 */
 	private static final int MEMBER_NAME_MAX_LENGTH = 100;
+
 	/**
 	 * The Constant LEN_999999.
 	 */
 	private static final int LEN_999999 = 999999;
+
 	/**
 	 * The Constant TITLE_MAX_LENGTH.
 	 */
 	private static final int TITLE_MAX_LENGTH = 100;
+
 	/**
 	 * The Constant ALIAS_MAX_LENGTH.
 	 */
 	private static final int ALIAS_MAX_LENGTH = 50;
+
 	/**
 	 * The Constant DESCRIPTION_MAX_LENGTH.
 	 */
 	private static final int DESCRIPTION_MAX_LENGTH = 200;
-	/**
-	 * The Constant ONE.
-	 */
-	private static final int ONE = 1;
-	/**
-	 * The Constant THRESHOLD_MAX_NUMBER.
-	 */
-	private static final int THRESHOLD_MAX_NUMBER = 99;
+
 	/**
 	 * The Constant UPDATE.
 	 */
 	private static final String UPDATE = "update";
+
 	/**
 	 * The Constant HTML_TAGS_REGEX.
 	 */
 	private static final String HTML_TAGS_REGEX = "<[^>]*>";
+
 	/**
 	 * The Constant EMPTY_STRING.
 	 */
 	private static final String EMPTY_STRING = "";
+
 	/**
 	 * Property that defines if the locks of the related entities can be ignored
 	 */
 	private static final String IGNORE_LOCKED_BOUND_ENTITIES_STRATEGY = "locked.ignore.strategy";
-	private static final Boolean lockedIgnoreStrategy = Boolean.valueOf(PropertiesLoader.getProperty(IGNORE_LOCKED_BOUND_ENTITIES_STRATEGY));
-	/**
-	 * The integer validator.
-	 */
-	private final IntegerValidator integerValidator = new IntegerValidator(true, AbstractNumberValidator.STANDARD_FORMAT);
+	private static final Boolean LOCKED_IGNORE_STRATEGY = Boolean.valueOf(PropertiesLoader.getProperty(IGNORE_LOCKED_BOUND_ENTITIES_STRATEGY));
+
 	/**
 	 * The electoral authority service.
 	 */
 	@Autowired
 	private ElectoralAuthorityService electoralAuthorityService;
+
 	/**
 	 * The ballot box service.
 	 */
 	@Autowired
 	private BallotBoxService ballotBoxService;
+
 	/**
 	 * The electoral authority bindings validator.
 	 */
@@ -106,7 +103,7 @@ public class ElectoralAuthorityDataValidator {
 
 		checkIfLocked(id, errors);
 
-		if (!lockedIgnoreStrategy) {
+		if (Boolean.FALSE.equals(LOCKED_IGNORE_STRATEGY)) {
 			final List<String> boundBallotBoxIds = createUpdateElectoralAuthorityRequest.getBoundBallotBoxIds();
 			electoralAuthorityBindingsValidator.validateThatBoundElectoralAuthorityIdsContainLockedEntity(id, boundBallotBoxIds, errors);
 		}
@@ -126,9 +123,6 @@ public class ElectoralAuthorityDataValidator {
 		validateAlias(createUpdateElectoralAuthorityRequest.getAlias(), createUpdateElectoralAuthorityRequest.getMode(), errors);
 
 		validateDescription(createUpdateElectoralAuthorityRequest.getDescription(), createUpdateElectoralAuthorityRequest.getMode(), errors);
-
-		validateMinimumThreshold(createUpdateElectoralAuthorityRequest.getMinimumThreshold(),
-				createUpdateElectoralAuthorityRequest.getElectoralBoardMembers(), errors);
 
 		validateElectoralBoardMembersList(createUpdateElectoralAuthorityRequest.getElectoralBoardMembers(), errors);
 
@@ -343,62 +337,5 @@ public class ElectoralAuthorityDataValidator {
 			LogUtil.error("No html tags allowed: " + trimDescription);
 			errors.rejectValue("description", "electoralAuthority.description.htmlTags");
 		}
-	}
-
-	/**
-	 * Validate minimum threshold.
-	 *
-	 * @param minimumThreshold the minimum threshold
-	 * @param boardMembers     the board members
-	 * @param errors           the errors
-	 */
-	private void validateMinimumThreshold(final String minimumThreshold, final List<BoardMember> boardMembers, final Errors errors) {
-
-		if (minimumThreshold == null) {
-			LogUtil.error("Electoral Authority minimum threshold is null.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.null");
-			return;
-		}
-
-		if (!checkAndExtractThresholdNumber(minimumThreshold, errors)) {
-			return;
-		}
-
-		final int minimumThresholdNumber = Integer.parseInt(minimumThreshold);
-
-		if (minimumThresholdNumber < ONE) {
-			LogUtil.error("Electoral Authority minimum threshold is less than 1.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.less.than.one");
-		} else if (minimumThresholdNumber > THRESHOLD_MAX_NUMBER) {
-			LogUtil.error("Electoral Authority minimum threshold is too big.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.tooBig");
-		} else if (minimumThresholdNumber > boardMembers.size()) {
-			LogUtil.error("Electoral Authority minimum threshold is more than members.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.more.than.members");
-		}
-	}
-
-	/**
-	 * Check and extract threshold number.
-	 *
-	 * @param minimumThreshold the minimum threshold
-	 * @param errors           the errors
-	 * @return true, if successful
-	 */
-	private boolean checkAndExtractThresholdNumber(final String minimumThreshold, final Errors errors) {
-
-		boolean isNumberOk = true;
-
-		if (minimumThreshold.length() == 0) {
-			LogUtil.error("Electoral Authority minimum threshold field is empty.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.empty");
-			isNumberOk = false;
-		} else if (integerValidator.validate(minimumThreshold) == null) {
-			LogUtil.error("Electoral Authority minimum threshold is not a number.");
-			errors.rejectValue("threshold", "electoralAuthority.threshold.notNumberOrNumberOutOfLimits");
-			isNumberOk = false;
-		}
-
-		return isNumberOk;
 	}
 }

@@ -61,56 +61,59 @@ public class ElectoralAuthority implements Countable, Serializable, Authority {
 	 * The Constant LEN_200.
 	 */
 	private static final int LEN_200 = 200;
+
 	/**
 	 * The electoral board members.
 	 */
 	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinColumn(name = "electoral_authority_id", referencedColumnName = "id")
 	private final Set<ElectoralBoardMember> electoralBoardMembers = new HashSet<>(0);
+
 	/**
 	 * The id.
 	 */
 	@Id
 	@Column(name = "id", length = LEN_32)
 	private String id;
+
 	/**
 	 * The title.
 	 */
 	@Column(name = "title", nullable = false, length = LEN_100)
 	private String title;
+
 	/**
 	 * The alias.
 	 */
 	@Column(name = "alias", length = LEN_50)
 	private String alias;
+
 	/**
 	 * The description.
 	 */
 	@Column(name = "description", length = LEN_200)
 	private String description;
+
 	/**
 	 * The created.
 	 */
 	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "created_date", nullable = false, length = LEN_15)
 	private Date created;
+
 	/**
 	 * The last modified.
 	 */
 	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "last_modified_date", nullable = false, length = LEN_15)
 	private Date lastModified;
+
 	/**
 	 * The status.
 	 */
 	@Convert(converter = StatusConverter.class)
 	@Column(name = "status", nullable = false)
 	private Status status;
-	/**
-	 * The minimum threshold.
-	 */
-	@Column(name = "minimum_threshold")
-	private Integer minimumThreshold;
 
 	/**
 	 * The election event.
@@ -249,24 +252,6 @@ public class ElectoralAuthority implements Countable, Serializable, Authority {
 	 */
 	public void setStatus(final Status status) {
 		this.status = status;
-	}
-
-	/**
-	 * Gets the minimum threshold.
-	 *
-	 * @return Returns the minimumThreshold.
-	 */
-	public Integer getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * Sets the minimum threshold.
-	 *
-	 * @param minimumThreshold The minimumThreshold to set.
-	 */
-	public void setMinimumThreshold(final Integer minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
 	}
 
 	/**

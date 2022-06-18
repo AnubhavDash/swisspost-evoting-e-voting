@@ -24,7 +24,6 @@ import ch.post.it.evoting.backoffice.election.information.commons.logging.LogUti
 import ch.post.it.evoting.backoffice.election.information.commons.util.SortingUtils;
 import ch.post.it.evoting.backoffice.election.information.model.entity.BallotBox;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectoralAuthority;
-import ch.post.it.evoting.backoffice.election.information.model.entity.Option;
 import ch.post.it.evoting.backoffice.election.information.model.repository.BallotBoxRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectoralAuthorityRepository;
 

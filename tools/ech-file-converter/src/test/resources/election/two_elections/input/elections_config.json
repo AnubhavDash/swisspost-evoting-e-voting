@@ -935,7 +935,6 @@
 		"defaultTitle": "ea1",
 		"defaultDescription": "ea1",
 		"alias": "ea1",
-		"minimumThreshold": "1",
 		"electionEvent": {
 			"id": "f2795c9c1812402783ccd08d2050f221"
 		},

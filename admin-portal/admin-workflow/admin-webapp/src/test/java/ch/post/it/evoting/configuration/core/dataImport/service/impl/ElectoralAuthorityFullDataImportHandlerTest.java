@@ -10,13 +10,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.authority.service.bean.CreateElectoralAuthorityResponse;
@@ -47,7 +45,6 @@ public class ElectoralAuthorityFullDataImportHandlerTest {
 		final ElectoralAuthorityImport electoralAuthorityImport = new ElectoralAuthorityImport();
 		electoralAuthorityImport.setEntityId("extId1");
 		electoralAuthorityImport.setAlias("alias");
-		electoralAuthorityImport.setMinimumThreshold("1");
 		electoralAuthorityImport.setTitle("title");
 		electoralAuthorityImport.setDescription("descr");
 		final List<ElectoralAuthorityImport> electoralAuthorityImports = new ArrayList<ElectoralAuthorityImport>();
@@ -95,7 +92,6 @@ public class ElectoralAuthorityFullDataImportHandlerTest {
 		final ElectoralAuthorityImport electoralAuthorityImport = new ElectoralAuthorityImport();
 		electoralAuthorityImport.setEntityId("extId1");
 		electoralAuthorityImport.setAlias("alias");
-		electoralAuthorityImport.setMinimumThreshold("1");
 		electoralAuthorityImport.setTitle("title");
 		electoralAuthorityImport.setDescription("descr");
 		final List<ElectoralAuthorityImport> electoralAuthorityImports = new ArrayList<ElectoralAuthorityImport>();

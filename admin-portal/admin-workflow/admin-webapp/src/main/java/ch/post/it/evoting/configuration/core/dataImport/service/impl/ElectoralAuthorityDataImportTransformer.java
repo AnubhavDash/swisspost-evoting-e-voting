@@ -29,7 +29,6 @@ class ElectoralAuthorityDataImportTransformer {
 		createElectoralAuthorityRequest.setTitle(electoralAuthorityImport.getTitle());
 		createElectoralAuthorityRequest.setDescription(electoralAuthorityImport.getDescription());
 		createElectoralAuthorityRequest.setAlias(electoralAuthorityImport.getAlias());
-		createElectoralAuthorityRequest.setMinimumThreshold(electoralAuthorityImport.getMinimumThreshold());
 		// Create Electoral Authorities board members
 		for (int i = 0; i < electoralAuthorityImport.getElectoralBoard().size(); i++) {
 			final BoardMember boardMember = new BoardMember();

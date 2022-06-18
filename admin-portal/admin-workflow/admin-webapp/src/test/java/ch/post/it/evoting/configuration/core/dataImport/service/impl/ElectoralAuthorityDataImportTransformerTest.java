@@ -30,7 +30,6 @@ public class ElectoralAuthorityDataImportTransformerTest {
 		electoralAuthorityImport.setTitle("title");
 		electoralAuthorityImport.setAlias("alias");
 		electoralAuthorityImport.setDescription("description");
-		electoralAuthorityImport.setMinimumThreshold("minimumThreshold");
 
 		final List<String> electoralBoard = new ArrayList<String>();
 		electoralBoard.add("memberName");
@@ -45,7 +44,6 @@ public class ElectoralAuthorityDataImportTransformerTest {
 		assertEquals(electoralAuthorityImport.getTitle(), createUpdateElectoralAuthorityRequest.getTitle());
 		assertEquals(electoralAuthorityImport.getAlias(), createUpdateElectoralAuthorityRequest.getAlias());
 		assertEquals(electoralAuthorityImport.getDescription(), createUpdateElectoralAuthorityRequest.getDescription());
-		assertEquals(electoralAuthorityImport.getMinimumThreshold(), createUpdateElectoralAuthorityRequest.getMinimumThreshold());
 
 		assertEquals("create", createUpdateElectoralAuthorityRequest.getMode());
 		assertEquals(electionEventId, createUpdateElectoralAuthorityRequest.getElectionEventId());

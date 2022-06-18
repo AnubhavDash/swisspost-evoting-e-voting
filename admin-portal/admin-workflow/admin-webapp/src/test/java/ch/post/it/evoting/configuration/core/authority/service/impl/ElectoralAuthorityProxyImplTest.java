@@ -27,7 +27,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.Spy;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -796,7 +795,6 @@ public class ElectoralAuthorityProxyImplTest {
 		requestData.setAlias("Alias");
 		requestData.setDescription("Description");
 		requestData.setElectionEventId(electionEventId);
-		requestData.setMinimumThreshold("1");
 		requestData.setElectionEventId(electionEventId);
 
 		final List<BoardMember> electoralBoardMembers = new ArrayList<BoardMember>();
@@ -1010,7 +1008,6 @@ public class ElectoralAuthorityProxyImplTest {
 		requestData.setDescription("desc");
 		requestData.setTitle("title");
 		requestData.setElectionEventId("1");
-		requestData.setMinimumThreshold("1");
 
 		final BoardMember boardMember = new BoardMember();
 		boardMember.setMemberName("Nikos");
@@ -1054,7 +1051,6 @@ public class ElectoralAuthorityProxyImplTest {
 		requestData.setDescription("desc");
 		requestData.setTitle("title");
 		requestData.setElectionEventId("1");
-		requestData.setMinimumThreshold("1");
 
 		final BoardMember boardMember = new BoardMember();
 		boardMember.setMemberName("Nikos");

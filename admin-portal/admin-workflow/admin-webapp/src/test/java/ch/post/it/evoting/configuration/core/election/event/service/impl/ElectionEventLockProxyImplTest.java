@@ -6,7 +6,6 @@ package ch.post.it.evoting.configuration.core.election.event.service.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -15,7 +14,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.commons.bean.LockEntitiesResponse;
@@ -28,7 +26,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionE
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionEventRepository;
 import ch.post.it.evoting.configuration.core.commons.bean.EntitiesToLock;
-import ch.post.it.evoting.configuration.core.election.event.service.ElectionEventLockProxy;
 
 /**
  * The Class ElectionEventLockProxyImplTest.

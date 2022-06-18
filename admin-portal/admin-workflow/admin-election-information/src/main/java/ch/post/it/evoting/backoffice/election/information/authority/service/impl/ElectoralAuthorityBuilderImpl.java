@@ -26,30 +26,32 @@ public class ElectoralAuthorityBuilderImpl implements AuthorityBuilder {
 	 * The title.
 	 */
 	private final String title;
+
 	/**
 	 * The status.
 	 */
 	private final Status status;
-	/**
-	 * The minimum threshold.
-	 */
-	private final String minimumThreshold;
+
 	/**
 	 * The election event.
 	 */
 	private final ElectionEvent electionEvent;
+
 	/**
 	 * The board members.
 	 */
 	private final List<BoardMember> boardMembers;
+
 	/**
 	 * The description.
 	 */
 	private String description;
+
 	/**
 	 * The alias.
 	 */
 	private String alias;
+
 	/**
 	 * The electoral authority.
 	 */
@@ -67,7 +69,6 @@ public class ElectoralAuthorityBuilderImpl implements AuthorityBuilder {
 		alias = requestData.getAlias();
 		boardMembers = requestData.getElectoralBoardMembers();
 		status = Status.NEW;
-		minimumThreshold = requestData.getMinimumThreshold();
 		this.electionEvent = electionEvent;
 	}
 
@@ -89,7 +90,6 @@ public class ElectoralAuthorityBuilderImpl implements AuthorityBuilder {
 		description = requestData.getDescription();
 		alias = requestData.getAlias();
 		status = Status.NEW;
-		minimumThreshold = requestData.getMinimumThreshold();
 		boardMembers = requestData.getElectoralBoardMembers();
 		this.electoralAuthority = electoralAuthority;
 		this.electionEvent = electionEvent;
@@ -121,7 +121,6 @@ public class ElectoralAuthorityBuilderImpl implements AuthorityBuilder {
 		electoralAuthority.setElectionEvent(electionEvent);
 		electoralAuthority.setLastModified(now);
 		electoralAuthority.setStatus(status);
-		electoralAuthority.setMinimumThreshold(Integer.parseInt(minimumThreshold));
 
 		buildMembersList();
 
@@ -149,18 +148,6 @@ public class ElectoralAuthorityBuilderImpl implements AuthorityBuilder {
 
 		if (description != null) {
 			description = description.trim();
-		}
-
-		checkMinimumThreshold();
-	}
-
-	/**
-	 * Check minumum threshold.
-	 */
-	private void checkMinimumThreshold() {
-		if (minimumThreshold == null) {
-			LogUtil.error("Minimum Threshold of Electoral Board cannot be empty");
-			throw new ElectoralAuthorityException("Minimum Threshold of Electoral Board cannot be empty");
 		}
 	}
 

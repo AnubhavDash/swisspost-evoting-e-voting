@@ -248,7 +248,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 		electoralAuthority.setAlias(ConverterConstants.ELECTORAL_AUTHORITY);
 		electoralAuthority.setTitle(ConverterConstants.ELECTORAL_AUTHORITY);
 		electoralAuthority.setDescription(ConverterConstants.ELECTORAL_AUTHORITY);
-		electoralAuthority.setMinimumThreshold(ConverterConstants.MINIMUM_THRESHOLD);
 		List<String> electoralBoard = new ArrayList<>();
 		electoralBoard.add(ConverterConstants.MEMBER_1);
 		electoralBoard.add(ConverterConstants.MEMBER_2);
@@ -284,10 +283,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 		if (eaFromConfig.getElectoralAuthorityDescription() == null) {
 			throw new ValidationException("electoralAuthority of election authority is empty in configuration file", ErrorCode.CONTENT_NOT_VALID);
 		}
-		if (eaFromConfig.getElectoralAuthorityThresholdValue() == null) {
-			throw new ValidationException("electoralAuthorityThresholdValue of election authority is empty in configuration file",
-					ErrorCode.CONTENT_NOT_VALID);
-		}
 		if (eaFromConfig.getElectoralAuthorityMembers() == null) {
 			throw new ValidationException("electoralAuthorityMembers of election authority is empty in configuration file",
 					ErrorCode.CONTENT_NOT_VALID);
@@ -298,7 +293,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 		electoralAuthority.setAlias(eaFromConfig.getElectoralAuthorityName());
 		electoralAuthority.setTitle(eaFromConfig.getElectoralAuthorityName());
 		electoralAuthority.setDescription(eaFromConfig.getElectoralAuthorityDescription());
-		electoralAuthority.setMinimumThreshold(eaFromConfig.getElectoralAuthorityThresholdValue().toString());
 		List<String> electoralBoard = new ArrayList<>();
 		for (String member : eaFromConfig.getElectoralAuthorityMembers().getElectoralAuthorityMemberName()) {
 			electoralBoard.add(member);

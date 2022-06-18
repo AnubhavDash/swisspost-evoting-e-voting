@@ -66,7 +66,6 @@ public class ElectoralAuthorityDefaultDataBuilderImplTest {
 		assertEquals(currentDate, electoralAuthority.getCreated());
 		assertEquals(currentDate, electoralAuthority.getLastModified());
 		assertEquals(electionEvent, electoralAuthority.getElectionEvent());
-		assertEquals(new Integer(1), electoralAuthority.getMinimumThreshold());
 		assertEquals(2, electoralAuthority.getElectoralBoardMembers().size());
 	}
 

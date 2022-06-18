@@ -81,9 +81,6 @@ module.exports = function (
 			function (data) {
 				if (data.entities) {
 					$scope.data = data.entities[0];
-					$scope.data.minimumThreshold = $scope.data.minimumThreshold
-						? $scope.data.minimumThreshold
-						: 1;
 					if (!$scope.data.electoralBoardMembers) {
 						$scope.data.electoralBoardMembers = [
 							{
@@ -164,7 +161,6 @@ module.exports = function (
 			title: '',
 			alias: '',
 			description: '',
-			minimumThreshold: 1,
 			electoralBoardMembers: [
 				{
 					order: 0,
@@ -236,7 +232,6 @@ module.exports = function (
 			title: $scope.data.title,
 			alias: $scope.data.alias,
 			description: $scope.data.description,
-			minimumThreshold: $scope.data.minimumThreshold,
 			electoralBoardMembers: $scope.data.electoralBoardMembers,
 			boundBallotBoxIds: _.map($scope.data.boundBallotBoxes, 'resourceId'),
 		};
@@ -256,9 +251,6 @@ module.exports = function (
 				} else {
 					if (data.entities) {
 						$scope.data = data.entities[0];
-						$scope.data.minimumThreshold = $scope.data.minimumThreshold
-							? $scope.data.minimumThreshold
-							: 1;
 						if (!$scope.data.electoralBoardMembers) {
 							$scope.data.electoralBoardMembers = [
 								{
@@ -322,7 +314,6 @@ module.exports = function (
 				newElectoralAuthority.title = $scope.data.title;
 				newElectoralAuthority.alias = $scope.data.alias;
 				newElectoralAuthority.description = $scope.data.description;
-				newElectoralAuthority.minimumThreshold = $scope.data.minimumThreshold;
 				newElectoralAuthority.electoralBoardMembers =
 					$scope.data.electoralBoardMembers;
 
@@ -535,20 +526,4 @@ module.exports = function (
 			updateElectoralAuthority(idsToLock);
 		}
 	};
-
-	$scope.$watch('data.minimumThreshold', function (newValue, oldValue) {
-		if (!newValue) {
-			$scope.data.minimumThreshold = oldValue ? oldValue : 1;
-		}
-	});
-
-	$scope.$watch(
-		'data.electoralBoardMembers',
-		function (newValue) {
-			if (newValue && newValue.length < $scope.data.minimumThreshold) {
-				$scope.data.minimumThreshold = newValue.length;
-			}
-		},
-		true,
-	);
 };

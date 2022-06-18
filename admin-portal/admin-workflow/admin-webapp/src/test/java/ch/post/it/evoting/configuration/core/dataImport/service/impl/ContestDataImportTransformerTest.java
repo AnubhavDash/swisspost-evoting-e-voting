@@ -13,10 +13,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
-import org.mockito.MockitoAnnotations;
 
 import ch.post.it.evoting.configuration.core.contest.rest.resource.CreateUpdateContestRESTRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.AttributeImport;

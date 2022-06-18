@@ -10,7 +10,6 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -19,7 +18,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.validation.AbstractBindingResult;
 import org.springframework.validation.FieldError;
@@ -108,7 +106,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setMinimumThreshold("1");
 
 		final BoardMember bm = new BoardMember();
 		bm.setMemberName("Panos");
@@ -148,7 +145,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setMinimumThreshold("1");
 
 		final BoardMember bm = new BoardMember();
 		requestData.getElectoralBoardMembers().add(bm);
@@ -185,7 +181,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		bm.setMemberName("Panos000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
 		bm.setOrder(1000000);
 		requestData.getElectoralBoardMembers().add(bm);
-		requestData.setMinimumThreshold("1");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -220,7 +215,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		bm.setMemberName("<Pa>nos");
 		bm.setOrder(0);
 		requestData.getElectoralBoardMembers().add(bm);
-		requestData.setMinimumThreshold("1");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -249,7 +243,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		requestData.setAlias(null);
 		requestData.setDescription(null);
 		requestData.setMode("update");
-		requestData.setMinimumThreshold("1");
 
 		final BoardMember bm = new BoardMember();
 		bm.setMemberName("<Pa>nos");
@@ -287,7 +280,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		bm.setMemberName("<Pa>nos");
 		bm.setOrder(0);
 		requestData.getElectoralBoardMembers().add(bm);
-		requestData.setMinimumThreshold("1");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -302,216 +294,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		assertEquals("electoralAuthority.alias.null", customAbstractBindingResult.getFieldError("alias").getCode());
 		assertEquals("electoralAuthority.description.null", customAbstractBindingResult.getFieldError("description").getCode());
 		assertEquals("electoralAuthority.member.name.htmlTags", customAbstractBindingResult.getFieldError("memberName").getCode());
-	}
-
-	/**
-	 * Test validate with threshold null.
-	 */
-	@Test
-	public void testValidateWithThresholdNull() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold(null);
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.null", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold less than one.
-	 */
-	@Test
-	public void testValidateWithThresholdLessThanOne() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("0");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.less.than.one", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold empty.
-	 */
-	@Test
-	public void testValidateWithThresholdEmpty() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.empty", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold too big.
-	 */
-	@Test
-	public void testValidateWithThresholdTooBig() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("2147483647");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.tooBig", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold out of limits.
-	 */
-	@Test
-	public void testValidateWithThresholdOutOfLimits() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("2147483648");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.notNumberOrNumberOutOfLimits", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold not number.
-	 */
-	@Test
-	public void testValidateWithThresholdNotNumber() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("d");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.notNumberOrNumberOutOfLimits", customAbstractBindingResult.getFieldError("threshold").getCode());
-	}
-
-	/**
-	 * Test validate with threshold more than members.
-	 */
-	@Test
-	public void testValidateWithThresholdMoreThanMembers() {
-
-		// Preparation
-		requestData = new CreateUpdateElectoralAuthorityRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("Alias");
-		requestData.setDescription("Descr");
-		requestData.setMode("update");
-		requestData.setMinimumThreshold("2");
-		final BoardMember bm = new BoardMember();
-		bm.setMemberName("Panos");
-		bm.setOrder(0);
-		requestData.getElectoralBoardMembers().add(bm);
-
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		classUnderTest = new ElectoralAuthorityDataValidator();
-
-		// Execution
-		classUnderTest.validate(requestData, customAbstractBindingResult);
-
-		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("electoralAuthority.threshold.more.than.members", customAbstractBindingResult.getFieldError("threshold").getCode());
 	}
 
 	/**
@@ -535,7 +317,7 @@ public class ElectoralAuthorityDataValidatorTest {
 		classUnderTest.validate(requestData, customAbstractBindingResult);
 
 		// Verifications
-		assertEquals(4, customAbstractBindingResult.getFieldErrors().size());
+		assertEquals(3, customAbstractBindingResult.getFieldErrors().size());
 		assertEquals("electoralAuthority.board.members.list.empty", customAbstractBindingResult.getFieldError("members").getCode());
 		assertEquals("electoralAuthority.alias.null", customAbstractBindingResult.getFieldError("alias").getCode());
 		assertEquals("electoralAuthority.description.null", customAbstractBindingResult.getFieldError("description").getCode());
@@ -564,7 +346,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		requestData.getElectoralBoardMembers().add(bm);
 		final String ballotBoxId = "bb1";
 		requestData.getBoundBallotBoxIds().add(ballotBoxId);
-		requestData.setMinimumThreshold("1");
 
 		final BallotBox bb = new BallotBox();
 		bb.setId(ballotBoxId);
@@ -609,7 +390,6 @@ public class ElectoralAuthorityDataValidatorTest {
 		requestData.getElectoralBoardMembers().add(bm);
 		final String ballotBoxId = "bb1";
 		requestData.getBoundBallotBoxIds().add(ballotBoxId);
-		requestData.setMinimumThreshold("1");
 
 		final BallotBox bb = new BallotBox();
 		bb.setId(ballotBoxId);

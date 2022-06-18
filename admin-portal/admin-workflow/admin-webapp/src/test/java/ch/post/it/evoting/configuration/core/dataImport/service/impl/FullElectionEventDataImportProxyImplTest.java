@@ -16,7 +16,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.commons.bean.ResponseError;
@@ -262,7 +261,6 @@ public class FullElectionEventDataImportProxyImplTest {
 		electoralAuthorityImport.setAlias("alias");
 		electoralAuthorityImport.setDescription("description");
 		electoralAuthorityImport.setEntityId("eaid1");
-		electoralAuthorityImport.setMinimumThreshold("2");
 		electoralAuthorityImport.setTitle("title");
 		electoralAuthorities.add(electoralAuthorityImport);
 		electionEventImport.setElectoralAuthorities(electoralAuthorities);

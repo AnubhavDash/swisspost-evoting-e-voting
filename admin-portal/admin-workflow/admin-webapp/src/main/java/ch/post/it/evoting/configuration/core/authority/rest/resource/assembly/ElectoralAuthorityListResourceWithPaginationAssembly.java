@@ -105,7 +105,6 @@ public class ElectoralAuthorityListResourceWithPaginationAssembly {
 			electoralAuthorityResource.setStatus(electoralAuthority.getStatus().getStatusKeyWord());
 			electoralAuthorityResource.setElectionEventId(electoralAuthorityPage.getElectionEventId());
 			electoralAuthorityResource.setModificationDate(DateTimeHelper.getDateFormattedToUTCWithISO(electoralAuthority.getLastModified()));
-			electoralAuthorityResource.setMinimumThreshold(electoralAuthority.getMinimumThreshold());
 
 			buildElectoralBoardMembers(electoralAuthority.getElectoralBoardMembers(), electoralAuthorityResource);
 

@@ -10,7 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * The Class CreateUpdateElectoaralAuthorityRequest.
+ * The Class CreateUpdateElectoralAuthorityRequest.
  */
 public class CreateUpdateElectoralAuthorityRequest {
 
@@ -31,12 +31,6 @@ public class CreateUpdateElectoralAuthorityRequest {
 	 */
 	@JsonProperty("description")
 	private String description;
-
-	/**
-	 * The minimum threshold.
-	 */
-	@JsonProperty("minimumThreshold")
-	private String minimumThreshold;
 
 	/**
 	 * The electoral board members.
@@ -113,24 +107,6 @@ public class CreateUpdateElectoralAuthorityRequest {
 	 */
 	public void setDescription(final String description) {
 		this.description = description;
-	}
-
-	/**
-	 * Gets the minimum threshold.
-	 *
-	 * @return Returns the minimumThreshold.
-	 */
-	public String getMinimumThreshold() {
-		return minimumThreshold;
-	}
-
-	/**
-	 * Sets the minimum threshold.
-	 *
-	 * @param minimumThreshold The minimumThreshold to set.
-	 */
-	public void setMinimumThreshold(final String minimumThreshold) {
-		this.minimumThreshold = minimumThreshold;
 	}
 
 	/**

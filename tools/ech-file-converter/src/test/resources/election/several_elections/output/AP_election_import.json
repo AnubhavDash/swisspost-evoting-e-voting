@@ -498,7 +498,6 @@
       "alias" : "ea1",
       "title" : "ea1",
       "description" : "ea1",
-      "minimumThreshold" : "1",
       "electoralBoard" : [ "Member 1", "Member 2" ]
     } ],
     "translations" : [ {

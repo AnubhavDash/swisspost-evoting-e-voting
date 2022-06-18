@@ -180,7 +180,6 @@
       "alias" : "EA_TC08_test_initial_accumulation_EA",
       "title" : "EA_TC08_test_initial_accumulation_EA",
       "description" : "EA_TC08_test_initial_accumulation_EA",
-      "minimumThreshold" : "2",
       "electoralBoard" : [ "EAM1", "EAM2" ]
     } ],
     "translations" : [ {

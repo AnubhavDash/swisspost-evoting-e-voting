@@ -84,7 +84,7 @@ msgstr ""
 #: app/config-election/ballot/edit.html:116
 #: app/config-election/ballot/edit.html:158
 #: app/config-election/contest/edit.html:100
-#: app/config-election/electoral-authority/edit.html:188
+#: app/config-election/electoral-authority/edit.html:166
 msgid "Add from list"
 msgstr ""
 
@@ -189,7 +189,7 @@ msgstr ""
 #: config-election/contest/contest-base.ctrl.js:442
 #: config-election/contest/list.js:77
 #: config-election/election-event/list.js:30
-#: config-election/electoral-authority/edit.js:465
+#: config-election/electoral-authority/edit.js:456
 #: config-election/electoral-authority/list.js:40
 #: config-election/voting-card-set/edit.js:388
 #: config-election/voting-card-set/list.js:40
@@ -251,7 +251,7 @@ msgstr ""
 
 #: config-election/ballot-box/edit.js:605
 #: config-election/ballot/edit.js:402
-#: config-election/electoral-authority/edit.js:444
+#: config-election/electoral-authority/edit.js:435
 #: config-election/voting-card-set/edit.js:367
 msgid "Ballot Box"
 msgstr ""
@@ -765,7 +765,7 @@ msgstr ""
 msgid "Delete election event(s)"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:395
+#: config-election/electoral-authority/edit.js:386
 msgid "Delete electoral authority"
 msgstr ""
 
@@ -844,7 +844,7 @@ msgstr ""
 #: config-election/admin-authority/edit.js:430
 #: config-election/ballot-box/edit.js:542
 #: config-election/ballot/edit.js:499
-#: config-election/electoral-authority/edit.js:391
+#: config-election/electoral-authority/edit.js:382
 #: services/contest.js:159
 #: services/contest.js:66
 msgid "Do you really want to delete it?"
@@ -907,7 +907,7 @@ msgstr ""
 msgid "Do you really want to delete this election event?"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:384
+#: config-election/electoral-authority/edit.js:375
 msgid "Do you really want to delete this electoral authority?"
 msgstr ""
 
@@ -977,7 +977,7 @@ msgstr ""
 msgid "Do you really want to save and lock this election event?"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:520
+#: config-election/electoral-authority/edit.js:511
 msgid "Do you really want to save and lock this electoral authority?"
 msgstr ""
 
@@ -1074,11 +1074,11 @@ msgstr ""
 
 #: app/config-election/election-event/dashboard.html:141
 #: app/config-election/electoral-authority/list.html:1
-#: config-election/electoral-authority/edit.js:437
+#: config-election/electoral-authority/edit.js:428
 msgid "Electoral Authorities"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:443
+#: config-election/electoral-authority/edit.js:434
 msgid "Electoral Authority"
 msgstr ""
 
@@ -1086,19 +1086,19 @@ msgstr ""
 msgid "Electoral Authority is already locked"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:140
+#: config-election/electoral-authority/edit.js:137
 msgid "Electoral Authority locked."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:149
+#: config-election/electoral-authority/edit.js:146
 msgid "Electoral Authority no longer exists."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:351
+#: config-election/electoral-authority/edit.js:342
 msgid "Electoral Authority saved."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:278
+#: config-election/electoral-authority/edit.js:270
 msgid "Electoral Authority updated successfully."
 msgstr ""
 
@@ -1107,11 +1107,11 @@ msgstr ""
 msgid "Electoral authorities"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:407
+#: config-election/electoral-authority/edit.js:398
 msgid "Electoral authority deleted"
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:114
+#: config-election/electoral-authority/edit.js:111
 msgid "Electoral authority no longer exists."
 msgstr ""
 
@@ -1197,7 +1197,7 @@ msgstr ""
 msgid "Error deleting election event."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:421
+#: config-election/electoral-authority/edit.js:412
 msgid "Error deleting electoral authority."
 msgstr ""
 
@@ -1221,7 +1221,7 @@ msgstr ""
 msgid "Error locking Election Event."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:153
+#: config-election/electoral-authority/edit.js:150
 msgid "Error locking Electoral Authority"
 msgstr ""
 
@@ -1257,8 +1257,8 @@ msgstr ""
 msgid "Error saving contest."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:291
-#: config-election/electoral-authority/edit.js:361
+#: config-election/electoral-authority/edit.js:283
+#: config-election/electoral-authority/edit.js:352
 msgid "Error saving electoral authority."
 msgstr ""
 
@@ -1434,7 +1434,7 @@ msgstr ""
 #: app/config-election/ballot/edit.html:148
 #: app/config-election/contest/edit.html:90
 #: app/config-election/election-event/edit.html:361
-#: app/config-election/electoral-authority/edit.html:178
+#: app/config-election/electoral-authority/edit.html:156
 #: app/config-election/voting-card-set/edit.html:137
 #: app/user-account/user-account.html:103
 msgid "Info"
@@ -1520,7 +1520,7 @@ msgstr ""
 #: app/config-election/contest/components/contest-listandcandidates.tpl.html:190
 #: app/config-election/contest/components/contest-options.tpl.html:203
 #: app/config-election/contest/edit.html:99
-#: app/config-election/electoral-authority/edit.html:187
+#: app/config-election/electoral-authority/edit.html:165
 msgid "List"
 msgstr ""
 
@@ -1690,17 +1690,11 @@ msgstr ""
 
 #: app/config-election/admin-authority/edit.html:158
 #: app/config-election/admin-authority/edit.html:166
-#: app/config-election/electoral-authority/edit.html:156
-#: app/config-election/electoral-authority/edit.html:163
 msgid "Minimum members required"
 msgstr ""
 
 #: app/config-election/admin-authority/edit.html:150
 msgid "Minimum members required to activate the Administration Board key"
-msgstr ""
-
-#: app/config-election/electoral-authority/edit.html:151
-msgid "Minimum members required to re-constitute the Electoral Authority key"
 msgstr ""
 
 #: app/config-election/ballot-box/edit.html:18
@@ -1800,8 +1794,8 @@ msgstr ""
 #: config-election/contest/contest-base.ctrl.js:912
 #: config-election/election-event/edit.js:180
 #: config-election/election-event/edit.js:373
-#: config-election/electoral-authority/edit.js:294
-#: config-election/electoral-authority/edit.js:359
+#: config-election/electoral-authority/edit.js:286
+#: config-election/electoral-authority/edit.js:350
 #: config-election/voting-card-set/edit.js:287
 #: config-election/voting-card-set/edit.js:342
 #: new-password/new-password.js:63
@@ -1918,8 +1912,8 @@ msgstr ""
 #: config-election/election-event/edit.js:72
 #: config-election/election-event/list.js:112
 #: config-election/election-event/list.js:185
-#: config-election/electoral-authority/edit.js:115
-#: config-election/electoral-authority/edit.js:150
+#: config-election/electoral-authority/edit.js:112
+#: config-election/electoral-authority/edit.js:147
 #: config-election/electoral-authority/list.js:112
 #: config-election/import/import.js:153
 #: config-election/import/import.js:178
@@ -2215,7 +2209,7 @@ msgid "Related Administration Board"
 msgstr ""
 
 #: app/config-election/ballot/edit.html:145
-#: app/config-election/electoral-authority/edit.html:175
+#: app/config-election/electoral-authority/edit.html:153
 msgid "Related Ballot Boxes"
 msgstr ""
 
@@ -2303,7 +2297,7 @@ msgstr ""
 #: config-election/ballot/edit.js:552
 #: config-election/contest/contest-base.ctrl.js:1239
 #: config-election/election-event/edit.js:450
-#: config-election/electoral-authority/edit.js:523
+#: config-election/electoral-authority/edit.js:514
 #: config-election/voting-card-set/edit.js:464
 msgid "Save and lock"
 msgstr ""
@@ -2378,7 +2372,7 @@ msgid "Select encryption parameters file"
 msgstr ""
 
 #: app/config-election/ballot/edit.html:152
-#: app/config-election/electoral-authority/edit.html:182
+#: app/config-election/electoral-authority/edit.html:160
 msgid "Select one or several Ballot Boxes"
 msgstr ""
 
@@ -2551,7 +2545,7 @@ msgstr ""
 #: config-election/contest/contest-base.ctrl.js:446
 #: config-election/contest/list.js:81
 #: config-election/election-event/list.js:34
-#: config-election/electoral-authority/edit.js:469
+#: config-election/electoral-authority/edit.js:460
 #: config-election/electoral-authority/list.js:44
 #: config-election/import/import.js:37
 #: config-election/voting-card-set/edit.js:392
@@ -2819,7 +2813,7 @@ msgstr ""
 msgid "This election event is locked."
 msgstr ""
 
-#: config-election/electoral-authority/edit.js:388
+#: config-election/electoral-authority/edit.js:379
 msgid "This electoral authority is connected to one or more entities."
 msgstr ""
 
@@ -2892,7 +2886,7 @@ msgstr ""
 #: config-election/contest/contest-base.ctrl.js:438
 #: config-election/contest/list.js:66
 #: config-election/election-event/list.js:24
-#: config-election/electoral-authority/edit.js:461
+#: config-election/electoral-authority/edit.js:452
 #: config-election/electoral-authority/list.js:34
 #: config-election/voting-card-set/edit.js:384
 #: config-election/voting-card-set/list.js:34
@@ -2943,7 +2937,7 @@ msgstr ""
 #: app/config-election/ballot/edit.html:134
 #: app/config-election/ballot/edit.html:171
 #: app/config-election/contest/edit.html:113
-#: app/config-election/electoral-authority/edit.html:201
+#: app/config-election/electoral-authority/edit.html:179
 msgid "Unlink"
 msgstr ""
 
@@ -2960,7 +2954,7 @@ msgstr ""
 #: config-election/ballot/edit.js:548
 #: config-election/contest/contest-base.ctrl.js:1235
 #: config-election/election-event/edit.js:448
-#: config-election/electoral-authority/edit.js:519
+#: config-election/electoral-authority/edit.js:510
 #: config-election/voting-card-set/edit.js:462
 msgid "Unsaved Changes"
 msgstr ""
@@ -3147,7 +3141,7 @@ msgstr ""
 msgid "You will be able to add Ballot Boxes once you save this ballot."
 msgstr ""
 
-#: app/config-election/electoral-authority/edit.html:179
+#: app/config-election/electoral-authority/edit.html:157
 msgid "You will be able to add Ballot Boxes once you save this electoral authority."
 msgstr ""
 

@@ -12,13 +12,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.commons.bean.LockEntitiesResponse;
@@ -37,7 +35,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.Question;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ContestRepository;
 import ch.post.it.evoting.configuration.core.commons.bean.EntitiesToLock;
-import ch.post.it.evoting.configuration.core.contest.service.ContestLockProxy;
 
 /**
  * The Class ContestLockProxyImplTest.

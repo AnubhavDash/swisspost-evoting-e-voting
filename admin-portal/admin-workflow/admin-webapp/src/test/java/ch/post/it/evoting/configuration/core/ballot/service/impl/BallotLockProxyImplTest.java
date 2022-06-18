@@ -9,13 +9,11 @@ import static org.junit.Assert.assertNotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import ch.post.it.evoting.backoffice.election.information.ballot.service.BallotLockService;
@@ -31,7 +29,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionE
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
 import ch.post.it.evoting.backoffice.election.information.model.repository.BallotRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ContestRepository;
-import ch.post.it.evoting.configuration.core.ballot.service.BallotLockProxy;
 import ch.post.it.evoting.configuration.core.commons.bean.EntitiesToLock;
 import ch.post.it.evoting.configuration.core.commons.security.FieldStrictnessValidator;
 

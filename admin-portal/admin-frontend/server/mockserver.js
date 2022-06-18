@@ -1934,7 +1934,6 @@ app.get('/ov-configuration/api/election_events/:event/electoral_authorities/id/:
 			status: "New",
 			description: "The Anargiroi for Ecological issue 1",
 			modificationDate: "2012-04-23T03:00Z",
-			minimumThreshold: 1,
 			electoralBoardMembers: [{
 				"memberName": "Nikos Raptis",
 				order: 0
@@ -2007,7 +2006,6 @@ app.put('/ov-configuration/api/election_events/:event/electoral_authorities/id/:
 			status: "New",
 			description: "The Anargiroi for Ecological issue 1",
 			modificationDate: "2012-04-23T03:00Z",
-			minimumThreshold: 1,
 			electoralBoardMembers: [{
 				"memberName": "Nikos Raptis",
 				order: 0

@@ -150,7 +150,6 @@ COMMENT ON COLUMN OVC_ELECTORAL_AUTHORITY.DESCRIPTION IS 'The description of the
 COMMENT ON COLUMN OVC_ELECTORAL_AUTHORITY.CREATED_DATE IS 'The cretion date of the electoral authority';
 COMMENT ON COLUMN OVC_ELECTORAL_AUTHORITY.LAST_MODIFIED_DATE IS 'The modification date of the electoral authority';
 COMMENT ON COLUMN OVC_ELECTORAL_AUTHORITY.STATUS IS 'The status of the electoral authority';
-COMMENT ON COLUMN OVC_ELECTORAL_AUTHORITY.MINIMUM_THRESHOLD IS 'The status of the electoral authority';
 
 COMMENT ON TABLE OVC_ELECTORAL_BOARD_MEMBER IS 'Holds the electoral board member names';
 COMMENT ON COLUMN OVC_ELECTORAL_BOARD_MEMBER.ID IS 'The primary key of the table';

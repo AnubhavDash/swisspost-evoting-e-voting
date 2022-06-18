@@ -4,7 +4,6 @@
 package ch.post.it.evoting.backoffice.election.information.election.event.service.impl;
 
 import java.util.Calendar;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
