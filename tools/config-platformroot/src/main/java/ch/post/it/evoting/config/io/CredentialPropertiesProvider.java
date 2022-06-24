@@ -40,8 +40,8 @@ public class CredentialPropertiesProvider {
 	public CredentialProperties getSystemCredentialPropertiesFromClassPath(CertificateParameters.Type type) {
 		CredentialProperties properties;
 
-		if (type == CertificateParameters.Type.SIGN) {
-			properties = configurationInput.getSystemServicesSigningCert();
+		if (type == CertificateParameters.Type.ENCRYPTION) {
+			properties = configurationInput.getSystemServicesEncryptionCert();
 		} else {
 			throw new IllegalArgumentException("No system credential properties for type " + type.name());
 		}

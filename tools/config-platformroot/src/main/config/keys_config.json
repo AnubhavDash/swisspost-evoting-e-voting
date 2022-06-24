@@ -17,13 +17,13 @@
     "parentName": null,
     "credentialType": "INTERMEDIATE"
   },
-  "systemServicesSigningCert": {
-    "name": "systemServicesSigningCert",
+  "systemServicesEncryptionCert": {
+    "name": "systemServicesEncryptionCert",
     "alias": {
-      "privateKey": "signingkey"
+      "privateKey": "encryptionkey"
     },
-    "propertiesFile": "systemSigningX509Certificate.properties",
+    "propertiesFile": "systemEncryptionX509Certificate.properties",
     "parentName": null,
-    "credentialType": "SIGN"
+    "credentialType": "ENCRYPTION"
   }
 }

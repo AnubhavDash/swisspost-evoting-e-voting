@@ -11,7 +11,7 @@ public class ConfigurationInput {
 
 	private CredentialProperties tenantCA;
 
-	private CredentialProperties systemServicesSigningCert;
+	private CredentialProperties systemServicesEncryptionCert;
 
 	/**
 	 * Gets platformRootCA.
@@ -50,20 +50,19 @@ public class ConfigurationInput {
 	}
 
 	/**
-	 * Gets the credential properties for service certificates for signing.
-	 *
-	 * @return the credential properties for service certificates for signing.
+	 * Gets the credential properties for service certificates for encryption.
+	 * @return the credential properties for service certificates for encryption.
 	 */
-	public CredentialProperties getSystemServicesSigningCert() {
-		return systemServicesSigningCert;
+	public CredentialProperties getSystemServicesEncryptionCert() {
+		return systemServicesEncryptionCert;
 	}
 
 	/**
-	 * Sets the credential properties for service certificates for signing.
+	 * Sets the credential properties for service certificates for encryption.
 	 *
-	 * @param systemServicesSigningCert the credential properties for service certificates for signing.
+	 * @param systemServicesEncryptionCert the credential properties for service certificates for encryption.
 	 */
-	public void setSystemServicesSigningCert(CredentialProperties systemServicesSigningCert) {
-		this.systemServicesSigningCert = systemServicesSigningCert;
+	public void setSystemServicesEncryptionCert(CredentialProperties systemServicesEncryptionCert) {
+		this.systemServicesEncryptionCert = systemServicesEncryptionCert;
 	}
 }
