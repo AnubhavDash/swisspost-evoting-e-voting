@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.securedatamanager.api;
 
-import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
+import static ch.post.it.evoting.cryptoprimitives.domain.validations.Validations.validateUUID;
 
 import java.io.IOException;
 import java.security.SignatureException;
@@ -98,19 +98,18 @@ public class VotingCardSetController {
 	}
 
 	/**
-	 * Changes the status of a list of voting card sets by performing the appropriate operations. The HTTP call uses a PUT request to the voting card
-	 * set endpoint with the desired status parameter. If the requested status cannot be transitioned to from the current one, the call will fail.
+	 * Changes the status of a list of voting card sets by performing the prepare and precompute operations. The HTTP call uses a PUT request to the
+	 * voting card set endpoint. If the requested status cannot be transitioned to precomputed from the current one, the call will fail.
 	 *
 	 * @param electionEventId the election event id.
 	 * @param votingCardSetId the voting card set id.
 	 * @return a list of ids of the created voting card sets.
-	 * @throws PayloadStorageException
-	 * @throws SignatureException      if the payload cannot be sign or verify
 	 */
-	@PutMapping(value = VOTING_CARD_SET_URL_PATH, consumes = "application/json", produces = "application/json")
-	@ApiOperation(value = "Change the status of a voting card set", notes = "Change the status of a voting card set, performing the necessary operations for the transition")
+	@PutMapping(value = VOTING_CARD_SET_URL_PATH + "/precompute", consumes = "application/json", produces = "application/json")
+	@ApiOperation(value = "Change the status of a voting card set to precomputed",
+			notes = "Change the status of a voting card set to precomputed, performing the prepare and precompute operations")
 	@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found") })
-	public ResponseEntity<Object> setVotingCardSetStatus(
+	public ResponseEntity<Object> setVotingCardSetStatusPrecomputed(
 			@ApiParam(value = "String", required = true)
 			@PathVariable
 			final String electionEventId,
@@ -119,44 +118,128 @@ public class VotingCardSetController {
 			final String votingCardSetId,
 			@ApiParam(required = true)
 			@RequestBody
-			final VotingCardSetUpdateInputData requestBody)
-			throws ResourceNotFoundException, IOException, PayloadStorageException, SignatureException {
+			final VotingCardSetUpdateInputData requestBody) throws PayloadStorageException, ResourceNotFoundException {
 
 		validateUUID(electionEventId);
 		validateUUID(votingCardSetId);
 
 		ResponseEntity<Object> response;
 		try {
-			switch (requestBody.status()) {
-			case PRECOMPUTED:
-				votingCardSetPreparationService.prepare(electionEventId, votingCardSetId, requestBody.privateKeyPEM());
-				votingCardSetPrecomputationService.precompute(votingCardSetId, electionEventId, requestBody.adminBoardId());
-				response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
-				break;
-			case COMPUTING:
-				votingCardSetComputationService.compute(votingCardSetId, electionEventId);
-				response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
-				break;
-			case VCS_DOWNLOADED:
-				votingCardSetDownloadService.download(votingCardSetId, electionEventId);
-				response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
-				break;
-			case SIGNED:
-				response = new ResponseEntity<>(signVotingCardSet(electionEventId, votingCardSetId, requestBody.privateKeyPEM()));
-				break;
-			default:
-				response = new ResponseEntity<>("Status is not supported", HttpStatus.BAD_REQUEST);
-			}
-
+			votingCardSetPreparationService.prepare(electionEventId, votingCardSetId, requestBody.privateKeyPEM());
+			votingCardSetPrecomputationService.precompute(votingCardSetId, electionEventId, requestBody.adminBoardId());
+			response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
 		} catch (final InvalidStatusTransitionException e) {
-			LOGGER.info("Error trying to set voting card set status.", e);
+			LOGGER.info("Error trying to set voting card set status to precomputed. [electionEventId: {}, votingCardSetId: {}]", electionEventId,
+					votingCardSetId, e);
 			response = ResponseEntity.badRequest().build();
 		}
 		return response;
 	}
 
 	/**
-	 * Returns an voting card set identified by election event and its id.
+	 * Changes the status of a list of voting card sets by performing the compute operation. The HTTP call uses a PUT request to the voting card set
+	 * endpoint. If the requested status cannot be transitioned to computing from the current one, the call will fail.
+	 *
+	 * @param electionEventId the election event id.
+	 * @param votingCardSetId the voting card set id.
+	 * @return a list of ids of the created voting card sets.
+	 */
+	@PutMapping(value = VOTING_CARD_SET_URL_PATH + "/compute", produces = "application/json")
+	@ApiOperation(value = "Change the status of a voting card set to computing",
+			notes = "Change the status of a voting card set to computing, performing the compute operation")
+	@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found") })
+	public ResponseEntity<Object> setVotingCardSetStatusComputing(
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String electionEventId,
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String votingCardSetId)
+			throws IOException, PayloadStorageException, SignatureException, ResourceNotFoundException {
+
+		validateUUID(electionEventId);
+		validateUUID(votingCardSetId);
+
+		ResponseEntity<Object> response;
+		try {
+			votingCardSetComputationService.compute(votingCardSetId, electionEventId);
+			response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
+		} catch (final InvalidStatusTransitionException e) {
+			LOGGER.info("Error trying to set voting card set status to computing. [electionEventId: {}, votingCardSetId: {}]", electionEventId,
+					votingCardSetId, e);
+			response = ResponseEntity.badRequest().build();
+		}
+		return response;
+	}
+
+	/**
+	 * Changes the status of a list of voting card sets by performing the download operation. The HTTP call uses a PUT request to the voting card set
+	 * endpoint. If the requested status cannot be transitioned to computing from the current one, the call will fail.
+	 *
+	 * @param electionEventId the election event id.
+	 * @param votingCardSetId the voting card set id.
+	 * @return a list of ids of the created voting card sets.
+	 */
+	@PutMapping(value = VOTING_CARD_SET_URL_PATH + "/download", produces = "application/json")
+	@ApiOperation(value = "Change the status of a voting card set to downloaded",
+			notes = "Change the status of a voting card set to downloaded, performing the download operation")
+	@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found") })
+	public ResponseEntity<Object> setVotingCardSetStatusDownloaded(
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String electionEventId,
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String votingCardSetId) throws IOException, ResourceNotFoundException {
+
+		validateUUID(electionEventId);
+		validateUUID(votingCardSetId);
+
+		ResponseEntity<Object> response;
+		try {
+			votingCardSetDownloadService.download(votingCardSetId, electionEventId);
+			response = new ResponseEntity<>(HttpStatus.NO_CONTENT);
+		} catch (final InvalidStatusTransitionException e) {
+			LOGGER.info("Error trying to set voting card set status to downloaded. [electionEventId: {}, votingCardSetId: {}]", electionEventId,
+					votingCardSetId, e);
+			response = ResponseEntity.badRequest().build();
+		}
+		return response;
+	}
+
+	/**
+	 * Changes the status of a list of voting card sets by performing the sign operation. The HTTP call uses a PUT request to the voting card set
+	 * endpoint. If the requested status cannot be transitioned to computing from the current one, the call will fail.
+	 *
+	 * @param electionEventId the election event id.
+	 * @param votingCardSetId the voting card set id.
+	 * @return a list of ids of the created voting card sets.
+	 */
+	@PutMapping(value = VOTING_CARD_SET_URL_PATH + "/sign", consumes = "application/json", produces = "application/json")
+	@ApiOperation(value = "Change the status of a voting card set to signed",
+			notes = "Change the status of a voting card set to signed, performing the sign operation")
+	@ApiResponses(value = { @ApiResponse(code = 404, message = "Not Found") })
+	public ResponseEntity<Object> setVotingCardSetStatusSigned(
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String electionEventId,
+			@ApiParam(value = "String", required = true)
+			@PathVariable
+			final String votingCardSetId,
+			@ApiParam(required = true)
+			@RequestBody
+			final VotingCardSetUpdateInputData requestBody) {
+
+		validateUUID(electionEventId);
+		validateUUID(votingCardSetId);
+
+		ResponseEntity<Object> response;
+		response = new ResponseEntity<>(signVotingCardSet(electionEventId, votingCardSetId, requestBody.privateKeyPEM()));
+		return response;
+	}
+
+	/**
+	 * Returns a voting card set identified by election event and its id.
 	 *
 	 * @param electionEventId the election event id.
 	 * @param votingCardSetId the voting card set id.

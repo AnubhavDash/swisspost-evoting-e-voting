@@ -261,8 +261,7 @@ public class VerifyMixOfflineService {
 		final VerifyMixDecOfflineContext verifyMixDecOfflineContext = new VerifyMixDecOfflineContext(electionEventId, ballotBoxId,
 				numberOfAllowedWriteInsPlusOne);
 		final VerifyMixDecInput verifyMixDecInput = new VerifyMixDecInput(initialCiphertexts, precedingVerifiableShuffledVotes,
-				precedingVerifiableDecryptedVotes,
-				electionPublicKey, ccmElectionPublicKey, electoralBoardPublicKey);
+				precedingVerifiableDecryptedVotes, electionPublicKey, ccmElectionPublicKey, electoralBoardPublicKey);
 
 		checkState(verifyMixDecOfflineAlgorithm.verifyMixDecOffline(verifyMixDecOfflineContext, verifyMixDecInput),
 				"The online control-component's mixing and decryption proofs are invalid. [electionEventId: %s, ballotId: %s, ballotBoxId: %s]",

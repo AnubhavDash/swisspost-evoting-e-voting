@@ -3,20 +3,18 @@
  */
 package ch.post.it.evoting.securedatamanager.api;
 
+import static ch.post.it.evoting.securedatamanager.services.domain.model.status.Status.COMPUTING;
 import static ch.post.it.evoting.securedatamanager.services.domain.model.status.Status.PRECOMPUTED;
+import static ch.post.it.evoting.securedatamanager.services.domain.model.status.Status.SIGNED;
+import static ch.post.it.evoting.securedatamanager.services.domain.model.status.Status.VCS_DOWNLOADED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.security.SignatureException;
-import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -31,8 +29,6 @@ import ch.post.it.evoting.securedatamanager.services.application.service.VotingC
 import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetPrecomputationService;
 import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetPreparationService;
 import ch.post.it.evoting.securedatamanager.services.application.service.VotingCardSetSignService;
-import ch.post.it.evoting.securedatamanager.services.domain.model.status.InvalidStatusTransitionException;
-import ch.post.it.evoting.securedatamanager.services.domain.model.status.Status;
 import ch.post.it.evoting.securedatamanager.services.domain.model.votingcardset.VotingCardSetUpdateInputData;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.cc.PayloadStorageException;
 import ch.post.it.evoting.securedatamanager.services.infrastructure.votingcardset.VotingCardSetRepository;
@@ -68,35 +64,22 @@ class VotingCardSetControllerTest {
 	@InjectMocks
 	VotingCardSetController votingCardSetController;
 
-	static Stream<Arguments> correctStatusProvider() {
-		return Stream.of(Arguments.of(PRECOMPUTED), Arguments.of(Status.COMPUTING), Arguments.of(Status.VCS_DOWNLOADED));
-	}
-
-	@ParameterizedTest
-	@MethodSource("correctStatusProvider")
-	void testCorrectStatusTransition(final Status status)
-			throws IOException, PayloadStorageException, ResourceNotFoundException, SignatureException {
-
-		if (PRECOMPUTED.equals(status)) {
-			ReflectionTestUtils.setField(votingCardSetController, "votingCardSetPrecomputationService", votingCardSetPrecomputationService);
-		}
-
-		final HttpStatus statusCode = votingCardSetController.setVotingCardSetStatus(VALID_ELECTION_EVENT_ID, VALID_VOTING_CARD_SET_ID,
-				new VotingCardSetUpdateInputData(status, null, null)).getStatusCode();
-
-		assertEquals(HttpStatus.NO_CONTENT, statusCode);
-	}
-
 	@Test
-	void testUnsupportedStatusTransition()
-			throws ResourceNotFoundException, InvalidStatusTransitionException, IOException, PayloadStorageException, SignatureException {
+	void testCorrectStatusTransition()
+			throws PayloadStorageException, ResourceNotFoundException, IOException, SignatureException {
 
-		doThrow(InvalidStatusTransitionException.class).when(votingCardSetDownloadService).download(anyString(), anyString());
+		ReflectionTestUtils.setField(votingCardSetController, "votingCardSetPrecomputationService", votingCardSetPrecomputationService);
 
-		final HttpStatus statusCode = votingCardSetController.setVotingCardSetStatus(VALID_ELECTION_EVENT_ID, VALID_VOTING_CARD_SET_ID,
-				new VotingCardSetUpdateInputData(Status.VCS_DOWNLOADED, null, null)).getStatusCode();
+		final HttpStatus statusCodePrecomputed = votingCardSetController.setVotingCardSetStatusPrecomputed(VALID_ELECTION_EVENT_ID,
+				VALID_VOTING_CARD_SET_ID, new VotingCardSetUpdateInputData(null, null)).getStatusCode();
+		assertEquals(HttpStatus.NO_CONTENT, statusCodePrecomputed);
 
-		assertEquals(HttpStatus.BAD_REQUEST, statusCode);
+		final HttpStatus statusCodeComputing = votingCardSetController.setVotingCardSetStatusComputing(VALID_ELECTION_EVENT_ID,
+				VALID_VOTING_CARD_SET_ID).getStatusCode();
+		assertEquals(HttpStatus.NO_CONTENT, statusCodeComputing);
+
+		final HttpStatus statusCodeDownloaded = votingCardSetController.setVotingCardSetStatusDownloaded(VALID_ELECTION_EVENT_ID,
+				VALID_VOTING_CARD_SET_ID).getStatusCode();
+		assertEquals(HttpStatus.NO_CONTENT, statusCodeDownloaded);
 	}
-
 }
