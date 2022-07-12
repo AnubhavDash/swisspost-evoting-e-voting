@@ -27,7 +27,7 @@ node {
 		step([$class: 'StashNotifier'])
 		currentBuild.result = 'SUCCESS'
 		WORKSPACE = pwd()
-		PROJECT_NAME = 'evoting'
+		PROJECT_NAME = 'e-voting'
 		SCM_URL = "https://gitit.post.ch/scm/evotingecosystem/evoting.git"
 		END_URL = "gitit.post.ch/scm/evotingecosystem/evoting.git"
 

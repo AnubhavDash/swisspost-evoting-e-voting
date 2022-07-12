@@ -6,9 +6,9 @@
 @Library(['pipeline-library@master', 'evoting-pipeline@master']) _
 
 def BUILD_INFO = Artifactory.newBuildInfo()
-def PROJECT_NAME = 'evoting'
-def SCM_URL = "https://gitit.post.ch/scm/evotingecosystem/evoting.git"
-def SCM_URL_ANON = "https://gitit.post.ch/scm/evotinganonymized/evoting.git"
+def PROJECT_NAME = 'e-voting'
+def SCM_URL = "https://gitit.post.ch/scm/evotingecosystem/e-voting.git"
+def SCM_URL_ANON = "https://gitit.post.ch/scm/evotinganonymized/e-voting.git"
 
 ARTIFACTORY_SERVER = Artifactory.server 'artifactory'
 RTMAVEN = Artifactory.newMavenBuild()
@@ -93,7 +93,7 @@ pipeline {
 				anonymization(
 						gitAnonymousUserName: "SwissPost-Bot",
 						gitAnonymousUserEmail: "evotingspoc@poste.ch",
-						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,admin-portal/,packaging/,ide/,database/,voter-portal/kubernetes/,control-components/kubernetes/,admin-portal/kubernetes/,end-to-end/kubernetes/,message-broker/kubernetes/,tools/kubernetes/,database/h2/kubernetes/,database/oracle/kubernetes/,secure-data-manager/backend/kubernetes/,voting-server/api-gateway/kubernetes/,voting-server/authentication/kubernetes/,voting-server/certificate-registry/kubernetes/,voting-server/election-information/kubernetes/,voting-server/extended-authentication/kubernetes/,voting-server/message-broker-orchestrator/kubernetes/");
+						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,admin-portal/,packaging/,ide/,database/,voter-portal/kubernetes/,control-components/kubernetes/,admin-portal/kubernetes/,end-to-end/kubernetes/,message-broker/kubernetes/,tools/kubernetes/,database/h2/kubernetes/,database/oracle/kubernetes/,secure-data-manager/backend/kubernetes/,voting-server/api-gateway/kubernetes/,voting-server/authentication/kubernetes/,voting-server/certificate-registry/kubernetes/,voting-server/election-information/kubernetes/,voting-server/extended-authentication/kubernetes/,voting-server/message-broker-orchestrator/kubernetes/,voting-server/vote-verification/kubernetes/,voting-server/voter-material/kubernetes/,voting-server/voting-workflow/kubernetes/,voting-server/orchestrator/kubernetes/");
 			}
 		}
 
