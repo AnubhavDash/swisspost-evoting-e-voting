@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.securedatamanager.api.setup;
 
-import static ch.post.it.evoting.cryptoprimitives.domain.validations.Validations.validateUUID;
+import static ch.post.it.evoting.cryptolib.commons.validations.Validate.validateUUID;
 
 import java.net.URI;
 
@@ -77,7 +77,7 @@ public class VotingCardSetGenerationController {
 		final DataGeneratorResponse response = votingCardSetGenerateService.generate(electionEventId, votingCardSetId);
 
 		if (response.isSuccessful()) {
-			LOGGER.info("Voting cards successfully generated. [electionEventId: {}, votingCardSetId: {}]", electionEventId, votingCardSetId);
+			LOGGER.info("Voting cards generation successfully started. [electionEventId: {}, votingCardSetId: {}]", electionEventId, votingCardSetId);
 			final URI uri = uriBuilder.path("/electionevent/{electionEventId}/progress/{jobId}")
 					.buildAndExpand(electionEventId, votingCardSetId, response.getResult()).toUri();
 			return ResponseEntity.created(uri).body(response);

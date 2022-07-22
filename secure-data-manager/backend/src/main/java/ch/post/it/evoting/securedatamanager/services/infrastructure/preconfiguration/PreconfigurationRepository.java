@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.securedatamanager.services.infrastructure.preconfiguration;
 
+import static com.google.common.base.Preconditions.checkState;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -396,6 +398,9 @@ public class PreconfigurationRepository {
 	 * @throws IOException if there are any problem writing the configuration file.
 	 */
 	public boolean download(final String filename) throws IOException {
+
+		checkState(isAdminPortalEnabled, "The admin-portal connection is not enabled.");
+
 		LOGGER.info("Trying to download from {}", adminPortalBaseURL);
 		final AdminPortalClient client = getAdminPortalClient(adminPortalBaseURL);
 

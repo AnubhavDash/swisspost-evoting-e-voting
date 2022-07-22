@@ -19,7 +19,6 @@ export default angular
 		$q,
 		settler,
 		CustomDialog,
-		jobqueue,
 		gettextCatalog,
 		$rootScope,
 		ErrorsDict,
@@ -143,16 +142,6 @@ export default angular
 		).code;
 
 		$scope.selectBallotBoxText = '';
-
-		$scope.progress = function (id) {
-			return jobqueue.getJobStatus(id);
-		};
-		$scope.batches = function (types) {
-			return jobqueue.getBatches(types);
-		};
-		$scope.batchesTotals = function (types) {
-			return jobqueue.getBatchesTotals(types);
-		};
 
 		$scope.listBallotBoxes = function () {
 			$scope.errors.ballotBoxesFailed = false;
