@@ -120,7 +120,7 @@ pipeline {
 				}
 			}
 			steps {
-				build job: "evoting/evoting_docker-service-and-gatling-images/develop",
+				build job: "e-voting/e-voting_docker-service-and-gatling-images/develop",
 						parameters: [
 								[$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest"]
 						], wait: false
