@@ -61,6 +61,7 @@
         <numberOfMandates>1</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>6C842E5F-A599-11E6-ACC2-00155D28151E</candidateIdentification>
@@ -258,6 +259,7 @@
         <numberOfMandates>1</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>CCA651BA-A599-11E6-ACC2-00155D28151E</candidateIdentification>
@@ -461,6 +463,7 @@
         <numberOfMandates>1</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>A4EC9CFB-A59C-11E6-ACC2-00155D28151E</candidateIdentification>
@@ -658,6 +661,7 @@
         <numberOfMandates>3</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>10BDBE6B-A5B6-11E6-ACC2-00155D28151E</candidateIdentification>

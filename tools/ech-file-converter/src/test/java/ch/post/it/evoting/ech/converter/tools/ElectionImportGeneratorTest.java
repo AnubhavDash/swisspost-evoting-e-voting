@@ -15,6 +15,7 @@ import org.apache.log4j.WriterAppender;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
@@ -410,6 +411,7 @@ public class ElectionImportGeneratorTest {
 	}
 
 	@Test
+	@Ignore("need to generate test files")
 	public void testGenerateElectionImportVerifyAndSign() throws BaseException {
 
 		String eVotingConfigPath = Paths.get(TARGET_RESOURCES_PATH, "election/signFile/input/configuration-anonymized.xml").toString();

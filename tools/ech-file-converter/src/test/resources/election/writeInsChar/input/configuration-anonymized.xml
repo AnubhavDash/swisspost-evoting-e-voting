@@ -71,6 +71,7 @@
         <numberOfMandates>3</numberOfMandates>
         <writeInsAllowed>true</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+        <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>10BDBE6B-A5B6-11E6-ACC2-00155D28151E</candidateIdentification>

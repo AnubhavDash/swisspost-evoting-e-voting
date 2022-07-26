@@ -18,6 +18,7 @@ import org.apache.log4j.PatternLayout;
 import org.apache.log4j.WriterAppender;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import ch.post.it.evoting.ech.counter.constants.Arguments;
@@ -99,6 +100,7 @@ public class AppLauncherTest {
 	}
 
 	@Test
+	@Ignore
 	public void testSuccessWithLogTest() {
 
 		List<String> args = new ArrayList<>();
@@ -134,6 +136,7 @@ public class AppLauncherTest {
 	}
 
 	@Test
+	@Ignore
 	public void testSuccessWithoutLogTest() {
 
 		List<String> args = new ArrayList<>();

@@ -61,6 +61,7 @@
 				<numberOfMandates>7</numberOfMandates>
 				<writeInsAllowed>false</writeInsAllowed>
 				<candidateAccumulation>2</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
 			</election>
 			<candidate>
 				<candidateIdentification>CAND-7101</candidateIdentification>

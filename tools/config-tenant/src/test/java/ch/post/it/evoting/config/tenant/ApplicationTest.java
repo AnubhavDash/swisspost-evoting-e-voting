@@ -104,9 +104,9 @@ public class ApplicationTest {
 		primitivesServiceAPI = new PrimitivesService();
 		asymmetricService = new AsymmetricService();
 		passwordPaths = Paths.get("testMaterial", "passwords.txt");
-		rootCAUpdatePath = Paths.get("testMaterial", "updatetenant", "swissPostRootCA.pem");
-		tenantCertUpdatePath = Paths.get("testMaterial", "updatetenant", "tenant_neuchatel.pem");
-		tenantKSUpdatePath = Paths.get("testMaterial", "updatetenant", "tenant_neuchatel.sks");
+		rootCAUpdatePath = Paths.get("testMaterial", "updatetenant", "devRootCA.pem");
+		tenantCertUpdatePath = Paths.get("testMaterial", "updatetenant", "tenant_100.pem");
+		tenantKSUpdatePath = Paths.get("testMaterial", "updatetenant", "tenant_100.sks");
 		passwordProperties = readProperties();
 
 	}

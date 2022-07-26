@@ -12,12 +12,12 @@ def PROJECT_NAME = 'e-voting'
 def MAVEN_RELEASE_REPO = 'libs-release-evoting-local'
 def MAVEN_SNAPSHOT_REPO = 'libs-snapshot-evoting-local'
 def MAVEN_RESOLVE_REPO = 'maven-evoting-virtual'
-def MAVEN_PARAMS_FEAT_BRANCH = '-U --settings .mvn/settings.xml --no-transfer-progress'
+def MAVEN_PARAMS_FEAT_BRANCH = '-T 1.5C -U --settings .mvn/settings.xml --no-transfer-progress -Dskip.it=true'
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress -P with-final-packaging'
 
 // Tools
 def JDK = 'jdk-17'
-def NODEJS = 'node-v14.17.0'
+def NODEJS = 'nodejs-14'
 def MAVEN = 'maven-3'
 
 def PR_ID = env.BRANCH_NAME.replace('PR-', '')
@@ -51,6 +51,7 @@ pipeline {
 		stage('Prepare') {
 			steps {
 				step([$class: 'StashNotifier'])
+                sh "rm -rf /home/baseuser/.m2/repository/ch/post/it/evoting"
 				cleanWs()
 				checkout scm
 			}
@@ -81,6 +82,7 @@ pipeline {
 						branch 'develop'
 						branch 'master'
 						branch 'hotfix/*'
+						branch 'release/*'
 					}
 				}
 			}
@@ -101,6 +103,7 @@ pipeline {
 					branch 'develop'
 					branch 'master'
 					branch 'hotfix/*'
+					branch 'release/*'
 				}
 			}
 			steps {
@@ -111,16 +114,24 @@ pipeline {
 			}
 		}
 
-		stage('Build and push docker services on artifactory [ evoting_docker-service-images : job ]') {
+		stage('Build and push docker services on artifactory (SNAPSHOT) [ evoting_docker-service-images : job ]') {
 			when {
-				anyOf {
-					branch 'develop'
-					branch 'master'
-					branch 'hotfix/*'
-				}
+				branch 'develop'
 			}
 			steps {
 				build job: "e-voting/e-voting_docker-service-and-gatling-images/develop",
+						parameters: [
+								[$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest"]
+						], wait: false
+			}
+		}
+
+		stage('Build and push docker services on artifactory [ evoting_docker-service-images : job ]') {
+			when {
+				branch 'master'
+			}
+			steps {
+				build job: "e-voting/e-voting_docker-service-and-gatling-images/master",
 						parameters: [
 								[$class: 'StringParameterValue', name: 'COMPONENTS_VERSION ', value: "latest"]
 						], wait: false
@@ -147,6 +158,7 @@ pipeline {
 					branch 'master'
 					branch 'develop'
 					branch 'hotfix/*'
+					branch 'release/*'
 				}
 			}
 			environment {
@@ -154,21 +166,6 @@ pipeline {
 			}
 			steps {
 				publishBuildInformation(buildName: BUILD_NAME, buildInfo: BUILD_INFO)
-			}
-		}
-
-		stage('Removal of .m2 directory on feature jobs') {
-			when {
-				not {
-					anyOf {
-						branch 'master'
-						branch 'develop'
-						branch 'hotfix/*'
-					}
-				}
-			}
-			steps {
-				sh "rm -rf .m2"
 			}
 		}
 	}

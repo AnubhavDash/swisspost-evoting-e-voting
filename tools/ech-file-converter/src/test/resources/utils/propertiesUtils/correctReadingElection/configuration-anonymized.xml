@@ -61,6 +61,7 @@
         <numberOfMandates>2</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+        <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
 		<uiProperties>
       <property>
         <key>list.attribute.4.text</key>

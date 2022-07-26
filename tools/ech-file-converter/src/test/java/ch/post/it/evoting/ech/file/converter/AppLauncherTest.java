@@ -19,6 +19,7 @@ import org.apache.log4j.WriterAppender;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import ch.post.it.evoting.ech.file.converter.constants.Actions;
@@ -31,6 +32,7 @@ import ch.post.it.evoting.tools.commons.utils.signature.VerifierP7;
 /**
  * Junit test for AppLauncher
  */
+@Ignore("need to generate test files")
 public class AppLauncherTest {
 
 	static final String TARGET_RESOURCES_PATH = "target/test-classes";

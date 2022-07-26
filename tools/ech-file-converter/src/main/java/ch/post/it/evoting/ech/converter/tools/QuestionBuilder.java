@@ -111,7 +111,7 @@ public class QuestionBuilder {
 		question.setAlias(Constants.QUESTION_CANDIDATE);
 		question.setAccumulation(String.valueOf(electionInformation.getElection().getCandidateAccumulation()));
 		question.setWriteIn(String.valueOf(electionInformation.getElection().isWriteInsAllowed()));
-		question.setMin(ConverterConstants.DEFAULT_MIN_CANDIDATES);
+		question.setMin(electionInformation.getElection().getMinimalCandidateSelectionInList().toString());
 		question.setMax(String.valueOf(electionInformation.getElection().getNumberOfMandates()));
 		question.setFusions(new ArrayList<List<String>>());
 

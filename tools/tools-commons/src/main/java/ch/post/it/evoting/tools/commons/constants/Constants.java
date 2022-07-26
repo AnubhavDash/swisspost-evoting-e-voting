@@ -88,7 +88,7 @@ public class Constants {
 	/**
 	 * The constant E_VOTING_CONFIG_XSD.
 	 */
-	public static final String E_VOTING_CONFIG_XSD = "evoting-config-4-2.xsd";
+	public static final String E_VOTING_CONFIG_XSD = "evoting-config-4-3.xsd";
 
 	/**
 	 * The constant E_VOTING_PRINT_XSD.

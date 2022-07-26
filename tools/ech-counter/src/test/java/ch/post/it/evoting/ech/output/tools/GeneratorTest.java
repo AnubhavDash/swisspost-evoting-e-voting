@@ -497,7 +497,7 @@ public class GeneratorTest {
 
 		Reader reader = new Reader();
 		Configuration eVotingConfig = reader.readEVotingConfig(eVotingConfigPath, integrationCaPath, verifySign);
-		Results eVotingDecrypt = reader.readEVotingDecrypt(eVotingDecryptPath, platformPath, verifySign);
+		Results eVotingDecrypt = reader.readEVotingDecrypt(eVotingDecryptPath, integrationCaPath, verifySign);
 
 		Counter counter = new Counter();
 		ResultCounter resultCounter = counter.count(eVotingConfig, eVotingDecrypt);

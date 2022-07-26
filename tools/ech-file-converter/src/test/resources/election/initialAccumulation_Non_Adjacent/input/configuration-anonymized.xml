@@ -61,6 +61,7 @@
         <numberOfMandates>5</numberOfMandates>
         <writeInsAllowed>false</writeInsAllowed>
         <candidateAccumulation>2</candidateAccumulation>
+        <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>CAND-7101</candidateIdentification>
@@ -1828,6 +1829,7 @@
         <numberOfMandates>2</numberOfMandates>
         <writeInsAllowed>true</writeInsAllowed>
         <candidateAccumulation>1</candidateAccumulation>
+        <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
       </election>
       <candidate>
         <candidateIdentification>CAND-7126</candidateIdentification>

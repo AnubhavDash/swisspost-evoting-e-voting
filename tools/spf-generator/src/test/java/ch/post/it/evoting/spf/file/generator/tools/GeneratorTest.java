@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.Before;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import ch.post.it.evoting.tools.commons.exception.BaseException;
@@ -21,7 +22,7 @@ public class GeneratorTest {
 
 	static final String TARGET_RESOURCES_PATH = "target/test-classes";
 
-	static final String ELECTION_EVENT_ID = "0a1e2fba4cc54e3e96afad8cf26c4959";
+	static final String ELECTION_EVENT_ID = "e77dbe3c70874ea584c490a0c6ac0ca4";
 
 	static VerifierP7 verifierP7;
 
@@ -227,6 +228,7 @@ public class GeneratorTest {
 	}
 
 	@Test
+	@Ignore("need to generate test files")
 	public void testGeneratePrintFileSign() throws BaseException {
 
 		String printingDataPattern = "printingData";
