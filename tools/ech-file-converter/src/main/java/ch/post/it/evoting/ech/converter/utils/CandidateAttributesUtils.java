@@ -4,6 +4,11 @@
 
 package ch.post.it.evoting.ech.converter.utils;
 
+import ch.post.it.evoting.ech.converter.constants.Attributes;
+import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
+
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -11,33 +16,19 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.xml.datatype.XMLGregorianCalendar;
-
-import ch.post.it.evoting.ech.converter.constants.Attributes;
-import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidatePositionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateTextInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.IncumbentTextInfoType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.IncumbentType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.OccupationalTitleInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.PartyAffiliationformationType;
-
 public class CandidateAttributesUtils {
+
+	private CandidateAttributesUtils() {
+		// utility class
+	}
 
 	/**
 	 * Get a map with attributes for a candidate.
 	 *
-	 * @param candidateType
-	 * @param candidatePosition
-	 * @param list
-	 * @param language
 	 * @return the map
 	 */
 	public static Map<String, String> getAttributeCandidateMap(CandidateType candidateType, CandidatePositionType candidatePosition, ListType list,
-			String language) {
+															   String language) {
 
 		Map<String, String> map = new HashMap<>();
 
@@ -85,7 +76,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * Calculate age from a gregorian calendar date.
 	 *
-	 * @param birthdate
 	 * @return the age
 	 */
 	private static String calculateAge(XMLGregorianCalendar birthdate) {
@@ -105,8 +95,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * Get occupational title from occupational candidate
 	 *
-	 * @param occupationalTitleType
-	 * @param language
 	 * @return the occupational title
 	 */
 	private static String getOccupationalTitle(OccupationalTitleInformationType occupationalTitleType, String language) {
@@ -126,9 +114,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * Get text on position from candidate.
 	 *
-	 * @param candidatePosition
-	 * @param candidateType
-	 * @param language
 	 * @return the text on position
 	 */
 	private static String getCandidateTextOnPosition(CandidatePositionType candidatePosition, CandidateType candidateType, String language) {
@@ -157,10 +142,6 @@ public class CandidateAttributesUtils {
 
 	/**
 	 * Get reference on position of a candidate
-	 *
-	 * @param candidatePosition
-	 * @param candidateType
-	 * @return
 	 */
 	private static String getCandidateReferenceOnPosition(CandidatePositionType candidatePosition, CandidateType candidateType) {
 
@@ -179,8 +160,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * Get candidate text from candidate.
 	 *
-	 * @param candidateInfo
-	 * @param language
 	 * @return the candidate text
 	 */
 	private static String getCandidateText(CandidateTextInformationType candidateInfo, String language) {
@@ -200,10 +179,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * This method puts in map LIST_DESCRIPTION and LIST_DESCRIPTION_SHORT
 	 * attributes.
-	 *
-	 * @param map
-	 * @param list
-	 * @param language
 	 */
 	private static void putListDescription(Map<String, String> map, ListType list, String language) {
 
@@ -230,10 +205,6 @@ public class CandidateAttributesUtils {
 
 	/**
 	 * This method returns the incumbent text
-	 *
-	 * @param incumbentType
-	 * @param language
-	 * @return
 	 */
 	private static String getIncumbentText(IncumbentType incumbentType, String language) {
 
@@ -253,10 +224,6 @@ public class CandidateAttributesUtils {
 	/**
 	 * This method puts the attributes CANDIDATE_PARTY_AFFILIATION_SHORT and
 	 * CANDIDATE_PARTY_AFFILIATION_LONG in the received map
-	 *
-	 * @param map
-	 * @param candidate
-	 * @param language
 	 */
 	private static void putPartyAffiliation(Map<String, String> map, CandidateType candidate, String language) {
 

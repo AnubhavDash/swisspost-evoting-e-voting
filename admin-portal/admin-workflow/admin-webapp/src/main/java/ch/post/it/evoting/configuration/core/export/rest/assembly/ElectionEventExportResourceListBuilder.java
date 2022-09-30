@@ -4,7 +4,6 @@
 package ch.post.it.evoting.configuration.core.export.rest.assembly;
 
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -43,7 +42,7 @@ class ElectionEventExportResourceListBuilder {
 
 		LogUtil.info("Building list of ElectionEventExportResource...");
 
-		final List<ElectionEventExportResource> electionEventExportResources = new ArrayList<ElectionEventExportResource>();
+		final List<ElectionEventExportResource> electionEventExportResources = new ArrayList<>();
 
 		final List<ElectionEvent> electionEvents = exportData.getElectionEvents();
 
@@ -75,23 +74,7 @@ class ElectionEventExportResourceListBuilder {
 				electionEventExportResource.getAdministrationAuthority().setId(administrationAuthority.getId());
 			}
 
-			electionEventExportResource.setStatus(electionEvent.getStatus());
 			electionEventExportResources.add(electionEventExportResource);
-
-			if (electionEvent.getEncryptionParameters() != null) {
-				if (electionEvent.getEncryptionParameters().getEncryptionParametersFile() != null) {
-					electionEventExportResource.setEncryptionParametersFile(
-							Base64.getEncoder().encodeToString(electionEvent.getEncryptionParameters().getEncryptionParametersFile()));
-				}
-				if (electionEvent.getEncryptionParameters().getRepresentationsFile() != null) {
-					electionEventExportResource.setRepresentationsFile(
-							Base64.getEncoder().encodeToString(electionEvent.getEncryptionParameters().getRepresentationsFile()));
-				}
-				if (electionEvent.getEncryptionParameters().getRepresentationsSignatureFile() != null) {
-					electionEventExportResource.setRepresentationsSignatureFile(
-							Base64.getEncoder().encodeToString(electionEvent.getEncryptionParameters().getRepresentationsSignatureFile()));
-				}
-			}
 		}
 
 		Collections.sort(electionEventExportResources);

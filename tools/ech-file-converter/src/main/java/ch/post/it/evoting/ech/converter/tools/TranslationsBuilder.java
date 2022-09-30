@@ -3,9 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.LanguageType;
@@ -14,16 +11,19 @@ import ch.post.it.evoting.tools.commons.model.integration.electionImport.Questio
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Texts;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Translation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * The type Translations builder.
  */
 public class TranslationsBuilder {
 
-	private static String LOCALE = "-CH";
+	private static final String LOCALE = "-CH";
 
-	private List<String> languagesUsed;
+	private final List<String> languagesUsed;
 
-	private List<String> languageToUse;
+	private final List<String> languageToUse;
 
 	public TranslationsBuilder() {
 		languageToUse = new ArrayList<>();
@@ -38,7 +38,6 @@ public class TranslationsBuilder {
 	/**
 	 * Create a list of translations.
 	 *
-	 * @param eVotingConfig
 	 * @return the list of translations of contests
 	 */
 	public List<Translation> getTranslationList(Configuration eVotingConfig) throws ValidationException {
@@ -65,8 +64,6 @@ public class TranslationsBuilder {
 	/**
 	 * Create a Translation for a contest in a language
 	 *
-	 * @param contest
-	 * @param language
 	 * @return the translation
 	 */
 	private Translation createTranslation(EIContest contest, String language) {
@@ -93,12 +90,11 @@ public class TranslationsBuilder {
 	/**
 	 * This method delete choices from given question.
 	 *
-	 * @param questionList
 	 */
 	private void deleteChoicesFromQuestion(List<Question> questionList) {
 
 		if (questionList != null && !questionList.isEmpty()) {
-			questionList.stream().forEach(q -> q.getChoices().clear());
+			questionList.forEach(q -> q.getChoices().clear());
 		}
 	}
 

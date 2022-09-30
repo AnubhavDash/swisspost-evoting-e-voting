@@ -1,9 +1,11 @@
 ---
 apiVersion: v1
 binaryData:
-  CCN_C3.p12: {{ env_secrets.cc3_p12 }}
+  signing_keystore_control_component_3.p12: {{ env_secrets.cc3_signing_keystore }}
 data:
-  CCN_C3.txt: {{ env_secrets.cc3_ccn_c3 }}
+  signing_pw_control_component_3.txt: {{ env_secrets.cc3_signing_pw }}
 kind: ConfigMap
 metadata:
   name: control-component-3-configmap
+
+

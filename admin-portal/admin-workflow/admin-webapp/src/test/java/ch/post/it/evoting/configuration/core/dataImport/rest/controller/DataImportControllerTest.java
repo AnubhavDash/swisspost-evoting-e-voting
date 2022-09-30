@@ -8,7 +8,6 @@ import static org.junit.Assert.assertNotNull;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.stream.Stream;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -28,7 +27,6 @@ import ch.post.it.evoting.backoffice.election.information.dataImport.service.imp
 import ch.post.it.evoting.configuration.core.commons.pagination.PaginationInfo;
 import ch.post.it.evoting.configuration.core.dataImport.bean.ImportEntityCounterHolder;
 import ch.post.it.evoting.configuration.core.dataImport.exception.FullElectionEventDataImportProxyException;
-import ch.post.it.evoting.configuration.core.dataImport.rest.resource.EncriptionParametersImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventDataImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventImportResponse;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.ImportRecordListResourceWithPagination;
@@ -71,7 +69,7 @@ public class DataImportControllerTest {
 	/**
 	 * Setup.
 	 *
-	 * @throws IOException
+	 * @throws IOException the thrown exception
 	 */
 	@Before
 	public void setup() throws IOException {
@@ -109,16 +107,14 @@ public class DataImportControllerTest {
 	 */
 	@SuppressWarnings("unchecked")
 	@Test
-	public void testImportElectionEventsHappyPath() throws JsonProcessingException, FullElectionEventDataImportProxyException {
+	public void testImportElectionEventsHappyPath() throws FullElectionEventDataImportProxyException {
 
 		final FullElectionEventImportResponse fullElectionEventImportResponse = new FullElectionEventImportResponse();
 
 		final CreateFullElectionEventDataRecordResponse createFullElectionEventDataRecordResponse = new CreateFullElectionEventDataRecordResponse();
 
 		/* Expectation */
-		Mockito.when(mockFullElectionEventDataImportProxy
-						.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-								Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class)))
+		Mockito.when(mockFullElectionEventDataImportProxy.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class)))
 				.thenReturn(fullElectionEventImportResponse);
 
 		Mockito.when(mockfullElectionEventDataRecordProxy
@@ -127,13 +123,10 @@ public class DataImportControllerTest {
 
 		/* Execution */
 		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile,
-						representationParametersFile, representationParametersFileSignature);
+				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile);
 
 		/* Verification */
-		Mockito.verify(mockFullElectionEventDataImportProxy)
-				.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-						Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class));
+		Mockito.verify(mockFullElectionEventDataImportProxy).storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class));
 
 		Mockito.verify(mockfullElectionEventDataRecordProxy)
 				.createFullElectionEventDataRecord(Mockito.anyString(), Mockito.anyString(), Mockito.any(FullElectionEventImportResponse.class),
@@ -151,7 +144,7 @@ public class DataImportControllerTest {
 	 */
 	@Test
 	@SuppressWarnings("unchecked")
-	public void testImportElectionEventsWithResponseErrors() throws JsonProcessingException, FullElectionEventDataImportProxyException {
+	public void testImportElectionEventsWithResponseErrors() throws FullElectionEventDataImportProxyException {
 
 		final FullElectionEventImportResponse fullElectionEventImportResponse = new FullElectionEventImportResponse();
 
@@ -159,9 +152,7 @@ public class DataImportControllerTest {
 		createFullElectionEventDataRecordResponse.getErrors().add(ResponseError.createError("test", "test", "test"));
 
 		/* Expectation */
-		Mockito.when(mockFullElectionEventDataImportProxy
-						.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-								Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class)))
+		Mockito.when(mockFullElectionEventDataImportProxy.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class)))
 				.thenReturn(fullElectionEventImportResponse);
 
 		Mockito.when(mockfullElectionEventDataRecordProxy
@@ -170,13 +161,10 @@ public class DataImportControllerTest {
 
 		/* Execution */
 		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile,
-						representationParametersFile, representationParametersFileSignature);
+				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile);
 
 		/* Verification */
-		Mockito.verify(mockFullElectionEventDataImportProxy)
-				.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-						Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class));
+		Mockito.verify(mockFullElectionEventDataImportProxy).storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class));
 
 		Mockito.verify(mockfullElectionEventDataRecordProxy)
 				.createFullElectionEventDataRecord(Mockito.anyString(), Mockito.anyString(), Mockito.any(FullElectionEventImportResponse.class),
@@ -193,11 +181,10 @@ public class DataImportControllerTest {
 	 * @throws FullElectionEventDataImportProxyException the full election event data import proxy exception
 	 */
 	@Test
-	public void testImportElectionEventsWitUnparsableAPImportJson() throws JsonProcessingException, FullElectionEventDataImportProxyException {
+	public void testImportElectionEventsWitUnparsableAPImportJson() {
 
 		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(erroneosJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile,
-						representationParametersFile, representationParametersFileSignature);
+				.importElectionEvents(erroneosJsonFile, correctAPElectionImportJsonSignatureFile);
 
 		assertNotNull(response.getBody());
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -207,11 +194,10 @@ public class DataImportControllerTest {
 	}
 
 	@Test
-	public void testImportElectionEventsWitNullAPImportJson() throws JsonProcessingException, FullElectionEventDataImportProxyException {
+	public void testImportElectionEventsWitNullAPImportJson() {
 
 		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, null, encryptionParametersFile, representationParametersFile,
-						representationParametersFileSignature);
+				.importElectionEvents(correctAPElectionImportJsonFile, null);
 
 		assertNotNull(response.getBody());
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -221,123 +207,16 @@ public class DataImportControllerTest {
 	}
 
 	@Test
-	public void testImportElectionEventsWitNullAPImportJsonSignature() throws JsonProcessingException, FullElectionEventDataImportProxyException {
+	public void testImportElectionEventsWitNullAPImportJsonSignature() {
 
 		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, null, encryptionParametersFile, representationParametersFile,
-						representationParametersFileSignature);
+				.importElectionEvents(correctAPElectionImportJsonFile, null);
 
 		assertNotNull(response.getBody());
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 		assertEquals("import", response.getBody().getErrors().get(0).getResource());
 		assertEquals("N/A", response.getBody().getErrors().get(0).getField());
 		assertEquals("import.jsonSignature.empty", response.getBody().getErrors().get(0).getCode());
-	}
-
-	@Test
-	public void testImportElectionEventsWithUnparsableEncryptedParametersJson()
-			throws JsonProcessingException, FullElectionEventDataImportProxyException {
-
-		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, erroneosParametersFile,
-						representationParametersFile, representationParametersFileSignature);
-
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-		assertEquals("import", response.getBody().getErrors().get(0).getResource());
-		assertEquals("N/A", response.getBody().getErrors().get(0).getField());
-		assertEquals("import.encryptionParameters.parsing.error", response.getBody().getErrors().get(0).getCode());
-	}
-
-	@Test
-	public void testImportElectionEventsWithNullEncryptedParametersJson() throws JsonProcessingException, FullElectionEventDataImportProxyException {
-
-		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, null, representationParametersFile,
-						representationParametersFileSignature);
-
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-		assertEquals("import", response.getBody().getErrors().get(0).getResource());
-		assertEquals("N/A", response.getBody().getErrors().get(0).getField());
-		assertEquals("import.encryptionParameters.file.empty", response.getBody().getErrors().get(0).getCode());
-	}
-
-	@Test
-	public void testImportElectionEventsNullRepresentationFile() throws JsonProcessingException, FullElectionEventDataImportProxyException {
-
-		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile, null,
-						representationParametersFileSignature);
-
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-		assertEquals("import", response.getBody().getErrors().get(0).getResource());
-		assertEquals("N/A", response.getBody().getErrors().get(0).getField());
-		assertEquals("import.representation.file.empty", response.getBody().getErrors().get(0).getCode());
-	}
-
-	@Test
-	public void testImportElectionEventsNullRepresentationFileSignature() throws JsonProcessingException, FullElectionEventDataImportProxyException {
-
-		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile,
-						representationParametersFile, null);
-
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-		assertEquals("import", response.getBody().getErrors().get(0).getResource());
-		assertEquals("N/A", response.getBody().getErrors().get(0).getField());
-		assertEquals("import.representationSignature.file.empty", response.getBody().getErrors().get(0).getCode());
-	}
-
-	/**
-	 * Test import election events throw exception.
-	 *
-	 * @throws JsonProcessingException                   the json processing exception
-	 * @throws FullElectionEventDataImportProxyException the full election event data import proxy exception
-	 */
-	@Test
-	@SuppressWarnings("unchecked")
-	public void testImportElectionEventsThrowException() throws JsonProcessingException, FullElectionEventDataImportProxyException {
-
-		final CreateFullElectionEventDataRecordResponse createFullElectionEventDataRecordResponse = new CreateFullElectionEventDataRecordResponse();
-
-		final FullElectionEventImportResponse fullElectionEventImportResponse = new FullElectionEventImportResponse();
-		fullElectionEventImportResponse.getErrors().add(ResponseError.createError("test", "test", "test"));
-
-		final FullElectionEventDataImportProxyException fullElectionEventDataImportProxyException = new FullElectionEventDataImportProxyException(
-				fullElectionEventImportResponse);
-
-		/* Expectation */
-		Mockito.when(mockFullElectionEventDataImportProxy
-						.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-								Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class)))
-				.thenThrow(fullElectionEventDataImportProxyException);
-
-		Mockito.when(mockfullElectionEventDataRecordProxy
-				.createFullElectionEventDataRecord(Mockito.anyString(), Mockito.anyString(), Mockito.any(FullElectionEventImportResponse.class),
-						Mockito.any(ImportEntityCounterHolder.class))).thenReturn(createFullElectionEventDataRecordResponse);
-
-		/* Execution */
-		final ResponseEntity<FullElectionEventImportResponse> response = classUnderTest
-				.importElectionEvents(correctAPElectionImportJsonFile, correctAPElectionImportJsonSignatureFile, encryptionParametersFile,
-						representationParametersFile, representationParametersFileSignature);
-
-		/* Verification */
-		Mockito.verify(mockFullElectionEventDataImportProxy)
-				.storeImportedData(Mockito.any(FullElectionEventDataImportRequest.class), Mockito.any(EncriptionParametersImportRequest.class),
-						Mockito.any(Stream.class), Mockito.any(byte[].class), Mockito.any(byte[].class), Mockito.any(byte[].class));
-
-		Mockito.verify(mockfullElectionEventDataRecordProxy)
-				.createFullElectionEventDataRecord(Mockito.anyString(), Mockito.anyString(), Mockito.any(FullElectionEventImportResponse.class),
-						Mockito.any(ImportEntityCounterHolder.class));
-
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-		assertEquals("test", response.getBody().getErrors().get(0).getResource());
-		assertEquals("test", response.getBody().getErrors().get(0).getField());
-		assertEquals("test", response.getBody().getErrors().get(0).getCode());
 	}
 
 	/**

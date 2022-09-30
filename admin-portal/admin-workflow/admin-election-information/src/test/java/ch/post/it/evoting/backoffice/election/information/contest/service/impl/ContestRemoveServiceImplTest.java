@@ -30,14 +30,11 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.Attribute
 import ch.post.it.evoting.backoffice.election.information.model.entity.Contest;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEvent;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEventCounters;
-import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionRepresentation;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Option;
 import ch.post.it.evoting.backoffice.election.information.model.entity.PrimaryKeyGenerator;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Question;
-import ch.post.it.evoting.backoffice.election.information.model.entity.Representation;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ContestRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionEventCountersRepository;
-import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionRepresentationRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.QuestionRepository;
 
 /**
@@ -76,11 +73,6 @@ public class ContestRemoveServiceImplTest {
 	 */
 	@Mock
 	private BindingsResolverService mockBindingsResolverService;
-	/**
-	 * The election representation repository.
-	 */
-	@Mock
-	private ElectionRepresentationRepository mockElectionRepresentationRepository;
 	/**
 	 * The question repository
 	 */
@@ -201,23 +193,10 @@ public class ContestRemoveServiceImplTest {
 		question1.addOptions(options);
 		Set<Question> questions = new HashSet<>(singletonList(question1));
 
-		ElectionRepresentation electionRepresentation = new ElectionRepresentation();
-		electionRepresentation.getPrimaryKey().setElectionEvent(electionEvent);
-		electionRepresentation.getPrimaryKey().setRepresentation(new Representation());
-
-		List<ElectionRepresentation> electionRepresentations = singletonList(electionRepresentation);
-
 		contest.setQuestions(questions);
-
-		Mockito.when(mockElectionRepresentationRepository.findByOptionIn(options)).thenReturn(electionRepresentations);
 
 		/* Execution */
 		classUnderTest.deleteContest(contest);
-
-		/* Verification */
-		Mockito.verify(mockElectionRepresentationRepository).findByOptionIn(options);
-
-		Mockito.verify(mockElectionRepresentationRepository).deleteAllInBatch(electionRepresentations);
 
 		Mockito.verify(mockQuestionRepository).deleteAllInBatch(contest.getQuestions());
 

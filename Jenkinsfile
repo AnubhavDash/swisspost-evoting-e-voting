@@ -6,7 +6,7 @@
 @Library('pipeline-library@master') _
 
 def BUILD_INFO = Artifactory.newBuildInfo()
-def PROJECT_NAME = 'e-voting'
+def PROJECT_NAME = 'evoting'
 
 // Maven
 def MAVEN_RELEASE_REPO = 'libs-release-evoting-local'
@@ -16,9 +16,9 @@ def MAVEN_PARAMS_FEAT_BRANCH = '-T 1.5C -U --settings .mvn/settings.xml --no-tra
 def MAVEN_PARAMS = '-U --settings .mvn/settings.xml --no-transfer-progress -P with-final-packaging'
 
 // Tools
-def JDK = 'jdk-17'
-def NODEJS = 'nodejs-14'
-def MAVEN = 'maven-3'
+def JDK = 'jdk-17.0.3'
+def NODEJS = 'node-v14.17.0'
+def MAVEN = 'maven-3.8.6'
 
 def PR_ID = env.BRANCH_NAME.replace('PR-', '')
 
@@ -51,7 +51,6 @@ pipeline {
 		stage('Prepare') {
 			steps {
 				step([$class: 'StashNotifier'])
-                sh "rm -rf /home/baseuser/.m2/repository/ch/post/it/evoting"
 				cleanWs()
 				checkout scm
 			}

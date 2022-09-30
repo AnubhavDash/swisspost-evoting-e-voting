@@ -3,11 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
@@ -19,6 +14,11 @@ import ch.post.it.evoting.tools.commons.model.integration.electionImport.Ballot;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Contest;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * The type Ballots builder.
  */
@@ -29,10 +29,7 @@ public class BallotsBuilder extends GenericBuilder {
 	/**
 	 * Returns a list of ballots.
 	 *
-	 * @param authorizations
-	 * @param idContestsByAuth
 	 * @return the list of ballots
-	 * @throws ValidationException
 	 */
 	public List<Ballot> getBallotLlist(List<AuthorizationType> authorizations, Map<AuthorizationType, List<EIContest>> idContestsByAuth)
 			throws ValidationException {
@@ -69,12 +66,9 @@ public class BallotsBuilder extends GenericBuilder {
 	/**
 	 * Method to create a Ballot with its contests
 	 *
-	 * @param indexOfBallot
-	 * @param contestList
 	 * @return the ballot
-	 * @throws ValidationException
 	 */
-	private Ballot createBallot(int indexOfBallot, List<EIContest> contestList) throws ValidationException {
+	private Ballot createBallot(int indexOfBallot, List<EIContest> contestList) {
 
 		Ballot ballot;
 
@@ -114,8 +108,6 @@ public class BallotsBuilder extends GenericBuilder {
 	/**
 	 * This method returns a map of contest by authorization
 	 *
-	 * @param idContestsByAuth
-	 * @param idAuth
 	 * @return the map
 	 */
 	private AuthorizationType getKeyFromMap(Map<AuthorizationType, List<EIContest>> idContestsByAuth, String idAuth) {
@@ -158,8 +150,6 @@ public class BallotsBuilder extends GenericBuilder {
 
 	/**
 	 * Get the map of ids by authorization
-	 *
-	 * @return
 	 */
 	public Map<String, String> getIdBallotByAuth() {
 		return idBallotByAuth;

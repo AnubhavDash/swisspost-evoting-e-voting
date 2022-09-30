@@ -3,15 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.TimeZone;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.ech.converter.utils.BuildersUtils;
 import ch.post.it.evoting.tools.commons.exception.BaseException;
@@ -20,15 +11,13 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ContestDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ContestType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectoralAuthorityType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoterType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectionEvent;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectionImport;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority_;
+
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * The type Election import builder.
@@ -46,10 +35,7 @@ public class ElectionImportBuilder extends GenericBuilder {
 	/**
 	 * Build election import election import.
 	 *
-	 * @param eVotingConfig
-	 * @param electoralAuthorities
 	 * @return the election import
-	 * @throws BaseException
 	 */
 	public ElectionImport buildElectionImport(final Configuration eVotingConfig, boolean electoralAuthorities) throws BaseException {
 
@@ -66,10 +52,7 @@ public class ElectionImportBuilder extends GenericBuilder {
 	/**
 	 * Method to build an election event object
 	 *
-	 * @param eVotingConfig
-	 * @param electoralAuthorities
 	 * @return the election event
-	 * @throws ValidationException
 	 */
 	private ElectionEvent buildElectionEvent(Configuration eVotingConfig, boolean electoralAuthorities) throws ValidationException {
 
@@ -88,11 +71,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 
 	/**
 	 * Method to set info for the election event
-	 *
-	 * @param electionEvent
-	 * @param eVotingConfig
-	 * @param hasElectoralAuthorities
-	 * @throws ValidationException
 	 */
 	private void setInfoForElectionEvent(ElectionEvent electionEvent, Configuration eVotingConfig, boolean hasElectoralAuthorities)
 			throws ValidationException {
@@ -134,7 +112,7 @@ public class ElectionImportBuilder extends GenericBuilder {
 		} else {
 			electionEvent.setBallotBoxes(ballotBoxesBuilder
 					.getBallotBoxList(eVotingConfig.getAuthorizations().getAuthorization(), ballotsBuilder.getIdBallotByAuth(),
-							hasElectoralAuthorities, electoralAuthorities.get(0), contestBuilder.getContestsByDoi()));
+							true, electoralAuthorities.get(0), contestBuilder.getContestsByDoi()));
 		}
 
 		// Set voting card sets
@@ -153,7 +131,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	 *
 	 * @param election - the election
 	 * @return the election event
-	 * @throws ValidationException
 	 */
 	private ElectionEvent createElectionEvent(final ContestType election) throws ValidationException {
 
@@ -203,7 +180,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	 * Method to set the dates from a extension
 	 *
 	 * @param contest - the contest - the time
-	 * @throws ValidationException
 	 */
 	private void setDatesFromContest(ContestType contest) throws ValidationException {
 
@@ -220,7 +196,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	/**
 	 * Method to get the electoral authorities
 	 *
-	 * @param contest
 	 * @return the list of electoral authorities
 	 */
 	private List<ElectoralAuthority_> getElectoralAuthorities(ContestType contest) throws ValidationException {
@@ -262,9 +237,7 @@ public class ElectionImportBuilder extends GenericBuilder {
 	 * This method returns electoral authorities from the given one in config
 	 * file.
 	 *
-	 * @param eaFromConfig
 	 * @return the list of electoral authority.
-	 * @throws ValidationException
 	 */
 	private List<ElectoralAuthority_> getElectoralAuthoritiesFromConfig(ElectoralAuthorityType eaFromConfig) throws ValidationException {
 
@@ -293,10 +266,7 @@ public class ElectionImportBuilder extends GenericBuilder {
 		electoralAuthority.setAlias(eaFromConfig.getElectoralAuthorityName());
 		electoralAuthority.setTitle(eaFromConfig.getElectoralAuthorityName());
 		electoralAuthority.setDescription(eaFromConfig.getElectoralAuthorityDescription());
-		List<String> electoralBoard = new ArrayList<>();
-		for (String member : eaFromConfig.getElectoralAuthorityMembers().getElectoralAuthorityMemberName()) {
-			electoralBoard.add(member);
-		}
+		List<String> electoralBoard = new ArrayList<>(eaFromConfig.getElectoralAuthorityMembers().getElectoralAuthorityMemberName());
 		electoralAuthority.setElectoralBoard(electoralBoard);
 		electoralAuthorities.add(electoralAuthority);
 
@@ -307,7 +277,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	 * Gets the total number of voters of each authorization.
 	 *
 	 * @return map(authorization, total voters)
-	 * @throws ValidationException
 	 */
 	private Map<AuthorizationType, Integer> getVoterCountByAuthorization(Configuration eVotingConfig) throws ValidationException {
 
@@ -330,7 +299,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	/**
 	 * Get the grace period from configuration.
 	 *
-	 * @param eVotingConfig
 	 * @return the grace period
 	 */
 	private int getMaxGracePeriod(Configuration eVotingConfig) {
@@ -353,15 +321,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 	 */
 	public String getDefaultLanguage() {
 		return this.defaultLanguage;
-	}
-
-	/**
-	 * Sets default language.
-	 *
-	 * @param language the language
-	 */
-	public void setDefaultLanguage(String language) {
-		this.defaultLanguage = language;
 	}
 
 	/**

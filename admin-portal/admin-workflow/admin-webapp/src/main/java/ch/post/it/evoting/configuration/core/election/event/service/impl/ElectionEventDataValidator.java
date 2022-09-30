@@ -140,10 +140,6 @@ class ElectionEventDataValidator {
 			validateFromAndTo(dateFrom, dateTo, errors);
 		}
 
-		if (createElectionEventRequest.getMode().equals(MODE_TYPE.CREATE)) {
-			validatePQGSeed(createElectionEventRequest, errors);
-		}
-
 		validateElectionEventGracePeriod(createElectionEventRequest.getGracePeriod(), errors);
 
 		doBoundAdministrationAuthorityValidation(createElectionEventRequest.getBoundAdministrationAuthorityId(), createElectionEventRequest.getMode(),
@@ -371,39 +367,6 @@ class ElectionEventDataValidator {
 	}
 
 	/**
-	 * Validate the encryption parameters
-	 *
-	 * @param p
-	 * @param q
-	 * @param g
-	 * @param seed
-	 */
-	void validatePQGSeed(final CreateUpdateElectionEventRequest request, final Errors errors) {
-		if (request.getP() == null || request.getP().isEmpty()) {
-			LogUtil.error("Invalid empty p value");
-			errors.rejectValue("p", "election.event.p.empty");
-		}
-		if (request.getQ() == null || request.getQ().isEmpty()) {
-			LogUtil.error("Invalid empty q value");
-			errors.rejectValue("q", "election.event.q.empty");
-		}
-		if (request.getG() == null || request.getG().isEmpty()) {
-			LogUtil.error("Invalid empty g value");
-			errors.rejectValue("g", "election.event.g.empty");
-		}
-
-		if (request.getSeed() == null || request.getSeed().isEmpty()) {
-			LogUtil.error("Invalid empty initialSeed value");
-			errors.rejectValue("seed", "election.event.seed.empty");
-		}
-
-		if (request.getRepresentations() == null) {
-			LogUtil.error("Invalid empty representations value");
-			errors.rejectValue("representations", "election.event.representations.empty");
-		}
-	}
-
-	/**
 	 * Validate election event grace period
 	 *
 	 * @param gracePeriod the electoin event to import
@@ -458,7 +421,6 @@ class ElectionEventDataValidator {
 			if (!administrationAuthorityData.getErrors().isEmpty()) {
 				LogUtil.error("Invalid administrationAuthorityId id to bound: " + administrationAuthorityId);
 				errors.rejectValue("administrationAuthorityId", "electionEvent.bind.administrationAuthority.error.in.finding");
-				return;
 			}
 		}
 	}

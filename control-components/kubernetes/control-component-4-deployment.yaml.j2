@@ -18,7 +18,10 @@ spec:
       containers:
         - env:
             - name: JAVA_TOOL_OPTIONS
-              value: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6025
+              value: >-
+                -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}
+                -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=control-component-4
+                -Dotel.traces.exporter=jaeger -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
             - name: KEYSTORE
               value: CCN_C4.p12
             - name: KEYSTORE_PASSWORD_FILE
@@ -57,9 +60,17 @@ spec:
               value: control-components
             - name: MIXING_RABBITMQ_LISTENERS_ENABLED
               value: "false"
+            - name: DIRECT_TRUST_KEYSTORE_LOCATION
+              value: /keystore-ro/signing_keystore_control_component_4.p12
+            - name: DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION
+              value: /keystore-ro/signing_pw_control_component_4.txt
+
           image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
+          imagePullPolicy: Always
           command: [ 'sh', '-c', "mkdir -p /home/evote/keystore && cp /keystore-ro/* /home/evote/keystore && chown -R evote:evote /home/evote/keystore && java -Dloader.path=\"libs\" -jar control-components.jar" ]
           name: control-component-4
+          ports:
+            - containerPort: {{ env_vars.deployment.debug_port }}
           volumeMounts:
             - name: keystore-ro
               mountPath: "/keystore-ro"

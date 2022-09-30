@@ -109,8 +109,6 @@ public class ExportProxyImplTest {
 		Mockito.verify(mockExportService).getExportForElectionEventsForTenant("100");
 
 		Mockito.verify(mockTranslationService).translate(ballot, locale);
-		// FIXME:Check why is not invoked
-		// Mockito.verify(mockTranslationService).translate(votation, locale);
 
 		Mockito.verify(mockSDMTenantExportResourceAssembly).toResource(exportData);
 
@@ -137,18 +135,6 @@ public class ExportProxyImplTest {
 		final ContestBundle contestBundle = new ContestBundle();
 		final Contest contest = new Contest();
 		contestBundle.setContest(contest);
-		// TODO:Add new attributes
-		// Attribute attribute = new Attribute();
-		// List<Attribute> attributes = new ArrayList<Attribute>();
-		// attributes.add(attribute);
-		// contestBundle.setAttributes(attributes);
-		// OptionBundle optionBundle = new OptionBundle();
-		// Option option = new Option();
-		// optionBundle.setOption(option);
-		//
-		// List<OptionBundle> optionBundles = new ArrayList<OptionBundle>();
-		// optionBundles.add(optionBundle);
-		// contestBundle.setOptionBundles(optionBundles);
 		final List<ContestBundle> boundContestBundles = new ArrayList<ContestBundle>();
 		boundContestBundles.add(contestBundle);
 		ballotBundle.setBoundContestBundles(boundContestBundles);

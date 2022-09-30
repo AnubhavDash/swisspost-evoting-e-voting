@@ -3,11 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import ch.post.it.evoting.ech.converter.utils.BuildersUtils;
 import ch.post.it.evoting.ech.converter.utils.PropertiesUtils;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
@@ -15,13 +10,14 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationObjectType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoteInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeProperties;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The type Contests builder.
@@ -29,18 +25,16 @@ import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIConte
 public class ContestsBuilder {
 
 	// Map for list of contests by DOI
-	private Map<String, List<EIContest>> contestsByDoi;
+	private final Map<String, List<EIContest>> contestsByDoi;
 
 	private String language;
 
-	private Configuration eVotingConfig;
+	private final Configuration eVotingConfig;
 
-	private Map<AuthorizationType, List<EIContest>> contestsByAuth;
+	private final Map<AuthorizationType, List<EIContest>> contestsByAuth;
 
 	/**
 	 * Instantiates a new Contests builder.
-	 *
-	 * @param language
 	 */
 	public ContestsBuilder(String language, Configuration eVotingConfig) {
 		this.language = language;
@@ -109,9 +103,7 @@ public class ContestsBuilder {
 	/**
 	 * Create a list of contests for given doi.
 	 *
-	 * @param doi
 	 * @return the list of contests
-	 * @throws ValidationException
 	 */
 	private List<EIContest> createContests(String doi) throws ValidationException {
 
@@ -156,7 +148,6 @@ public class ContestsBuilder {
 	 * Get a list of votes for the given doi. If the votes are not found, then
 	 * it returns a null value.
 	 *
-	 * @param doi
 	 * @return the list of votes
 	 */
 	private List<VoteInformationType> getVotesByDoi(String doi) {
@@ -184,7 +175,6 @@ public class ContestsBuilder {
 	 * Get a election list for the given doi. If elections are not found, then
 	 * it return a null value.
 	 *
-	 * @param doi
 	 * @return the list of elections
 	 */
 	private List<ElectionInformationType> getElectionsByDoi(String doi) {
@@ -218,8 +208,6 @@ public class ContestsBuilder {
 
 	/**
 	 * Sets language
-	 *
-	 * @param language
 	 */
 	public void setLanguage(String language) {
 		this.language = language;
@@ -227,26 +215,13 @@ public class ContestsBuilder {
 
 	/**
 	 * Gets the map of contests by Authorization
-	 *
-	 * @return
 	 */
 	public Map<AuthorizationType, List<EIContest>> getContestsByAuth() {
 		return contestsByAuth;
 	}
 
 	/**
-	 * Sets the map of contests by Authorization
-	 *
-	 * @param contestsByAuth
-	 */
-	public void setContestsByAuth(Map<AuthorizationType, List<EIContest>> contestsByAuth) {
-		this.contestsByAuth = contestsByAuth;
-	}
-
-	/**
 	 * Get the evoting configuration
-	 *
-	 * @return
 	 */
 	public Configuration geteVotingConfig() {
 		return eVotingConfig;
@@ -256,7 +231,4 @@ public class ContestsBuilder {
 		return contestsByDoi;
 	}
 
-	public void setContestsByDoi(final Map<String, List<EIContest>> contestsByDoi) {
-		this.contestsByDoi = contestsByDoi;
-	}
 }

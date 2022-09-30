@@ -3,10 +3,8 @@
  */
 package ch.post.it.evoting.backoffice.election.information.election.event.service.impl;
 
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -32,14 +30,9 @@ import ch.post.it.evoting.backoffice.election.information.election.event.service
 import ch.post.it.evoting.backoffice.election.information.election.event.service.bean.ElectionEventOverview;
 import ch.post.it.evoting.backoffice.election.information.election.event.service.bean.ElectionEventPage;
 import ch.post.it.evoting.backoffice.election.information.election.event.service.exception.ElectionEventException;
-import ch.post.it.evoting.backoffice.election.information.election.representation.ElectionRepresentationService;
-import ch.post.it.evoting.backoffice.election.information.encryptionParameters.service.EncryptionParametersService;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEvent;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEventCounters;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEventSettings;
-import ch.post.it.evoting.backoffice.election.information.model.entity.EncryptionParameters;
-import ch.post.it.evoting.backoffice.election.information.model.entity.PrimaryKeyGenerator;
-import ch.post.it.evoting.backoffice.election.information.model.entity.Representation;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionEventCountersRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionEventRepository;
@@ -82,18 +75,6 @@ class ElectionEventServiceImpl implements ElectionEventService {
 	private ElectionEventSettingsService electionEventSettingsService;
 
 	/**
-	 * The election event encryption parameters service.
-	 */
-	@Autowired
-	private EncryptionParametersService encryptionParametersService;
-
-	/**
-	 * The electionRepresentation service.
-	 */
-	@Autowired
-	private ElectionRepresentationService electionRepresentationService;
-
-	/**
 	 * The general settings service.
 	 */
 	@Autowired
@@ -134,7 +115,7 @@ class ElectionEventServiceImpl implements ElectionEventService {
 
 		} catch (final PropertyReferenceException pre) {
 			LogUtil.warn(pre, "Error trying get the election events.");
-			electionEventPage = new ElectionEventPage(0, 0, 0L, 0, 0, new ArrayList<ElectionEvent>());
+			electionEventPage = new ElectionEventPage(0, 0, 0L, 0, 0, new ArrayList<>());
 		}
 
 		LogUtil.debug("Number of election events retrieved: " + electionEventPage.getTotalElements());
@@ -162,19 +143,6 @@ class ElectionEventServiceImpl implements ElectionEventService {
 			final ElectionEventBuilder electionEventBuilder = new ElectionEventBuilderImpl(requestData, languageTag, getSettings(),
 					tenantService.getTenantById(requestData.getTenantId()));
 			final ElectionEvent electionEvent = electionEventBuilder.build();
-
-			// store EncryptionParameters
-			final EncryptionParameters encryptionParameters = new EncryptionParameters(requestData.getP(), requestData.getQ(), requestData.getG(),
-					requestData.getRepresentationsFile(), requestData.getRepresentationsFileSignature(), requestData.getEncryptionParametersFile());
-			encryptionParameters.setId(PrimaryKeyGenerator.generate());
-			encryptionParametersService.storeEncryptionParameteres(encryptionParameters);
-			electionEvent.setEncryptionParameters(encryptionParameters);
-
-			// store representations
-			final Stream<Representation> representations = requestData.getRepresentations().parallel()
-					.map(r -> new Representation(BigInteger.valueOf(Long.valueOf(r)), encryptionParameters.getId()));
-
-			electionRepresentationService.storeElectionRepresentation(representations);
 
 			final ElectionEventCounters electionEventCounters = electionEventCountersService.initialize(electionEvent);
 
@@ -288,7 +256,6 @@ class ElectionEventServiceImpl implements ElectionEventService {
 	 * @return the settings
 	 */
 	private ElectionEventSettings getSettings() {
-		// TODO: Replace when the settings are created via a job - For the
 		// moment take the general
 		final GeneralSettingsData generalSettingsData = generalSettingsService.getGeneralSettings();
 
@@ -333,7 +300,8 @@ class ElectionEventServiceImpl implements ElectionEventService {
 	 * @param languageTag       the language tag
 	 * @param electionEventData the election event data
 	 */
-	private void buildElectionEventData(final CreateUpdateElectionEventRequest requestData, final ElectionEvent electionEvent, final String languageTag,
+	private void buildElectionEventData(final CreateUpdateElectionEventRequest requestData, final ElectionEvent electionEvent,
+			final String languageTag,
 			final ElectionEventData electionEventData) {
 		final ElectionEventBuilder electionEventBuilder = new ElectionEventBuilderImpl(electionEvent, requestData, languageTag);
 
@@ -363,7 +331,7 @@ class ElectionEventServiceImpl implements ElectionEventService {
 		final ElectionEventPage electionEventPage;
 
 		if (pageResults == null) {
-			electionEventPage = new ElectionEventPage(0, 0, 0L, 0, 0, new ArrayList<ElectionEvent>());
+			electionEventPage = new ElectionEventPage(0, 0, 0L, 0, 0, new ArrayList<>());
 		} else {
 			electionEventPage = new ElectionEventPage(pageResults.getSize(), pageResults.getTotalPages(), pageResults.getTotalElements(),
 					pageResults.getNumber(), pageResults.getNumberOfElements(), pageResults.getContent());

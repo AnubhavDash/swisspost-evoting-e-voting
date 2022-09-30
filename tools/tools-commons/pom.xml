@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.15.3.0</version>
+		<version>1.0.0.0</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<groupId>ch.post.it.evoting.integration</groupId>
 	<artifactId>tools-commons</artifactId>
-	<version>0.15.3.0</version>
+	<version>1.0.0.0</version>
 	<packaging>jar</packaging>
 
 	<name>Tools Commons</name>
@@ -123,46 +123,6 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
-
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-			</plugin>
-			<!--<plugin> &lt;!&ndash;*** currently we cannot generate the java files on each compilation. Used this to generate an update and commit files manually ***&ndash;&gt;
-				<groupId>org.jvnet.jaxb2.maven2</groupId>
-				<artifactId>maven-jaxb2-plugin</artifactId>
-				<version>0.15.1</version>
-				<configuration>
-					<schemaDirectory>src/main/resources/xsd</schemaDirectory>
-					<schemaIncludes>
-						<schemaInclude>evoting-config-4-3.xsd</schemaInclude>
-					</schemaIncludes>
-					<generatePackage>ch.post.it.evoting.tools.commons.model.gravity.evotingConfig</generatePackage>
-					<episode>false</episode>
-					<locale>en</locale>
-					<args>
-						<arg>-Xsetters</arg>
-					</args>
-					<plugins>
-						<plugin>
-							<groupId>org.jvnet.jaxb2_commons</groupId>
-							<artifactId>jaxb2-basics</artifactId>
-							<version>0.11.1</version>
-						</plugin>
-					</plugins>
-				</configuration>
-				<executions>
-					<execution>
-						<goals>
-							<goal>generate</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>-->
-		</plugins>
-	</build>
 
 	<profiles>
 		<profile>

@@ -38,7 +38,7 @@ pipeline {
 		stage('ReworkPom') {
 			steps {
 				removeSubModules(
-						modules: ['admin-portal', 'tools\\/ech-counter', 'tools\\/spf-generator', 'tools\\/integration-tools-packager', 'tools\\/ech-file-converter', 'tools\\/tools-commons', 'tools\\/config-tenant', 'tools\\/config-platformroot', 'packaging', 'database'],
+						modules: ['admin-portal', 'tools\\/ech-file-converter', 'tools\\/tools-commons', 'tools\\/config-tenant', 'tools\\/config-platformroot', 'tools\\/xml-signer', 'packaging', 'database', 'end-to-end'],
 						masterBranchName: 'develop')
 			}
 		}
@@ -48,7 +48,7 @@ pipeline {
 				anonymization(
 						gitAnonymousUserName: "SwissPost-Bot",
 						gitAnonymousUserEmail: "evotingspoc@poste.ch",
-						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-counter/,tools/spf-generator/,tools/integration-tools-packager/,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,.mvn/,end-to-end/,admin-portal/,packaging/,ide/,database/,voter-portal/kubernetes/,control-components/kubernetes/,admin-portal/kubernetes/,end-to-end/kubernetes/,message-broker/kubernetes/,tools/kubernetes/,database/h2/kubernetes/,database/oracle/kubernetes/,secure-data-manager/backend/kubernetes/,voting-server/api-gateway/kubernetes/,voting-server/authentication/kubernetes/,voting-server/certificate-registry/kubernetes/,voting-server/election-information/kubernetes/,voting-server/extended-authentication/kubernetes/,voting-server/message-broker-orchestrator/kubernetes/,voting-server/vote-verification/kubernetes/,voting-server/voter-material/kubernetes/,voting-server/voting-workflow/kubernetes/,voting-server/orchestrator/kubernetes/");
+						fileToRemove: "Jenkinsfile,JenkinsfileRelease,JenkinsfileFortify,JenkinsfileDocker,JenkinsfileDockerH2Images,JenkinsfileDockerServiceImages,JenkinsfilePublication,JenkinsfileAnonymizeDevelop,runTool.cmd,jenkins-release-evoting.groovy,README_internal.md,database/README_internal.md,tools/ech-file-converter/,tools/resources/,tools/tools-commons/,tools/config-platformroot/,tools/config-tenant/,tools/xml-signer/,.mvn/,end-to-end/,admin-portal/,packaging/,ide/,database/,voter-portal/kubernetes/,control-components/kubernetes/,admin-portal/kubernetes/,end-to-end/kubernetes/,message-broker/kubernetes/,tools/kubernetes/,database/h2/kubernetes/,database/oracle/kubernetes/,secure-data-manager/backend/kubernetes/,secure-data-manager/Dockerfile,voting-server/api-gateway/kubernetes/,voting-server/authentication/kubernetes/,voting-server/certificate-registry/kubernetes/,voting-server/election-information/kubernetes/,voting-server/extended-authentication/kubernetes/,voting-server/message-broker-orchestrator/kubernetes/,voting-server/vote-verification/kubernetes/,voting-server/voter-material/kubernetes/,voting-server/voting-workflow/kubernetes/,voting-server/orchestrator/kubernetes/");
 			}
 		}
 

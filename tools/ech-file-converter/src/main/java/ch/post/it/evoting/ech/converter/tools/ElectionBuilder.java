@@ -4,14 +4,6 @@
 
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.math.BigInteger;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.ech.converter.utils.BuildersUtils;
 import ch.post.it.evoting.tools.commons.constants.Constants;
@@ -20,22 +12,21 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListUnionDescriptionType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeProperties;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.CandidateList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
+
+import java.math.BigInteger;
+import java.util.*;
 
 /**
  * The type Election builder.
  */
 public class ElectionBuilder {
 
-	private String language;
+	private final String language;
 
 	/**
 	 * Instantiates a new Election builder.
@@ -49,10 +40,7 @@ public class ElectionBuilder {
 	/**
 	 * Create a contest of election type.
 	 *
-	 * @param electionInformation
-	 * @param attributeProperties
 	 * @return the contest
-	 * @throws ValidationException
 	 */
 	public EIContest createContest(final ElectionInformationType electionInformation, AttributeProperties attributeProperties)
 			throws ValidationException {
@@ -86,7 +74,7 @@ public class ElectionBuilder {
 			Map<String, ListUnionDescriptionType> apparentments = BuildersUtils
 					.getApparentments(electionInformation, ConverterConstants.APPARENTMENT_TYPE);
 			Map<String, String> attributesAppMap = null;
-			if (apparentments != null && !apparentments.isEmpty()) {
+			if (!apparentments.isEmpty()) {
 				attributesAppMap = BuildersUtils.getAttributeForListMap(attributeProperties.getApparentmentList(), getLanguage(),
 						electionInformation.getElection().getElectionIdentification());
 			}
@@ -95,7 +83,7 @@ public class ElectionBuilder {
 			Map<String, ListUnionDescriptionType> sousApparentments = BuildersUtils
 					.getApparentments(electionInformation, ConverterConstants.SOUS_APPARENTMENT_TYPE);
 			Map<String, String> attributesSousAppMap = null;
-			if (sousApparentments != null && !sousApparentments.isEmpty()) {
+			if (!sousApparentments.isEmpty()) {
 				attributesSousAppMap = BuildersUtils.getAttributeForListMap(attributeProperties.getSousApparentmentList(), getLanguage(),
 						electionInformation.getElection().getElectionIdentification());
 			}
@@ -151,10 +139,6 @@ public class ElectionBuilder {
 	/**
 	 * Validate input parameters. It throws an exception if any validation is
 	 * not correct.
-	 *
-	 * @param electionInformation
-	 * @param attributeFile
-	 * @throws ValidationException
 	 */
 	private void validateParameters(final ElectionInformationType electionInformation, AttributeProperties attributeFile) throws ValidationException {
 
@@ -183,10 +167,6 @@ public class ElectionBuilder {
 
 	/**
 	 * Set title and description properties to contest.
-	 *
-	 * @param contest
-	 * @param electionInformation
-	 * @throws ValidationException
 	 */
 	private void setTitleAndDescriptionToContest(EIContest contest, ElectionInformationType electionInformation) throws ValidationException {
 
@@ -218,9 +198,7 @@ public class ElectionBuilder {
 	/**
 	 * Get a map candidateId, candidate
 	 *
-	 * @param electionInformation
 	 * @return the map
-	 * @throws ValidationException
 	 */
 	private Map<String, CandidateType> getCandidatesDataByIdMap(final ElectionInformationType electionInformation, final boolean withLists)
 			throws ValidationException {
@@ -231,7 +209,7 @@ public class ElectionBuilder {
 			throw new ValidationException("Candidates for election are empty", ErrorCode.CONTENT_NOT_VALID);
 		}
 
-		electionInformation.getCandidate().stream().forEach(c -> {
+		electionInformation.getCandidate().forEach(c -> {
 			if (electionInformation.getList() != null && !electionInformation.getList().isEmpty()) {
 				boolean candidateWithList = false;
 				for (ListType l : electionInformation.getList()) {
@@ -262,10 +240,6 @@ public class ElectionBuilder {
 
 	/**
 	 * This method checks if a candidate is in the list.
-	 *
-	 * @param list
-	 * @param candidateIdentification
-	 * @return
 	 */
 	private boolean isCandidateInList(ListType list, String candidateIdentification) {
 
@@ -273,8 +247,7 @@ public class ElectionBuilder {
 
 		if (list != null && list.getCandidatePosition() != null && !list.getCandidatePosition().isEmpty()) {
 			if (list.getCandidatePosition().stream()
-					.filter(cP -> cP.getCandidateIdentification() != null && cP.getCandidateIdentification().equals(candidateIdentification))
-					.findFirst().isPresent()) {
+					.anyMatch(cP -> cP.getCandidateIdentification() != null && cP.getCandidateIdentification().equals(candidateIdentification))) {
 				candidateInList = true;
 			}
 		}
@@ -284,10 +257,6 @@ public class ElectionBuilder {
 
 	/**
 	 * Get attribute list map
-	 *
-	 * @param attributeListList
-	 * @return
-	 * @throws ValidationException
 	 */
 	private Map<String, String> getAttributeListMap(List<AttributeList> attributeListList) throws ValidationException {
 
@@ -312,10 +281,6 @@ public class ElectionBuilder {
 
 	/**
 	 * Get attribute candidates map
-	 *
-	 * @param attributeCandidateList
-	 * @return
-	 * @throws ValidationException
 	 */
 	private Map<String, String> getAttributeCandidateMap(List<CandidateList> attributeCandidateList) throws ValidationException {
 
@@ -341,10 +306,6 @@ public class ElectionBuilder {
 	/**
 	 * This method returns true if all requirements are accomplished to have
 	 * initial accumulation.
-	 *
-	 * @param lists
-	 * @param cumul
-	 * @return
 	 */
 	private boolean hasInitialAcummulations(List<ListType> lists, int cumul) throws ValidationException {
 
@@ -355,8 +316,7 @@ public class ElectionBuilder {
 				if (!list.isListEmpty() && list.getCandidatePosition() != null && !list.getCandidatePosition().isEmpty()) {
 					List<String> evaluatedCandidates = new ArrayList<>();
 					// Get a list of candidate identifications
-					List<String> candidateIdentificationList = list.getCandidatePosition().stream().map(cP -> cP.getCandidateIdentification())
-							.collect(Collectors.toList());
+					List<String> candidateIdentificationList = list.getCandidatePosition().stream().map(CandidatePositionType::getCandidateIdentification).toList();
 					// List to save the number of repetitions per candidate
 					List<Integer> repetitionsPerCandidates = new ArrayList<>();
 

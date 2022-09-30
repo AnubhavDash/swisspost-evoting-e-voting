@@ -18,18 +18,31 @@ spec:
     spec:
       containers:
       - env:
+        - name: TC_HTTP_PORT
+          value: "{{ env_vars.deployment.port }}"
+        - name: DEBUG_PORT
+          value: "{{ env_vars.deployment.debug_port }}"
+        - name: CATALINA_OPTS
+          value: >-
+            -Dtc.http.port={{ env_vars.deployment.port }} -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
+            -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
+            -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
+            -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
+            -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}
+            -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }} -Dotel.traces.exporter=jaeger
+            -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
         - name: AUTHENTICATION_CONTEXT_URL
           value: http://authentication:8000/au-ws-rest
         - name: CERTIFICATES_CONTEXT_URL
           value: http://certificate-registry:8008/cr-ws-rest
         - name: DATABASE_DRIVER
-          value: org.h2.Driver
+          value: {{ env_vars.deployment.database_driver }}
         - name: DATABASE_PASSWORD
           value: {{ env_secrets.voter_material_database_password }}
         - name: DATABASE_URL
           value: {{ env_vars.deployment.database_url }}
         - name: DATABASE_USER
-          value: voter_material
+          value: {{ env_vars.deployment.database_user }}
         - name: ELECTION_INFORMATION_CONTEXT_URL
           value: http://election-information:8001/ei-ws-rest
         - name: EXTENDED_AUTHENTICATION_CONTEXT_URL
@@ -47,9 +60,11 @@ spec:
         - name: keystore_location
           value: /home/evote/keystore
         image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
+        imagePullPolicy: Always
         name: {{ env_vars.name }}
         ports:
-        - containerPort: {{ env_vars.deployment.port }}
+          - containerPort: {{ env_vars.deployment.port }}
+          - containerPort: {{ env_vars.deployment.debug_port }}
         volumeMounts:
           - name: signed-http-headers-certs-configmap
             mountPath: /home/evote/keystore

@@ -8,6 +8,7 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
@@ -35,13 +36,15 @@ public class SystemInfoControllerTest {
 	public void testGetSystemVersion() {
 
 		/* Expectation */
-		Mockito.mockStatic(ApplicationVersion.class);
-		Mockito.when(ApplicationVersion.getVersion()).thenReturn("version");
+		try (final MockedStatic<ApplicationVersion> ignored = Mockito.mockStatic(ApplicationVersion.class)) {
+			Mockito.when(ApplicationVersion.getVersion()).thenReturn("version");
 
-		/* Execution */
-		final ResponseEntity<SystemInformationResource> result = classUnderTest.getSystemVersion();
+			/* Execution */
+			final ResponseEntity<SystemInformationResource> result = classUnderTest.getSystemVersion();
 
-		assertEquals(HttpStatus.OK, result.getStatusCode());
-		assertEquals("version", result.getBody().getSystemVersion());
+			assertEquals(HttpStatus.OK, result.getStatusCode());
+			assertEquals("version", result.getBody().getSystemVersion());
+
+		}
 	}
 }

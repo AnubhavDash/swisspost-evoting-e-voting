@@ -3,14 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
-import java.util.stream.Collectors;
-
 import ch.post.it.evoting.ech.converter.constants.Attributes;
 import ch.post.it.evoting.ech.converter.utils.CandidateAttributesUtils;
 import ch.post.it.evoting.tools.commons.constants.ExtraDataTypesEnum;
@@ -27,9 +19,12 @@ import ch.post.it.evoting.tools.commons.model.integration.electionImport.Attribu
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.CandidateList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ExtraDataValues;
 
+import java.util.*;
+import java.util.stream.Collectors;
+
 public class CandidatesBuilder {
 
-	private String language;
+	private final String language;
 
 	/**
 	 * Instantiates a new Candidates builder.
@@ -43,12 +38,7 @@ public class CandidatesBuilder {
 	/**
 	 * Method to get the children of a list
 	 *
-	 * @param list
-	 * @param candidatesMap
-	 * @param hasInitialCumul
-	 * @param attributeProperties
 	 * @return List<Attribute>
-	 * @throws ValidationException
 	 */
 	public List<Attribute> getCandidateList(ListType list, Map<String, CandidateType> candidatesMap, boolean hasInitialCumul,
 			AttributeProperties attributeProperties, boolean isOnlyCandidates) throws ValidationException {
@@ -66,12 +56,7 @@ public class CandidatesBuilder {
 		LogHelper.log(LogAction.ELECTION_IMPORT, "Creating candidates for list " + list.getListIdentification(), LogSeverity.DEBUG);
 
 		// Sort candidates
-		final List<CandidatePositionType> sortedCandidates = list.getCandidatePosition().stream().sorted(new Comparator<CandidatePositionType>() {
-			@Override
-			public int compare(CandidatePositionType c1, CandidatePositionType c2) {
-				return c1.getPositionOnList().compareTo(c2.getPositionOnList());
-			}
-		}).collect(Collectors.toList());
+		final List<CandidatePositionType> sortedCandidates = list.getCandidatePosition().stream().sorted(Comparator.comparing(CandidatePositionType::getPositionOnList)).toList();
 
 		Set<String> idCandidateList = new TreeSet<>();
 		for (CandidatePositionType candidatePosition : sortedCandidates) {
@@ -84,7 +69,7 @@ public class CandidatesBuilder {
 					cumul = initialCumul.size();
 					List<String> positionList = initialCumul.stream().map(c -> c.getPositionOnList().toString()).collect(Collectors.toList());
 					positions = positions + String.join(",", positionList);
-					List<String> idCandidates = initialCumul.stream().map(c -> c.getCandidateIdentification()).collect(Collectors.toList());
+					List<String> idCandidates = initialCumul.stream().map(CandidatePositionType::getCandidateIdentification).toList();
 					idCandidateList.addAll(idCandidates);
 				}
 			} else if (hasInitialCumul && idCandidateList.contains(candidatePosition.getCandidateIdentification())) {
@@ -112,17 +97,6 @@ public class CandidatesBuilder {
 
 	/**
 	 * Create a candidate.
-	 *
-	 * @param candidateToCreate
-	 * @param candidatePosition
-	 * @param list
-	 * @param candidateAccumulation
-	 * @param hasInitialCumul
-	 * @param positions
-	 * @param candidateList
-	 * @param isOnlyCandidates
-	 * @return
-	 * @throws ValidationException
 	 */
 	private Attribute createCandidate(CandidateType candidateToCreate, CandidatePositionType candidatePosition, ListType list,
 			int candidateAccumulation, boolean hasInitialCumul, String positions, List<CandidateList> candidateList, boolean isOnlyCandidates)
@@ -151,17 +125,6 @@ public class CandidatesBuilder {
 
 	/**
 	 * Method to get the extra data values for a candidate
-	 *
-	 * @param candidate
-	 * @param candidatePosition
-	 * @param list
-	 * @param candidateAccumulation
-	 * @param hasInitialCumul
-	 * @param positions
-	 * @param candidateList
-	 * @param isOnlyCandidates
-	 * @return
-	 * @throws ValidationException
 	 */
 	private List<ExtraDataValues> getExtraDataValueForCandidate(CandidateType candidate, CandidatePositionType candidatePosition, ListType list,
 			int candidateAccumulation, boolean hasInitialCumul, String positions, List<CandidateList> candidateList, boolean isOnlyCandidates)
@@ -199,8 +162,6 @@ public class CandidatesBuilder {
 	/**
 	 * This method returns a list of accumulated candidates.
 	 *
-	 * @param list
-	 * @param candidatePosition
 	 * @return the list of object
 	 */
 	private List<CandidatePositionType> getInitialAccumulationForCandidate(ListType list, CandidatePositionType candidatePosition) {
@@ -225,8 +186,6 @@ public class CandidatesBuilder {
 	 * Get the value for the type given in candidate, corresponding to the map
 	 * of information of candidate.
 	 *
-	 * @param candidate
-	 * @param map
 	 * @return the string
 	 */
 	private String getTextValue(CandidateList candidate, Map<String, String> map) throws ValidationException {

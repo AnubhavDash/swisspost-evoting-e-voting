@@ -103,8 +103,6 @@ public class TranslationExportResourceListBuilderTest {
 
 		final BallotFieldTranslationExportResource bfter = (BallotFieldTranslationExportResource) texts.get(ballot.getId());
 
-		// TODO Alena add attributes?
-
 		assertEquals(ballot.getTitle(), bfter.getTitle());
 		assertEquals(ballot.getDescription(), bfter.getDescription());
 	}

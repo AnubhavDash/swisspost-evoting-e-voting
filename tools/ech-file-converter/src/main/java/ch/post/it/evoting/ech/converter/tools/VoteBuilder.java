@@ -3,13 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.ech.converter.utils.BuildersUtils;
 import ch.post.it.evoting.tools.commons.constants.Constants;
@@ -19,32 +12,22 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AnswerInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.BallotQuestionType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.BallotQuestionType.BallotQuestionInfo;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.BallotType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.StandardAnswerType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.StandardBallotType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.StandardQuestionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.TieBreakQuestionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.TiebreakAnswerType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VariantBallotType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoteDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoteInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoteType;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Attribute;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ExtraDataValues;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Question;
+
+import java.util.*;
 
 /**
  * The type Vote builder.
  */
 public class VoteBuilder {
 
-	private String language;
+	private final String language;
 
-	private List<Question> implicitBlanks;
 
 	/**
 	 * Instantiates a new Vote builder.
@@ -53,15 +36,12 @@ public class VoteBuilder {
 	 */
 	public VoteBuilder(String language) {
 		this.language = language;
-		this.implicitBlanks = new ArrayList<>();
 	}
 
 	/**
 	 * Create contest ei contest.
 	 *
-	 * @param voteInformation
 	 * @return the contest
-	 * @throws ValidationException
 	 */
 	public EIContest createContest(final VoteInformationType voteInformation) throws ValidationException {
 
@@ -95,10 +75,6 @@ public class VoteBuilder {
 
 	/**
 	 * Set title and description properties to contest.
-	 *
-	 * @param contest
-	 * @param voteInformation
-	 * @throws ValidationException
 	 */
 	private void setTitleAndDescriptionToContest(EIContest contest, VoteInformationType voteInformation) throws ValidationException {
 
@@ -130,9 +106,7 @@ public class VoteBuilder {
 	/**
 	 * Create a list of attributes from a vote
 	 *
-	 * @param vote
 	 * @return the list of attributes
-	 * @throws ValidationException
 	 */
 	private List<Attribute> createAttributesList(VoteType vote) throws ValidationException {
 
@@ -144,12 +118,7 @@ public class VoteBuilder {
 
 		LogHelper.log(LogAction.ELECTION_IMPORT, "Creating attributes for vote " + vote.getVoteIdentification(), LogSeverity.DEBUG);
 
-		List<BallotType> sortedBallots = vote.getBallot().stream().sorted(new Comparator<BallotType>() {
-			@Override
-			public int compare(BallotType b1, BallotType b2) {
-				return b1.getBallotPosition().compareTo(b2.getBallotPosition());
-			}
-		}).collect(Collectors.toList());
+		List<BallotType> sortedBallots = vote.getBallot().stream().sorted(Comparator.comparing(BallotType::getBallotPosition)).toList();
 
 		// For each ballot, create standard question or variant questions
 		for (BallotType ballot : sortedBallots) {
@@ -169,9 +138,7 @@ public class VoteBuilder {
 	/**
 	 * Method to create list of attributes from a variant ballot question
 	 *
-	 * @param variantBallot
 	 * @return the list of attributes
-	 * @throws ValidationException
 	 */
 	private List<Attribute> createQuestionAttributes(VariantBallotType variantBallot) throws ValidationException {
 
@@ -180,12 +147,7 @@ public class VoteBuilder {
 		// Standard questions
 		if (variantBallot.getStandardQuestion() != null && !variantBallot.getStandardQuestion().isEmpty()) {
 			List<StandardQuestionType> sortedStandardQuestions = variantBallot.getStandardQuestion().stream()
-					.sorted(new Comparator<StandardQuestionType>() {
-						@Override
-						public int compare(StandardQuestionType stdQ1, StandardQuestionType stdQ2) {
-							return stdQ1.getQuestionPosition().compareTo(stdQ2.getQuestionPosition());
-						}
-					}).collect(Collectors.toList());
+					.sorted(Comparator.comparing(StandardQuestionType::getQuestionPosition)).toList();
 
 			for (StandardQuestionType question : sortedStandardQuestions) {
 				if (question == null || question.getQuestionIdentification() == null || question.getBallotQuestion() == null
@@ -201,12 +163,7 @@ public class VoteBuilder {
 		// Tiebreak questions
 		if (variantBallot.getTieBreakQuestion() != null && !variantBallot.getTieBreakQuestion().isEmpty()) {
 			List<TieBreakQuestionType> sortedTiebreakQuestions = variantBallot.getTieBreakQuestion().stream()
-					.sorted(new Comparator<TieBreakQuestionType>() {
-						@Override
-						public int compare(TieBreakQuestionType tbQ1, TieBreakQuestionType tbQ2) {
-							return tbQ1.getQuestionPosition().compareTo(tbQ2.getQuestionPosition());
-						}
-					}).collect(Collectors.toList());
+					.sorted(Comparator.comparing(TieBreakQuestionType::getQuestionPosition)).toList();
 
 			for (TieBreakQuestionType tieBreak : sortedTiebreakQuestions) {
 
@@ -225,9 +182,7 @@ public class VoteBuilder {
 	/**
 	 * Method to create an attribute questionType from a tiebreak question
 	 *
-	 * @param tiebreak
 	 * @return the attribute of type questionType
-	 * @throws ValidationException
 	 */
 	private Attribute createQuestionAttribute(TieBreakQuestionType tiebreak) throws ValidationException {
 
@@ -259,9 +214,7 @@ public class VoteBuilder {
 	/**
 	 * Method to create an attribute questionType from a standard question
 	 *
-	 * @param question
 	 * @return the attribute of type questionType
-	 * @throws ValidationException
 	 */
 	private Attribute createQuestionAttribute(StandardQuestionType question) throws ValidationException {
 
@@ -293,9 +246,7 @@ public class VoteBuilder {
 	/**
 	 * Method to create an attribute questionType from a standard ballot
 	 *
-	 * @param question
 	 * @return the attribute of type questionType
-	 * @throws ValidationException
 	 */
 	private Attribute createQuestionAttribute(StandardBallotType question) throws ValidationException {
 
@@ -327,7 +278,6 @@ public class VoteBuilder {
 	/**
 	 * Method to get the extra data values for a question
 	 *
-	 * @param question
 	 * @return list of extra data values
 	 */
 	private List<ExtraDataValues> getExtraDataValuesForQuestion(BallotQuestionType question) {
@@ -351,7 +301,6 @@ public class VoteBuilder {
 	/**
 	 * Method to get the extra data values for a list of answer
 	 *
-	 * @param answers
 	 * @return list of extra data values
 	 */
 	private List<ExtraDataValues> getExtraDataValuesForAnswer(List<AnswerInformationType> answers) {
@@ -374,9 +323,7 @@ public class VoteBuilder {
 	/**
 	 * Method to get the list of attributes from a list of standard answers
 	 *
-	 * @param answersList
 	 * @return the list of attributes
-	 * @throws ValidationException
 	 */
 	private List<Attribute> getChildrenForQuestion(List<StandardAnswerType> answersList) throws ValidationException {
 
@@ -387,18 +334,13 @@ public class VoteBuilder {
 		}
 
 		// Sort answers by position
-		List<StandardAnswerType> sortedAnswers = answersList.stream().sorted(new Comparator<StandardAnswerType>() {
-			@Override
-			public int compare(StandardAnswerType a1, StandardAnswerType a2) {
-				return a1.getAnswerPosition().compareTo(a2.getAnswerPosition());
-			}
-		}).collect(Collectors.toList());
+		List<StandardAnswerType> sortedAnswers = answersList.stream().sorted(Comparator.comparing(StandardAnswerType::getAnswerPosition)).toList();
 
 		for (StandardAnswerType answer : sortedAnswers) {
 
 			// If answer type is not blank (YES and NO)
 			// or answer is blank and is not hidden (explicit blank)
-			if ((!answer.getStandardAnswerType().equals(ConverterConstants.ANSWER_TYPE_EMPTY)) || !answer.isHiddenAnswer()) {
+			if ((!answer.getStandardAnswerType().equals(ConverterConstants.ANSWER_TYPE_EMPTY)) || Boolean.TRUE.equals(!answer.isHiddenAnswer())) {
 				Attribute answerAtt = new Attribute();
 				answerAtt.setAlias(answer.getAnswerIdentification());
 				answerAtt.setExtraDataType(ExtraDataTypesEnum.ANSWER.getValue());
@@ -414,9 +356,7 @@ public class VoteBuilder {
 	/**
 	 * Method to get the list of attributes from a list of tiebreak answers
 	 *
-	 * @param answersList
 	 * @return the list of attributes
-	 * @throws ValidationException
 	 */
 	private List<Attribute> getChildrenForTiebreak(List<TiebreakAnswerType> answersList) throws ValidationException {
 
@@ -427,12 +367,7 @@ public class VoteBuilder {
 		}
 
 		// Sort answers by position
-		List<TiebreakAnswerType> sortedAnswers = answersList.stream().sorted(new Comparator<TiebreakAnswerType>() {
-			@Override
-			public int compare(TiebreakAnswerType a1, TiebreakAnswerType a2) {
-				return a1.getAnswerPosition().compareTo(a2.getAnswerPosition());
-			}
-		}).collect(Collectors.toList());
+		List<TiebreakAnswerType> sortedAnswers = answersList.stream().sorted(Comparator.comparing(TiebreakAnswerType::getAnswerPosition)).toList();
 
 		for (TiebreakAnswerType answer : sortedAnswers) {
 
@@ -455,11 +390,9 @@ public class VoteBuilder {
 	/**
 	 * Method to create a list of questions from a vote
 	 *
-	 * @param vote
 	 * @return the list of questions
-	 * @throws ValidationException
 	 */
-	private List<Question> createQuestionsList(VoteType vote) throws ValidationException {
+	private List<Question> createQuestionsList(VoteType vote) {
 
 		List<Question> questionsList = new ArrayList<>();
 
@@ -485,13 +418,10 @@ public class VoteBuilder {
 	/**
 	 * Method to get the description of the blank answer in a language
 	 *
-	 * @param answerList
-	 * @param language
-	 * @return
 	 */
 	private Map<String, String> getBlankDescriptionForAnswersById(List<StandardAnswerType> answerList, String language) {
 
-		Map<String, String> blankDescriptionById = new HashMap<String, String>();
+		Map<String, String> blankDescriptionById = new HashMap<>();
 
 		for (StandardAnswerType answer : answerList) {
 			if (answer.getStandardAnswerType().equals(ConverterConstants.ANSWER_TYPE_EMPTY)) {
@@ -510,7 +440,6 @@ public class VoteBuilder {
 	/**
 	 * Method to get the choices (excluding blank) for the question
 	 *
-	 * @param answerList
 	 * @return list of choices
 	 */
 	private List<String> getChoicesForAnswers(List<StandardAnswerType> answerList) {
@@ -530,13 +459,10 @@ public class VoteBuilder {
 	 * Method to get the description of the blank answer in a language by answer
 	 * identification.
 	 *
-	 * @param answerList
-	 * @param language
-	 * @return
 	 */
 	private Map<String, String> getBlankDescriptionForTiebreaks(List<TiebreakAnswerType> answerList, String language) {
 
-		Map<String, String> blankTextById = new HashMap<String, String>();
+		Map<String, String> blankTextById = new HashMap<>();
 
 		for (TiebreakAnswerType answer : answerList) {
 			if (answer.getStandardQuestionReference() == null) {
@@ -555,7 +481,6 @@ public class VoteBuilder {
 	/**
 	 * Method to get the choices (excluding blank) for the question
 	 *
-	 * @param answerList
 	 * @return list of choices
 	 */
 	private List<String> getChoicesForTiebreak(List<TiebreakAnswerType> answerList) {
@@ -574,10 +499,6 @@ public class VoteBuilder {
 	/**
 	 * Method to create a question
 	 *
-	 * @param alias
-	 * @param blankAnswerById
-	 * @param choices
-	 * @param isImplicit
 	 * @return the question
 	 */
 	private Question createQuestion(String alias, Map<String, String> blankAnswerById, List<String> choices, boolean isImplicit) {
@@ -609,7 +530,6 @@ public class VoteBuilder {
 	/**
 	 * Method to create a list of question from a variant ballot
 	 *
-	 * @param ballot
 	 * @return list of questions
 	 */
 	private List<Question> createQuestions(VariantBallotType ballot) {
@@ -638,7 +558,6 @@ public class VoteBuilder {
 	/**
 	 * This method returns true if exist an implicit blank in the given vote.
 	 *
-	 * @param stdBallot
 	 * @return existImplicitBlank
 	 */
 	private boolean existImplicitBlankInStd(final StandardBallotType stdBallot) {
@@ -648,7 +567,7 @@ public class VoteBuilder {
 		if (stdBallot != null && stdBallot.getAnswer() != null && !stdBallot.getAnswer().isEmpty()) {
 			for (StandardAnswerType stdAnswer : stdBallot.getAnswer()) {
 				if (stdAnswer.getStandardAnswerType() != null && stdAnswer.getStandardAnswerType().equals(ConverterConstants.ANSWER_TYPE_EMPTY)
-						&& stdAnswer.isHiddenAnswer()) {
+						&& Boolean.TRUE.equals(stdAnswer.isHiddenAnswer())) {
 					existImplicitBlank = true;
 					break;
 				}
@@ -659,7 +578,6 @@ public class VoteBuilder {
 	}
 
 	/**
-	 * @param stdVarQuestion
 	 * @return existImplicitBlank
 	 */
 	private boolean existImplicitBlankInStdVar(StandardQuestionType stdVarQuestion) {
@@ -669,7 +587,7 @@ public class VoteBuilder {
 		if (stdVarQuestion.getAnswer() != null && !stdVarQuestion.getAnswer().isEmpty()) {
 			for (StandardAnswerType stdAnswer : stdVarQuestion.getAnswer()) {
 				if (stdAnswer.getStandardAnswerType() != null && stdAnswer.getStandardAnswerType().equals(ConverterConstants.ANSWER_TYPE_EMPTY)
-						&& stdAnswer.isHiddenAnswer()) {
+						&& Boolean.TRUE.equals(stdAnswer.isHiddenAnswer())) {
 					existImplicitBlank = true;
 					break;
 				}
@@ -680,7 +598,6 @@ public class VoteBuilder {
 	}
 
 	/**
-	 * @param tbQuestion
 	 * @return existImplicitBlank
 	 */
 	private boolean existImplicitBlankInTiebreak(TieBreakQuestionType tbQuestion) {
@@ -690,7 +607,6 @@ public class VoteBuilder {
 		if (tbQuestion.getAnswer() != null && !tbQuestion.getAnswer().isEmpty()) {
 			for (TiebreakAnswerType tbAnswer : tbQuestion.getAnswer()) {
 				if (tbAnswer.getStandardQuestionReference() == null && tbAnswer.isHiddenAnswer()) {
-					existImplicitBlank = true;
 					break;
 				}
 			}
@@ -701,18 +617,9 @@ public class VoteBuilder {
 
 	/**
 	 * Get language
-	 *
-	 * @return
 	 */
 	public String getLanguage() {
 		return language;
-	}
-
-	/**
-	 * @return the implicitBlanks
-	 */
-	public List<Question> getImplicitBlanks() {
-		return implicitBlanks;
 	}
 
 }

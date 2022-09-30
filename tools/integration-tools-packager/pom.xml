@@ -5,12 +5,12 @@
 	<parent>
 		<groupId>ch.post.it.evoting</groupId>
 		<artifactId>evoting-dependencies</artifactId>
-		<version>0.15.3.0</version>
+		<version>0.15.3.1-SNAPSHOT</version>
 		<relativePath>../../evoting-dependencies/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>integration-tools-packager</artifactId>
-	<version>0.15.3.0</version>
+	<version>0.15.3.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>Integration Tools</name>
@@ -25,18 +25,6 @@
 			<groupId>ch.post.it.evoting.ech</groupId>
 			<artifactId>ech-file-converter</artifactId>
 			<version>${ech-file-converter.version}</version>
-			<type>pom</type>
-		</dependency>
-		<dependency>
-			<groupId>ch.post.it.evoting</groupId>
-			<artifactId>spf-generator</artifactId>
-			<version>${spf-generator.version}</version>
-			<type>pom</type>
-		</dependency>
-		<dependency>
-			<groupId>ch.post.it.evoting.ech</groupId>
-			<artifactId>ech-counter</artifactId>
-			<version>${ech-counter.version}</version>
 			<type>pom</type>
 		</dependency>
 	</dependencies>
@@ -89,22 +77,6 @@
 									<type>jar</type>
 									<outputDirectory>${project.build.directory}/integration/file_converter_tool/</outputDirectory>
 									<destFileName>file-converter.jar</destFileName>
-								</artifactItem>
-								<artifactItem>
-									<groupId>ch.post.it.evoting</groupId>
-									<artifactId>spf-generator</artifactId>
-									<version>${spf-generator.version}</version>
-									<type>jar</type>
-									<outputDirectory>${project.build.directory}/integration/spf_generator_tool/</outputDirectory>
-									<destFileName>spf-generator.jar</destFileName>
-								</artifactItem>
-								<artifactItem>
-									<groupId>ch.post.it.evoting.ech</groupId>
-									<artifactId>ech-counter</artifactId>
-									<version>${ech-counter.version}</version>
-									<type>jar</type>
-									<outputDirectory>${project.build.directory}/integration/eCH_counter_tool/</outputDirectory>
-									<destFileName>ech-counter.jar</destFileName>
 								</artifactItem>
 							</artifactItems>
 						</configuration>

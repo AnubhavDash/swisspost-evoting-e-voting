@@ -6,7 +6,6 @@ package ch.post.it.evoting.configuration.core.dataImport.service.impl;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,7 +20,6 @@ import ch.post.it.evoting.configuration.core.commons.application.properties.Prop
 import ch.post.it.evoting.configuration.core.commons.error.ErrorResults;
 import ch.post.it.evoting.configuration.core.dataImport.exception.FullElectionEventDataImportProxyException;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.ElectionEventImport;
-import ch.post.it.evoting.configuration.core.dataImport.rest.resource.EncriptionParametersImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventDataImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventImportResponse;
 import ch.post.it.evoting.configuration.core.dataImport.service.FullElectionEventDataImportProxy;
@@ -95,9 +93,7 @@ public class FullElectionEventDataImportProxyImpl implements FullElectionEventDa
 	 */
 	@Override
 	@Transactional(rollbackFor = { FullElectionEventDataImportProxyException.class })
-	public FullElectionEventImportResponse storeImportedData(final FullElectionEventDataImportRequest fullElectionEventDataImportRequest,
-			final EncriptionParametersImportRequest encriptionParametersImportRequest, final Stream<String> representations,
-			final byte[] representationsFile, final byte[] representationsFileSignature, final byte[] encryptionParametersJWTFile)
+	public FullElectionEventImportResponse storeImportedData(final FullElectionEventDataImportRequest fullElectionEventDataImportRequest)
 			throws FullElectionEventDataImportProxyException {
 
 		final AbstractBindingResult errorsHolder = ErrorResults.createAbstractBindingResult();
@@ -118,8 +114,7 @@ public class FullElectionEventDataImportProxyImpl implements FullElectionEventDa
 		for (final ElectionEventImport electionEventImport : fullElectionEventDataImportRequest.getElectionEvents()) {
 
 			final CreateUpdateElectionEventRequest createElectionEventRequest = electionEventDataImportTransformer
-					.fromImportToElectionEventCreateRequest(electionEventImport, encriptionParametersImportRequest, representations,
-							representationsFile, representationsFileSignature, encryptionParametersJWTFile);
+					.fromImportToElectionEventCreateRequest(electionEventImport);
 
 			updateRequestDataToAddTenantId(createElectionEventRequest);
 			final CreateElectionEventResponse createElectionEventResponse = electionEventProxy.createElectionEvent(createElectionEventRequest);
@@ -178,7 +173,7 @@ public class FullElectionEventDataImportProxyImpl implements FullElectionEventDa
 	/**
 	 * If the requests does not contain the Tenant Id, it is retrieved from the config.properties file.
 	 *
-	 * @param requestData
+	 * @param requestData the data
 	 */
 	private void updateRequestDataToAddTenantId(final CreateUpdateElectionEventRequest requestData) {
 		if (requestData.getTenantId() == null || requestData.getTenantId().isEmpty()) {

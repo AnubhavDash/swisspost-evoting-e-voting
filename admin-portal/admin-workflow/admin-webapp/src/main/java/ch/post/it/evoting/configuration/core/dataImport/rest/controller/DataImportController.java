@@ -3,27 +3,23 @@
  */
 package ch.post.it.evoting.configuration.core.dataImport.rest.controller;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
-import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.backoffice.election.information.commons.bean.ResponseError;
@@ -35,7 +31,6 @@ import ch.post.it.evoting.configuration.core.commons.pagination.PaginationInfo;
 import ch.post.it.evoting.configuration.core.dataImport.bean.ImportEntityCounterHolder;
 import ch.post.it.evoting.configuration.core.dataImport.exception.FullElectionEventDataImportProxyException;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.ElectionEventImport;
-import ch.post.it.evoting.configuration.core.dataImport.rest.resource.EncriptionParametersImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventDataImportRequest;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.FullElectionEventImportResponse;
 import ch.post.it.evoting.configuration.core.dataImport.rest.resource.ImportRecordListResourceWithPagination;
@@ -68,51 +63,33 @@ public class DataImportController {
 	/**
 	 * Import election events.
 	 *
-	 * @param jsonFile                    the json file
-	 * @param jsonFileSignature
-	 * @param encryptionParametersJWTFile the encryptionsParameters file with p, q, g and seed
-	 * @param representationFile
-	 * @param representationSignatureFile
+	 * @param jsonFile          the json file
+	 * @param jsonFileSignature the json signature file
 	 * @return the response entity
 	 */
 	@ApiOperation(value = "Imports a json file with election events and related entities", response = FullElectionEventImportResponse.class)
-	@RequestMapping(value = "/data/imports/json/file/all_entities", method = RequestMethod.POST)
+	@PostMapping(value = "/data/imports/json/file/all_entities")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<FullElectionEventImportResponse> importElectionEvents(
 			@RequestParam("jsonFile")
 			final MultipartFile jsonFile,
 			@RequestParam("jsonFileSignature")
-			final MultipartFile jsonFileSignature,
-			@RequestParam("encryptionParametersJWTFile")
-			final MultipartFile encryptionParametersJWTFile,
-			@RequestParam("representationFile")
-			final MultipartFile representationFile,
-			@RequestParam("representationFileSignature")
-			final MultipartFile representationFileSignature) {
+			final MultipartFile jsonFileSignature) {
 
-		final List<ResponseError> errors = new ArrayList<ResponseError>();
+		final List<ResponseError> errors = new ArrayList<>();
 		FullElectionEventImportResponse fullElectionEventImportResponse = new FullElectionEventImportResponse();
 
-		final EncriptionParametersImportRequest encriptionParametersImportRequest = extractEncryptionParametersJsonRequestFromFile(
-				encryptionParametersJWTFile, errors);
-
 		final FullElectionEventDataImportRequest fullElectionEventDataImportRequest = extractJsonRequestFromFile(jsonFile, jsonFileSignature, errors);
-
-		final Stream<String> representations = extractRepresentationParameterRequestFromFile(representationFile, representationFileSignature, errors);
 
 		if (errors.isEmpty()) {
 
 			final ImportEntityCounterHolder importEntityCounterHolder = buildImportEntityCounterHolder(fullElectionEventDataImportRequest);
 
 			try {
-				fullElectionEventImportResponse = fullElectionEventDataImportProxy
-						.storeImportedData(fullElectionEventDataImportRequest, encriptionParametersImportRequest, representations,
-								representationFile.getBytes(), representationFileSignature.getBytes(), encryptionParametersJWTFile.getBytes());
+				fullElectionEventImportResponse = fullElectionEventDataImportProxy.storeImportedData(fullElectionEventDataImportRequest);
 			} catch (final FullElectionEventDataImportProxyException e) {
 				LogUtil.error(e, "Import Failed!");
 				fullElectionEventImportResponse = e.getFullElectionEventImportResponse();
-			} catch (final IOException e) {
-				LogUtil.error(e, "Import Failed!");
 			}
 
 			if (fullElectionEventImportResponse.isRecordCreateSet()) {
@@ -130,7 +107,7 @@ public class DataImportController {
 
 		LogUtil.info(ActionOnResource.CREATE, "OUTCOME=" + httpStatus + "Importing elections events");
 
-		return new ResponseEntity<FullElectionEventImportResponse>(fullElectionEventImportResponse, httpStatus);
+		return new ResponseEntity<>(fullElectionEventImportResponse, httpStatus);
 	}
 
 	/**
@@ -143,7 +120,7 @@ public class DataImportController {
 	 * @return the import record list
 	 */
 	@ApiOperation(value = "Gets the list of imported attempts and results", response = ImportRecordListResourceWithPagination.class)
-	@RequestMapping(value = "/data/imports", method = RequestMethod.GET)
+	@GetMapping(value = "/data/imports")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ImportRecordListResourceWithPagination> getImportRecordList(
 			@RequestParam(value = "offset", required = false)
@@ -169,7 +146,7 @@ public class DataImportController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Getting import record list");
 
-		return new ResponseEntity<ImportRecordListResourceWithPagination>(imporRecordListResourceWithPagination, httpStatus);
+		return new ResponseEntity<>(imporRecordListResourceWithPagination, httpStatus);
 	}
 
 	/**
@@ -255,8 +232,8 @@ public class DataImportController {
 	/**
 	 * Extract json request from file.
 	 *
-	 * @param jsonFile
-	 * @param jsonFileSignature
+	 * @param jsonFile          the json file
+	 * @param jsonFileSignature the json signature file
 	 * @param errors            the errors
 	 * @return the full election event data import request
 	 */
@@ -290,75 +267,6 @@ public class DataImportController {
 			}
 
 			LogUtil.error(e, "Parsing of import full json invalid");
-			return null;
-		}
-	}
-
-	/**
-	 * @param representationFile
-	 * @param representationSignatureFile
-	 * @param errors
-	 * @return
-	 */
-	private Stream<String> extractRepresentationParameterRequestFromFile(final MultipartFile representationFile,
-			final MultipartFile representationFileSignature, final List<ResponseError> errors) {
-
-		if (representationFile == null || representationFile.isEmpty()) {
-			LogUtil.error("Import Representation file empty");
-			errors.add(ResponseError.createError("import", "N/A", "import.representation.file.empty"));
-			return null;
-		}
-
-		if (representationFileSignature == null || representationFileSignature.isEmpty()) {
-			LogUtil.error("Import Representation signature file empty");
-			errors.add(ResponseError.createError("import", "N/A", "import.representationSignature.file.empty"));
-			return null;
-		}
-
-		Stream<String> representations = null;
-		try {
-			representations = new BufferedReader(new InputStreamReader(representationFile.getInputStream())).lines();
-		} catch (final IOException e) {
-			LogUtil.error(e, "Import Failed! Error happened processing the Representations file");
-			errors.add(ResponseError.createError("import", "N/A", "import.representation.file.invalid"));
-		}
-
-		return representations;
-	}
-
-	/**
-	 * Extract the encryption parameters from the sign file
-	 *
-	 * @param jsonFile
-	 * @param errors
-	 * @return
-	 */
-	private EncriptionParametersImportRequest extractEncryptionParametersJsonRequestFromFile(final MultipartFile encryptionParametersJWTFile,
-			final List<ResponseError> errors) {
-
-		if (encryptionParametersJWTFile == null || encryptionParametersJWTFile.isEmpty()) {
-			LogUtil.error("Import encryption parameters file empty");
-			errors.add(ResponseError.createError("import", "N/A", "import.encryptionParameters.file.empty"));
-			return null;
-		}
-
-		final ObjectMapper mapper = new ObjectMapper();
-		try {
-
-			final JsonNode signatureNode = mapper.readTree(encryptionParametersJWTFile.getBytes()).path("signature");
-			final String jwtPublicDataBase64 = signatureNode.asText().split("\\.")[1];
-			final JsonNode objectToSignNode = mapper.readTree(Base64.getDecoder().decode(jwtPublicDataBase64)).path("objectToSign");
-
-			return mapper.treeToValue(objectToSignNode, EncriptionParametersImportRequest.class);
-
-		} catch (final IOException e) {
-			if (e instanceof JsonMappingException) {
-				final JsonMappingException jme = (JsonMappingException) e;
-				handleJsonMappingException(jme, errors);
-			} else {
-				LogUtil.error(e, "Parsing of encryption parameters file failed");
-				errors.add(ResponseError.createError("import", "N/A", "import.encryptionParameters.parsing.error"));
-			}
 			return null;
 		}
 	}

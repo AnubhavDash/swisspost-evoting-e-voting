@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.backoffice.election.information.election.event.service.bean;
 
-import java.util.stream.Stream;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -38,43 +36,6 @@ public class CreateUpdateElectionEventRequest {
 	 * The date to.
 	 */
 	private String dateTo;
-	/**
-	 * The p
-	 */
-	private String p;
-	/**
-	 * The q
-	 */
-	private String q;
-	/**
-	 * The g
-	 */
-	private String g;
-	/**
-	 * The qCounter
-	 */
-	private long qCounter;
-	/**
-	 * The pCounter
-	 */
-	private long pCounter;
-	/**
-	 * The seed
-	 */
-	private String seed;
-	private Stream<String> representations;
-	/**
-	 * The file with the representations
-	 */
-	private byte[] representationsFile;
-	/**
-	 * The p7 signature of the representations file
-	 */
-	private byte[] representationsFileSignature;
-	/**
-	 * The .sign file with the encryption parameters
-	 */
-	private byte[] encryptionParametersFile;
 	/**
 	 * The election event grace period.
 	 */
@@ -309,86 +270,6 @@ public class CreateUpdateElectionEventRequest {
 	 */
 	public void setSkipDefaultDataCreationSet(final boolean skipDefaultDataCreationSet) {
 		this.skipDefaultDataCreationSet = skipDefaultDataCreationSet;
-	}
-
-	public String getP() {
-		return p;
-	}
-
-	public void setP(final String p) {
-		this.p = p;
-	}
-
-	public String getQ() {
-		return q;
-	}
-
-	public void setQ(final String q) {
-		this.q = q;
-	}
-
-	public String getG() {
-		return g;
-	}
-
-	public void setG(final String g) {
-		this.g = g;
-	}
-
-	public String getSeed() {
-		return seed;
-	}
-
-	public void setSeed(final String seed) {
-		this.seed = seed;
-	}
-
-	public Stream<String> getRepresentations() {
-		return representations;
-	}
-
-	public void setRepresentations(final Stream<String> representations) {
-		this.representations = representations;
-	}
-
-	public long getqCounter() {
-		return qCounter;
-	}
-
-	public void setqCounter(final long qCounter) {
-		this.qCounter = qCounter;
-	}
-
-	public long getpCounter() {
-		return pCounter;
-	}
-
-	public void setpCounter(final long pCounter) {
-		this.pCounter = pCounter;
-	}
-
-	public byte[] getRepresentationsFile() {
-		return representationsFile;
-	}
-
-	public void setRepresentationsFile(final byte[] representationsFile) {
-		this.representationsFile = representationsFile;
-	}
-
-	public byte[] getRepresentationsFileSignature() {
-		return representationsFileSignature;
-	}
-
-	public void setRepresentationsFileSignature(final byte[] representationsFileSignature) {
-		this.representationsFileSignature = representationsFileSignature;
-	}
-
-	public byte[] getEncryptionParametersFile() {
-		return encryptionParametersFile;
-	}
-
-	public void setEncryptionParametersFile(final byte[] encryptionParametersFile) {
-		this.encryptionParametersFile = encryptionParametersFile;
 	}
 
 	public enum MODE_TYPE {

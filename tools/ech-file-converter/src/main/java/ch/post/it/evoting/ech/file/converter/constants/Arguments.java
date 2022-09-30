@@ -54,11 +54,6 @@ public class Arguments {
 	public static final String ELECTORAL_AUTHORITIES = "-eauth";
 
 	/**
-	 * The constant ATT_PROPERTIES.
-	 */
-	public static final String ATT_PROPERTIES = "-att_properties";
-
-	/**
 	 * The constant PRIVATE_KEY.
 	 */
 	public static final String PRIVATE_KEY = "-privateKey";
@@ -107,16 +102,6 @@ public class Arguments {
 	 * The constant CA_PATH
 	 */
 	public static final String INTEGRATION_CA_PATH = "-intCaPath";
-
-	/**
-	 * The constant BALLOT_BOX_FILENAME
-	 */
-	public static final String BALLOT_BOX_FILENAME = "-bbFilename";
-
-	/**
-	 * The constant ELECTION_INFORMATION_CONTENT_PATH
-	 */
-	public static final String ELECTION_INFORMATION_CONTENT_PATH = "-eicPath";
 
 	/**
 	 * constructor

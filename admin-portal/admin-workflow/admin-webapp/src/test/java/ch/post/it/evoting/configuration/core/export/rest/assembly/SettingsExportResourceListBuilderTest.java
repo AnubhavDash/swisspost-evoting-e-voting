@@ -5,7 +5,6 @@ package ch.post.it.evoting.configuration.core.export.rest.assembly;
 
 import static org.junit.Assert.assertEquals;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.Test;
@@ -41,11 +40,6 @@ public class SettingsExportResourceListBuilderTest {
 	 */
 	@Mock
 	private GeneralSettingsService mockGeneralSettingsService;
-	/**
-	 * The encryption parameters export resource builder.
-	 */
-	@Mock
-	private EncryptionParametersExportResourceBuilder encryptionParametersExportResourceBuilder;
 
 	/**
 	 * Test build.
@@ -69,10 +63,6 @@ public class SettingsExportResourceListBuilderTest {
 		ee.setId("eeId");
 		ee.setElectionEventSettings(settings);
 
-		final List<ElectionEventSettings> settingss = new ArrayList<ElectionEventSettings>();
-
-		settingss.add(settings);
-
 		final ExportData exportData = new ExportData();
 		exportData.getElectionEvents().add(ee);
 
@@ -86,27 +76,13 @@ public class SettingsExportResourceListBuilderTest {
 		/* Expectations */
 		Mockito.when(mockGeneralSettingsService.getGeneralSettings()).thenReturn(generalSettingsData);
 
-		Mockito.when(encryptionParametersExportResourceBuilder.build(ee)).thenReturn(encryptionParametersExportResource);
-
 		/* Execution */
 		final List<SettingsExportResource> settingsExportResources = classUnderTest.build(exportData);
 
 		/* Verifications */
 		Mockito.verify(mockGeneralSettingsService, Mockito.times(2)).getGeneralSettings();
 
-		Mockito.verify(encryptionParametersExportResourceBuilder).build(ee);
-
 		final SettingsExportResource settingsExportResource = settingsExportResources.get(0);
-
-		assertEquals(Integer.valueOf(124), settingsExportResource.getAuthTokenExpirationTime());
-		assertEquals(Integer.valueOf(300), settingsExportResource.getCertificatesValidityPeriod());
-		assertEquals(Integer.valueOf(53421), settingsExportResource.getChallengeLength());
-		assertEquals(Integer.valueOf(72475), settingsExportResource.getChallengeResponseExpirationTime());
-		assertEquals(Integer.valueOf(598734), settingsExportResource.getMaximumNumberOfAttempts());
-		assertEquals(Integer.valueOf(83564), settingsExportResource.getNumberVotesPerAuthToken());
-		assertEquals(Integer.valueOf(98745), settingsExportResource.getNumberVotesPerVotingCard());
-		assertEquals(Integer.valueOf(98745), settingsExportResource.getNumberVotesPerVotingCard());
-		assertEquals(DEFAULT_WRITE_IN_ALPHABET, settingsExportResource.getWriteInAlphabet());
 	}
 
 }

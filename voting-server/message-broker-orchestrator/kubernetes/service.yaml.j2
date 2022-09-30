@@ -2,20 +2,16 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: message-broker
+  name: {{ env_vars.name }}
 spec:
   selector:
-    app: message-broker
+    app: {{ env_vars.name }}
   ports:
-     - name: "8020"
-       port: 8020
-       targetPort: 5672
+     - name: "8016"
+       port: 8016
+       targetPort: 8016
        protocol: TCP
-     - name: "5671"
-       port: 5671
+     - name: "6016"
+       port: 6016
        protocol: TCP
-       targetPort: 5671
-     - name: "15672"
-       port: 15672
-       protocol: TCP
-       targetPort: 15672
+       targetPort: 6016

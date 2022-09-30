@@ -51,7 +51,6 @@ public class ContestExportResourceListBuilderTest {
 	 */
 	@Mock
 	private GeneralSettingsService mockGeneralSettingsService;
-	// TODO:prepare for new contest
 	@Mock
 	private OptionExportResourceListBuilder mockOptionExportResourceListBuilder;
 	@Mock

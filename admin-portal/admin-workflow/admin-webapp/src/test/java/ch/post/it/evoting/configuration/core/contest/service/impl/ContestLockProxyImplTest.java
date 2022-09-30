@@ -151,124 +151,6 @@ public class ContestLockProxyImplTest {
 		assertEquals("Contest", result.getResourceType());
 	}
 
-	// TODO:Create new tests based on new questions and attributes
-	// /**
-	// * Test lock contests no questions.
-	// */
-	// @Test
-	// public void testLockContestsNoQuestionsDontIgnore() {
-	//
-	// /* Preparations */
-	// LockEntitiesResponse lockEntitiesResponse = new LockEntitiesResponse();
-	// lockEntitiesResponse.setResourceType("Contest");
-	//
-	// String electionEventId = "1";
-	// EntitiesToLock entitiesToLock = new EntitiesToLock();
-	// entitiesToLock.getIdsToLock().add("a");
-	// entitiesToLock.setIgnoreMissingFields(false);
-	//
-	// ElectionEvent electionEvent = new ElectionEvent();
-	// electionEvent.setId("1");
-	//
-	// ElectionEventData electionEventData = new ElectionEventData();
-	// electionEventData.getElectionEvents().add(electionEvent);
-	//
-	// Ballot b1 = new Ballot();
-	// b1.setStatus(Status.LOCKED);
-	//
-	// Contest c1 = new Contest();
-	// c1.setId("a");
-	// c1.setStatus(Status.LOCKED);
-	// c1.setElectionEvent(electionEvent);
-	//
-	// ContestData contestData = new ContestData();
-	// contestData.getContests().add(c1);
-	//
-	// /* Expectations */
-	// Mockito.when(mockElectionEventService.getElectionEventById(electionEventId)).thenReturn(electionEventData);
-	//
-	// Mockito.when(mockContestService.getContestById("a")).thenReturn(contestData);
-	//
-	// /* Execution */
-	// LockEntitiesResponse result =
-	// classUnderTest.lockContests(electionEventId, entitiesToLock);
-	//
-	// /* Verification */
-	// Mockito.verify(mockElectionEventService).getElectionEventById(electionEventId);
-	//
-	// Mockito.verify(mockContestService,
-	// Mockito.atLeastOnce()).getContestById("a");
-	//
-	// assertNotNull(result);
-	// assertEquals(1, result.getErrors().size());
-	// assertEquals(1, result.getNumberOfEntitiesNotReady());
-	// assertEquals("Contest", result.getErrors().get(0).getResource());
-	// assertEquals("id", result.getErrors().get(0).getField());
-	// assertEquals("contest.cannot.lock.without.questions.or.anwsers",
-	// result.getErrors().get(0).getCode());
-	// }
-	//
-	// /**
-	// * Test lock contests no questions ignore.
-	// */
-	// @Test
-	// public void testLockContestsNoQuestionsIgnore() {
-	//
-	// /* Preparations */
-	// LockEntitiesResponse lockEntitiesResponse = new LockEntitiesResponse();
-	// lockEntitiesResponse.setResourceType("Contest");
-	//
-	// String electionEventId = "1";
-	// EntitiesToLock entitiesToLock = new EntitiesToLock();
-	// entitiesToLock.getIdsToLock().add("a");
-	// entitiesToLock.setIgnoreMissingFields(true);
-	//
-	// ElectionEvent electionEvent = new ElectionEvent();
-	// electionEvent.setId("1");
-	//
-	// ElectionEventData electionEventData = new ElectionEventData();
-	// electionEventData.getElectionEvents().add(electionEvent);
-	//
-	// Ballot b1 = new Ballot();
-	// b1.setStatus(Status.LOCKED);
-	//
-	// Contest c1 = new Contest();
-	// c1.setId("a");
-	// c1.setStatus(Status.NEW);
-	// c1.setElectionEvent(electionEvent);
-	//
-	// ContestData contestData = new ContestData();
-	// contestData.getContests().add(c1);
-	//
-	// /* Expectations */
-	// Mockito.when(mockElectionEventService.getElectionEventById(electionEventId)).thenReturn(electionEventData);
-	//
-	// Mockito.when(mockContestService.getContestById("a")).thenReturn(contestData);
-	//
-	// Mockito.when(mockContestLockService.lockContests(electionEventId,
-	// entitiesToLock.getIdsToLock()))
-	// .thenReturn(lockEntitiesResponse);
-	//
-	// /* Execution */
-	// LockEntitiesResponse result =
-	// classUnderTest.lockContests(electionEventId, entitiesToLock);
-	//
-	// /* Verification */
-	// Mockito.verify(mockElectionEventService).getElectionEventById(electionEventId);
-	//
-	// Mockito.verify(mockContestService,
-	// Mockito.atLeastOnce()).getContestById("a");
-	//
-	// Mockito.verify(mockContestLockService).lockContests(electionEventId,
-	// entitiesToLock.getIdsToLock());
-	//
-	// assertNotNull(result);
-	// assertEquals(0, result.getNumberOfEntitiesNotFound());
-	// assertEquals(1, result.getNumberOfEntitiesNotReady());
-	// assertEquals(0, result.getErrors().size());
-	// assertEquals("Contest", result.getResourceType());
-	// }
-
 	/**
 	 * Test lock contests election event does not exist.
 	 */
@@ -407,9 +289,6 @@ public class ContestLockProxyImplTest {
 		c1.setId("a");
 		c1.setStatus(Status.LOCKED);
 		c1.setElectionEvent(electionEvent);
-		// TODO add new code
-		// OptionsAttributes optionsAttributes = new OptionsAttributes();
-		// c1.getOptionsAttributes().add(optionsAttributes);
 
 		final ContestData contestData = new ContestData();
 		contestData.getContests().add(c1);

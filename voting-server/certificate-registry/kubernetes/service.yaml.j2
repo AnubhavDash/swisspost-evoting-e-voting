@@ -7,6 +7,6 @@ spec:
   ports:
     - name: "8008"
       port: {{ env_vars.service.port }}
-      targetPort: {{ env_vars.service.targetPort }}
+      targetPort: {{ env_vars.service.target_port }}
   selector:
     app: {{ env_vars.name }}

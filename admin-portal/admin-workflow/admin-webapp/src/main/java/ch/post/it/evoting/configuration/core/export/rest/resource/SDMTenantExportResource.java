@@ -18,11 +18,6 @@ public class SDMTenantExportResource {
 	private String resourceType;
 
 	/**
-	 * The tenant.
-	 */
-	private TenantExportResource tenant;
-
-	/**
 	 * The election events.
 	 */
 	private List<ElectionEventExportResource> electionEvents;
@@ -78,24 +73,6 @@ public class SDMTenantExportResource {
 	 */
 	public void setResourceType(final String resourceType) {
 		this.resourceType = resourceType;
-	}
-
-	/**
-	 * Gets the tenant.
-	 *
-	 * @return the tenant
-	 */
-	public TenantExportResource getTenant() {
-		return tenant;
-	}
-
-	/**
-	 * Sets the tenant.
-	 *
-	 * @param tenant the tenant to set
-	 */
-	public void setTenant(final TenantExportResource tenant) {
-		this.tenant = tenant;
 	}
 
 	/**

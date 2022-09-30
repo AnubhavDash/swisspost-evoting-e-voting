@@ -255,15 +255,6 @@ module.exports = function (
 	function processEntity(entity) {
 		$scope.data.length = 0;
 
-		//TODO: Quito esto para poder hacer edit luego hay que descomentarlo NACHO/ALBERT!!
-		/*if (entity.template !== contestTypes[$stateParams.contestType].resourceType) {
-					helpers.navigation.goBack('contest-list', {
-							electionEventId: $stateParams.electionEventId
-					});
-					helpers.toast.show(translationService.getString('Incorrect contest type.'));
-					return false;
-			}*/
-
 		// Backend needs the contest base data dublicated in translations
 		$scope.data.push(entity);
 		$scope.data[0].locale = $scope.defaultContentLocale;

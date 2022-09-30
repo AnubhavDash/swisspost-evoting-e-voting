@@ -1,9 +1,11 @@
 ---
 apiVersion: v1
 binaryData:
-  CCN_C2.p12: {{ env_secrets.cc2_p12 }}
+  signing_keystore_control_component_2.p12: {{ env_secrets.cc2_signing_keystore }}
 data:
-  CCN_C2.txt: {{ env_secrets.cc2_ccn_c2 }}
+  signing_pw_control_component_2.txt: {{ env_secrets.cc2_signing_pw }}
 kind: ConfigMap
 metadata:
   name: control-component-2-configmap
+
+

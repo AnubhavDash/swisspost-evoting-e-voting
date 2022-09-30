@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>ch.post.it.evoting.admin</groupId>
 		<artifactId>admin-workflow</artifactId>
-		<version>0.15.3.0</version>
+		<version>1.0.0.0</version>
 	</parent>
 
 	<artifactId>admin-webapp</artifactId>
@@ -129,7 +129,7 @@
 		</dependency>
 
 		<dependency>
-			<groupId>aspectj</groupId>
+			<groupId>org.aspectj</groupId>
 			<artifactId>aspectjrt</artifactId>
 		</dependency>
 

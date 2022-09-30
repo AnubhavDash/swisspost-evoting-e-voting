@@ -198,7 +198,6 @@ public class ElectionEventTranslatorTest {
 		 */
 		@Override
 		public String getLanguageTag() {
-			// TODO Auto-generated method stub
 			return null;
 		}
 
@@ -210,8 +209,6 @@ public class ElectionEventTranslatorTest {
 		 */
 		@Override
 		public void setLanguageTag(final String languageTag) {
-			// TODO Auto-generated method stub
-
 		}
 		// Just for test
 	}

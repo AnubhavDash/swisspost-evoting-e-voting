@@ -125,7 +125,6 @@ public class SDMTenantExportResourceAssemblyTest {
 			assertEquals(mockedConstruction.constructed().size(), 1);
 			final SDMTenantExportResource mockSDMTenantExportResource = mockedConstruction.constructed().get(0);
 			Mockito.verify(mockSDMTenantExportResource).setResourceType("configuration");
-			Mockito.verify(mockSDMTenantExportResource).setTenant(mockTenantExportResourceBuilder.build(exportData));
 			Mockito.verify(mockSDMTenantExportResource).setElectionEvents(mockElectionEventExportResourceListBuilder.build(exportData));
 			Mockito.verify(mockSDMTenantExportResource).setSettings(mockSettingsExportResourceListBuilder.build(exportData));
 			Mockito.verify(mockSDMTenantExportResource).setBallots(mockBallotExportResourceListBuilder.build(exportData));
@@ -238,35 +237,11 @@ public class SDMTenantExportResourceAssemblyTest {
 		option1.setId("O1");
 		option1.setCreated(now);
 		option1.setModified(now);
-		// TODO add new code
-		// option1.setOrder(0);
-		// option1.setRepresentation("OR");
-		// option1.setText("OA");
 
 		final Option option2 = new Option();
 		option2.setId("O2");
 		option2.setCreated(now);
 		option2.setModified(now);
-		// TODO add new code
-		// option2.setOrder(0);
-		// option2.setRepresentation("OR");
-		// option2.setText("OA");
-		// TODO: Deleted order, representation, text
-
-		// TODO add new code
-		// Set<OptionsAttributes> optionsAttributes = new
-		// HashSet<OptionsAttributes>();
-		// OptionsAttributes optionsAttribute1 = new OptionsAttributes();
-		// optionsAttribute1.setContest(contest);
-		// optionsAttribute1.getPrimaryKey().setOption(option1);
-		// optionsAttribute1.getPrimaryKey().setAttribute(attribute);
-		// OptionsAttributes optionsAttribute2 = new OptionsAttributes();
-		// optionsAttribute2.setContest(contest);
-		// optionsAttribute2.getPrimaryKey().setOption(option2);
-		// optionsAttribute2.getPrimaryKey().setAttribute(attribute);
-		// optionsAttributes.add(optionsAttribute1);
-		// optionsAttributes.add(optionsAttribute2);
-		// contest.setOptionsAttributes(optionsAttributes);
 
 		final ElectoralBoardMember electoralBoardMember = new ElectoralBoardMember();
 		electoralBoardMember.setId("EBM1");
@@ -378,8 +353,6 @@ public class SDMTenantExportResourceAssemblyTest {
 		contestBundle.setContest(contest);
 		final List<Attribute> attributes = new ArrayList<Attribute>();
 		attributes.add(attribute);
-		// TODO:Add new attributes
-		// contestBundle.setAttributes(attributes);
 		optionBundle1.setOption(option1);
 		optionBundle2.setOption(option2);
 
@@ -391,7 +364,6 @@ public class SDMTenantExportResourceAssemblyTest {
 		final List<OptionBundle> optionBundles = new ArrayList<OptionBundle>();
 		optionBundles.add(optionBundle1);
 		optionBundles.add(optionBundle2);
-		// contestBundle.setOptionBundles(optionBundles);
 		final List<ContestBundle> boundContestBundles = new ArrayList<ContestBundle>();
 		boundContestBundles.add(contestBundle);
 		ballotBundle1.setBoundContestBundles(boundContestBundles);

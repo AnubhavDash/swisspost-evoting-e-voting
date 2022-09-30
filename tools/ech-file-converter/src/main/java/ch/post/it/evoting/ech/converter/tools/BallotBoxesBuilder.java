@@ -3,13 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Map;
-import java.util.TimeZone;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
@@ -18,12 +11,10 @@ import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationObjectType;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.BallotBox;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.BallotBoxCCWrapper;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.Ballot_;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority_;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.*;
+
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * The type Ballot boxes builder.
@@ -40,11 +31,7 @@ public class BallotBoxesBuilder extends GenericBuilder {
 	/**
 	 * Create a Ballot Box list.
 	 *
-	 * @param authorizations
-	 * @param idBallotByAuth
-	 * @param hasElectoralAuthorities
 	 * @return the list of ballot boxes
-	 * @throws ValidationException
 	 */
 	public List<BallotBox> getBallotBoxList(List<AuthorizationType> authorizations, Map<String, String> idBallotByAuth,
 			boolean hasElectoralAuthorities, ElectoralAuthority_ electoralAuthority, Map<String, List<EIContest>> contestsByDoi)
@@ -67,7 +54,7 @@ public class BallotBoxesBuilder extends GenericBuilder {
 			ballotBoxList.add(bb);
 		}
 
-		if (!ballotBoxList.isEmpty() && ballotBoxList.size() > 1) {
+		if (ballotBoxList.size() > 1) {
 			validateBallotBoxList(ballotBoxList);
 		}
 
@@ -77,11 +64,7 @@ public class BallotBoxesBuilder extends GenericBuilder {
 	/**
 	 * Create a Ballot Box
 	 *
-	 * @param auth
-	 * @param idBallotByAuth
-	 * @param hasElectoralAuthorities
 	 * @return the ballot box
-	 * @throws ValidationException
 	 */
 	private BallotBox createBallotBox(AuthorizationType auth, Map<String, String> idBallotByAuth, boolean hasElectoralAuthorities,
 			ElectoralAuthority_ electoralAuthority, Map<String, List<EIContest>> contestsByDoi) throws ValidationException {
@@ -143,9 +126,6 @@ public class BallotBoxesBuilder extends GenericBuilder {
 
 	/**
 	 * Validate received ballot box list.
-	 *
-	 * @param ballotBoxList
-	 * @throws ValidationException
 	 */
 	private void validateBallotBoxList(List<BallotBox> ballotBoxList) throws ValidationException {
 

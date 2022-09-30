@@ -51,26 +51,6 @@ public class ElectionEventExportResource implements Comparable<ElectionEventExpo
 	private ResourceId administrationAuthority;
 
 	/**
-	 * The status.
-	 */
-	private Status status;
-
-	/**
-	 * The file with the representations b64 encoded
-	 */
-	private String representationsFile;
-
-	/**
-	 * The p7 signature of the representations file b64 encoded
-	 */
-	private String representationsSignatureFile;
-
-	/**
-	 * The .sign file with the encryption parameters b64 encoded
-	 */
-	private String encryptionParametersFile;
-
-	/**
 	 * Gets the Election Event id.
 	 *
 	 * @return Returns the id.
@@ -179,24 +159,6 @@ public class ElectionEventExportResource implements Comparable<ElectionEventExpo
 	}
 
 	/**
-	 * Gets the status
-	 *
-	 * @return the status
-	 */
-	public Status getStatus() {
-		return status;
-	}
-
-	/**
-	 * Sets the status
-	 *
-	 * @param status the status to set
-	 */
-	public void setStatus(final Status status) {
-		this.status = status;
-	}
-
-	/**
 	 * Gets the administration authority.
 	 *
 	 * @return the administrationAuthority
@@ -281,29 +243,5 @@ public class ElectionEventExportResource implements Comparable<ElectionEventExpo
 	 */
 	public void setGracePeriod(final String gracePeriod) {
 		this.gracePeriod = gracePeriod;
-	}
-
-	public String getRepresentationsFile() {
-		return representationsFile;
-	}
-
-	public void setRepresentationsFile(final String representationsFile) {
-		this.representationsFile = representationsFile;
-	}
-
-	public String getRepresentationsSignatureFile() {
-		return representationsSignatureFile;
-	}
-
-	public void setRepresentationsSignatureFile(final String representationsSignatureFile) {
-		this.representationsSignatureFile = representationsSignatureFile;
-	}
-
-	public String getEncryptionParametersFile() {
-		return encryptionParametersFile;
-	}
-
-	public void setEncryptionParametersFile(final String encryptionParametersFile) {
-		this.encryptionParametersFile = encryptionParametersFile;
 	}
 }

@@ -3,26 +3,20 @@
  */
 package ch.post.it.evoting.tools.commons.utils;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
+import ch.post.it.evoting.tools.commons.exception.BaseException;
+import ch.post.it.evoting.tools.commons.exception.DirectoryException;
+import ch.post.it.evoting.tools.commons.exception.ErrorCode;
+import ch.post.it.evoting.tools.commons.exception.FileHandlingException;
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 
-import ch.post.it.evoting.tools.commons.exception.BaseException;
-import ch.post.it.evoting.tools.commons.exception.DirectoryException;
-import ch.post.it.evoting.tools.commons.exception.ErrorCode;
-import ch.post.it.evoting.tools.commons.exception.FileHandlingException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * The type Json file utils.
@@ -70,7 +64,6 @@ public class JsonFileUtils {
 
 			final ObjectMapper mapper = new ObjectMapper();
 			final ObjectWriter writer = mapper.writer(new DefaultPrettyPrinter());
-			// jsonFile.getParentFile().mkdirs();
 			writer.writeValue(jsonOs, jsonObject);
 		} catch (final JsonGenerationException | JsonMappingException e) {
 			throw new FileHandlingException("Unable to generate json file. Problem mapping json structure" + e.getMessage(),

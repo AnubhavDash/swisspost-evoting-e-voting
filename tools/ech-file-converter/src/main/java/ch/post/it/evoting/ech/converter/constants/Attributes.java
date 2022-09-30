@@ -29,11 +29,6 @@ public class Attributes {
 	public static final String LIST_ORDER_PROCEDENCE = "listOrderOfPrecedence";
 
 	/**
-	 * The constant LIST_TOTAL_POSITION.
-	 */
-	public static final String LIST_TOTAL_POSITION = "listTotalPositions";
-
-	/**
 	 * The constant varListText1
 	 */
 	public static final String LIST_VAR_LIST_1_TEXT = "varListText1";

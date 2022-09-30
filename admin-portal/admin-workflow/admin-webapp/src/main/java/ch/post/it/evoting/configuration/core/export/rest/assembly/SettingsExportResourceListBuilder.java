@@ -32,12 +32,6 @@ class SettingsExportResourceListBuilder {
 	private GeneralSettingsService generalSettingsService;
 
 	/**
-	 * The encryption parameters export resource builder.
-	 */
-	@Autowired
-	private EncryptionParametersExportResourceBuilder encryptionParametersExportResourceBuilder;
-
-	/**
 	 * Builds the Settings Export Resource List.
 	 *
 	 * @param exportData the export data
@@ -47,7 +41,7 @@ class SettingsExportResourceListBuilder {
 
 		LogUtil.info("Building list of SettingsExportResource...");
 
-		final List<SettingsExportResource> settingsExportResources = new ArrayList<SettingsExportResource>();
+		final List<SettingsExportResource> settingsExportResources = new ArrayList<>();
 
 		final List<ElectionEvent> electionEvents = exportData.getElectionEvents();
 
@@ -68,16 +62,6 @@ class SettingsExportResourceListBuilder {
 			checkSettings(electionEvent, electionEventSettings);
 
 			settingsExportResource.getElectionEvent().setId(electionEvent.getId());
-
-			settingsExportResource.setEncryptionParameters(encryptionParametersExportResourceBuilder.build(electionEvent));
-			settingsExportResource.setCertificatesValidityPeriod(electionEventSettings.getCertificatesValidityPeriod());
-			settingsExportResource.setChallengeLength(electionEventSettings.getChallengeLength());
-			settingsExportResource.setChallengeResponseExpirationTime(electionEventSettings.getChallengeResponseExpirationTime());
-			settingsExportResource.setAuthTokenExpirationTime(electionEventSettings.getAuthTokenExpirationTime());
-			settingsExportResource.setNumberVotesPerVotingCard(electionEventSettings.getNumberVotesPerVotingCard());
-			settingsExportResource.setNumberVotesPerAuthToken(electionEventSettings.getNumberVotesPerAuthToken());
-			settingsExportResource.setMaximumNumberOfAttempts(electionEventSettings.getMaximumNumberOfAttempts());
-			settingsExportResource.setWriteInAlphabet(electionEventSettings.getWriteInAlphabet());
 
 			settingsExportResources.add(settingsExportResource);
 		}

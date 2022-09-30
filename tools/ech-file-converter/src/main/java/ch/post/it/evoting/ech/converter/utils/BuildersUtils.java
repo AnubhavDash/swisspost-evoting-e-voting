@@ -4,68 +4,25 @@
 
 package ch.post.it.evoting.ech.converter.utils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 import ch.post.it.evoting.ech.converter.constants.Attributes;
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationObjectType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ContestType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.LanguageType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListUnionDescriptionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListUnionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoterType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ExtraDataTypes;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Type1;
 
+import java.util.*;
+
 public class BuildersUtils {
 
-	/**
-	 * Check if given doi has voters.
-	 *
-	 * @param voterCountByAuth
-	 * @param doi
-	 * @return
-	 */
-	public static boolean doiHasVoters(Map<AuthorizationType, Integer> voterCountByAuth, String doi) {
-
-		boolean doiHasVoters = false;
-
-		if (voterCountByAuth != null && !voterCountByAuth.isEmpty()) {
-			for (AuthorizationType at : voterCountByAuth.keySet()) {
-				if (at.getAuthorizationObject() != null && !at.getAuthorizationObject().isEmpty()) {
-					for (AuthorizationObjectType authObj : at.getAuthorizationObject()) {
-						if (authObj.getDomainOfInfluence() != null && authObj.getDomainOfInfluence().getId() != null && authObj.getDomainOfInfluence()
-								.getId().equals(doi)) {
-							doiHasVoters = true;
-							break;
-						}
-					}
-				}
-				// to break the second loop
-				if (doiHasVoters) {
-					break;
-				}
-			}
-		}
-
-		return doiHasVoters;
+	private BuildersUtils() {
+		// utility class
 	}
 
 	/**
 	 * Get the four languages supported by tool
-	 *
-	 * @return
 	 */
 	public static Set<String> getLanguageSet() {
 
@@ -81,9 +38,6 @@ public class BuildersUtils {
 
 	/**
 	 * Get election event id from contest.
-	 *
-	 * @param contest
-	 * @return
 	 */
 	public static String getElectionEventId(ContestType contest) {
 
@@ -98,9 +52,6 @@ public class BuildersUtils {
 
 	/**
 	 * Gets the map of voters by Authorization.
-	 *
-	 * @return
-	 * @throws ValidationException
 	 */
 	public static Map<AuthorizationType, List<VoterType>> getVotersByAuthorization(Configuration eVotingConfig) throws ValidationException {
 
@@ -135,8 +86,6 @@ public class BuildersUtils {
 
 	/**
 	 * Create list of extra data types for vote
-	 *
-	 * @return
 	 */
 	public static ExtraDataTypes getExtraDataTypesVote() {
 
@@ -162,8 +111,6 @@ public class BuildersUtils {
 
 	/**
 	 * Create list of extra data types for election
-	 *
-	 * @return
 	 */
 	public static ExtraDataTypes getExtraDataTypesElection(Map<String, String> attributeListMap, Map<String, String> attributeCandidateMap,
 			Map<String, String> attributesAppMap, Map<String, String> attributesSousAppMap, Map<String, String> attributesInitialAccumulMap,
@@ -177,18 +124,10 @@ public class BuildersUtils {
 			Type1 type = new Type1();
 			type.setKey(Attributes.ATT + 1);
 			switch (language) {
-			case ConverterConstants.LANGUAGE_FRENCH:
-				type.setName(ConverterConstants.description_FR);
-				break;
-			case ConverterConstants.LANGUAGE_GERMAN:
-				type.setName(ConverterConstants.description_DE);
-				break;
-			case ConverterConstants.LANGUAGE_ITALIAN:
-				type.setName(ConverterConstants.description_IT);
-				break;
-			case ConverterConstants.LANGUAGE_ROMAN:
-				type.setName(ConverterConstants.description_RM);
-				break;
+				case ConverterConstants.LANGUAGE_FRENCH -> type.setName(ConverterConstants.description_FR);
+				case ConverterConstants.LANGUAGE_GERMAN -> type.setName(ConverterConstants.description_DE);
+				case ConverterConstants.LANGUAGE_ITALIAN -> type.setName(ConverterConstants.description_IT);
+				case ConverterConstants.LANGUAGE_ROMAN -> type.setName(ConverterConstants.description_RM);
 			}
 			listTypes.add(type);
 		} else {
@@ -259,10 +198,6 @@ public class BuildersUtils {
 
 	/**
 	 * Get key of AuthorizationType from a given id.
-	 *
-	 * @param voterCountByAuth
-	 * @param authIdentification
-	 * @return
 	 */
 	private static AuthorizationType getKeyFromMap(Map<AuthorizationType, List<VoterType>> voterCountByAuth, String authIdentification) {
 
@@ -282,9 +217,6 @@ public class BuildersUtils {
 
 	/**
 	 * Gets authorization from a given id.
-	 *
-	 * @param authIdentification
-	 * @return
 	 */
 	private static AuthorizationType getAuthorizationFromId(Configuration eVotingConfig, String authIdentification) {
 
@@ -305,12 +237,6 @@ public class BuildersUtils {
 
 	/**
 	 * Get a map of attributes with translations.
-	 *
-	 * @param attributeList
-	 * @param electionId
-	 * @param language
-	 * @return
-	 * @throws ValidationException
 	 */
 	public static Map<String, String> getAttributeForListMap(List<AttributeList> attributeList, String language, String electionId)
 			throws ValidationException {
@@ -335,10 +261,6 @@ public class BuildersUtils {
 
 	/**
 	 * This method returns a map of apparentments. TypeApparentment parameter indicates if it returns apparentements or sousApparentments.
-	 *
-	 * @param electionInformation
-	 * @param typeApparentment
-	 * @return
 	 */
 	public static Map<String, ListUnionDescriptionType> getApparentments(ElectionInformationType electionInformation, int typeApparentment) {
 

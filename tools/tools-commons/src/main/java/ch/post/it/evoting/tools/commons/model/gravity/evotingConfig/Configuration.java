@@ -45,7 +45,8 @@ import jakarta.xml.bind.annotation.XmlType;
     "header",
     "contest",
     "authorizations",
-    "register"
+    "register",
+    "signature"
 })
 @XmlRootElement(name = "configuration")
 public class Configuration {
@@ -58,6 +59,8 @@ public class Configuration {
     protected AuthorizationsType authorizations;
     @XmlElement(required = true)
     protected RegisterType register;
+    @XmlElement(required = true)
+    protected byte[] signature;
 
     /**
      * Gets the value of the header property.
@@ -155,4 +158,25 @@ public class Configuration {
         this.register = value;
     }
 
+    /**
+     * Obtient la valeur de la propriété signature.
+     *
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getSignature() {
+        return signature;
+    }
+
+    /**
+     * Définit la valeur de la propriété signature.
+     *
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setSignature(byte[] value) {
+        this.signature = value;
+    }
 }

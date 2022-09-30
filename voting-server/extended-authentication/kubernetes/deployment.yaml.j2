@@ -17,28 +17,57 @@ spec:
     spec:
       containers:
         - env:
-            - name: TZ
-              value: Europe/Zurich
+            - name: TC_HTTP_PORT
+              value: "{{ env_vars.deployment.port }}"
+            - name: DEBUG_PORT
+              value: "{{ env_vars.deployment.debug_port }}"
+            - name: CATALINA_OPTS
+              value: >-
+                -Dtc.http.port={{ env_vars.deployment.port }} -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
+                -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
+                -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
+                -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
+                -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}
+                -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }} -Dotel.traces.exporter=jaeger
+                -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
+            - name: APP_CONTEXT
+              value: "{{ env_vars.deployment.app_context }}"
+            - name: ACCESS_TIMEOUT
+              value: "{{ env_vars.deployment.access_timeout }}"
+            - name: keystore_location
+              value: ${CATALINA_HOME}/conf/keystore 
+            - name: AUTHENTICATION_CONTEXT_URL
+              value: http://authentication:8000/au-ws-rest
+            - name: CERTIFICATES_CONTEXT_URL
+              value: http://certificate-registry:8008/cr-ws-rest
+            - name: ELECTION_INFORMATION_CONTEXT_URL
+              value: http://election-information:8001/ei-ws-rest
+            - name: EXTENDED_AUTHENTICATION_CONTEXT_URL
+              value: http://extended-authentication:8009/ea-ws-rest
+            - name: VERIFICATION_CONTEXT_URL
+              value: http://vote-verification:8003/vv-ws-rest
+            - name: VERIFICATION_CODE_CONTEXT_URL
+              value: http://voting-workflow:8004/vw-ws-rest/votes
+            - name: VOTER_MATERIAL_CONTEXT_URL
+              value: http://voter-material:8002/vm-ws-rest
+            - name: VOTING_WORKFLOW_CONTEXT_URL
+              value: http://voting-workflow:8004/vw-ws-rest
             - name: DATABASE_USER
-              value: EXTENDED_AUTHENTICATION
+              value: {{ env_vars.deployment.database_user }}
             - name: DATABASE_PASSWORD
               value: {{ env_secrets.extended_authentication_database_password }}
             - name: DATABASE_URL
               value: {{ env_vars.deployment.database_url }}
+            - name: DATABASE_DRIVER
+              value: {{ env_vars.deployment.database_driver }}
+            - name: TZ
+              value: Europe/Zurich
           image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}
           imagePullPolicy: Always
           name: {{ env_vars.name }}
-          volumeMounts:
-            - mountPath: /home/evote/docker/testdata/config/keystore
-              name: testdata-config-keystore
           ports:
-            - containerPort: {{ env_vars.deployment.adminPort }}
             - containerPort: {{ env_vars.deployment.port }}
+            - containerPort: {{ env_vars.deployment.debug_port }}
       hostname: {{ env_vars.name }}
       restartPolicy: Always
       serviceAccountName: ""
-      volumes:
-        - name: testdata-config-keystore
-          persistentVolumeClaim:
-            claimName: testdata-config-keystore
-status: { }

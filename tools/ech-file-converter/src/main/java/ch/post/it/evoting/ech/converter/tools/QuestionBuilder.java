@@ -4,23 +4,18 @@
 
 package ch.post.it.evoting.ech.converter.tools;
 
+import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
+import ch.post.it.evoting.tools.commons.constants.Constants;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.Question;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
-import ch.post.it.evoting.tools.commons.constants.Constants;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidatePositionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateTextInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.Question;
-
 public class QuestionBuilder {
 
-	private String language;
+	private final String language;
 
 	/**
 	 * Instantiates a new Lists builder.
@@ -34,9 +29,6 @@ public class QuestionBuilder {
 	/**
 	 * Method to create a list of questions for the election
 	 *
-	 * @param electionInformation
-	 * @param hasInitialCumul
-	 * @param onlyCandidates
 	 * @return list of questions
 	 */
 	public List<Question> createQuestions(final ElectionInformationType electionInformation, final boolean hasInitialCumul,
@@ -58,7 +50,6 @@ public class QuestionBuilder {
 	/**
 	 * Create a question for list.
 	 *
-	 * @param electionInformation
 	 * @return the question
 	 */
 	private Question createQuestionForList(final ElectionInformationType electionInformation) {
@@ -86,7 +77,7 @@ public class QuestionBuilder {
 				// Set blank alias candidate list
 				if (list.getCandidatePosition() != null && !list.getCandidatePosition().isEmpty()) {
 					question.setBlankAliasCandidateList(
-							list.getCandidatePosition().stream().map(c -> c.getCandidateListIdentification()).collect(Collectors.toList()));
+							list.getCandidatePosition().stream().map(CandidatePositionType::getCandidateListIdentification).collect(Collectors.toList()));
 				}
 			}
 		}
@@ -98,9 +89,6 @@ public class QuestionBuilder {
 	/**
 	 * Create a question for candidate.
 	 *
-	 * @param electionInformation
-	 * @param hasInitialCumul
-	 * @param onlyCandidates
 	 * @return the question
 	 */
 	private Question createQuestionForCandidate(final ElectionInformationType electionInformation, final boolean hasInitialCumul,
@@ -113,7 +101,7 @@ public class QuestionBuilder {
 		question.setWriteIn(String.valueOf(electionInformation.getElection().isWriteInsAllowed()));
 		question.setMin(electionInformation.getElection().getMinimalCandidateSelectionInList().toString());
 		question.setMax(String.valueOf(electionInformation.getElection().getNumberOfMandates()));
-		question.setFusions(new ArrayList<List<String>>());
+		question.setFusions(new ArrayList<>());
 
 		// Variable value
 		List<String> choicesForCandidates = new ArrayList<>();
@@ -128,7 +116,7 @@ public class QuestionBuilder {
 					// Set blank alias candidate list
 					if (list.getCandidatePosition() != null && !list.getCandidatePosition().isEmpty()) {
 						question.setBlankAliasCandidateList(
-								list.getCandidatePosition().stream().map(c -> c.getCandidateListIdentification()).collect(Collectors.toList()));
+								list.getCandidatePosition().stream().map(CandidatePositionType::getCandidateListIdentification).collect(Collectors.toList()));
 					}
 				}
 			}
@@ -145,7 +133,7 @@ public class QuestionBuilder {
 			}
 
 			// Checking alliance
-			List<List<String>> fusions = null;
+			List<List<String>> fusions;
 			if (!hasInitialCumul) {
 				fusions = getFusions(electionInformation.getList());
 				if (fusions != null) {
@@ -161,7 +149,6 @@ public class QuestionBuilder {
 	/**
 	 * Get fusion list
 	 *
-	 * @param lists
 	 * @return the list of lists
 	 */
 	private List<List<String>> getFusions(List<ListType> lists) {
@@ -173,8 +160,8 @@ public class QuestionBuilder {
 
 			// If there is initialAccumulation too
 			// this solution is not valid
-			List<CandidatePositionType> candidateList = lists.stream().filter(list -> !list.isListEmpty()).map(l -> l.getCandidatePosition())
-					.flatMap(List::stream).collect(Collectors.toList());
+			List<CandidatePositionType> candidateList = lists.stream().filter(list -> !list.isListEmpty()).map(ListType::getCandidatePosition)
+					.flatMap(List::stream).toList();
 
 			for (CandidatePositionType candidateToTest : candidateList) {
 				List<String> fusionForACandidate = new ArrayList<>();
@@ -201,8 +188,6 @@ public class QuestionBuilder {
 	/**
 	 * Check if candidate was added in list.
 	 *
-	 * @param candidateListIdentification
-	 * @param fusions
 	 * @return isInList
 	 */
 	private boolean isAnAddedCandidate(String candidateListIdentification, List<List<String>> fusions) {
@@ -226,8 +211,6 @@ public class QuestionBuilder {
 	/**
 	 * Method to get a list of candidates ids
 	 *
-	 * @param candidatePositionList
-	 * @param candidateList
 	 * @return the list of strings
 	 */
 	private List<String> getChoicesForCandidates(List<CandidatePositionType> candidatePositionList, List<CandidateType> candidateList) {
@@ -250,7 +233,6 @@ public class QuestionBuilder {
 	/**
 	 * Get blank text of list
 	 *
-	 * @param list
 	 * @return the blank text
 	 */
 	private String getBlankTextForList(ListType list) {
@@ -269,7 +251,6 @@ public class QuestionBuilder {
 	/**
 	 * Get blank text of candidates
 	 *
-	 * @param list
 	 * @return the blank text
 	 */
 	private String getBlankTextForCandidate(ListType list) {

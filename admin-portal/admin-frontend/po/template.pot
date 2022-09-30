@@ -9,7 +9,7 @@ msgstr ""
 msgid "(HH:MM)"
 msgstr ""
 
-#: config-election/contest/contest-base.ctrl.js:477
+#: config-election/contest/contest-base.ctrl.js:468
 #: config-election/voting-card-set/edit.js:179
 msgid "(No title)"
 msgstr ""
@@ -42,7 +42,7 @@ msgid "Actions"
 msgstr ""
 
 #: app/config-election/voting-card/list.html:12
-#: app/user-administration/list.html:19
+#: app/user-administration/list.html:18
 msgid "Activate"
 msgstr ""
 
@@ -54,7 +54,7 @@ msgstr ""
 #: app/templates/bindingsDialog.html:16
 #: app/templates/bindingsDialog.html:17
 #: app/templates/candidatesDialog.html:29
-#: config-election/contest/contest-base.ctrl.js:380
+#: config-election/contest/contest-base.ctrl.js:371
 msgid "Add"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgstr ""
 #: config-election/ballot/edit.js:387
 #: config-election/ballot/edit.js:423
 #: config-election/ballot/list.js:38
-#: config-election/contest/contest-base.ctrl.js:442
+#: config-election/contest/contest-base.ctrl.js:433
 #: config-election/contest/list.js:77
 #: config-election/election-event/list.js:30
 #: config-election/electoral-authority/edit.js:456
@@ -245,7 +245,7 @@ msgstr ""
 
 #: config-election/ballot/edit.js:365
 #: config-election/ballot/edit.js:401
-#: config-election/contest/contest-base.ctrl.js:421
+#: config-election/contest/contest-base.ctrl.js:412
 msgid "Ballot"
 msgstr ""
 
@@ -378,8 +378,8 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: app/templates/importDialog.html:129
-#: app/templates/importDialog.html:130
+#: app/templates/importDialog.html:69
+#: app/templates/importDialog.html:70
 msgid "Cancel upload"
 msgstr ""
 
@@ -647,7 +647,7 @@ msgstr ""
 msgid "Date format dd/mm/yyyy"
 msgstr ""
 
-#: app/user-administration/list.html:24
+#: app/user-administration/list.html:23
 msgid "Deactivate"
 msgstr ""
 
@@ -687,8 +687,8 @@ msgstr ""
 #: app/config-election/voting-card-set/list.html:29
 #: app/user-administration/edit.html:19
 #: app/user-administration/edit.html:20
+#: app/user-administration/list.html:28
 #: app/user-administration/list.html:29
-#: app/user-administration/list.html:30
 msgid "Delete"
 msgstr ""
 
@@ -773,7 +773,7 @@ msgstr ""
 msgid "Delete electoral authority(ies)"
 msgstr ""
 
-#: config-election/import/import.js:319
+#: config-election/import/import.js:277
 msgid "Delete import(s)"
 msgstr ""
 
@@ -874,7 +874,7 @@ msgstr ""
 msgid "Do you really want to delete the {{electoralAuthoritiesCount}} selected electoral authority(ies)?"
 msgstr ""
 
-#: config-election/import/import.js:311
+#: config-election/import/import.js:269
 msgid "Do you really want to delete the {{importsCount}} selected import(s)?"
 msgstr ""
 
@@ -1291,7 +1291,7 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: config-election/import/import.js:293
+#: config-election/import/import.js:251
 msgid "File too large."
 msgstr ""
 
@@ -1386,23 +1386,23 @@ msgstr ""
 msgid "Import a file"
 msgstr ""
 
-#: config-election/import/import.js:166
-#: config-election/import/import.js:231
+#: config-election/import/import.js:124
+#: config-election/import/import.js:189
 msgid "Import failed."
 msgstr ""
 
-#: config-election/import/import.js:163
-#: config-election/import/import.js:228
+#: config-election/import/import.js:121
+#: config-election/import/import.js:186
 msgid "Import failed: Check log for details."
 msgstr ""
 
-#: config-election/import/import.js:172
-#: config-election/import/import.js:237
+#: config-election/import/import.js:130
+#: config-election/import/import.js:195
 msgid "Import failed: Invalid file structure."
 msgstr ""
 
-#: config-election/import/import.js:152
-#: config-election/import/import.js:217
+#: config-election/import/import.js:110
+#: config-election/import/import.js:175
 msgid "Import successful."
 msgstr ""
 
@@ -1416,7 +1416,7 @@ msgstr ""
 msgid "Imports"
 msgstr ""
 
-#: config-election/import/import.js:327
+#: config-election/import/import.js:285
 msgid "Imports(s) deleted"
 msgstr ""
 
@@ -1463,7 +1463,7 @@ msgstr ""
 msgid "Invalid email."
 msgstr ""
 
-#: config-election/import/import.js:289
+#: config-election/import/import.js:247
 msgid "Invalid file selected:"
 msgstr ""
 
@@ -1790,8 +1790,8 @@ msgstr ""
 #: config-election/ballot-box/edit.js:274
 #: config-election/ballot/edit.js:229
 #: config-election/ballot/edit.js:337
-#: config-election/contest/contest-base.ctrl.js:1099
-#: config-election/contest/contest-base.ctrl.js:912
+#: config-election/contest/contest-base.ctrl.js:1090
+#: config-election/contest/contest-base.ctrl.js:903
 #: config-election/election-event/edit.js:180
 #: config-election/election-event/edit.js:373
 #: config-election/electoral-authority/edit.js:286
@@ -1843,7 +1843,7 @@ msgstr ""
 msgid "No {{entityPlural}} were locked."
 msgstr ""
 
-#: config-election/import/import.js:299
+#: config-election/import/import.js:257
 msgid "Non-supported file type."
 msgstr ""
 
@@ -1897,13 +1897,13 @@ msgstr ""
 #: config-election/ballot/edit.js:176
 #: config-election/ballot/list.js:112
 #: config-election/ballot/list.js:188
-#: config-election/contest/contest-base.ctrl.js:1057
-#: config-election/contest/contest-base.ctrl.js:511
-#: config-election/contest/contest-base.ctrl.js:518
-#: config-election/contest/contest-base.ctrl.js:744
-#: config-election/contest/contest-base.ctrl.js:758
-#: config-election/contest/contest-base.ctrl.js:855
-#: config-election/contest/contest-base.ctrl.js:889
+#: config-election/contest/contest-base.ctrl.js:1048
+#: config-election/contest/contest-base.ctrl.js:502
+#: config-election/contest/contest-base.ctrl.js:509
+#: config-election/contest/contest-base.ctrl.js:735
+#: config-election/contest/contest-base.ctrl.js:749
+#: config-election/contest/contest-base.ctrl.js:846
+#: config-election/contest/contest-base.ctrl.js:880
 #: config-election/contest/list.js:142
 #: config-election/contest/list.js:213
 #: config-election/election-event/dashboard.js:138
@@ -1915,10 +1915,10 @@ msgstr ""
 #: config-election/electoral-authority/edit.js:112
 #: config-election/electoral-authority/edit.js:147
 #: config-election/electoral-authority/list.js:112
-#: config-election/import/import.js:153
-#: config-election/import/import.js:178
-#: config-election/import/import.js:218
-#: config-election/import/import.js:243
+#: config-election/import/import.js:111
+#: config-election/import/import.js:136
+#: config-election/import/import.js:176
+#: config-election/import/import.js:201
 #: config-election/voting-card-set/edit.js:185
 #: config-election/voting-card-set/edit.js:219
 #: config-election/voting-card-set/list.js:103
@@ -2187,7 +2187,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: app/templates/importDialog.html:134
+#: app/templates/importDialog.html:74
 msgid "Processing"
 msgstr ""
 
@@ -2295,7 +2295,7 @@ msgstr ""
 #: config-election/admin-authority/edit.js:490
 #: config-election/ballot-box/edit.js:672
 #: config-election/ballot/edit.js:552
-#: config-election/contest/contest-base.ctrl.js:1239
+#: config-election/contest/contest-base.ctrl.js:1230
 #: config-election/election-event/edit.js:450
 #: config-election/electoral-authority/edit.js:514
 #: config-election/voting-card-set/edit.js:464
@@ -2333,12 +2333,10 @@ msgid "Select Election Event"
 msgstr ""
 
 #: app/config-election/election-event/edit.html:295
-#: app/templates/importDialog.html:78
 msgid "Select Prime Numbers file"
 msgstr ""
 
 #: app/config-election/election-event/edit.html:324
-#: app/templates/importDialog.html:96
 msgid "Select Prime Numbers file signature"
 msgstr ""
 
@@ -2367,7 +2365,6 @@ msgid "Select election configuration file signature"
 msgstr ""
 
 #: app/config-election/election-event/edit.html:265
-#: app/templates/importDialog.html:59
 msgid "Select encryption parameters file"
 msgstr ""
 
@@ -2542,7 +2539,7 @@ msgstr ""
 #: config-election/ballot/edit.js:391
 #: config-election/ballot/edit.js:427
 #: config-election/ballot/list.js:42
-#: config-election/contest/contest-base.ctrl.js:446
+#: config-election/contest/contest-base.ctrl.js:437
 #: config-election/contest/list.js:81
 #: config-election/election-event/list.js:34
 #: config-election/electoral-authority/edit.js:460
@@ -2711,7 +2708,7 @@ msgstr ""
 msgid "There are no items available."
 msgstr ""
 
-#: app/user-administration/list.html:38
+#: app/user-administration/list.html:37
 msgid "There are no users yet."
 msgstr ""
 
@@ -2764,15 +2761,15 @@ msgstr ""
 msgid "This Ballot Box is connected to one or more entities."
 msgstr ""
 
-#: config-election/contest/contest-base.ctrl.js:755
+#: config-election/contest/contest-base.ctrl.js:746
 msgid "This Contest can not be saved. Please input the Maximum number of times that the same candidate can be chosen for this contest."
 msgstr ""
 
-#: config-election/contest/contest-base.ctrl.js:741
+#: config-election/contest/contest-base.ctrl.js:732
 msgid "This Contest can not be saved. Please input the Minimum choices required for this contest."
 msgstr ""
 
-#: config-election/contest/contest-base.ctrl.js:1054
+#: config-election/contest/contest-base.ctrl.js:1045
 msgid "This Contest can not be saved. Please make sure the minimum required is smaller than the maximum permitted."
 msgstr ""
 
@@ -2883,7 +2880,7 @@ msgstr ""
 #: config-election/ballot/edit.js:383
 #: config-election/ballot/edit.js:419
 #: config-election/ballot/list.js:32
-#: config-election/contest/contest-base.ctrl.js:438
+#: config-election/contest/contest-base.ctrl.js:429
 #: config-election/contest/list.js:66
 #: config-election/election-event/list.js:24
 #: config-election/electoral-authority/edit.js:452
@@ -2928,7 +2925,7 @@ msgstr ""
 msgid "Unable to lock election event without a locked administration board."
 msgstr ""
 
-#: config-election/import/import.js:276
+#: config-election/import/import.js:234
 msgid "Unable to retrieve template file."
 msgstr ""
 
@@ -2952,7 +2949,7 @@ msgstr ""
 #: config-election/admin-authority/edit.js:486
 #: config-election/ballot-box/edit.js:670
 #: config-election/ballot/edit.js:548
-#: config-election/contest/contest-base.ctrl.js:1235
+#: config-election/contest/contest-base.ctrl.js:1226
 #: config-election/election-event/edit.js:448
 #: config-election/electoral-authority/edit.js:510
 #: config-election/voting-card-set/edit.js:462
@@ -2966,17 +2963,14 @@ msgstr ""
 #: app/config-election/election-event/edit.html:281
 #: app/config-election/election-event/edit.html:311
 #: app/config-election/election-event/edit.html:340
-#: app/templates/importDialog.html:102
-#: app/templates/importDialog.html:117
 #: app/templates/importDialog.html:16
 #: app/templates/importDialog.html:29
 #: app/templates/importDialog.html:47
-#: app/templates/importDialog.html:65
-#: app/templates/importDialog.html:84
+#: app/templates/importDialog.html:60
 msgid "Upload"
 msgstr ""
 
-#: config-election/import/import.js:283
+#: config-election/import/import.js:241
 msgid "Upload aborted."
 msgstr ""
 
@@ -2989,11 +2983,11 @@ msgid "Uploaded at"
 msgstr ""
 
 #: app/templates/cleansingDialog.html:53
-#: app/templates/importDialog.html:122
+#: app/templates/importDialog.html:65
 msgid "Uploading"
 msgstr ""
 
-#: app/user-administration/list.html:39
+#: app/user-administration/list.html:38
 msgid "Use New user button."
 msgstr ""
 

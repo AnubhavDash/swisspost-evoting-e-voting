@@ -32,7 +32,6 @@ import ch.post.it.evoting.backoffice.election.information.contest.service.bean.C
 import ch.post.it.evoting.backoffice.election.information.contest.service.bean.UpdateContestRequest;
 import ch.post.it.evoting.backoffice.election.information.contest.service.exception.ContestException;
 import ch.post.it.evoting.backoffice.election.information.election.event.service.ElectionEventCountersService;
-import ch.post.it.evoting.backoffice.election.information.election.representation.ElectionRepresentationService;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Attribute;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Contest;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEvent;
@@ -76,12 +75,6 @@ public class ContestServiceImpl implements ContestService {
 	 */
 	@Autowired
 	private ElectionEventCountersService electionEventCountersService;
-
-	/**
-	 * The election event representation service.
-	 */
-	@Autowired
-	private ElectionRepresentationService electionRepresentationService;
 
 	@Autowired
 	private BallotsAndContestsBindingService ballotsContestsBindingService;
@@ -295,8 +288,6 @@ public class ContestServiceImpl implements ContestService {
 		final Set<Option> options = updatedContest.getQuestions().stream().map(Question::getOptions).flatMap(Collection::stream)
 				.collect(Collectors.toSet());
 
-		electionRepresentationService.assignElectionRepresentations(updatedContest.getElectionEvent(), options);
-
 		LogUtil.info(ActionOnResource.UPDATE, "OBJECT_ID=" + updatedContest.getId() + " Updated contest.");
 
 		return updatedContest;
@@ -357,7 +348,8 @@ public class ContestServiceImpl implements ContestService {
 	 */
 	private void storeNewContest(final Contest newContest, final CreateContestResponse createContestResponse) {
 
-		final ElectionEventCounters electionEventCounters = electionEventCountersRepository.findByElectionEventId(newContest.getElectionEvent().getId());
+		final ElectionEventCounters electionEventCounters = electionEventCountersRepository.findByElectionEventId(
+				newContest.getElectionEvent().getId());
 
 		if (electionEventCounters == null) {
 			createContestResponse.getErrors().add(ResponseError.createError("ElectionEventCounters", "id", "system.contest.counter.not.found"));
@@ -368,8 +360,6 @@ public class ContestServiceImpl implements ContestService {
 
 			final Set<Option> options = savedContest.getQuestions().stream().map(Question::getOptions).flatMap(Collection::stream)
 					.collect(Collectors.toSet());
-
-			electionRepresentationService.assignElectionRepresentations(savedContest.getElectionEvent(), options);
 
 			electionEventCountersService.updateCount(electionEventCounters, savedContest);
 

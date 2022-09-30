@@ -3,16 +3,16 @@
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
-  name: message-broker
+  name: {{ env_vars.name }}
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /$1
 spec:
   rules:
-    - host: mb.dev.voting-system.pnet.ch
+    - host: mbor.dev.voting-system.pnet.ch
       http:
         paths:
           - backend:
-              serviceName: message-broker
-              servicePort: 15672
+              serviceName: {{ env_vars.name }}
+              servicePort: 6016
             path: /
 

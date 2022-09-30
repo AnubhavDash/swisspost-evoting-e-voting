@@ -3,13 +3,12 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.util.Calendar;
-
-import javax.xml.datatype.XMLGregorianCalendar;
-
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
+
+import javax.xml.datatype.XMLGregorianCalendar;
+import java.util.Calendar;
 
 /**
  * The type Generic builder.
@@ -47,7 +46,5 @@ public class GenericBuilder {
 		} else {
 			throw new ValidationException("No timezone found in dates", ErrorCode.CONTENT_NOT_VALID);
 		}
-
 	}
-
 }

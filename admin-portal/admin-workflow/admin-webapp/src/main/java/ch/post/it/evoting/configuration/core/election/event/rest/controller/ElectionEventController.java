@@ -3,13 +3,10 @@
  */
 package ch.post.it.evoting.configuration.core.election.event.rest.controller;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
-import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,10 +14,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.TransactionSystemException;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -45,7 +44,6 @@ import ch.post.it.evoting.configuration.core.commons.http.HttpHelper;
 import ch.post.it.evoting.configuration.core.commons.locale.rest.resource.ContentLocaleSettingsResource;
 import ch.post.it.evoting.configuration.core.commons.logging.LogUtil;
 import ch.post.it.evoting.configuration.core.commons.pagination.PaginationInfo;
-import ch.post.it.evoting.configuration.core.dataImport.rest.resource.EncriptionParametersImportRequest;
 import ch.post.it.evoting.configuration.core.election.event.rest.resource.ElectionEventListResource;
 import ch.post.it.evoting.configuration.core.election.event.rest.resource.ElectionEventListResourceWithPagination;
 import ch.post.it.evoting.configuration.core.election.event.rest.resource.ExcludedElectionEvents;
@@ -104,7 +102,7 @@ public class ElectionEventController {
 	 * @return the election event list
 	 */
 	@ApiOperation(value = "Get all election events with pagination", response = ElectionEventListResourceWithPagination.class)
-	@RequestMapping(value = "/api/election_events", method = RequestMethod.GET)
+	@GetMapping(value = "/api/election_events")
 	@PreAuthorize(value = "hasAnyRole('BLOCKER','ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ElectionEventListResourceWithPagination> getElectionEventList(
 			@RequestParam(value = "offset", required = false)
@@ -122,7 +120,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + HttpStatus.OK + "Getting the election event list.");
 
-		return new ResponseEntity<ElectionEventListResourceWithPagination>(electionEventListResource, HttpStatus.OK);
+		return new ResponseEntity<>(electionEventListResource, HttpStatus.OK);
 	}
 
 	/**
@@ -133,7 +131,7 @@ public class ElectionEventController {
 	 * @return the election event
 	 */
 	@ApiOperation(value = "Get election events by fieldName and value. Use as fieldName the \"id\"", response = ElectionEventListResource.class)
-	@RequestMapping(value = "/api/election_events/{fieldName}/{fieldValue}", method = RequestMethod.GET)
+	@GetMapping(value = "/api/election_events/{fieldName}/{fieldValue}")
 	@PreAuthorize(value = "hasAnyRole('BLOCKER','ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ElectionEventListResource> getElectionEvents(
 			@PathVariable
@@ -150,20 +148,20 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Getting election events by  " + fieldName + "/" + fieldValue);
 
-		return new ResponseEntity<ElectionEventListResource>(electionEventListResource, httpStatus);
+		return new ResponseEntity<>(electionEventListResource, httpStatus);
 	}
 
 	/**
 	 * Creates an election event
 	 *
 	 * @param requestJsonData
-	 * @param encryptionParametersFile
+	 * @param encryptionParametersJWTFile
 	 * @param representationFile
 	 * @param representationFileSignature
 	 * @return
 	 */
 	@ApiOperation(value = "Creates a new election event", response = CreateElectionEventResponse.class)
-	@RequestMapping(value = "/api/election_events", method = RequestMethod.POST)
+	@PostMapping(value = "/api/election_events")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<CreateElectionEventResponse> createElectionEvent(
 			@RequestParam("newEvent")
@@ -175,7 +173,7 @@ public class ElectionEventController {
 			@RequestParam("representationFileSignature")
 			final MultipartFile representationFileSignature) {
 
-		final List<ResponseError> errors = new ArrayList<ResponseError>();
+		final List<ResponseError> errors = new ArrayList<>();
 		CreateElectionEventResponse createElectionEventResponse = new CreateElectionEventResponse();
 
 		final CreateUpdateElectionEventRequest requestData = extractCreateUpdateElectionEventRequest(requestJsonData, errors);
@@ -198,7 +196,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.CREATE, "OUTCOME=" + httpStatus + "Creating election event.");
 
-		return new ResponseEntity<CreateElectionEventResponse>(createElectionEventResponse, httpStatus);
+		return new ResponseEntity<>(createElectionEventResponse, httpStatus);
 	}
 
 	/**
@@ -208,7 +206,7 @@ public class ElectionEventController {
 	 * @return the election event overview
 	 */
 	@ApiOperation(value = "Get election event overview. The response contains also counters for the related entities of this election event", response = ElectionEventOverview.class)
-	@RequestMapping(value = "/api/election_events/{electionEventId}/counters", method = RequestMethod.GET)
+	@GetMapping(value = "/api/election_events/{electionEventId}/counters")
 	@PreAuthorize(value = "hasAnyRole('BLOCKER','ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ElectionEventOverview> getElectionEventOverview(
 			@PathVariable
@@ -224,7 +222,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Getting election event overview.");
 
-		return new ResponseEntity<ElectionEventOverview>(electionEventOverview, httpStatus);
+		return new ResponseEntity<>(electionEventOverview, httpStatus);
 	}
 
 	/**
@@ -236,7 +234,7 @@ public class ElectionEventController {
 	 * @return the response entity
 	 */
 	@ApiOperation(value = "Updates an election event by fieldName and values. Use as fieldName the \"id\"", response = ElectionEventListResource.class)
-	@RequestMapping(value = "/api/election_events/{fieldName}/{fieldValue}", method = RequestMethod.PUT)
+	@PutMapping(value = "/api/election_events/{fieldName}/{fieldValue}")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ElectionEventListResource> updateElectionEvents(
 			@RequestBody
@@ -255,7 +253,7 @@ public class ElectionEventController {
 
 			if (electionEventListResource.getErrors() != null && !electionEventListResource.getErrors().isEmpty()) {
 				httpStatus = resolveError(electionEventListResource.getErrors());
-				return new ResponseEntity<ElectionEventListResource>(electionEventListResource, httpStatus);
+				return new ResponseEntity<>(electionEventListResource, httpStatus);
 			}
 		} catch (final TransactionSystemException rbe) {
 			LogUtil.warn(rbe, "Error trying to update election events.");
@@ -265,7 +263,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.UPDATE, "OUTCOME=" + httpStatus + "Updating election events by  " + fieldName + "/" + fieldValue);
 
-		return new ResponseEntity<ElectionEventListResource>(electionEventListResource, httpStatus);
+		return new ResponseEntity<>(electionEventListResource, httpStatus);
 	}
 
 	/**
@@ -275,7 +273,7 @@ public class ElectionEventController {
 	 * @return the response entity
 	 */
 	@ApiOperation(value = "Remove election events by passing the ids", response = RemoveEntitiesResponse.class)
-	@RequestMapping(value = "/api/election_events", method = RequestMethod.DELETE)
+	@DeleteMapping(value = "/api/election_events")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<RemoveEntitiesResponse> removeElectionEvents(
 			@RequestBody
@@ -291,7 +289,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Removing election events.");
 
-		return new ResponseEntity<RemoveEntitiesResponse>(removeElectionEventsResponse, httpStatus);
+		return new ResponseEntity<>(removeElectionEventsResponse, httpStatus);
 	}
 
 	/**
@@ -301,7 +299,7 @@ public class ElectionEventController {
 	 * @return the response entity
 	 */
 	@ApiOperation(value = "Returns if the election event is related with another entity", response = HasBindingsResponse.class)
-	@RequestMapping(value = "/api/election_events/has_bindings", method = RequestMethod.POST)
+	@PostMapping(value = "/api/election_events/has_bindings")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<HasBindingsResponse> hasBindings(
 			@RequestBody
@@ -317,7 +315,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Checking election event for bindings.");
 
-		return new ResponseEntity<HasBindingsResponse>(hasBindingsResponse, httpStatus);
+		return new ResponseEntity<>(hasBindingsResponse, httpStatus);
 	}
 
 	/**
@@ -328,7 +326,7 @@ public class ElectionEventController {
 	 * @return the election event list not bound to administration authority
 	 */
 	@ApiOperation(value = "Get all unrelated election events with administration authorities with pagination", response = ElectionEventListResourceWithPagination.class)
-	@RequestMapping(value = "/api/administration_authorities/{administrationAuthorityId}/unbound_election_events", method = RequestMethod.POST)
+	@PostMapping(value = "/api/administration_authorities/{administrationAuthorityId}/unbound_election_events")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ElectionEventListResourceWithPagination> getElectionEventListNotBoundToAdministrationAuthority(
 			@PathVariable
@@ -345,7 +343,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + HttpStatus.OK + "Getting election event list not bound to administration authority.");
 
-		return new ResponseEntity<ElectionEventListResourceWithPagination>(ballotBoxListResourceWithPagination, HttpStatus.OK);
+		return new ResponseEntity<>(ballotBoxListResourceWithPagination, HttpStatus.OK);
 	}
 
 	/**
@@ -355,7 +353,7 @@ public class ElectionEventController {
 	 * @return the response entity
 	 */
 	@ApiOperation(value = "Locks the election events given by ids", response = LockEntitiesResponse.class)
-	@RequestMapping(value = "/api/election_events/lock", method = RequestMethod.PUT)
+	@PutMapping(value = "/api/election_events/lock")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<LockEntitiesResponse> lockElectionEvents(
 			@RequestBody
@@ -371,7 +369,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.LOCK, "OUTCOME=" + httpStatus + "Locking election events.");
 
-		return new ResponseEntity<LockEntitiesResponse>(lockBallotBoxesResponse, httpStatus);
+		return new ResponseEntity<>(lockBallotBoxesResponse, httpStatus);
 	}
 
 	/**
@@ -381,7 +379,7 @@ public class ElectionEventController {
 	 * @return the content translation locales
 	 */
 	@ApiOperation(value = "Get the election event locale settings", response = ContentLocaleSettingsResource.class)
-	@RequestMapping(value = "/api/election_events/{electionEventId}/content/locale/settings", method = RequestMethod.GET)
+	@GetMapping(value = "/api/election_events/{electionEventId}/content/locale/settings")
 	@PreAuthorize(value = "hasAnyRole('ADMIN', 'ELECTORALOFFICER')")
 	public ResponseEntity<ContentLocaleSettingsResource> getContentTranslationLocales(
 			@PathVariable
@@ -397,7 +395,7 @@ public class ElectionEventController {
 
 		LogUtil.info(ActionOnResource.READ, "OUTCOME=" + httpStatus + "Getting the content translation locales.");
 
-		return new ResponseEntity<ContentLocaleSettingsResource>(contentLocaleSettingsResource, httpStatus);
+		return new ResponseEntity<>(contentLocaleSettingsResource, httpStatus);
 	}
 
 	/**
@@ -440,7 +438,7 @@ public class ElectionEventController {
 
 		String message = jme.getOriginalMessage();
 		if (message != null && message.contains("for class")) {
-			message = message.replaceAll("  \\(for class.*", "");
+			message = message.replaceAll(" {2}\\(for class.*", "");
 		}
 
 		if (jme.getLocation() == null) {
@@ -504,18 +502,6 @@ public class ElectionEventController {
 			final String jwtPublicDataBase64 = signatureNode.asText().split("\\.")[1];
 			final JsonNode objectToSignNode = mapper.readTree(Base64.getDecoder().decode(jwtPublicDataBase64)).path("objectToSign");
 
-			final EncriptionParametersImportRequest encriptionParametersImportRequest = mapper
-					.treeToValue(objectToSignNode, EncriptionParametersImportRequest.class);
-
-			requestData.setQ(encriptionParametersImportRequest.getQ());
-			requestData.setP(encriptionParametersImportRequest.getP());
-			requestData.setG(encriptionParametersImportRequest.getG());
-			requestData.setSeed(encriptionParametersImportRequest.getSeed());
-
-			requestData.setRepresentationsFile(representationsFile.getBytes());
-			requestData.setRepresentationsFileSignature(representationsFileSignature.getBytes());
-			requestData.setEncryptionParametersFile(encryptionParametersJWTFile.getBytes());
-
 		} catch (final IOException e) {
 			if (e instanceof JsonMappingException) {
 				final JsonMappingException jme = (JsonMappingException) e;
@@ -525,15 +511,6 @@ public class ElectionEventController {
 				errors.add(ResponseError.createError("import", "N/A", "import.encryptionParameters.parsing.error"));
 			}
 			return;
-		}
-
-		try {
-			final Stream<String> representations = new BufferedReader(new InputStreamReader(representationsFile.getInputStream())).lines();
-			requestData.setRepresentations(representations);
-
-		} catch (final IOException e) {
-			LogUtil.error(e, "Import Failed! Error happened processing the Representations file");
-			errors.add(ResponseError.createError("import", "N/A", "import.representation.file.invalid"));
 		}
 	}
 }

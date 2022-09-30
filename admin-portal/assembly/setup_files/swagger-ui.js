@@ -3399,7 +3399,7 @@
 								}
 							} else {
 								var obj = {
-									useJQuery: false,  // TODO
+									useJQuery: false,
 									url: item.root,
 									method: 'get',
 									headers: {
@@ -3597,7 +3597,6 @@
 						if (key === '$ref' && typeof item === 'string') {
 							// stop and inspect
 							if (item.indexOf('http://') !== 0 && item.indexOf('https://') !== 0) {
-								// TODO: check if root ends in '/'.  If not, AND item has no protocol, make relative
 								var appendHash = true;
 								var oldRoot = root;
 								if (root) {
@@ -3838,7 +3837,6 @@
 											} else if (part === 'x-resolved-from') {
 												output['x-resolved-from'].push(source);
 											} else {
-												// TODO: need to merge this property
 												// console.log('what to do with ' + part)
 											}
 										}
@@ -4668,8 +4666,6 @@
 					// build default response from the operation (1.x)
 					var defaultResponse = {};
 					this.dataType(existingOperation, defaultResponse);
-					// TODO: look into the real problem of rendering responses in swagger-ui
-					// ....should reponseType have an implicit schema?
 					if (!defaultResponse.schema && defaultResponse.type) {
 						defaultResponse = {schema: defaultResponse};
 					}
@@ -6097,9 +6093,6 @@
 					return encodeURIComponent(arg);
 				};
 
-				/**
-				 * TODO revisit, might not want to leave '/'
-				 **/
 				Operation.prototype.encodePathParam = function (pathParam) {
 					return encodeURIComponent(pathParam);
 				};
@@ -6191,7 +6184,6 @@
 					throw new Error('process.binding is not supported');
 				};
 
-// TODO(shtylman)
 				process.cwd = function () {
 					return '/'
 				};
@@ -9903,7 +9895,6 @@
 							if (is_EOL(ch)) {
 								skipSeparationSpace(state, false, nodeIndent);
 
-								// TODO: rework to inline fn with no type cast?
 							} else if (ch < 256 && simpleEscapeCheck[ch]) {
 								state.result += simpleEscapeMap[ch];
 								state.position++;
@@ -11285,7 +11276,6 @@
 						}
 					});
 
-					// TODO: Add tag format check.
 					this.tag = tag;
 					this.kind = options['kind'] || null;
 					this.resolve = options['resolve'] || function () {
@@ -15007,7 +14997,6 @@
 							return;
 						}
 
-						// FIXME(ikarienator): this is seemingly an issue in the previous location info convention.
 						lastIndex = startIndex;
 						lastLineNumber = startLineNumber;
 						lastLineStart = startLineStart;
@@ -23133,7 +23122,6 @@
 
 // generator related shims
 
-// FIXME: Remove this function once ES6 generators are in SpiderMonkey.
 						function isStopIteration(exception) {
 							return (
 								object_toString(exception) === "[object StopIteration]" ||
@@ -23141,8 +23129,6 @@
 							);
 						}
 
-// FIXME: Remove this helper and Q.return once ES6 generators are in
-// SpiderMonkey.
 						var QReturnValue;
 						if (typeof ReturnValue !== "undefined") {
 							QReturnValue = ReturnValue;
@@ -23511,7 +23497,6 @@
 						Promise.prototype.join = function (that) {
 							return Q([this, that]).spread(function (x, y) {
 								if (x === y) {
-									// TODO: "===" should be Object.is or equiv
 									return x;
 								} else {
 									throw new Error("Can't join: not the same: " + x + " " + y);
@@ -24094,7 +24079,6 @@
 										}
 									} else {
 										// SpiderMonkey Generators
-										// FIXME: Remove this case when SM does ES6 generators.
 										try {
 											result = generator[verb](arg);
 										} catch (exception) {
@@ -24128,7 +24112,6 @@
 							Q.done(Q.async(makeGenerator)());
 						}
 
-// FIXME: Remove this interface once ES6 generators are in SpiderMonkey.
 						/**
 						 * Throws a ReturnValue exception to stop an asynchronous generator.
 						 *
@@ -24580,7 +24563,6 @@
 										return value;
 									});
 								}, function (reason) {
-									// TODO attempt to recycle the rejection with "this".
 									return callback.fcall().then(function () {
 										throw reason;
 									});
@@ -24906,8 +24888,6 @@
 				/**
 				 * Check if `obj` is a host object,
 				 * we don't want to serialize these :)
-				 *
-				 * TODO: future proof, move to compoent land
 				 *
 				 * @param {Object} obj
 				 * @return {Boolean}
@@ -26256,7 +26236,6 @@
 				 * @param {Function} fn
 				 * @param {Mixed} initial
 				 *
-				 * TODO: combatible error handling?
 				 */
 
 				module.exports = function (arr, fn, initial) {
@@ -26574,7 +26553,7 @@
 
 	'use strict';
 
-	SwaggerUi.Views.ApiKeyButton = Backbone.View.extend({ // TODO: append this to global SwaggerUi
+	SwaggerUi.Views.ApiKeyButton = Backbone.View.extend({
 
 		events: {
 			'click #apikey_button': 'toggleApiKeyContainer',
@@ -26992,7 +26971,6 @@
 		},
 
 		// Note: copied from CoffeeScript compiled file
-		// TODO: redactor
 		render: function () {
 			var a, auth, auths, code, contentTypeModel, isMethodSubmissionSupported, k, key, l, len, len1, len2, len3, len4, m, modelAuths, n, o, p,
 				param, q, ref, ref1, ref2, ref3, ref4, ref5, responseContentTypeView, responseSignatureView, schema, schemaObj, scopeIndex,
@@ -27263,7 +27241,6 @@
 		},
 
 		// Note: copied from CoffeeScript compiled file
-		// TODO: redactor
 		submitOperation: function (e) {
 			var error_free, form, isFileUpload, map, opts;
 			if (e !== null) {
@@ -27473,7 +27450,6 @@
 
 		// Adapted from http://stackoverflow.com/a/2893259/454004
 		// Note: directly ported from CoffeeScript
-		// TODO: Cleanup CoffeeScript artifacts
 		formatXml: function (xml) {
 			var contexp, fn, formatted, indent, l, lastType, len, lines, ln, pad, reg, transitions, wsexp;
 			reg = /(>)(<)(\/*)/g;
@@ -27863,7 +27839,6 @@
 							iconlib: 'swagger'
 						});
 				// This is so that the signature can send back the sample to the json editor
-				// TODO: SignatureView should expose an event "onSampleClicked" instead
 				signatureModel.jsonEditor = this.model.jsonEditor;
 				$('.body-textarea', $self).hide();
 				$('.editor_holder', $self).show();
@@ -29059,10 +29034,8 @@
 		snippetToTextArea: function (val) {
 			var textArea = $('textarea', $(this.el.parentNode.parentNode.parentNode));
 
-			// Fix for bug in IE 10/11 which causes placeholder text to be copied to "value"
 			if ($.trim(textArea.val()) === '' || textArea.prop('placeholder') === textArea.val()) {
 				textArea.val(val);
-				// TODO move this code outside of the view and expose an event instead
 				if (this.model.jsonEditor && this.model.jsonEditor.isEnabled()) {
 					this.model.jsonEditor.setValue(JSON.parse(this.model.sampleJSON));
 				}

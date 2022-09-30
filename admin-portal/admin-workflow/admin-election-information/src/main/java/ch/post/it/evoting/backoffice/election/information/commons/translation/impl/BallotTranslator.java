@@ -36,9 +36,6 @@ public class BallotTranslator implements Translator {
 		final Ballot ballot = (Ballot) translatable;
 		final Ballot translatedBallot = new Ballot();
 
-		/*
-		 * TODO: When real translation implemented take them from DB - Now just copy
-		 */
 		translatedBallot.setId(ballot.getId());
 		translatedBallot.setTitle(ballot.getTitle());
 		translatedBallot.setDescription(ballot.getDescription());

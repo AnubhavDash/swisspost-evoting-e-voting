@@ -4,10 +4,8 @@
 package ch.post.it.evoting.backoffice.election.information.contest.service.impl;
 
 import static java.util.Collections.emptyList;
-import static java.util.stream.Collectors.toSet;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -29,12 +27,8 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.Ballot;
 import ch.post.it.evoting.backoffice.election.information.model.entity.Contest;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ContestsBallots;
 import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionEventCounters;
-import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionRepresentation;
-import ch.post.it.evoting.backoffice.election.information.model.entity.Option;
-import ch.post.it.evoting.backoffice.election.information.model.entity.Question;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ContestRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionEventCountersRepository;
-import ch.post.it.evoting.backoffice.election.information.model.repository.ElectionRepresentationRepository;
 import ch.post.it.evoting.backoffice.election.information.model.repository.QuestionRepository;
 
 /**
@@ -72,12 +66,6 @@ public class ContestRemoveServiceImpl implements ContestRemoveService {
 	 */
 	@Autowired
 	private QuestionRepository questionRepository;
-
-	/**
-	 * The election event representations repository.
-	 */
-	@Autowired
-	private ElectionRepresentationRepository electionRepresentationRepository;
 
 	/**
 	 * Gets contests to delete
@@ -125,8 +113,6 @@ public class ContestRemoveServiceImpl implements ContestRemoveService {
 
 		LogUtil.debug(ActionOnResource.DELETE, "OBJECT_ID=" + contestToDelete.getId() + " Deleting contest.");
 
-		deleteElectionRepresentations(contestToDelete);
-
 		deleteQuestions(contestToDelete);
 
 		contestRepository.deleteById(contestToDelete.getId());
@@ -156,7 +142,6 @@ public class ContestRemoveServiceImpl implements ContestRemoveService {
 	public void updateCounters(final String electionEventId, final Contest deletedContest) {
 
 		final ElectionEventCounters electionEventCounters = electionEventCountersRepository.findByElectionEventId(electionEventId);
-		// TODO: the next method should be refactored
 		electionEventCountersService.updateCount(electionEventCounters, deletedContest);
 	}
 
@@ -196,22 +181,6 @@ public class ContestRemoveServiceImpl implements ContestRemoveService {
 		}
 
 		return hasBindingsData;
-	}
-
-	/**
-	 * Delete election representations associated to this contest options
-	 *
-	 * @param contest the contest to extract the options from
-	 */
-	private void deleteElectionRepresentations(final Contest contest) {
-
-		final Set<Question> linkedQuestions = contest.getQuestions();
-
-		final Set<Option> options = linkedQuestions.stream().map(Question::getOptions).flatMap(Collection::stream).collect(toSet());
-
-		final List<ElectionRepresentation> electionRepresentations = electionRepresentationRepository.findByOptionIn(options);
-
-		electionRepresentationRepository.deleteAllInBatch(electionRepresentations);
 	}
 
 	/**

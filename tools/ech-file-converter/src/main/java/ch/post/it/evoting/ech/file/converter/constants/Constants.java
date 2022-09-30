@@ -6,6 +6,10 @@ package ch.post.it.evoting.ech.file.converter.constants;
 
 public class Constants {
 
+	private Constants() {
+		// utility class
+	}
+
 	/**
 	 * The constant ASK_FOR_P12_PSW
 	 */

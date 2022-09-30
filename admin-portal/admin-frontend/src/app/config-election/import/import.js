@@ -69,9 +69,6 @@ module.exports = function (
 
 		$scope.jsonFile = null;
 		$scope.jsonFileSignature = null;
-		$scope.encryptionParametersJWTFile = null;
-		$scope.representationFile = null;
-		$scope.representationFileSignature = null;
 
 		$scope.setJsonFile = function (file, errFiles) {
 			$scope.errFile = errFiles && errFiles[0];
@@ -89,46 +86,10 @@ module.exports = function (
 			$scope.jsonFileSignature = file;
 		};
 
-		$scope.setEncryptionParametersFile = function (
-			encryptionParametersJWTFile,
-			errFiles,
-		) {
-			$scope.errFile = errFiles && errFiles[0];
-			if (errFiles.length > 0) {
-				toast.show(getFileSelectionError(errFiles[0].$error));
-			}
-			$scope.encryptionParametersJWTFile = encryptionParametersJWTFile;
-		};
-
-		$scope.setRepresentationParametersFile = function (
-			representationFile,
-			errFiles,
-		) {
-			$scope.errFile = errFiles && errFiles[0];
-			if (errFiles.length > 0) {
-				toast.show(getFileSelectionError(errFiles[0].$error));
-			}
-			$scope.representationFile = representationFile;
-		};
-
-		$scope.setRepresentationParametersFileSignature = function (
-			representationFileSignature,
-			errFiles,
-		) {
-			$scope.errFile = errFiles && errFiles[0];
-			if (errFiles.length > 0) {
-				toast.show(getFileSelectionError(errFiles[0].$error));
-			}
-			$scope.representationFileSignature = representationFileSignature;
-		};
-
 		$scope.uploadFiles = function () {
 			if (
 				!$scope.jsonFile ||
-				!$scope.encryptionParametersJWTFile ||
-				!$scope.representationFile ||
-				!$scope.jsonFileSignature ||
-				!$scope.representationFileSignature
+				!$scope.jsonFileSignature
 			) {
 				return;
 			}
@@ -139,9 +100,6 @@ module.exports = function (
 				data: {
 					jsonFile: $scope.jsonFile,
 					jsonFileSignature: $scope.jsonFileSignature,
-					encryptionParametersJWTFile: $scope.encryptionParametersJWTFile,
-					representationFile: $scope.representationFile,
-					representationFileSignature: $scope.representationFileSignature,
 				},
 			});
 			upload.then(
@@ -161,7 +119,7 @@ module.exports = function (
 						var errorMessage =
 							response.status < 500
 								? translationService.gettext(
-								'Import failed: Check log for details.',
+									'Import failed: Check log for details.',
 								)
 								: translationService.gettext('Import failed.');
 						if (
@@ -179,7 +137,7 @@ module.exports = function (
 						}, 300);
 					}
 					$scope.jsonFile = null;
-					$scope.encryptionParametersJWTFile = null;
+					$scope.jsonFileSignature = null;
 					$scope.progress = 0;
 				},
 				function (evt) {
@@ -226,7 +184,7 @@ module.exports = function (
 							var errorMessage =
 								response.status < 500
 									? translationService.gettext(
-									'Import failed: Check log for details.',
+										'Import failed: Check log for details.',
 									)
 									: translationService.gettext('Import failed.');
 							if (

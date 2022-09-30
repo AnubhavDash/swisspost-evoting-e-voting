@@ -57,7 +57,6 @@ public class SDMTenantExportResourceAssembly {
 		final SDMTenantExportResource sDMTenantExportResource = new SDMTenantExportResource();
 
 		sDMTenantExportResource.setResourceType(CONFIGURATION);
-		sDMTenantExportResource.setTenant(tenantExportResourceBuilder.build(exportData));
 		sDMTenantExportResource.setElectionEvents(electionEventExportResourceListBuilder.build(exportData));
 		sDMTenantExportResource.setSettings(settingsExportResourceListBuilder.build(exportData));
 		sDMTenantExportResource.setBallots(ballotExportResourceListBuilder.build(exportData));

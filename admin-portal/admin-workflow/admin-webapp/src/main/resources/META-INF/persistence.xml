@@ -35,8 +35,6 @@
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.AdministrationBoardMember</class>
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.ContestTranslation</class>
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.Import</class>
-		<class>ch.post.it.evoting.backoffice.election.information.model.entity.Representation</class>
-		<class>ch.post.it.evoting.backoffice.election.information.model.entity.ElectionRepresentation</class>
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.ExtraDataTypeValue</class>
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.Question</class>
 		<class>ch.post.it.evoting.backoffice.election.information.model.entity.EncryptionParameters</class>

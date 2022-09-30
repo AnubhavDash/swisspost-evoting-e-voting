@@ -5,9 +5,6 @@ package ch.post.it.evoting.configuration.core.dataImport.service.impl;
 
 import static org.junit.Assert.assertEquals;
 
-import java.nio.charset.StandardCharsets;
-import java.util.stream.Stream;
-
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -59,9 +56,7 @@ public class ElectionEventDataImportTransformerTest {
 
 		/* Execution */
 		final CreateUpdateElectionEventRequest createUpdateElectionEventRequest = classUnderTest
-				.fromImportToElectionEventCreateRequest(electionEventImport, encriptionParametersImportRequest, Stream.of("3", "5", "7", "11"),
-						"some_data".getBytes(StandardCharsets.UTF_8), "some_data".getBytes(StandardCharsets.UTF_8),
-						"some_data".getBytes(StandardCharsets.UTF_8));
+				.fromImportToElectionEventCreateRequest(electionEventImport);
 
 		/* Verifications */
 		assertEquals(electionEventImport.getTitle(), createUpdateElectionEventRequest.getTitle());

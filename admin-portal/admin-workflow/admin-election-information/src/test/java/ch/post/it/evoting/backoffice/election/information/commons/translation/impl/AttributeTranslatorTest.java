@@ -45,7 +45,6 @@ public class AttributeTranslatorTest {
 		Attribute translatedAttribute = classUnderTest.translate(attributeQuestion, locale);
 
 		/* Verification */
-		// TODO Alena: add more asserts here
 		assertEquals(1, translatedAttribute.getAttributeData().size());
 		List<AttributeData> attributeDataList = new ArrayList<>(translatedAttribute.getAttributeData());
 		assertEquals("Wollen Sie die Geset en", attributeDataList.get(0).getValue());

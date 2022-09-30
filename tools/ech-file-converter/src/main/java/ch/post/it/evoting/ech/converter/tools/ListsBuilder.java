@@ -3,14 +3,6 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import java.math.BigInteger;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
 import ch.post.it.evoting.ech.converter.constants.Attributes;
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.constants.Constants;
@@ -20,22 +12,18 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidatePositionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateTextInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListDescriptionInformationType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListUnionDescriptionType;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VarListTextInfoType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.Attribute;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeList;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.AttributeProperties;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ExtraDataValues;
 
+import java.math.BigInteger;
+import java.util.*;
+
 public class ListsBuilder {
 
-	private String language;
+	private final String language;
 
 	/**
 	 * Instantiates a new Lists builder.
@@ -49,10 +37,7 @@ public class ListsBuilder {
 	/**
 	 * Method to create a list of attributes from a electionInformation
 	 *
-	 * @param electionInformation
-	 * @param candidatesMap
 	 * @return the list of attributes
-	 * @throws ValidationException
 	 */
 	public List<Attribute> getPartyList(ElectionInformationType electionInformation, Map<String, CandidateType> candidatesMap,
 			Map<String, ListUnionDescriptionType> apparentments, Map<String, ListUnionDescriptionType> sousApparentments, boolean hasInitialCumul,
@@ -68,12 +53,7 @@ public class ListsBuilder {
 				LogSeverity.DEBUG);
 
 		// Sort lists depending on the order
-		List<ListType> sortedLists = electionInformation.getList().stream().sorted(new Comparator<ListType>() {
-			@Override
-			public int compare(ListType l1, ListType l2) {
-				return l1.getListOrderOfPrecedence().compareTo(l2.getListOrderOfPrecedence());
-			}
-		}).collect(Collectors.toList());
+		List<ListType> sortedLists = electionInformation.getList().stream().sorted(Comparator.comparing(ListType::getListOrderOfPrecedence)).toList();
 
 		for (ListType list : sortedLists) {
 			if (!list.isListEmpty()) {
@@ -87,15 +67,7 @@ public class ListsBuilder {
 	/**
 	 * Get attribute lists when only candidates happens
 	 *
-	 * @param electionInformation
-	 * @param candidatesWithListMap
-	 * @param candidatesWithoutListMap
-	 * @param apparentments
-	 * @param sousApparentments
-	 * @param hasInitialCumul
-	 * @param attributeFile
 	 * @return list of attributes
-	 * @throws ValidationException
 	 */
 	public List<Attribute> getPartyListForOnlyCandidates(ElectionInformationType electionInformation,
 			Map<String, CandidateType> candidatesWithListMap, Map<String, CandidateType> candidatesWithoutListMap,
@@ -131,7 +103,7 @@ public class ListsBuilder {
 					return c1.getPosition().compareTo(c2.getPosition());
 				}
 				return 0;
-			}).collect(Collectors.toList());
+			}).toList();
 
 			for (CandidateType entry : candidateList) {
 				ListType list = createList(entry, partyList.size() + 1);
@@ -145,12 +117,6 @@ public class ListsBuilder {
 	/**
 	 * Create a list.
 	 *
-	 * @param list
-	 * @param candidatesMap
-	 * @param apparentments
-	 * @param sousApparentments
-	 * @param hasInitialCumul
-	 * @param isOnlyCandidates
 	 * @return the attribute.
 	 */
 	private Attribute createParty(ListType list, Map<String, CandidateType> candidatesMap, Map<String, ListUnionDescriptionType> apparentments,
@@ -202,16 +168,13 @@ public class ListsBuilder {
 	/**
 	 * Get the extra data values for the list
 	 *
-	 * @param list
 	 * @return list of extra data values
 	 */
 	private List<ExtraDataValues> getExtraDataValueForList(ListType list, ListUnionDescriptionType apparentment,
 			ListUnionDescriptionType sousApparentment, List<AttributeList> attributeList) throws ValidationException {
 
-		List<ExtraDataValues> extraDataValuesList = new ArrayList<>();
-
 		// List description
-		extraDataValuesList.addAll(getExtraDataValuesFromList(list, attributeList));
+		List<ExtraDataValues> extraDataValuesList = new ArrayList<>(getExtraDataValuesFromList(list, attributeList));
 
 		// Apparentment description
 		if (apparentment != null) {
@@ -258,9 +221,6 @@ public class ListsBuilder {
 
 	/**
 	 * Get the extra data value for only candidate
-	 *
-	 * @param candidate
-	 * @return
 	 */
 	private List<ExtraDataValues> getAttributeListOnlyCandidate(Attribute candidate) {
 
@@ -277,10 +237,7 @@ public class ListsBuilder {
 	 * Get the list of extra data values for a list corresponding to its
 	 * attribute properties.
 	 *
-	 * @param list
-	 * @param attributeList
 	 * @return the extra data values
-	 * @throws ValidationException
 	 */
 	private List<ExtraDataValues> getExtraDataValuesFromList(ListType list, List<AttributeList> attributeList) throws ValidationException {
 
@@ -312,9 +269,7 @@ public class ListsBuilder {
 	/**
 	 * Get the map with all possible properties for a list.
 	 *
-	 * @param list
 	 * @return the map
-	 * @throws ValidationException
 	 */
 	private Map<String, String> getDataListMap(ListType list) throws ValidationException {
 
@@ -396,8 +351,6 @@ public class ListsBuilder {
 	/**
 	 * Create list of candidate, in only candidates
 	 *
-	 * @param candidate
-	 * @param orderOfPrecedence
 	 * @return the list
 	 */
 	private ListType createList(CandidateType candidate, int orderOfPrecedence) {
@@ -416,7 +369,6 @@ public class ListsBuilder {
 	/**
 	 * This method create description for a list, with the given candidate text.
 	 *
-	 * @param candidateText
 	 * @return the description
 	 */
 	private ListDescriptionInformationType createDescriptionForList(CandidateTextInformationType candidateText) {
@@ -444,12 +396,11 @@ public class ListsBuilder {
 	/**
 	 * Create candidate position for the list when only candidate happens.
 	 *
-	 * @param candidate
 	 * @return the candidate position
 	 */
 	private List<CandidatePositionType> createCandidatePosition(CandidateType candidate) {
 
-		List<CandidatePositionType> candidateList = new ArrayList<CandidatePositionType>();
+		List<CandidatePositionType> candidateList = new ArrayList<>();
 
 		CandidatePositionType candidatePosition = new CandidatePositionType();
 

@@ -25,47 +25,49 @@ spec:
               mountPath: "/home/evote/keystore"
       containers:
       - env:
-        - name: CHOICE_CODES_PROCESS_PATH
-          value: /or/choicecodes
-        - name: DB_MODE
-          value: oracle
+        - name: TZ
+          value: Europe/Zurich
+        - name: keystore_location
+          value: /data/appl/midw/tc/apache-tomcat-8.5.79/conf/keystore
         - name: DB_ORACLE_DRIVERCLASSNAME
-          value: org.h2.Driver
+          value: {{ env_vars.deployment.database_driver }}
+        - name: DB_ORACLE_URL
+          value: {{ env_vars.deployment.database_url }}
+        - name: DB_ORACLE_USERNAME
+          value: {{ env_vars.deployment.database_user }}
         - name: DB_ORACLE_PASSWORD
           value: {{ env_secrets.admin_portal_db_oracle_password }}
-        - name: DB_ORACLE_URL
-          value: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=ADMIN_PORTAL
-        - name: DB_ORACLE_USERNAME
-          value: admin_portal
-        - name: EXTENDED_AUTHENTICATION_CONTEXT_URL
-          value: http://api-gateway:8011/ag-ws-rest/extendedauthentication
+        - name: DB_MODE
+          value: oracle
         - name: IMPORT_STRATEGY
           value: DEFAULT
         - name: LOCKED_IGNORE_STRATEGY
           value: "false"
-        - name: OR_CONTEXT_URL
-          value: http://api-gateway:8011/ag-ws-rest
-        - name: TENANT_ID
-          value: "100"
-        - name: TZ
-          value: Europe/Zurich
         - name: VOTER_MATERIAL_CONTEXT_URL
-          value: http://api-gateway:8011/ag-ws-rest
+          value: http://api-gateway:8006/ag-ws-rest
         - name: VOTER_MATERIAL_CREDENTIALS_PATH
           value: /vm/informations
         - name: VOTING_WORKFLOW_CONTEXT_URL
-          value: http://api-gateway:8011/ag-ws-rest
+          value: http://api-gateway:8006/ag-ws-rest
         - name: VOTING_WORKFLOW_INFORMATIONS_PATH
           value: /api/ov/monitoring/v1
-        - name: keystore_location
-          value: /home/evote/keystore
+        - name: EXTENDED_AUTHENTICATION_CONTEXT_URL
+          value: http://api-gateway:8006/ag-ws-rest/extendedauthentication
+        - name: OR_CONTEXT_URL
+          value: http://api-gateway:8006/ag-ws-rest
+        - name: CHOICE_CODES_PROCESS_PATH
+          value: /or/choicecodes
+        - name: TENANT_ID
+          value: "100"
         image: {{ env_vars.repository }}/ev/admin-portal:{{ env_vars.version_tag }}
+        imagePullPolicy: Always
         name: {{ env_vars.name }}
         ports:
         - containerPort: {{ env_vars.deployment.port }}
+        - containerPort: {{ env_vars.deployment.debug_port }}
         volumeMounts:
           - name: keystore-rw
-            mountPath: "/home/evote/keystore"
+            mountPath: "/data/appl/midw/tc/apache-tomcat-8.5.79/conf/keystore"
       hostname: {{ env_vars.name }}
       restartPolicy: Always
       serviceAccountName: ""

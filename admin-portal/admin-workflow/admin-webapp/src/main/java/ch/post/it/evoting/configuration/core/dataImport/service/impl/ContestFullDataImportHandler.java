@@ -62,7 +62,6 @@ class ContestFullDataImportHandler {
 				return;
 			}
 
-			// TODO: Import what was updated here -> Translations?
 			doContestsUpdate(createContestResponse.getId(), electionEventId, contestImport, electionEventImport, errors);
 		}
 	}

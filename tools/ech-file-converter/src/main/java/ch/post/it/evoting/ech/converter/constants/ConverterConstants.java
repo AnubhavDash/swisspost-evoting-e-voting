@@ -56,16 +56,6 @@ public class ConverterConstants {
 	public static final String GMT = "GMT";
 
 	/**
-	 * The constant BALLOT_BOXES_DIRECTORY.
-	 */
-	public static final String BALLOT_BOXES_DIRECTORY = "ballotBoxes";
-
-	/**
-	 * The constant XML_FILE_EXTENSION.
-	 */
-	public static final String XML_FILE_EXTENSION = ".xml";
-
-	/**
 	 * The constant LANGUAGE_GERMAN.
 	 */
 	public static final String LANGUAGE_GERMAN = "de";
@@ -146,11 +136,6 @@ public class ConverterConstants {
 	public static final String DEFAULT_MIN_LISTS = "0";
 
 	/**
-	 * The constant DEFAULT_MIN_CANDIDATES
-	 */
-	public static final String DEFAULT_MIN_CANDIDATES = "1";
-
-	/**
 	 * The constant APPARENTMENT_TYPE
 	 */
 	public static final int APPARENTMENT_TYPE = 1;
@@ -164,16 +149,6 @@ public class ConverterConstants {
 	 * The constant EXTRA_DATA_TYPE_OPTION
 	 */
 	public static final String EXTRA_DATA_TYPE_OPTION = "text";
-
-	/**
-	 * The constant PATTERN_DATE_FROM_CONFIG
-	 */
-	public static final String PATTERN_DATE_FROM_CONFIG = "yyyy-MM-dd";
-
-	/**
-	 * The constant PATTERN_DATE_TO_VOTING_CARD
-	 */
-	public static final String PATTERN_DATE_TO_VOTING_CARD = "ddMMyyyy";
 
 	/**
 	 * The constant PATTERN_SPLIT_WRITE_INS

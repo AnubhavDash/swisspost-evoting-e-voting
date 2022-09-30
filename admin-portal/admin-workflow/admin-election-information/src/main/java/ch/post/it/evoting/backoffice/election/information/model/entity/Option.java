@@ -11,7 +11,6 @@ import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -76,18 +75,6 @@ public class Option implements java.io.Serializable, Translatable {
 	@ManyToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH })
 	@JoinColumn(name = "attribute_id", nullable = true)
 	private Attribute attribute;
-
-	@OneToOne(mappedBy = "option", cascade = { CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.REMOVE })
-	private ElectionRepresentation electionRepresentation;
-
-	public ElectionRepresentation getElectionRepresentation() {
-		return electionRepresentation;
-	}
-
-	public void setElectionRepresentation(final ElectionRepresentation electionRepresentation) {
-		electionRepresentation.setOption(this);
-		this.electionRepresentation = electionRepresentation;
-	}
 
 	/**
 	 * Gets the id.
