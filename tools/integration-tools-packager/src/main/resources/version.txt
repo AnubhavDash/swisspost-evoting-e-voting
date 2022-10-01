@@ -1,3 +1,0 @@
-swisspost-integration-tools
-version=${pom.version}
-build.date=${timestamp}
