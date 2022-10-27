@@ -1,7 +1,6 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-
 package ch.post.it.evoting.tools.commons.utils.signature;
 
 import java.io.File;

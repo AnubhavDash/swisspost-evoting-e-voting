@@ -3,7 +3,6 @@
  */
 package ch.post.it.evoting.config.cli;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -79,7 +78,7 @@ public class CertificateCommand implements Command {
 		CryptoAPIExtendedKeyStore platformRootKeyStore;
 		try {
 			platformRootKeyStore = keyStoreService.loadKeyStore(platformRootKeyStorePath, password);
-		} catch (GeneralCryptoLibException | FileNotFoundException e) {
+		} catch (GeneralCryptoLibException | IOException e) {
 			throw new CertificateCommandException("Could not load key store", e);
 		}
 

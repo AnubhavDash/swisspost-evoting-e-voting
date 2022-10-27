@@ -25,6 +25,11 @@ spec:
               mountPath: "/home/evote/keystore"
       containers:
       - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: >-
+            -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}
+            -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }}
+            -Dotel.traces.exporter=jaeger -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
         - name: TZ
           value: Europe/Zurich
         - name: keystore_location
@@ -44,17 +49,17 @@ spec:
         - name: LOCKED_IGNORE_STRATEGY
           value: "false"
         - name: VOTER_MATERIAL_CONTEXT_URL
-          value: http://api-gateway:8006/ag-ws-rest
+          value: http://api-gateway:8011/ag-ws-rest
         - name: VOTER_MATERIAL_CREDENTIALS_PATH
           value: /vm/informations
         - name: VOTING_WORKFLOW_CONTEXT_URL
-          value: http://api-gateway:8006/ag-ws-rest
+          value: http://api-gateway:8011/ag-ws-rest
         - name: VOTING_WORKFLOW_INFORMATIONS_PATH
           value: /api/ov/monitoring/v1
         - name: EXTENDED_AUTHENTICATION_CONTEXT_URL
-          value: http://api-gateway:8006/ag-ws-rest/extendedauthentication
+          value: http://api-gateway:8011/ag-ws-rest/extendedauthentication
         - name: OR_CONTEXT_URL
-          value: http://api-gateway:8006/ag-ws-rest
+          value: http://api-gateway:8011/ag-ws-rest
         - name: CHOICE_CODES_PROCESS_PATH
           value: /or/choicecodes
         - name: TENANT_ID

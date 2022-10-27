@@ -138,12 +138,6 @@ public class GeneralSettings {
 	private String choiceCodesProcessPath;
 
 	/**
-	 * The alphabet accepted on write in answers.
-	 */
-	@Column(name = "write_in_alphabet")
-	private String defaultWriteInAlphabet;
-
-	/**
 	 * Gets the id.
 	 *
 	 * @return Returns the id.
@@ -519,14 +513,6 @@ public class GeneralSettings {
 
 	public void setChoiceCodesProcessPath(final String choiceCodesProcessPath) {
 		this.choiceCodesProcessPath = choiceCodesProcessPath;
-	}
-
-	public String getDefaultWriteInAlphabet() {
-		return defaultWriteInAlphabet;
-	}
-
-	public void setDefaultWriteInAlphabet(final String defaultWriteInAlphabet) {
-		this.defaultWriteInAlphabet = defaultWriteInAlphabet;
 	}
 
 }

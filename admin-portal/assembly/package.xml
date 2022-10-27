@@ -24,11 +24,11 @@
 			<outputDirectory>lib</outputDirectory>
 		</fileSet>
 		<fileSet>
-			<directory>${project.basedir}/setup_files/oracle_db_migration</directory>
+			<directory>${project.basedir}/../admin-workflow/admin-webapp/src/main/resources/db/migration/admin_portal</directory>
 			<includes>
 				<include>*.sql</include>
 			</includes>
-			<outputDirectory>oracle</outputDirectory>
+			<outputDirectory>db</outputDirectory>
 		</fileSet>
 		<fileSet>
 			<directory>${project.basedir}/setup_files</directory>
@@ -50,6 +50,13 @@
 				<include>README_FIRST.txt</include>
 			</includes>
 			<outputDirectory/>
+		</fileSet>
+		<fileSet>
+			<directory>${project.basedir}/db</directory>
+			<includes>
+				<include>*.sql</include>
+			</includes>
+			<outputDirectory>db</outputDirectory>
 		</fileSet>
 		<fileSet>
 			<directory>${project.build.directory}/install/lib</directory>

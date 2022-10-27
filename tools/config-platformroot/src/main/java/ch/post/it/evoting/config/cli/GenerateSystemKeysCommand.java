@@ -3,7 +3,6 @@
  */
 package ch.post.it.evoting.config.cli;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -244,7 +243,7 @@ public class GenerateSystemKeysCommand implements Command {
 		CryptoAPIExtendedKeyStore platformRootKeyStore;
 		try {
 			platformRootKeyStore = keyStoreService.loadKeyStore(platformRootKeyStorePath, password);
-		} catch (GeneralCryptoLibException | FileNotFoundException e) {
+		} catch (GeneralCryptoLibException | IOException e) {
 			throw new GenerateSystemKeysCommandException("Could not load the key store from the path", e);
 		}
 

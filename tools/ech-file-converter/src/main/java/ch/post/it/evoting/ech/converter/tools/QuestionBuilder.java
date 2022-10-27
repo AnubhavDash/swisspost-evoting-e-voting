@@ -1,17 +1,21 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-
 package ch.post.it.evoting.ech.converter.tools;
-
-import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
-import ch.post.it.evoting.tools.commons.constants.Constants;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.Question;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
+import ch.post.it.evoting.tools.commons.constants.Constants;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidatePositionType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateTextInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectionInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListDescriptionInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.Question;
 
 public class QuestionBuilder {
 

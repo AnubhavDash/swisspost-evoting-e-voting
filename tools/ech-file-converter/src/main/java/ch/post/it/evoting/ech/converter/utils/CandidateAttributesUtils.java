@@ -1,20 +1,28 @@
 /*
  * (c) Copyright 2022 Swiss Post Ltd.
  */
-
 package ch.post.it.evoting.ech.converter.utils;
 
-import ch.post.it.evoting.ech.converter.constants.Attributes;
-import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
-
-import javax.xml.datatype.XMLGregorianCalendar;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.xml.datatype.XMLGregorianCalendar;
+
+import ch.post.it.evoting.ech.converter.constants.Attributes;
+import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidatePositionType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateTextInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.CandidateType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.IncumbentTextInfoType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.IncumbentType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListDescriptionInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ListType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.OccupationalTitleInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.PartyAffiliationformationType;
 
 public class CandidateAttributesUtils {
 

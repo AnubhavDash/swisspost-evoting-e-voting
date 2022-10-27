@@ -23,8 +23,7 @@
 			number_votes_per_voting_card="1"
 			number_votes_per_auth_token="1"
 			maximum_number_of_attempts="5"
-			supported_transl_locales="fr-CH,de-CH,it-CH,rm-CH"
-			write_in_alphabet="IyAnKCksLS4vMDEyMzQ1Njc4OUFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXrCoMKixaDFocW9xb7FksWTxbjDgMOBw4LDg8OEw4XDhsOHw4jDicOKw4vDjMONw47Dj8OQw5HDksOTw5TDlcOWw5jDmcOaw5vDnMOdw57Dn8Ogw6HDosOjw6TDpcOmw6fDqMOpw6rDq8Osw63DrsOvw7DDscOyw7"/>
+			supported_transl_locales="fr-CH,de-CH,it-CH,rm-CH"/>
 
 	<OVC_ELECTION_EVENT_SETTINGS
 			id="52"
@@ -35,8 +34,7 @@
 			number_votes_per_voting_card="1"
 			number_votes_per_auth_token="1"
 			maximum_number_of_attempts="5"
-			supported_transl_locales="fr-CH,de-CH,it-CH,rm-CH"
-			write_in_alphabet="IyAnKCksLS4vMDEyMzQ1Njc4OUFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXrCoMKixaDFocW9xb7FksWTxbjDgMOBw4LDg8OEw4XDhsOHw4jDicOKw4vDjMONw47Dj8OQw5HDksOTw5TDlcOWw5jDmcOaw5vDnMOdw57Dn8Ogw6HDosOjw6TDpcOmw6fDqMOpw6rDq8Osw63DrsOvw7DDscOyw7"/>
+			supported_transl_locales="fr-CH,de-CH,it-CH,rm-CH"/>
 
 	<OVC_ELECTION_EVENT id="51" tenant_id="100" title="New Event 51" alias="NEWEV 51" description="desss 51"
 											date_from="2015-12-12" date_to="2015-12-12" status="1" created_date="2015-12-12"

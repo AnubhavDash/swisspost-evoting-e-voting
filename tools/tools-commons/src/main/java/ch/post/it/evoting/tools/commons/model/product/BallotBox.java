@@ -28,8 +28,6 @@ public class BallotBox {
 
 	private String gracePeriod;
 
-	private String writeInAlphabet;
-
 	public boolean isTest() {
 		return test;
 	}
@@ -108,14 +106,6 @@ public class BallotBox {
 
 	public void setAlias(final String alias) {
 		this.alias = alias;
-	}
-
-	public String getWriteInAlphabet() {
-		return writeInAlphabet;
-	}
-
-	public void setWriteInAlphabet(final String writeInAlphabet) {
-		this.writeInAlphabet = writeInAlphabet;
 	}
 
 }

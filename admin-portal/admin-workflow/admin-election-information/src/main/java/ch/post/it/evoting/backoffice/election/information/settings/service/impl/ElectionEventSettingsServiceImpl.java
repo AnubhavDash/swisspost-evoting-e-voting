@@ -63,7 +63,6 @@ public class ElectionEventSettingsServiceImpl implements ElectionEventSettingsSe
 		electionEventSettings.setNumberVotesPerAuthToken(generalSettings.getDefaultNumberVotesPerAuthToken());
 		electionEventSettings.setNumberVotesPerVotingCard(generalSettings.getDefaultNumberVotesPerVotingCard());
 		electionEventSettings.setSupportedTranslationLocales(generalSettings.getDefaultSupportedTranslationLocales());
-		electionEventSettings.setWriteInAlphabet(generalSettings.getDefaultWriteInAlphabet());
 
 		return electionEventSettings;
 	}

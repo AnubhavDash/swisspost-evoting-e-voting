@@ -92,12 +92,6 @@ public class ElectionEventSettings implements Translatable, Serializable {
 	private String supportedTranslationLocales;
 
 	/**
-	 * The alphabet accepted on write in answers.
-	 */
-	@Column(name = "write_in_alphabet")
-	private String writeInAlphabet;
-
-	/**
 	 * Gets the id.
 	 *
 	 * @return the id
@@ -257,14 +251,6 @@ public class ElectionEventSettings implements Translatable, Serializable {
 	 */
 	public void setSupportedTranslationLocales(final String supportedTranslationLocales) {
 		this.supportedTranslationLocales = supportedTranslationLocales;
-	}
-
-	public String getWriteInAlphabet() {
-		return writeInAlphabet;
-	}
-
-	public void setWriteInAlphabet(final String writeInAlphabet) {
-		this.writeInAlphabet = writeInAlphabet;
 	}
 
 	/**
