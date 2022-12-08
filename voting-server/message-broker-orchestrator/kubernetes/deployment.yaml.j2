@@ -15,6 +15,8 @@ spec:
       labels:
         app: {{ env_vars.name }}
     spec:
+      nodeSelector:
+        hosttype: shared
       containers:
       - env:
         - name: HTTP_PORT
@@ -30,17 +32,17 @@ spec:
         - name: TZ
           value: Europe/Zurich
         - name: SPRING_RABBITMQ_ADDRESSES
-          value: amqps://message-broker:5671
+          value: {{ env_vars.deployment.spring_rabbitmq_addresses }}
         - name: SPRING_RABBITMQ_VIRTUAL_HOST 
-          value: control-components
+          value: {{ env_vars.deployment.spring_rabbitmq_virtual_host }}
         - name: SPRING_DATASOURCE_URL
-          value: {{ env_vars.deployment.spring_datasource_url }}
+          value: {{ env_secrets.message_broker_orchestrator_database_url }}
         - name: SPRING_RABBITMQ_USERNAME
-          value: message_broker_orchestrator
+          value: {{ env_vars.deployment.spring_rabbitmq_username }}
         - name: SPRING_RABBITMQ_PASSWORD
-          value: message_broker_orchestrator
+          value: {{ env_secrets.share_rabbitmq_password }}
         - name: SPRING_DATASOURCE_USERNAME 
-          value: message_broker_orchestrator
+          value: {{ env_vars.deployment.spring_datasource_username }}
         - name: SPRING_DATASOURCE_PASSWORD
           value: {{ env_secrets.message_broker_orchestrator_database_password }}
         image: {{ env_vars.repository }}/ev/{{ env_vars.name }}:{{ env_vars.version_tag }}

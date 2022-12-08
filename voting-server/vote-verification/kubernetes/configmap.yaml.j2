@@ -1,8 +1,0 @@
----
-apiVersion: v1
-data:
-  tenant_VV_100.properties: |
-    100_VV={{ env_secrets.vote_verification_vv_100 }}
-kind: ConfigMap
-metadata:
-  name: {{ env_vars.name }}-system-keystore-password-configmap

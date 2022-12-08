@@ -98,7 +98,6 @@ public class BallotBoxListResourceWithPaginationAssembly {
 			ballotBoxResource.setTitle(ballotBox.getTitle());
 			ballotBoxResource.setAlias(ballotBox.getAlias() == null ? "" : ballotBox.getAlias());
 			ballotBoxResource.setDescription(ballotBox.getDescription() == null ? "" : ballotBox.getDescription());
-			ballotBoxResource.setTimeZone(ballotBox.getTimeZone());
 			ballotBoxResource.setStatus(ballotBox.getStatus().getStatusKeyWord());
 			ballotBoxResource.setElectionEventId(ballotBoxPage.getElectionEventId());
 			ballotBoxResource.setModificationDate(DateTimeHelper.getDateFormattedToUTCWithISO(ballotBox.getLastModified()));

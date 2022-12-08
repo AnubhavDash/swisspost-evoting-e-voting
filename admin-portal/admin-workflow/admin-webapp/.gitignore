@@ -59,6 +59,5 @@ target
 =======
 *.project
 *.settings
-*.iml
 *idea
 /target

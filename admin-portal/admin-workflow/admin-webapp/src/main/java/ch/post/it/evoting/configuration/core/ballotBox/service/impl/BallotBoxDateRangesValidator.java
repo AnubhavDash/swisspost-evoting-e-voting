@@ -3,11 +3,9 @@
  */
 package ch.post.it.evoting.configuration.core.ballotBox.service.impl;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -58,7 +56,7 @@ class BallotBoxDateRangesValidator {
 	 * @param errors  the errors
 	 * @return the date
 	 */
-	public Date validateDate(final String field, final String dateStr, final Errors errors) {
+	public LocalDateTime validateDate(final String field, final String dateStr, final Errors errors) {
 
 		if (dateStr == null) {
 			LogUtil.error(field + " is null.");
@@ -98,7 +96,8 @@ class BallotBoxDateRangesValidator {
 			errors.rejectValue(field, "ballotBox." + field + ".invalidFormat");
 		}
 
-		return date;
+		return date != null ? date.toInstant()
+				.atZone(ZoneId.systemDefault()).toLocalDateTime() : null;
 	}
 
 	/**
@@ -108,17 +107,13 @@ class BallotBoxDateRangesValidator {
 	 * @param dateTo   the date to
 	 * @param errors   the errors
 	 */
-	public void validateFromAndTo(final Date dateFrom, final Date dateTo, final Errors errors) {
-
-		final Calendar calendarFrom = normalizeDate(dateFrom);
-		final Calendar calendarTo = normalizeDate(dateTo);
-
-		if (calendarTo.before(calendarFrom)) {
+	public void validateFromAndTo(final LocalDateTime dateFrom, final LocalDateTime dateTo, final Errors errors) {
+		if (dateTo.isBefore(dateFrom)) {
 			LogUtil.error("DateTo is before DateFrom.");
 			errors.rejectValue("dateTo", "ballotBox.dateTo.before.dateFrom");
 		}
 
-		if (calendarTo.equals(calendarFrom)) {
+		if (dateTo.equals(dateFrom)) {
 			LogUtil.error("DateTo is equal to DateFrom.");
 			errors.rejectValue("dateTo", "ballotBox.dateTo.equals.dateFrom");
 		}
@@ -131,21 +126,11 @@ class BallotBoxDateRangesValidator {
 	 * @param electionEventTo Election Event date to.
 	 * @param errors          Filled, if the ballot box end date is greater than the election event end date.
 	 */
-	public void validateBallotBoxToAndElectionEventTo(final Date ballotBoxTo, final Date electionEventTo, final String ballotBoxTimeZone,
-			final Errors errors) {
-
-		final Calendar calendarBallotBoxTo = normalizeDate(ballotBoxTo);
-		final Calendar calendarElectionTo = normalizeDate(electionEventTo);
-
-		if (calendarBallotBoxTo.after(calendarElectionTo)) {
+	public void validateBallotBoxToAndElectionEventTo(final LocalDateTime ballotBoxTo, final LocalDateTime electionEventTo, final Errors errors) {
+		if (ballotBoxTo.isAfter(electionEventTo)) {
 			LogUtil.error("BallotBoxDateTo is after ElectionDateTo.");
 			errors.rejectValue("BallotBoxDateTo", "ballotBox.dateTo.after.election.dateTo");
-
-			final Date offsetAwareElectionEventDateTo = new Date(LocalDateTime.ofInstant(electionEventTo.toInstant(), ZoneId.of(ballotBoxTimeZone))
-					.toInstant(ZoneOffset.of(ZoneOffset.UTC.getId())).toEpochMilli());
-
-			final DateFormat formatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
-			errors.rejectValue("ElectionDateTo", formatter.format(offsetAwareElectionEventDateTo));
+			errors.rejectValue("ElectionDateTo", electionEventTo.format(DateTimeFormatter.ISO_DATE_TIME));
 		}
 	}
 

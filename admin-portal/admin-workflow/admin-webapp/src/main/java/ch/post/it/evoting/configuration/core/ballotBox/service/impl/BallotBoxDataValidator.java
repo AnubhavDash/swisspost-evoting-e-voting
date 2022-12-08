@@ -4,14 +4,10 @@
 package ch.post.it.evoting.configuration.core.ballotBox.service.impl;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.validator.routines.AbstractNumberValidator;
 import org.apache.commons.validator.routines.IntegerValidator;
-import org.joda.time.DateTimeZone;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.Errors;
@@ -33,7 +29,6 @@ import ch.post.it.evoting.backoffice.election.information.votingCardSet.service.
 import ch.post.it.evoting.backoffice.election.information.votingCardSet.service.bean.VotingCardSetData;
 import ch.post.it.evoting.configuration.core.commons.logging.LogUtil;
 import ch.post.it.evoting.configuration.core.commons.security.FieldStrictnessValidator;
-import ch.post.it.evoting.configuration.core.commons.validation.TimeZoneOffset;
 
 /**
  * The Class BallotBoxDataValidator.
@@ -160,16 +155,13 @@ public class BallotBoxDataValidator {
 	 * @param errors                       the errors
 	 * @param electionEventData
 	 */
-	public void validate(final CreateUpdateBallotBoxRequest createUpdateBallotBoxRequest, final Errors errors, final ElectionEventData electionEventData) {
+	public void validate(final CreateUpdateBallotBoxRequest createUpdateBallotBoxRequest, final Errors errors,
+			final ElectionEventData electionEventData) {
 
 		final String mode = createUpdateBallotBoxRequest.getMode();
 		validateTitle(createUpdateBallotBoxRequest.getTitle(), errors);
 		validateAlias(createUpdateBallotBoxRequest.getAlias(), mode, errors);
 		validateDescription(createUpdateBallotBoxRequest.getDescription(), mode, errors);
-
-		final String ballotBoxTimeZone = createUpdateBallotBoxRequest.getTimeZone();
-
-		validateTimeZone(ballotBoxTimeZone, errors);
 
 		validateTestBallotBox(createUpdateBallotBoxRequest.getTest(), errors);
 
@@ -180,9 +172,9 @@ public class BallotBoxDataValidator {
 		doBoundVotingCardSetIdsValidation(electionEventId, createUpdateBallotBoxRequest.getBoundVotingCardSetIds(), errors);
 
 		// Validate that the "From" date is before the "To" date.
-		final Date ballotBoxDateFrom = ballotBoxDateRangesValidator.validateDate("dateFrom", createUpdateBallotBoxRequest.getDateFrom(), errors);
+		final LocalDateTime ballotBoxDateFrom = ballotBoxDateRangesValidator.validateDate("dateFrom", createUpdateBallotBoxRequest.getDateFrom(), errors);
 
-		final Date ballotBoxDateTo = ballotBoxDateRangesValidator.validateDate("dateTo", createUpdateBallotBoxRequest.getDateTo(), errors);
+		final LocalDateTime ballotBoxDateTo = ballotBoxDateRangesValidator.validateDate("dateTo", createUpdateBallotBoxRequest.getDateTo(), errors);
 
 		if (ballotBoxDateFrom == null || ballotBoxDateTo == null) {
 			errors.rejectValue("date", "ballotBox.date.incorrect");
@@ -190,14 +182,8 @@ public class BallotBoxDataValidator {
 		} else {
 			ballotBoxDateRangesValidator.validateFromAndTo(ballotBoxDateFrom, ballotBoxDateTo, errors);
 			final List<ElectionEvent> electionEvents = electionEventData.getElectionEvents();
-			final Date offsetAwareBallotBoxDateTo = new Date(LocalDateTime.ofInstant(ballotBoxDateTo.toInstant(), ZoneId.of(ZoneOffset.UTC.getId()))
-					.toInstant(ZoneOffset.of(ballotBoxTimeZone)).toEpochMilli());
 			for (final ElectionEvent electionEvent : electionEvents) {
-				final Date offsetAwareElectionEventDateTo = new Date(
-						LocalDateTime.ofInstant(electionEvent.getDateTo().toInstant(), ZoneId.of(ZoneOffset.UTC.getId()))
-								.toInstant(ZoneOffset.of(electionEvent.getTimeZone())).toEpochMilli());
-				ballotBoxDateRangesValidator
-						.validateBallotBoxToAndElectionEventTo(offsetAwareBallotBoxDateTo, offsetAwareElectionEventDateTo, ballotBoxTimeZone, errors);
+				ballotBoxDateRangesValidator.validateBallotBoxToAndElectionEventTo(ballotBoxDateTo, electionEvent.getDateTo(), errors);
 			}
 		}
 
@@ -233,45 +219,6 @@ public class BallotBoxDataValidator {
 				break;
 			}
 		}
-	}
-
-	/**
-	 * Validate time zone.
-	 *
-	 * @param timeZone the time zone
-	 * @param errors   the errors
-	 */
-	void validateTimeZone(final String timeZone, final Errors errors) {
-
-		if (timeZone == null) {
-			LogUtil.error("Time zone is null.");
-			errors.rejectValue("timeZone", "ballotBox.timeZone.null");
-			return;
-		}
-
-		if (fieldStrictnessValidator.fieldContainsIllegalCharacter(timeZone)) {
-			LogUtil.error("Field contains illegal character.");
-			errors.rejectValue("timeZone", "ballotBox.timeZone.contains.illegal.character");
-			return;
-		}
-
-		try {
-			DateTimeZone.forID(timeZone);
-		} catch (final IllegalArgumentException e) {
-			LogUtil.error(e, "Time zone has invalid format.");
-			errors.rejectValue("timeZone", "ballotBox.timeZone.invalid.format");
-			return;
-		}
-
-		for (final TimeZoneOffset offset : TimeZoneOffset.values()) {
-
-			if (offset.getTimeZoneOffset().equals(timeZone)) {
-				return;
-			}
-		}
-
-		LogUtil.error("Time zone is not available.");
-		errors.rejectValue("timeZone", "ballotBox.timeZone.not.available");
 	}
 
 	/**

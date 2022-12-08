@@ -3,16 +3,11 @@
  */
 package ch.post.it.evoting.backoffice.election.information.commons.util;
 
-import java.math.BigInteger;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Date;
 
 import org.springframework.stereotype.Component;
-
-import ch.post.it.evoting.backoffice.election.information.model.entity.EncryptionParameters;
-import ch.post.it.evoting.cryptolib.api.exceptions.CryptoLibException;
-import ch.post.it.evoting.cryptolib.api.exceptions.GeneralCryptoLibException;
 
 /**
  * A helper class that is used when preparing the requests to generate the MixDec and Choice codes keys.

@@ -31,7 +31,6 @@ class ElectionEventDataImportTransformer {
 		createElectionEventRequest.setDescription(electionEventImport.getDescription());
 		createElectionEventRequest.setDateFrom(electionEventImport.getDateFrom());
 		createElectionEventRequest.setDateTo(electionEventImport.getDateTo());
-		createElectionEventRequest.setTimeZone(electionEventImport.getTimeZone());
 		createElectionEventRequest.setMode(MODE_TYPE.CREATE);
 		createElectionEventRequest.setSkipDefaultDataCreationSet(true);
 		createElectionEventRequest.setGracePeriod(electionEventImport.getGracePeriod());

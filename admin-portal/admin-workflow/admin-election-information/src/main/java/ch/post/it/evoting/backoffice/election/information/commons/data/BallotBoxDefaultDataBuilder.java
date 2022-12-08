@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.backoffice.election.information.commons.data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 import ch.post.it.evoting.backoffice.election.information.model.entity.Ballot;
 import ch.post.it.evoting.backoffice.election.information.model.entity.BallotBox;
@@ -25,5 +25,5 @@ public interface BallotBoxDefaultDataBuilder {
 	 * @return the ballot box
 	 */
 	BallotBox buildBallotBox(final ElectionEvent electionEvent, final ElectoralAuthority electoralAuthority, final Ballot ballot,
-			final Date currentDate);
+			final LocalDateTime currentDate);
 }

@@ -36,11 +36,6 @@ public class ElectionEventImport {
 	private String dateTo;
 
 	/**
-	 * The time zone.
-	 */
-	private String timeZone;
-
-	/**
 	 * The grace period.
 	 */
 	private String gracePeriod;
@@ -271,24 +266,6 @@ public class ElectionEventImport {
 	 */
 	public void setTranslations(final List<TranslationImport> translations) {
 		this.translations = translations;
-	}
-
-	/**
-	 * Gets the time zone.
-	 *
-	 * @return Returns the timeZone.
-	 */
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * Sets the time zone.
-	 *
-	 * @param timeZone The timeZone to set.
-	 */
-	public void setTimeZone(final String timeZone) {
-		this.timeZone = timeZone;
 	}
 
 	/**

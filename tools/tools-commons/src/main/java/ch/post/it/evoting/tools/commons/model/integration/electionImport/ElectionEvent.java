@@ -21,7 +21,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Generated("org.jsonschema2pojo")
-@JsonPropertyOrder({ "alias", "title", "description", "dateFrom", "dateTo", "gracePeriod", "timeZone", "ballots", "contests", "ballotBoxes",
+@JsonPropertyOrder({ "alias", "title", "description", "dateFrom", "dateTo", "gracePeriod", "ballots", "contests", "ballotBoxes",
 		"votingCardSets", "electoralAuthorities", "translations" })
 public class ElectionEvent implements Serializable {
 
@@ -44,9 +44,6 @@ public class ElectionEvent implements Serializable {
 
 	@JsonProperty("dateTo")
 	private String dateTo;
-
-	@JsonProperty("timeZone")
-	private String timeZone;
 
 	@JsonProperty("gracePeriod")
 	private int gracePeriod;
@@ -150,22 +147,6 @@ public class ElectionEvent implements Serializable {
 	@JsonProperty("dateTo")
 	public void setDateTo(String dateTo) {
 		this.dateTo = dateTo;
-	}
-
-	/**
-	 * @return The timeZone
-	 */
-	@JsonProperty("timeZone")
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * @param timeZone The timeZone
-	 */
-	@JsonProperty("timeZone")
-	public void setTimeZone(String timeZone) {
-		this.timeZone = timeZone;
 	}
 
 	/**

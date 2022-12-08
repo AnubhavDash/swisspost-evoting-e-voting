@@ -47,7 +47,7 @@ module.exports = function (gettextCatalog, translationService) {
 			wrapped = angular.fromJson(data);
 
 			_.map(wrapped.entities, function (el) {
-				el.modificationDate = moment(el.modificationDate).format(
+				el.modificationDate = moment(el.modificationDate.replace(/\[.{1,28}\]$/g, "")).format(
 					'DD/MM/YYYY HH:mm',
 				);
 				return el;

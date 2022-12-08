@@ -23,6 +23,8 @@ spec:
               mountPath: "/keystore-ro"
             - name: keystore-rw
               mountPath: "/home/evote/keystore"
+      nodeSelector:
+        hosttype: shared
       containers:
       - env:
         - name: JAVA_TOOL_OPTIONS
@@ -33,15 +35,15 @@ spec:
         - name: TZ
           value: Europe/Zurich
         - name: keystore_location
-          value: /data/appl/midw/tc/apache-tomcat-8.5.79/conf/keystore
+          value: /data/appl/midw/tc/apache-tomcat-8.5.84/conf/keystore
         - name: DB_ORACLE_DRIVERCLASSNAME
           value: {{ env_vars.deployment.database_driver }}
         - name: DB_ORACLE_URL
-          value: {{ env_vars.deployment.database_url }}
+          value: {{ env_secrets.admin_portal_database_url }}
         - name: DB_ORACLE_USERNAME
           value: {{ env_vars.deployment.database_user }}
         - name: DB_ORACLE_PASSWORD
-          value: {{ env_secrets.admin_portal_db_oracle_password }}
+          value: {{ env_secrets.admin_portal_database_password }}
         - name: DB_MODE
           value: oracle
         - name: IMPORT_STRATEGY
@@ -72,7 +74,7 @@ spec:
         - containerPort: {{ env_vars.deployment.debug_port }}
         volumeMounts:
           - name: keystore-rw
-            mountPath: "/data/appl/midw/tc/apache-tomcat-8.5.79/conf/keystore"
+            mountPath: "/data/appl/midw/tc/apache-tomcat-8.5.84/conf/keystore"
       hostname: {{ env_vars.name }}
       restartPolicy: Always
       serviceAccountName: ""

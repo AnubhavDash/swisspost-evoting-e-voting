@@ -12,7 +12,7 @@ import ch.post.it.evoting.cryptolib.certificates.bean.CertificateParameters;
 
 public class ServicesInput {
 
-	private Map<String, Set<CertificateParameters.Type>> serviceCertificateParameters;
+	private final Map<String, Set<CertificateParameters.Type>> serviceCertificateParameters;
 
 	@JsonCreator
 	public ServicesInput(Map<String, Set<CertificateParameters.Type>> serviceCertificateParameters) {

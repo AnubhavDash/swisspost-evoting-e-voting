@@ -8,7 +8,8 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Locale;
 
 import ch.post.it.evoting.backoffice.election.information.commons.locale.SupportedLocale;
@@ -30,10 +31,6 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 	 * The title.
 	 */
 	private final String title;
-	/**
-	 * The time zone.
-	 */
-	private final String timeZone;
 	/**
 	 * The date from.
 	 */
@@ -88,7 +85,6 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 		title = requestData.getTitle();
 		description = requestData.getDescription();
 		alias = requestData.getAlias();
-		timeZone = requestData.getTimeZone();
 		dateFrom = requestData.getDateFrom();
 		dateTo = requestData.getDateTo();
 		status = Status.NEW;
@@ -116,7 +112,6 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 		title = requestData.getTitle();
 		description = requestData.getDescription();
 		alias = requestData.getAlias();
-		timeZone = requestData.getTimeZone();
 		dateFrom = requestData.getDateFrom();
 		dateTo = requestData.getDateTo();
 		status = Status.NEW;
@@ -135,7 +130,7 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 	public ElectionEvent build() {
 
 		validateFields();
-		final Date now = new Date();
+		final LocalDateTime now = LocalDateTime.now();
 
 		if (electionEvent == null) {
 			electionEvent = new ElectionEvent();
@@ -152,7 +147,6 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 		electionEvent.setTitle(title.trim());
 		electionEvent.setAlias(alias);
 		electionEvent.setDescription(description);
-		electionEvent.setTimeZone(timeZone);
 		electionEvent.setDateFrom(getDateForString(dateFrom, languageTag));
 		electionEvent.setDateTo(getDateForString(dateTo, languageTag));
 		electionEvent.setLastModified(now);
@@ -199,7 +193,7 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 	 * @param languageTag the language tag e.g. en-UK
 	 * @return the date from string
 	 */
-	private Date getDateForString(final String dateStr, final String languageTag) {
+	private LocalDateTime getDateForString(final String dateStr, final String languageTag) {
 
 		final String dateFormat = SupportedLocale.getDateAndTimeFormatForLanguageTag(languageTag);
 
@@ -208,10 +202,10 @@ class ElectionEventBuilderImpl implements ElectionEventBuilder {
 		}
 
 		final DateFormat df = new SimpleDateFormat(dateFormat, Locale.forLanguageTag(languageTag));
-		Date date = null;
+		LocalDateTime date = null;
 
 		try {
-			date = df.parse(dateStr);
+			date = df.parse(dateStr).toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		} catch (final ParseException e) {
 			throw new ElectionEventException("Parse date exception " + dateStr, e);
 		}

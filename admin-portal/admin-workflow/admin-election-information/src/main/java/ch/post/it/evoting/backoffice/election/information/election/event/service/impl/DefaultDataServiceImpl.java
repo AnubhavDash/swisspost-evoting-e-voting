@@ -3,7 +3,9 @@
  */
 package ch.post.it.evoting.backoffice.election.information.election.event.service.impl;
 
-import java.util.Calendar;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -76,17 +78,19 @@ public class DefaultDataServiceImpl implements DefaultDataService {
 	@Transactional
 	public void createDefaultDataForElectionEvent(final String electionEventId) {
 
-		final ElectionEvent electionEvent = electionEventRepository.findById(electionEventId).orElseThrow(() -> new IllegalArgumentException("unknown election event id"));
+		final ElectionEvent electionEvent = electionEventRepository.findById(electionEventId)
+				.orElseThrow(() -> new IllegalArgumentException("unknown election event id"));
 
-		final Calendar now = Calendar.getInstance();
+		final LocalDateTime now = LocalDateTime.now();
+		final Date nowAsDate = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
 
-		final ElectoralAuthority electoralAuthority = electoralAuthorityDefaultDataBuilder.buildElectoralAuthority(electionEvent, now.getTime());
+		final ElectoralAuthority electoralAuthority = electoralAuthorityDefaultDataBuilder.buildElectoralAuthority(electionEvent, nowAsDate);
 
-		final Ballot ballot = ballotDefaultDataBuilder.buildBallot(electionEvent, now.getTime());
+		final Ballot ballot = ballotDefaultDataBuilder.buildBallot(electionEvent, nowAsDate);
 
-		final BallotBox ballotBox = ballotBoxDefaultDataBuilder.buildBallotBox(electionEvent, electoralAuthority, ballot, now.getTime());
+		final BallotBox ballotBox = ballotBoxDefaultDataBuilder.buildBallotBox(electionEvent, electoralAuthority, ballot, now);
 
-		final VotingCardSet votingCardSet = votingCardSetDefaultDataBuilder.buildVotingCardSet(electionEvent, ballotBox, now.getTime());
+		final VotingCardSet votingCardSet = votingCardSetDefaultDataBuilder.buildVotingCardSet(electionEvent, ballotBox, nowAsDate);
 
 		defaultDataSaver.saveEntities(electionEvent, electoralAuthority, ballot, ballotBox, votingCardSet);
 

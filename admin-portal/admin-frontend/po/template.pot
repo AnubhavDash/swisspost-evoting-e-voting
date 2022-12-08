@@ -4,8 +4,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Project-Id-Version: \n"
 
-#: app/config-election/election-event/edit.html:180
-#: app/config-election/election-event/edit.html:234
+#: app/config-election/election-event/edit.html:166
+#: app/config-election/election-event/edit.html:215
 msgid "(HH:MM)"
 msgstr ""
 
@@ -14,8 +14,8 @@ msgstr ""
 msgid "(No title)"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:157
-#: app/config-election/election-event/edit.html:211
+#: app/config-election/election-event/edit.html:143
+#: app/config-election/election-event/edit.html:192
 msgid "(dd/mm/yyyy)"
 msgstr ""
 
@@ -80,7 +80,7 @@ msgid "Add choice"
 msgstr ""
 
 #: app/config-election/admin-authority/edit.html:196
-#: app/config-election/ballot-box/edit.html:369
+#: app/config-election/ballot-box/edit.html:344
 #: app/config-election/ballot/edit.html:116
 #: app/config-election/ballot/edit.html:158
 #: app/config-election/contest/edit.html:100
@@ -181,7 +181,7 @@ msgstr ""
 #: app/config-election/voting-card-set/edit.html:57
 #: config-election/admin-authority/edit.js:339
 #: config-election/admin-authority/list.js:33
-#: config-election/ballot-box/edit.js:630
+#: config-election/ballot-box/edit.js:625
 #: config-election/ballot-box/list.js:89
 #: config-election/ballot/edit.js:387
 #: config-election/ballot/edit.js:423
@@ -249,41 +249,41 @@ msgstr ""
 msgid "Ballot"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:605
+#: config-election/ballot-box/edit.js:600
 #: config-election/ballot/edit.js:402
 #: config-election/electoral-authority/edit.js:435
 #: config-election/voting-card-set/edit.js:367
 msgid "Ballot Box"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:559
+#: config-election/ballot-box/edit.js:554
 msgid "Ballot Box deleted"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:66
+#: config-election/ballot-box/edit.js:64
 msgid "Ballot Box is already locked"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:320
+#: config-election/ballot-box/edit.js:318
 msgid "Ballot Box locked."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:329
-#: config-election/ballot-box/edit.js:453
+#: config-election/ballot-box/edit.js:327
+#: config-election/ballot-box/edit.js:449
 msgid "Ballot Box no longer exists."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:380
+#: config-election/ballot-box/edit.js:377
 msgid "Ballot Box saved."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:441
+#: config-election/ballot-box/edit.js:437
 msgid "Ballot Box updated successfully."
 msgstr ""
 
 #: app/config-election/ballot-box/list.html:1
 #: app/config-election/election-event/dashboard.html:184
-#: config-election/ballot-box/edit.js:599
+#: config-election/ballot-box/edit.js:594
 msgid "Ballot Boxes"
 msgstr ""
 
@@ -388,11 +388,11 @@ msgstr ""
 msgid "Candidates"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:70
+#: config-election/ballot-box/edit.js:68
 msgid "Cannot delete Ballot Box because it is bound to locked voting card sets."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:67
+#: config-election/ballot-box/edit.js:65
 msgid "Cannot delete Ballot Box because it is locked."
 msgstr ""
 
@@ -642,8 +642,8 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:237
-#: app/config-election/ballot-box/edit.html:300
+#: app/config-election/ballot-box/edit.html:222
+#: app/config-election/ballot-box/edit.html:280
 msgid "Date format dd/mm/yyyy"
 msgstr ""
 
@@ -692,7 +692,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:547
+#: config-election/ballot-box/edit.js:542
 msgid "Delete Ballot Box"
 msgstr ""
 
@@ -757,7 +757,7 @@ msgstr ""
 msgid "Delete contest(s)"
 msgstr ""
 
-#: config-election/election-event/edit.js:414
+#: config-election/election-event/edit.js:408
 msgid "Delete election event"
 msgstr ""
 
@@ -842,7 +842,7 @@ msgid "Do you really want to delete all {{entityPlural}}?"
 msgstr ""
 
 #: config-election/admin-authority/edit.js:430
-#: config-election/ballot-box/edit.js:542
+#: config-election/ballot-box/edit.js:537
 #: config-election/ballot/edit.js:499
 #: config-election/electoral-authority/edit.js:382
 #: services/contest.js:159
@@ -886,7 +886,7 @@ msgstr ""
 msgid "Do you really want to delete the {{votingCardSetsCount}} selected voting card set(s)?"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:532
+#: config-election/ballot-box/edit.js:527
 msgid "Do you really want to delete this Ballot Box?"
 msgstr ""
 
@@ -903,7 +903,7 @@ msgstr ""
 msgid "Do you really want to delete this contest?"
 msgstr ""
 
-#: config-election/election-event/edit.js:415
+#: config-election/election-event/edit.js:409
 msgid "Do you really want to delete this election event?"
 msgstr ""
 
@@ -948,7 +948,7 @@ msgstr ""
 msgid "Do you really want to lock {{numItems}} {{ name }}?"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:693
+#: config-election/ballot-box/edit.js:688
 msgid "Do you really want to mix the ballot box?"
 msgstr ""
 
@@ -956,7 +956,7 @@ msgstr ""
 msgid "Do you really want to mix the selected ballot boxes?"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:671
+#: config-election/ballot-box/edit.js:666
 msgid "Do you really want to save and lock this Ballot Box?"
 msgstr ""
 
@@ -973,7 +973,7 @@ msgstr ""
 msgid "Do you really want to save and lock this contest?"
 msgstr ""
 
-#: config-election/election-event/edit.js:449
+#: config-election/election-event/edit.js:443
 msgid "Do you really want to save and lock this election event?"
 msgstr ""
 
@@ -1034,16 +1034,16 @@ msgstr ""
 msgid "Election Event no longer exists."
 msgstr ""
 
-#: config-election/election-event/edit.js:168
+#: config-election/election-event/edit.js:167
 msgid "Election Event updated successfully."
 msgstr ""
 
 #: app/config-election/election-event/list.html:1
-#: config-election/election-event/edit.js:467
+#: config-election/election-event/edit.js:461
 msgid "Election Events"
 msgstr ""
 
-#: config-election/election-event/edit.js:424
+#: config-election/election-event/edit.js:418
 msgid "Election event deleted"
 msgstr ""
 
@@ -1059,7 +1059,7 @@ msgstr ""
 msgid "Election event not found."
 msgstr ""
 
-#: config-election/election-event/edit.js:367
+#: config-election/election-event/edit.js:361
 msgid "Election event saved."
 msgstr ""
 
@@ -1123,8 +1123,8 @@ msgstr ""
 msgid "Electoral officer"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:226
-#: app/config-election/election-event/edit.html:144
+#: app/config-election/ballot-box/edit.html:211
+#: app/config-election/election-event/edit.html:130
 msgid "Electronic voting period"
 msgstr ""
 
@@ -1144,24 +1144,24 @@ msgstr ""
 msgid "Enable write-ins"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:261
+#: app/config-election/election-event/edit.html:237
 msgid "Encryption Parameters"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:312
+#: app/config-election/ballot-box/edit.html:292
 msgid "End Date cannot be before the Election Event's Start Date."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:340
+#: app/config-election/ballot-box/edit.html:320
 msgid "End Time cannot be after the Election Event's End Time."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:337
+#: app/config-election/ballot-box/edit.html:317
 msgid "End Time cannot be before the Election Event's Start Time."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:300
-#: app/config-election/election-event/edit.html:210
+#: app/config-election/ballot-box/edit.html:280
+#: app/config-election/election-event/edit.html:191
 msgid "End date"
 msgstr ""
 
@@ -1170,13 +1170,13 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:739
+#: config-election/ballot-box/edit.js:734
 #: config-election/ballot-box/list.js:296
 #: config-election/voting-card/list.js:67
 msgid "Error connecting to the voting portal."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:571
+#: config-election/ballot-box/edit.js:566
 msgid "Error deleting Ballot Box."
 msgstr ""
 
@@ -1193,7 +1193,7 @@ msgstr ""
 msgid "Error deleting contest."
 msgstr ""
 
-#: config-election/election-event/edit.js:429
+#: config-election/election-event/edit.js:423
 msgid "Error deleting election event."
 msgstr ""
 
@@ -1209,7 +1209,7 @@ msgstr ""
 msgid "Error downloading. Please try again later."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:339
+#: config-election/ballot-box/edit.js:337
 msgid "Error locking Ballot Box"
 msgstr ""
 
@@ -1238,7 +1238,7 @@ msgstr ""
 msgid "Error locking contest"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:276
+#: config-election/ballot-box/edit.js:274
 msgid "Error saving Ballot Box."
 msgstr ""
 
@@ -1337,18 +1337,18 @@ msgstr ""
 msgid "Go to the Election event list"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:208
-#: app/config-election/election-event/edit.html:124
+#: app/config-election/ballot-box/edit.html:193
+#: app/config-election/election-event/edit.html:110
 msgid "Grace Period (in seconds)"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:200
-#: app/config-election/election-event/edit.html:116
+#: app/config-election/ballot-box/edit.html:185
+#: app/config-election/election-event/edit.html:102
 msgid "Grace period"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:265
-#: app/config-election/ballot-box/edit.html:325
+#: app/config-election/ballot-box/edit.html:250
+#: app/config-election/ballot-box/edit.html:305
 msgid "HH:MM"
 msgstr ""
 
@@ -1429,11 +1429,11 @@ msgid "Incorrect password."
 msgstr ""
 
 #: app/config-election/admin-authority/edit.html:184
-#: app/config-election/ballot-box/edit.html:359
+#: app/config-election/ballot-box/edit.html:334
 #: app/config-election/ballot/edit.html:106
 #: app/config-election/ballot/edit.html:148
 #: app/config-election/contest/edit.html:90
-#: app/config-election/election-event/edit.html:361
+#: app/config-election/election-event/edit.html:337
 #: app/config-election/electoral-authority/edit.html:156
 #: app/config-election/voting-card-set/edit.html:137
 #: app/user-account/user-account.html:103
@@ -1452,10 +1452,10 @@ msgstr ""
 msgid "Introduce the members of the Electoral Authority"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:248
-#: app/config-election/ballot-box/edit.html:309
-#: app/config-election/election-event/edit.html:168
-#: app/config-election/election-event/edit.html:222
+#: app/config-election/ballot-box/edit.html:233
+#: app/config-election/ballot-box/edit.html:289
+#: app/config-election/election-event/edit.html:154
+#: app/config-election/election-event/edit.html:203
 msgid "Invalid date."
 msgstr ""
 
@@ -1467,10 +1467,10 @@ msgstr ""
 msgid "Invalid file selected:"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:276
-#: app/config-election/ballot-box/edit.html:334
-#: app/config-election/election-event/edit.html:191
-#: app/config-election/election-event/edit.html:245
+#: app/config-election/ballot-box/edit.html:261
+#: app/config-election/ballot-box/edit.html:314
+#: app/config-election/election-event/edit.html:177
+#: app/config-election/election-event/edit.html:226
 msgid "Invalid time."
 msgstr ""
 
@@ -1512,7 +1512,7 @@ msgid "Last name"
 msgstr ""
 
 #: app/config-election/admin-authority/edit.html:195
-#: app/config-election/ballot-box/edit.html:368
+#: app/config-election/ballot-box/edit.html:343
 #: app/config-election/ballot/edit.html:115
 #: app/config-election/ballot/edit.html:157
 #: app/config-election/contest/components/contest-listandcandidates.tpl.html:171
@@ -1704,7 +1704,7 @@ msgstr ""
 msgid "Mix"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:696
+#: config-election/ballot-box/edit.js:691
 #: config-election/ballot-box/list.js:254
 msgid "Mix ballot box"
 msgstr ""
@@ -1749,7 +1749,7 @@ msgstr ""
 msgid "New contest"
 msgstr ""
 
-#: config-election/election-event/edit.js:190
+#: config-election/election-event/edit.js:189
 msgid "New election event"
 msgstr ""
 
@@ -1787,13 +1787,13 @@ msgstr ""
 
 #: config-election/admin-authority/edit.js:176
 #: config-election/admin-authority/edit.js:250
-#: config-election/ballot-box/edit.js:274
+#: config-election/ballot-box/edit.js:272
 #: config-election/ballot/edit.js:229
 #: config-election/ballot/edit.js:337
 #: config-election/contest/contest-base.ctrl.js:1090
 #: config-election/contest/contest-base.ctrl.js:903
-#: config-election/election-event/edit.js:180
-#: config-election/election-event/edit.js:373
+#: config-election/election-event/edit.js:179
+#: config-election/election-event/edit.js:367
 #: config-election/electoral-authority/edit.js:286
 #: config-election/electoral-authority/edit.js:350
 #: config-election/voting-card-set/edit.js:287
@@ -1821,7 +1821,7 @@ msgstr ""
 
 #: app/config-election/ballot-box/edit.html:141
 #: app/config-election/ballot-box/edit.html:170
-#: app/config-election/election-event/edit.html:380
+#: app/config-election/election-event/edit.html:356
 #: app/config-election/voting-card-set/edit.html:156
 msgid "No matches found for"
 msgstr ""
@@ -1888,8 +1888,8 @@ msgstr ""
 #: config-election/admin-authority/edit.js:228
 #: config-election/admin-authority/edit.js:240
 #: config-election/admin-authority/list.js:92
-#: config-election/ballot-box/edit.js:330
-#: config-election/ballot-box/edit.js:454
+#: config-election/ballot-box/edit.js:328
+#: config-election/ballot-box/edit.js:450
 #: config-election/ballot-box/list.js:159
 #: config-election/ballot-box/list.js:231
 #: config-election/ballot/edit.js:108
@@ -2030,16 +2030,16 @@ msgstr ""
 msgid "Please input the alias for this contest."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:306
+#: app/config-election/ballot-box/edit.html:286
 msgid "Please input the end date for this ballot box."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:219
+#: app/config-election/election-event/edit.html:200
 msgid "Please input the end date for this election event."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:331
-#: app/config-election/election-event/edit.html:242
+#: app/config-election/ballot-box/edit.html:311
+#: app/config-election/election-event/edit.html:223
 msgid "Please input the end time."
 msgstr ""
 
@@ -2047,8 +2047,8 @@ msgstr ""
 msgid "Please input the first name for this user."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:214
-#: app/config-election/election-event/edit.html:132
+#: app/config-election/ballot-box/edit.html:199
+#: app/config-election/election-event/edit.html:118
 msgid "Please input the grace period for this election event."
 msgstr ""
 
@@ -2071,16 +2071,16 @@ msgstr ""
 msgid "Please input the password for this user."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:245
+#: app/config-election/ballot-box/edit.html:230
 msgid "Please input the start date for this ballot box."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:165
+#: app/config-election/election-event/edit.html:151
 msgid "Please input the start date for this election event."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:273
-#: app/config-election/election-event/edit.html:188
+#: app/config-election/ballot-box/edit.html:258
+#: app/config-election/election-event/edit.html:174
 msgid "Please input the start time."
 msgstr ""
 
@@ -2151,7 +2151,7 @@ msgstr ""
 msgid "Please make sure that you have locked the related ballotbox(es)."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:334
+#: app/config-election/election-event/edit.html:310
 msgid "Please select Prime Numbers file signature."
 msgstr ""
 
@@ -2163,11 +2163,11 @@ msgstr ""
 msgid "Please select one role for this user."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:305
+#: app/config-election/election-event/edit.html:281
 msgid "Please select the Prime Numbers file."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:275
+#: app/config-election/election-event/edit.html:251
 msgid "Please select the encryption parameters file."
 msgstr ""
 
@@ -2204,7 +2204,7 @@ msgstr ""
 msgid "Regular"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:358
+#: app/config-election/election-event/edit.html:334
 msgid "Related Administration Board"
 msgstr ""
 
@@ -2221,7 +2221,7 @@ msgstr ""
 msgid "Related Election Event"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:356
+#: app/config-election/ballot-box/edit.html:331
 #: config-election/voting-card/list.js:41
 msgid "Related Voting Card Set"
 msgstr ""
@@ -2293,10 +2293,10 @@ msgid "Save"
 msgstr ""
 
 #: config-election/admin-authority/edit.js:490
-#: config-election/ballot-box/edit.js:672
+#: config-election/ballot-box/edit.js:667
 #: config-election/ballot/edit.js:552
 #: config-election/contest/contest-base.ctrl.js:1230
-#: config-election/election-event/edit.js:450
+#: config-election/election-event/edit.js:444
 #: config-election/electoral-authority/edit.js:514
 #: config-election/voting-card-set/edit.js:464
 msgid "Save and lock"
@@ -2332,11 +2332,11 @@ msgstr ""
 msgid "Select Election Event"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:295
+#: app/config-election/election-event/edit.html:271
 msgid "Select Prime Numbers file"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:324
+#: app/config-election/election-event/edit.html:300
 msgid "Select Prime Numbers file signature"
 msgstr ""
 
@@ -2348,7 +2348,7 @@ msgstr ""
 msgid "Select a ballot box"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:375
+#: app/config-election/election-event/edit.html:351
 msgid "Select an administration board"
 msgstr ""
 
@@ -2364,7 +2364,7 @@ msgstr ""
 msgid "Select election configuration file signature"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:265
+#: app/config-election/election-event/edit.html:241
 msgid "Select encryption parameters file"
 msgstr ""
 
@@ -2381,7 +2381,7 @@ msgstr ""
 msgid "Select one or several Election Events."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:363
+#: app/config-election/ballot-box/edit.html:338
 msgid "Select one or several Voting Card Sets."
 msgstr ""
 
@@ -2503,24 +2503,24 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:254
+#: app/config-election/ballot-box/edit.html:239
 msgid "Start Date cannot be after the Election Event's End Date."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:251
+#: app/config-election/ballot-box/edit.html:236
 msgid "Start Date cannot be before the Election Event's Start Date."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:282
+#: app/config-election/ballot-box/edit.html:267
 msgid "Start Time cannot be after the Election Event's End Time."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:279
+#: app/config-election/ballot-box/edit.html:264
 msgid "Start Time cannot be before the Election Event's Start Time."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:236
-#: app/config-election/election-event/edit.html:156
+#: app/config-election/ballot-box/edit.html:221
+#: app/config-election/election-event/edit.html:142
 msgid "Start date"
 msgstr ""
 
@@ -2535,7 +2535,7 @@ msgstr ""
 #: app/user-administration/edit.html:132
 #: config-election/admin-authority/edit.js:343
 #: config-election/admin-authority/list.js:37
-#: config-election/ballot-box/edit.js:634
+#: config-election/ballot-box/edit.js:629
 #: config-election/ballot/edit.js:391
 #: config-election/ballot/edit.js:427
 #: config-election/ballot/list.js:42
@@ -2609,7 +2609,7 @@ msgstr ""
 msgid "The alias is too long."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:721
+#: config-election/ballot-box/edit.js:716
 msgid "The ballot box was successfully mixed."
 msgstr ""
 
@@ -2621,7 +2621,7 @@ msgstr ""
 msgid "The description is too long."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:315
+#: app/config-election/ballot-box/edit.html:295
 msgid "The end date must not exceed the end date of the Election Event"
 msgstr ""
 
@@ -2638,7 +2638,7 @@ msgstr ""
 msgid "The grace period is too long."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:215
+#: app/config-election/ballot-box/edit.html:200
 msgid "The grace period must not exceed the grace period of the Election Event"
 msgstr ""
 
@@ -2724,7 +2724,7 @@ msgstr ""
 msgid "There are no {{entityPlural}} to lock."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:726
+#: config-election/ballot-box/edit.js:721
 msgid "There was an error mixing the ballot box."
 msgstr ""
 
@@ -2748,7 +2748,7 @@ msgstr ""
 msgid "There was an error updating the user."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:148
+#: app/config-election/election-event/edit.html:134
 msgid "These dates will be the default dates for the ballot boxes"
 msgstr ""
 
@@ -2757,7 +2757,7 @@ msgstr ""
 msgid "This Alias already exists. Please provide another one."
 msgstr ""
 
-#: config-election/ballot-box/edit.js:537
+#: config-election/ballot-box/edit.js:532
 msgid "This Ballot Box is connected to one or more entities."
 msgstr ""
 
@@ -2802,7 +2802,7 @@ msgstr ""
 msgid "This contest is connected to one or more entities."
 msgstr ""
 
-#: config-election/election-event/edit.js:406
+#: config-election/election-event/edit.js:400
 msgid "This election event could not be deleted because other entities are linked to it."
 msgstr ""
 
@@ -2850,16 +2850,11 @@ msgstr ""
 msgid "This voting card set is locked."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:264
-#: app/config-election/ballot-box/edit.html:325
-#: app/config-election/election-event/edit.html:179
-#: app/config-election/election-event/edit.html:233
+#: app/config-election/ballot-box/edit.html:249
+#: app/config-election/ballot-box/edit.html:305
+#: app/config-election/election-event/edit.html:165
+#: app/config-election/election-event/edit.html:214
 msgid "Time"
-msgstr ""
-
-#: app/config-election/ballot-box/edit.html:185
-#: app/config-election/election-event/edit.html:102
-msgid "Timezone"
 msgstr ""
 
 #: app/directives/timezones/timezones.html:2
@@ -2875,7 +2870,7 @@ msgstr ""
 #: app/config-election/voting-card-set/edit.html:40
 #: config-election/admin-authority/edit.js:335
 #: config-election/admin-authority/list.js:27
-#: config-election/ballot-box/edit.js:626
+#: config-election/ballot-box/edit.js:621
 #: config-election/ballot-box/list.js:83
 #: config-election/ballot/edit.js:383
 #: config-election/ballot/edit.js:419
@@ -2909,11 +2904,11 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: config-election/election-event/edit.js:405
+#: config-election/election-event/edit.js:399
 msgid "Unable to delete election event"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:334
+#: config-election/ballot-box/edit.js:332
 msgid "Unable to lock Ballot Box without a locked Ballot and Electoral Authority"
 msgstr ""
 
@@ -2930,7 +2925,7 @@ msgid "Unable to retrieve template file."
 msgstr ""
 
 #: app/config-election/admin-authority/edit.html:209
-#: app/config-election/ballot-box/edit.html:384
+#: app/config-election/ballot-box/edit.html:359
 #: app/config-election/ballot/edit.html:134
 #: app/config-election/ballot/edit.html:171
 #: app/config-election/contest/edit.html:113
@@ -2947,10 +2942,10 @@ msgid "Unlock"
 msgstr ""
 
 #: config-election/admin-authority/edit.js:486
-#: config-election/ballot-box/edit.js:670
+#: config-election/ballot-box/edit.js:665
 #: config-election/ballot/edit.js:548
 #: config-election/contest/contest-base.ctrl.js:1226
-#: config-election/election-event/edit.js:448
+#: config-election/election-event/edit.js:442
 #: config-election/electoral-authority/edit.js:510
 #: config-election/voting-card-set/edit.js:462
 msgid "Unsaved Changes"
@@ -2960,9 +2955,9 @@ msgstr ""
 msgid "Unset as initial page"
 msgstr ""
 
-#: app/config-election/election-event/edit.html:281
-#: app/config-election/election-event/edit.html:311
-#: app/config-election/election-event/edit.html:340
+#: app/config-election/election-event/edit.html:257
+#: app/config-election/election-event/edit.html:287
+#: app/config-election/election-event/edit.html:316
 #: app/templates/importDialog.html:16
 #: app/templates/importDialog.html:29
 #: app/templates/importDialog.html:47
@@ -3050,7 +3045,7 @@ msgstr ""
 msgid "Vote for lists only"
 msgstr ""
 
-#: config-election/ballot-box/edit.js:606
+#: config-election/ballot-box/edit.js:601
 #: config-election/voting-card-set/edit.js:366
 msgid "Voting Card Set"
 msgstr ""
@@ -3147,7 +3142,7 @@ msgstr ""
 msgid "You will be able to add Election Events once you save this Administration Board."
 msgstr ""
 
-#: app/config-election/ballot-box/edit.html:360
+#: app/config-election/ballot-box/edit.html:335
 msgid "You will be able to add Voting Card Sets once you save this ballot box."
 msgstr ""
 
@@ -3155,7 +3150,7 @@ msgstr ""
 msgid "You will be able to add a Ballot Box once you save this voting card set."
 msgstr ""
 
-#: app/config-election/election-event/edit.html:362
+#: app/config-election/election-event/edit.html:338
 msgid "You will be able to add administration boards once you save this election event."
 msgstr ""
 
@@ -3249,13 +3244,11 @@ msgstr ""
 
 #: app/config-election/admin-authority/edit.html:36
 #: app/config-election/ballot-box/edit.html:186
-#: app/config-election/ballot-box/edit.html:201
 #: app/config-election/ballot-box/edit.html:45
 #: app/config-election/ballot/edit.html:41
 #: app/config-election/election-event/edit.html:103
-#: app/config-election/election-event/edit.html:117
-#: app/config-election/election-event/edit.html:145
-#: app/config-election/election-event/edit.html:262
+#: app/config-election/election-event/edit.html:131
+#: app/config-election/election-event/edit.html:238
 #: app/config-election/election-event/edit.html:37
 #: app/config-election/electoral-authority/edit.html:42
 #: app/config-election/voting-card-set/edit.html:40

@@ -9,8 +9,10 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -91,16 +93,16 @@ public class VotingCardSetsAndBallotBoxesBindingProxyServiceImplTest {
 	@Before
 	public void setup() {
 
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		final ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 		ee.setAlias("Alias1");
 		ee.setStatus(Status.NEW);
 		ee.setDescription("dec1");
-		ee.setCreated(date.getTime());
-		ee.setLastModified(date.getTime());
+		ee.setCreated(date);
+		ee.setLastModified(date);
 		ee.setTitle("Title 1");
 
 		final VotingCardSet vcs1 = new VotingCardSet();
@@ -108,7 +110,7 @@ public class VotingCardSetsAndBallotBoxesBindingProxyServiceImplTest {
 		vcs1.setAlias("Alias1");
 		vcs1.setStatus(Status.NEW);
 		vcs1.setDescription("dec1");
-		vcs1.setLastModified(date.getTime());
+		vcs1.setLastModified(dateAsDate);
 		vcs1.setTitle("Title 1");
 		vcs1.setElectionEvent(ee);
 		vcs1.setRequestedVotingCardsNumber(1000);
@@ -118,7 +120,7 @@ public class VotingCardSetsAndBallotBoxesBindingProxyServiceImplTest {
 		vcs2.setAlias("Alias2");
 		vcs2.setStatus(Status.NEW);
 		vcs2.setDescription("dec2");
-		vcs2.setLastModified(date.getTime());
+		vcs2.setLastModified(dateAsDate);
 		vcs2.setTitle("Title 2");
 		vcs2.setElectionEvent(ee);
 		vcs2.setRequestedVotingCardsNumber(1000);

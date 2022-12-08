@@ -10,8 +10,11 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -717,22 +720,22 @@ public class BallotServiceImplTest {
 	 * @return the ballot
 	 */
 	private Ballot prepareBallot(final boolean locked) {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("desc1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final Ballot b1 = new Ballot();
 		b1.setId("1");
 		b1.setAlias("Alias1");
 		b1.setDescription("desc1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(electionEvent);
 		if (locked) {
@@ -750,22 +753,22 @@ public class BallotServiceImplTest {
 	 * @return the ballot
 	 */
 	private Ballot prepareBallot() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final Ballot b1 = new Ballot();
 		b1.setId("1");
 		b1.setAlias("Alias1");
 		b1.setDescription("dec1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(electionEvent);
 		b1.setStatus(Status.NEW);
@@ -777,22 +780,22 @@ public class BallotServiceImplTest {
 	 * Prepare ballots.
 	 */
 	private void prepareBallots() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final Ballot c1 = new Ballot();
 		c1.setId("1");
 		c1.setAlias("Alias1");
 		c1.setDescription("dec1");
-		c1.setLastModified(date.getTime());
+		c1.setLastModified(dateAsDate);
 		c1.setTitle("Title 1");
 		c1.setElectionEvent(electionEvent);
 		c1.setStatus(Status.NEW);
@@ -801,7 +804,7 @@ public class BallotServiceImplTest {
 		c2.setId("2");
 		c2.setAlias("Alias2");
 		c2.setDescription("dec2");
-		c2.setLastModified(date.getTime());
+		c2.setLastModified(dateAsDate);
 		c2.setTitle("Title 2");
 		c2.setElectionEvent(electionEvent);
 		c2.setStatus(Status.NEW);

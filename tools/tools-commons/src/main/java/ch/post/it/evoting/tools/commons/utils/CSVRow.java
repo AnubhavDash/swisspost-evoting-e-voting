@@ -8,5 +8,5 @@ package ch.post.it.evoting.tools.commons.utils;
  */
 public interface CSVRow {
 
-	public String[] getAttributesToBeWritten();
+	String[] getAttributesToBeWritten();
 }

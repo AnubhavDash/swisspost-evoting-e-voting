@@ -133,7 +133,6 @@ module.exports = function (
 			description: $scope.data.description,
 			dateFrom: $scope.data.dateFrom + ' ' + $scope.data.timeFrom,
 			dateTo: $scope.data.dateTo + ' ' + $scope.data.timeTo,
-			timeZone: $scope.data.timeZone,
 			boundAdministrationAuthorityId: $scope.adminAuthorityAC
 				.selectedAdminAuthority
 				? $scope.adminAuthorityAC.selectedAdminAuthority.value
@@ -188,7 +187,6 @@ module.exports = function (
 	$scope.creating = $state.current.name === 'election-event-new';
 	$scope.isLoading = false;
 	$scope.newElectionEventPlaceholder = gettext('New election event');
-	$scope.timeZones = {};
 	$scope.data = {
 		title: '',
 		alias: '',
@@ -198,7 +196,6 @@ module.exports = function (
 		timeFrom: '',
 		dateTo: '',
 		timeTo: '',
-		timeZone: null,
 	};
 	$scope.adminAuthorityAC = {
 		noCache: true,
@@ -315,8 +312,6 @@ module.exports = function (
 			'DD/MM/YYYY HH:mm',
 		);
 
-		$scope.aform.timezone.$setDirty();
-
 		if ($scope.data.dateTo && $scope.data.dateFrom) {
 			$scope.aform.dateTo.$setValidity(
 				'date',
@@ -335,7 +330,6 @@ module.exports = function (
 				newEvent.description = $scope.data.description;
 				newEvent.dateFrom = $scope.data.dateFrom + ' ' + $scope.data.timeFrom;
 				newEvent.dateTo = $scope.data.dateTo + ' ' + $scope.data.timeTo;
-				newEvent.timeZone = $scope.data.timeZone;
 				newEvent.gracePeriod = $scope.data.gracePeriod;
 
 				var upload = Upload.upload({

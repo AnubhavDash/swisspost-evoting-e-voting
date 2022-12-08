@@ -1,18 +1,24 @@
 ---
-
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ env_vars.name }}
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    kubernetes.io/ingress.class: haproxy
 spec:
   rules:
-    - host: mbor.dev.voting-system.pnet.ch
+{% if cluster == "dev-cluster" %}
+    - host: "{{ env_vars.name }}-{{ namespace }}.{{ env_vars.ingress.domain }}"
+{% else %}
+    - host: "{{ canton }}-mor.{{ env_vars.ingress.domain }}"
+{% endif %}
       http:
         paths:
-          - backend:
-              serviceName: {{ env_vars.name }}
-              servicePort: 6016
-            path: /
+        - backend:
+            service:
+              name: {{ env_vars.name }}
+              port: 
+                number: {{ env_vars.ingress.port }}
+          path: /
+          pathType: Prefix
 

@@ -39,11 +39,6 @@ public class BallotBoxImport {
 	private String dateTo;
 
 	/**
-	 * The time zone.
-	 */
-	private String timeZone;
-
-	/**
 	 * The test.
 	 */
 	private String test;
@@ -169,24 +164,6 @@ public class BallotBoxImport {
 	 */
 	public void setEntityId(final String entityId) {
 		this.entityId = entityId;
-	}
-
-	/**
-	 * Gets the time zone.
-	 *
-	 * @return Returns the timeZone.
-	 */
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * Sets the time zone.
-	 *
-	 * @param timeZone The timeZone to set.
-	 */
-	public void setTimeZone(final String timeZone) {
-		this.timeZone = timeZone;
 	}
 
 	/**

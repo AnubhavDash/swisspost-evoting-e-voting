@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.backoffice.election.information.commons.data.impl;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Component;
 
@@ -32,14 +32,13 @@ public class BallotBoxDefaultDataBuilderImpl implements BallotBoxDefaultDataBuil
 	 */
 	@Override
 	public BallotBox buildBallotBox(final ElectionEvent electionEvent, final ElectoralAuthority electoralAuthority, final Ballot ballot,
-			final Date currentDate) {
+			final LocalDateTime currentDate) {
 
 		final BallotBox ballotBox = new BallotBox();
 		ballotBox.setId(PrimaryKeyGenerator.generate());
 		ballotBox.setTitle("Default Ballot Box Title");
 		ballotBox.setAlias("Default Ballot Box Alias");
 		ballotBox.setDescription("Default Ballot Box Description");
-		ballotBox.setTimeZone(electionEvent.getTimeZone());
 		ballotBox.setCreated(currentDate);
 		ballotBox.setLastModified(currentDate);
 		ballotBox.setStatus(Status.NEW);

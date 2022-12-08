@@ -185,8 +185,9 @@ public class AttributesTransformer {
 		final String currentAttributeExtraDataType = attributeRESTData.getExtraDataType();
 
 		final List<ExtraDataTypeValue> extraDataTypeValuesOfCurrentType = extraDataTypeValues.stream()
-				.filter(x -> currentAttributeExtraDataType.equals(x.getType())).collect(Collectors.toList());
-		extraDataTypeValuesOfCurrentType.sort(EXTRA_DATA_TYPE_VALUE_COMPARATOR);
+				.filter(x -> currentAttributeExtraDataType.equals(x.getType()))
+				.sorted(EXTRA_DATA_TYPE_VALUE_COMPARATOR)
+				.collect(Collectors.toList());
 
 		if (!extraDataTypeValuesOfCurrentType.isEmpty()) {
 

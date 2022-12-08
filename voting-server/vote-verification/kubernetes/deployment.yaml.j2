@@ -16,15 +16,8 @@ spec:
       labels:
         app: {{ env_vars.name }}
     spec:
-      initContainers:
-        - name: init-keystore
-          image: busybox:1.28
-          command: [ 'sh', '-c', "cp /system-password-ro/* /data/appl/tomee/conf/password/tenant/ && chmod u+rw /data/appl/tomee/conf/password/tenant/*" ]
-          volumeMounts:
-          - name: system-password-ro
-            mountPath: "/system-password-ro"
-          - name: system-password-rw
-            mountPath: "/data/appl/tomee/conf/password/tenant"
+      nodeSelector:
+        hosttype: shared
       containers:
       - env:
         - name: TC_HTTP_PORT
@@ -47,9 +40,9 @@ spec:
         - name: DATABASE_DRIVER
           value: {{ env_vars.deployment.database_driver }}
         - name: DATABASE_PASSWORD
-          value: {{ env_secrets. vote_verification_database_password }}
+          value: {{ env_secrets.vote_verification_database_password }}
         - name: DATABASE_URL
-          value: {{ env_vars.deployment.database_url }}
+          value: {{ env_secrets.vote_verification_database_url }}
         - name: DATABASE_USER
           value: {{ env_vars.deployment.database_user }}
         - name: ELECTION_INFORMATION_CONTEXT_URL
@@ -83,8 +76,6 @@ spec:
         volumeMounts:
           - name: signed-http-headers-certs-configmap
             mountPath: /home/evote/keystore
-          - name: system-password-rw
-            mountPath: /data/appl/tomee/conf/password/tenant/
           - name: keystore-ro
             mountPath: "/keystore-ro"
       hostname: {{ env_vars.name }}
@@ -94,11 +85,7 @@ spec:
         - name: signed-http-headers-certs-configmap
           configMap:
             name: signed-http-headers-certs-configmap
-        - name: system-password-rw
-          emptyDir : {}
-        - name: system-password-ro
-          configMap:
-            name: {{ env_vars.name }}-system-keystore-password-configmap
         - name: keystore-ro
           configMap:
             name: vote-verification-signing-keystore
+

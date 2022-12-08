@@ -17,7 +17,7 @@ public interface InstallTenantClient {
 	/**
 	 * The Constant PARAMETER_VALUE_TENANT_ID.
 	 */
-	public static final String PARAMETER_VALUE_TENANT_ID = "tenantId";
+	String PARAMETER_VALUE_TENANT_ID = "tenantId";
 
 	String HEADER_X_TRACKING_ID = "X-Request-ID";
 

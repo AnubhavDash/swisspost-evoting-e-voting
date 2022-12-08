@@ -53,7 +53,7 @@ public class OneTimeFileManager {
 			deleteFileIfExists(otfPath);
 
 		} else {
-			LogUtil.error("One Time File does NOT exists on path: " + otfPath.toAbsolutePath().toString());
+			LogUtil.error("One Time File does NOT exists on path: " + otfPath.toAbsolutePath());
 			password = "".toCharArray();
 		}
 
@@ -85,7 +85,7 @@ public class OneTimeFileManager {
 		try {
 			Files.delete(pathOfFileToDelete);
 		} catch (final IOException e) {
-			LogUtil.warn(e, "non-fatal error - failed to delete file: " + pathOfFileToDelete.toAbsolutePath().toString());
+			LogUtil.warn(e, "non-fatal error - failed to delete file: " + pathOfFileToDelete.toAbsolutePath());
 			return false;
 		}
 		return true;

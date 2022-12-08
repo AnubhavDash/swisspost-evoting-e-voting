@@ -5,6 +5,7 @@ package ch.post.it.evoting.config.cli;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Map;
@@ -60,10 +61,10 @@ public class InstallPlatformCommand implements Command {
 		} catch (IOException e) {
 			throw new InstallPlatformCommandException("Error while trying to obtain path of services properties file", e);
 		}
-		LOGGER.info("Path of services properties file: " + servicesPropertiesPath.toString());
+		LOGGER.info("Path of services properties file: " + servicesPropertiesPath);
 
 		Path pathPlatformRootCa = Paths.get(platformRootCaCertPath).toAbsolutePath();
-		LOGGER.info("Path of platform root CA certificate: " + pathPlatformRootCa.toString());
+		LOGGER.info("Path of platform root CA certificate: " + pathPlatformRootCa);
 		String platformRootCaAsPem;
 		try {
 			platformRootCaAsPem = getPlatformRootCaAsPem(pathPlatformRootCa);
@@ -96,7 +97,7 @@ public class InstallPlatformCommand implements Command {
 	private String getPlatformRootCaAsPem(final Path path) throws IOException {
 
 		FileInputStream fisTargetFile = new FileInputStream(path.toFile());
-		return IOUtils.toString(fisTargetFile, "UTF-8");
+		return IOUtils.toString(fisTargetFile, StandardCharsets.UTF_8);
 	}
 
 	private boolean installPlatformOnAllContexts(final String platformRootCaAsPem, final String platformRootIssuerCaPEM,

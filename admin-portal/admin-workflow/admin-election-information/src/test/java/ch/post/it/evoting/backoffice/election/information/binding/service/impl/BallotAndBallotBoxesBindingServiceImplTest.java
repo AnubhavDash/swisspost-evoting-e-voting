@@ -10,9 +10,9 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -255,7 +255,7 @@ public class BallotAndBallotBoxesBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		BallotBox ballotBox1 = new BallotBox();
 		ballotBox1.setId("1");
@@ -333,7 +333,7 @@ public class BallotAndBallotBoxesBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		BallotBox ballotBox1 = new BallotBox();
 		ballotBox1.setId("1");
@@ -408,7 +408,7 @@ public class BallotAndBallotBoxesBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		BallotBox ballotBox1 = new BallotBox();
 		ballotBox1.setId("1");

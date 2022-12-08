@@ -15,6 +15,8 @@ spec:
       labels:
         app: control-component-1
     spec:
+      nodeSelector:
+        hosttype: dedicated
       containers:
         - env:
             - name: JAVA_TOOL_OPTIONS
@@ -51,7 +53,7 @@ spec:
             - name: SPRING_RABBITMQ_HOST
               value: message-broker
             - name: SPRING_RABBITMQ_PASSWORD
-              value: {{ env_secrets.cc1_spring_rabbitmq_password }}
+              value: {{ env_secrets.cc1_share_rabbitmq_password }}
             - name: SPRING_RABBITMQ_PORT
               value: "5671"
             - name: SPRING_RABBITMQ_USERNAME

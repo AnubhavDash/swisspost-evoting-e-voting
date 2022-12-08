@@ -11,8 +11,11 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -611,16 +614,16 @@ public class ElectionEventServiceImplTest {
 	 * Prepare election events.
 	 */
 	private void prepareElectionEvents() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, Calendar.JANUARY, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		final ElectionEvent e1 = new ElectionEvent();
 		e1.setId("1");
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 
 		final ElectionEvent e2 = new ElectionEvent();
@@ -628,8 +631,8 @@ public class ElectionEventServiceImplTest {
 		e2.setAlias("Alias2");
 		e2.setStatus(Status.NEW);
 		e2.setDescription("dec2");
-		e2.setCreated(date.getTime());
-		e2.setLastModified(date.getTime());
+		e2.setCreated(date);
+		e2.setLastModified(date);
 		e2.setTitle("Title 2");
 
 		events.add(e1);
@@ -642,15 +645,16 @@ public class ElectionEventServiceImplTest {
 	 * @return the election event
 	 */
 	private ElectionEvent prepareElectionEvent() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, Calendar.JANUARY, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
+
 		final ElectionEvent e1 = new ElectionEvent();
 		e1.setId("1");
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 		return e1;
 	}

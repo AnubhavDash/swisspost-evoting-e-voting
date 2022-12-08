@@ -114,7 +114,6 @@ public class ElectionEventListResourceWithPaginationAssembly {
 		electionEventResource.setAlias(electionEvent.getAlias() == null ? "" : electionEvent.getAlias());
 		electionEventResource.setDescription(electionEvent.getDescription() == null ? "" : electionEvent.getDescription());
 		electionEventResource.setStatus(electionEvent.getStatus().getStatusKeyWord());
-		electionEventResource.setTimeZone(electionEvent.getTimeZone());
 
 		electionEventResource.setModificationDate(DateTimeHelper.getDateFormattedToUTCWithISO(electionEvent.getLastModified()));
 

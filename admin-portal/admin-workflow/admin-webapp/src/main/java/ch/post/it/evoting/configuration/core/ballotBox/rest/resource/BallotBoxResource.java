@@ -46,11 +46,6 @@ public class BallotBoxResource {
 	private String description;
 
 	/**
-	 * The time zone.
-	 */
-	private String timeZone;
-
-	/**
 	 * The date from.
 	 */
 	private String dateFrom;
@@ -206,24 +201,6 @@ public class BallotBoxResource {
 	 */
 	public void setDescription(final String description) {
 		this.description = description;
-	}
-
-	/**
-	 * Gets the time zone.
-	 *
-	 * @return the time zone
-	 */
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * Sets the time zone.
-	 *
-	 * @param timeZone the new time zone
-	 */
-	public void setTimeZone(final String timeZone) {
-		this.timeZone = timeZone;
 	}
 
 	/**

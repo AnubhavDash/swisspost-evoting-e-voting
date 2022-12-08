@@ -6,7 +6,8 @@ package ch.post.it.evoting.backoffice.election.information.commons.data.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.util.Calendar;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 
 import org.junit.Test;
@@ -35,8 +36,8 @@ public class VotingCardSetDefaultDataBuilderImplTest {
 	public void testBuildVotingCardSet() {
 
 		/* Preparation */
-		final Calendar now = Calendar.getInstance();
-		final Date currentDate = now.getTime();
+		final LocalDateTime now = LocalDateTime.now();
+		final Date nowAsDate = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("T1");
@@ -47,14 +48,14 @@ public class VotingCardSetDefaultDataBuilderImplTest {
 		electionEvent.setTitle("eet");
 		electionEvent.setAlias("eea");
 		electionEvent.setDescription("eed");
-		electionEvent.setCreated(currentDate);
-		electionEvent.setLastModified(currentDate);
-		electionEvent.setDateFrom(currentDate);
-		electionEvent.setDateTo(currentDate);
+		electionEvent.setCreated(now);
+		electionEvent.setLastModified(now);
+		electionEvent.setDateFrom(now);
+		electionEvent.setDateTo(now);
 		electionEvent.setTenant(tenant);
 		electionEvent.setGracePeriod(5555);
 		/* Execution */
-		final VotingCardSet votingCardSet = classUnderTest.buildVotingCardSet(electionEvent, new BallotBox(), currentDate);
+		final VotingCardSet votingCardSet = classUnderTest.buildVotingCardSet(electionEvent, new BallotBox(), nowAsDate);
 
 		/* Verification */
 		assertNotNull(votingCardSet);
@@ -63,8 +64,8 @@ public class VotingCardSetDefaultDataBuilderImplTest {
 		assertEquals("Default VCS Alias", votingCardSet.getAlias());
 		assertEquals("Default Voting Card Set Description", votingCardSet.getDescription());
 		assertEquals(Status.NEW, votingCardSet.getStatus());
-		assertEquals(currentDate, votingCardSet.getCreated());
-		assertEquals(currentDate, votingCardSet.getLastModified());
+		assertEquals(nowAsDate, votingCardSet.getCreated());
+		assertEquals(nowAsDate, votingCardSet.getLastModified());
 		assertEquals(electionEvent, votingCardSet.getElectionEvent());
 		assertEquals(new Integer(2), votingCardSet.getRequestedVotingCardsNumber());
 		assertNotNull(votingCardSet.getBallotBox());

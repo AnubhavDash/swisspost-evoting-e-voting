@@ -99,20 +99,6 @@
 			<h2 class="md-headline" translate>Specific fields</h2>
 
 			<h3 class="hd-subsection">
-				<translate>Timezone</translate>
-				<span class="text-mandatory" translate>mandatory</span></h3>
-
-			<div class="layout-row">
-				<div>
-
-					<timezones ng-model="timeZones"></timezones>
-
-				</div>
-			</div>
-
-			<hr>
-
-			<h3 class="hd-subsection">
 				<span translate>Grace period</span>
 				<span class="text-mandatory" translate>mandatory</span>
 			</h3>
@@ -194,11 +180,6 @@
 					</md-input-container>
 
 				</div>
-				<div class="flex-30">
-
-					<local-time date="data.dateFrom" time="data.timeFrom" time-zone="data.timeZone"></local-time>
-
-				</div>
 			</div>
 
 			<div class="layout-row layout-grid">
@@ -246,11 +227,6 @@
 							</ng-message>
 						</ng-messages>
 					</md-input-container>
-
-				</div>
-				<div class="flex-30">
-
-					<local-time date="data.dateTo" time="data.timeTo" time-zone="data.timeZone"></local-time>
 
 				</div>
 			</div>

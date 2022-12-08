@@ -9,6 +9,8 @@ import static org.junit.Assert.assertNull;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -43,7 +45,6 @@ import ch.post.it.evoting.backoffice.election.information.votingCardSet.service.
 import ch.post.it.evoting.backoffice.election.information.votingCardSet.service.bean.VotingCardSetData;
 import ch.post.it.evoting.configuration.core.commons.error.CustomAbstractBindingResult;
 import ch.post.it.evoting.configuration.core.commons.security.FieldStrictnessValidator;
-import ch.post.it.evoting.configuration.core.commons.validation.TimeZoneOffset;
 
 /**
  * The Class BallotBoxDataValidatorTest.
@@ -135,7 +136,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setGracePeriod("4444");
@@ -148,12 +148,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -185,7 +184,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/07/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -198,8 +196,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("22/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("22/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
@@ -237,7 +235,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/07/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -250,8 +247,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("22/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("22/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
@@ -289,7 +286,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -301,12 +297,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -337,7 +332,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -355,12 +349,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -390,7 +383,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -402,12 +394,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -437,7 +428,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -449,12 +439,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -486,7 +475,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -499,12 +487,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -535,7 +522,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -548,12 +534,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -587,7 +572,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setAlias("alias0000000000000000000000000000000000000000000000");
 		requestData.setDescription(
 				"description0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
-		requestData.setTimeZone("+04:00");
 		requestData.setElectionEventId(electionEventId);
 		requestData.setTest("false");
 		requestData.setGracePeriod("4444");
@@ -597,16 +581,15 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
-		requestData.setDateFrom(df.format(dateFrom));
-		requestData.setDateTo(df.format(dateTo));
+		requestData.setDateFrom(df.format(Date.from(dateFrom.atZone(ZoneId.systemDefault()).toInstant())));
+		requestData.setDateTo(df.format(Date.from(dateTo.atZone(ZoneId.systemDefault()).toInstant())));
 
 		// Expectations
 		Mockito.when(mockBallotBoxDateRangesValidator.validateDate(Mockito.anyString(), Mockito.anyString(), Mockito.any()))
@@ -638,7 +621,6 @@ public class BallotBoxDataValidatorTest {
 		requestData = new CreateUpdateBallotBoxRequest();
 		requestData.setMode("update");
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 		requestData.setTest("false");
 		requestData.setGracePeriod("4444");
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
@@ -647,16 +629,15 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
-		requestData.setDateFrom(df.format(dateFrom));
-		requestData.setDateTo(df.format(dateTo));
+		requestData.setDateFrom(df.format(Date.from(dateFrom.atZone(ZoneId.systemDefault()).toInstant())));
+		requestData.setDateTo(df.format(Date.from(dateTo.atZone(ZoneId.systemDefault()).toInstant())));
 
 		// Expectations
 		Mockito.when(mockBallotBoxDateRangesValidator.validateDate(Mockito.anyString(), Mockito.anyString(), Mockito.any()))
@@ -689,7 +670,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle(" ");
 		requestData.setMode("update");
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 		requestData.setTest("false");
 		requestData.setGracePeriod("4444");
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
@@ -698,16 +678,15 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
-		requestData.setDateFrom(df.format(dateFrom));
-		requestData.setDateTo(df.format(dateTo));
+		requestData.setDateFrom(df.format(Date.from(dateFrom.atZone(ZoneId.systemDefault()).toInstant())));
+		requestData.setDateTo(df.format(Date.from(dateTo.atZone(ZoneId.systemDefault()).toInstant())));
 
 		// Expectations
 		Mockito.when(mockBallotBoxDateRangesValidator.validateDate(Mockito.anyString(), Mockito.anyString(), Mockito.any()))
@@ -740,7 +719,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("<Tit>le<");
 		requestData.setAlias("a<li>as");
 		requestData.setDescription("<description>");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -752,12 +730,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -791,7 +768,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -805,12 +781,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -824,31 +799,30 @@ public class BallotBoxDataValidatorTest {
 		classUnderTest.validate(requestData, customAbstractBindingResult, electionEventData);
 
 		// Verifications
-		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
-		assertEquals("ballotBox.bind.ballot.error.in.finding", customAbstractBindingResult.getFieldError("ballotId").getCode());
-	}
+  		assertEquals(1, customAbstractBindingResult.getFieldErrors().size());
+  		assertEquals("ballotBox.bind.ballot.error.in.finding", customAbstractBindingResult.getFieldError("ballotId").getCode());
+  	}
 
-	/**
-	 * Test validate with errors5 create mode and bind ballot.
-	 *
-	 * @throws ParseException the parse exception
-	 */
-	@Test
-	public void testValidateWithErrors5CreateModeAndBindBallot() throws ParseException {
-		// Preparation
-		final String electionEventId = "1";
+  	/**
+  	 * Test validate with errors5 create mode and bind ballot.
+  	 *
+  	 * @throws ParseException the parse exception
+  	 */
+  	@Test
+  	public void testValidateWithErrors5CreateModeAndBindBallot() throws ParseException {
+  		// Preparation
+  		final String electionEventId = "1";
 
-		requestData = new CreateUpdateBallotBoxRequest();
-		requestData.setTitle("Title");
-		requestData.setAlias("alias");
-		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
-		requestData.setDateFrom("22/05/2015 10:15");
-		requestData.setDateTo("15/06/2015 19:15");
-		requestData.setMode("create");
-		requestData.setBoundBallotId("1");
-		requestData.setElectionEventId(electionEventId);
-		requestData.setTest("false");
+  		requestData = new CreateUpdateBallotBoxRequest();
+  		requestData.setTitle("Title");
+  		requestData.setAlias("alias");
+  		requestData.setDescription("description");
+  		requestData.setDateFrom("22/05/2015 10:15");
+  		requestData.setDateTo("15/06/2015 19:15");
+  		requestData.setMode("create");
+  		requestData.setBoundBallotId("1");
+  		requestData.setElectionEventId(electionEventId);
+  		requestData.setTest("false");
 		requestData.setGracePeriod("4444");
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -856,15 +830,14 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
-		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
+		electionEventData.getElectionEvents().add(electionEvent);
 		Mockito.when(mockBallotBoxDateRangesValidator.validateDate(Mockito.anyString(), Mockito.anyString(), Mockito.any()))
 				.thenReturn(dateFrom);
 
@@ -893,7 +866,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -907,12 +879,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		final BallotData ballotData = new BallotData();
@@ -953,7 +924,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -967,12 +937,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		final BallotData ballotData = new BallotData();
@@ -1010,7 +979,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -1025,12 +993,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -1064,7 +1031,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("create");
@@ -1079,10 +1045,9 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEventData electionEventData = new ElectionEventData();
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
-		electionEvent.setTimeZone("+00:00");
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
@@ -1120,7 +1085,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -1135,12 +1099,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		final BallotData ballotData = new BallotData();
@@ -1192,7 +1155,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setMode("update");
@@ -1208,12 +1170,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		final BallotData ballotData = new BallotData();
@@ -1259,7 +1220,6 @@ public class BallotBoxDataValidatorTest {
 		requestData.setTitle("Title");
 		requestData.setAlias("alias");
 		requestData.setDescription("description");
-		requestData.setTimeZone("+04:00");
 		requestData.setDateFrom("22/05/2015 10:15");
 		requestData.setDateTo("15/06/2015 19:15");
 		requestData.setElectionEventId(electionEventId);
@@ -1271,12 +1231,11 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEvent.setGracePeriod(5555);
-		electionEvent.setTimeZone("+00:00");
 		electionEventData.getElectionEvents().add(electionEvent);
 
 		// Expectations
@@ -1313,8 +1272,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -1329,7 +1288,6 @@ public class BallotBoxDataValidatorTest {
 		boundVotingCardSetIds.add("vcs1");
 		requestData.setBoundVotingCardSetIds(boundVotingCardSetIds);
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -1377,8 +1335,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -1392,7 +1350,6 @@ public class BallotBoxDataValidatorTest {
 		boundVotingCardSetIds.add("vcs1");
 		requestData.setBoundVotingCardSetIds(boundVotingCardSetIds);
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -1436,8 +1393,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -1451,7 +1408,6 @@ public class BallotBoxDataValidatorTest {
 		boundVotingCardSetIds.add("vcs1");
 		requestData.setBoundVotingCardSetIds(boundVotingCardSetIds);
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -1496,8 +1452,8 @@ public class BallotBoxDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -1511,7 +1467,6 @@ public class BallotBoxDataValidatorTest {
 		boundVotingCardSetIds.add("vcs1");
 		requestData.setBoundVotingCardSetIds(boundVotingCardSetIds);
 		requestData.setElectionEventId(electionEventId);
-		requestData.setTimeZone("+04:00");
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
@@ -1537,75 +1492,6 @@ public class BallotBoxDataValidatorTest {
 		}
 
 		assertNull(fe);
-	}
-
-	/**
-	 * Test time zone correct.
-	 */
-	@Test
-	public void testTimeZoneCorrect() {
-
-		// preparation
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		// executing
-		for (final TimeZoneOffset offset : TimeZoneOffset.values()) {
-			classUnderTest.validateTimeZone(offset.getTimeZoneOffset(), customAbstractBindingResult);
-		}
-
-		// verifying
-		assertEquals(false, customAbstractBindingResult.hasErrors());
-	}
-
-	/**
-	 * Test time zone invalid.
-	 */
-	@Test
-	public void testTimeZoneInvalid() {
-
-		// preparation
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		// executing
-		classUnderTest.validateTimeZone("+24:00", customAbstractBindingResult);
-
-		// verifying
-		final FieldError fieldError = customAbstractBindingResult.getFieldError("timeZone");
-		assertEquals("ballotBox.timeZone.invalid.format", fieldError.getCode());
-	}
-
-	/**
-	 * Test time zone null.
-	 */
-	@Test
-	public void testTimeZoneNull() {
-
-		// preparation
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		// executing
-		classUnderTest.validateTimeZone(null, customAbstractBindingResult);
-
-		// verifying
-		final FieldError fieldError = customAbstractBindingResult.getFieldError("timeZone");
-		assertEquals("ballotBox.timeZone.null", fieldError.getCode());
-	}
-
-	/**
-	 * Test time zone not available.
-	 */
-	@Test
-	public void testTimeZoneNotAvailable() {
-
-		// preparation
-		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
-
-		// executing
-		classUnderTest.validateTimeZone("+04:33", customAbstractBindingResult);
-
-		// verifying
-		final FieldError fieldError = customAbstractBindingResult.getFieldError("timeZone");
-		assertEquals("ballotBox.timeZone.not.available", fieldError.getCode());
 	}
 
 	/**

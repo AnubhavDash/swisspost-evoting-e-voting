@@ -4,19 +4,19 @@ kind: ConfigMap
 metadata:
   name: {{ env_vars.name }}-configmap
 binaryData:
-  AP.p12: {{ env_secrets.admin_portal_p12 }} 
+  AP.p12: {{ env_secrets.admin_portal_keystore }} 
 data:
   CPR_signing.pem: |
 {% block cpr_signing %}
   {% filter indent(width=4) %}
-  {{ env_secrets.admin_portal_cpr_signing | b64decode }}
+  {{ env_secrets.share_cpr_signing_cert | b64decode }}
   {% endfilter %}
 {% endblock %}
 
   SDM_signing.pem: |
 {% block sdm_signing %}
   {% filter indent(width=4) %}
-  {{ env_secrets.admin_portal_sdm_signing | b64decode }}
+  {{ env_secrets.share_sdm_signing_cert | b64decode }}
   {% endfilter %}
 {% endblock %}
 
@@ -68,7 +68,7 @@ data:
     private-key.alias.prefix.serv=srv
 rootCA.pem: |
   {% filter indent(width=4) %}
-  {{ env_secrets.admin_portal_rootCA |  b64decode}}
+  {{ env_secrets.share_rootCA |  b64decode}}
   {% endfilter %}
 
 

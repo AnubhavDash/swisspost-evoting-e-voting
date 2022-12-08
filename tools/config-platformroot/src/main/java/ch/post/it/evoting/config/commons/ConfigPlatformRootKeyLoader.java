@@ -20,7 +20,7 @@ public class ConfigPlatformRootKeyLoader {
 
 	private static final NodeIdentifier THIS_NODE = NodeIdentifier.CONFIG_PLATFORM_ROOT;
 
-	private KeystoreReader keystoreReader;
+	private final KeystoreReader keystoreReader;
 
 	private ConfigPlatformRootKeyLoader() {
 		keystoreReader = new KeystoreReaderFactory().getInstance();

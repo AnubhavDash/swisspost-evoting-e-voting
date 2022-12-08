@@ -3,8 +3,7 @@
  */
 package ch.post.it.evoting.backoffice.election.information.election.event.service.impl;
 
-import java.util.Calendar;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -109,8 +108,7 @@ public class DefaultDataSaverTest {
 	public void testSaveEntities() {
 
 		/* Preparation */
-		final Calendar now = Calendar.getInstance();
-		final Date currentDate = now.getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("T1");
@@ -123,10 +121,10 @@ public class DefaultDataSaverTest {
 		electionEvent.setTitle("eet");
 		electionEvent.setAlias("eea");
 		electionEvent.setDescription("eed");
-		electionEvent.setCreated(currentDate);
-		electionEvent.setLastModified(currentDate);
-		electionEvent.setDateFrom(currentDate);
-		electionEvent.setDateTo(currentDate);
+		electionEvent.setCreated(now);
+		electionEvent.setLastModified(now);
+		electionEvent.setDateFrom(now);
+		electionEvent.setDateTo(now);
 		electionEvent.setTenant(tenant);
 		electionEvent.setElectionEventCounters(electionEventCounters);
 		electionEvent.setGracePeriod(5555);

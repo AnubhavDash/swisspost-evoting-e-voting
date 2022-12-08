@@ -4,7 +4,7 @@
 package ch.post.it.evoting.backoffice.election.information.model.entity;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,8 +19,6 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
 import ch.post.it.evoting.backoffice.election.information.commons.translation.Translatable;
@@ -95,38 +93,28 @@ public class ElectionEvent implements Translatable, Serializable {
 	private String description;
 
 	/**
-	 * The time zone.
-	 */
-	@Column(name = "time_zone", nullable = false)
-	private String timeZone;
-
-	/**
 	 * The date from.
 	 */
-	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "date_from", nullable = false, length = LEN_15)
-	private Date dateFrom;
+	private LocalDateTime dateFrom;
 
 	/**
 	 * The date to.
 	 */
-	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "date_to", nullable = false, length = LEN_15)
-	private Date dateTo;
+	private LocalDateTime dateTo;
 
 	/**
 	 * The created.
 	 */
-	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "created_date", nullable = false, length = LEN_15)
-	private Date created;
+	private LocalDateTime created;
 
 	/**
 	 * The last modified.
 	 */
-	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "last_modified_date", nullable = false, length = LEN_15)
-	private Date lastModified;
+	private LocalDateTime lastModified;
 
 	/**
 	 * The status.
@@ -236,30 +224,12 @@ public class ElectionEvent implements Translatable, Serializable {
 	}
 
 	/**
-	 * Gets the time zone.
-	 *
-	 * @return the timeZone
-	 */
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * Sets the time zone.
-	 *
-	 * @param timeZone the timeZone to set
-	 */
-	public void setTimeZone(final String timeZone) {
-		this.timeZone = timeZone;
-	}
-
-	/**
 	 * Gets the date from.
 	 *
 	 * @return the dateFrom
 	 */
-	public Date getDateFrom() {
-		return new Date(dateFrom.getTime());
+	public LocalDateTime getDateFrom() {
+		return dateFrom;
 	}
 
 	/**
@@ -267,8 +237,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @param dateFrom the new date from
 	 */
-	public void setDateFrom(final Date dateFrom) {
-		this.dateFrom = new Date(dateFrom.getTime());
+	public void setDateFrom(final LocalDateTime dateFrom) {
+		this.dateFrom = dateFrom;
 	}
 
 	/**
@@ -276,8 +246,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @return the dateTo
 	 */
-	public Date getDateTo() {
-		return new Date(dateTo.getTime());
+	public LocalDateTime getDateTo() {
+		return dateTo;
 	}
 
 	/**
@@ -285,8 +255,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @param dateTo the new date to
 	 */
-	public void setDateTo(final Date dateTo) {
-		this.dateTo = new Date(dateTo.getTime());
+	public void setDateTo(final LocalDateTime dateTo) {
+		this.dateTo = dateTo;
 	}
 
 	/**
@@ -294,8 +264,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @return Returns the created.
 	 */
-	public Date getCreated() {
-		return new Date(created.getTime());
+	public LocalDateTime getCreated() {
+		return created;
 	}
 
 	/**
@@ -303,8 +273,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @param created The created to set.
 	 */
-	public void setCreated(final Date created) {
-		this.created = new Date(created.getTime());
+	public void setCreated(final LocalDateTime created) {
+		this.created = created;
 	}
 
 	/**
@@ -312,8 +282,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @return Returns the lastModified.
 	 */
-	public Date getLastModified() {
-		return new Date(lastModified.getTime());
+	public LocalDateTime getLastModified() {
+		return lastModified;
 	}
 
 	/**
@@ -321,8 +291,8 @@ public class ElectionEvent implements Translatable, Serializable {
 	 *
 	 * @param lastModified The lastModified to set.
 	 */
-	public void setLastModified(final Date lastModified) {
-		this.lastModified = new Date(lastModified.getTime());
+	public void setLastModified(final LocalDateTime lastModified) {
+		this.lastModified = lastModified;
 	}
 
 	/**

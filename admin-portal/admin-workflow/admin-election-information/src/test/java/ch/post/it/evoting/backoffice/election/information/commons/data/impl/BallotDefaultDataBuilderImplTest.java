@@ -6,7 +6,8 @@ package ch.post.it.evoting.backoffice.election.information.commons.data.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.util.Calendar;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 
 import org.junit.Test;
@@ -34,8 +35,8 @@ public class BallotDefaultDataBuilderImplTest {
 	public void testBuildBallot() {
 
 		/* Preparation */
-		final Calendar now = Calendar.getInstance();
-		final Date currentDate = now.getTime();
+		final LocalDateTime now = LocalDateTime.now();
+		final Date nowAsDate = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("T1");
@@ -46,14 +47,14 @@ public class BallotDefaultDataBuilderImplTest {
 		electionEvent.setTitle("eet");
 		electionEvent.setAlias("eea");
 		electionEvent.setDescription("eed");
-		electionEvent.setCreated(currentDate);
-		electionEvent.setLastModified(currentDate);
-		electionEvent.setDateFrom(currentDate);
-		electionEvent.setDateTo(currentDate);
+		electionEvent.setCreated(now);
+		electionEvent.setLastModified(now);
+		electionEvent.setDateFrom(now);
+		electionEvent.setDateTo(now);
 		electionEvent.setTenant(tenant);
 		electionEvent.setGracePeriod(4444);
 		/* Execution */
-		final Ballot ballot = classUnderTest.buildBallot(electionEvent, currentDate);
+		final Ballot ballot = classUnderTest.buildBallot(electionEvent, nowAsDate);
 
 		/* Verification */
 		assertNotNull(ballot);
@@ -62,8 +63,8 @@ public class BallotDefaultDataBuilderImplTest {
 		assertEquals("Default Ballot Alias", ballot.getAlias());
 		assertEquals("Default Ballot Description", ballot.getDescription());
 		assertEquals(Status.NEW, ballot.getStatus());
-		assertEquals(currentDate, ballot.getCreated());
-		assertEquals(currentDate, ballot.getLastModified());
+		assertEquals(nowAsDate, ballot.getCreated());
+		assertEquals(nowAsDate, ballot.getLastModified());
 		assertEquals(electionEvent, ballot.getElectionEvent());
 
 	}

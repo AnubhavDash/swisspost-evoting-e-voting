@@ -32,11 +32,6 @@ public class CreateUpdateBallotBoxRequest {
 	private String description;
 
 	/**
-	 * The time zone.
-	 */
-	private String timeZone;
-
-	/**
 	 * The date from.
 	 */
 	@JsonProperty("dateFrom")
@@ -141,24 +136,6 @@ public class CreateUpdateBallotBoxRequest {
 	 */
 	public void setDescription(final String description) {
 		this.description = description;
-	}
-
-	/**
-	 * Gets the time zone.
-	 *
-	 * @return the timeZone
-	 */
-	public String getTimeZone() {
-		return timeZone;
-	}
-
-	/**
-	 * Sets the time zone.
-	 *
-	 * @param timeZone the timeZone to set
-	 */
-	public void setTimeZone(final String timeZone) {
-		this.timeZone = timeZone;
 	}
 
 	/**

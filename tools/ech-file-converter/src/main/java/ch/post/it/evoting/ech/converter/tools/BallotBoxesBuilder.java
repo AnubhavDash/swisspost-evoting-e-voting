@@ -3,6 +3,13 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Map;
+import java.util.TimeZone;
+
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.tools.commons.exception.ErrorCode;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
@@ -11,10 +18,12 @@ import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationObjectType;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
-import ch.post.it.evoting.tools.commons.model.integration.electionImport.*;
-
-import java.text.SimpleDateFormat;
-import java.util.*;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.BallotBox;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.BallotBoxCCWrapper;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.Ballot_;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.EIContest;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority;
+import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority_;
 
 /**
  * The type Ballot boxes builder.
@@ -91,8 +100,6 @@ public class BallotBoxesBuilder extends GenericBuilder {
 		ballotBox.setDateFrom(sdf.format(calStart.getTime()));
 		ballotBox.setDateTo(sdf.format(calEnd.getTime()));
 		ballotBox.setGracePeriod(auth.getAuthorizationGracePeriod().intValue());
-
-		ballotBox.setTimeZone(getTimeZone(auth.getAuthorizationFromDate()));
 
 		ballotBox.setTest(auth.isAuthorizationTest());
 

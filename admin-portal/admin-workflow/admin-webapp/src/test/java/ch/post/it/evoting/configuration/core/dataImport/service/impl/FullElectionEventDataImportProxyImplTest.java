@@ -156,7 +156,6 @@ public class FullElectionEventDataImportProxyImplTest {
 		electionEventImport.setDateFrom("12/12/2012 12:12");
 		electionEventImport.setDateTo("12/12/2013 12:12");
 		electionEventImport.setDescription("description");
-		electionEventImport.setTimeZone("timezone");
 		electionEventImport.setTitle("title");
 		electionEventImport.setGracePeriod("4444");
 
@@ -191,7 +190,6 @@ public class FullElectionEventDataImportProxyImplTest {
 		ballotBoxImport.setDateTo("12/12/2013 12:12");
 		ballotBoxImport.setDescription("description");
 		ballotBoxImport.setEntityId("bbid");
-		ballotBoxImport.setTimeZone("timezone");
 		ballotBoxImport.setTitle("title");
 		ballotBoxImport.setGracePeriod("444");
 		final ImportedObjectRelation b1 = new ImportedObjectRelation();

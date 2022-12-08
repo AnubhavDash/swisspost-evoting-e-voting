@@ -31,7 +31,6 @@ module.exports = function (
 	$scope.electionEventId = {};
 	$scope.isLoading = false;
 	$scope.newBallotPlaceholder = gettext('New Ballot Box');
-	$scope.timeZones = {};
 	$scope.ballotAC = {
 		noCache: true,
 		isDisabled: false,
@@ -57,7 +56,6 @@ module.exports = function (
 		timeFrom: null,
 		dateTo: null,
 		timeTo: null,
-		timeZone: null,
 		test: false,
 		allBallots: [],
 	};
@@ -351,7 +349,6 @@ module.exports = function (
 		newBallotBox.description = $scope.data.description;
 		newBallotBox.dateFrom = $scope.data.dateFrom + ' ' + $scope.data.timeFrom;
 		newBallotBox.dateTo = $scope.data.dateTo + ' ' + $scope.data.timeTo;
-		newBallotBox.timeZone = $scope.data.timeZone;
 		newBallotBox.test = $scope.data.test;
 		newBallotBox.gracePeriod = $scope.data.gracePeriod;
 
@@ -397,7 +394,6 @@ module.exports = function (
 			description: $scope.data.description,
 			dateFrom: $scope.data.dateFrom + ' ' + $scope.data.timeFrom,
 			dateTo: $scope.data.dateTo + ' ' + $scope.data.timeTo,
-			timeZone: $scope.data.timeZone,
 			test: $scope.data.test,
 			gracePeriod: $scope.data.gracePeriod,
 			boundVotingCardSetIds: _.map(
@@ -497,7 +493,6 @@ module.exports = function (
 				$scope.aform.dateTo.$setDirty();
 			}
 		}
-		$scope.aform.timezone.$setDirty();
 
 		if ($scope.aform.$valid || ignoreFormValidation) {
 			$scope.isLoading = true;

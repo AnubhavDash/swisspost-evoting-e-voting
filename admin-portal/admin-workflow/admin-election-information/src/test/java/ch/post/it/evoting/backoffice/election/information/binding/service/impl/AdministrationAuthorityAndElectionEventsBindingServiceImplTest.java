@@ -11,10 +11,10 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
-import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -119,7 +119,7 @@ public class AdministrationAuthorityAndElectionEventsBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		ElectionEvent electionEvent1 = new ElectionEvent();
 		electionEvent1.setId("1");
@@ -184,7 +184,7 @@ public class AdministrationAuthorityAndElectionEventsBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		AdministrationAuthority otherAdministrationAuthority = new AdministrationAuthority();
 		otherAdministrationAuthority.setId("100");
@@ -249,7 +249,7 @@ public class AdministrationAuthorityAndElectionEventsBindingServiceImplTest {
 		ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 
-		Date now = Calendar.getInstance().getTime();
+		final LocalDateTime now = LocalDateTime.now();
 
 		ElectionEvent electionEvent1 = new ElectionEvent();
 		electionEvent1.setId("1");

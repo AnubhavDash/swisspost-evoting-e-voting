@@ -6,7 +6,8 @@ package ch.post.it.evoting.backoffice.election.information.commons.data.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.util.Calendar;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 
 import org.junit.Test;
@@ -34,8 +35,8 @@ public class ElectoralAuthorityDefaultDataBuilderImplTest {
 	public void testBuildElectoralAuthority() {
 
 		/* Preparation */
-		final Calendar now = Calendar.getInstance();
-		final Date currentDate = now.getTime();
+		final LocalDateTime now = LocalDateTime.now();
+		final Date nowAsDate = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("T1");
@@ -46,15 +47,15 @@ public class ElectoralAuthorityDefaultDataBuilderImplTest {
 		electionEvent.setTitle("eet");
 		electionEvent.setAlias("eea");
 		electionEvent.setDescription("eed");
-		electionEvent.setCreated(currentDate);
-		electionEvent.setLastModified(currentDate);
-		electionEvent.setDateFrom(currentDate);
-		electionEvent.setDateTo(currentDate);
+		electionEvent.setCreated(now);
+		electionEvent.setLastModified(now);
+		electionEvent.setDateFrom(now);
+		electionEvent.setDateTo(now);
 		electionEvent.setTenant(tenant);
 		electionEvent.setGracePeriod(5555);
 
 		/* Execution */
-		final ElectoralAuthority electoralAuthority = classUnderTest.buildElectoralAuthority(electionEvent, currentDate);
+		final ElectoralAuthority electoralAuthority = classUnderTest.buildElectoralAuthority(electionEvent, nowAsDate);
 
 		/* Verification */
 		assertNotNull(electoralAuthority);
@@ -63,8 +64,8 @@ public class ElectoralAuthorityDefaultDataBuilderImplTest {
 		assertEquals("Default EA Alias", electoralAuthority.getAlias());
 		assertEquals("Default Electoral Authority Description", electoralAuthority.getDescription());
 		assertEquals(Status.NEW, electoralAuthority.getStatus());
-		assertEquals(currentDate, electoralAuthority.getCreated());
-		assertEquals(currentDate, electoralAuthority.getLastModified());
+		assertEquals(nowAsDate, electoralAuthority.getCreated());
+		assertEquals(nowAsDate, electoralAuthority.getLastModified());
 		assertEquals(electionEvent, electoralAuthority.getElectionEvent());
 		assertEquals(2, electoralAuthority.getElectoralBoardMembers().size());
 	}

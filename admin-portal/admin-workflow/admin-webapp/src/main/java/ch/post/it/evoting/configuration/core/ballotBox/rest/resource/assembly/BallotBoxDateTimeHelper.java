@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.configuration.core.ballotBox.rest.resource.assembly;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.Locale;
 
 import ch.post.it.evoting.configuration.core.ballotBox.rest.resource.BallotBoxResource;
@@ -26,7 +26,7 @@ public class BallotBoxDateTimeHelper {
 	 * @param dateFrom          the date from
 	 * @param locale            the locale
 	 */
-	public static void buildDateTimeFrom(final BallotBoxResource ballotBoxResource, final Date dateFrom, final Locale locale) {
+	public static void buildDateTimeFrom(final BallotBoxResource ballotBoxResource, final LocalDateTime dateFrom, final Locale locale) {
 
 		String formattedDate = DateTimeHelper.getDateFormatted(dateFrom, locale);
 		String[] dateAndTime = formattedDate.split(SPACE);
@@ -41,7 +41,7 @@ public class BallotBoxDateTimeHelper {
 	 * @param dateTo            the date to
 	 * @param locale            the locale
 	 */
-	public static void buildDateTimeTo(final BallotBoxResource ballotBoxResource, final Date dateTo, final Locale locale) {
+	public static void buildDateTimeTo(final BallotBoxResource ballotBoxResource, final LocalDateTime dateTo, final Locale locale) {
 
 		String formattedDate = DateTimeHelper.getDateFormatted(dateTo, locale);
 		String[] dateAndTime = formattedDate.split(SPACE);

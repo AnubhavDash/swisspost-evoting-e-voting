@@ -57,8 +57,8 @@ class BallotBoxExportResourceListBuilder {
 			ballotBoxExportResource.setDefaultTitle(ballotBox.getTitle());
 			ballotBoxExportResource.setDefaultDescription(ballotBox.getDescription());
 			ballotBoxExportResource.setAlias(ballotBox.getAlias());
-			ballotBoxExportResource.setDateFrom(DateTimeHelper.convertDateToUTC(ballotBox.getDateFrom(), ballotBox.getTimeZone(), Locale.UK));
-			ballotBoxExportResource.setDateTo(DateTimeHelper.convertDateToUTC(ballotBox.getDateTo(), ballotBox.getTimeZone(), Locale.UK));
+			ballotBoxExportResource.setDateFrom(DateTimeHelper.getDateFormatted(ballotBox.getDateFrom(), Locale.UK));
+			ballotBoxExportResource.setDateTo(DateTimeHelper.getDateFormatted(ballotBox.getDateTo(), Locale.UK));
 			ballotBoxExportResource.getElectionEvent().setId(ballotBox.getElectionEvent().getId());
 
 			if (ballotBox.getBallot() != null) {

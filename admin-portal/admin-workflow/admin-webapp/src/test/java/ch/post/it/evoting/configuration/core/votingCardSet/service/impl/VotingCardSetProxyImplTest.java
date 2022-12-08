@@ -10,6 +10,8 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -114,8 +116,8 @@ public class VotingCardSetProxyImplTest {
 		ee.setAlias("AliasEE");
 		ee.setStatus(Status.NEW);
 		ee.setDescription("descriptionEE");
-		ee.setCreated(date.getTime());
-		ee.setLastModified(date.getTime());
+		ee.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ee.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ee.setTitle("Title EE");
 
 		final BallotBox bb1 = new BallotBox();
@@ -871,7 +873,8 @@ public class VotingCardSetProxyImplTest {
 	public void testGetVotingCardSetHappyPath1() throws Exception {
 		/* Prepare Data */
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		final LocalDateTime date = LocalDateTime.now();
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -885,9 +888,9 @@ public class VotingCardSetProxyImplTest {
 		final VotingCardSetData votingCardSetData = new VotingCardSetData();
 		final VotingCardSet votingCardSet = new VotingCardSet();
 		votingCardSet.setAlias("alias");
-		votingCardSet.setCreated(date);
+		votingCardSet.setCreated(dateAsDate);
 		votingCardSet.setDescription("desc");
-		votingCardSet.setLastModified(date);
+		votingCardSet.setLastModified(dateAsDate);
 		votingCardSet.setId("100");
 		votingCardSet.setStatus(Status.NEW);
 		votingCardSet.setElectionEvent(electionEvent);
@@ -951,7 +954,8 @@ public class VotingCardSetProxyImplTest {
 		/* Prepare Data */
 
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		final LocalDateTime date = LocalDateTime.now();
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -965,9 +969,9 @@ public class VotingCardSetProxyImplTest {
 		final VotingCardSetData votingCardSetData = new VotingCardSetData();
 		final VotingCardSet votingCardSet = new VotingCardSet();
 		votingCardSet.setAlias("alias");
-		votingCardSet.setCreated(date);
+		votingCardSet.setCreated(dateAsDate);
 		votingCardSet.setDescription("desc");
-		votingCardSet.setLastModified(date);
+		votingCardSet.setLastModified(dateAsDate);
 		votingCardSet.setId("100");
 		votingCardSet.setStatus(Status.NEW);
 		votingCardSet.setElectionEvent(electionEvent);
@@ -1026,10 +1030,10 @@ public class VotingCardSetProxyImplTest {
 		ballotBox.setAlias("bbAlias");
 		ballotBox.setTitle("bbTitle");
 		ballotBox.setDescription("bbDescription");
-		ballotBox.setDateFrom(calBBFrom.getTime());
-		ballotBox.setDateTo(calBBTo.getTime());
+		ballotBox.setDateFrom(calBBFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateTo(calBBTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setGracePeriod(4444);
-		ballotBox.setLastModified(new Date());
+		ballotBox.setLastModified(LocalDateTime.now());
 		ballotBox.setStatus(Status.NEW);
 		ballotBox.setElectionEvent(electionEvent);
 		votingCardSet.setBallotBox(ballotBox);

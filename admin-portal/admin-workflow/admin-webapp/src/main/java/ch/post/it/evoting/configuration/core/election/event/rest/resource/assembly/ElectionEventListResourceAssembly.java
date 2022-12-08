@@ -103,7 +103,6 @@ public class ElectionEventListResourceAssembly {
 		electionEventResource.setDescription(electionEvent.getDescription() == null ? "" : electionEvent.getDescription());
 		electionEventResource.setTitle(electionEvent.getTitle());
 		electionEventResource.setStatus(electionEvent.getStatus().getStatusKeyWord());
-		electionEventResource.setTimeZone(electionEvent.getTimeZone());
 		electionEventResource.setGracePeriod(String.valueOf(electionEvent.getGracePeriod()));
 	}
 

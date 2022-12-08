@@ -9,7 +9,6 @@ import java.util.Date;
 import org.apache.commons.validator.routines.AbstractNumberValidator;
 import org.apache.commons.validator.routines.DateValidator;
 import org.apache.commons.validator.routines.IntegerValidator;
-import org.joda.time.DateTimeZone;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.Errors;
@@ -26,7 +25,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.ElectionE
 import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
 import ch.post.it.evoting.configuration.core.commons.logging.LogUtil;
 import ch.post.it.evoting.configuration.core.commons.security.FieldStrictnessValidator;
-import ch.post.it.evoting.configuration.core.commons.validation.TimeZoneOffset;
 
 /**
  * The Class CustomValidator.
@@ -130,8 +128,6 @@ class ElectionEventDataValidator {
 
 		validateDescription(createElectionEventRequest.getDescription(), createElectionEventRequest.getMode(), errors);
 
-		validateTimeZone(createElectionEventRequest.getTimeZone(), errors);
-
 		final Date dateFrom = validateDate("dateFrom", createElectionEventRequest.getDateFrom(), errors);
 
 		final Date dateTo = validateDate("dateTo", createElectionEventRequest.getDateTo(), errors);
@@ -144,45 +140,6 @@ class ElectionEventDataValidator {
 
 		doBoundAdministrationAuthorityValidation(createElectionEventRequest.getBoundAdministrationAuthorityId(), createElectionEventRequest.getMode(),
 				errors);
-	}
-
-	/**
-	 * Validate time zone.
-	 *
-	 * @param timeZone the time zone
-	 * @param errors   the errors
-	 */
-	void validateTimeZone(final String timeZone, final Errors errors) {
-
-		if (timeZone == null) {
-			LogUtil.error("Time zone is null.");
-			errors.rejectValue("timeZone", "election.event.timeZone.null");
-			return;
-		}
-
-		if (fieldStrictnessValidator.fieldContainsIllegalCharacter(timeZone)) {
-			LogUtil.error("Field contains line change.");
-			errors.rejectValue("timeZone", "election.event.timeZone.contains.illegal.character");
-			return;
-		}
-
-		try {
-			DateTimeZone.forID(timeZone);
-		} catch (final IllegalArgumentException ex) {
-			LogUtil.error(ex, "Time zone has invalid format.");
-			errors.rejectValue("timeZone", "election.event.timeZone.invalid.format");
-			return;
-		}
-
-		for (final TimeZoneOffset offset : TimeZoneOffset.values()) {
-
-			if (offset.getTimeZoneOffset().equals(timeZone)) {
-				return;
-			}
-		}
-
-		LogUtil.error("Time zone is not available.");
-		errors.rejectValue("timeZone", "election.event.timeZone.not.available");
 	}
 
 	/**

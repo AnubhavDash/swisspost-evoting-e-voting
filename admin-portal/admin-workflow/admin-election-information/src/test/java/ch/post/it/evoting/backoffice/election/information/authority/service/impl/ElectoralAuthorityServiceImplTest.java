@@ -10,8 +10,11 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -755,22 +758,23 @@ public class ElectoralAuthorityServiceImplTest {
 	 * @return the electoral authority
 	 */
 	private ElectoralAuthority prepareElectoralAuthority(final boolean locked) {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("desc1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final ElectoralAuthority b1 = new ElectoralAuthority();
 		b1.setId("1");
 		b1.setAlias("Alias1");
 		b1.setDescription("desc1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(electionEvent);
 		if (locked) {
@@ -788,15 +792,15 @@ public class ElectoralAuthorityServiceImplTest {
 	 * @return the electoralAuthority
 	 */
 	private ElectoralAuthority prepareElectoralAuthority() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final ElectoralBoardMember electoralBoardMember = new ElectoralBoardMember();
@@ -808,7 +812,7 @@ public class ElectoralAuthorityServiceImplTest {
 		ea1.setId("1");
 		ea1.setAlias("Alias1");
 		ea1.setDescription("dec1");
-		ea1.setLastModified(date.getTime());
+		ea1.setLastModified(dateAsDate);
 		ea1.setTitle("Title 1");
 		ea1.setElectionEvent(electionEvent);
 		ea1.setStatus(Status.NEW);
@@ -821,22 +825,22 @@ public class ElectoralAuthorityServiceImplTest {
 	 * Prepare electoral authorities.
 	 */
 	private void prepareElectoralAuthorities() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		final ElectoralAuthority ea1 = new ElectoralAuthority();
 		ea1.setId("1");
 		ea1.setAlias("Alias1");
 		ea1.setDescription("dec1");
-		ea1.setLastModified(date.getTime());
+		ea1.setLastModified(dateAsDate);
 		ea1.setTitle("Title 1");
 		ea1.setElectionEvent(electionEvent);
 		ea1.setStatus(Status.NEW);
@@ -845,7 +849,7 @@ public class ElectoralAuthorityServiceImplTest {
 		ea2.setId("2");
 		ea2.setAlias("Alias2");
 		ea2.setDescription("dec2");
-		ea2.setLastModified(date.getTime());
+		ea2.setLastModified(dateAsDate);
 		ea2.setTitle("Title 2");
 		ea2.setElectionEvent(electionEvent);
 		ea2.setStatus(Status.NEW);

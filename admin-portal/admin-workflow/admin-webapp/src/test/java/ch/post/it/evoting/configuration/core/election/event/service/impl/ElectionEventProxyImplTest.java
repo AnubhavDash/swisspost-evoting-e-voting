@@ -12,9 +12,10 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -113,10 +114,10 @@ public class ElectionEventProxyImplTest {
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
-		e1.setDateFrom(dateFrom.getTime());
-		e1.setDateTo(dateTo.getTime());
+		e1.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e1.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e1.setDateFrom(dateFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e1.setDateTo(dateTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		e1.setTitle("Title 1");
 		e1.setGracePeriod(5555);
 
@@ -125,10 +126,10 @@ public class ElectionEventProxyImplTest {
 		e2.setAlias("Alias2");
 		e2.setStatus(Status.NEW);
 		e2.setDescription("dec2");
-		e2.setCreated(date.getTime());
-		e2.setLastModified(date.getTime());
-		e2.setDateFrom(dateFrom.getTime());
-		e2.setDateTo(dateTo.getTime());
+		e2.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e2.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e2.setDateFrom(dateFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		e2.setDateTo(dateTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		e2.setTitle("Title 2");
 		e2.setGracePeriod(5555);
 
@@ -874,7 +875,7 @@ public class ElectionEventProxyImplTest {
 		/* Prepare Data */
 		final ElectionEventData electionEventData = new ElectionEventData();
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		final LocalDateTime date = LocalDateTime.now();
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -919,13 +920,13 @@ public class ElectionEventProxyImplTest {
 		final Calendar date = Calendar.getInstance();
 		date.set(2015, 0, 1, 14, 30);
 		electionEvent.setAlias("alias");
-		electionEvent.setCreated(date.getTime());
+		electionEvent.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setTitle("title");
-		electionEvent.setDateFrom(date.getTime());
-		electionEvent.setDateTo(date.getTime());
+		electionEvent.setDateFrom(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setDescription("desc");
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setId("100");
 		electionEvent.setStatus(Status.NEW);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -971,13 +972,13 @@ public class ElectionEventProxyImplTest {
 		final Calendar date = Calendar.getInstance();
 		date.set(2015, 0, 1, 14, 30);
 		electionEvent.setAlias("alias");
-		electionEvent.setCreated(date.getTime());
+		electionEvent.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setTitle("title");
-		electionEvent.setDateFrom(date.getTime());
-		electionEvent.setDateTo(date.getTime());
+		electionEvent.setDateFrom(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setDescription("desc");
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setId("100");
 		electionEvent.setStatus(Status.NEW);
 		electionEventData.getElectionEvents().add(electionEvent);

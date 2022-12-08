@@ -8,7 +8,8 @@ import static org.junit.Assert.assertEquals;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -282,8 +283,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -318,8 +319,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -355,8 +356,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -404,8 +405,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -446,8 +447,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -484,8 +485,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -522,8 +523,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);
@@ -569,8 +570,8 @@ public class VotingCardSetDataValidatorTest {
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId(electionEventId);
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/07/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/07/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		electionEvent.setDateFrom(dateFrom);
 		electionEvent.setDateTo(dateTo);
 		electionEventData.getElectionEvents().add(electionEvent);

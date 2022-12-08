@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.configuration.core.export.rest.resource;
 
-import ch.post.it.evoting.backoffice.election.information.model.entity.Status;
-
 /**
  * The Class ElectionEventExportResource.
  */

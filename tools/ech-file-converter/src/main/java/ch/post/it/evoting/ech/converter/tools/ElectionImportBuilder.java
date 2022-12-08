@@ -3,6 +3,15 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TimeZone;
+
 import ch.post.it.evoting.ech.converter.constants.ConverterConstants;
 import ch.post.it.evoting.ech.converter.utils.BuildersUtils;
 import ch.post.it.evoting.tools.commons.exception.BaseException;
@@ -11,13 +20,15 @@ import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
 import ch.post.it.evoting.tools.commons.log.LogSeverity;
-import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.*;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.AuthorizationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ContestDescriptionInformationType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ContestType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.ElectoralAuthorityType;
+import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.VoterType;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectionEvent;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectionImport;
 import ch.post.it.evoting.tools.commons.model.integration.electionImport.ElectoralAuthority_;
-
-import java.text.SimpleDateFormat;
-import java.util.*;
 
 /**
  * The type Election import builder.
@@ -171,7 +182,6 @@ public class ElectionImportBuilder extends GenericBuilder {
 
 		electionEvent.setDateFrom(getDateFrom());
 		electionEvent.setDateTo(getDateTo());
-		electionEvent.setTimeZone(getTimeZone());
 
 		return electionEvent;
 	}

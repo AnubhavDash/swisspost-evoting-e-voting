@@ -41,9 +41,6 @@ local.properties
 !.vscode/launch.json
 !.vscode/extensions.json
 
-#log
-*.log
-
 # External tool builders
 .externalToolBuilders/
 
@@ -101,9 +98,7 @@ nexus/
 # sonar
 .sonar
 
-target
 /.project
-.settings
 
 ## coverage reports
 reports

@@ -7,6 +7,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -287,13 +288,13 @@ public class SDMTenantExportResourceAssemblyTest {
 		final BallotBox ballotBox = new BallotBox();
 		ballotBox.setId("BB1");
 		ballotBox.setAlias("BBA");
-		ballotBox.setCreated(now);
-		ballotBox.setDateFrom(now);
-		ballotBox.setDateTo(now);
+		ballotBox.setCreated(now.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateFrom(now.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateTo(now.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setGracePeriod(4444);
 		ballotBox.setDescription("BBD");
 		ballotBox.setElectionEvent(electionEvent);
-		ballotBox.setLastModified(now);
+		ballotBox.setLastModified(now.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setStatus(Status.NEW);
 		ballotBox.setTitle("BBT");
 		ballotBox.setElectoralAuthority(electoralAuthority);
@@ -410,10 +411,10 @@ public class SDMTenantExportResourceAssemblyTest {
 
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId("EE1");
-		electionEvent.setCreated(date);
-		electionEvent.setLastModified(date);
-		electionEvent.setDateFrom(date);
-		electionEvent.setDateTo(date);
+		electionEvent.setCreated(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setLastModified(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateFrom(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setDescription("EED");
 		electionEvent.setAlias("EEA");
@@ -437,10 +438,10 @@ public class SDMTenantExportResourceAssemblyTest {
 
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setId("EE1");
-		electionEvent.setCreated(date);
-		electionEvent.setLastModified(date);
-		electionEvent.setDateFrom(date);
-		electionEvent.setDateTo(date);
+		electionEvent.setCreated(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setLastModified(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateFrom(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setDescription("EED");
 		electionEvent.setAlias("EEA");

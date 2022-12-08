@@ -16,6 +16,8 @@ spec:
       labels:
         app: {{ env_vars.name }}
     spec:
+      nodeSelector:
+        hosttype: shared
       containers:
       - env:
         - name: TC_HTTP_PORT
@@ -37,7 +39,7 @@ spec:
         - name: TZ
           value: Europe/Zurich
         - name: keystore_location
-          value: ${CATALINA_HOME}/conf/keystore \
+          value: /data/appl/tomee/conf/keystore 
         - name: AUTHENTICATION_CONTEXT_URL
           value: http://authentication:8000/au-ws-rest
         - name: CERTIFICATES_CONTEXT_URL
@@ -66,7 +68,7 @@ spec:
           - containerPort: {{ env_vars.deployment.debug_port }}
         volumeMounts:
           - name: signed-http-headers-certs-configmap
-            mountPath: /home/evote/keystore
+            mountPath: /data/appl/tomee/conf/keystore
       hostname: {{ env_vars.name }}
       restartPolicy: Always
       serviceAccountName: ""

@@ -3,11 +3,11 @@
  */
 package ch.post.it.evoting.backoffice.election.information.ballotBox.service.impl;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TimeZone;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -253,7 +253,8 @@ public class BallotBoxServiceImpl implements BallotBoxService {
 	 */
 	private void storeNewBallotBox(final BallotBox newBallotBox, final CreateBallotBoxResponse createBallotBoxResponse) {
 
-		final ElectionEventCounters electionEventCounters = electionEventCountersRepository.findByElectionEventId(newBallotBox.getElectionEvent().getId());
+		final ElectionEventCounters electionEventCounters = electionEventCountersRepository.findByElectionEventId(
+				newBallotBox.getElectionEvent().getId());
 
 		LogUtil.debug(ActionOnResource.CREATE, "Creating ballot box with title: " + newBallotBox.getTitle());
 
@@ -362,11 +363,9 @@ public class BallotBoxServiceImpl implements BallotBoxService {
 
 		final List<BallotBox> ballotBoxes = ballotBoxRepository.findByElectionEventStatus(electionEvent.getId(), Status.LOCKED);
 
-		final long nowTimestamp = System.currentTimeMillis();
-
 		ballotBoxes.stream()
-				.filter(ballotBox -> ballotBox.getDateTo().getTime() - TimeZone.getTimeZone("GMT" + ballotBox.getTimeZone()).getRawOffset()
-						< nowTimestamp).forEach(ballotBox -> {
+				.filter(ballotBox -> ballotBox.getDateTo().isBefore(LocalDateTime.now()))
+				.forEach(ballotBox -> {
 					ballotBox.setStatus(Status.CLOSED);
 					ballotBoxRepository.save(ballotBox);
 				});

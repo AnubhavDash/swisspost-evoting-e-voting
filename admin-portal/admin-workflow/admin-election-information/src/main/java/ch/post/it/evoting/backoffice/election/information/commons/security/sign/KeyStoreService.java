@@ -21,15 +21,13 @@ public class KeyStoreService {
 
 	private final KeystoreReader keystoreReader = new KeystoreReaderFactory().getInstance();
 
-	private String password;
-
 	private PrivateKey key;
 
 	@PostConstruct
 	public void readPrivateKey() {
 		LogUtil.info("Trying to get Private key from proper keystore to sign requests...");
 
-		password = new String(OneTimeFileManager.getInstance().getPassword());
+		String password = new String(OneTimeFileManager.getInstance().getPassword());
 		if (StringUtils.isEmpty(password)) {
 			LogUtil.warn("Unable to create request signing key, no password has been properly provided.");
 			return;

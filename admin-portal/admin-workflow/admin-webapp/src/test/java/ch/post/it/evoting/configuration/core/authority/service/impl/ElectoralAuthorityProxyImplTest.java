@@ -10,6 +10,8 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -119,16 +121,16 @@ public class ElectoralAuthorityProxyImplTest {
 	@Before
 	public void setup() {
 
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		final ElectionEvent e1 = new ElectionEvent();
 		e1.setId("1");
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 		e1.setGracePeriod(5555);
 
@@ -137,7 +139,7 @@ public class ElectoralAuthorityProxyImplTest {
 		b1.setAlias("Alias1");
 		b1.setStatus(Status.NEW);
 		b1.setDescription("dec1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(e1);
 
@@ -152,7 +154,7 @@ public class ElectoralAuthorityProxyImplTest {
 		b2.setAlias("Alias2");
 		b2.setStatus(Status.NEW);
 		b2.setDescription("dec2");
-		b2.setLastModified(date.getTime());
+		b2.setLastModified(dateAsDate);
 		b2.setTitle("Title 2");
 		b2.setElectionEvent(e1);
 
@@ -825,7 +827,8 @@ public class ElectoralAuthorityProxyImplTest {
 
 		/* Prepare Data */
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -840,9 +843,9 @@ public class ElectoralAuthorityProxyImplTest {
 
 		final ElectoralAuthority electoralAuthority = new ElectoralAuthority();
 		electoralAuthority.setAlias("alias");
-		electoralAuthority.setCreated(date);
+		electoralAuthority.setCreated(dateAsDate);
 		electoralAuthority.setDescription("desc");
-		electoralAuthority.setLastModified(date);
+		electoralAuthority.setLastModified(dateAsDate);
 		electoralAuthority.setId("100");
 		electoralAuthority.setStatus(Status.NEW);
 		electoralAuthority.setElectionEvent(electionEvent);
@@ -900,7 +903,8 @@ public class ElectoralAuthorityProxyImplTest {
 		/* Prepare Data */
 
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -914,9 +918,9 @@ public class ElectoralAuthorityProxyImplTest {
 		final ElectoralAuthorityData electoralAuthorityData = new ElectoralAuthorityData();
 		final ElectoralAuthority electoralAuthority = new ElectoralAuthority();
 		electoralAuthority.setAlias("alias");
-		electoralAuthority.setCreated(date);
+		electoralAuthority.setCreated(dateAsDate);
 		electoralAuthority.setDescription("desc");
-		electoralAuthority.setLastModified(date);
+		electoralAuthority.setLastModified(dateAsDate);
 		electoralAuthority.setId("100");
 		electoralAuthority.setStatus(Status.NEW);
 		electoralAuthority.setElectionEvent(electionEvent);

@@ -10,8 +10,11 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -685,22 +688,23 @@ public class VotingCardSetServiceImplTest {
 	 * @return the voting card set
 	 */
 	private VotingCardSet prepareVotingCardSet(final boolean locked) {
-		Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
+
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("desc1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		VotingCardSet vcs = new VotingCardSet();
 		vcs.setId("1");
 		vcs.setAlias("Alias1");
 		vcs.setDescription("desc1");
-		vcs.setLastModified(date.getTime());
+		vcs.setLastModified(dateAsDate);
 		vcs.setTitle("Title 1");
 		vcs.setElectionEvent(electionEvent);
 		if (locked) {
@@ -716,22 +720,22 @@ public class VotingCardSetServiceImplTest {
 	 * Prepare voting card sets.
 	 */
 	private void prepareVotingCardSets() {
-		Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 
 		VotingCardSet vcs1 = new VotingCardSet();
 		vcs1.setId("1");
 		vcs1.setAlias("Alias1");
 		vcs1.setDescription("desc1");
-		vcs1.setLastModified(date.getTime());
+		vcs1.setLastModified(dateAsDate);
 		vcs1.setTitle("Title 1");
 		vcs1.setElectionEvent(electionEvent);
 		vcs1.setStatus(Status.NEW);
@@ -740,7 +744,7 @@ public class VotingCardSetServiceImplTest {
 		vcs2.setId("2");
 		vcs2.setAlias("Alias2");
 		vcs2.setDescription("dec2");
-		vcs2.setLastModified(date.getTime());
+		vcs2.setLastModified(dateAsDate);
 		vcs2.setTitle("Title 2");
 		vcs2.setElectionEvent(electionEvent);
 		vcs2.setStatus(Status.NEW);

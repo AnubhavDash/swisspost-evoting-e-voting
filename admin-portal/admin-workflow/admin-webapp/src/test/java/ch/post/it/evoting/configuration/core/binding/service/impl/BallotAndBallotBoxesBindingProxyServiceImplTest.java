@@ -9,8 +9,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
@@ -96,16 +96,15 @@ public class BallotAndBallotBoxesBindingProxyServiceImplTest {
 	@Before
 	public void setup() {
 
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
 
 		final ElectionEvent ee = new ElectionEvent();
 		ee.setId("1");
 		ee.setAlias("Alias1");
 		ee.setStatus(Status.NEW);
 		ee.setDescription("dec1");
-		ee.setCreated(date.getTime());
-		ee.setLastModified(date.getTime());
+		ee.setCreated(date);
+		ee.setLastModified(date);
 		ee.setGracePeriod(5555);
 		ee.setTitle("Title 1");
 
@@ -114,11 +113,11 @@ public class BallotAndBallotBoxesBindingProxyServiceImplTest {
 		bb1.setAlias("Alias1");
 		bb1.setStatus(Status.NEW);
 		bb1.setDescription("dec1");
-		bb1.setLastModified(date.getTime());
+		bb1.setLastModified(date);
 		bb1.setTitle("Title 1");
 		bb1.setElectionEvent(ee);
-		bb1.setDateFrom(date.getTime());
-		bb1.setDateTo(date.getTime());
+		bb1.setDateFrom(date);
+		bb1.setDateTo(date);
 		bb1.setGracePeriod(4444);
 
 		final BallotBox bb2 = new BallotBox();
@@ -126,11 +125,11 @@ public class BallotAndBallotBoxesBindingProxyServiceImplTest {
 		bb2.setAlias("Alias2");
 		bb2.setStatus(Status.NEW);
 		bb2.setDescription("dec2");
-		bb2.setLastModified(date.getTime());
+		bb2.setLastModified(date);
 		bb2.setTitle("Title 2");
 		bb2.setElectionEvent(ee);
-		bb2.setDateFrom(date.getTime());
-		bb2.setDateTo(date.getTime());
+		bb2.setDateFrom(date);
+		bb2.setDateTo(date);
 		bb2.setGracePeriod(4444);
 
 		ballotBoxes.add(bb1);

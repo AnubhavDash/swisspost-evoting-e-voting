@@ -177,7 +177,6 @@ public class ImportEntityIdsValidatorTest {
 		electionEventImport.setDateFrom("12/12/2012 12:12");
 		electionEventImport.setDateTo("12/12/2013 12:12");
 		electionEventImport.setDescription("description");
-		electionEventImport.setTimeZone("timezone");
 		electionEventImport.setTitle("title");
 
 		final List<BallotImport> ballots = new ArrayList<>();
@@ -211,7 +210,6 @@ public class ImportEntityIdsValidatorTest {
 		ballotBoxImport.setDateTo("12/12/2013 12:12");
 		ballotBoxImport.setDescription("description");
 		ballotBoxImport.setEntityId("bbid1");
-		ballotBoxImport.setTimeZone("timezone");
 		ballotBoxImport.setTitle("title");
 		final ImportedObjectRelation b1 = new ImportedObjectRelation();
 		b1.setEntityId("bid1");

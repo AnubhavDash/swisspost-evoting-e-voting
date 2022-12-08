@@ -32,7 +32,6 @@ class BallotBoxDataImportTransformer {
 		createUpdateBallotBoxRequest.setDescription(ballotBoxImport.getDescription());
 		createUpdateBallotBoxRequest.setDateFrom(ballotBoxImport.getDateFrom());
 		createUpdateBallotBoxRequest.setDateTo(ballotBoxImport.getDateTo());
-		createUpdateBallotBoxRequest.setTimeZone(ballotBoxImport.getTimeZone());
 		createUpdateBallotBoxRequest.setMode("create");
 		createUpdateBallotBoxRequest.setElectionEventId(electionEventId);
 		createUpdateBallotBoxRequest.setTest(getBallotBoxTestFlag(ballotBoxImport));
@@ -63,7 +62,6 @@ class BallotBoxDataImportTransformer {
 		createUpdateBallotBoxRequest.setDateFrom(ballotBoxImport.getDateFrom());
 		createUpdateBallotBoxRequest.setDateTo(ballotBoxImport.getDateTo());
 		createUpdateBallotBoxRequest.setMode("update");
-		createUpdateBallotBoxRequest.setTimeZone(ballotBoxImport.getTimeZone());
 		createUpdateBallotBoxRequest.setTest(getBallotBoxTestFlag(ballotBoxImport));
 		createUpdateBallotBoxRequest.setGracePeriod(ballotBoxImport.getGracePeriod());
 		if (ballotBoxImport.getBallot() != null) {

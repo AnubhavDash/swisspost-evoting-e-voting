@@ -22,7 +22,7 @@ public class UnlockEntitiesResponse {
 	/**
 	 * The entities not unlocked.
 	 */
-	private List<? extends Object> entitiesNotUnlocked;
+	private List<?> entitiesNotUnlocked;
 
 	/**
 	 * The number of entities not found.
@@ -32,7 +32,7 @@ public class UnlockEntitiesResponse {
 	/**
 	 * The errors.
 	 */
-	private List<ResponseError> errors = new ArrayList<ResponseError>();
+	private List<ResponseError> errors = new ArrayList<>();
 
 	/**
 	 * Gets the resource type.
@@ -75,7 +75,7 @@ public class UnlockEntitiesResponse {
 	 *
 	 * @return Returns the entitiesNotLocked.
 	 */
-	public List<? extends Object> getEntitiesNotUnlocked() {
+	public List<?> getEntitiesNotUnlocked() {
 		return entitiesNotUnlocked;
 	}
 
@@ -84,7 +84,7 @@ public class UnlockEntitiesResponse {
 	 *
 	 * @param entitiesNotUnlocked the new entities not unlocked
 	 */
-	public void setEntitiesNotUnlocked(final List<? extends Object> entitiesNotUnlocked) {
+	public void setEntitiesNotUnlocked(final List<?> entitiesNotUnlocked) {
 		this.entitiesNotUnlocked = entitiesNotUnlocked;
 	}
 

@@ -82,7 +82,7 @@ public class VerifierJson {
 			throw new BaseException("Json file is empty or null", ErrorCode.ERROR_PARSING_FILE);
 		}
 
-		Path signedPath = Paths.get(jsonSignedFile.toString() + Constants.SIGN_EXTENSION);
+		Path signedPath = Paths.get(jsonSignedFile + Constants.SIGN_EXTENSION);
 
 		try {
 			JsonFileUtils jsonUtils = new JsonFileUtils();

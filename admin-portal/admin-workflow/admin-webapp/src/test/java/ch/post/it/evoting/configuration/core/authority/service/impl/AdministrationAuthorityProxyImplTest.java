@@ -12,6 +12,8 @@ import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -99,8 +101,8 @@ public class AdministrationAuthorityProxyImplTest {
 	@Before
 	public void setup() {
 
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("100");
@@ -110,8 +112,8 @@ public class AdministrationAuthorityProxyImplTest {
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 		e1.setTenant(tenant);
 
@@ -120,7 +122,7 @@ public class AdministrationAuthorityProxyImplTest {
 		b1.setAlias("Alias1");
 		b1.setStatus(Status.NEW);
 		b1.setDescription("dec1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setTenant(tenant);
 
@@ -135,7 +137,7 @@ public class AdministrationAuthorityProxyImplTest {
 		b2.setAlias("Alias2");
 		b2.setStatus(Status.NEW);
 		b2.setDescription("dec2");
-		b2.setLastModified(date.getTime());
+		b2.setLastModified(dateAsDate);
 		b2.setTitle("Title 2");
 		b2.setTenant(tenant);
 

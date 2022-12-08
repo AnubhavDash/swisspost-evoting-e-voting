@@ -97,7 +97,6 @@ public class BallotBoxListResourceAssembly {
 		ballotBoxResource.setTitle(ballotBox.getTitle());
 		ballotBoxResource.setAlias(ballotBox.getAlias() == null ? "" : ballotBox.getAlias());
 		ballotBoxResource.setDescription(ballotBox.getDescription() == null ? "" : ballotBox.getDescription());
-		ballotBoxResource.setTimeZone(ballotBox.getTimeZone());
 		ballotBoxResource.setStatus(ballotBox.getStatus().getStatusKeyWord());
 		ballotBoxResource.setElectionEventId(ballotBox.getElectionEvent().getId());
 		ballotBoxResource.setTest(ballotBox.isTest());

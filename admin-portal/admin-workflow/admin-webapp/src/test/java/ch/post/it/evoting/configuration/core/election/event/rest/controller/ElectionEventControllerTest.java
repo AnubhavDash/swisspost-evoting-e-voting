@@ -69,7 +69,7 @@ public class ElectionEventControllerTest {
 	@InjectMocks
 	private final ElectionEventController classUnderTest = new ElectionEventController();
 	private final String erroneousData = "erroneous data";
-	private final String electionEventJson = "{\"title\":\"Title 1\",\"alias\":\"Alias 1\",\"description\":\"Description 1\",\"dateFrom\":\"12/12/2012 00:00\",\"dateTo\":\"13/12/2012 00:00\",\"timeZone\":\" 02:00\",\"gracePeriod\":\"0\"}";
+	private final String electionEventJson = "{\"title\":\"Title 1\",\"alias\":\"Alias 1\",\"description\":\"Description 1\",\"dateFrom\":\"12/12/2012 00:00\",\"dateTo\":\"13/12/2012 00:00\",\"gracePeriod\":\"0\"}";
 	MockMultipartFile erroneosJsonFile;
 	MockMultipartFile encryptionParametersFile;
 	MockMultipartFile erroneosParametersFile;

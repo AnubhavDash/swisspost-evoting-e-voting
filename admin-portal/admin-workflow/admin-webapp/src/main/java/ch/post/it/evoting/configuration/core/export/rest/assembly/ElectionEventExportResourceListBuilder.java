@@ -63,8 +63,8 @@ class ElectionEventExportResourceListBuilder {
 			electionEventExportResource.setDefaultDescription(electionEvent.getDescription());
 			electionEventExportResource.setAlias(electionEvent.getAlias());
 			electionEventExportResource
-					.setDateFrom(DateTimeHelper.convertDateToUTC(electionEvent.getDateFrom(), electionEvent.getTimeZone(), Locale.UK));
-			electionEventExportResource.setDateTo(DateTimeHelper.convertDateToUTC(electionEvent.getDateTo(), electionEvent.getTimeZone(), Locale.UK));
+					.setDateFrom(DateTimeHelper.getDateFormatted(electionEvent.getDateFrom(), Locale.UK));
+			electionEventExportResource.setDateTo(DateTimeHelper.getDateFormatted(electionEvent.getDateTo(), Locale.UK));
 
 			electionEventExportResource.setGracePeriod(String.valueOf(electionEvent.getGracePeriod()));
 

@@ -6,7 +6,7 @@ package ch.post.it.evoting.configuration.core.election.event.rest.resource.assem
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.util.Calendar;
+import java.time.LocalDateTime;
 import java.util.Locale;
 
 import org.junit.Test;
@@ -77,16 +77,15 @@ public class ElectionEventListResourceAssemblyTest {
 	 */
 	private ElectionEventData buildNormalElectionEventData() {
 		final ElectionEventData electionEventData = new ElectionEventData();
-		final Calendar testDate = Calendar.getInstance();
-		testDate.set(2015, 0, 15, 15, 22);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 15, 15, 22);
 		final ElectionEvent electionEvent = new ElectionEvent();
 		electionEvent.setAlias("alias");
-		electionEvent.setCreated(testDate.getTime());
-		electionEvent.setDateFrom(testDate.getTime());
-		electionEvent.setDateTo(testDate.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setDateFrom(date);
+		electionEvent.setDateTo(date);
 		electionEvent.setDescription("desc");
 		electionEvent.setId("100");
-		electionEvent.setLastModified(testDate.getTime());
+		electionEvent.setLastModified(date);
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setTitle("title");
 		electionEvent.setGracePeriod(5555);

@@ -58,7 +58,7 @@ public enum Action {
 
 	private static final int PARAMETER_KEY_VALUE_PLACEHOLDER_RATIO = 2;
 
-	private String actionName;
+	private final String actionName;
 
 	Action(final String actionName) {
 		this.actionName = actionName;

@@ -10,7 +10,9 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -840,15 +842,15 @@ public class BallotBoxServiceImplTest {
 	 * @return the ballot box
 	 */
 	private BallotBox prepareBallotBox(final boolean locked) {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("desc1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 		electionEvent.setGracePeriod(5555);
 
@@ -856,7 +858,7 @@ public class BallotBoxServiceImplTest {
 		b1.setId("1");
 		b1.setAlias("Alias1");
 		b1.setDescription("desc1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(date);
 		b1.setTitle("Title 1");
 		b1.setGracePeriod(4444);
 		b1.setElectionEvent(electionEvent);
@@ -877,11 +879,11 @@ public class BallotBoxServiceImplTest {
 		ee.setTitle("test");
 
 		final BallotBox expiredBallotBox = new BallotBox();
-		expiredBallotBox.setDateTo(Date.from(Instant.now().minusMillis(1)));
+		expiredBallotBox.setDateTo(LocalDateTime.now().minus(1L, ChronoUnit.MILLIS));
 		expiredBallotBox.setStatus(Status.LOCKED);
 
 		final BallotBox notExpiredBallotBox = new BallotBox();
-		notExpiredBallotBox.setDateTo(Date.from(Instant.now().plusMillis(2592000000l))); // expires in
+		notExpiredBallotBox.setDateTo(LocalDateTime.now().plus(2592000000L, ChronoUnit.MILLIS)); // expires in
 		// one month
 		// from now
 		notExpiredBallotBox.setStatus(Status.LOCKED);
@@ -910,14 +912,12 @@ public class BallotBoxServiceImplTest {
 		ee.setTitle("test");
 
 		final BallotBox expiredBallotBox = new BallotBox();
-		expiredBallotBox.setDateTo(Date.from(Instant.now()));
+		expiredBallotBox.setDateTo(LocalDateTime.now());
 		expiredBallotBox.setStatus(Status.LOCKED);
-		expiredBallotBox.setTimeZone("+2"); // expired two hours ago
 
 		final BallotBox notExpiredBallotBox = new BallotBox();
-		notExpiredBallotBox.setDateTo(Date.from(Instant.now()));
+		notExpiredBallotBox.setDateTo(LocalDateTime.now().plus(1L, ChronoUnit.MINUTES));
 		notExpiredBallotBox.setStatus(Status.LOCKED);
-		notExpiredBallotBox.setTimeZone("-2"); // expires in two hours from now
 
 		Mockito.when(mockElectionEventRepository.findById(electionEventId)).thenReturn(Optional.of(ee));
 
@@ -939,22 +939,21 @@ public class BallotBoxServiceImplTest {
 	 * Prepare ballot boxes.
 	 */
 	private void prepareBallotBoxes() {
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, Calendar.JANUARY, 1);
+		final LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
 
 		electionEvent.setId("1");
 		electionEvent.setAlias("Alias1");
 		electionEvent.setStatus(Status.NEW);
 		electionEvent.setDescription("dec1");
-		electionEvent.setCreated(date.getTime());
-		electionEvent.setLastModified(date.getTime());
+		electionEvent.setCreated(date);
+		electionEvent.setLastModified(date);
 		electionEvent.setTitle("Title 1");
 		electionEvent.setGracePeriod(5555);
 		final BallotBox bb1 = new BallotBox();
 		bb1.setId("1");
 		bb1.setAlias("Alias1");
 		bb1.setDescription("desc1");
-		bb1.setLastModified(date.getTime());
+		bb1.setLastModified(date);
 		bb1.setTitle("Title 1");
 		bb1.setElectionEvent(electionEvent);
 		bb1.setStatus(Status.NEW);
@@ -963,7 +962,7 @@ public class BallotBoxServiceImplTest {
 		bb2.setId("2");
 		bb2.setAlias("Alias2");
 		bb2.setDescription("dec2");
-		bb2.setLastModified(date.getTime());
+		bb2.setLastModified(date);
 		bb2.setTitle("Title 2");
 		bb2.setElectionEvent(electionEvent);
 		bb2.setStatus(Status.NEW);

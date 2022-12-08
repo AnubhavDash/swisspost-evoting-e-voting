@@ -9,8 +9,10 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -104,16 +106,16 @@ public class BallotsAndContestsBindingProxyServiceImplTest {
 	@Before
 	public void setup() {
 
-		final Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		final ElectionEvent e1 = new ElectionEvent();
 		e1.setId("1");
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 
 		final Ballot b1 = new Ballot();
@@ -121,7 +123,7 @@ public class BallotsAndContestsBindingProxyServiceImplTest {
 		b1.setAlias("Alias1");
 		b1.setStatus(Status.NEW);
 		b1.setDescription("dec1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(e1);
 
@@ -130,7 +132,7 @@ public class BallotsAndContestsBindingProxyServiceImplTest {
 		b2.setAlias("Alias2");
 		b2.setStatus(Status.NEW);
 		b2.setDescription("dec2");
-		b2.setLastModified(date.getTime());
+		b2.setLastModified(dateAsDate);
 		b2.setTitle("Title 2");
 		b2.setElectionEvent(e1);
 
@@ -144,7 +146,7 @@ public class BallotsAndContestsBindingProxyServiceImplTest {
 		c1.setAlias("Alias1");
 		c1.setStatus(Status.NEW);
 		c1.setDescription("dec1");
-		c1.setLastModified(date.getTime());
+		c1.setLastModified(dateAsDate);
 		c1.setTitle("Title 1");
 		c1.setElectionEvent(e1);
 
@@ -153,7 +155,7 @@ public class BallotsAndContestsBindingProxyServiceImplTest {
 		c2.setAlias("Alias2");
 		c2.setStatus(Status.NEW);
 		c2.setDescription("dec2");
-		c2.setLastModified(date.getTime());
+		c2.setLastModified(dateAsDate);
 		c2.setTitle("Title 2");
 		c2.setElectionEvent(e1);
 

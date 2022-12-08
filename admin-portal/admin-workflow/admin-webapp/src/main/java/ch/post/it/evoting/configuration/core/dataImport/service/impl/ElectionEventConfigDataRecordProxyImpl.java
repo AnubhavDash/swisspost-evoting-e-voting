@@ -176,7 +176,7 @@ public class ElectionEventConfigDataRecordProxyImpl implements ElectionEvenConfi
 			final String filename) {
 
 		logRecords.append("Successful Import!\nFilename: ");
-		logRecords.append(filename + "\nServer Timestamp: " + new Date().toString() + "\n");
+		logRecords.append(filename + "\nServer Timestamp: " + new Date() + "\n");
 
 		if (importEntityCounterHolder != null) {
 			logRecords
@@ -211,7 +211,7 @@ public class ElectionEventConfigDataRecordProxyImpl implements ElectionEvenConfi
 		logRecords.append("The file used for import has errors\nFilename: ");
 		logRecords.append(filename);
 		logRecords.append("\nServer Timestamp: ");
-		logRecords.append(new Date().toString());
+		logRecords.append(new Date());
 		logRecords.append("\nErrors\n-------------------------------------\n");
 
 		for (final ResponseError responseError : electionEventConfigImportResponse.getErrors()) {

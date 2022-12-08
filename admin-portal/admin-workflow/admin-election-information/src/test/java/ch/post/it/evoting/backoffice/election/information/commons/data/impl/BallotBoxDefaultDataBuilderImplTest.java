@@ -6,8 +6,7 @@ package ch.post.it.evoting.backoffice.election.information.commons.data.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.util.Calendar;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 import org.junit.Test;
 
@@ -36,8 +35,7 @@ public class BallotBoxDefaultDataBuilderImplTest {
 	public void testBuildBallotBox() {
 
 		/* Preparation */
-		final Calendar now = Calendar.getInstance();
-		final Date currentDate = now.getTime();
+		final LocalDateTime currentDate = LocalDateTime.now();
 
 		final Tenant tenant = new Tenant();
 		tenant.setId("T1");

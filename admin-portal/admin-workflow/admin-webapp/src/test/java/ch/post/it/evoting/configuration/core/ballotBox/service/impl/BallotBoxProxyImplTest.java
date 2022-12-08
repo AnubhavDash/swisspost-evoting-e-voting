@@ -10,6 +10,8 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -146,8 +148,8 @@ public class BallotBoxProxyImplTest {
 		ee.setAlias("AliasEE");
 		ee.setStatus(Status.NEW);
 		ee.setDescription("descriptionEE");
-		ee.setCreated(date.getTime());
-		ee.setLastModified(date.getTime());
+		ee.setCreated(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ee.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ee.setTitle("Title EE");
 
 		final Ballot b1 = new Ballot();
@@ -161,10 +163,10 @@ public class BallotBoxProxyImplTest {
 		bb1.setAlias("AliasBB1");
 		bb1.setStatus(Status.NEW);
 		bb1.setDescription("descriptionBB1");
-		bb1.setDateFrom(dateFrom.getTime());
-		bb1.setDateTo(dateTo.getTime());
+		bb1.setDateFrom(dateFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		bb1.setDateTo(dateTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		bb1.setGracePeriod(4444);
-		bb1.setLastModified(date.getTime());
+		bb1.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		bb1.setTitle("Title BB1");
 		bb1.setElectionEvent(ee);
 		bb1.setBallot(b1);
@@ -174,10 +176,10 @@ public class BallotBoxProxyImplTest {
 		bb2.setAlias("AliasBB2");
 		bb2.setStatus(Status.NEW);
 		bb2.setDescription("descriptionBB2");
-		bb2.setDateFrom(dateFrom.getTime());
-		bb2.setDateTo(dateTo.getTime());
+		bb2.setDateFrom(dateFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		bb2.setDateTo(dateTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		bb2.setGracePeriod(4444);
-		bb2.setLastModified(date.getTime());
+		bb2.setLastModified(date.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		bb2.setTitle("Title BB2");
 		bb2.setElectionEvent(ee);
 		bb2.setBallot(b2);
@@ -930,7 +932,6 @@ public class BallotBoxProxyImplTest {
 
 	/**
 	 * Test create ballot box with errors.
-	 *
 	 */
 	@Test
 	public void testCreateBallotBoxWithErrors() {
@@ -953,10 +954,11 @@ public class BallotBoxProxyImplTest {
 		Mockito.when(mockElectionEventService.getElectionEventById(electionEventId)).thenReturn(electionEventData);
 
 		Mockito.doAnswer(invocation -> {
-			final CustomAbstractBindingResult invocationArgument = invocation.getArgument(1, CustomAbstractBindingResult.class);
-			invocationArgument.addError(fieldError);
-			return null;
-		}).when(mockBallotBoxDataValidator).validate(Mockito.eq(requestData), Mockito.any(CustomAbstractBindingResult.class), Mockito.eq(electionEventData));
+					final CustomAbstractBindingResult invocationArgument = invocation.getArgument(1, CustomAbstractBindingResult.class);
+					invocationArgument.addError(fieldError);
+					return null;
+				}).when(mockBallotBoxDataValidator)
+				.validate(Mockito.eq(requestData), Mockito.any(CustomAbstractBindingResult.class), Mockito.eq(electionEventData));
 
 		// Execution
 		final CreateBallotBoxResponse response = classUnderTest.createBallotBox(requestData);
@@ -1009,7 +1011,8 @@ public class BallotBoxProxyImplTest {
 	public void testGetBallotBoxHappyPath1() throws Exception {
 		/* Prepare Data */
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		final LocalDateTime date = LocalDateTime.now();
+		final Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -1037,12 +1040,12 @@ public class BallotBoxProxyImplTest {
 		vcs1.setElectionEvent(electionEvent);
 		vcs1.setRequestedVotingCardsNumber(300);
 		vcs1.setStatus(Status.NEW);
-		vcs1.setLastModified(date);
+		vcs1.setLastModified(dateAsDate);
 		final VotingCardSet vcs2 = new VotingCardSet();
 		vcs2.setElectionEvent(electionEvent);
 		vcs2.setRequestedVotingCardsNumber(400);
 		vcs2.setStatus(Status.NEW);
-		vcs2.setLastModified(date);
+		vcs2.setLastModified(dateAsDate);
 		votingCardSets.add(vcs1);
 		votingCardSets.add(vcs2);
 		ballotBoxData.getBallotBoxes().add(ballotBox);
@@ -1105,7 +1108,7 @@ public class BallotBoxProxyImplTest {
 		/* Prepare Data */
 
 		final ElectionEvent electionEvent = new ElectionEvent();
-		final Date date = new Date();
+		final LocalDateTime date = LocalDateTime.now();
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -1163,8 +1166,8 @@ public class BallotBoxProxyImplTest {
 		calEEFrom.set(2015, 5, 20, 10, 30);
 		final Calendar calEETo = Calendar.getInstance();
 		calEETo.set(2016, 5, 20, 10, 30);
-		electionEvent.setDateFrom(calEEFrom.getTime());
-		electionEvent.setDateTo(calEETo.getTime());
+		electionEvent.setDateFrom(calEEFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(calEETo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setId("eeID");
 		electionEvent.setTitle("eeTitle");
@@ -1183,10 +1186,10 @@ public class BallotBoxProxyImplTest {
 		ballotBox.setAlias("bbAlias");
 		ballotBox.setTitle("bbTitle");
 		ballotBox.setDescription("bbDescription");
-		ballotBox.setDateFrom(calBBFrom.getTime());
-		ballotBox.setDateTo(calBBTo.getTime());
+		ballotBox.setDateFrom(calBBFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateTo(calBBTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setGracePeriod(4444);
-		ballotBox.setLastModified(new Date());
+		ballotBox.setLastModified(LocalDateTime.now());
 		ballotBox.setStatus(Status.NEW);
 		ballotBox.setElectionEvent(electionEvent);
 
@@ -1289,8 +1292,8 @@ public class BallotBoxProxyImplTest {
 		calEEFrom.set(2015, 5, 20, 10, 30);
 		final Calendar calEETo = Calendar.getInstance();
 		calEETo.set(2016, 5, 20, 10, 30);
-		electionEvent.setDateFrom(calEEFrom.getTime());
-		electionEvent.setDateTo(calEETo.getTime());
+		electionEvent.setDateFrom(calEEFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(calEETo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setId("eeID");
 		electionEvent.setTitle("eeTitle");
@@ -1309,10 +1312,10 @@ public class BallotBoxProxyImplTest {
 		ballotBox.setAlias("bbAlias");
 		ballotBox.setTitle("bbTitle");
 		ballotBox.setDescription("bbDescription");
-		ballotBox.setDateFrom(calBBFrom.getTime());
-		ballotBox.setDateTo(calBBTo.getTime());
+		ballotBox.setDateFrom(calBBFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateTo(calBBTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setGracePeriod(4444);
-		ballotBox.setLastModified(new Date());
+		ballotBox.setLastModified(LocalDateTime.now());
 		ballotBox.setStatus(Status.NEW);
 		ballotBox.setElectionEvent(electionEvent);
 
@@ -1366,8 +1369,8 @@ public class BallotBoxProxyImplTest {
 		calEEFrom.set(2015, 5, 20, 10, 30);
 		final Calendar calEETo = Calendar.getInstance();
 		calEETo.set(2016, 5, 20, 10, 30);
-		electionEvent.setDateFrom(calEEFrom.getTime());
-		electionEvent.setDateTo(calEETo.getTime());
+		electionEvent.setDateFrom(calEEFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		electionEvent.setDateTo(calEETo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		electionEvent.setGracePeriod(5555);
 		electionEvent.setId("eeID");
 		electionEvent.setTitle("eeTitle");
@@ -1386,10 +1389,10 @@ public class BallotBoxProxyImplTest {
 		ballotBox.setAlias("bbAlias");
 		ballotBox.setTitle("bbTitle");
 		ballotBox.setDescription("bbDescription");
-		ballotBox.setDateFrom(calBBFrom.getTime());
-		ballotBox.setDateTo(calBBTo.getTime());
+		ballotBox.setDateFrom(calBBFrom.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
+		ballotBox.setDateTo(calBBTo.getTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
 		ballotBox.setGracePeriod(4444);
-		ballotBox.setLastModified(new Date());
+		ballotBox.setLastModified(LocalDateTime.now());
 		ballotBox.setStatus(Status.NEW);
 
 		/*

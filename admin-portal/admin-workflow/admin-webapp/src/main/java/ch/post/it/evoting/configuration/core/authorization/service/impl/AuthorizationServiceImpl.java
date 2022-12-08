@@ -53,7 +53,7 @@ public class AuthorizationServiceImpl implements AuthorizationService {
 	 *
 	 * @param request the request
 	 * @return the authorization profile
-	 * @see ch.post.it.evoting.configuration.core.authorization.service. AuthorizationService#getAuthorizationProfile(javax.servlet.http.HttpServletRequest)
+	 * @see ch.post.it.evoting.configuration.core.authorization.service.AuthorizationService#getAuthorizationProfile(javax.servlet.http.HttpServletRequest)
 	 */
 	@Override
 	public AuthorizationProfile getAuthorizationProfile(final HttpServletRequest request) {

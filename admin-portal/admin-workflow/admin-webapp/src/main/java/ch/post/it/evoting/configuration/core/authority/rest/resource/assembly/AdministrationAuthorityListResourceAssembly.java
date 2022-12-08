@@ -164,7 +164,6 @@ public class AdministrationAuthorityListResourceAssembly {
 		electionEventResource.setAlias(electionEvent.getAlias() == null ? "" : electionEvent.getAlias());
 		electionEventResource.setDescription(electionEvent.getDescription() == null ? "" : electionEvent.getDescription());
 		electionEventResource.setStatus(electionEvent.getStatus().getStatusKeyWord());
-		electionEventResource.setTimeZone(electionEvent.getTimeZone());
 
 		final String formattedDate = DateTimeHelper.getDateFormattedToUTCWithISO(electionEvent.getLastModified());
 		electionEventResource.setModificationDate(formattedDate);

@@ -6,7 +6,8 @@ package ch.post.it.evoting.backoffice.election.information.ballotBox.service.imp
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Locale;
 
 import ch.post.it.evoting.backoffice.election.information.ballotBox.service.BallotBoxBuilder;
@@ -28,10 +29,6 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 	 * The title.
 	 */
 	private final String title;
-	/**
-	 * The time zone.
-	 */
-	private final String timeZone;
 	/**
 	 * The date from.
 	 */
@@ -84,7 +81,6 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 		title = requestData.getTitle();
 		description = requestData.getDescription();
 		alias = requestData.getAlias();
-		timeZone = requestData.getTimeZone();
 		dateFrom = requestData.getDateFrom();
 		dateTo = requestData.getDateTo();
 		test = requestData.getTest();
@@ -112,7 +108,6 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 		title = requestData.getTitle();
 		description = requestData.getDescription();
 		alias = requestData.getAlias();
-		timeZone = requestData.getTimeZone();
 		dateFrom = requestData.getDateFrom();
 		dateTo = requestData.getDateTo();
 		test = requestData.getTest();
@@ -133,7 +128,7 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 	public BallotBox build() {
 
 		validateFields();
-		Date now = new Date();
+		LocalDateTime now = LocalDateTime.now();
 
 		if (ballotBox == null) {
 			ballotBox = new BallotBox();
@@ -144,7 +139,6 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 		ballotBox.setTitle(title.trim());
 		ballotBox.setAlias(alias);
 		ballotBox.setDescription(description);
-		ballotBox.setTimeZone(timeZone);
 		ballotBox.setDateFrom(getDateForString(dateFrom, languageTag));
 		ballotBox.setDateTo(getDateForString(dateTo, languageTag));
 		ballotBox.setLastModified(now);
@@ -165,7 +159,7 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 	 * @param languageTag the language tag e.g. en-UK
 	 * @return the date from string
 	 */
-	private Date getDateForString(final String dateStr, final String languageTag) {
+	private LocalDateTime getDateForString(final String dateStr, final String languageTag) {
 
 		String dateFormat = SupportedLocale.getDateAndTimeFormatForLanguageTag(languageTag);
 
@@ -174,10 +168,10 @@ public class BallotBoxBuilderImpl implements BallotBoxBuilder {
 		}
 
 		DateFormat df = new SimpleDateFormat(dateFormat, Locale.forLanguageTag(languageTag));
-		Date date = null;
+		LocalDateTime date = null;
 
 		try {
-			date = df.parse(dateStr);
+			date = df.parse(dateStr).toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		} catch (ParseException e) {
 			throw new BallotBoxException("Parse date exception " + dateStr);
 		}

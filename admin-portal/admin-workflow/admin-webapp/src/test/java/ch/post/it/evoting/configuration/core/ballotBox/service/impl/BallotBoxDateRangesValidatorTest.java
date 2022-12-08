@@ -9,7 +9,8 @@ import static org.junit.Assert.assertTrue;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Locale;
 
 import org.junit.Test;
@@ -138,14 +139,14 @@ public class BallotBoxDateRangesValidatorTest {
 
 		// Preparation
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("15/01/2015 19:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("15/01/2015 19:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		classUnderTest = new BallotBoxDateRangesValidator(mockLocaleService, mockFieldStrictnessValidator);
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
 		// Expectations
-		Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
+		//Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
 
 		// Execution
 		classUnderTest.validateFromAndTo(dateFrom, dateTo, customAbstractBindingResult);
@@ -165,14 +166,14 @@ public class BallotBoxDateRangesValidatorTest {
 
 		// Preparation
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateFrom = df.parse("12/05/2015 10:15");
-		final Date dateTo = df.parse("12/05/2015 10:15");
+		final LocalDateTime dateFrom = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		classUnderTest = new BallotBoxDateRangesValidator(mockLocaleService, mockFieldStrictnessValidator);
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
 		// Expectations
-		Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
+		//Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
 
 		// Execution
 		classUnderTest.validateFromAndTo(dateFrom, dateTo, customAbstractBindingResult);
@@ -187,22 +188,22 @@ public class BallotBoxDateRangesValidatorTest {
 
 		// Preparation
 		final DateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-		final Date dateTo1 = df.parse("12/05/2015 10:15");
-		final Date dateTo2 = df.parse("12/05/2015 10:14");
+		final LocalDateTime dateTo1 = df.parse("12/05/2015 10:15").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo2 = df.parse("12/05/2015 10:14").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 		classUnderTest = new BallotBoxDateRangesValidator(mockLocaleService, mockFieldStrictnessValidator);
 
 		customAbstractBindingResult = new CustomAbstractBindingResult("CustomBinding");
 
 		// Expectations
-		Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
+		//Mockito.when(mockLocaleService.getCurrentUserLocale()).thenReturn(Locale.UK);
 
 		// Execution
-		classUnderTest.validateBallotBoxToAndElectionEventTo(dateTo1, dateTo2, "-02:00", customAbstractBindingResult);
+		classUnderTest.validateBallotBoxToAndElectionEventTo(dateTo1, dateTo2, customAbstractBindingResult);
 
 		// Verifications
 		assertEquals(2, customAbstractBindingResult.getFieldErrors().size());
 		assertEquals("ballotBox.dateTo.after.election.dateTo", customAbstractBindingResult.getFieldError("BallotBoxDateTo").getCode());
 		final String code = customAbstractBindingResult.getFieldError("ElectionDateTo").getCode();
-		assertTrue(code.contains("2015-05-12T08:14"));
+		assertTrue(code.contains("2015-05-12T10:14"));
 	}
 }

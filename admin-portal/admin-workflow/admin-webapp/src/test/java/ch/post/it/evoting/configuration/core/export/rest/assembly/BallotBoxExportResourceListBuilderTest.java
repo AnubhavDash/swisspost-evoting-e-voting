@@ -8,8 +8,9 @@ import static org.junit.Assert.assertEquals;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -63,15 +64,14 @@ public class BallotBoxExportResourceListBuilderTest {
 		ballotBox.setDescription("description");
 		ballotBox.setAlias("alias");
 		ballotBox.setStatus(Status.LOCKED);
-		ballotBox.setTimeZone("+02:00");
 
 		final DateFormat dateTimeFormat = new SimpleDateFormat(SupportedLocale.getDateAndTimeFormatForLanguageTag(Locale.UK.toLanguageTag()), Locale.UK);
 
-		final Date fromDate = dateTimeFormat.parse("22/10/2015 00:00");
-		final Date toDate = dateTimeFormat.parse("25/10/2015 01:00");
+		final LocalDateTime dateFrom = dateTimeFormat.parse("22/10/2015 00:00").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		final LocalDateTime dateTo = dateTimeFormat.parse("25/10/2015 01:00").toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 
-		ballotBox.setDateFrom(fromDate);
-		ballotBox.setDateTo(toDate);
+		ballotBox.setDateFrom(dateFrom);
+		ballotBox.setDateTo(dateTo);
 		ballotBox.setGracePeriod(4444);
 		final ElectionEvent ee = new ElectionEvent();
 		ee.setId("eeId");
@@ -102,7 +102,7 @@ public class BallotBoxExportResourceListBuilderTest {
 		assertEquals("title", ballotBoxExportResource.getDefaultTitle());
 		assertEquals("description", ballotBoxExportResource.getDefaultDescription());
 		assertEquals("alias", ballotBoxExportResource.getAlias());
-		assertEquals("21/10/2015 22:00", ballotBoxExportResource.getDateFrom());
-		assertEquals("24/10/2015 23:00", ballotBoxExportResource.getDateTo());
+		assertEquals("22/10/2015 00:00", ballotBoxExportResource.getDateFrom());
+		assertEquals("25/10/2015 01:00", ballotBoxExportResource.getDateTo());
 	}
 }

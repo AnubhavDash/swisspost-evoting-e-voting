@@ -44,6 +44,21 @@ public class DateTimeHelper {
 		return dateTimeFormat.format(date);
 	}
 
+	public static String getDateFormatted(final LocalDateTime date, final Locale locale) {
+
+		String languageTag = null;
+
+		if (locale == null) {
+			LogUtil.error("Locale is null");
+		} else {
+			languageTag = locale.toLanguageTag();
+		}
+
+		final DateFormat dateTimeFormat = new SimpleDateFormat(SupportedLocale.getDateAndTimeFormatForLanguageTag(languageTag), locale);
+
+		return dateTimeFormat.format(Date.from(date.atZone(ZoneId.systemDefault()).toInstant()));
+	}
+
 	/**
 	 * Gets the date formatted to utc with iso.
 	 *
@@ -61,7 +76,28 @@ public class DateTimeHelper {
 
 		final String formatted = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.UK).format(dateInUTC);
 
-		return new StringBuffer(formatted).append("Z").toString();
+		return formatted + "Z";
+	}
+
+	/**
+	 * Gets the date formatted to utc with iso.
+	 *
+	 * @param date the date
+	 * @return the date formatted to utc with iso
+	 */
+	public static String getDateFormattedToUTCWithISO(final LocalDateTime date) {
+
+		final ZoneId zone = ZoneId.systemDefault();
+		final ZonedDateTime zdt = date.atZone(zone);
+		final ZoneOffset offset = zdt.getOffset();
+
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneOffset.UTC).toInstant());
+
+		final Date dateInUTC = convertDateToUTCDate(dateAsDate, offset.toString());
+
+		final String formatted = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.UK).format(dateInUTC);
+
+		return formatted + "Z";
 	}
 
 	/**
@@ -82,31 +118,6 @@ public class DateTimeHelper {
 		final int dayEE = dateTo.get(Calendar.DAY_OF_MONTH);
 
 		return yearBB == yearEE && monthBB == monthEE && dayBB == dayEE;
-	}
-
-	/**
-	 * Convert date to utc.
-	 *
-	 * @param date              the date
-	 * @param timeZoneStr       the time zone str
-	 * @param formattedByLocale the formatted by locale
-	 * @return the string
-	 */
-	public static String convertDateToUTC(final Date date, final String timeZoneStr, final Locale formattedByLocale) {
-
-		final TimeZone timeZone = TimeZone.getTimeZone("GMT" + timeZoneStr);
-		final Calendar calendar = Calendar.getInstance();
-
-		calendar.setTimeZone(timeZone);
-		calendar.setTime(date);
-
-		calendar.add(Calendar.MILLISECOND, timeZone.getRawOffset() * -1);
-
-		if (timeZone.inDaylightTime(calendar.getTime())) {
-			calendar.add(Calendar.MILLISECOND, calendar.getTimeZone().getDSTSavings() * -1);
-		}
-
-		return getDateFormatted(calendar.getTime(), formattedByLocale);
 	}
 
 	/**

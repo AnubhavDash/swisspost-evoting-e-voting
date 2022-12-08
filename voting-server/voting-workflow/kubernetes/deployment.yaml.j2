@@ -16,6 +16,8 @@ spec:
       labels:
         app: {{ env_vars.name }}
     spec:
+      nodeSelector:
+        hosttype: shared
       containers:
       - env:
         - name: TC_HTTP_PORT
@@ -40,7 +42,7 @@ spec:
         - name: DATABASE_PASSWORD
           value: {{ env_secrets.voting_workflow_database_password }}
         - name: DATABASE_URL
-          value: {{ env_vars.deployment.database_url }}
+          value: {{ env_secrets.voting_workflow_database_url }}
         - name: DATABASE_USER
           value: {{ env_vars.deployment.database_user }}
         - name: ELECTION_INFORMATION_CONTEXT_URL
@@ -74,4 +76,4 @@ spec:
       volumes:
         - name: signed-http-headers-certs-configmap
           configMap:
-            name: signed-http-headers-certs-configmap
+            name: voting-workflow-configmap

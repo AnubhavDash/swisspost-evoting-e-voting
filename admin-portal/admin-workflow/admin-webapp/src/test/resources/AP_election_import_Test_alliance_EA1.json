@@ -7,7 +7,6 @@
       "dateFrom": "2019-11-05 12:00",
       "dateTo": "2019-11-25 00:00",
       "gracePeriod": 900,
-      "timeZone": "+01:00",
       "ballots": [
         {
           "entityId": "ballot_1",
@@ -208,7 +207,6 @@
           "dateFrom": "2019-11-05 12:00",
           "dateTo": "2019-11-25 00:00",
           "gracePeriod": 900,
-          "timeZone": "+01:00",
           "ballot": {
             "entityId": "ballot_1"
           },

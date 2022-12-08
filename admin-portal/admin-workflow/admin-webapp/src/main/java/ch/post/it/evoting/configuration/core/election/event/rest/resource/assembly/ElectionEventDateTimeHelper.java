@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.configuration.core.election.event.rest.resource.assembly;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.Locale;
 
 import ch.post.it.evoting.configuration.core.commons.locale.DateTimeHelper;
@@ -26,7 +26,7 @@ public class ElectionEventDateTimeHelper {
 	 * @param lastModifiedDate      the last modified date
 	 * @param locale                the locale
 	 */
-	public static void buildLastModifiedDateTime(final ElectionEventResource electionEventResource, final Date lastModifiedDate,
+	public static void buildLastModifiedDateTime(final ElectionEventResource electionEventResource, final LocalDateTime lastModifiedDate,
 			final Locale locale) {
 		final String formattedDate = DateTimeHelper.getDateFormattedToUTCWithISO(lastModifiedDate);
 		electionEventResource.setModificationDate(formattedDate);
@@ -39,7 +39,7 @@ public class ElectionEventDateTimeHelper {
 	 * @param dateFrom              the date from
 	 * @param locale                the locale
 	 */
-	public static void buildDateTimeFrom(final ElectionEventResource electionEventResource, final Date dateFrom, final Locale locale) {
+	public static void buildDateTimeFrom(final ElectionEventResource electionEventResource, final LocalDateTime dateFrom, final Locale locale) {
 		final String formattedDate = DateTimeHelper.getDateFormatted(dateFrom, locale);
 		final String[] dateAndTime = formattedDate.split(SPACE);
 		electionEventResource.setDateFrom(dateAndTime[0]);
@@ -53,7 +53,7 @@ public class ElectionEventDateTimeHelper {
 	 * @param dateTo                the date to
 	 * @param locale                the locale
 	 */
-	public static void buildDateTimeTo(final ElectionEventResource electionEventResource, final Date dateTo, final Locale locale) {
+	public static void buildDateTimeTo(final ElectionEventResource electionEventResource, final LocalDateTime dateTo, final Locale locale) {
 		final String formattedDate = DateTimeHelper.getDateFormatted(dateTo, locale);
 		final String[] dateAndTime = formattedDate.split(SPACE);
 		electionEventResource.setDateTo(dateAndTime[0]);

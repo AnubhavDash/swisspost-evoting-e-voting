@@ -7,7 +7,6 @@
       "dateFrom": "2017-01-01 00:00",
       "dateTo": "2017-12-31 23:59",
       "gracePeriod": 900,
-      "timeZone": "+02:00",
       "ballots": [
         {
           "entityId": "ballot1",
@@ -1415,8 +1414,7 @@
           "dateFrom": "2017-08-25 00:00",
           "dateTo": "2017-12-31 23:59",
           "gracePeriod": 900,
-          "timeZone": "+02:00",
-          "ballot": {
+              "ballot": {
             "entityId": "ballot1"
           }
         }

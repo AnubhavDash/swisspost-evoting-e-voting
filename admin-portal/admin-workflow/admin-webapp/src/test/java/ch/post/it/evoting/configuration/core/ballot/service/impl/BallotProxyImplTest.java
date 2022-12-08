@@ -10,6 +10,8 @@ import static org.hamcrest.beans.HasPropertyWithValue.hasProperty;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -116,16 +118,16 @@ public class BallotProxyImplTest {
 	@Before
 	public void setup() {
 
-		Calendar date = Calendar.getInstance();
-		date.set(2015, 0, 1);
+		LocalDateTime date = LocalDateTime.of(2015, 1, 1, 0, 0);
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 
 		ElectionEvent e1 = new ElectionEvent();
 		e1.setId("1");
 		e1.setAlias("Alias1");
 		e1.setStatus(Status.NEW);
 		e1.setDescription("dec1");
-		e1.setCreated(date.getTime());
-		e1.setLastModified(date.getTime());
+		e1.setCreated(date);
+		e1.setLastModified(date);
 		e1.setTitle("Title 1");
 		e1.setGracePeriod(5555);
 
@@ -134,7 +136,7 @@ public class BallotProxyImplTest {
 		b1.setAlias("Alias1");
 		b1.setStatus(Status.NEW);
 		b1.setDescription("dec1");
-		b1.setLastModified(date.getTime());
+		b1.setLastModified(dateAsDate);
 		b1.setTitle("Title 1");
 		b1.setElectionEvent(e1);
 
@@ -143,7 +145,7 @@ public class BallotProxyImplTest {
 		b2.setAlias("Alias2");
 		b2.setStatus(Status.NEW);
 		b2.setDescription("dec2");
-		b2.setLastModified(date.getTime());
+		b2.setLastModified(dateAsDate);
 		b2.setTitle("Title 2");
 		b2.setElectionEvent(e1);
 
@@ -865,7 +867,8 @@ public class BallotProxyImplTest {
 		/* Prepare Data */
 
 		ElectionEvent electionEvent = new ElectionEvent();
-		Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -880,18 +883,18 @@ public class BallotProxyImplTest {
 		BallotData ballotData = new BallotData();
 		Ballot ballot = new Ballot();
 		ballot.setAlias("alias");
-		ballot.setCreated(date);
+		ballot.setCreated(dateAsDate);
 		ballot.setDescription("desc");
-		ballot.setLastModified(date);
+		ballot.setLastModified(dateAsDate);
 		ballot.setId("100");
 		ballot.setStatus(Status.NEW);
 		ballot.setElectionEvent(electionEvent);
 
 		Contest contest = new Contest();
 		contest.setAlias("alias");
-		contest.setCreated(date);
+		contest.setCreated(dateAsDate);
 		contest.setDescription("desc");
-		contest.setLastModified(date);
+		contest.setLastModified(dateAsDate);
 		contest.setId("100");
 		contest.setStatus(Status.NEW);
 		contest.setElectionEvent(electionEvent);
@@ -973,7 +976,8 @@ public class BallotProxyImplTest {
 		/* Prepare Data */
 
 		ElectionEvent electionEvent = new ElectionEvent();
-		Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -987,18 +991,18 @@ public class BallotProxyImplTest {
 		BallotData ballotData = new BallotData();
 		Ballot ballot = new Ballot();
 		ballot.setAlias("alias");
-		ballot.setCreated(date);
+		ballot.setCreated(dateAsDate);
 		ballot.setDescription("desc");
-		ballot.setLastModified(date);
+		ballot.setLastModified(dateAsDate);
 		ballot.setId("100");
 		ballot.setStatus(Status.NEW);
 		ballot.setElectionEvent(electionEvent);
 
 		Contest contest = new Contest();
 		contest.setAlias("alias");
-		contest.setCreated(date);
+		contest.setCreated(dateAsDate);
 		contest.setDescription("desc");
-		contest.setLastModified(date);
+		contest.setLastModified(dateAsDate);
 		contest.setId("100");
 		contest.setStatus(Status.NEW);
 		contest.setElectionEvent(electionEvent);
@@ -1054,7 +1058,8 @@ public class BallotProxyImplTest {
 		/* Prepare Data */
 
 		ElectionEvent electionEvent = new ElectionEvent();
-		Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -1068,9 +1073,9 @@ public class BallotProxyImplTest {
 		BallotData ballotData = new BallotData();
 		Ballot ballot = new Ballot();
 		ballot.setAlias("alias");
-		ballot.setCreated(date);
+		ballot.setCreated(dateAsDate);
 		ballot.setDescription("desc");
-		ballot.setLastModified(date);
+		ballot.setLastModified(dateAsDate);
 		ballot.setId("100");
 		ballot.setStatus(Status.NEW);
 		ballot.setElectionEvent(electionEvent);
@@ -1138,7 +1143,8 @@ public class BallotProxyImplTest {
 		/* Prepare Data */
 
 		ElectionEvent electionEvent = new ElectionEvent();
-		Date date = new Date();
+		LocalDateTime date = LocalDateTime.now();
+		Date dateAsDate = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		electionEvent.setAlias("alias");
 		electionEvent.setCreated(date);
 		electionEvent.setDateFrom(date);
@@ -1152,9 +1158,9 @@ public class BallotProxyImplTest {
 		BallotData ballotData = new BallotData();
 		Ballot ballot = new Ballot();
 		ballot.setAlias("alias");
-		ballot.setCreated(date);
+		ballot.setCreated(dateAsDate);
 		ballot.setDescription("desc");
-		ballot.setLastModified(date);
+		ballot.setLastModified(dateAsDate);
 		ballot.setId("100");
 		ballot.setStatus(Status.NEW);
 		ballot.setElectionEvent(electionEvent);
