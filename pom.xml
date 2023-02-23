@@ -5,7 +5,7 @@
 
 	<groupId>ch.post.it.evoting</groupId>
 	<artifactId>evoting</artifactId>
-	<version>1.2.2.0</version>
+	<version>1.2.3.0</version>
 	<packaging>pom</packaging>
 	<name>evoting</name>
 
@@ -15,7 +15,7 @@
 		<module>domain</module>
 		<module>command-messaging</module>
 		<module>voting-server</module>
-		<module>control-components</module>
+		<module>control-component</module>
 		<module>secure-data-manager</module>
 		<module>cryptolib-js</module>
 		<module>voting-client-js</module>
@@ -43,7 +43,7 @@
 		<spring-boot-maven-plugin.version>2.7.0</spring-boot-maven-plugin.version>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.build.outputTimestamp>2023-01-12T11:26:19+02:00</project.build.outputTimestamp>
+		<project.build.outputTimestamp>2023-02-23T17:48:27+02:00</project.build.outputTimestamp>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
 		<!-- Sonar -->
@@ -144,14 +144,4 @@
 		</plugins>
 	</build>
 
-	<profiles>
-		<profile>
-			<id>with-final-packaging</id>
-			<activation>
-				<activeByDefault>false</activeByDefault>
-			</activation>
-			<modules>
-			</modules>
-		</profile>
-	</profiles>
 </project>
