@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.PrivateKey;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 
@@ -130,7 +131,7 @@ public class InstallTenantPerServiceCommand implements Command {
 
 		final Properties props = getProperties(PATH_OF_TENANT_INSTALLATION_PROPERTIES_FILE);
 
-		String contextSpecificURL = props.getProperty(CONTEXT_URL).replace("XX", serviceName).toLowerCase();
+		String contextSpecificURL = props.getProperty(CONTEXT_URL).replace("XX", serviceName).toLowerCase(Locale.ENGLISH);
 
 		LOGGER.info("Sending tenant installation data to endpoint: {}", contextSpecificURL);
 

@@ -5,6 +5,9 @@
 # mo files
 po/*.mo
 
+# pot files
+po/*.pot
+
 #java
 
 *.class

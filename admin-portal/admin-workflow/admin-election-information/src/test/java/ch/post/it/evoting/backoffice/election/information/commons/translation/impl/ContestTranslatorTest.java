@@ -29,11 +29,6 @@ public class ContestTranslatorTest {
 
 	@InjectMocks
 	private final ContestTranslator classUnderTest = new ContestTranslator();
-	/**
-	 * The mock locale service.
-	 */
-	@Mock
-	private LocaleService mockLocaleService;
 
 	/**
 	 * Test translate not supported.
@@ -61,33 +56,11 @@ public class ContestTranslatorTest {
 	}
 
 	@Test
-	public void testTranslateDefaultLocale() {
-
-		/* Preparation */
-		final Locale locale = Locale.UK;
-		final Contest contest = prepareContest();
-
-		Mockito.when(mockLocaleService.getCurrentTranslationLocale()).thenReturn(Locale.UK);
-
-		/* Execution */
-		final Contest translatedContest = (Contest) classUnderTest.translate(contest, locale);
-
-		/* Verification */
-		assertEquals(locale.toLanguageTag(), translatedContest.getLanguageTag());
-		assertEquals(contest.getId(), translatedContest.getId());
-		assertEquals(contest.getTitle(), translatedContest.getTitle());
-		assertEquals(contest.getDescription(), translatedContest.getDescription());
-		assertEquals(contest.getExplanationText(), translatedContest.getExplanationText());
-	}
-
-	@Test
 	public void testTranslate() {
 
 		/* Preparation */
 		final Locale locale = new Locale("fr", "CH");
 		final Contest contest = prepareContest();
-
-		Mockito.when(mockLocaleService.getCurrentTranslationLocale()).thenReturn(Locale.UK);
 
 		/* Execution */
 		final Contest translatedContest = (Contest) classUnderTest.translate(contest, locale);
@@ -106,8 +79,6 @@ public class ContestTranslatorTest {
 		/* Preparation */
 		final Locale locale = new Locale("de", "CH");
 		final Contest contest = prepareContest();
-
-		Mockito.when(mockLocaleService.getCurrentTranslationLocale()).thenReturn(Locale.UK);
 
 		/* Execution */
 		final Contest translatedContest = (Contest) classUnderTest.translate(contest, locale);

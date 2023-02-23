@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.ech.converter.tools;
 
-import ch.post.it.evoting.tools.commons.constants.Constants;
+import ch.post.it.evoting.domain.xml.XsdConstants;
 import ch.post.it.evoting.tools.commons.exception.BaseException;
 import ch.post.it.evoting.tools.commons.log.LogAction;
 import ch.post.it.evoting.tools.commons.log.LogHelper;
@@ -45,7 +45,7 @@ public class Generator {
                     }
 
                     Configuration eVotingConfig = xmlFileUtils
-                            .parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+                            .parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 
                     // Election Import
                     ElectionImportBuilder builder = new ElectionImportBuilder();

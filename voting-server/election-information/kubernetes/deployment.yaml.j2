@@ -27,12 +27,16 @@ spec:
         - name: CATALINA_OPTS
           value: >-
             -Dtc.http.port={{ env_vars.deployment.port }} -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
+            -Xms512m -Xmx5g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/data/appl/tomee/logs
+            -Xlog:gc=info:file=/data/appl/tomee/logs/gc.log:time,uptime,pid,level,tags:filecount=5,filesize=20m
             -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-            -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
+            -Dch.post.it.logging.defaultSeverity=WARN
             -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
             '-Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}'
-            -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }} -Dotel.traces.exporter=jaeger
-            -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
+{% if cluster == "dev-cluster" %}
+            -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }} -Dotel.metrics.exporter=none
+            -Dotel.traces.exporter=jaeger -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
+{% endif %}
         - name: AUTHENTICATION_CONTEXT_URL
           value: http://authentication:8000/au-ws-rest
         - name: CERTIFICATES_CONTEXT_URL

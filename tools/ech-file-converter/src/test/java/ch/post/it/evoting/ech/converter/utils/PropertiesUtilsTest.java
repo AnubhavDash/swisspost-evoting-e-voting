@@ -11,7 +11,7 @@ import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
-import ch.post.it.evoting.tools.commons.constants.Constants;
+import ch.post.it.evoting.domain.xml.XsdConstants;
 import ch.post.it.evoting.tools.commons.exception.BaseException;
 import ch.post.it.evoting.tools.commons.exception.ValidationException;
 import ch.post.it.evoting.tools.commons.model.gravity.evotingConfig.Configuration;
@@ -31,7 +31,7 @@ public class PropertiesUtilsTest {
 		String eVotingConfigPath = Paths.get("src/test/resources/utils/propertiesUtils/correctReading/configuration-anonymized.xml").toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		AttributeProperties properties = propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -46,7 +46,7 @@ public class PropertiesUtilsTest {
 				.toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		AttributeProperties properties = propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -61,7 +61,7 @@ public class PropertiesUtilsTest {
 				.toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -74,7 +74,7 @@ public class PropertiesUtilsTest {
 				.get("src/test/resources/utils/propertiesUtils/candidateAttributeNotStartingFrom1/configuration-anonymized.xml").toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -86,7 +86,7 @@ public class PropertiesUtilsTest {
 		String eVotingConfigPath = Paths.get("src/test/resources/utils/propertiesUtils/translationMissing/configuration-anonymized.xml").toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -99,7 +99,7 @@ public class PropertiesUtilsTest {
 				.toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		AttributeProperties properties = propertiesUtils.read(eVotingConfig, electionId, languageSet);
@@ -117,7 +117,7 @@ public class PropertiesUtilsTest {
 				.toString();
 
 		Configuration eVotingConfig = xmlFileUtils
-				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(Constants.E_VOTING_CONFIG_XSD), Configuration.class);
+				.parseXML(eVotingConfigPath, xmlFileUtils.getSchema(XsdConstants.CANTON_CONFIG_XSD), Configuration.class);
 		String electionId = "7673AAF9-A4D5-11E6-ACC2-00155D28151E";
 
 		AttributeProperties properties = propertiesUtils.read(eVotingConfig, electionId, languageSet);

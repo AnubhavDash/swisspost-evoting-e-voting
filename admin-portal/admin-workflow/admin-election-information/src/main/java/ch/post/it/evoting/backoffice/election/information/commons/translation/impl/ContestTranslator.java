@@ -8,10 +8,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import ch.post.it.evoting.backoffice.election.information.commons.locale.LocaleService;
 import ch.post.it.evoting.backoffice.election.information.commons.translation.Translatable;
 import ch.post.it.evoting.backoffice.election.information.commons.translation.Translator;
 import ch.post.it.evoting.backoffice.election.information.commons.translation.exception.TranslationException;
@@ -22,12 +20,6 @@ import ch.post.it.evoting.backoffice.election.information.model.entity.ExtraData
 
 @Component
 public class ContestTranslator implements Translator {
-
-	/**
-	 * The locale service.
-	 */
-	@Autowired
-	private LocaleService localeService;
 
 	/**
 	 * Translates a translatable object.
@@ -56,25 +48,16 @@ public class ContestTranslator implements Translator {
 		translatedContest.setTemplate(contest.getTemplate());
 		translatedContest.setLanguageTag(locale.toLanguageTag());
 
-		final String defaultLanguageTag = localeService.getCurrentTranslationLocale().toLanguageTag();
+		final List<ContestTranslation> translations = contest.getContestTranslations().stream()
+				.filter(contestTranslation -> locale.toLanguageTag().equals(contestTranslation.getLocaleTag()) && contest.getId()
+						.equals(contestTranslation.getObjectId())).collect(Collectors.toList());
 
-		if (locale.toLanguageTag().equals(defaultLanguageTag)) {
-			copyContestBasicFields(contest, translatedContest);
-			copyContestExtraDataTypes(contest, translatedContest);
-		} else {
-
-			final List<ContestTranslation> translations = contest.getContestTranslations().stream()
-					.filter(contestTranslation -> locale.toLanguageTag().equals(contestTranslation.getLocaleTag()) && contest.getId()
-							.equals(contestTranslation.getObjectId())).collect(Collectors.toList());
-
-			if (translations.isEmpty()) {
-				return null;
-			}
-
-			translateContestBasicFields(translatedContest, translations);
-			translateContestExtraDataTypes(contest, translatedContest);
-
+		if (translations.isEmpty()) {
+			return null;
 		}
+
+		translateContestBasicFields(translatedContest, translations);
+		translateContestExtraDataTypes(contest, translatedContest);
 
 		return translatedContest;
 	}
@@ -89,14 +72,6 @@ public class ContestTranslator implements Translator {
 	public boolean canTranslate(final Translatable translatable) {
 
 		return translatable != null && Contest.class.equals(translatable.getClass());
-	}
-
-	private void copyContestBasicFields(final Contest contest, final Contest translatedContest) {
-
-		translatedContest.setTitle(contest.getTitle());
-		translatedContest.setDescription(contest.getDescription());
-		translatedContest.setExplanationText(contest.getExplanationText());
-
 	}
 
 	private void translateContestBasicFields(final Contest translatedContest, final List<ContestTranslation> translations) {
@@ -118,22 +93,6 @@ public class ContestTranslator implements Translator {
 			}
 		}
 		return null;
-	}
-
-	private void copyContestExtraDataTypes(final Contest contest, final Contest translatedContest) {
-
-		for (final ExtraDataTypeValue extraDataTypeValue : contest.getExtraDataTypeValues()) {
-			final ExtraDataTypeValue translatedExtraDataTypeValue = new ExtraDataTypeValue();
-			translatedExtraDataTypeValue.setId(extraDataTypeValue.getId());
-			translatedExtraDataTypeValue.setContest(extraDataTypeValue.getContest());
-			translatedExtraDataTypeValue.setType(extraDataTypeValue.getType());
-			translatedExtraDataTypeValue.setKey(extraDataTypeValue.getKey());
-			translatedExtraDataTypeValue.setOrder(extraDataTypeValue.getOrder());
-			translatedExtraDataTypeValue.setLanguageTag(extraDataTypeValue.getLanguageTag());
-			translatedExtraDataTypeValue.setValue(extraDataTypeValue.getValue());
-			translatedContest.getExtraDataTypeValues().add(translatedExtraDataTypeValue);
-		}
-
 	}
 
 	private void translateContestExtraDataTypes(final Contest contest, final Contest translatedContest) {

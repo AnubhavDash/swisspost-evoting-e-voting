@@ -3,6 +3,8 @@
  */
 package ch.post.it.evoting.configuration.core.commons.security;
 
+import java.util.Locale;
+
 import ch.post.it.evoting.cryptolib.primitives.derivation.configuration.ConfigKDFDerivationParameters;
 import ch.post.it.evoting.cryptolib.primitives.derivation.configuration.ConfigPBKDFDerivationParameters;
 import ch.post.it.evoting.cryptolib.primitives.derivation.configuration.DerivationPolicy;
@@ -47,7 +49,7 @@ public class PasswordCrypto32Klength128DerivationPolicy implements DerivationPol
 	 */
 	@Override
 	public ConfigSecureRandomAlgorithmAndProvider getSecureRandomAlgorithmAndProvider() {
-		String operatingSystem = System.getProperty("os.name").toLowerCase();
+		String operatingSystem = System.getProperty("os.name").toLowerCase(Locale.ENGLISH);
 
 		if (operatingSystem.indexOf("win") >= 0) {
 			return ConfigSecureRandomAlgorithmAndProvider.PRNG_SUN_MSCAPI;

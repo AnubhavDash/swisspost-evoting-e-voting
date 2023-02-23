@@ -6,6 +6,7 @@ package ch.post.it.evoting.config.install;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.PrivateKey;
+import java.util.Locale;
 import java.util.Properties;
 
 import org.slf4j.Logger;
@@ -47,7 +48,7 @@ public class PlatformDataUploader {
 			throw new PlataformDataUploaderException("An error occurred while loading the platform installation properties", e);
 		}
 
-		String contextSpecificURL = props.getProperty(CONTEXT_URL).replace("XX", serviceName).toLowerCase();
+		String contextSpecificURL = props.getProperty(CONTEXT_URL).replace("XX", serviceName).toLowerCase(Locale.ENGLISH);
 
 		LOGGER.info("Sending platform installation data to endpoint: {}", contextSpecificURL);
 

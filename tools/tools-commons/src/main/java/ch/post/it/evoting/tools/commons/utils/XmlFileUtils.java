@@ -4,25 +4,32 @@
 package ch.post.it.evoting.tools.commons.utils;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Source;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 
 import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import ch.post.it.evoting.tools.commons.exception.BaseException;
@@ -70,7 +77,12 @@ public class XmlFileUtils {
 
 			jaxbMarshaller.marshal(object, document);
 
-			Transformer transformer = TransformerFactory.newInstance().newTransformer();
+			final TransformerFactory transformerFactory = TransformerFactory.newDefaultInstance();
+			transformerFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+			transformerFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+
+			final Transformer transformer = transformerFactory.newTransformer();
+
 			transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
 			transformer.setOutputProperty(OutputKeys.INDENT, "yes");
 			transformer.transform(new DOMSource(document), new StreamResult(fileOutput));
@@ -127,8 +139,17 @@ public class XmlFileUtils {
 			if (xsd != null) {
 				jaxbUnmarshaller.setSchema(xsd);
 			}
-			return mainClassType.cast(jaxbUnmarshaller.unmarshal(xml));
-		} catch (JAXBException e) {
+
+			SAXParserFactory spf = SAXParserFactory.newInstance();
+			spf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+			spf.setFeature("http://xml.org/sax/features/external-general-entities", false);
+			spf.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+			spf.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+			spf.setNamespaceAware(true);
+			Source xmlSource = new SAXSource(spf.newSAXParser().getXMLReader(), new InputSource(new FileInputStream(xml)));
+
+			return mainClassType.cast(jaxbUnmarshaller.unmarshal(xmlSource));
+		} catch (JAXBException | FileNotFoundException | ParserConfigurationException | SAXException e) {
 			throw new FileHandlingException("The input file " + xml.getName() + " is not valid: " + e, ErrorCode.ERROR_PARSING_FILE, e);
 		}
 
@@ -155,7 +176,7 @@ public class XmlFileUtils {
 	 */
 	public Schema getSchema(String schemaFileName) throws BaseException {
 
-		URL schemaUrl = getClass().getClassLoader().getResource("xsd/" + schemaFileName);
+		URL schemaUrl = getClass().getResource(schemaFileName);
 
 		if (schemaUrl == null) {
 			throw new BaseException("Unable to load schema: " + schemaFileName, ErrorCode.FILE_NOT_FOUND);

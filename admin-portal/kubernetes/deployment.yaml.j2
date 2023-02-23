@@ -14,6 +14,10 @@ spec:
       labels:
         app: {{ env_vars.name }}
     spec:
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
       initContainers:
         - name: init-keystore
           image: busybox:1.28
@@ -23,19 +27,22 @@ spec:
               mountPath: "/keystore-ro"
             - name: keystore-rw
               mountPath: "/home/evote/keystore"
+
       nodeSelector:
         hosttype: shared
       containers:
       - env:
         - name: JAVA_TOOL_OPTIONS
           value: >-
+            -Xms512m -Xmx5g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/data/appl/midw/tc/apache-tomcat-8.5.85/logs
+            -Xlog:gc=info:file=/data/appl/midw/tc/apache-tomcat-8.5.85/logs/gc.log:time,uptime,pid,level,tags:filecount=5,filesize=20m
             -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:{{ env_vars.service.debug_port }}
             -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name={{ env_vars.name }}
-            -Dotel.traces.exporter=jaeger -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
+            -Dotel.metrics.exporter=none -Dotel.traces.exporter=jaeger -Dotel.exporter.jaeger.endpoint=http://jaeger:14250
         - name: TZ
           value: Europe/Zurich
         - name: keystore_location
-          value: /data/appl/midw/tc/apache-tomcat-8.5.84/conf/keystore
+          value: /data/appl/midw/tc/apache-tomcat-8.5.85/conf/keystore
         - name: DB_ORACLE_DRIVERCLASSNAME
           value: {{ env_vars.deployment.database_driver }}
         - name: DB_ORACLE_URL
@@ -74,11 +81,10 @@ spec:
         - containerPort: {{ env_vars.deployment.debug_port }}
         volumeMounts:
           - name: keystore-rw
-            mountPath: "/data/appl/midw/tc/apache-tomcat-8.5.84/conf/keystore"
+            mountPath: "/data/appl/midw/tc/apache-tomcat-8.5.85/conf/keystore"
       hostname: {{ env_vars.name }}
       restartPolicy: Always
       serviceAccountName: ""
-
       volumes:
         - name: keystore-rw
           emptyDir : {}
