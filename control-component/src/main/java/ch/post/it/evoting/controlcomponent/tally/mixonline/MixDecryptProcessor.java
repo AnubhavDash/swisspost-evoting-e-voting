@@ -7,6 +7,7 @@ import static ch.post.it.evoting.controlcomponent.ControlComponentsApplicationBo
 import static ch.post.it.evoting.controlcomponent.tally.mixonline.MixDecryptService.MixDecryptServiceOutput;
 import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_REQUEST_PATTERN;
 import static ch.post.it.evoting.domain.SharedQueue.MIX_DEC_ONLINE_RESPONSE_PATTERN;
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -88,6 +89,10 @@ class MixDecryptProcessor {
 
 		final MixDecryptOnlineRequestPayload mixDecryptOnlineRequestPayload = objectMapper.readValue(messageBytes,
 				MixDecryptOnlineRequestPayload.class);
+
+		checkArgument(mixDecryptOnlineRequestPayload.nodeId() == nodeId,
+				"The mix decrypt online request payload is not addressed to the current control component. [nodeId: %s, payloadNodeId: %s]", nodeId,
+				mixDecryptOnlineRequestPayload.nodeId());
 
 		mixDecryptOnlineRequestPayload.controlComponentShufflePayloads().forEach(this::verifySignature);
 
