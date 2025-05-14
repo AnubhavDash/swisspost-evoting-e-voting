@@ -1,9 +1,0 @@
-#!/bin/sh
-#
-# (c) Copyright 2024 Swiss Post Ltd.
-#
-
-# Run evoting git hooks
-sh "$EVOTING_HOME/git-hooks/main-hook.sh"
-
-exit "$?"
