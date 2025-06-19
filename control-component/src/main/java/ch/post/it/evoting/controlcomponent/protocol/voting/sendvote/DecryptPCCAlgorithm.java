@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import com.google.common.collect.Streams;
 
+import ch.post.it.evoting.controlcomponent.protocol.preliminaries.agreementalgorithms.GetHashExtractedElectionEventService;
 import ch.post.it.evoting.cryptoprimitives.collection.AuxiliaryInformation;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -26,8 +27,6 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
-import ch.post.it.evoting.evotinglibraries.domain.extractedelectionevent.ExtractedElectionEvent;
-import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.agreementalgorithms.GetHashExtractedElectionEventAlgorithm;
 
 /**
  * Implements the DecryptPCC algorithm.
@@ -36,13 +35,13 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.agr
 public class DecryptPCCAlgorithm {
 
 	private final ZeroKnowledgeProof zeroKnowledgeProof;
-	private final GetHashExtractedElectionEventAlgorithm getHashExtractedElectionEventAlgorithm;
+	private final GetHashExtractedElectionEventService getHashExtractedElectionEventService;
 
 	public DecryptPCCAlgorithm(
 			final ZeroKnowledgeProof zeroKnowledgeProof,
-			final GetHashExtractedElectionEventAlgorithm getHashExtractedElectionEventAlgorithm) {
+			final GetHashExtractedElectionEventService getHashExtractedElectionEventService) {
 		this.zeroKnowledgeProof = zeroKnowledgeProof;
-		this.getHashExtractedElectionEventAlgorithm = getHashExtractedElectionEventAlgorithm;
+		this.getHashExtractedElectionEventService = getHashExtractedElectionEventService;
 	}
 
 	/**
@@ -78,9 +77,10 @@ public class DecryptPCCAlgorithm {
 		final String vc_id = context.getVerificationCardId();
 		final int psi = context.getNumberOfSelections();
 		final int delta = context.getNumberOfWriteInsPlusOne();
-		final ExtractedElectionEvent eee = context.getExtractedElectionEvent();
+		// For performance reasons, we extract the ExtractedElectionEvent eee in getHashExtractedElectionEventService#getHashExtractedElectionEvent.
 		final GqGroup p_q_g = context.getEncryptionGroup();
 		final GqElement g = p_q_g.getGenerator();
+		final String ee = context.getElectionEventId();
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> pk_CCR_j_hat = context.getOtherCcrChoiceReturnCodesEncryptionKeys()
 				.orElseThrow(() -> new IllegalArgumentException("The other CCR's choice return codes encryption keys are missing."));
 
@@ -108,7 +108,7 @@ public class DecryptPCCAlgorithm {
 			final GqElement gamma_1 = E1.getGamma();
 			final GqElement gamma_2 = E2.getGamma();
 			final AuxiliaryInformation i_aux = AuxiliaryInformation.from(Streams.concat(
-					Stream.of("PartialDecryptPCC", vc_id, getHashExtractedElectionEventAlgorithm.getHashExtractedElectionEvent(eee)),
+					Stream.of("PartialDecryptPCC", vc_id, getHashExtractedElectionEventService.getHashExtractedElectionEvent(ee)),
 					Stream.of(integerToString(gamma_1.getValue())), E1.getPhis().stream().map(Phi_1_k -> integerToString(Phi_1_k.getValue())),
 					Stream.of(integerToString(gamma_1_k_id.getValue()), integerToString(Phi_1_0_k_id.getValue())),
 					Stream.of(integerToString(gamma_2.getValue())), E2.getPhis().stream().map(Phi_2_k -> integerToString(Phi_2_k.getValue())),
@@ -121,6 +121,7 @@ public class DecryptPCCAlgorithm {
 
 			final GroupVector<ExponentiationProof, ZqGroup> pi_decPCC_k = pi_decPCC_j_hat.get(index);
 
+			// for i ∈ [0, ψ)
 			if (IntStream.range(0, psi).parallel().anyMatch(i ->
 					!zeroKnowledgeProof.verifyExponentiation(GroupVector.of(g, gamma_2), GroupVector.of(pk_CCR_k.get(i), d_k.get(i)),
 							pi_decPCC_k.get(i), i_aux))) {
@@ -129,6 +130,7 @@ public class DecryptPCCAlgorithm {
 			}
 		}
 
+		// for i ∈ [0, ψ)
 		final GroupVector<GqElement, GqGroup> d = IntStream.range(0, psi)
 				.mapToObj(i -> d_j.get(i).multiply(d_j_hat.get(0).get(i)).multiply(d_j_hat.get(1).get(i)).multiply(d_j_hat.get(2).get(i)))
 				.collect(GroupVector.toGroupVector());
