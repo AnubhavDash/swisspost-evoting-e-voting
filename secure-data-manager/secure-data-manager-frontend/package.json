@@ -6,7 +6,7 @@
 	"description": "Secure Data Manager",
 	"main": "electron/main.js",
 	"scripts": {
-		"build": "nx run-many -t build -p sdm-launcher sdm-setup sdm-tally sdm-online",
+		"build": "nx run-many -t build -p sdm-launcher sdm-setup sdm-tally sdm-online --parallel=false",
 		"build:without-cache": "npm run build --skip-nx-cache",
 		"build:launcher": "nx build sdm-launcher",
 		"build:setup": "nx build sdm-setup",
