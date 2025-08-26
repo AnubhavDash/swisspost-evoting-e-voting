@@ -257,11 +257,6 @@
 			</dependency>
 
 			<!-- org.glassfish -->
-			<dependency>
-				<groupId>org.glassfish</groupId>
-				<artifactId>jakarta.json</artifactId>
-				<version>${jakarta.json.version}</version>
-			</dependency>
 			<!-- used by jakarta.xml.bind as default runtime -->
 			<dependency>
 				<groupId>org.glassfish.jaxb</groupId>
