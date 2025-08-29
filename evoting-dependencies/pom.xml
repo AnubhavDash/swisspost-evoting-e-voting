@@ -24,7 +24,7 @@
 		<crypto-primitives.version>1.5.1.0</crypto-primitives.version>
 		<direct-trust-tool.version>${project.version}</direct-trust-tool.version>
 		<domain.version>${project.version}</domain.version>
-		<e-voting-libraries.version>1.5.1.0</e-voting-libraries.version>
+		<e-voting-libraries.version>1.5.1.1-b0</e-voting-libraries.version>
 		<file-cryptor.version>${project.version}</file-cryptor.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
 		<testdata.version>1.5.1.0</testdata.version>
@@ -105,6 +105,11 @@
 			<dependency>
 				<groupId>ch.post.it.evoting.evotinglibraries</groupId>
 				<artifactId>e-voting-libraries-direct-trust</artifactId>
+				<version>${e-voting-libraries.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.post.it.evoting.evotinglibraries</groupId>
+				<artifactId>e-voting-libraries-toolbox</artifactId>
 				<version>${e-voting-libraries.version}</version>
 			</dependency>
 			<dependency>

@@ -49,6 +49,10 @@
 			<groupId>ch.post.it.evoting.evotinglibraries</groupId>
 			<artifactId>e-voting-libraries-xml</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>ch.post.it.evoting.evotinglibraries</groupId>
+			<artifactId>e-voting-libraries-toolbox</artifactId>
+		</dependency>
 
 		<!-- com.fasterxml.jackson -->
 		<dependency>
