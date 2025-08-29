@@ -3,13 +3,12 @@
  */
 import {Component, inject} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {ExternalHeaderComponent, ExternalHeaderConfiguration} from "e-voting-libraries-ui-kit";
+import {ExternalHeaderComponent, ExternalHeaderConfiguration, Locale} from "e-voting-libraries-ui-kit";
 import {TranslateService} from "@ngx-translate/core";
 import {TenantConfigurationService} from "@vp/landing-page-data-access";
 import {FaviconService} from "@vp/shared-ui-services";
 import {FooterComponent} from "@vp/shared-ui-components";
 import {FooterElement} from "@vp/shared-util-types";
-import {Locale} from "e-voting-libraries-ui-kit/lib/types/locale";
 import localeDeCH from '@angular/common/locales/de-CH';
 import localeFrCH from '@angular/common/locales/fr-CH';
 import localeItCH from '@angular/common/locales/it-CH';

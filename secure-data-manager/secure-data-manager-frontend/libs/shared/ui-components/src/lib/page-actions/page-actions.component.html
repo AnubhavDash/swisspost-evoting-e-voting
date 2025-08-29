@@ -1,6 +1,6 @@
 <!--
-  ~ (c) Copyright 2025 Swiss Post Ltd.
-  -->
+~ (c) Copyright 2025 Swiss Post Ltd.
+-->
 <div
 		class="alert page-actions"
 		[class.alert-info]="isReady"
@@ -8,8 +8,16 @@
 		[class.alert-success]="isComplete"
 		[class.alert-danger]="isError"
 >
-	<ng-content *ngIf="isReady" select="[onReady]"></ng-content>
-	<ng-content *ngIf="isInProgress" select="[onProgress]"></ng-content>
-	<ng-content *ngIf="isComplete" select="[onComplete]"></ng-content>
-	<ng-content *ngIf="isError" select="[onError]"></ng-content>
+	@if (isReady) {
+		<ng-content select="[onReady]"></ng-content>
+	}
+	@if (isInProgress) {
+		<ng-content select="[onProgress]"></ng-content>
+	}
+	@if (isComplete) {
+		<ng-content select="[onComplete]"></ng-content>
+	}
+	@if (isError) {
+		<ng-content select="[onError]"></ng-content>
+	}
 </div>

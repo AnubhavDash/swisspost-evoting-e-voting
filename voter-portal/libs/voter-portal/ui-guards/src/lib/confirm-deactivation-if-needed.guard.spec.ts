@@ -103,7 +103,7 @@ describe('confirmDeactivationIfNeeded', () => {
 			);
 
 			expect(deactivationAllowed).toBe(false);
-			expect(cancellationService.cancelVote).toBeCalled();
+			expect(cancellationService.cancelVote).toHaveBeenCalled();
 		});
 
 		it('should show the "Leave Process" dialog', () => {
@@ -114,7 +114,7 @@ describe('confirmDeactivationIfNeeded', () => {
 			);
 
 			expect(deactivationAllowed).toBe(false);
-			expect(cancellationService.leaveProcess).toBeCalled();
+			expect(cancellationService.leaveProcess).toHaveBeenCalled();
 		});
 
 		it('should show the "Quit Process" dialog', () => {
@@ -125,7 +125,7 @@ describe('confirmDeactivationIfNeeded', () => {
 			);
 
 			expect(deactivationAllowed).toBe(false);
-			expect(cancellationService.quitProcess).toBeCalled();
+			expect(cancellationService.quitProcess).toHaveBeenCalled();
 		});
 
 		it('should go back to the start voting page', () => {
