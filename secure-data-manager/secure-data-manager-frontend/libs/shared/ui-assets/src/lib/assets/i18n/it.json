@@ -156,8 +156,8 @@
 				"writeInsAllowed": "Write-ins permesso",
 				"testAuthorizations": "Autorizzazioni di test",
 				"regularAuthorizations": "Autorizzazioni regolari",
-				"emptyTestAuthorizations": "Aucune urne de test",
-				"emptyRegularAuthorizations": "Aucune urne régulière"
+				"emptyTestAuthorizations": "Nessuna urna di test",
+				"emptyRegularAuthorizations": "Nessuna urna regolare"
 			},
 			"votes": {
 				"empty": "Nessun voto configurato.",
@@ -176,7 +176,7 @@
 		"confirmation": "Confermo che tutte le informazioni sono corrette.",
 		"pageActions": {
 			"instruction": "Si prega di validare l'evento elettorale e avviare la preconfigurazione.",
-			"loadingSummary": "Loading contest summary...",
+			"loadingSummary": "Caricamento riepilogo scrutinio...",
 			"preConfigure": "Preconfigura",
 			"reload": "Ricarica",
 			"inProgress": "Preconfigurazione in corso...",
@@ -266,7 +266,7 @@
 				},
 				"inProgress": "Importazione in corso...",
 				"error": {
-					"DEFAULT": "L'importatione non è riuscita. Riprovare.",
+					"DEFAULT": "L'importazione non è riuscita. Riprovare.",
 					"CHECK_ZIP_PASSWORD": "L'importazione non è riuscita. Si prega di verificare la password del file ZIP e riprovare.",
 					"USB_DIRECTORY_NOT_EXIST": "L'importazione non è riuscita. Si prega di verificare che la cartella USB esista e riprovare.",
 					"IMPORT_STEP_NOT_EXIST": "L'importazione non corrisponde a un passo di importazione valido. Si prega di controllare il contenuto dell'importazione e riprovare.",
@@ -369,9 +369,9 @@
 			"filename": "Nome del file"
 		},
 		"tallyFileInfo": {
-			"title": "Informationen zur Tally-Datei",
-			"targetFolder": "Zielordner",
-			"filename": "Dateiname"
+			"title": "Informazioni sul file di conteggio",
+			"targetFolder": "Cartella di destinazione",
+			"filename": "Nome del file"
 		}
 	},
 	"download": {
@@ -400,7 +400,7 @@
 			}
 		},
 		"printInfo": {
-			"title": "Informazioni di stampa",
+			"title": "Informazioni sul file di stampa",
 			"targetFolder": "Cartella di destinazione",
 			"filename": "Nome del file"
 		}
@@ -560,8 +560,8 @@
 				"title": "Configurazione della connessione",
 				"voterPortalHost": "URL del portale di voto",
 				"votingServerHost": "URL del Server di Voto",
-				"twoWaySSLLocation": "Posizione del keystore SSL bidirezionale (.file p12)",
-				"twoWaySSLPwdLocation": "Posizione della password SSL bidirezionale (.file txt)",
+				"twoWaySSLLocation": "Posizione del keystore TLS bidirezionale (.file p12)",
+				"twoWaySSLPwdLocation": "Posizione della password TLS bidirezionale (.file txt)",
 				"useProxy": "Utilizare un proxy",
 				"proxyConfig": "Configurazione del proxy",
 				"proxyConfigPlaceholder": "http.proxyHost=proxy.example.com"
