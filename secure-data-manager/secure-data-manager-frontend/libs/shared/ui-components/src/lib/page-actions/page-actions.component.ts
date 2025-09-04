@@ -3,7 +3,6 @@
  */
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {Component, ElementRef, Input, OnChanges, Self} from '@angular/core';
-
 import {
 	VotingServerHealthService,
 	WorkflowStateService,
@@ -27,6 +26,7 @@ export class PageActionsComponent implements OnChanges {
 	@Input() forceReady = false;
 	@Input() forceInProgress = false;
 	@Input() forceComplete = false;
+	@Input() forceWarning = false;
 	@Input() forceError = false;
 
 	private workflowStatus!: WorkflowStatus;
@@ -80,6 +80,10 @@ export class PageActionsComponent implements OnChanges {
 		return this.forceComplete || this.isCurrentStatus(WorkflowStatus.Complete);
 	}
 
+	get isWarning(): boolean {
+		return this.forceWarning;
+	}
+
 	get isError(): boolean {
 		return this.forceError || this.isCurrentStatus(WorkflowStatus.Error);
 	}
@@ -97,6 +101,7 @@ export class PageActionsComponent implements OnChanges {
 			this.forceReady ||
 			this.forceInProgress ||
 			this.forceComplete ||
+			this.forceWarning ||
 			this.forceError;
 	}
 

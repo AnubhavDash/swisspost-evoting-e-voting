@@ -54,7 +54,6 @@ public class ConfigureVoterPortalService {
 	private final WebClientFactory webClientFactory;
 	private final WorkflowStepRunner workflowStepRunner;
 
-
 	public ConfigureVoterPortalService(
 			final ObjectMapper mapper,
 			final PathResolver pathResolver,
@@ -147,33 +146,55 @@ public class ConfigureVoterPortalService {
 
 	public VoterPortalConfigurationPayloadState getPayloadState(final VoterPortalConfigPayload localPayload,
 			final VoterPortalConfigPayload remotePayload) {
-		if (localPayload == null) {
-			return new VoterPortalConfigurationPayloadState(VoterPortalConfigurationPayloadStatus.NOT_FOUND,
-					null, VoterPortalConfigurationPayloadStatus.NOT_FOUND, VoterPortalConfigurationPayloadStatus.NOT_FOUND);
+		if (isPayloadInvalid(localPayload)) {
+			return createPayloadState(VoterPortalConfigurationPayloadStatus.NOT_FOUND, null, null, null);
 		}
 
 		final ImmutableByteArray voterPortalConfig = localPayload.config();
 
-		try {
-			final JsonNode jsonNode = mapper.readTree(voterPortalConfig.elements());
-			JsonSchemaValidation.validate(jsonNode, JsonSchemaConstants.VOTER_PORTAL_CONFIG_SCHEMA);
-		} catch (final IOException e) {
-			throw new UncheckedIOException("Failed to read the selected voter portal config", e);
-		} catch (final FailedValidationException e) {
-			LOGGER.warn("The selected voter portal config is invalid", e);
-			return new VoterPortalConfigurationPayloadState(
-					VoterPortalConfigurationPayloadStatus.INVALID, e.getMessage(),
-					getStatus(localPayload.favicon(),  remotePayload != null ? remotePayload.favicon(): null),
-					getStatus(localPayload.logo(),  remotePayload != null ? remotePayload.logo(): null)
+		if (localPayload.favicon() == null) {
+			return createPayloadState(
+					getStatus(voterPortalConfig, getRemoteConfig(remotePayload)),
+					null,
+					VoterPortalConfigurationPayloadStatus.NOT_FOUND,
+					getStatus(localPayload.logo(), getRemoteLogo(remotePayload))
 			);
 		}
 
-		return new VoterPortalConfigurationPayloadState(
-				getStatus(localPayload.config(), remotePayload != null ? remotePayload.config() : null),
-				null,
-				getStatus(localPayload.favicon(), remotePayload != null ? remotePayload.favicon() : null),
-				getStatus(localPayload.logo(), remotePayload != null ? remotePayload.logo() : null)
-		);
+		if (localPayload.logo() == null) {
+			return createPayloadState(
+					getStatus(voterPortalConfig, getRemoteConfig(remotePayload)),
+					null,
+					getStatus(localPayload.favicon(), getRemoteFavicon(remotePayload)),
+					VoterPortalConfigurationPayloadStatus.NOT_FOUND
+			);
+		}
+
+		return null;
+	}
+
+	private boolean isPayloadInvalid(final VoterPortalConfigPayload payload) {
+		return payload == null || payload.config() == null;
+	}
+
+	private VoterPortalConfigurationPayloadState createPayloadState(
+			VoterPortalConfigurationPayloadStatus configStatus,
+			String message,
+			VoterPortalConfigurationPayloadStatus faviconStatus,
+			VoterPortalConfigurationPayloadStatus logoStatus) {
+		return new VoterPortalConfigurationPayloadState(configStatus, message, faviconStatus, logoStatus);
+	}
+
+	private ImmutableByteArray getRemoteConfig(final VoterPortalConfigPayload remotePayload) {
+		return remotePayload != null ? remotePayload.config() : null;
+	}
+
+	private ImmutableByteArray getRemoteFavicon(final VoterPortalConfigPayload remotePayload) {
+		return remotePayload != null ? remotePayload.favicon() : null;
+	}
+
+	private ImmutableByteArray getRemoteLogo(final VoterPortalConfigPayload remotePayload) {
+		return remotePayload != null ? remotePayload.logo() : null;
 	}
 
 	private VoterPortalConfigurationPayloadStatus getStatus(final ImmutableByteArray localPayloadContent,

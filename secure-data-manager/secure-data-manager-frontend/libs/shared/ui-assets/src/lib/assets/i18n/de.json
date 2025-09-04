@@ -413,7 +413,13 @@
 			"instruction": "Bitte konfigurieren Sie das Wahl- und Abstimmungsportal.",
 			"inProgress": "Konfigurations-Upload läuft...",
 			"processCompleted": "Die Konfiguration wurde erfolgreich hochgeladen.",
+			"warning": {
+				"NOT_SYNCHRONIZED": "Die lokale Konfiguration ist nicht mit der Serverkonfiguration synchronisiert.",
+				"NO_CONFIGURATION": "Die Konfigurationsdatei und/oder die Bilder des Wahlportals fehlen oder sind beschädigt."
+			},
 			"submit": "Hochladen",
+			"reload": "Neu laden",
+			"SearchConfiguration": "Konfiguration wird gesucht...",
 			"error": {
 				"DEFAULT": "Das Hochladen der Konfiguration des Wahl- und Abstimmungsportals ist fehlgeschlagen.",
 				"CONFIGURE_VOTER_PORTAL_INVALID": "Die bereitgestellten Dateien haben nicht das richtige Format."
@@ -429,6 +435,19 @@
 			"NOT_FOUND": "Nicht gefunden",
 			"NOT_SYNCHRONIZED": "Nicht synchronisiert",
 			"SYNCHRONIZED": "Synchronisiert"
+		},
+		"information" : "Konfigurationsdatei",
+		"displayWriteInFAQ": {
+			"label": "FAQ zu handschriftlichen Stimmen",
+			"show": "Angezeigt",
+			"showNot": "Nicht angezeigt",
+			"unknown": "Unbekannt"
+		},
+		"extendedAuthenticationFactor": {
+			"label": "Erweitertes Authentifizierungsmerkmal",
+			"yob": "Geburtsjahr",
+			"dob": "Geburtsdatum",
+			"unknown": "Unbekannt"
 		}
 	},
 	"mixAndDownload": {

@@ -413,7 +413,13 @@
 			"instruction": "Veuillez configurer le portail de vote.",
 			"inProgress": "Transfert de la configuration en cours...",
 			"processCompleted": "La configuration a été transféré avec succès.",
+			"warning": {
+				"NOT_SYNCHRONIZED": "La configuration locale n'est pas synchronisée avec celle du serveur.",
+				"NO_CONFIGURATION": "Le fichier de configuration et/ou les images du portail de vote sont absents ou corrompus."
+			},
 			"submit": "Transférer",
+			"reload": "Rafraîchir",
+			"SearchConfiguration": "Recherche de la configuration en cours...",
 			"error": {
 				"DEFAULT": "Le transfert de la configuration du portail de vote a échoué.",
 				"CONFIGURE_VOTER_PORTAL_INVALID": "Les fichiers fournis ne sont pas au bon format."
@@ -429,6 +435,19 @@
 			"NOT_FOUND": "Non trouvé",
 			"NOT_SYNCHRONIZED": "Non synchronisé",
 			"SYNCHRONIZED": "Synchronisé"
+		},
+		"information" : "Fichier de configuration",
+		"displayWriteInFAQ": {
+			"label": "FAQ sur les votes écrits",
+			"show": "Affichée",
+			"showNot": "Pas affichée",
+			"unknown": "Inconnu"
+		},
+		"extendedAuthenticationFactor": {
+			"label": "Caractéristique d'authentification étendue",
+			"yob": "Année de naissance",
+			"dob": "Date de naissance",
+			"unknown": "Inconnu"
 		}
 	},
 	"mixAndDownload": {
