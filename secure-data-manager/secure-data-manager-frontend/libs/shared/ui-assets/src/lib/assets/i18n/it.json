@@ -352,11 +352,20 @@
 			"setup": "Raccolta dati per il Verifier (Setup)",
 			"tally": "Generazione del file di conteggio e raccolta dati per il Verifier (Tally)"
 		},
-		"instruction": "Si prega di avviare la generazione del file di conteggio e la raccolta del dataset del verificatore.",
+		"instruction": {
+			"setup": "Si prega di avviare la raccolta del dataset del verificatore.",
+			"tally": "Si prega di avviare la generazione del file di conteggio e la raccolta del dataset del verificatore."
+		},
 		"pageActions": {
 			"collect": "Raccogli",
-			"complete": "Il dataset e il file di conteggio sono stati creati con successo.",
-			"instruction": "Si prega di avviare la generazione del file di conteggio e la raccolta del dataset del verificatore.",
+			"complete": {
+				"setup": "Il dataset del verificatore è stato creato con successo.",
+				"tally": "Il file di conteggio e il dataset del verificatore sono stati creati con successo."
+			},
+			"instruction": {
+				"setup": "Si prega di avviare la raccolta del dataset del verificatore.",
+				"tally": "Si prega di avviare la generazione del file di conteggio e la raccolta del dataset del verificatore."
+			},
 			"inProgress": "Raccolta dati in corso...",
 			"error": {
 				"DEFAULT": "La raccolta dati non è riuscita.",

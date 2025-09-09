@@ -352,11 +352,20 @@
 			"setup": "Collecting Data for the Verifier (Setup)",
 			"tally": "Generating Tally File and Collecting Data for the Verifier (Tally)"
 		},
-		"instruction": "Please start the generation of the tally file and the collection of the Verifier dataset.",
+		"instruction": {
+			"setup": "Please start the collection of the Verifier dataset.",
+			"tally": "Please start the generation of the tally file and the collection of the Verifier dataset."
+		},
 		"pageActions": {
 			"collect": "Collect",
-			"complete": "Dataset and tally file have been successfully created.",
-			"instruction": "Please start the generation of the tally file and the collection of the Verifier dataset.",
+			"complete": {
+				"setup": "Dataset has been successfully created.",
+				"tally": "Dataset and tally file have been successfully created."
+			},
+			"instruction": {
+				"setup": "Please start the collection of the Verifier dataset.",
+				"tally": "Please start the generation of the tally file and the collection of the Verifier dataset."
+			},
 			"inProgress": "Data collection in progress...",
 			"error": {
 				"DEFAULT": "The data collection has failed.",

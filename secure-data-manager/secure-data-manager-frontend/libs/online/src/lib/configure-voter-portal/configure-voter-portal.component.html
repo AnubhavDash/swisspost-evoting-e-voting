@@ -215,19 +215,17 @@
 					<div class="col-9">{{ voterPortalConfig?.sourcePath }}</div>
 				</div>
 				<hr>
-			}
 
-			@if (this.voterPortalConfig?.state?.config; as factor) {
 				<div class="row mb-3">
 					<div class="col-3">{{ 'configureVoterPortal.information' | translate }}</div>
 					<div class="col-3">
 						<i [ngClass]="{
-						'bi-exclamation-triangle-fill text-warning' : factor === voterPortalConfigStatus.NotSynchronized,
-						'bi-check-circle text-success' : factor === voterPortalConfigStatus.Synchronized,
-						'bi-x-circle-fill text-danger' : factor === voterPortalConfigStatus.NotFound || ('configureVoterPortal.extendedAuthenticationFactor.unknown' | translate) === extendedAuthenticationFactor || ('configureVoterPortal.extendedAuthenticationFactor.unknown' | translate) === displayWriteInFAQ
+						'bi-exclamation-triangle-fill text-warning' : config === voterPortalConfigStatus.NotSynchronized,
+						'bi-check-circle text-success' : config === voterPortalConfigStatus.Synchronized,
+						'bi-x-circle-fill text-danger' : config === voterPortalConfigStatus.NotFound || ('configureVoterPortal.extendedAuthenticationFactor.unknown' | translate) === extendedAuthenticationFactor || ('configureVoterPortal.extendedAuthenticationFactor.unknown' | translate) === displayWriteInFAQ
 						}"
 						   aria-hidden="true" class="bi"></i>
-						{{ 'configureVoterPortal.state.' + factor | translate }}
+						{{ 'configureVoterPortal.state.' + config | translate }}
 					</div>
 				</div>
 

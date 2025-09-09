@@ -27,14 +27,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.domain.configuration.VoterPortalConfigPayload;
-import ch.post.it.evoting.domain.voting.JsonSchemaConstants;
-import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
-import ch.post.it.evoting.evotinglibraries.domain.validations.JsonSchemaValidation;
 import ch.post.it.evoting.securedatamanager.online.WebClientFactory;
 import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
 import ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowService;
@@ -48,19 +42,16 @@ import reactor.core.publisher.Mono;
 public class ConfigureVoterPortalService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ConfigureVoterPortalService.class);
 
-	private final ObjectMapper mapper;
 	private final PathResolver pathResolver;
 	private final WorkflowService workflowService;
 	private final WebClientFactory webClientFactory;
 	private final WorkflowStepRunner workflowStepRunner;
 
 	public ConfigureVoterPortalService(
-			final ObjectMapper mapper,
 			final PathResolver pathResolver,
 			final WorkflowService workflowService,
 			final WebClientFactory webClientFactory,
 			final WorkflowStepRunner workflowStepRunner) {
-		this.mapper = mapper;
 		this.pathResolver = pathResolver;
 		this.workflowService = workflowService;
 		this.webClientFactory = webClientFactory;
@@ -147,7 +138,7 @@ public class ConfigureVoterPortalService {
 	public VoterPortalConfigurationPayloadState getPayloadState(final VoterPortalConfigPayload localPayload,
 			final VoterPortalConfigPayload remotePayload) {
 		if (isPayloadInvalid(localPayload)) {
-			return createPayloadState(VoterPortalConfigurationPayloadStatus.NOT_FOUND, null, null, null);
+			return createPayloadState(VoterPortalConfigurationPayloadStatus.NOT_FOUND, null, null);
 		}
 
 		final ImmutableByteArray voterPortalConfig = localPayload.config();
@@ -155,7 +146,6 @@ public class ConfigureVoterPortalService {
 		if (localPayload.favicon() == null) {
 			return createPayloadState(
 					getStatus(voterPortalConfig, getRemoteConfig(remotePayload)),
-					null,
 					VoterPortalConfigurationPayloadStatus.NOT_FOUND,
 					getStatus(localPayload.logo(), getRemoteLogo(remotePayload))
 			);
@@ -164,13 +154,16 @@ public class ConfigureVoterPortalService {
 		if (localPayload.logo() == null) {
 			return createPayloadState(
 					getStatus(voterPortalConfig, getRemoteConfig(remotePayload)),
-					null,
 					getStatus(localPayload.favicon(), getRemoteFavicon(remotePayload)),
 					VoterPortalConfigurationPayloadStatus.NOT_FOUND
 			);
 		}
 
-		return null;
+		return createPayloadState(
+				getStatus(voterPortalConfig, getRemoteConfig(remotePayload)),
+				getStatus(localPayload.favicon(), getRemoteFavicon(remotePayload)),
+				getStatus(localPayload.logo(), getRemoteLogo(remotePayload))
+		);
 	}
 
 	private boolean isPayloadInvalid(final VoterPortalConfigPayload payload) {
@@ -178,11 +171,10 @@ public class ConfigureVoterPortalService {
 	}
 
 	private VoterPortalConfigurationPayloadState createPayloadState(
-			VoterPortalConfigurationPayloadStatus configStatus,
-			String message,
-			VoterPortalConfigurationPayloadStatus faviconStatus,
-			VoterPortalConfigurationPayloadStatus logoStatus) {
-		return new VoterPortalConfigurationPayloadState(configStatus, message, faviconStatus, logoStatus);
+			final VoterPortalConfigurationPayloadStatus configStatus,
+			final VoterPortalConfigurationPayloadStatus faviconStatus,
+			final VoterPortalConfigurationPayloadStatus logoStatus) {
+		return new VoterPortalConfigurationPayloadState(configStatus, faviconStatus, logoStatus);
 	}
 
 	private ImmutableByteArray getRemoteConfig(final VoterPortalConfigPayload remotePayload) {

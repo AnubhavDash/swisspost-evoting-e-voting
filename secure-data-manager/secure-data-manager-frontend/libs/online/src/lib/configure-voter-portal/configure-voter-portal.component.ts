@@ -49,7 +49,6 @@ export class ConfigureVoterPortalComponent {
 	private readonly workflowStates = inject(WorkflowStateService);
 	private readonly configureVoterPortalService = inject(ConfigureVoterPortalService);
 	private readonly translate = inject(TranslateService);
-	private readonly destroy$ = new Subject<void>();
 
 	constructor() {
 		this.cleanInProgress();
@@ -89,30 +88,25 @@ export class ConfigureVoterPortalComponent {
 	updateIsUploadEnabled(): void {
 		if (!this.voterPortalConfigJson && this.workflowStepStatus !== WorkflowStatus.InProgress) {
 			this.setStatus(false, true, false, true, false);
-			console.error('No configuration file founded.')
 			return;
 		}
 
 		if (this.extendedAuthenticationFactor === this.translate.instant('configureVoterPortal.extendedAuthenticationFactor.unknown') || this.displayWriteInFAQ === this.translate.instant('configureVoterPortal.extendedAuthenticationFactor.unknown')) {
 			this.setStatus(false, true, false, true, false);
-			console.error('Error in configuration file.')
 			return;
 		}
 
-		const {config, configInvalidMessage, favicon, logo} = this.voterPortalConfig?.state || {};
-		if ([config, configInvalidMessage, favicon, logo].includes(VoterPortalConfigStatus.NotFound)) {
+		const {config, favicon, logo} = this.voterPortalConfig?.state || {};
+		if ([config, favicon, logo].includes(VoterPortalConfigStatus.NotFound)) {
 			this.setStatus(false, true, false, true, false);
-			console.error('Image not found.')
 			return;
 		}
 
-		if ([config, configInvalidMessage, favicon, logo].includes(VoterPortalConfigStatus.NotSynchronized)) {
+		if ([config, favicon, logo].includes(VoterPortalConfigStatus.NotSynchronized)) {
 			this.setStatus(false, false, true, false, true);
-			console.warn('Not synchronize.')
 			return;
 		}
 
-		console.info('Synchronized.')
 		this.setStatus(false, false, false, false, false);
 	}
 

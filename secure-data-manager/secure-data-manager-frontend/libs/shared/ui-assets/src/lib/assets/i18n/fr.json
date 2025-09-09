@@ -352,11 +352,20 @@
 			"setup": "Collecte de données pour le Verifier (Setup)",
 			"tally": "Génération du fichier de dépouillement et collecte de données pour le Verifier (Tally)"
 		},
-		"instruction": "Veuillez commencer la génération du fichier de dépouillement et la collecte de données pour le Verifier.",
+		"instruction": {
+			"setup": "Veuillez commencer la collecte de données pour le Verifier.",
+			"tally": "Veuillez commencer la génération du fichier de dépouillement et la collecte de données pour le Verifier."
+		},
 		"pageActions": {
 			"collect": "Collecter",
-			"complete": "Le jeu de données et le fichier de dépouillement ont été créés avec succès.",
-			"instruction": "Veuillez commencer la génération du fichier de dépouillement et la collecte de données pour le Verifier.",
+			"complete": {
+				"setup": "Le jeu de données a été créé avec succès.",
+				"tally": "Le jeu de données et le fichier de dépouillement ont été créés avec succès."
+			},
+			"instruction": {
+				"setup": "Veuillez commencer la collecte de données pour le Verifier.",
+				"tally": "Veuillez commencer la génération du fichier de dépouillement et la collecte de données pour le Verifier."
+			},
 			"inProgress": "Collecte de données en cours...",
 			"error": {
 				"DEFAULT": "La collecte de données a échoué.",

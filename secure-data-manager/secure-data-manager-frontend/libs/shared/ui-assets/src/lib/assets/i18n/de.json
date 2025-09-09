@@ -352,11 +352,20 @@
 			"setup": "Datensammlung für den Verifier (Setup)",
 			"tally": "Generierung der Auszählungsdatei und Datensammlung für den Verifier (Tally)"
 		},
-		"instruction": "Bitte starten Sie die Generierung der Auszählungsdatei und die Datensammlung für den Verifier.",
+		"instruction": {
+			"setup": "Bitte starten Sie die Datensammlung für den Verifier.",
+			"tally": "Bitte starten Sie die Generierung der Auszählungsdatei und die Datensammlung für den Verifier."
+		},
 		"pageActions": {
 			"collect": "Daten sammeln",
-			"complete": "Dataset und Auszählungsdatei wurde erfolgreich erstellt.",
-			"instruction": "Bitte starten Sie die Generierung der Auszählungsdatei und die Datensammlung für den Verifier.",
+			"complete": {
+				"setup": "Dataset wurde erfolgreich erstellt.",
+				"tally": "Dataset und Auszählungsdatei wurde erfolgreich erstellt."
+			},
+			"instruction": {
+				"setup": "Bitte starten Sie die Datensammlung für den Verifier.",
+				"tally": "Bitte starten Sie die Generierung der Auszählungsdatei und die Datensammlung für den Verifier."
+			},
 			"inProgress": "Datensammlung läuft...",
 			"error": {
 				"DEFAULT": "Die Datensammlung ist fehlgeschlagen.",

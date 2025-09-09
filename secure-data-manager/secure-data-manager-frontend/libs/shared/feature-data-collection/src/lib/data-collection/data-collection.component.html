@@ -3,7 +3,7 @@
 -->
 
 <sdm-page-title
-		[instructions]="'dataCollection.instruction' | translate"
+		[instructions]="'dataCollection.instruction.' + mode | translate"
 		[title]="'dataCollection.title.' + mode | translate"
 >
 	<sdm-page-actions #pageActionsComponent>
@@ -12,7 +12,7 @@
 			{{ 'dataCollection.pageActions.error.' + pageActionsComponent.errorFeedbackCode | translate }}
 		</p>
 		<p onReady>
-			{{ 'dataCollection.pageActions.instruction' | translate }}
+			{{ 'dataCollection.pageActions.instruction.' + mode | translate }}
 		</p>
 		<ng-container [ngTemplateOutlet]="collectButton" onReady></ng-container>
 		@if (pageActionsComponent.hasErrorFeedback) {
@@ -37,7 +37,7 @@
 
 		<i aria-hidden="true" class="bi bi-check-circle text-success" onComplete></i>
 		<p onComplete>
-			{{ 'dataCollection.pageActions.complete' | translate }}
+			{{ 'dataCollection.pageActions.complete.' + mode | translate }}
 		</p>
 		<button (click)="collect()" class="btn btn-link" onComplete type="button">
 			{{ 'dataCollection.pageActions.collect' | translate }}
