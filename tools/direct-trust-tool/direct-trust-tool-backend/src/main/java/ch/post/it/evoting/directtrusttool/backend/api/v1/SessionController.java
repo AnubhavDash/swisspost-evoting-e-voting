@@ -1,9 +1,10 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.session;
+package ch.post.it.evoting.directtrusttool.backend.api.v1;
 
-import static ch.post.it.evoting.directtrusttool.backend.process.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.directtrusttool.backend.api.v1.RouteConstants.BASE_PATH;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionIdValidator.validateSessionId;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,20 +15,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet;
-import ch.post.it.evoting.directtrusttool.backend.RouteConstants;
-import ch.post.it.evoting.directtrusttool.backend.process.ComponentStorageRepository;
+import ch.post.it.evoting.directtrusttool.backend.session.Phase;
+import ch.post.it.evoting.directtrusttool.backend.session.SessionService;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
 @RestController
-@RequestMapping(RouteConstants.BASE_PATH + "/session")
+@RequestMapping(BASE_PATH + "/session")
 public class SessionController {
 
 	private final SessionService sessionService;
-	private final ComponentStorageRepository componentStorageRepository;
 
-	public SessionController(final SessionService sessionService, final ComponentStorageRepository componentStorageRepository) {
+	public SessionController(final SessionService sessionService) {
 		this.sessionService = sessionService;
-		this.componentStorageRepository = componentStorageRepository;
 	}
 
 	@PostMapping(value = "")
@@ -67,6 +66,6 @@ public class SessionController {
 			final String key) {
 		validateSessionId(sessionId);
 		checkNotNull(key);
-		return componentStorageRepository.getGlobalStorageKey(sessionId, key);
+		return sessionService.getSessionKey(sessionId, key);
 	}
 }

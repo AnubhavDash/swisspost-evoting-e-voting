@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process;
+package ch.post.it.evoting.directtrusttool.backend.session;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 

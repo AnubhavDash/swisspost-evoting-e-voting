@@ -1,13 +1,13 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.keystoresdownload;
+package ch.post.it.evoting.directtrusttool.backend.process.downloadkeystores;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap.toImmutableMap;
-import static ch.post.it.evoting.directtrusttool.backend.process.ComponentStorageRepository.Type.KEYSTORE;
-import static ch.post.it.evoting.directtrusttool.backend.process.ComponentStorageRepository.Type.PASSWORD;
-import static ch.post.it.evoting.directtrusttool.backend.process.ComponentStorageRepository.Type.PUBLIC_KEY;
-import static ch.post.it.evoting.directtrusttool.backend.process.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionService.Type.KEYSTORE;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionService.Type.PASSWORD;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionService.Type.PUBLIC_KEY;
 import static com.google.common.base.Preconditions.checkState;
 
 import java.nio.charset.StandardCharsets;
@@ -22,13 +22,12 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
-import ch.post.it.evoting.directtrusttool.backend.CertificateHashCalculator;
-import ch.post.it.evoting.directtrusttool.backend.process.ComponentStorageRepository;
+import ch.post.it.evoting.directtrusttool.backend.process.CertificateHashCalculator;
 import ch.post.it.evoting.directtrusttool.backend.process.NameService;
 import ch.post.it.evoting.directtrusttool.backend.process.PemConverterService;
 import ch.post.it.evoting.directtrusttool.backend.process.Zipper;
-import ch.post.it.evoting.directtrusttool.backend.process.session.Phase;
-import ch.post.it.evoting.directtrusttool.backend.process.session.SessionService;
+import ch.post.it.evoting.directtrusttool.backend.session.Phase;
+import ch.post.it.evoting.directtrusttool.backend.session.SessionService;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
 @Service
@@ -37,16 +36,14 @@ public class KeystoresDownloadService {
 	public static final String ZIP_PATH_SEPARATOR = "/";
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(KeystoresDownloadService.class);
-	private final ComponentStorageRepository componentStorageRepository;
 	private final PemConverterService pemConverterService;
 	private final SessionService sessionService;
 	private final NameService nameService;
 
-	public KeystoresDownloadService(final ComponentStorageRepository componentStorageRepository, final PemConverterService pemConverterService,
+	public KeystoresDownloadService(final PemConverterService pemConverterService,
 			final SessionService sessionService, final NameService nameService) {
-		this.componentStorageRepository = componentStorageRepository;
-		this.pemConverterService = pemConverterService;
 		this.sessionService = sessionService;
+		this.pemConverterService = pemConverterService;
 		this.nameService = nameService;
 	}
 
@@ -54,8 +51,8 @@ public class KeystoresDownloadService {
 		validateSessionId(sessionId);
 		checkState(sessionService.getSessionPhase(sessionId).equals(Phase.KEYSTORES_DOWNLOAD));
 
-		final String platform = componentStorageRepository.getGlobalStorageKey(sessionId, "platform");
-		final ImmutableMap<String, ImmutableByteArray> filesMap = componentStorageRepository.selectedComponents(sessionId).stream()
+		final String platform = sessionService.getGlobalStorageKey(sessionId, "platform");
+		final ImmutableMap<String, ImmutableByteArray> filesMap = sessionService.selectedComponents(sessionId).stream()
 				.flatMap(
 						component -> {
 							ImmutableList<ImmutableMap.Entry<String, ImmutableByteArray>> element = ImmutableList.of(
@@ -99,16 +96,16 @@ public class KeystoresDownloadService {
 	}
 
 	private ImmutableMap.Entry<String, ImmutableByteArray> createDownloableEntry(final String sessionId, final Alias component,
-			final ComponentStorageRepository.Type type) {
+			final SessionService.Type type) {
 		final String folderName = component.get() + ZIP_PATH_SEPARATOR;
-		final ImmutableByteArray data = componentStorageRepository.getBytes(new ComponentStorageRepository.Key(sessionId, component, type))
+		final ImmutableByteArray data = sessionService.getBytes(new SessionService.Key(sessionId, component, type))
 				.orElseThrow();
 		return ImmutableMap.entry(folderName + nameService.getFileName(sessionId, component, type), data);
 	}
 
 	private String extractFingerprintForComponent(final String sessionId, final Alias component) {
-		final ImmutableByteArray certificateBytes = componentStorageRepository.getBytes(
-						new ComponentStorageRepository.Key(sessionId, component, PUBLIC_KEY))
+		final ImmutableByteArray certificateBytes = sessionService.getBytes(
+						new SessionService.Key(sessionId, component, PUBLIC_KEY))
 				.orElseThrow(() -> new NoSuchElementException("Missing public key."));
 		final Certificate certificate = pemConverterService.fromPem(new String(certificateBytes.elements(), StandardCharsets.UTF_8));
 

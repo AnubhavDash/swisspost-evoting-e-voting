@@ -1,9 +1,11 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.keystoresgeneration;
+package ch.post.it.evoting.directtrusttool.backend.process.configurefrontend;
 
 import static com.google.common.base.Preconditions.checkNotNull;
+
+import ch.post.it.evoting.directtrusttool.backend.process.State;
 
 public record CertificateDefaultValueDto(String country, String state, String locality, String organisation) {
 

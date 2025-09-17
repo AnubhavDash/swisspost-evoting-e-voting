@@ -1,12 +1,13 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.keystoresgeneration;
+package ch.post.it.evoting.directtrusttool.backend.process.generatekeystores;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.ByteArrayOutputStream;
+import java.io.Closeable;
 import java.io.IOException;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
@@ -14,7 +15,6 @@ import java.security.NoSuchAlgorithmException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -28,9 +28,10 @@ import ch.post.it.evoting.cryptoprimitives.signing.GenKeysAndCert;
 import ch.post.it.evoting.cryptoprimitives.signing.KeysAndCert;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureFactory;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateUtils;
+import ch.post.it.evoting.evotinglibraries.domain.common.SafePasswordHolder;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
-public class KeystoreCreator {
+class KeystoreCreator {
 	private static final int PASSWORD_LENGTH = 32;
 	private final LocalDate validFrom;
 	private final LocalDate validUntil;
@@ -50,25 +51,25 @@ public class KeystoreCreator {
 	}
 
 	public Output generateKeystore(final Alias component) {
-		final char[] password = random.genRandomString(PASSWORD_LENGTH, base64Alphabet).toCharArray();
-		try (final ByteArrayOutputStream keyStoreStream = new ByteArrayOutputStream()) {
+		try (final ByteArrayOutputStream keyStoreStream = new ByteArrayOutputStream();
+				final SafePasswordHolder passwordHolder = new SafePasswordHolder(
+						random.genRandomString(PASSWORD_LENGTH, base64Alphabet).toCharArray())) {
+
 			final KeyStore keystore = KeyStore.getInstance("PKCS12");
-			keystore.load(null, password.clone());
+			keystore.load(null, passwordHolder.get());
 			final Optional<KeysAndCert> keysAndCert = generateKeyAndCert(component);
-			keysAndCert.ifPresent(k -> writeEntryToKeystore(component, k, keystore, password.clone()));
-			keystore.store(keyStoreStream, password.clone());
+			keysAndCert.ifPresent(k -> writeEntryToKeystore(component, k, keystore, passwordHolder));
+			keystore.store(keyStoreStream, passwordHolder.get());
 
 			return new Output(
 					new ImmutableByteArray(keyStoreStream.toByteArray()),
-					password.clone(),
+					passwordHolder.copy(),
 					keysAndCert
 							.map(KeysAndCert::certificate)
 							.orElse(null)
 			);
 		} catch (final CertificateException | KeyStoreException | IOException | NoSuchAlgorithmException e) {
 			throw new KeystoreCreationException(e);
-		} finally {
-			Arrays.fill(password, '0');
 		}
 	}
 
@@ -91,17 +92,15 @@ public class KeystoreCreator {
 				.build();
 	}
 
-	private static void writeEntryToKeystore(final Alias component, final KeysAndCert k, final KeyStore keystore, final char[] password) {
+	private static void writeEntryToKeystore(final Alias component, final KeysAndCert k, final KeyStore keystore, final SafePasswordHolder password) {
 		try {
-			keystore.setKeyEntry(component.get(), k.privateKey(), password.clone(), new Certificate[] { k.certificate() });
+			keystore.setKeyEntry(component.get(), k.privateKey(), password.get(), new Certificate[] { k.certificate() });
 		} catch (final KeyStoreException e) {
 			throw new KeystoreCreationException(e);
-		} finally {
-			Arrays.fill(password, '0');
 		}
 	}
 
-	public record Output(ImmutableByteArray keyStore, char[] password, Certificate publicKey) {
+	public record Output(ImmutableByteArray keyStore, SafePasswordHolder password, Certificate publicKey) implements Closeable {
 
 		@Override
 		public boolean equals(final Object o) {
@@ -112,22 +111,27 @@ public class KeystoreCreator {
 				return false;
 			}
 			final Output output = (Output) o;
-			return Objects.equals(keyStore, output.keyStore) && Arrays.equals(password, output.password) && Objects.equals(
+			return Objects.equals(keyStore, output.keyStore) && password.equals(output.password) && Objects.equals(
 					publicKey, output.publicKey);
 		}
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(keyStore, Arrays.hashCode(password), publicKey);
+			return Objects.hash(keyStore, password, publicKey);
 		}
 
 		@Override
 		public String toString() {
 			return "Output{" +
 					"keyStore=" + keyStore +
-					", password='" + "*".repeat(password.length) + "'" +
+					", password='" + "*".repeat(password.length()) + "'" +
 					", publicKey=" + publicKey +
 					'}';
+		}
+
+		@Override
+		public void close() {
+			password.close();
 		}
 	}
 

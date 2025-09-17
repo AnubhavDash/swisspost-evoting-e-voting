@@ -1,10 +1,12 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process;
+package ch.post.it.evoting.directtrusttool.backend.session;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet.toImmutableSet;
-import static ch.post.it.evoting.directtrusttool.backend.process.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.cryptoprimitives.math.RandomFactory.createRandom;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -19,7 +21,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -27,18 +29,50 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet;
+import ch.post.it.evoting.cryptoprimitives.math.Base16Alphabet;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
-@Repository
-public class ComponentStorageRepository {
+@Service
+public class SessionService {
+	private static final String SESSION_PHASE_KEY = "phase";
 	private static final String PROPERTY_FILE = "session.properties";
+
 	private final FileRepository fileRepository;
 	private final ObjectMapper mapper;
 
-	public ComponentStorageRepository(final FileRepository fileRepository) {
+	public SessionService(final FileRepository fileRepository, final ObjectMapper mapper) {
 		this.fileRepository = fileRepository;
-		this.mapper = new ObjectMapper();
+		this.mapper = mapper;
 	}
+
+	public String createNewSession() {
+		return createRandom().genRandomString(ID_LENGTH, Base16Alphabet.getInstance());
+	}
+
+	public Phase getSessionPhase(final String sessionId) {
+		validateSessionId(sessionId);
+
+		return Optional.ofNullable(getGlobalStorageKey(sessionId, SESSION_PHASE_KEY))
+				.map(Phase::valueOf)
+				.orElse(Phase.KEYSTORES_GENERATION);
+	}
+
+	public void setPhase(final String sessionId, final Phase phase) {
+		putGlobalStorageKey(sessionId, SESSION_PHASE_KEY, phase.name());
+	}
+
+	public void deleteSession(final String sessionId) {
+		deleteStorage(sessionId);
+	}
+
+	public ImmutableSet<Alias> getCurrentComponents(final String sessionId) {
+		return selectedComponents(sessionId);
+	}
+
+	public String getSessionKey(final String sessionId, final String key) {
+		return getGlobalStorageKey(sessionId, key);
+	}
+
 
 	public void createNewStorage(final String sessionId, final ImmutableSet<Alias> wantedComponents) {
 		validateSessionId(sessionId);

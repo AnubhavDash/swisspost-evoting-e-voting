@@ -1,10 +1,10 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.keystoresdownload;
+package ch.post.it.evoting.directtrusttool.backend.api.v1;
 
-import static ch.post.it.evoting.directtrusttool.backend.RouteConstants.BASE_PATH;
-import static ch.post.it.evoting.directtrusttool.backend.process.session.SessionIdValidator.validateSessionId;
+import static ch.post.it.evoting.directtrusttool.backend.api.v1.RouteConstants.BASE_PATH;
+import static ch.post.it.evoting.directtrusttool.backend.session.SessionIdValidator.validateSessionId;
 
 import java.util.Base64;
 
@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.directtrusttool.backend.process.NameService;
+import ch.post.it.evoting.directtrusttool.backend.process.downloadkeystores.KeystoresDownloadDto;
+import ch.post.it.evoting.directtrusttool.backend.process.downloadkeystores.KeystoresDownloadService;
 
 @RestController
 @RequestMapping(BASE_PATH + "/key-store-download")

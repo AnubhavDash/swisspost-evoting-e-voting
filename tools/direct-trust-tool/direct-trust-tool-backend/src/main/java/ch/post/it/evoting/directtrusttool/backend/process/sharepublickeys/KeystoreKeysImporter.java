@@ -1,9 +1,9 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.publickeyssharing;
+package ch.post.it.evoting.directtrusttool.backend.process.sharepublickeys;
 
-import static ch.post.it.evoting.directtrusttool.backend.CertificateHashCalculator.calculateFingerprintForCertificate;
+import static ch.post.it.evoting.directtrusttool.backend.process.CertificateHashCalculator.calculateFingerprintForCertificate;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -16,12 +16,12 @@ import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
-import java.util.Arrays;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.cryptoprimitives.utils.VerificationResult;
 import ch.post.it.evoting.evotinglibraries.direct.trust.KeystoreValidator;
+import ch.post.it.evoting.evotinglibraries.domain.common.SafePasswordHolder;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
 public class KeystoreKeysImporter {
@@ -30,7 +30,7 @@ public class KeystoreKeysImporter {
 		// utility class
 	}
 
-	public static ImmutableByteArray importPublicKeys(final ImmutableByteArray keyStoreBytes, final char[] password, final Alias component,
+	public static ImmutableByteArray importPublicKeys(final ImmutableByteArray keyStoreBytes, final SafePasswordHolder password, final Alias component,
 			final ImmutableMap<Alias, Certificate> componentKeys) {
 		checkNotNull(keyStoreBytes);
 		checkNotNull(password);
@@ -41,7 +41,7 @@ public class KeystoreKeysImporter {
 			final KeyStore keystore = KeyStore.getInstance("PKCS12");
 
 			try (final ByteArrayInputStream keyStoreStream = new ByteArrayInputStream(keyStoreBytes.elements())) {
-				keystore.load(keyStoreStream, password.clone());
+				keystore.load(keyStoreStream, password.get());
 			}
 
 			componentKeys.entrySet().forEach(componentAndPublicKey -> {
@@ -59,18 +59,16 @@ public class KeystoreKeysImporter {
 			});
 
 			final Alias signingAlias = component.hasPrivateKey() ? component : null;
-			final VerificationResult result = KeystoreValidator.validateKeystore(keystore, signingAlias, password.clone());
+			final VerificationResult result = KeystoreValidator.validateKeystore(keystore, signingAlias, password.get());
 			checkState(result.isVerified(), "Keystore validation failed. [component: %s, errorMessages: %s]", component.get(),
 					result.isVerified() ? "" : result.getErrorMessages());
 
 			try (final ByteArrayOutputStream updatedKeystoreStream = new ByteArrayOutputStream()) {
-				keystore.store(updatedKeystoreStream, password.clone());
+				keystore.store(updatedKeystoreStream, password.get());
 				return new ImmutableByteArray(updatedKeystoreStream.toByteArray());
 			}
 		} catch (final IOException | KeyStoreException | NoSuchAlgorithmException | CertificateException e) {
 			throw new KeystoreImportException(e);
-		} finally {
-			Arrays.fill(password, '0');
 		}
 	}
 

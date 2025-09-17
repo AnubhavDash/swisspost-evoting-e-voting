@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.session;
+package ch.post.it.evoting.directtrusttool.backend.session;
 
 public enum Phase {
 	KEYSTORES_GENERATION,

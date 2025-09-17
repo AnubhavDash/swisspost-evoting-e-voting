@@ -101,7 +101,7 @@ export class KeystoresGeneration {
 
   private loadAvailableComponents() {
     // get the list of available components
-    this.http.get(`${API_BASE_PATH}/key-store-generation/available/components`).subscribe((value) => {
+    this.http.get(`${API_BASE_PATH}/configuration/available/components`).subscribe((value) => {
         const availableComponents = (<string[]>value)
           .map(component => EvotingComponents[component])
           .sort((a, b) => a.label.localeCompare(b.label));
@@ -116,7 +116,7 @@ export class KeystoresGeneration {
 
   private loadAvailableStates() {
     // get the list of available states
-    this.http.get(`${API_BASE_PATH}/key-store-generation/available/states`).subscribe((value) => {
+    this.http.get(`${API_BASE_PATH}/configuration/available/states`).subscribe((value) => {
       this._availableStates = (<string[]>value)
           .sort((a, b) => a.localeCompare(b));
       }
@@ -124,7 +124,7 @@ export class KeystoresGeneration {
   }
 
   private loadCertificateDefaultValue() {
-    this.http.get(`${API_BASE_PATH}/key-store-generation/default/certificate`).pipe(
+    this.http.get(`${API_BASE_PATH}/configuration/default/certificate`).pipe(
       map(value => <CertificateDefaultValue>value),
     ).subscribe(defaultValue => {
       this.generationForm.patchValue({

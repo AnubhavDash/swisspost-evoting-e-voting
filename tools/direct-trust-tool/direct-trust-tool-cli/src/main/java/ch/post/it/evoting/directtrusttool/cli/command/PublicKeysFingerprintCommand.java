@@ -8,7 +8,7 @@ import java.util.Comparator;
 import org.springframework.stereotype.Component;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
-import ch.post.it.evoting.directtrusttool.backend.process.keystoresdownload.KeystoresDownloadService;
+import ch.post.it.evoting.directtrusttool.backend.process.downloadkeystores.KeystoresDownloadService;
 
 import picocli.CommandLine;
 

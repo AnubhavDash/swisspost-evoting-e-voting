@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-package ch.post.it.evoting.directtrusttool.backend.process.keystoresgeneration;
+package ch.post.it.evoting.directtrusttool.backend.process.configurefrontend;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet.toImmutableSet;
 
@@ -11,10 +11,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet;
+import ch.post.it.evoting.directtrusttool.backend.process.State;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
 @Service
-public class PropertiesService {
+public class FrontendConfigurationService {
 	private final String defaultCountry;
 	private final State defaultState;
 	private final String defaultLocality;
@@ -22,7 +23,7 @@ public class PropertiesService {
 	private final ImmutableSet<Alias> availableComponents;
 	private final ImmutableSet<String> availableStates;
 
-	public PropertiesService(
+	public FrontendConfigurationService(
 			@Value("${app.certificate.country:}")
 			final String defaultCountry,
 			@Value("${app.certificate.state:AARGAU}")
