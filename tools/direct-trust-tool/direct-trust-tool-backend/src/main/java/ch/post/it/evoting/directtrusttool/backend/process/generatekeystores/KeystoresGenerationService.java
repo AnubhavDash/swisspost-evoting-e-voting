@@ -9,6 +9,7 @@ import static com.google.common.base.Preconditions.checkState;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,7 @@ import ch.post.it.evoting.directtrusttool.backend.session.Phase;
 import ch.post.it.evoting.directtrusttool.backend.session.SessionService;
 import ch.post.it.evoting.directtrusttool.backend.session.SessionService.Key;
 import ch.post.it.evoting.directtrusttool.backend.session.SessionService.Type;
+import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
 @Service
 public class KeystoresGenerationService {
@@ -41,7 +43,9 @@ public class KeystoresGenerationService {
 		checkNotNull(properties);
 		checkState(sessionService.getSessionPhase(sessionId).equals(Phase.KEYSTORES_GENERATION));
 
-		sessionService.createNewStorage(sessionId, properties.wantedComponents());
+		sessionService.putGlobalStorageKey(sessionId, "selected_component", properties.wantedComponents().stream()
+				.map(Alias::get)
+				.collect(Collectors.joining(",")));
 
 		LOGGER.info("Storage created successfully. [sessionId: {}]", sessionId);
 

@@ -32,22 +32,16 @@ public class FrontendConfigurationService {
 			final String defaultLocality,
 			@Value("${app.certificate.organization:}")
 			final String defaultOrganization,
-			@Value("${app.component.available:#{null}}")
+			@Value("${app.component.available:#{T(java.util.Collections).emptyList()}}")
 			final List<String> availableComponents) {
 
 		this.defaultCountry = defaultCountry;
 		this.defaultState = State.valueOf(defaultState);
 		this.defaultLocality = defaultLocality;
 		this.defaultOrganization = defaultOrganization;
-
-		if (availableComponents == null || availableComponents.isEmpty()) {
-			this.availableComponents = ImmutableSet.of(Alias.values());
-		} else {
-			this.availableComponents = availableComponents.stream()
-					.map(Alias::getByComponentName)
-					.collect(toImmutableSet());
-		}
-
+		this.availableComponents = availableComponents.stream()
+				.map(Alias::getByComponentName)
+				.collect(toImmutableSet());
 		this.availableStates = State.getLabels();
 	}
 

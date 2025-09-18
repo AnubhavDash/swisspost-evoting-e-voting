@@ -47,7 +47,7 @@ public class FileRepository {
 		checkNotNull(fileName);
 		checkNotNull(content);
 
-		final Path path = outputDirectory.resolve(fileName);
+		final Path path = ensurePathExists(outputDirectory.resolve(fileName));
 		try {
 			Files.write(path, content.elements());
 		} catch (final IOException e) {
@@ -81,5 +81,17 @@ public class FileRepository {
 				throw new UncheckedIOException(e);
 			}
 		}
+	}
+
+	private Path ensurePathExists(final Path filePath) {
+		final Path directoryPath = filePath.getParent();
+		try {
+			if (!Files.exists(directoryPath)) {
+				Files.createDirectories(directoryPath);
+			}
+		} catch (final IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		return filePath;
 	}
 }

@@ -73,17 +73,6 @@ public class SessionService {
 		return getGlobalStorageKey(sessionId, key);
 	}
 
-
-	public void createNewStorage(final String sessionId, final ImmutableSet<Alias> wantedComponents) {
-		validateSessionId(sessionId);
-		checkNotNull(wantedComponents);
-		checkArgument(!wantedComponents.isEmpty());
-
-		final Path sessionDirectory = Path.of(sessionId);
-		Arrays.stream(Alias.values()).forEach(component -> fileRepository.createDirectory(sessionDirectory.resolve(component.name())));
-		putGlobalStorageKey(sessionId, "selected_component", wantedComponents.stream().map(Alias::get).collect(Collectors.joining(",")));
-	}
-
 	public void deleteStorage(final String sessionId) {
 		validateSessionId(sessionId);
 		final Path sessionDirectory = Path.of(sessionId);
