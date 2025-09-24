@@ -32,7 +32,7 @@ public class FrontendConfigurationService {
 			final String defaultLocality,
 			@Value("${app.certificate.organization:}")
 			final String defaultOrganization,
-			@Value("${app.component.available:#{T(java.util.Collections).emptyList()}}")
+			@Value("${app.component.available:}")
 			final List<String> availableComponents) {
 
 		this.defaultCountry = defaultCountry;

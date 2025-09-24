@@ -7,7 +7,6 @@ import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet.toImmu
 import static ch.post.it.evoting.cryptoprimitives.math.RandomFactory.createRandom;
 import static ch.post.it.evoting.directtrusttool.backend.session.SessionIdValidator.validateSessionId;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
-import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -17,10 +16,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -39,10 +40,23 @@ public class SessionService {
 
 	private final FileRepository fileRepository;
 	private final ObjectMapper mapper;
+	private final boolean generateKeystores;
+
+	@Autowired
+	public SessionService(
+			final FileRepository fileRepository,
+			final ObjectMapper mapper,
+			@Value("${app.component.available:}")
+			final List<String> availableComponents) {
+		this.fileRepository = fileRepository;
+		this.mapper = mapper;
+		this.generateKeystores = !availableComponents.isEmpty();
+	}
 
 	public SessionService(final FileRepository fileRepository, final ObjectMapper mapper) {
 		this.fileRepository = fileRepository;
 		this.mapper = mapper;
+		this.generateKeystores = true;
 	}
 
 	public String createNewSession() {
@@ -52,9 +66,11 @@ public class SessionService {
 	public Phase getSessionPhase(final String sessionId) {
 		validateSessionId(sessionId);
 
+		final Phase defaultPhase = generateKeystores ? Phase.KEYSTORES_GENERATION : Phase.PUBLIC_KEYS_SHARING;
+
 		return Optional.ofNullable(getGlobalStorageKey(sessionId, SESSION_PHASE_KEY))
 				.map(Phase::valueOf)
-				.orElse(Phase.KEYSTORES_GENERATION);
+				.orElse(defaultPhase);
 	}
 
 	public void setPhase(final String sessionId, final Phase phase) {

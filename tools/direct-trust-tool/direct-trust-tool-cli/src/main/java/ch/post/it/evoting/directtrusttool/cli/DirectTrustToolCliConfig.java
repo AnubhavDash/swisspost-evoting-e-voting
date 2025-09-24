@@ -64,6 +64,6 @@ public class DirectTrustToolCliConfig {
 	public KeystoresGenerationService keystoreGenerationService(
 			final PemConverterService pemConverterService,
 			final SessionService sessionService) {
-		return new KeystoresGenerationService( sessionService, pemConverterService);
+		return new KeystoresGenerationService(sessionService, pemConverterService);
 	}
 }
