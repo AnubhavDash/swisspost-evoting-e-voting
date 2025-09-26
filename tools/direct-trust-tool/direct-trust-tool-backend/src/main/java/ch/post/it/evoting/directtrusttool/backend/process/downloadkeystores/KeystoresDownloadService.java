@@ -71,44 +71,11 @@ public class KeystoresDownloadService {
 		return Zipper.zip(filesMap);
 	}
 
-	/**
-	 * Extracts the fingerprints for the direct trust certificates.
-	 *
-	 * @return a map with the alias as keys and fingerprints as values.
-	 */
-	public ImmutableMap<String, String> extractFingerprints(final String sessionId) {
-		validateSessionId(sessionId);
-		checkState(sessionService.getSessionPhase(sessionId).equals(Phase.KEYSTORES_DOWNLOAD));
-
-		final ImmutableMap<String, String> fingerprints = Arrays.stream(Alias.values())
-				.map(alias -> {
-					if (alias.hasPrivateKey()) {
-						return ImmutableMap.entry(alias.get(), extractFingerprintForComponent(sessionId, alias));
-					} else {
-						return ImmutableMap.entry(alias.get(), "-");
-					}
-				})
-				.collect(toImmutableMap());
-
-		LOGGER.info("Fingerprints extracted successfully. [sessionId: {}]", sessionId);
-
-		return fingerprints;
-	}
-
 	private ImmutableMap.Entry<String, ImmutableByteArray> createDownloableEntry(final String sessionId, final Alias component,
 			final SessionService.Type type) {
 		final String folderName = component.get() + ZIP_PATH_SEPARATOR;
 		final ImmutableByteArray data = sessionService.getBytes(new SessionService.Key(sessionId, component, type))
 				.orElseThrow();
 		return ImmutableMap.entry(folderName + nameService.getFileName(sessionId, component, type), data);
-	}
-
-	private String extractFingerprintForComponent(final String sessionId, final Alias component) {
-		final ImmutableByteArray certificateBytes = sessionService.getBytes(
-						new SessionService.Key(sessionId, component, PUBLIC_KEY))
-				.orElseThrow(() -> new NoSuchElementException("Missing public key."));
-		final Certificate certificate = pemConverterService.fromPem(new String(certificateBytes.elements(), StandardCharsets.UTF_8));
-
-		return CertificateHashCalculator.calculateFingerprintForCertificate(certificate);
 	}
 }

@@ -40,13 +40,4 @@ public class KeystoresDownloadController {
 				new String(Base64.getEncoder().encode(keystoresDownloadService.downloadKeystores(sessionId).elements()))
 		);
 	}
-
-	@GetMapping(value = "fingerprints/{sessionId}", produces = "application/json")
-	public ImmutableMap<String, String> getFingerprints(
-			@PathVariable
-			final String sessionId
-	) {
-		validateSessionId(sessionId);
-		return keystoresDownloadService.extractFingerprints(sessionId);
-	}
 }

@@ -11,6 +11,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
+import java.nio.charset.StandardCharsets;
 import java.security.cert.Certificate;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -23,6 +24,7 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet;
+import ch.post.it.evoting.directtrusttool.backend.process.CertificateHashCalculator;
 import ch.post.it.evoting.directtrusttool.backend.process.NameService;
 import ch.post.it.evoting.directtrusttool.backend.process.PemConverterService;
 import ch.post.it.evoting.directtrusttool.backend.process.Zipper;
@@ -113,5 +115,38 @@ public class PublicKeysSharingService {
 		LOGGER.info("Imported public keys successfully. [sessionId: {}]", sessionId);
 
 		sessionService.setPhase(sessionId, Phase.KEYSTORES_DOWNLOAD);
+	}
+
+	/**
+	 * Extracts the fingerprints for the direct trust certificates.
+	 *
+	 * @return a map with the alias as keys and fingerprints as values.
+	 */
+	public ImmutableMap<String, String> extractFingerprints(final String sessionId) {
+		validateSessionId(sessionId);
+		checkState(sessionService.getSessionPhase(sessionId).equals(Phase.KEYSTORES_DOWNLOAD));
+
+		final ImmutableMap<String, String> fingerprints = Arrays.stream(Alias.values())
+				.map(alias -> {
+					if (alias.hasPrivateKey()) {
+						return ImmutableMap.entry(alias.get(), extractFingerprintForComponent(sessionId, alias));
+					} else {
+						return ImmutableMap.entry(alias.get(), "-");
+					}
+				})
+				.collect(toImmutableMap());
+
+		LOGGER.info("Fingerprints extracted successfully. [sessionId: {}]", sessionId);
+
+		return fingerprints;
+	}
+
+	private String extractFingerprintForComponent(final String sessionId, final Alias component) {
+		final ImmutableByteArray certificateBytes = sessionService.getBytes(
+						new SessionService.Key(sessionId, component, PUBLIC_KEY))
+				.orElseThrow(() -> new NoSuchElementException("Missing public key."));
+		final Certificate certificate = pemConverterService.fromPem(new String(certificateBytes.elements(), StandardCharsets.UTF_8));
+
+		return CertificateHashCalculator.calculateFingerprintForCertificate(certificate);
 	}
 }

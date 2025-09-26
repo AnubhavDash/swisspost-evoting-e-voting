@@ -68,4 +68,13 @@ public class PublicKeysSharingController {
 
 		publicKeysSharingService.importPublicKeys(sessionId, componentKeys);
 	}
+
+	@GetMapping(value = "fingerprints/{sessionId}", produces = "application/json")
+	public ImmutableMap<String, String> getFingerprints(
+			@PathVariable
+			final String sessionId
+	) {
+		validateSessionId(sessionId);
+		return publicKeysSharingService.extractFingerprints(sessionId);
+	}
 }

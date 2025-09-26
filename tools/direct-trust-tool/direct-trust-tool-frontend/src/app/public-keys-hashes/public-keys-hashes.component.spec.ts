@@ -3,19 +3,19 @@
  */
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {KeystoresDownloadComponent} from './keystores-download.component';
+import {PublicKeysHashesComponent} from './public-keys-hashes.component';
 
 describe('KeystoreDownloadComponent', () => {
-  let component: KeystoresDownloadComponent;
-  let fixture: ComponentFixture<KeystoresDownloadComponent>;
+  let component: PublicKeysHashesComponent;
+  let fixture: ComponentFixture<PublicKeysHashesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [KeystoresDownloadComponent]
+      imports: [PublicKeysHashesComponent]
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(KeystoresDownloadComponent);
+    fixture = TestBed.createComponent(PublicKeysHashesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
