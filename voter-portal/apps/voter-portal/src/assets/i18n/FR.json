@@ -167,7 +167,7 @@
 	"confirm.codesdonotmatch.title": "Le code de finalisation ne correspond pas.",
 	"confirm.codesdonotmatch.message.1": "Si vous avez la certitude que le code de finalisation affiché ne correspond pas au code de finalisation figurant {{config:voting_card_2}}, veuillez vous adresser immédiatement à {{config:support}}.",
 	"confirm.codesdonotmatch.message.2": "Vous trouverez les informations de contact {{config:voting_card_2}}.",
-	"confirm.main.codesmatch": "Le code correspond, continuez",
+	"confirm.main.codesmatch": "Le code correspond, continuer",
 	"confirm.main.codesdonotmatch": "Le code ne correspond pas",
 	"listandcandidates.selection": "Sélection {{positionOnList}}",
 	"listandcandidates.list": "Liste",
