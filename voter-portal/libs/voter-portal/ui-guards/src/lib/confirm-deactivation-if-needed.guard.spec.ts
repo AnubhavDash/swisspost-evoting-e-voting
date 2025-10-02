@@ -1,12 +1,13 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-import { Component } from '@angular/core';
+import {Component, signal, Signal, WritableSignal} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
 	ActivatedRouteSnapshot,
 	Router,
 	RouterStateSnapshot,
+	Navigation,
 } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProcessCancellationService } from '@vp/voter-portal-ui-services';
@@ -17,14 +18,18 @@ import { confirmDeactivationIfNeeded } from './confirm-deactivation-if-needed.gu
 describe('confirmDeactivationIfNeeded', () => {
 	let cancellationService: ProcessCancellationService;
 	let modalService: NgbModal;
+	let mockNavigation: WritableSignal<Navigation | null>;
 
 	beforeEach(() => {
+		mockNavigation = signal(null);
+
 		TestBed.configureTestingModule({
 			providers: [
 				MockProvider(Router, {
 					createUrlTree: jest.fn().mockImplementation((commands) => {
 						return commands.join('/');
 					}),
+					currentNavigation: mockNavigation,
 				}),
 				MockProvider(ProcessCancellationService),
 				MockProvider(NgbModal),
@@ -36,6 +41,18 @@ describe('confirmDeactivationIfNeeded', () => {
 
 		cancellationService.backButtonPressed = true;
 		jest.spyOn(modalService, 'hasOpenModals').mockReturnValue(false);
+	});
+
+	it('should allow trusted navigations', () => {
+		mockNavigation.set({extras: {info: {trusted: true}}} as Navigation);
+		expect(TestBed.runInInjectionContext(() =>
+			confirmDeactivationIfNeeded(
+				{} as Component,
+				{} as unknown as ActivatedRouteSnapshot,
+				{} as RouterStateSnapshot,
+				{} as RouterStateSnapshot,
+			),
+		)).toBe(true);
 	});
 
 	describe('route data with reachableSteps', () => {
