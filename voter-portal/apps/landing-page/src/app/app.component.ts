@@ -7,17 +7,16 @@ import {ExternalHeaderComponent, ExternalHeaderConfiguration, Locale} from "e-vo
 import {TranslateService} from "@ngx-translate/core";
 import {TenantConfigurationService} from "@vp/landing-page-data-access";
 import {FaviconService} from "@vp/shared-ui-services";
-import {FooterComponent} from "@vp/shared-ui-components";
-import {FooterElement} from "@vp/shared-util-types";
+import {FooterElementComponent} from "@vp/landing-page-ui-components";
 import localeDeCH from '@angular/common/locales/de-CH';
 import localeFrCH from '@angular/common/locales/fr-CH';
 import localeItCH from '@angular/common/locales/it-CH';
 import localeRm from '@angular/common/locales/rm';
 import localeEn from '@angular/common/locales/en-CH';
-import {APP_ENVIRONMENT} from "@vp/landing-page-utils-types";
+import {APP_ENVIRONMENT, FooterElement} from "@vp/landing-page-utils-types";
 
 @Component({
-	imports: [RouterModule, ExternalHeaderComponent, FooterComponent],
+	imports: [RouterModule, ExternalHeaderComponent, FooterElementComponent],
 	selector: 'lp-root',
 	templateUrl: './app.component.html',
 	standalone: true
