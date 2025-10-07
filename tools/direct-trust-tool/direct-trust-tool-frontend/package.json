@@ -6,7 +6,9 @@
   "description": "Direct Trust Tool",
   "main": "main.js",
   "scripts": {
-    "test": "ng test",
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
     "build": "npm ci && ng build && run-script-os",
     "build:darwin": "USE_HARD_LINKS=false BUILD_NUMBER=0 electron-builder build -mw --publish=never",
     "build:linux": "USE_HARD_LINKS=false BUILD_NUMBER=0 electron-builder build -w --publish=never",
@@ -33,16 +35,21 @@
     "@angular-devkit/build-angular": "20.3.2",
     "@angular/cli": "20.3.1",
     "@angular/compiler-cli": "20.3.1",
-    "@types/jasmine": "5.1.9",
+    "@types/jest": "30.0.0",
     "electron": "38.2.0",
     "electron-builder": "26.0.12",
-    "jasmine-core": "5.10.0",
-    "karma": "6.4.4",
-    "karma-chrome-launcher": "3.2.0",
-    "karma-coverage": "2.2.1",
-    "karma-jasmine": "5.1.0",
-    "karma-jasmine-html-reporter": "2.1.0",
+    "jest": "30.1.3",
+    "jest-environment-jsdom": "30.1.2",
+    "jest-environment-node": "30.1.2",
+    "jest-preset-angular": "15.0.0",
     "run-script-os": "1.1.6",
+    "ts-node": "10.9.2",
     "typescript": "5.9.2"
+  },
+  "overrides": {
+    "@angular-devkit/build-angular": {
+      "jest": "30.1.3",
+      "jest-environment-jsdom": "30.1.2"
+    }
   }
 }

@@ -62,8 +62,8 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<npmBuildArgument>build:all</npmBuildArgument>
-				<npmTestArgument>test:all</npmTestArgument>
+				<npmBuildArgument>build</npmBuildArgument>
+				<npmTestArgument>test</npmTestArgument>
 			</properties>
 		</profile>
 		<profile>
