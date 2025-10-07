@@ -127,7 +127,7 @@
 	"review.main.changechoices": "Modificare",
 	"review.main.warning.aftersealingnochange.1": "Una volta che avrà crittografato e trasmesso il Suo voto, non potrà più modificarlo.",
 	"review.main.warning.aftersealingnochange.2": "Finché non avrà immesso il codice di conferma nella fase 6, potrà abbandonare la procedura di voto elettronico in ogni momento e votare per corrispondenza o alle urne. {{config:voting_card_remark_2}}",
-	"review.confirm.title": "Desidera trasmettere il suo voto?",
+	"review.confirm.title": "Desidera crittografare e trasmettere il suo voto?",
 	"review.confirm.questionsealvote": "Una volta che avrà crittografato e trasmesso il suo voto, non potrà più modificarlo.",
 	"review.confirm.hintconfirm": "La preghiamo di notare che, nei prossimi passaggi, dovrà ancora verificare e confermare il suo voto prima che questo venga definitivamente inviato elettronicamente.",
 	"review.confirm.yes": "Sì, crittografare e trasmettere il voto",
