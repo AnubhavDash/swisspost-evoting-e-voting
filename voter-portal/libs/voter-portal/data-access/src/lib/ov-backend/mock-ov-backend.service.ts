@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-import { RandomInt } from '@vp/shared-util-testing';
+import {RandomInt} from '@vp/shared-util-testing';
 import {
 	AuthenticateVoterResponse,
 	BackendError,
@@ -11,23 +11,16 @@ import {
 	Voter,
 	VoterPortalConfig,
 } from '@vp/voter-portal-util-types';
-import { firstValueFrom, of } from 'rxjs';
-import { delay, map } from 'rxjs/operators';
-import { BackendService } from '@vp/voter-portal-data-access';
+import {firstValueFrom, of} from 'rxjs';
+import {delay, map} from 'rxjs/operators';
+import {BackendService} from '@vp/voter-portal-data-access';
 import * as mockVoteTexts from './mock-vote-texts.json';
 import * as mockElectionTexts from './mock-election-texts.json';
 import * as mockVoterPortalConfig from './mock-voter-portal-config.json';
-import {
-	ElectionTexts,
-	isVariantBallot,
-	isVoteTexts,
-	Texts,
-	VoterAnswers,
-	VoteTexts,
-} from 'e-voting-libraries-ui-kit';
+import {ElectionTexts, isVariantBallot, isVoteTexts, Texts, VoterAnswers, VoteTexts,} from 'e-voting-libraries-ui-kit';
 
 function generateId(length: number) {
-	return Array.from({ length }, () => RandomInt(10)).join('');
+	return Array.from({length}, () => RandomInt(10)).join('');
 }
 
 function throwBackendError(errorProperties: object) {
@@ -79,7 +72,7 @@ class MockOvBackendService implements BackendService {
 					if (electionInformation.lists.length > 0) {
 						shortChoiceReturnCodes.push({
 							electionIdentification:
-								electionInformation.election.electionIdentification,
+							electionInformation.election.electionIdentification,
 							shortChoiceReturnCode: generateId(4),
 						});
 					}
@@ -87,7 +80,7 @@ class MockOvBackendService implements BackendService {
 						(emptyPosition) =>
 							shortChoiceReturnCodes.push({
 								electionIdentification:
-									electionInformation.election.electionIdentification,
+								electionInformation.election.electionIdentification,
 								position: emptyPosition.positionOnList,
 								shortChoiceReturnCode: generateId(4),
 							}),
@@ -156,6 +149,7 @@ class MockOvBackendService implements BackendService {
 	}
 
 	async sendVote(answers: VoterAnswers): Promise<ShortChoiceReturnCode[]> {
+		console.log(answers);
 		const shortChoiceReturnCodes$ = of(this.shortChoiceReturnCodes).pipe(
 			delay(3000),
 			map((sendVoteResponse) => {
@@ -217,4 +211,4 @@ class MockOvBackendService implements BackendService {
 	}
 }
 
-export { MockOvBackendService as OvBackendService };
+export {MockOvBackendService as OvBackendService};
