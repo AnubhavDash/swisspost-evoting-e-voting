@@ -134,6 +134,10 @@ class MockOvBackendService implements BackendService {
 						numberOfRemainingAttempts: 3,
 						errorStatus: ErrorStatus.ExtendedFactorInvalid,
 					});
+				} else if (voter.startVotingKey.startsWith('max')) {
+					throwBackendError({
+						errorStatus: ErrorStatus.AuthenticationAttemptsExceeded,
+					});
 				} else if (voter.startVotingKey.startsWith('svk')) {
 					throwBackendError({
 						errorStatus: ErrorStatus.StartVotingKeyInvalid,
@@ -171,6 +175,10 @@ class MockOvBackendService implements BackendService {
 				} else if (confirmationKey.startsWith('8')) {
 					throwBackendError({
 						numberOfRemainingAttempts: 3,
+						errorStatus: ErrorStatus.ConfirmationKeyInvalid,
+					});
+				} else if (confirmationKey.startsWith('7')) {
+					throwBackendError({
 						errorStatus: ErrorStatus.ConfirmationAttemptsExceeded,
 					});
 				}
@@ -195,12 +203,12 @@ class MockOvBackendService implements BackendService {
 			map((voterPortalConfig) => {
 				if (electionEventId.startsWith('9')) {
 					throwBackendError({
-						errorStatus: ErrorStatus.VotingClientTimeError,
+						errorStatus: ErrorStatus.ConnectionError,
 					});
 				}
 				if (electionEventId.startsWith('8')) {
 					throwBackendError({
-						errorStatus: ErrorStatus.ConnectionError,
+						errorStatus: ErrorStatus.VotingClientTimeError,
 					});
 				}
 				return voterPortalConfig;
