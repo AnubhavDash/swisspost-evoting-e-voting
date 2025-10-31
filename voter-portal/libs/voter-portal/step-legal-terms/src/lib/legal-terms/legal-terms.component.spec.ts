@@ -1,22 +1,19 @@
 /*
  * (c) Copyright 2025 Swiss Post Ltd.
  */
-import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
-import { provideMockStore } from '@ngrx/store/testing';
-import { ConfigurationService } from '@vp/voter-portal-ui-services';
-import { ExtendedFactor, VoterPortalConfig } from '@vp/voter-portal-util-types';
-import { MockComponent, MockProvider } from 'ng-mocks';
-import { TranslateTestingModule } from 'ngx-translate-testing';
-import { FormsModule } from '@angular/forms';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {RouterTestingModule} from '@angular/router/testing';
+import {provideMockStore} from '@ngrx/store/testing';
+import {TranslateModule} from '@ngx-translate/core';
+import {ConfigurationService} from '@vp/voter-portal-ui-services';
+import {ExtendedFactor, VoterPortalConfig} from '@vp/voter-portal-util-types';
+import {MockComponent, MockProvider} from 'ng-mocks';
+import {MockTranslateServiceProvider, RandomElectionEventId} from '@vp/shared-util-testing';
+import {FormsModule} from '@angular/forms';
 
-import { LegalTermsComponent } from './legal-terms.component';
-import { RandomElectionEventId } from '@vp/shared-util-testing';
-import {
-	AnswerComponent,
-	FooterComponentComponent,
-} from '@vp/voter-portal-ui-components';
+import {LegalTermsComponent} from './legal-terms.component';
+import {AnswerComponent, FooterComponentComponent,} from '@vp/voter-portal-ui-components';
 import {IconComponent} from "@vp/shared-ui-components";
 
 describe('LegalTermsComponent', () => {
@@ -37,7 +34,7 @@ describe('LegalTermsComponent', () => {
 			},
 			header: {
 				logo: '',
-				logoHeight: { desktop: 0, mobile: 0 },
+				logoHeight: {desktop: 0, mobile: 0},
 			},
 			electionEventId: RandomElectionEventId(),
 			favicon: '',
@@ -48,8 +45,8 @@ describe('LegalTermsComponent', () => {
 				FormsModule,
 				RouterTestingModule,
 				HttpClientTestingModule,
-				TranslateTestingModule.withTranslations({}),
-				MockComponent(IconComponent)
+				MockComponent(IconComponent),
+				TranslateModule,
 			],
 			declarations: [
 				LegalTermsComponent,
@@ -59,6 +56,7 @@ describe('LegalTermsComponent', () => {
 			providers: [
 				provideMockStore({}),
 				MockProvider(ConfigurationService, voterPortalConfig),
+				MockTranslateServiceProvider({})
 			],
 		}).compileComponents();
 	});

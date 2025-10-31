@@ -4,32 +4,38 @@
 import {By} from "@angular/platform-browser";
 import {MockStore} from "@ngrx/store/testing";
 import {DebugElement} from "@angular/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {IconComponent} from "@vp/shared-ui-components";
 import {UiComponentsModule} from "@vp/voter-portal-ui-components";
-import {TranslateTestingModule} from 'ngx-translate-testing';
+import {MockStoreProvider, MockTranslateServiceProvider, setState} from "@vp/shared-util-testing";
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {FinalizationPageComponent} from './finalization-page.component';
-import {MockStoreProvider, setState} from "@vp/shared-util-testing";
+import {MockPipe} from 'ng-mocks';
 
 describe('FinalizationPageComponent', () => {
 	let component: FinalizationPageComponent;
 	let fixture: ComponentFixture<FinalizationPageComponent>;
 	let store: MockStore;
 
+	const translations: Record<string, string> = {
+		'finalization.clearbrowsercacherecommanded': 'Message with <strong>bold</strong> text.'
+	};
+
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			imports: [
 				UiComponentsModule,
 				IconComponent,
-				TranslateTestingModule.withTranslations({
-					FR: {
-						'finalization.clearbrowsercacherecommanded': 'Message with <strong>bold</strong> text.'
-					}
-				}).withDefaultLanguage('FR'),
 			],
-			declarations: [FinalizationPageComponent],
+			declarations: [
+				FinalizationPageComponent,
+				MockPipe(TranslatePipe, (key: string) => translations[key] || key),
+			],
 			providers: [
 				MockStoreProvider(),
+				MockTranslateServiceProvider({
+					FR: translations
+				}, 'FR')
 			]
 		}).compileComponents();
 	});
@@ -54,7 +60,7 @@ describe('FinalizationPageComponent', () => {
 		let messageDiv: DebugElement;
 
 		const setCastFlag = (flag: boolean) => {
-			setState(store, { voteCastInPreviousSession: flag });
+			setState(store, {voteCastInPreviousSession: flag});
 			fixture.detectChanges();
 			messageDiv = fixture.debugElement.query(By.css('#message-vote-cast-in-previous-session'));
 		};

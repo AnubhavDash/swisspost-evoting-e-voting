@@ -4,14 +4,13 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {LayoutPageComponent} from './layout-page.component';
 import {TenantConfigurationService} from '@vp/landing-page-data-access';
-import {of, Subject, throwError} from 'rxjs';
+import {of} from 'rxjs';
 import {MockComponent, MockProvider} from "ng-mocks";
 import {LayoutElementComponent} from "@vp/landing-page-ui-components";
 import {LangChangeEvent, TranslateService} from "@ngx-translate/core";
 import {By, Title} from "@angular/platform-browser";
-import {HeadingContentElement, LayoutElement} from "@vp/landing-page-utils-types";
+import {HeadingContentElement} from "@vp/landing-page-utils-types";
 import {RandomArray, RandomKey} from "@vp/shared-util-testing";
-import {TranslateTestingModule} from "ngx-translate-testing";
 import {EventEmitter} from "@angular/core";
 
 describe('LayoutPageComponent', () => {
