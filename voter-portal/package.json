@@ -42,7 +42,7 @@
 		"bootstrap-icons": "1.13.1",
 		"e-voting-libraries-ui-kit": "file:vendor/e-voting-libraries-ui-kit",
 		"lodash": "4.17.21",
-		"marked": "15.0.12",
+		"marked": "16.4.0",
 		"ng-hcaptcha": "2.6.0",
 		"ngx-mask": "19.0.7",
 		"rxjs": "7.8.2",
