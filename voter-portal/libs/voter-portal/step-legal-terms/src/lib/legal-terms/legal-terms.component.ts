@@ -15,6 +15,7 @@ import {ConfigurationService, ProcessCancellationService} from '@vp/voter-portal
 import { getHasAcceptedLegalTerms, LegalTermsActions } from '@vp/voter-portal-ui-state';
 import { NgForm } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {focusFirstInvalidControl} from "@vp/voter-portal-util-helpers";
 
 @Component({
 	selector: 'vp-legal-terms',
@@ -50,7 +51,10 @@ export class LegalTermsComponent implements OnInit {
 	}
 
 	agree(): void {
-		if (this.agreementForm.invalid) return;
+		if (this.agreementForm.invalid) {
+			focusFirstInvalidControl();
+			return;
+		}
 
 		this.cancelProcessService.reset();
 		this.store.dispatch(LegalTermsActions.agreeClicked());

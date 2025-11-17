@@ -29,15 +29,7 @@ import {
 } from '@vp/voter-portal-ui-state';
 import { ErrorStatus, FAQSection } from '@vp/voter-portal-util-types';
 import { Observable, take } from 'rxjs';
-
-function focusFirstInvalidControl() {
-	setTimeout(() => {
-		const firstInvalid = document.querySelector<HTMLInputElement>(
-			'.form-control.is-invalid',
-		);
-		firstInvalid?.click();
-	});
-}
+import {focusFirstInvalidControl} from "@vp/voter-portal-util-helpers";
 
 @Component({
 	selector: 'vp-start-voting',
