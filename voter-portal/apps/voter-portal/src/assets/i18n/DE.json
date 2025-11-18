@@ -316,5 +316,7 @@
 	"faq.howtousewritins.listitem.specialchar": "Die folgenden Sonderzeichen:",
 	"finalization.thankyou": "Vielen Dank für Ihre Stimmabgabe.",
 	"finalization.votingprocesssuccessful": "Die Stimmabgabe wurde erfolgreich abgeschlossen. Sie können Ihren Browser schliessen.",
+	"finalization.votealreadyregistered": "Ihre Stimme wurde bereits registriert.",
+	"finalization.checkcode": "Unten sehen Sie Ihren Finalisierungscode. Er sollte mit dem Code {{config:voting_card_2}} übereinstimmen. Wenn der Code nicht stimmt, wenden Sie sich bitte an {{config:support}}.",
 	"finalization.clearbrowsercacherecommanded": "Als zusätzliche Sicherheitsmassnahme empfehlen wir Ihnen, den Browsercache zu löschen, damit keine Rückschlüsse auf Ihre Stimmabgabe möglich sind. Eine Anleitung dafür finden Sie <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/de/readme.md#browserverlauf-l%C3%B6schen\">hier</a>."
 }

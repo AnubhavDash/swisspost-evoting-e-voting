@@ -316,5 +316,7 @@
 	"faq.howtousewritins.listitem.specialchar": "Ils suandants segns spezials:",
 	"finalization.thankyou": "Grazia fitg che Vus avais votà.",
 	"finalization.votingprocesssuccessful": "Il process da votar è vegnì terminà cun success. Vus pudais serrar Voss navigatur.",
+	"finalization.votealreadyregistered": "Vossa vusch è gia vegnida registrada.",
+	"finalization.checkcode": "Sut vesais Voss code da finalisaziun. Quel sto correspunder al code {{config:voting_card_2}},\n\nSche ils codes na correspundan betg, contactai per plaschair {{config:support}}.",
 	"finalization.clearbrowsercacherecommanded": "Nus cussegliain a Vus da svidar il cache dal navigatur suenter mintga scrutini per stizzar tut las datas en connex cun Vossa votaziun. In'instrucziun chattais Vus <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/rm/readme.md#stizzar-la-cronologia-dal-navigatur\">qua</a>."
 }

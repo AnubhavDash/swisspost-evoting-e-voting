@@ -316,5 +316,7 @@
 	"faq.howtousewritins.listitem.specialchar": "Les caractères spéciaux suivants:",
 	"finalization.thankyou": "Merci d’avoir voté.",
 	"finalization.votingprocesssuccessful": "La procédure de vote est terminée. Vous pouvez fermer votre navigateur.",
+	"finalization.votealreadyregistered": "Votre vote a déjà été enregistré.",
+	"finalization.checkcode": "Vous trouverez ci-dessous votre code de finalisation. Il doit correspondre au code figurant {{config:voting_card_2}},\n\nS’il ne correspond pas, veuillez contacter {{config:support}}.",
 	"finalization.clearbrowsercacherecommanded": "Comme mesure de sécurité complémentaire, nous vous recommandons de vider le cache de votre navigateur pour empêcher que toutes déductions de données relatives à votre vote soient possibles. Vous trouverez des instructions à ce sujet <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/fr/readme.md#effacer-lhistorique-de-votre-navigateur\">ici</a>."
 }
