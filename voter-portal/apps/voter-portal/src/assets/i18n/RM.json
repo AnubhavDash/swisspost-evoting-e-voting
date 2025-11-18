@@ -264,7 +264,6 @@
 	"faq.howtostart.title": "Co cumenzar?",
 	"faq.howtostart.content.yob": "Per cumenzar cun il process da votaziun stuais Vus endatar il code d'inizialisaziun e Voss onn da naschientscha. Il code d'inizialisaziun chattais Vus {{config:voting_card_2}} che Vus avais survegnì per e-mail.",
 	"faq.howtostart.content.dob": "Per cumenzar cun il process da votaziun stuais Vus endatar il code d'inizialisaziun e Vossa data da naschientscha. Il code d'inizialisaziun chattais Vus {{config:voting_card_2}} che Vus avais survegnì per e-mail.",
-	"faq.howtostart.content.svk": "Per cumenzar cun il process da votaziun stuais Vus endatar il code d'inizialisaziun. Quel è inditgà {{config:voting_card_2}} che Vus avais survegnì per e-mail.",
 	"faq.whatisvotingcard.title": "Tge è {{config:voting_card_4}}?",
 	"faq.whatisvotingcard.1": "{{config:voting_card_5}} cuntegna ils codes che Vus duvrais per la votaziun. El As vegn tramess per posta.",
 	"faq.whatisvotingcard.2": "{{config:voting_card_6}} chattais Vus:",

@@ -264,7 +264,6 @@
 	"faq.howtostart.title": "Comment commencer?",
 	"faq.howtostart.content.yob": "Pour démarrer la procédure de vote, veuillez saisir le code d’initialisation ainsi que votre année de naissance. Le code d’initialisation est inscrit {{config:voting_card_2}} que vous avez reçu par voie postale.",
 	"faq.howtostart.content.dob": "Pour démarrer la procédure de vote, veuillez saisir le code d’initialisation ainsi que votre date de naissance. Le code d’initialisation est inscrit {{config:voting_card_2}} que vous avez reçu par voie postale.",
-	"faq.howtostart.content.svk": "Pour démarrer la procédure de vote, veuillez saisir le code d’initialisation. Le code d’initialisation est inscrit {{config:voting_card_2}} que vous avez reçu par voie postale.",
 	"faq.whatisvotingcard.title": "Qu’est-ce que {{config:voting_card_4}}?",
 	"faq.whatisvotingcard.1": "{{config:voting_card_5}} contient les codes requis pour la procédure de vote que vous recevrez par voie postale.",
 	"faq.whatisvotingcard.2": "{{config:voting_card_6}}, vous trouverez les éléments suivants:",

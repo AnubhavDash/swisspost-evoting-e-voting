@@ -264,7 +264,6 @@
 	"faq.howtostart.title": "Wie beginne ich?",
 	"faq.howtostart.content.yob": "Geben Sie den Initialisierungscode sowie Ihr Geburtsjahr ein, um mit dem Stimmabgabeprozess zu beginnen. Der Initialisierungscode befindet sich {{config:voting_card_2}}, den Sie auf dem Postweg erhalten haben.",
 	"faq.howtostart.content.dob": "Geben Sie den Initialisierungscode sowie Ihr Geburtsdatum ein, um mit dem Stimmabgabeprozess zu beginnen. Der Initialisierungscode befindet sich {{config:voting_card_2}}, den Sie auf dem Postweg erhalten haben.",
-	"faq.howtostart.content.svk": "Geben Sie den Initialisierungscode ein, um mit dem Stimmabgabeprozess zu beginnen. Der Initialisierungscode befindet sich {{config:voting_card_2}}, den Sie auf dem Postweg erhalten haben.",
 	"faq.whatisvotingcard.title": "Was ist {{config:voting_card_4}}?",
 	"faq.whatisvotingcard.1": "{{config:voting_card_5}} enthält die notwendigen Codes für die Stimmabgabe. Er wird Ihnen auf dem Postweg zugestellt.",
 	"faq.whatisvotingcard.2": "{{config:voting_card_6}} finden Sie:",
