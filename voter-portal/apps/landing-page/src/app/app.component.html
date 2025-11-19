@@ -1,9 +1,9 @@
 <!--
   ~ (c) Copyright 2025 Swiss Post Ltd.
   -->
-@if (headerConfig && availableLocales) {
+@if (headerConfiguration && availableLocales) {
 	<ev-external-header class="position-sticky top-0 d-block bg-light"
-						[configuration]="headerConfig"
+						[configuration]="headerConfiguration"
 						[appLocales]="availableLocales"
 						[skipLinks]="[]"></ev-external-header>
 }
@@ -13,6 +13,6 @@
 	</main>
 </div>
 
-@if (footerConfig) {
-	<vp-footer-element [footerElements]="footerConfig"></vp-footer-element>
+@if (footerConfiguration) {
+	<vp-footer-element [footerElement]="footerConfiguration"></vp-footer-element>
 }
