@@ -10,12 +10,12 @@
 
 @import 'lib/components';
 
-vp-root {
-  display: contents;
-}
-
 .position-sticky {
   z-index: $zindex-sticky;
+}
+
+.position-fixed {
+  z-index: $zindex-fixed;
 }
 
 .container-size {
