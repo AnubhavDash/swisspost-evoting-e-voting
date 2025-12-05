@@ -122,7 +122,7 @@
 	"choose.candidates.howtousewriteins": "How can I use write-ins?",
 	"choose.candidates.validation.invalidcharacters": "Some texts contain an invalid set of characters or an invalid format. Please review the highlighted options below and use valid characters and a valid format. See the errors displayed above each input for more details",
 	"choose.options.clearcurrent": "Clear current option",
-	"review.main.review": "Review your choices and seal your ballot.",
+	"review.main.review": "Review your choices and seal your ballot",
 	"review.main.reviewandseal": "Verify your vote",
 	"review.main.sealballot": "Seal ballot",
 	"review.main.changechoices": "Change choices",
