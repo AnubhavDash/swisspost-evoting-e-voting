@@ -35,6 +35,7 @@ export class ConfigurationService implements VoterPortalConfig {
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
 
+	// Additional property to handle the header height, header height + bars height
 	headerHeight: ResponsiveConfig<number> = {
 		desktop: 0,
 		mobile: 0,
@@ -45,7 +46,7 @@ export class ConfigurationService implements VoterPortalConfig {
 			Object.assign(this, config);
 
 			if (config.header) {
-				this.headerHeight = config.header.logoHeight;
+				this.headerHeight = {...config.header.logoHeight};
 
 				const headerBars = config.header.bars ?? [];
 				headerBars.forEach(bar => {

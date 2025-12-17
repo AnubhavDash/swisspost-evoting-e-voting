@@ -3,8 +3,8 @@
   -->
 @if (!noHeader) {
 	<vp-header class="position-fixed top-0 w-100"/>
-	<div aria-hidden="true" class="d-lg-none" [style]="{height: configuration.headerHeight.mobile + 'px'}"></div>
-	<div aria-hidden="true" class="d-none d-lg-block" [style]="{height: configuration.headerHeight.desktop + 'px'}"></div>
+	<div aria-hidden="true" class="d-md-none" [style]="{height: configuration.headerHeight.mobile + 'px'}"></div>
+	<div aria-hidden="true" class="d-none d-md-block" [style]="{height: configuration.headerHeight.desktop + 'px'}"></div>
 }
 
 @if (showHeaderOnly || noHeader) {
@@ -16,7 +16,7 @@
 	<aside
 			[attr.aria-label]="'stepper.votingprogress' | translate"
 			[class.d-none]="showHeaderOnly || noHeader"
-			class="d-block d-lg-none g-col-5 pt-3"
+			class="d-block d-lg-none g-col-5 pt-3 px-sm-4 px-3"
 	>
 		<ng-container [ngTemplateOutlet]="stepper"/>
 	</aside>
@@ -26,7 +26,7 @@
 			[attr.aria-label]="'stepper.votingprogress' | translate"
 			[class.invisible]="showHeaderOnly || noHeader"
 			[style]="{height: 'calc(100vh - ' + configuration.headerHeight.desktop + 'px)', top: configuration.headerHeight.desktop + 'px'}"
-			class="d-none d-lg-block position-sticky g-col-1"
+			class="d-none d-lg-block position-sticky g-col-1 pt-4"
 	>
 		<ng-container [ngTemplateOutlet]="stepper"/>
 	</aside>
