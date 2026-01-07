@@ -17,6 +17,10 @@
 	<artifactId>file-cryptor</artifactId>
 	<name>File Cryptor</name>
 
+	<properties>
+		<hash-generator.excludeClassifiers>none</hash-generator.excludeClassifiers>
+	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

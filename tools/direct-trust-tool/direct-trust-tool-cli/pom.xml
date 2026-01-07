@@ -18,6 +18,10 @@
 	<name>Direct Trust Tool - CLI</name>
 	<description>Command Line Tool for generating direct trust keystore</description>
 
+	<properties>
+		<hash-generator.skip>true</hash-generator.skip>
+	</properties>
+
 	<dependencies>
 		<!-- PROD DEPENDENCIES -->
 

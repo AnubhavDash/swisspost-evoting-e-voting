@@ -17,6 +17,10 @@
 
 	<name>Direct Trust Tool - Backend</name>
 
+	<properties>
+		<hash-generator.skip>true</hash-generator.skip>
+	</properties>
+
 	<dependencies>
 		<!-- PROD DEPENDENCIES -->
 

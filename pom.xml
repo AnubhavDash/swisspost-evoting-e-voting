@@ -25,7 +25,6 @@
 		<module>tools/file-cryptor</module>
 		<module>tools/dispute-resolver</module>
 		<module>architecture-rules</module>
-		<module>reproducible-build</module>
 	</modules>
 
 	<properties>
@@ -151,6 +150,18 @@
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>versions-maven-plugin</artifactId>
 				<version>${versions-maven-plugin.version}</version>
+			</plugin>
+			<plugin>
+				<groupId>ch.post.it.evoting.hashgenerator</groupId>
+				<artifactId>hash-generator-maven-plugin</artifactId>
+				<version>1.0.0.0-b0</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>hash-generator</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

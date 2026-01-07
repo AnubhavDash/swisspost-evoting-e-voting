@@ -18,6 +18,7 @@
 
 	<properties>
 		<logback.version>1.5.19</logback.version>
+		<hash-generator.excludeClassifiers>none</hash-generator.excludeClassifiers>
 	</properties>
 
 	<dependencies>

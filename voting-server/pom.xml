@@ -19,6 +19,7 @@
 
 	<properties>
 		<caffeine.version>3.2.2</caffeine.version>
+		<hash-generator.excludeClassifiers>none,tests</hash-generator.excludeClassifiers>
 	</properties>
 
 	<dependencies>
