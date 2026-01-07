@@ -26,7 +26,6 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
@@ -136,7 +135,7 @@ class CombineEncLongCodeSharesAlgorithmTest {
 
 		assertNotNull(output);
 
-		final int N_E = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix().numRows();
+		final int N_E = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors().getElementSize();
 
 		final ImmutableList<Integer> sizes = ImmutableList.of(output.getEncryptedPreChoiceReturnCodesVector().size(),
 				output.getPreVoteCastReturnCodesVector().size(), output.getLongVoteCastReturnCodesAllowList().size());
@@ -188,19 +187,17 @@ class CombineEncLongCodeSharesAlgorithmTest {
 										.collect(toGroupVector())).collect(toGroupVector())).setVoterVoteCastReturnCodeGenerationPublicKeysVectors(
 						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 								.map(share -> share.stream().map(ControlComponentCodeShare::voterVoteCastReturnCodeGenerationPublicKey)
-										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(
-						GroupMatrix.fromColumns(
+										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(
 								controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 										.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedPartialChoiceReturnCodes)
-												.collect(toGroupVector())).collect(toGroupVector())))
+												.collect(toGroupVector())).collect(toGroupVector()))
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(
 						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 								.map(share -> share.stream().map(ControlComponentCodeShare::encryptedPartialChoiceReturnCodeExponentiationProof)
-										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedConfirmationKeysMatrix(
-						GroupMatrix.fromColumns(
+										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedConfirmationKeysVectors(
 								controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 										.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedConfirmationKey)
-												.collect(toGroupVector())).collect(toGroupVector())))
+												.collect(toGroupVector())).collect(toGroupVector()))
 				.setProofsOfCorrectConfirmationKeysExponentiation(
 						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 								.map(share -> share.stream().map(ControlComponentCodeShare::encryptedConfirmationKeyExponentiationProof)

@@ -13,7 +13,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
@@ -28,9 +27,9 @@ import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
  *    <li>c<sub>ck</sub>, the vector of encrypted, hashed Confirmation Keys. Non-null.</li>
  *    <li>(K<sub>1</sub>, K<sub>2</sub>, K<sub>3</sub>, K<sub>4</sub>), the control component's vectors of Voter Choice Return Code Generation public keys. Non-null.</li>
  *    <li>(Kc<sub>1</sub>, Kc<sub>2</sub>, Kc<sub>3</sub>, Kc<sub>4</sub>), the control component's vectors of Voter Vote Cast Return Code Generation public keys. Non-null.</li>
- *    <li>C<sub>expPCC</sub>, the matrix of exponentiated, encrypted, hashed partial Choice Return Codes. Non-null.</li>
+ *    <li>C<sub>expPCC</sub>, the vectors of exponentiated, encrypted, hashed partial Choice Return Codes. Non-null.</li>
  *    <li>(&pi;<sub>expPCC,1</sub>, &pi;<sub>expPCC,2</sub>, &pi;<sub>expPCC,3</sub>, &pi;<sub>expPCC,4</sub>), the control component's proofs of correct exponentiation of the partial Choice Return Codes. Non-null.</li>
- *    <li>C<sub>expCK</sub>, the matrix of exponentiated, encrypted, hashed Confirmation Keys. Non-null.</li>
+ *    <li>C<sub>expCK</sub>, the vectors of exponentiated, encrypted, hashed Confirmation Keys. Non-null.</li>
  *    <li>(&pi;<sub>expCK,1</sub>, &pi;<sub>expCK,2</sub>, &pi;<sub>expCK,3</sub>, &pi;<sub>expCK,4</sub>), the control component's proofs of correct exponentiation of the Confirmation Keys. Non-null.</li>
  * </ul>
  **/
@@ -41,28 +40,29 @@ public class CombineEncLongCodeSharesInput {
 	private final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys;
 	private final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors;
 	private final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors;
-	private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+	private final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors;
 	private final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation;
-	private final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix;
+	private final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysVectors;
 	private final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation;
 
+	@SuppressWarnings("java:S107")
 	private CombineEncLongCodeSharesInput(final ElGamalMultiRecipientPrivateKey setupSecretKey,
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedPartialChoiceReturnCodes,
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysVectors,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation) {
 		this.setupSecretKey = setupSecretKey;
 		this.encryptedHashedPartialChoiceReturnCodes = encryptedHashedPartialChoiceReturnCodes;
 		this.encryptedHashedConfirmationKeys = encryptedHashedConfirmationKeys;
 		this.voterChoiceReturnCodeGenerationPublicKeysVectors = voterChoiceReturnCodeGenerationPublicKeysVectors;
 		this.voterVoteCastReturnCodeGenerationPublicKeysVectors = voterVoteCastReturnCodeGenerationPublicKeysVectors;
-		this.exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix = exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+		this.exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors = exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors;
 		this.proofsOfCorrectPartialChoiceReturnCodesExponentiation = proofsOfCorrectPartialChoiceReturnCodesExponentiation;
-		this.exponentiatedEncryptedHashedConfirmationKeysMatrix = exponentiatedEncryptedHashedConfirmationKeysMatrix;
+		this.exponentiatedEncryptedHashedConfirmationKeysVectors = exponentiatedEncryptedHashedConfirmationKeysVectors;
 		this.proofsOfCorrectConfirmationKeysExponentiation = proofsOfCorrectConfirmationKeysExponentiation;
 	}
 
@@ -86,16 +86,16 @@ public class CombineEncLongCodeSharesInput {
 		return voterVoteCastReturnCodeGenerationPublicKeysVectors;
 	}
 
-	public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix() {
-		return exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+	public GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> getExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors() {
+		return exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors;
 	}
 
 	public GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> getProofsOfCorrectPartialChoiceReturnCodesExponentiation() {
 		return proofsOfCorrectPartialChoiceReturnCodesExponentiation;
 	}
 
-	public GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> getExponentiatedEncryptedHashedConfirmationKeysMatrix() {
-		return exponentiatedEncryptedHashedConfirmationKeysMatrix;
+	public GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> getExponentiatedEncryptedHashedConfirmationKeysVectors() {
+		return exponentiatedEncryptedHashedConfirmationKeysVectors;
 	}
 
 	public GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> getProofsOfCorrectConfirmationKeysExponentiation() {
@@ -108,9 +108,9 @@ public class CombineEncLongCodeSharesInput {
 		private GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys;
 		private GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors;
 		private GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors;
-		private GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+		private GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodes;
 		private GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation;
-		private GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix;
+		private GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeys;
 		private GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation;
 
 		public Builder setSetupSecretKey(final ElGamalMultiRecipientPrivateKey setupSecretKey) {
@@ -142,9 +142,9 @@ public class CombineEncLongCodeSharesInput {
 			return this;
 		}
 
-		public Builder setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(
-				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix) {
-			this.exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix = exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+		public Builder setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(
+				final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodes) {
+			this.exponentiatedEncryptedHashedPartialChoiceReturnCodes = exponentiatedEncryptedHashedPartialChoiceReturnCodes;
 			return this;
 		}
 
@@ -154,9 +154,9 @@ public class CombineEncLongCodeSharesInput {
 			return this;
 		}
 
-		public Builder setExponentiatedEncryptedHashedConfirmationKeysMatrix(
-				final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix) {
-			this.exponentiatedEncryptedHashedConfirmationKeysMatrix = exponentiatedEncryptedHashedConfirmationKeysMatrix;
+		public Builder setExponentiatedEncryptedHashedConfirmationKeysVectors(
+				final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeys) {
+			this.exponentiatedEncryptedHashedConfirmationKeys = exponentiatedEncryptedHashedConfirmationKeys;
 			return this;
 		}
 
@@ -179,7 +179,7 @@ public class CombineEncLongCodeSharesInput {
 		 *                                    <li>All input elements do not have the same size.</li>
 		 *                                    <li>N_E = 0.</li>
 		 *                                    <li>The number of K, Kc, &pi;<sub>expPCC</sub>, and &pi;<sub>expCK</sub> is not equal to the number of node ids.</li>
-		 *                                    <li>The number of columns in C_expPCC and C_expCK is different from to the number of node ids.</li>
+		 *                                    <li>The number of vectors in C_expPCC and C_expCK is different from to the number of node ids.</li>
 		 *                                    <li>The ciphertexts of c_pCC and C_expPCC do not have the same number of elements.</li>
 		 *                                    <li>n is not in (0, n_max].</li>
 		 *                                    <li>The ciphertexts of c_ck and C_expCK do not have the same number of elements.</li>
@@ -192,16 +192,16 @@ public class CombineEncLongCodeSharesInput {
 			checkNotNull(encryptedHashedConfirmationKeys);
 			checkNotNull(voterChoiceReturnCodeGenerationPublicKeysVectors);
 			checkNotNull(voterVoteCastReturnCodeGenerationPublicKeysVectors);
-			checkNotNull(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix);
+			checkNotNull(exponentiatedEncryptedHashedPartialChoiceReturnCodes);
 			checkNotNull(proofsOfCorrectPartialChoiceReturnCodesExponentiation);
-			checkNotNull(exponentiatedEncryptedHashedConfirmationKeysMatrix);
+			checkNotNull(exponentiatedEncryptedHashedConfirmationKeys);
 			checkNotNull(proofsOfCorrectConfirmationKeysExponentiation);
 
 			// Cross-group checks.
 			checkArgument(Stream.of(encryptedHashedPartialChoiceReturnCodes.getGroup(), encryptedHashedConfirmationKeys.getGroup(),
 									voterChoiceReturnCodeGenerationPublicKeysVectors.getGroup(), voterVoteCastReturnCodeGenerationPublicKeysVectors.getGroup(),
-									exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix.getGroup(),
-									exponentiatedEncryptedHashedConfirmationKeysMatrix.getGroup())
+									exponentiatedEncryptedHashedPartialChoiceReturnCodes.getGroup(),
+									exponentiatedEncryptedHashedConfirmationKeys.getGroup())
 							.distinct()
 							.count() == 1,
 					"All input elements must have the same encryption group.");
@@ -218,9 +218,9 @@ public class CombineEncLongCodeSharesInput {
 									encryptedHashedConfirmationKeys.size(),
 									voterChoiceReturnCodeGenerationPublicKeysVectors.getElementSize(),
 									voterVoteCastReturnCodeGenerationPublicKeysVectors.getElementSize(),
-									exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix.numRows(),
+									exponentiatedEncryptedHashedPartialChoiceReturnCodes.getElementSize(),
 									proofsOfCorrectPartialChoiceReturnCodesExponentiation.getElementSize(),
-									exponentiatedEncryptedHashedConfirmationKeysMatrix.numRows(),
+									exponentiatedEncryptedHashedConfirmationKeys.getElementSize(),
 									proofsOfCorrectConfirmationKeysExponentiation.getElementSize())
 							.distinct()
 							.count() == 1,
@@ -228,38 +228,35 @@ public class CombineEncLongCodeSharesInput {
 			checkArgument(!encryptedHashedPartialChoiceReturnCodes.isEmpty(), "All input elements must be non-empty.");
 			checkArgument(Stream.of(voterChoiceReturnCodeGenerationPublicKeysVectors.size(),
 									voterVoteCastReturnCodeGenerationPublicKeysVectors.size(),
-									exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix.numColumns(),
+									exponentiatedEncryptedHashedPartialChoiceReturnCodes.size(),
 									proofsOfCorrectPartialChoiceReturnCodesExponentiation.size(),
-									exponentiatedEncryptedHashedConfirmationKeysMatrix.numColumns(),
+									exponentiatedEncryptedHashedConfirmationKeys.size(),
 									proofsOfCorrectConfirmationKeysExponentiation.size())
 							.distinct()
 							.count() == 1,
-					"The size of the control component's vectors must be equal to the number of columns of the matrices.");
+					"The size of the control component's vectors must all be equal.");
 			checkArgument(voterChoiceReturnCodeGenerationPublicKeysVectors.size() == ControlComponentNode.ids().size(),
-					"There must be exactly %s elements in each control component's vector and %s columns in each matrix.",
-					ControlComponentNode.ids().size(), ControlComponentNode.ids().size());
+					"There must be exactly %s control component's vectors.", ControlComponentNode.ids().size());
 
 			checkArgument(encryptedHashedPartialChoiceReturnCodes.getElementSize() ==
-							exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix.get(0, 0).size(),
+							exponentiatedEncryptedHashedPartialChoiceReturnCodes.getFirst().getElementSize(),
 					"The size of each encrypted, hashed partial Choice Return Codes must be equal to the size of each exponentiated, encrypted, hashed partial Choice Return Codes.");
 			checkArgument(encryptedHashedPartialChoiceReturnCodes.getElementSize() <= setupSecretKey.size(),
 					"The size of each encrypted, hashed partial Choice Return Codes must be smaller or equal to the size of the setup secret key. [n: %s, n_max: %s]",
 					encryptedHashedPartialChoiceReturnCodes.getElementSize(), setupSecretKey.size());
 			checkArgument(encryptedHashedPartialChoiceReturnCodes.getElementSize() > 0,
-					"Each encrypted, hashed partial Choice Return Codes must have at least one element.",
-					encryptedHashedPartialChoiceReturnCodes.getElementSize(), setupSecretKey.size());
+					"Each encrypted, hashed partial Choice Return Codes must have at least one element.");
 
-			checkArgument(exponentiatedEncryptedHashedConfirmationKeysMatrix.get(0, 0).size() ==
+			checkArgument(exponentiatedEncryptedHashedConfirmationKeys.getFirst().getElementSize() ==
 							encryptedHashedConfirmationKeys.getElementSize(),
 					"The size of each exponentiated, encrypted, hashed Confirmation Keys must be equal to the size of each encrypted, hashed Confirmation Keys.");
 			checkArgument(encryptedHashedConfirmationKeys.getElementSize() == 1,
-					"Each ciphertext of the encrypted, hashed Confirmation Keys must have 1 gamma element and 1 phi element.",
-					encryptedHashedPartialChoiceReturnCodes.getElementSize());
+					"Each ciphertext of the encrypted, hashed Confirmation Keys must have 1 gamma element and 1 phi element.");
 
 			return new CombineEncLongCodeSharesInput(setupSecretKey, encryptedHashedPartialChoiceReturnCodes,
 					encryptedHashedConfirmationKeys, voterChoiceReturnCodeGenerationPublicKeysVectors,
-					voterVoteCastReturnCodeGenerationPublicKeysVectors, exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
-					proofsOfCorrectPartialChoiceReturnCodesExponentiation, exponentiatedEncryptedHashedConfirmationKeysMatrix,
+					voterVoteCastReturnCodeGenerationPublicKeysVectors, exponentiatedEncryptedHashedPartialChoiceReturnCodes,
+					proofsOfCorrectPartialChoiceReturnCodesExponentiation, exponentiatedEncryptedHashedConfirmationKeys,
 					proofsOfCorrectConfirmationKeysExponentiation);
 		}
 	}

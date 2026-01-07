@@ -28,7 +28,6 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
@@ -75,7 +74,7 @@ public class CombineEncLongCodeSharesAlgorithm {
 		checkNotNull(input);
 
 		// Cross-group check.
-		checkArgument(context.getEncryptionGroup().equals(input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix().getGroup()),
+		checkArgument(context.getEncryptionGroup().equals(input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors().getGroup()),
 				"The context and input must have the same encryption group.");
 
 		// Context.
@@ -93,16 +92,16 @@ public class CombineEncLongCodeSharesAlgorithm {
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> c_ck = input.getEncryptedHashedConfirmationKeys();
 		final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> K = input.getVoterChoiceReturnCodeGenerationPublicKeysVectors();
 		final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> Kc = input.getVoterVoteCastReturnCodeGenerationPublicKeysVectors();
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expPCC = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix();
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> C_expPCC = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors();
 		final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> pi_expPCC = input.getProofsOfCorrectPartialChoiceReturnCodesExponentiation();
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> C_expCK = input.getExponentiatedEncryptedHashedConfirmationKeysMatrix();
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> C_expCK = input.getExponentiatedEncryptedHashedConfirmationKeysVectors();
 		final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> pi_expCK = input.getProofsOfCorrectConfirmationKeysExponentiation();
 
 		// Cross-checks.
 		checkArgument(sk_setup.size() == n_max, "The size of the setup secret key must be equal to the maximum number of voting options.");
-		checkArgument(C_expPCC.get(0, 0).size() == n,
+		checkArgument(C_expPCC.getFirst().getElementSize() == n,
 				"The size of each ciphertext in C_expPCC must be equal to the number of voting options.");
-		checkArgument(C_expPCC.numRows() == N_E,
+		checkArgument(C_expPCC.getElementSize() == N_E,
 				"The number of rows of the matrices C_expPCC and C_expCK must be equal to the number of eligible voters.");
 
 		// Operation.
@@ -112,12 +111,12 @@ public class CombineEncLongCodeSharesAlgorithm {
 					final VerifyEncryptedExponentiationProofsContext contextJ = new VerifyEncryptedExponentiationProofsContext(p_q_g, j, ee, vc, n);
 
 					final VerifyEncryptedPCCExponentiationProofsInput inputPccJ = new VerifyEncryptedPCCExponentiationProofsInput(c_pCC, K.get(j - 1),
-							C_expPCC.getColumn(j - 1), pi_expPCC.get(j - 1)); // Due to zero-indexing.
+							C_expPCC.get(j - 1), pi_expPCC.get(j - 1)); // Due to zero-indexing.
 					final boolean piExpPccVerif_j = verifyEncryptedPCCExponentiationProofsAlgorithm.verifyEncryptedPCCExponentiationProofs(contextJ,
 							inputPccJ);
 
 					final VerifyEncryptedCKExponentiationProofsInput inputCkJ = new VerifyEncryptedCKExponentiationProofsInput(c_ck, Kc.get(j - 1),
-							C_expCK.getColumn(j - 1), pi_expCK.get(j - 1)); // Due to zero-indexing.
+							C_expCK.get(j - 1), pi_expCK.get(j - 1)); // Due to zero-indexing.
 					final boolean piExpCkVerif_j = verifyEncryptedCKExponentiationProofsAlgorithm.verifyEncryptedCKExponentiationProofs(contextJ,
 							inputCkJ);
 
@@ -140,10 +139,10 @@ public class CombineEncLongCodeSharesAlgorithm {
 
 					// The specification uses 1 indexing, but we are bound to 0 indexing.
 					for (int j = 0; j < 4; j++) {
-						final ElGamalMultiRecipientCiphertext C_expPCC_j_id = C_expPCC.get(id, j);
+						final ElGamalMultiRecipientCiphertext C_expPCC_j_id = C_expPCC.get(j).get(id);
 						c_pC_id = c_pC_id.getCiphertextProduct(C_expPCC_j_id);
 
-						final ElGamalMultiRecipientCiphertext C_expCK_j_id = C_expCK.get(id, j);
+						final ElGamalMultiRecipientCiphertext C_expCK_j_id = C_expCK.get(j).get(id);
 						final GqElement lVCC_j_id = getMessage(C_expCK_j_id, sk_setup);
 
 						final AuxiliaryInformation i_aux_1 = AuxiliaryInformation.of("CreateLVCCShare", ee, vcs, vc_id,
@@ -191,7 +190,7 @@ public class CombineEncLongCodeSharesAlgorithm {
 
 		checkArgument(message.getElements().size() == 1, "The message must have only one element.");
 
-		return message.getElements().get(0);
+		return message.getElements().getFirst();
 	}
 
 }

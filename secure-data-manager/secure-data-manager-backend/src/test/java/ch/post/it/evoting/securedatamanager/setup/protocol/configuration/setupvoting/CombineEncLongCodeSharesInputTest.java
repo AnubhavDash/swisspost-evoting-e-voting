@@ -23,7 +23,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
@@ -45,9 +44,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 	private static GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys;
 	private static GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors;
 	private static GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors;
-	private static GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
+	private static GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix;
 	private static GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation;
-	private static GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix;
+	private static GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix;
 	private static GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation;
 
 	@BeforeAll
@@ -79,18 +78,18 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 				.map(share -> share.stream().map(ControlComponentCodeShare::voterVoteCastReturnCodeGenerationPublicKey).collect(toGroupVector()))
 				.collect(toGroupVector());
-		exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix = GroupMatrix.fromColumns(
-				controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-						.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedPartialChoiceReturnCodes)
-								.collect(toGroupVector())).collect(toGroupVector()));
+		exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix = controlComponentCodeSharesPayloads.stream()
+				.map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
+				.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedPartialChoiceReturnCodes)
+						.collect(toGroupVector())).collect(toGroupVector());
 		proofsOfCorrectPartialChoiceReturnCodesExponentiation = controlComponentCodeSharesPayloads.stream()
 				.map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 				.map(share -> share.stream().map(ControlComponentCodeShare::encryptedPartialChoiceReturnCodeExponentiationProof)
 						.collect(toGroupVector())).collect(toGroupVector());
-		exponentiatedEncryptedHashedConfirmationKeysMatrix = GroupMatrix.fromColumns(
-				controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-						.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedConfirmationKey).collect(toGroupVector()))
-						.collect(toGroupVector()));
+		exponentiatedEncryptedHashedConfirmationKeysMatrix = controlComponentCodeSharesPayloads.stream()
+				.map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
+				.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedConfirmationKey).collect(toGroupVector()))
+				.collect(toGroupVector());
 		proofsOfCorrectConfirmationKeysExponentiation = controlComponentCodeSharesPayloads.stream()
 				.map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
 				.map(share -> share.stream().map(ControlComponentCodeShare::encryptedConfirmationKeyExponentiationProof).collect(toGroupVector()))
@@ -105,9 +104,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation) {
 
 		final CombineEncLongCodeSharesInput.Builder builder = new CombineEncLongCodeSharesInput.Builder().setSetupSecretKey(setupSecretKey)
@@ -115,9 +114,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		assertThrows(NullPointerException.class, builder::build);
@@ -171,17 +170,17 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix) {
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix) {
 
 		final CombineEncLongCodeSharesInput.Builder builder = new CombineEncLongCodeSharesInput.Builder().setSetupSecretKey(setupSecretKey)
 				.setEncryptedHashedPartialChoiceReturnCodes(encryptedHashedPartialChoiceReturnCodes)
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -197,7 +196,8 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				3);
 		final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> otherGroupPublicKeyVectors = GroupVector.of(
 				GroupVector.of(otherGroupElGamalGenerator.genRandomPublicKey(3)));
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> otherGroupMatrix = otherGroupElGamalGenerator.genRandomCiphertextMatrix(2, 2, 3);
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> otherGroupMatrix = otherGroupElGamalGenerator.genRandomCiphertextMatrix(
+				2, 2, 3).columnStream().collect(toGroupVector());
 
 		return Stream.of(Arguments.of(otherGroupCiphertexts, encryptedHashedConfirmationKeys, voterChoiceReturnCodeGenerationPublicKeysVectors,
 						voterVoteCastReturnCodeGenerationPublicKeysVectors, exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
@@ -231,9 +231,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -269,9 +269,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(otherZqGroupProofs)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(otherZqGroupProofs);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -294,9 +294,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -314,9 +314,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 			final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedHashedConfirmationKeys,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation) {
 
 		final CombineEncLongCodeSharesInput.Builder builder = new CombineEncLongCodeSharesInput.Builder().setSetupSecretKey(setupSecretKey)
@@ -324,9 +324,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -342,7 +342,8 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> otherSizeCiphertexts = elGamalGenerator.genRandomCiphertextVector(otherSize, 3);
 		final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> otherSizePublicKeyVectors = GroupVector.of(
 				GroupVector.of(elGamalGenerator.genRandomPublicKey(otherSize)));
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> otherSizeMatrix = elGamalGenerator.genRandomCiphertextMatrix(otherSize, 2, 3);
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> otherSizeMatrix = elGamalGenerator.genRandomCiphertextMatrix(
+				otherSize, 2, 3).columnStream().collect(toGroupVector());
 		final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> otherSizeProofs = GroupVector.of(Stream.generate(
 						() -> new ExponentiationProof(zqGroupGenerator.genRandomZqElementMember(), zqGroupGenerator.genRandomZqElementMember()))
 				.limit(otherSize).collect(toGroupVector()));
@@ -389,9 +390,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 	void differentSizeArgumentsThrows(
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterChoiceReturnCodeGenerationPublicKeysVectors,
 			final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> voterVoteCastReturnCodeGenerationPublicKeysVectors,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectPartialChoiceReturnCodesExponentiation,
-			final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
+			final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> exponentiatedEncryptedHashedConfirmationKeysMatrix,
 			final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> proofsOfCorrectConfirmationKeysExponentiation) {
 
 		final CombineEncLongCodeSharesInput.Builder builder = new CombineEncLongCodeSharesInput.Builder().setSetupSecretKey(setupSecretKey)
@@ -399,14 +400,14 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
 
-		final String expectedMessage = "The size of the control component's vectors must be equal to the number of columns of the matrices.";
+		final String expectedMessage = "The size of the control component's vectors must all be equal.";
 		final String actualMessage = exception.getMessage();
 
 		assertEquals(expectedMessage, actualMessage);
@@ -420,8 +421,8 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 								.collect(toGroupVector()))
 				.limit(otherSize)
 				.collect(toGroupVector());
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> otherSizeMatrix = elGamalGenerator.genRandomCiphertextMatrix(
-				numberOfEligibleVoters, otherSize, 3);
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> otherSizeMatrix = elGamalGenerator.genRandomCiphertextMatrix(
+				numberOfEligibleVoters, otherSize, 3).columnStream().collect(toGroupVector());
 		final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> otherSizeProofs = Stream.generate(() -> Stream.generate(
 						() -> new ExponentiationProof(zqGroupGenerator.genRandomZqElementMember(), zqGroupGenerator.genRandomZqElementMember()))
 				.limit(numberOfEligibleVoters).collect(toGroupVector())).limit(otherSize).collect(toGroupVector());
@@ -456,9 +457,9 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 				.setEncryptedHashedConfirmationKeys(encryptedHashedConfirmationKeys)
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(exponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(proofsOfCorrectPartialChoiceReturnCodesExponentiation)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(exponentiatedEncryptedHashedConfirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(exponentiatedEncryptedHashedConfirmationKeysMatrix)
 				.setProofsOfCorrectConfirmationKeysExponentiation(proofsOfCorrectConfirmationKeysExponentiation);
 
 		assertDoesNotThrow(builder::build);

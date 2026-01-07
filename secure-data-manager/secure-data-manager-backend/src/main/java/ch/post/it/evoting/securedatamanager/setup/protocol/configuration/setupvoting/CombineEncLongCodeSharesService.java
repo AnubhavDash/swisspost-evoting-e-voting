@@ -18,7 +18,6 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.cryptoprimitives.math.GroupMatrix;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
@@ -123,20 +122,17 @@ public class CombineEncLongCodeSharesService {
 				.map(EncryptedSingleNodeLongReturnCodeSharesChunk::getVoterVoteCastReturnCodeGenerationPublicKeys)
 				.collect(toGroupVector());
 
-		// Prepare the Matrix of exponentiated, encrypted, hashed partial Choice Return Codes.
-		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> partialChoiceReturnCodesColumns = controlComponentCodeSharesChunks.stream()
+		// Prepare the exponentiated, encrypted, hashed partial Choice Return Codes.
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> partialChoiceReturnCodes = controlComponentCodeSharesChunks.stream()
 				.map(EncryptedSingleNodeLongReturnCodeSharesChunk::getExponentiatedEncryptedHashedPartialChoiceReturnCodes)
 				.map(GroupVector::from)
 				.collect(toGroupVector());
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> partialChoiceReturnCodesMatrix = GroupMatrix.fromColumns(
-				partialChoiceReturnCodesColumns);
 
-		// Prepare the Matrix of exponentiated, encrypted, hashed Confirmation Keys.
-		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> confirmationKeysColumns = controlComponentCodeSharesChunks.stream()
+		// Prepare the exponentiated, encrypted, hashed Confirmation Keys.
+		final GroupVector<GroupVector<ElGamalMultiRecipientCiphertext, GqGroup>, GqGroup> confirmationKeys = controlComponentCodeSharesChunks.stream()
 				.map(EncryptedSingleNodeLongReturnCodeSharesChunk::getExponentiatedEncryptedHashedConfirmationKey)
 				.map(GroupVector::from)
 				.collect(toGroupVector());
-		final GroupMatrix<ElGamalMultiRecipientCiphertext, GqGroup> confirmationKeysMatrix = GroupMatrix.fromColumns(confirmationKeysColumns);
 
 		// Prepare the exponentiation proofs.
 		final GroupVector<GroupVector<ExponentiationProof, ZqGroup>, ZqGroup> partialChoiceReturnCodesExponentiationProofs = controlComponentCodeSharesChunks.stream()
@@ -152,9 +148,9 @@ public class CombineEncLongCodeSharesService {
 				.setEncryptedHashedConfirmationKeys(encryptedNodeLongReturnCodeSharesChunk.getEncryptedHashedConfirmationKeys())
 				.setVoterChoiceReturnCodeGenerationPublicKeysVectors(voterChoiceReturnCodeGenerationPublicKeysVectors)
 				.setVoterVoteCastReturnCodeGenerationPublicKeysVectors(voterVoteCastReturnCodeGenerationPublicKeysVectors)
-				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesMatrix(partialChoiceReturnCodesMatrix)
+				.setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(partialChoiceReturnCodes)
 				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(partialChoiceReturnCodesExponentiationProofs)
-				.setExponentiatedEncryptedHashedConfirmationKeysMatrix(confirmationKeysMatrix)
+				.setExponentiatedEncryptedHashedConfirmationKeysVectors(confirmationKeys)
 				.setProofsOfCorrectConfirmationKeysExponentiation(confirmationKeyExponentiationProofs)
 				.build();
 	}
