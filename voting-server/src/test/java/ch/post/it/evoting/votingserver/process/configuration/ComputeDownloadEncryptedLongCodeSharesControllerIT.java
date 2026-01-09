@@ -7,8 +7,6 @@ import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImm
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -23,12 +21,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -48,8 +45,10 @@ import ch.post.it.evoting.votingserver.process.VerificationCardSetEntity;
 import ch.post.it.evoting.votingserver.process.VerificationCardSetRepository;
 
 import reactor.core.publisher.Flux;
+import tools.jackson.databind.ObjectMapper;
 
 @DisplayName("ComputeDownloadEncryptedLongCodeSharesController integration test")
+@AutoConfigureWebTestClient
 class ComputeDownloadEncryptedLongCodeSharesControllerIT extends ArtemisSupport {
 
 	private static SetupComponentVerificationDataPayload requestPayload;
@@ -171,13 +170,9 @@ class ComputeDownloadEncryptedLongCodeSharesControllerIT extends ArtemisSupport 
 				.getResponseBody()
 				.next()
 				.map(Box::boxed)
-				.map(controlComponentCodeSharesPayloadBytes -> controlComponentCodeSharesPayloadBytes.stream().map(immutableByteArray -> {
-					try {
-						return objectMapper.readValue(immutableByteArray.elements(), ControlComponentCodeSharesPayload.class);
-					} catch (final IOException e) {
-						throw new UncheckedIOException(e);
-					}
-				}).collect(toImmutableList()))
+				.map(controlComponentCodeSharesPayloadBytes -> controlComponentCodeSharesPayloadBytes.stream()
+						.map(immutableByteArray -> objectMapper.readValue(immutableByteArray.elements(), ControlComponentCodeSharesPayload.class))
+						.collect(toImmutableList()))
 				.block();
 
 		assertEquals(controlComponentCodeSharesPayloads, downloadedControlComponentCodeSharesPayloads);

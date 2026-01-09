@@ -30,7 +30,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
@@ -44,7 +44,7 @@ public class VerifierCollectorService {
 	private static final ImmutableByteArray ASSOCIATED_DATA = ImmutableByteArray.EMPTY;
 	private static final String FILE_NAME_PATTERN = "Dataset-%s-%s-%s.zip"; // Dataset-{$Type}-{Seed}-{timestamp}.zip ($Type is context or tally)
 
-	private final ObjectMapper objectMapper;
+	private final JsonMapper jsonMapper;
 	private final PathResolver pathResolver;
 	private final CompressionService compressionService;
 	private final ImportExportFileSystemService importExportFileSystemService;
@@ -55,7 +55,7 @@ public class VerifierCollectorService {
 	private final String buildVersion;
 
 	public VerifierCollectorService(
-			final ObjectMapper objectMapper,
+			final JsonMapper jsonMapper,
 			final PathResolver pathResolver,
 			final CompressionService compressionService,
 			final ImportExportFileSystemService importExportFileSystemService,
@@ -66,7 +66,7 @@ public class VerifierCollectorService {
 			final String electionEventSeed,
 			@Value("${build.version}")
 			final String buildVersion) {
-		this.objectMapper = objectMapper;
+		this.jsonMapper = jsonMapper;
 		this.pathResolver = pathResolver;
 		this.compressionService = compressionService;
 		this.importExportFileSystemService = importExportFileSystemService;
@@ -137,7 +137,7 @@ public class VerifierCollectorService {
 		try {
 			final Path datasetPath = zipDirectory.resolve(exportType.rootPath());
 			Files.createDirectories(datasetPath);
-			Files.write(datasetPath.resolve(VERIFIER_DATASET_MANIFEST), objectMapper.writeValueAsBytes(manifest));
+			Files.write(datasetPath.resolve(VERIFIER_DATASET_MANIFEST), jsonMapper.writeValueAsBytes(manifest));
 		} catch (final IOException e) {
 			throw new UncheckedIOException(
 					String.format("Cannot write the manifest file. [electionEventId: %s, exportType: %s]", electionEventId, exportType), e);
@@ -161,7 +161,7 @@ public class VerifierCollectorService {
 	private void deleteDirectory(final Path directory) {
 		try {
 			FileSystemUtils.deleteRecursively(directory);
-		} catch (final IOException e) {
+		} catch (final IOException _) {
 			LOGGER.warn("Fail to remove temporary directory for verifier export. [directory: {}]", directory);
 		}
 	}

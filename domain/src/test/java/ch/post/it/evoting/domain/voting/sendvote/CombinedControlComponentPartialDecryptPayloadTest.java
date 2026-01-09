@@ -10,10 +10,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -89,7 +88,7 @@ class CombinedControlComponentPartialDecryptPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serializePayload() throws JsonProcessingException {
+	void serializePayload() {
 		final String serializedPayload = mapper.writeValueAsString(combinedControlComponentPartialDecryptPayload);
 
 		assertEquals(rootNode.toString(), serializedPayload);
@@ -97,7 +96,7 @@ class CombinedControlComponentPartialDecryptPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("deserialized gives expected payload")
-	void deserializePayload() throws JsonProcessingException {
+	void deserializePayload() {
 		final CombinedControlComponentPartialDecryptPayload deserializedPayload = mapper.readValue(rootNode.toString(),
 				CombinedControlComponentPartialDecryptPayload.class);
 
@@ -106,7 +105,7 @@ class CombinedControlComponentPartialDecryptPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original payload")
-	void cycle() throws JsonProcessingException {
+	void cycle() {
 		final CombinedControlComponentPartialDecryptPayload deserializedPayload = mapper.readValue(
 				mapper.writeValueAsString(combinedControlComponentPartialDecryptPayload), CombinedControlComponentPartialDecryptPayload.class);
 

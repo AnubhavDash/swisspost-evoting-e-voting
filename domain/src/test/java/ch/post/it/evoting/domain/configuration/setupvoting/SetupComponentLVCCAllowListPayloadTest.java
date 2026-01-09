@@ -15,10 +15,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
@@ -27,6 +23,9 @@ import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 @DisplayName("A setupComponentLVCCAllowListPayload")
 class SetupComponentLVCCAllowListPayloadTest {
@@ -44,7 +43,7 @@ class SetupComponentLVCCAllowListPayloadTest {
 	private static ObjectNode rootNode;
 
 	@BeforeAll
-	static void setupAll() throws JsonProcessingException {
+	static void setupAll() {
 
 		// Create payload.
 		setupComponentLVCCAllowListPayload = new SetupComponentLVCCAllowListPayload(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID,
@@ -65,7 +64,7 @@ class SetupComponentLVCCAllowListPayloadTest {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serializePayload() throws JsonProcessingException {
+	void serializePayload() {
 		final String serializedPayload = mapper.writeValueAsString(setupComponentLVCCAllowListPayload);
 		assertEquals(rootNode.toString(), serializedPayload);
 	}

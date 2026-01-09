@@ -23,7 +23,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -36,6 +35,8 @@ import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("A VoterInitialCodesPayloadService")
 class VoterInitialCodesPayloadServiceTest {
 	private static final Random random = RandomFactory.createRandom();
@@ -47,7 +48,7 @@ class VoterInitialCodesPayloadServiceTest {
 	private static final String INVALID_ID = "invalidId";
 	private static final int NUMBER_OF_VOTER_INITIAL_CODES = 3;
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper mapper;
 	private static SetupPathResolver pathResolver;
 	private static VoterInitialCodesPayloadService voterInitialCodesPayloadService;
 
@@ -55,12 +56,12 @@ class VoterInitialCodesPayloadServiceTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		objectMapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainObjectMapper.getNewInstance();
 
 		final SetupPathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final VoterInitialCodesPayloadFileRepository voterInitialCodesPayloadFileRepository =
-				new VoterInitialCodesPayloadFileRepository(objectMapper, pathResolver);
+				new VoterInitialCodesPayloadFileRepository(mapper, pathResolver);
 
 		final VoterInitialCodesPayload voterInitialCodesPayload = validVoterInitialCodesPayload();
 		voterInitialCodesPayloadFileRepository.save(voterInitialCodesPayload, EXISTING_VERIFICATION_CARD_SET_ID);
@@ -107,7 +108,7 @@ class VoterInitialCodesPayloadServiceTest {
 			pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 			final VoterInitialCodesPayloadFileRepository voterInitialCodesPayloadFileRepositoryTemp =
-					new VoterInitialCodesPayloadFileRepository(objectMapper, pathResolver);
+					new VoterInitialCodesPayloadFileRepository(mapper, pathResolver);
 
 			voterInitialCodesPayloadServiceTemp = new VoterInitialCodesPayloadService(voterInitialCodesPayloadFileRepositoryTemp);
 		}

@@ -12,9 +12,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
@@ -33,7 +32,7 @@ class VotingCardSearchDtoTest {
 	private static ObjectNode rootNode;
 
 	@BeforeAll
-	static void setupAll() throws JsonProcessingException {
+	static void setupAll() {
 		votingCards = ImmutableList.of(
 				new VotingCardDto(
 						uuidGenerator.generate(),
@@ -57,7 +56,7 @@ class VotingCardSearchDtoTest {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serialize() throws JsonProcessingException {
+	void serialize() {
 		final String serializedDto = mapper.writeValueAsString(votingCardSearchDto);
 		assertEquals(rootNode.toString(), serializedDto);
 	}

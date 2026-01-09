@@ -13,14 +13,14 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 
 @DisplayName("ReturnCodesMappingTableService")
 class ReturnCodesMappingTableServiceTest {
 
-	private static final ObjectMapper objectMapper = spy(DomainObjectMapper.getNewInstance());
+	private static final JsonMapper jsonMapper = spy(DomainObjectMapper.getNewInstance());
 	private static final VerificationCardSetService verificationCardSetService = mock(VerificationCardSetService.class);
 	private static final ReturnCodesMappingTableRepository returnCodesMappingTableEntryRepository = mock(
 			ReturnCodesMappingTableRepository.class);
@@ -34,7 +34,7 @@ class ReturnCodesMappingTableServiceTest {
 
 	@AfterEach
 	void tearDown() {
-		reset(objectMapper, verificationCardSetService, returnCodesMappingTableEntryRepository);
+		reset(jsonMapper, verificationCardSetService, returnCodesMappingTableEntryRepository);
 	}
 
 	@Test

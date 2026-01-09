@@ -15,7 +15,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.math.BigInteger;
 import java.time.Instant;
 import java.util.Optional;
@@ -26,16 +25,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
 import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.webflux.test.autoconfigure.WebFluxTest;
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
+import org.springframework.cache.CacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -71,7 +68,12 @@ import ch.post.it.evoting.votingserver.process.voting.VoterAuthenticationData;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput.VerifyAuthenticationChallengeStatus;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeService;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
+
 @WebFluxTest(value = AuthenticateVoterController.class)
+@AutoConfigureWebTestClient
 class AuthenticateVoterControllerIT extends TestGroupSetup {
 
 	private static final Random random = RandomFactory.createRandom();
@@ -86,7 +88,10 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 	private WebTestClient webTestClient;
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper mapper;
+
+	@MockitoBean
+	private CacheManager cacheManager;
 
 	@MockitoBean
 	private IdentifierValidationService identifierValidationService;
@@ -133,7 +138,7 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				"/api/v1/processor/voting/authenticatevoter/electionevent/%s/credentialId/%s/authenticate", electionEventId, credentialId);
 
 		// Request payload.
-		final byte[] authenticateVoterPayloadBytes = objectMapper.writeValueAsBytes(authenticateVoterPayload);
+		final byte[] authenticateVoterPayloadBytes = mapper.writeValueAsBytes(authenticateVoterPayload);
 
 		// Expected response payload.
 		final AuthenticateVoterResponsePayload authenticateVoterResponsePayload = authenticateVoterResponsePayload();
@@ -145,7 +150,7 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				.bodyValue(authenticateVoterPayloadBytes)
 				.exchange()
 				.expectStatus().isOk()
-				.expectBody().json(objectMapper.writeValueAsString(authenticateVoterResponsePayload));
+				.expectBody().json(mapper.writeValueAsString(authenticateVoterResponsePayload));
 	}
 
 	@Test
@@ -163,7 +168,7 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				"/api/v1/processor/voting/authenticatevoter/electionevent/%s/credentialId/%s/authenticate", electionEventId, credentialId);
 
 		// Request payload.
-		final byte[] authenticateVoterPayloadBytes = objectMapper.writeValueAsBytes(authenticateVoterPayload);
+		final byte[] authenticateVoterPayloadBytes = mapper.writeValueAsBytes(authenticateVoterPayload);
 
 		webTestClient.post().uri(targetUrl)
 				.contentType(MediaType.APPLICATION_JSON)
@@ -171,20 +176,16 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				.exchange()
 				.expectStatus().isUnauthorized()
 				.expectBody().consumeWith(consumer -> {
-					try {
-						final JsonNode response = objectMapper.readTree(consumer.getResponseBody());
-						checkNotNull(response);
-						assertEquals(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name(), response.get("errorStatus").asText());
-						assertEquals(attemptsLeft, response.get("numberOfRemainingAttempts").asInt());
+					final JsonNode response = mapper.readTree(consumer.getResponseBody());
+					checkNotNull(response);
+					assertEquals(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name(), response.get("errorStatus").asString());
+					assertEquals(attemptsLeft, response.get("numberOfRemainingAttempts").asInt());
 
-						final long now = Instant.now().getEpochSecond();
-						final long timestamp = response.get("timestamp").asLong();
+					final long now = Instant.now().getEpochSecond();
+					final long timestamp = response.get("timestamp").asLong();
 
-						// Check that the timestamp is within 2 seconds of the current time.
-						assertTrue(Math.abs(now - timestamp) <= 2);
-					} catch (final IOException e) {
-						fail(e);
-					}
+					// Check that the timestamp is within 2 seconds of the current time.
+					assertTrue(Math.abs(now - timestamp) <= 2);
 				});
 	}
 
@@ -202,10 +203,10 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				"/api/v1/processor/voting/authenticatevoter/electionevent/%s/credentialId/%s/authenticate", electionEventId, credentialId);
 
 		// Request payload.
-		final byte[] authenticateVoterPayloadBytes = objectMapper.writeValueAsBytes(authenticateVoterPayload);
+		final byte[] authenticateVoterPayloadBytes = mapper.writeValueAsBytes(authenticateVoterPayload);
 
 		// Expected response.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = mapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "START_VOTING_KEY_INVALID");
 
 		webTestClient.post().uri(targetUrl)
@@ -231,10 +232,10 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 				"/api/v1/processor/voting/authenticatevoter/electionevent/%s/credentialId/%s/authenticate", electionEventId, credentialId);
 
 		// Request payload.
-		final byte[] authenticateVoterPayloadBytes = objectMapper.writeValueAsBytes(authenticateVoterPayload);
+		final byte[] authenticateVoterPayloadBytes = mapper.writeValueAsBytes(authenticateVoterPayload);
 
 		// Expected response payload.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = mapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "CONFIRMATION_KEY_INVALID");
 		errorMessageNode.put("numberOfRemainingAttempts", attemptsLeft);
 
@@ -287,7 +288,7 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 	static class Configuration {
 
 		@Bean
-		ObjectMapper authenticateVoterControllerITObjectMapper() {
+		JsonMapper authenticateVoterControllerITObjectMapper() {
 			return DomainObjectMapper.getNewInstance();
 		}
 	}

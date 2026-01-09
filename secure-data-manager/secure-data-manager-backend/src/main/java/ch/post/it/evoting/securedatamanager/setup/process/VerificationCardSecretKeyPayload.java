@@ -9,7 +9,9 @@ import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
@@ -18,6 +20,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 
 @JsonDeserialize(using = VerificationCardSecretKeyPayloadDeserializer.class)
+@JsonPropertyOrder({"encryptionGroup", "electionEventId", "verificationCardSetId", "verificationCardSecretKeys"})
 public record VerificationCardSecretKeyPayload(GqGroup encryptionGroup,
 											   String electionEventId,
 											   String verificationCardSetId,

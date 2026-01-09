@@ -22,16 +22,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
 import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.webflux.test.autoconfigure.WebFluxTest;
+import org.springframework.cache.CacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -67,6 +64,10 @@ import ch.post.it.evoting.votingserver.process.voting.VerifyAuthenticationChalle
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput.VerifyAuthenticationChallengeStatus;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeService;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
+
 @WebFluxTest(value = SendVoteController.class)
 class SendVoteControllerIT extends TestGroupSetup {
 
@@ -84,7 +85,10 @@ class SendVoteControllerIT extends TestGroupSetup {
 	private WebTestClient webTestClient;
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
+
+	@MockitoBean
+	private CacheManager cacheManager;
 
 	@MockitoBean
 	private IdentifierValidationService identifierValidationService;
@@ -142,7 +146,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 				electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
-		final byte[] sendVotePayloadBytes = objectMapper.writeValueAsBytes(sendVotePayload);
+		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
 
 		// Expected response payload.
 		final SendVoteResponsePayload sendVoteResponsePayload = new SendVoteResponsePayload(shortChoiceReturnCodes);
@@ -152,7 +156,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.bodyValue(sendVotePayloadBytes)
 				.exchange()
 				.expectStatus().isOk()
-				.expectBody().json(objectMapper.writeValueAsString(sendVoteResponsePayload));
+				.expectBody().json(jsonMapper.writeValueAsString(sendVoteResponsePayload));
 	}
 
 	@Test
@@ -169,7 +173,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 				electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
-		final byte[] sendVotePayloadBytes = objectMapper.writeValueAsBytes(sendVotePayload);
+		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
 
 		// Expected response payload.
 		final int attemptsLeft = 3;
@@ -184,10 +188,10 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.getResponseBody();
 
 		// Assert the response
-		final JsonNode jsonNode = objectMapper.readTree(responseBody);
-		assertTrue(jsonNode.get("errorStatus").asText().matches(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name()));
+		final JsonNode jsonNode = jsonMapper.readTree(responseBody);
+		assertTrue(jsonNode.get("errorStatus").asString().matches(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name()));
 		assertEquals(attemptsLeft, jsonNode.get("numberOfRemainingAttempts").asInt());
-		assertTrue(jsonNode.get("timestamp").asText().matches("^\\d{10}$"));
+		assertTrue(jsonNode.get("timestamp").asString().matches("^\\d{10}$"));
 	}
 
 	@Test
@@ -204,10 +208,10 @@ class SendVoteControllerIT extends TestGroupSetup {
 				electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
-		final byte[] sendVotePayloadBytes = objectMapper.writeValueAsBytes(sendVotePayload);
+		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
 
 		// Expected response payload.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = jsonMapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "START_VOTING_KEY_INVALID");
 
 		webTestClient.post().uri(targetUrl)
@@ -232,10 +236,10 @@ class SendVoteControllerIT extends TestGroupSetup {
 				electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
-		final byte[] sendVotePayloadBytes = objectMapper.writeValueAsBytes(sendVotePayload);
+		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
 
 		// Expected response payload.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = jsonMapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "CONFIRMATION_KEY_INVALID");
 		errorMessageNode.put("numberOfRemainingAttempts", 4);
 
@@ -282,7 +286,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 	static class Configuration {
 
 		@Bean
-		ObjectMapper objectMapper() {
+		JsonMapper jsonMapper() {
 			// Override default object mapper instantiated when using WebTestClient.
 			return DomainObjectMapper.getNewInstance();
 		}

@@ -20,8 +20,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
@@ -39,6 +37,8 @@ import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentVerificationCardKeystoresPayloadFileRepository;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("A SetupComponentVerificationCardKeystoresPayloadService")
 class SetupComponentVerificationCardKeystoresPayloadServiceTest {
 
@@ -50,7 +50,7 @@ class SetupComponentVerificationCardKeystoresPayloadServiceTest {
 	private static final String ELECTION_EVENT_ID = uuidGenerator.generate();
 	private static final String VERIFICATION_CARD_SET_ID = uuidGenerator.generate();
 
-	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 	private static PathResolver pathResolver;
 
 	private static SetupComponentVerificationCardKeystoresPayload validSetupComponentVerificationCardKeystoresPayload(final String electionEventId,
@@ -94,7 +94,7 @@ class SetupComponentVerificationCardKeystoresPayloadServiceTest {
 			pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 			final SetupComponentVerificationCardKeystoresPayloadFileRepository setupComponentVerificationCardKeystoresPayloadFileRepositoryTemp =
-					new SetupComponentVerificationCardKeystoresPayloadFileRepository(objectMapper, pathResolver);
+					new SetupComponentVerificationCardKeystoresPayloadFileRepository(mapper, pathResolver);
 
 			setupComponentVerificationCardKeystoresPayloadServiceTemp = new SetupComponentVerificationCardKeystoresPayloadService(
 					setupComponentVerificationCardKeystoresPayloadFileRepositoryTemp);

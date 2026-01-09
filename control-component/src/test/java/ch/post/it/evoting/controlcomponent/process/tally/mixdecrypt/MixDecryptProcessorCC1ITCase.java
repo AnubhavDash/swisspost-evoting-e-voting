@@ -17,7 +17,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import java.io.IOException;
 import java.security.SignatureException;
 import java.util.UUID;
 
@@ -34,8 +33,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.controlcomponent.process.CcmjElectionKeysService;
 import ch.post.it.evoting.controlcomponent.protocol.tally.mixonline.VerifyMixDecOnlineService;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -43,6 +40,8 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlineRequestPayload;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @TestClassOrder(ClassOrderer.OrderAnnotation.class)
 @Order(1)
@@ -54,7 +53,7 @@ class MixDecryptProcessorCC1ITCase extends MixDecryptProcessorTestBase {
 	private static final String ELECTION_EVENT_ID = electionEventContext.electionEventId();
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 
 	@MockitoSpyBean
 	private MixDecryptProcessor mixDecryptProcessor;
@@ -79,12 +78,12 @@ class MixDecryptProcessorCC1ITCase extends MixDecryptProcessorTestBase {
 
 	@Test
 	@DisplayName("a mixDecryptOnlineRequestPayload correctly mixes")
-	void request() throws IOException, SignatureException, JMSException {
+	void request() throws SignatureException, JMSException {
 		// Request payload.
 		final MixDecryptOnlineRequestPayload mixDecryptOnlineRequestPayload = new MixDecryptOnlineRequestPayload(ELECTION_EVENT_ID, ballotBoxIdToMix,
 				NODE_ID_1, controlComponentVotesHashPayloads, ImmutableList.emptyList());
 
-		final byte[] request = objectMapper.writeValueAsBytes(mixDecryptOnlineRequestPayload);
+		final byte[] request = jsonMapper.writeValueAsBytes(mixDecryptOnlineRequestPayload);
 
 		// Sends a request to the processor.
 		final String correlationId = UUID.randomUUID().toString();

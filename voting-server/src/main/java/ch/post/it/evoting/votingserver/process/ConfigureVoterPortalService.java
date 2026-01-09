@@ -8,8 +8,6 @@ import static ch.post.it.evoting.votingserver.process.Constants.DUMMY_ELECTION_E
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.Optional;
 
 import org.slf4j.Logger;
@@ -17,12 +15,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.domain.configuration.VoterPortalConfigPayload;
 import ch.post.it.evoting.domain.voting.JsonSchemaConstants;
 import ch.post.it.evoting.evotinglibraries.domain.validations.JsonSchemaValidation;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @Service
 public class ConfigureVoterPortalService {
@@ -32,13 +30,13 @@ public class ConfigureVoterPortalService {
 	private final ImageDetectionService imageDetectionService;
 	private final VoterPortalConfigurationRepository voterPortalConfigurationRepository;
 	private final DummyVoterPortalConfigurationFileRepository dummyVoterPortalConfigPayloadFileRepository;
-	private final ObjectMapper mapper;
+	private final JsonMapper mapper;
 
 	public ConfigureVoterPortalService(
 			final ImageDetectionService imageDetectionService,
 			final VoterPortalConfigurationRepository voterPortalConfigurationRepository,
 			final DummyVoterPortalConfigurationFileRepository dummyVoterPortalConfigPayloadFileRepository,
-			final ObjectMapper mapper) {
+			final JsonMapper mapper) {
 		this.imageDetectionService = imageDetectionService;
 		this.voterPortalConfigurationRepository = voterPortalConfigurationRepository;
 		this.dummyVoterPortalConfigPayloadFileRepository = dummyVoterPortalConfigPayloadFileRepository;
@@ -86,13 +84,7 @@ public class ConfigureVoterPortalService {
 				electionEventId);
 		checkArgument(imageDetectionService.isAnImage(voterPortalConfigPayload.logo()), "Logo is not an image. [electionEventId: %s]",
 				electionEventId);
-		final JsonNode jsonNode;
-		try {
-			jsonNode = mapper.readTree(voterPortalConfigPayload.config().elements());
-		} catch (final IOException e) {
-			throw new UncheckedIOException("Voter portal configuration file is not in json format. [electionEventId: %s]".formatted(electionEventId),
-					e);
-		}
+		final JsonNode jsonNode = mapper.readTree(voterPortalConfigPayload.config().elements());
 		JsonSchemaValidation.validate(jsonNode, JsonSchemaConstants.VOTER_PORTAL_CONFIG_SCHEMA);
 	}
 }

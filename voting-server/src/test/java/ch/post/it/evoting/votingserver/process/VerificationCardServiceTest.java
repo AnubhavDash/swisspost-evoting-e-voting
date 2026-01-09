@@ -22,8 +22,6 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
@@ -38,6 +36,8 @@ import ch.post.it.evoting.votingserver.process.votingcardmanagement.InvalidVerif
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VerificationCardNotFoundException;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VotingCardSearchDto;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("VerificationCardService calling")
 class VerificationCardServiceTest {
@@ -63,7 +63,7 @@ class VerificationCardServiceTest {
 		final VerificationCardStateService verificationCardStateService = new VerificationCardStateService(verificationCardStateRepository);
 		final ElectionEventRepository electionEventRepository = mock(ElectionEventRepository.class);
 		final ElectionEventService electionEventService = new ElectionEventService(electionEventRepository);
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		final BallotBoxService ballotBoxService = spy(
 				new BallotBoxService(objectMapper, ballotBoxRepository, electionEventService, verificationCardSetService));

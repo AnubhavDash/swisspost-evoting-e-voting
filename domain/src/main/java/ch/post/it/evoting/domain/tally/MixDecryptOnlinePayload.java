@@ -9,13 +9,16 @@ import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ControlComponentShufflePayload;
 import ch.post.it.evoting.evotinglibraries.domain.tally.ControlComponentBallotBoxPayload;
 
+import tools.jackson.databind.json.JsonMapper;
+
+@JsonPropertyOrder({ "electionEventId", "ballotBoxId", "controlComponentBallotBoxPayloads", "controlComponentShufflePayloads" })
 public record MixDecryptOnlinePayload(String electionEventId, String ballotBoxId,
 									  ImmutableList<ControlComponentBallotBoxPayload> controlComponentBallotBoxPayloads,
 									  ImmutableList<ControlComponentShufflePayload> controlComponentShufflePayloads) {
@@ -74,18 +77,18 @@ public record MixDecryptOnlinePayload(String electionEventId, String ballotBoxId
 	 * Deserializes the raw payload into a {@link MixDecryptOnlinePayload}.
 	 *
 	 * @param mixDecryptOnlineRawPayload the raw payload to deserialize. Must not be null.
-	 * @param objectMapper               the object mapper to use for deserialization. Must not be null.
+	 * @param jsonMapper               the object mapper to use for deserialization. Must not be null.
 	 * @return the deserialized payload.
 	 */
-	public static MixDecryptOnlinePayload from(final MixDecryptOnlineRawPayload mixDecryptOnlineRawPayload, final ObjectMapper objectMapper) {
+	public static MixDecryptOnlinePayload from(final MixDecryptOnlineRawPayload mixDecryptOnlineRawPayload, final JsonMapper jsonMapper) {
 		checkNotNull(mixDecryptOnlineRawPayload);
-		checkNotNull(objectMapper);
+		checkNotNull(jsonMapper);
 
 		final ImmutableList<ControlComponentBallotBoxPayload> controlComponentBallotBoxPayloads = mixDecryptOnlineRawPayload
 				.controlComponentBallotBoxRawPayloads().stream()
 				.map(rawPayload -> {
 					try {
-						return objectMapper.readValue(rawPayload.elements(), ControlComponentBallotBoxPayload.class);
+						return jsonMapper.readValue(rawPayload.elements(), ControlComponentBallotBoxPayload.class);
 					} catch (final Exception e) {
 						throw new IllegalArgumentException("Failed to deserialize control component ballot box payload.", e);
 					}
@@ -94,13 +97,7 @@ public record MixDecryptOnlinePayload(String electionEventId, String ballotBoxId
 
 		final ImmutableList<ControlComponentShufflePayload> controlComponentShufflePayloads = mixDecryptOnlineRawPayload
 				.controlComponentShuffleRawPayloads().stream()
-				.map(rawPayload -> {
-					try {
-						return objectMapper.readValue(rawPayload.elements(), ControlComponentShufflePayload.class);
-					} catch (final Exception e) {
-						throw new IllegalArgumentException("Failed to deserialize control component shuffle payload.", e);
-					}
-				})
+				.map(rawPayload -> jsonMapper.readValue(rawPayload.elements(), ControlComponentShufflePayload.class))
 				.collect(ImmutableList.toImmutableList());
 
 		return new MixDecryptOnlinePayload(

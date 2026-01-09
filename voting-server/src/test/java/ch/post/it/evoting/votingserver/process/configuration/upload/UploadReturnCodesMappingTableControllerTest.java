@@ -11,7 +11,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.security.SignatureException;
 import java.util.Optional;
@@ -19,8 +18,6 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
@@ -39,6 +36,7 @@ import ch.post.it.evoting.votingserver.process.ReturnCodesMappingTableService;
 
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import tools.jackson.databind.ObjectMapper;
 
 @DisplayName("UploadReturnCodesMappingTableController")
 class UploadReturnCodesMappingTableControllerTest {
@@ -52,7 +50,7 @@ class UploadReturnCodesMappingTableControllerTest {
 	private static UploadReturnCodesMappingTableController uploadReturnCodesMappingTableController;
 
 	@BeforeAll
-	static void setUpAll() throws IOException {
+	static void setUpAll() {
 		signatureKeystoreService = mock(SignatureKeystore.class);
 		idempotentExecutionRepository = mock(IdempotentExecutionRepository.class);
 		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();

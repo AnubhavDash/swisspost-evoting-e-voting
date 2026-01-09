@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -30,6 +29,8 @@ import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("A VerificationCardSecretKeyService")
 class VerificationCardSecretKeyPayloadServiceTest {
@@ -42,7 +43,7 @@ class VerificationCardSecretKeyPayloadServiceTest {
 	private static final String VERIFICATION_CARD_ID = uuidGenerator.generate();
 	private static final String INVALID_ID = "invalidId";
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper objectMapper;
 	private static SetupPathResolver pathResolver;
 	private static VerificationCardSecretKeyPayloadService verificationCardSecretKeyPayloadService;
 

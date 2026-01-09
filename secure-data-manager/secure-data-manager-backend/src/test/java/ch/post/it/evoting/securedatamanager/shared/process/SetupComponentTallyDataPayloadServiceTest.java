@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.domain.generators.SetupComponentTallyDataPayloadGenerator;
@@ -31,6 +30,8 @@ import ch.post.it.evoting.evotinglibraries.domain.configuration.SetupComponentTa
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("A SetupComponentTallyDataPayloadService")
 class SetupComponentTallyDataPayloadServiceTest {
@@ -41,7 +42,7 @@ class SetupComponentTallyDataPayloadServiceTest {
 	private static final String EXISTING_ELECTION_EVENT_ID = uuidGenerator.generate();
 	private static final String INVALID_ID = "invalidId";
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper mapper;
 	private static PathResolver pathResolver;
 	private static SetupComponentTallyDataPayloadService setupComponentTallyDataPayloadService;
 	private static String electionEventId;
@@ -51,12 +52,12 @@ class SetupComponentTallyDataPayloadServiceTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		objectMapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainObjectMapper.getNewInstance();
 
 		final PathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final SetupComponentTallyDataPayloadFileRepository setupComponentTallyDataPayloadFileRepository =
-				new SetupComponentTallyDataPayloadFileRepository(objectMapper, pathResolver);
+				new SetupComponentTallyDataPayloadFileRepository(mapper, pathResolver);
 
 		final SetupComponentTallyDataPayload setupComponentTallyDataPayload = generator.generate();
 		electionEventId = setupComponentTallyDataPayload.getElectionEventId();
@@ -83,7 +84,7 @@ class SetupComponentTallyDataPayloadServiceTest {
 			pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 			final SetupComponentTallyDataPayloadFileRepository setupComponentTallyDataPayloadFileRepositoryTemp =
-					new SetupComponentTallyDataPayloadFileRepository(objectMapper, pathResolver);
+					new SetupComponentTallyDataPayloadFileRepository(mapper, pathResolver);
 
 			setupComponentTallyDataPayloadServiceTemp = new SetupComponentTallyDataPayloadService(setupComponentTallyDataPayloadFileRepositoryTemp);
 		}

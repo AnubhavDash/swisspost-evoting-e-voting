@@ -26,7 +26,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.w3c.dom.Element;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import ch.ech.xmlns.ech_0155._5.ExtensionType;
 import ch.ech.xmlns.ech_0222._3.Delivery;

@@ -26,8 +26,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
@@ -81,11 +79,13 @@ import ch.post.it.evoting.votingserver.protocol.voting.confirmvote.ExtractVCCAlg
 import ch.post.it.evoting.votingserver.protocol.voting.confirmvote.ExtractVCCService;
 import ch.post.it.evoting.votingserver.shelf.WorkflowShelfService;
 
+import tools.jackson.databind.json.JsonMapper;
+
 class VoteCastReturnCodeServiceTest {
 
 	private static final Random random = RandomFactory.createRandom();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
-	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
 	private static final Serializer serializer = new Serializer(objectMapper);
 	private static final String FIRST_CORRELATION_ID = "1234567788990";
 	private static final String SECOND_CORRELATION_ID = "9876543210";
@@ -396,7 +396,7 @@ class VoteCastReturnCodeServiceTest {
 	}
 
 	@Test
-	void testExceptionSerializationDeserialization() throws IOException {
+	void testExceptionSerializationDeserialization() {
 		final ConfirmationKeyInvalidException exception = new ConfirmationKeyInvalidException("blabla", 23);
 
 		final byte[] bytes = objectMapper.writeValueAsBytes(exception);

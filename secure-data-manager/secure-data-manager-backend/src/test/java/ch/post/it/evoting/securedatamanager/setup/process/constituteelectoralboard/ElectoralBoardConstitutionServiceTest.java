@@ -27,8 +27,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory;
@@ -68,6 +66,8 @@ import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentPublicKeysPayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentPublicKeysPayloadService;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("An ElectoralBoardConstitutionService")
 @ExtendWith(MockitoExtension.class)
 class ElectoralBoardConstitutionServiceTest {
@@ -91,7 +91,7 @@ class ElectoralBoardConstitutionServiceTest {
 	static void setUp(
 			@TempDir
 			final Path tempDir) throws IOException, SignatureException {
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 
 		final ControlComponentPublicKeysPayloadGenerator controlComponentPublicKeysPayloadGenerator = new ControlComponentPublicKeysPayloadGenerator();
 		final int maximumNumberOfWriteInsPlusOne = 16;
@@ -119,10 +119,10 @@ class ElectoralBoardConstitutionServiceTest {
 		pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final SetupComponentPublicKeysPayloadFileRepository setupComponentPublicKeysPayloadFileRepository = new SetupComponentPublicKeysPayloadFileRepository(
-				objectMapper, pathResolver);
+				mapper, pathResolver);
 
 		final ElectoralBoardHashesPayloadFileRepository electoralBoardHashesPayloadFileRepository = new ElectoralBoardHashesPayloadFileRepository(
-				objectMapper, pathResolver);
+				mapper, pathResolver);
 
 		final ElectionEventContextPayloadService electionEventContextPayloadService = mock(ElectionEventContextPayloadService.class);
 		final GqGroup encryptionGroup = controlComponentPublicKeysList.get(0).ccmjElectionPublicKey().getGroup();

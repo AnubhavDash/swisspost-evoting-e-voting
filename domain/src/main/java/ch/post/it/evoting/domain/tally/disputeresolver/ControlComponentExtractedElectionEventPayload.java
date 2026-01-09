@@ -10,7 +10,9 @@ import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
@@ -21,6 +23,7 @@ import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSign
 import ch.post.it.evoting.evotinglibraries.domain.signature.SignedPayload;
 
 @JsonDeserialize(using = ControlComponentExtractedElectionEventPayloadDeserializer.class)
+@JsonPropertyOrder({"nodeId", "extractedElectionEvent", "signature"})
 public class ControlComponentExtractedElectionEventPayload implements SignedPayload {
 
 	private final int nodeId;

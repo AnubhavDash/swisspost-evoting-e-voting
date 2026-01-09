@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
@@ -42,7 +42,7 @@ class VoterInitialCodesPayloadFileRepositoryTest {
 	private static final String EXISTING_VERIFICATION_CARD_SET_ID = uuidGenerator.generate();
 	private static final int NUMBER_OF_VOTER_INITIAL_CODES = 3;
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper mapper;
 	private static VoterInitialCodesPayloadFileRepository voterInitialCodesPayloadFileRepository;
 
 	@BeforeAll
@@ -50,13 +50,13 @@ class VoterInitialCodesPayloadFileRepositoryTest {
 			@TempDir
 			final Path tempDir) throws IOException {
 
-		objectMapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainObjectMapper.getNewInstance();
 
 		final SetupPathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
-		voterInitialCodesPayloadFileRepository = new VoterInitialCodesPayloadFileRepository(objectMapper, pathResolver);
+		voterInitialCodesPayloadFileRepository = new VoterInitialCodesPayloadFileRepository(mapper, pathResolver);
 
-		final VoterInitialCodesPayloadFileRepository repository = new VoterInitialCodesPayloadFileRepository(objectMapper, pathResolver);
+		final VoterInitialCodesPayloadFileRepository repository = new VoterInitialCodesPayloadFileRepository(mapper, pathResolver);
 
 		repository.save(validVoterInitialCodesPayload(), EXISTING_VERIFICATION_CARD_SET_ID);
 	}
@@ -98,7 +98,7 @@ class VoterInitialCodesPayloadFileRepositoryTest {
 				final Path tempDir) throws IOException {
 
 			final SetupPathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
-			voterInitialCodesPayloadFileRepositoryTemp = new VoterInitialCodesPayloadFileRepository(objectMapper, pathResolver);
+			voterInitialCodesPayloadFileRepositoryTemp = new VoterInitialCodesPayloadFileRepository(mapper, pathResolver);
 		}
 
 		@BeforeEach

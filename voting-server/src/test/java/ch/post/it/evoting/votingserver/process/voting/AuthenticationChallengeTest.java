@@ -11,9 +11,6 @@ import java.math.BigInteger;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
@@ -21,13 +18,15 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 
+import tools.jackson.databind.ObjectMapper;
+
 class AuthenticationChallengeTest {
 
 	private static final Random random = RandomFactory.createRandom();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
 
 	@Test
-	void test() throws JsonProcessingException {
+	void test() {
 		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		final String derivedVoterIdentifier = uuidGenerator.generate();

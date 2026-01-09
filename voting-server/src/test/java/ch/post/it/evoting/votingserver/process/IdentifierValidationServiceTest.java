@@ -20,7 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -54,7 +54,7 @@ class IdentifierValidationServiceTest {
 	static void setupAll() {
 		verificationCardRepository = mock(VerificationCardRepository.class);
 		final VerificationCardStateRepository verificationCardStateRepository = mock(VerificationCardStateRepository.class);
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 		final ElectionEventRepository electionEventRepository = mock(ElectionEventRepository.class);
 		final ElectionEventService electionEventService = new ElectionEventService(electionEventRepository);
 		final VerificationCardSetRepository verificationCardSetRepository = mock(VerificationCardSetRepository.class);
@@ -62,7 +62,7 @@ class IdentifierValidationServiceTest {
 				verificationCardSetRepository);
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		final BallotBoxService ballotBoxService = spy(
-				new BallotBoxService(objectMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
+				new BallotBoxService(mapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 		final VerificationCardStateService verificationCardStateService = new VerificationCardStateService(verificationCardStateRepository);
 		final VerificationCardService verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService,
 				ballotBoxService);

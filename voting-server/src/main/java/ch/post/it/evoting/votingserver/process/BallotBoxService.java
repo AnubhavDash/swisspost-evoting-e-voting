@@ -9,8 +9,6 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.time.LocalDateTime;
 
 import org.slf4j.Logger;
@@ -18,8 +16,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.annotations.VisibleForTesting;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -30,22 +26,24 @@ import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
 import ch.post.it.evoting.evotinglibraries.domain.validations.GracePeriodValidation;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @Service
 public class BallotBoxService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(BallotBoxService.class);
 
-	private final ObjectMapper objectMapper;
+	private final JsonMapper jsonMapper;
 	private final BallotBoxRepository ballotBoxRepository;
 	private final ElectionEventService electionEventService;
 	private final VerificationCardSetService verificationCardSetService;
 
 	public BallotBoxService(
-			final ObjectMapper objectMapper,
+			final JsonMapper jsonMapper,
 			final BallotBoxRepository ballotBoxRepository,
 			final ElectionEventService electionEventService,
 			final VerificationCardSetService verificationCardSetService) {
-		this.objectMapper = objectMapper;
+		this.jsonMapper = jsonMapper;
 		this.ballotBoxRepository = ballotBoxRepository;
 		this.electionEventService = electionEventService;
 		this.verificationCardSetService = verificationCardSetService;
@@ -173,28 +171,14 @@ public class BallotBoxService {
 	}
 
 	private ImmutableByteArray serializePrimesMappingTable(final PrimesMappingTable primesMappingTable) {
-		final ImmutableByteArray serializedPrimesMappingTable;
-		try {
-			serializedPrimesMappingTable = new ImmutableByteArray(objectMapper.writeValueAsBytes(primesMappingTable));
-		} catch (final JsonProcessingException e) {
-			throw new UncheckedIOException("Failed to serialize the primes mapping table.", e);
-		}
-		return serializedPrimesMappingTable;
+		return new ImmutableByteArray(jsonMapper.writeValueAsBytes(primesMappingTable));
 	}
 
 	private PrimesMappingTable deserializePrimesMappingTable(final String electionEventId, final ImmutableByteArray primesMappingTableBytes) {
 		final GqGroup encryptionGroup = electionEventService.getEncryptionGroup(electionEventId);
 
-		final PrimesMappingTable primesMappingTable;
-		try {
-			primesMappingTable = objectMapper.reader()
+		return jsonMapper.readerFor(PrimesMappingTable.class)
 					.withAttribute("group", encryptionGroup)
-					.readValue(primesMappingTableBytes.elements(), PrimesMappingTable.class);
-		} catch (final IOException e) {
-			throw new UncheckedIOException(String.format("Failed to deserialize the primes mapping table. [electionEventId: %s]", electionEventId),
-					e);
-		}
-
-		return primesMappingTable;
+					.readValue(primesMappingTableBytes.elements());
 	}
 }

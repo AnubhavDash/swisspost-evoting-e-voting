@@ -15,17 +15,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 @DisplayName("A VerificationCardSecretKey")
 class VerificationCardSecretKeyPayloadTest {
@@ -44,7 +43,7 @@ class VerificationCardSecretKeyPayloadTest {
 	private static ObjectNode rootNode;
 
 	@BeforeAll
-	static void setupAll() throws JsonProcessingException {
+	static void setupAll() {
 		final ImmutableList<VerificationCardSecretKey> verificationCardSecretKeys = ImmutableList.of(
 				new VerificationCardSecretKey(VERIFICATION_CARD_ID, SerializationUtils.getPrivateKey()));
 		verificationCardSecretKeyPayload = new VerificationCardSecretKeyPayload(SerializationUtils.getGqGroup(), ELECTION_EVENT_ID,
@@ -67,21 +66,21 @@ class VerificationCardSecretKeyPayloadTest {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serializePayload() throws JsonProcessingException {
+	void serializePayload() {
 		final String serializedPayload = mapper.writeValueAsString(verificationCardSecretKeyPayload);
 		assertEquals(rootNode.toString(), serializedPayload);
 	}
 
 	@Test
 	@DisplayName("deserialized gives expected payload")
-	void deserializePayload() throws IOException {
+	void deserializePayload() {
 		final VerificationCardSecretKeyPayload deserializedPayload = mapper.readValue(rootNode.toString(), VerificationCardSecretKeyPayload.class);
 		assertEquals(verificationCardSecretKeyPayload, deserializedPayload);
 	}
 
 	@Test
 	@DisplayName("serialized then deserialized gives original payload")
-	void cycle() throws IOException {
+	void cycle() {
 		final VerificationCardSecretKeyPayload deserializedPayload = mapper
 				.readValue(mapper.writeValueAsString(verificationCardSecretKeyPayload), VerificationCardSecretKeyPayload.class);
 

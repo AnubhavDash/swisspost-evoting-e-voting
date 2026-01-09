@@ -21,8 +21,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -43,6 +41,8 @@ import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSign
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.votingserver.process.configuration.EncLongCodeShareEntity;
 import ch.post.it.evoting.votingserver.process.configuration.EncLongCodeShareRepository;
+
+import tools.jackson.databind.ObjectMapper;
 
 @DisplayName("DownloadEncryptedLongReturnCodeSharesService calling")
 class DownloadEncryptedLongReturnCodeSharesServiceTest {
@@ -123,13 +123,9 @@ class DownloadEncryptedLongReturnCodeSharesServiceTest {
 							ImmutableByteArray.of((byte) 0b0101010));
 					final ControlComponentCodeSharesPayload controlComponentCodeSharesPayload = new ControlComponentCodeSharesPayload(gqGroup,
 							electionEventId, verificationCardSetId, nodeId, chunkId, controlComponentCodeShares, payloadSignature);
-					try {
-						final ImmutableByteArray controlComponentCodeSharesPayloadBytes = new ImmutableByteArray(objectMapper.writeValueAsBytes(
-								controlComponentCodeSharesPayload));
-						return new EncLongCodeShareEntity(verificationCardSetId, chunkId, nodeId, controlComponentCodeSharesPayloadBytes);
-					} catch (final JsonProcessingException e) {
-						throw new RuntimeException(e);
-					}
+					final ImmutableByteArray controlComponentCodeSharesPayloadBytes = new ImmutableByteArray(objectMapper.writeValueAsBytes(
+							controlComponentCodeSharesPayload));
+					return new EncLongCodeShareEntity(verificationCardSetId, chunkId, nodeId, controlComponentCodeSharesPayloadBytes);
 				})
 				.collect(toImmutableList());
 		doReturn(encLongCodeShareEntities.asList()).when(encLongCodeShareRepository)

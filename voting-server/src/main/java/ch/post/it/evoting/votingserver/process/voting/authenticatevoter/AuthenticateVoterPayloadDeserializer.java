@@ -6,28 +6,22 @@ package ch.post.it.evoting.votingserver.process.voting.authenticatevoter;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.JsonSchemaValidation.validate;
 import static ch.post.it.evoting.votingserver.process.voting.JsonSchemaConstants.AUTHENTICATE_VOTER_PAYLOAD_SCHEMA;
 
-import java.io.IOException;
-
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
 
-public class AuthenticateVoterPayloadDeserializer extends JsonDeserializer<AuthenticateVoterPayload> {
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ValueDeserializer;
+
+public class AuthenticateVoterPayloadDeserializer extends ValueDeserializer<AuthenticateVoterPayload> {
 
 	@Override
-	public AuthenticateVoterPayload deserialize(final JsonParser parser, final DeserializationContext context)
-			throws IOException {
+	public AuthenticateVoterPayload deserialize(final JsonParser parser, final DeserializationContext context) {
 
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
-		final JsonNode node = validate(objectMapper.readTree(parser), AUTHENTICATE_VOTER_PAYLOAD_SCHEMA);
+		final JsonNode node = validate(parser.readValueAsTree(), AUTHENTICATE_VOTER_PAYLOAD_SCHEMA);
 
-		final String electionEventId = objectMapper.readValue(node.get("electionEventId").toString(), String.class);
-		final AuthenticationChallenge authenticationChallenge = objectMapper.readValue(node.get("authenticationChallenge").toString(),
+		final String electionEventId = node.get("electionEventId").asString();
+		final AuthenticationChallenge authenticationChallenge = context.readTreeAsValue(node.get("authenticationChallenge"),
 				AuthenticationChallenge.class);
 
 		return new AuthenticateVoterPayload(electionEventId, authenticationChallenge);

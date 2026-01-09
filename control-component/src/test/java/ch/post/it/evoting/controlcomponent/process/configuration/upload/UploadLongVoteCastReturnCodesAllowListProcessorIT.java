@@ -29,8 +29,6 @@ import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.controlcomponent.ArtemisSupport;
 import ch.post.it.evoting.controlcomponent.process.ElectionEventContextService;
 import ch.post.it.evoting.controlcomponent.process.ElectionEventService;
@@ -51,6 +49,8 @@ import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSign
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.KeystoreRepository;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("A UploadLongVoteCastReturnCodesAllowListProcessor consuming")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class UploadLongVoteCastReturnCodesAllowListProcessorIT extends ArtemisSupport {
@@ -59,7 +59,7 @@ class UploadLongVoteCastReturnCodesAllowListProcessorIT extends ArtemisSupport {
 	private static SetupComponentLVCCAllowListPayload signedSetupComponentLVCCAllowListPayload;
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 
 	@MockitoSpyBean
 	private UploadLongVoteCastReturnCodesAllowListProcessor uploadLongVoteCastReturnCodesAllowListProcessor;
@@ -102,8 +102,8 @@ class UploadLongVoteCastReturnCodesAllowListProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a longVoteCastReturnCodesAllowListPayload saves the lists in the database and returns a response.")
-	void request() throws IOException, JMSException {
-		final byte[] longVoteCastReturnCodesAllowListPayloadBytes = objectMapper.writeValueAsBytes(signedSetupComponentLVCCAllowListPayload);
+	void request() throws JMSException {
+		final byte[] longVoteCastReturnCodesAllowListPayloadBytes = jsonMapper.writeValueAsBytes(signedSetupComponentLVCCAllowListPayload);
 
 		// Sends a request to the processor.
 		final String correlationId = UUID.randomUUID().toString();
@@ -127,7 +127,7 @@ class UploadLongVoteCastReturnCodesAllowListProcessorIT extends ArtemisSupport {
 				verificationCardSetService.getLongVoteCastReturnCodesAllowList(verificationCardSetId));
 
 		final LongVoteCastReturnCodesAllowListResponsePayload longVoteCastReturnCodesAllowListResponsePayload =
-				objectMapper.readValue(responseMessage.getBody(byte[].class), LongVoteCastReturnCodesAllowListResponsePayload.class);
+				jsonMapper.readValue(responseMessage.getBody(byte[].class), LongVoteCastReturnCodesAllowListResponsePayload.class);
 
 		assertEquals(1, longVoteCastReturnCodesAllowListResponsePayload.nodeId());
 

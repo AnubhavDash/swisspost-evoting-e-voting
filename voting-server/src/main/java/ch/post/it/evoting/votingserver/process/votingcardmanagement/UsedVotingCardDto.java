@@ -8,8 +8,11 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
 
+@JsonPropertyOrder({"electionEventId", "verificationCardSetId", "verificationCardId", "votingCardId", "verificationCardState", "votingCardStateDate"})
 public record UsedVotingCardDto(String electionEventId,
 								String verificationCardSetId,
 								String verificationCardId,

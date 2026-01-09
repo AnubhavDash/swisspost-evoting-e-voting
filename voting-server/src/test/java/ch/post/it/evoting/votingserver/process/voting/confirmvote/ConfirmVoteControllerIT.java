@@ -8,7 +8,6 @@ import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
@@ -17,7 +16,6 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.math.BigInteger;
 import java.time.Instant;
 import java.util.Optional;
@@ -29,14 +27,19 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.webflux.test.autoconfigure.WebFluxTest;
+import org.springframework.cache.CacheManager;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
@@ -75,6 +78,7 @@ import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyA
 		IdentifierValidationService.class,
 		VerifyAuthenticationChallengeService.class
 })
+@Import(ConfirmVoteControllerIT.TestConfig.class)
 class ConfirmVoteControllerIT extends TestGroupSetup {
 
 	private static final Random random = RandomFactory.createRandom();
@@ -103,6 +107,9 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 
 	@Autowired
 	private ConfirmVoteService confirmVoteService;
+
+	@MockitoBean
+	private CacheManager cacheManager;
 
 	@BeforeEach
 	void setup() {
@@ -169,21 +176,17 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.expectStatus().isUnauthorized()
 				.expectBody()
 				.consumeWith(consumer -> {
-					try {
-						final JsonNode jsonNode = objectMapper.readTree(consumer.getResponseBody());
-						checkNotNull(jsonNode);
+					final JsonNode jsonNode = objectMapper.readTree(consumer.getResponseBody());
+					checkNotNull(jsonNode);
 
-						assertEquals(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name(), jsonNode.get("errorStatus").asText());
-						assertEquals(3, jsonNode.get("numberOfRemainingAttempts").asInt());
+					assertEquals(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name(), jsonNode.get("errorStatus").asString());
+					assertEquals(3, jsonNode.get("numberOfRemainingAttempts").asInt());
 
-						final long now = Instant.now().getEpochSecond();
-						final long timestamp = jsonNode.get("timestamp").asLong();
+					final long now = Instant.now().getEpochSecond();
+					final long timestamp = jsonNode.get("timestamp").asLong();
 
-						// The timestamp should be within 2 seconds of the current time.
-						assertTrue(Math.abs(now - timestamp) <= 2);
-					} catch (final IOException e) {
-						fail(e);
-					}
+					// The timestamp should be within 2 seconds of the current time.
+					assertTrue(Math.abs(now - timestamp) <= 2);
 				});
 	}
 
@@ -240,6 +243,15 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				authenticationNonce);
 
 		return new ConfirmVotePayload(contextIds, gqGroup, confirmationKey, authenticationChallenge);
+	}
+
+	@TestConfiguration
+	static class TestConfig {
+
+		@Bean
+		public JsonMapper jsonMapper() {
+			return DomainObjectMapper.getNewInstance();
+		}
 	}
 
 }

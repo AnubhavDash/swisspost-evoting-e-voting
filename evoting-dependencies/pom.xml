@@ -21,10 +21,10 @@
 		<!-- INTERNAL properties -->
 		<build.version>${project.version}</build.version>
 		<control-component.version>${project.version}</control-component.version>
-		<crypto-primitives.version>1.6.0.0-b0</crypto-primitives.version>
+		<crypto-primitives.version>1.6.0.0-b6</crypto-primitives.version>
 		<direct-trust-tool.version>${project.version}</direct-trust-tool.version>
 		<domain.version>${project.version}</domain.version>
-		<e-voting-libraries.version>1.6.0.0-b7</e-voting-libraries.version>
+		<e-voting-libraries.version>1.6.0.0-b10</e-voting-libraries.version>
 		<file-cryptor.version>${project.version}</file-cryptor.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
 		<testdata.version>1.6.0.0-b3</testdata.version>
@@ -36,13 +36,15 @@
 		<!-- version used to patch artemis brought in spring-boot-starter-artemis. Must be aligned with the message broker activemq-artemis version. -->
 		<artemis-jakarta-client.version>2.44.0</artemis-jakarta-client.version>
 		<bouncycastle.version>1.82</bouncycastle.version>
+		<caffeine.version>3.2.3</caffeine.version>
 		<flyway-core.version>11.14.1</flyway-core.version>
 		<guava.version>33.5.0-jre</guava.version>
-		<jackson.version>2.20.0</jackson.version>
+		<jackson.version>3.0.2</jackson.version>
+		<jackson.annotation.version>2.20.0</jackson.annotation.version>
 		<jakarta.annotation.version>3.0.0</jakarta.annotation.version>
 		<jakarta.jms-api.version>3.1.0</jakarta.jms-api.version>
 		<jakarta.json.version>2.0.1</jakarta.json.version>
-		<jakarta.persistence-api.version>3.1.0</jakarta.persistence-api.version>
+		<jakarta.persistence-api.version>3.2.0</jakarta.persistence-api.version>
 		<jakarta.validation-api.version>3.1.1</jakarta.validation-api.version>
 		<jakarta.xml.bind-api.version>4.0.4</jakarta.xml.bind-api.version>
 		<jaxb-runtime.version>4.0.6</jaxb-runtime.version>
@@ -51,8 +53,9 @@
 		<reactor-bom.version>2024.0.11</reactor-bom.version>
 		<rsocket-bom.version>1.1.5</rsocket-bom.version>
 		<slf4j.version>2.0.17</slf4j.version>
-		<spring-boot.version>3.5.7</spring-boot.version>
-		<spring.version>6.2.12</spring.version>
+		<snakeyaml.version>2.5</snakeyaml.version>
+		<spring-boot.version>4.0.0</spring-boot.version>
+		<spring.version>7.0.1</spring.version>
 		<spring-retry.version>2.0.12</spring-retry.version>
 
 		<!-- DEV properties -->
@@ -61,7 +64,7 @@
 		<mockito.version>5.20.0</mockito.version>
 		<postgresql.version>42.7.8
 		</postgresql.version> <!-- Upon change, make sure it is still compatible with the postgres database version defined in infrastructure -->
-		<testcontainers.version>2.0.1</testcontainers.version>
+		<testcontainers.version>2.0.3</testcontainers.version>
 
 		<!-- PLUGIN properties -->
 		<download-maven-plugin.version>1.13.0</download-maven-plugin.version>
@@ -162,9 +165,9 @@
 				<version>${xml-signature.version}</version>
 			</dependency>
 
-			<!-- com.fasterxml.jackson -->
+			<!-- tools.jackson -->
 			<dependency>
-				<groupId>com.fasterxml.jackson</groupId>
+				<groupId>tools.jackson</groupId>
 				<artifactId>jackson-bom</artifactId>
 				<version>${jackson.version}</version>
 				<type>pom</type>
@@ -239,6 +242,12 @@
 				<version>${bouncycastle.version}</version>
 			</dependency>
 
+			<dependency>
+				<groupId>com.github.ben-manes.caffeine</groupId>
+				<artifactId>caffeine</artifactId>
+				<version>${caffeine.version}</version>
+			</dependency>
+
 			<!-- org.slf4j -->
 			<dependency>
 				<groupId>org.slf4j</groupId>
@@ -268,10 +277,16 @@
 				<version>${jaxb-runtime.version}</version>
 			</dependency>
 
+			<dependency>
+				<groupId>org.yaml</groupId>
+				<artifactId>snakeyaml</artifactId>
+				<version>${snakeyaml.version}</version>
+			</dependency>
+
 			<!-- org.springframework.boot -->
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter</artifactId>
+				<artifactId>spring-boot-autoconfigure</artifactId>
 				<version>${spring-boot.version}</version>
 			</dependency>
 			<dependency>
@@ -286,7 +301,17 @@
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-cache</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-data-jpa</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-flyway</artifactId>
 				<version>${spring-boot.version}</version>
 			</dependency>
 			<dependency>
@@ -296,7 +321,12 @@
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-web</artifactId>
+				<artifactId>spring-boot-starter-rsocket</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-webmvc</artifactId>
 				<version>${spring-boot.version}</version>
 			</dependency>
 			<dependency>
@@ -398,7 +428,52 @@
 			<!-- org.springframework.boot -->
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-test</artifactId>
+				<artifactId>spring-boot-test-autoconfigure</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-actuator-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-artemis-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-cache-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-flyway-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-jdbc-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-rsocket-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-webmvc-test</artifactId>
+				<version>${spring-boot.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-webflux-test</artifactId>
 				<version>${spring-boot.version}</version>
 			</dependency>
 			<dependency>

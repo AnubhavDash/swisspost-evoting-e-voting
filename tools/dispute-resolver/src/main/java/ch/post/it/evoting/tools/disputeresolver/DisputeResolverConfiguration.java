@@ -8,7 +8,7 @@ import java.io.IOException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
@@ -29,7 +29,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.disputereso
 public class DisputeResolverConfiguration {
 
 	@Bean
-	ObjectMapper objectMapper() {
+	JsonMapper jsonMapper() {
 		return DomainObjectMapper.getNewInstance();
 	}
 

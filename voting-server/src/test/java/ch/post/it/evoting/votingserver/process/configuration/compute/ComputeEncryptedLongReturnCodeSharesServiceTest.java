@@ -23,7 +23,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
@@ -68,14 +68,14 @@ class ComputeEncryptedLongReturnCodeSharesServiceTest {
 	@BeforeAll
 	static void setupAll() {
 		messageHandler = mock(MessageHandler.class);
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 		final IdempotenceService<IdempotenceContext> idempotenceService = new IdempotenceService<>(HashService.getInstance(),
 				IDEMPOTENT_EXECUTION_REPOSITORY
 		);
 		encLongCodeShareRepository = mock(EncLongCodeShareRepository.class);
 		final QueuedComputeChunkIdsService queuedComputeChunkIdsService = Mockito.mock(QueuedComputeChunkIdsService.class);
 		computeEncryptedLongReturnCodeSharesService = new ComputeEncryptedLongReturnCodeSharesService(messageHandler, idempotenceService,
-				encLongCodeShareRepository, queuedComputeChunkIdsService, new Serializer(objectMapper));
+				encLongCodeShareRepository, queuedComputeChunkIdsService, new Serializer(mapper));
 	}
 
 	@BeforeEach

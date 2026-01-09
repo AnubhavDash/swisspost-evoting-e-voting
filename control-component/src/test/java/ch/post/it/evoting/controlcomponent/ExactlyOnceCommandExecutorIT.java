@@ -38,8 +38,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.controlcomponent.commandmessaging.CommandId;
@@ -58,6 +56,8 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest
 @ContextConfiguration(initializers = TestKeyStoreInitializer.class)
@@ -80,7 +80,7 @@ class ExactlyOnceCommandExecutorIT {
 	@MockitoSpyBean
 	private CommandService commandService;
 	@MockitoSpyBean
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 	@MockitoSpyBean
 	private ExactlyOnceCommandExecutor processor;
 	@Autowired
@@ -145,7 +145,7 @@ class ExactlyOnceCommandExecutorIT {
 
 	@Test
 	@DisplayName("processExactlyOnce with processing function returning a payload saves request and response")
-	void testProcessExactlyOnceWithCallableReturningPayloadSavesResponseCorrectly() throws IOException {
+	void testProcessExactlyOnceWithCallableReturningPayloadSavesResponseCorrectly() {
 		final TestPayload testPayload = new TestPayload("PayloadToBeSaved1");
 		final ImmutableByteArray testPayloadHash = hash.recursiveHash(testPayload);
 		final Callable<ImmutableByteArray> callable = () -> getTestPayloadBytes(testPayload);
@@ -173,12 +173,12 @@ class ExactlyOnceCommandExecutorIT {
 		final ImmutableByteArray payloadBytes = assertDoesNotThrow(() -> processor.process(processingInput));
 
 		assertTrue(commandService.findIdenticalCommand(commandId).isPresent());
-		assertEquals(objectMapper.writeValueAsString(testPayload), new String(payloadBytes.elements()));
+		assertEquals(jsonMapper.writeValueAsString(testPayload), new String(payloadBytes.elements()));
 	}
 
 	@Test
 	@DisplayName("processExactlyOnce twice with exactly the same message, saves request and response only once")
-	void testProcessExactlyOnceWithMessageAlreadySavedDoesNotCallAgain() throws JsonProcessingException {
+	void testProcessExactlyOnceWithMessageAlreadySavedDoesNotCallAgain() {
 		final TestPayload testPayload = new TestPayload("PayloadToBeSaved2");
 		final ImmutableByteArray testPayloadHash = hash.recursiveHash(testPayload);
 		final Callable<ImmutableByteArray> callable = () -> getTestPayloadBytes(testPayload);
@@ -208,7 +208,7 @@ class ExactlyOnceCommandExecutorIT {
 
 		verify(commandService, times(1)).save(any(), any(), any(), any(), any(), any());
 		assertTrue(commandService.findIdenticalCommand(commandId).isPresent());
-		assertEquals(objectMapper.writeValueAsString(testPayload), new String(responseBytes1.elements()));
+		assertEquals(jsonMapper.writeValueAsString(testPayload), new String(responseBytes1.elements()));
 
 		// 2.call
 		final ExactlyOnceCommand<ImmutableByteArray> throwingTask = new ExactlyOnceCommand.Builder<ImmutableByteArray>()
@@ -226,7 +226,7 @@ class ExactlyOnceCommandExecutorIT {
 		final ImmutableByteArray responseBytes2 = assertDoesNotThrow(() -> processor.process(throwingTask));
 
 		assertTrue(commandService.findIdenticalCommand(commandId).isPresent());
-		assertEquals(objectMapper.writeValueAsString(testPayload), new String(responseBytes2.elements()));
+		assertEquals(jsonMapper.writeValueAsString(testPayload), new String(responseBytes2.elements()));
 
 	}
 
@@ -382,11 +382,11 @@ class ExactlyOnceCommandExecutorIT {
 
 	}
 
-	private ImmutableByteArray getTestPayloadBytes(final TestPayload testPayload) throws JsonProcessingException {
+	private ImmutableByteArray getTestPayloadBytes(final TestPayload testPayload) {
 		if (testPayload.id().equals(BAD_INPUT_ID)) {
 			throw new IllegalStateException(BAD_INPUT_ID);
 		}
-		return new ImmutableByteArray(objectMapper.writeValueAsBytes(testPayload));
+		return new ImmutableByteArray(jsonMapper.writeValueAsBytes(testPayload));
 	}
 
 	record TestPayload(@JsonProperty String id) implements HashableList {

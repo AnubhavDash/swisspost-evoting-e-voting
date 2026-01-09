@@ -8,7 +8,7 @@ import static org.mockito.Mockito.mock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.securedatamanager.online.process.download.DownloadEncryptedLongReturnCodeSharesService;
@@ -43,7 +43,7 @@ public class VerificationCardSetServiceTestSpringConfig {
 	}
 
 	@Bean
-	public ObjectMapper objectMapper() {
+	public JsonMapper jsonMapper() {
 		return DomainObjectMapper.getNewInstance();
 	}
 
@@ -63,9 +63,9 @@ public class VerificationCardSetServiceTestSpringConfig {
 	}
 
 	@Bean
-	public ControlComponentCodeSharesPayloadFileRepository nodeContributionsResponsesFileRepository(final ObjectMapper objectMapper,
+	public ControlComponentCodeSharesPayloadFileRepository nodeContributionsResponsesFileRepository(final JsonMapper jsonMapper,
 			final PathResolver pathResolver) {
-		return new ControlComponentCodeSharesPayloadFileRepository(objectMapper, pathResolver);
+		return new ControlComponentCodeSharesPayloadFileRepository(jsonMapper, pathResolver);
 	}
 
 	@Bean

@@ -9,11 +9,12 @@ import jakarta.jms.ConnectionFactory;
 
 import org.flywaydb.core.Flyway;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.flyway.FlywayMigrationStrategy;
-import org.springframework.boot.autoconfigure.jms.DefaultJmsListenerContainerFactoryConfigurer;
-import org.springframework.boot.autoconfigure.transaction.TransactionManagerCustomizer;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
+import org.springframework.boot.jms.autoconfigure.DefaultJmsListenerContainerFactoryConfigurer;
+import org.springframework.boot.transaction.autoconfigure.TransactionManagerCustomizer;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -24,7 +25,6 @@ import org.springframework.jms.config.JmsListenerContainerFactory;
 import org.springframework.jms.listener.DefaultMessageListenerContainer;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -60,8 +60,10 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.disputereso
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
 
 import reactor.core.publisher.Hooks;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
+@EnableCaching
 public class ControlComponentsConfig {
 
 	@Bean
@@ -100,7 +102,7 @@ public class ControlComponentsConfig {
 	}
 
 	@Bean
-	ObjectMapper objectMapper() {
+	JsonMapper jsonMapper() {
 		return DomainObjectMapper.getNewInstance();
 	}
 

@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
@@ -35,7 +35,7 @@ class VerificationCardSecretKeyPayloadFileRepositoryTest {
 	private static final String VERIFICATION_CARD_SET_ID = uuidGenerator.generate();
 	private static final String VERIFICATION_CARD_ID = uuidGenerator.generate();
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper objectMapper;
 	private static VerificationCardSecretKeyPayloadFileRepository verificationCardSecretKeyPayloadFileRepository;
 
 	@BeforeAll

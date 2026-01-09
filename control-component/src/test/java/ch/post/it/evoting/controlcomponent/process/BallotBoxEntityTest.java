@@ -9,8 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
@@ -29,7 +28,7 @@ class BallotBoxEntityTest {
 	}
 
 	@Test
-	void constructWithValidParametersDoesNotThrow() throws JsonProcessingException {
+	void constructWithValidParametersDoesNotThrow() {
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		final String ballotBoxId = uuidGenerator.generate();
 		final VerificationCardSetEntity verificationCardSetEntity = new VerificationCardSetEntity();

@@ -14,15 +14,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.security.SignatureException;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
@@ -36,6 +33,8 @@ import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationEx
 import ch.post.it.evoting.votingserver.messaging.MessageHandler;
 import ch.post.it.evoting.votingserver.messaging.ResponseCompletionService;
 import ch.post.it.evoting.votingserver.messaging.Serializer;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("ElectionEventContextServiceTest")
 class SetupComponentPublicKeysServiceTest {
@@ -52,8 +51,8 @@ class SetupComponentPublicKeysServiceTest {
 	private static String electionEventId;
 
 	@BeforeAll
-	static void setUpAll() throws IOException {
-		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+	static void setUpAll() {
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 		final SetupComponentPublicKeysPayloadGenerator setupComponentPublicKeysPayloadGenerator = new SetupComponentPublicKeysPayloadGenerator();
 		setupComponentPublicKeysPayload = setupComponentPublicKeysPayloadGenerator.generate();
 		setupComponentPublicKeys = setupComponentPublicKeysPayload.getSetupComponentPublicKeys();

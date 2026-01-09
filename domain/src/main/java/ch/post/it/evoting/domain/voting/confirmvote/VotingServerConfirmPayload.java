@@ -12,7 +12,7 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
@@ -21,8 +21,8 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.signature.SignedPayload;
 
-@JsonPropertyOrder({ "encryptionGroup", "confirmationKey", "confirmationAttemptId", "signature" })
 @JsonDeserialize(using = VotingServerConfirmPayloadDeserializer.class)
+@JsonPropertyOrder({ "encryptionGroup", "confirmationKey", "confirmationAttemptId", "signature" })
 public class VotingServerConfirmPayload implements SignedPayload {
 
 	@JsonProperty

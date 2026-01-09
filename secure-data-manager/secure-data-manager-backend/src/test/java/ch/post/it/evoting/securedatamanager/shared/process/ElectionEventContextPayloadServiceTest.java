@@ -24,7 +24,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -43,6 +42,8 @@ import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventContextPayloadService.CacheableAllPrimesMappingTableLoader;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventContextPayloadService.CacheableElectionEventContextPayloadLoader;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("An ElectionEventContextPayloadService")
 class ElectionEventContextPayloadServiceTest {
 
@@ -52,7 +53,7 @@ class ElectionEventContextPayloadServiceTest {
 	private static final String NOT_EXISTING_ELECTION_EVENT_PAYLOAD_MESSAGE = "Requested election event context payload is not present. [electionEventId: %s]";
 	private static final ElectionEventContextPayloadGenerator electionEventContextPayloadGenerator = new ElectionEventContextPayloadGenerator();
 	private static String electionEventId;
-	private static ObjectMapper objectMapper;
+	private static JsonMapper mapper;
 	private static PathResolver pathResolver;
 	private static ElectionEventContextPayload electionEventContextPayload;
 	private static ElectionEventContextPayloadService electionEventContextPayloadService;
@@ -61,7 +62,7 @@ class ElectionEventContextPayloadServiceTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		objectMapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainObjectMapper.getNewInstance();
 
 		electionEventContextPayload = electionEventContextPayloadGenerator.generate();
 		electionEventContextPayload.setSignature(new CryptoPrimitivesSignature(createHash().recursiveHash(electionEventContextPayload)));
@@ -70,7 +71,7 @@ class ElectionEventContextPayloadServiceTest {
 		final PathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final ElectionEventContextPayloadFileRepository electionEventContextPayloadFileRepository = new ElectionEventContextPayloadFileRepository(
-				objectMapper, pathResolver);
+				mapper, pathResolver);
 
 		final CacheableElectionEventContextPayloadLoader cacheableElectionEventContextPayloadLoader = new CacheableElectionEventContextPayloadLoader(
 				electionEventContextPayloadFileRepository);
@@ -99,7 +100,7 @@ class ElectionEventContextPayloadServiceTest {
 
 			pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 			final ElectionEventContextPayloadFileRepository electionEventContextPayloadFileRepositoryTemp = new ElectionEventContextPayloadFileRepository(
-					objectMapper, pathResolver);
+					mapper, pathResolver);
 
 			final CacheableElectionEventContextPayloadLoader cacheableElectionEventContextPayloadLoader = new CacheableElectionEventContextPayloadLoader(
 					electionEventContextPayloadFileRepositoryTemp);

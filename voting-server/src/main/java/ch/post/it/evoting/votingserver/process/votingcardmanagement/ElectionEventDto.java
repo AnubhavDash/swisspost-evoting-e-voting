@@ -10,6 +10,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({"electionEventId", "electionEventAlias", "electionEventDescription", "startTime", "finishTime"})
 public record ElectionEventDto(String electionEventId,
 							   String electionEventAlias,
 							   String electionEventDescription,

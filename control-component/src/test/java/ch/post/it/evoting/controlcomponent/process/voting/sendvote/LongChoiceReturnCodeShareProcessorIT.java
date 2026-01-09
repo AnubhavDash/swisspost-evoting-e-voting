@@ -45,8 +45,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.Streams;
 
 import ch.post.it.evoting.controlcomponent.ArtemisSupport;
@@ -133,6 +131,8 @@ import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupCompone
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 
+import tools.jackson.databind.json.JsonMapper;
+
 /**
  * This test evaluates the functionality of the LCCShareProcessor by examining both valid and invalid scenarios. Initially, the test focuses on the
  * ideal case where a voting client submits the correct quantity of pCC along with a valid combination of voting options. Subsequently, the test
@@ -157,7 +157,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 	private VoteData voteData;
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 	@Autowired
 	private ElectionEventStateService electionEventStateService;
 	@Autowired
@@ -208,7 +208,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a request with a valid number and combination of voting options executes correctly")
-	void firstTimeCommand() throws JsonProcessingException, JMSException {
+	void firstTimeCommand() throws JMSException {
 		// Selected voting options: Q1_YES, Q2_NO, C
 		final byte[] combinedCCPartialDecryptPayloadBytes = prepareRequestPayload(voteData, 0, 4, 8).elements();
 
@@ -231,7 +231,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a request with duplicated partial choice return codes writes to dead letter queue")
-	void duplicatePartialChoiceReturnCodes() throws IOException, JMSException {
+	void duplicatePartialChoiceReturnCodes() throws JMSException {
 		final GroupVector<GqElement, GqGroup> partialChoiceReturnCodes = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS - 1);
 		final GroupVector<GqElement, GqGroup> pCC = partialChoiceReturnCodes.append(partialChoiceReturnCodes.getFirst());
@@ -262,7 +262,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a request with too few partial choice return codes writes to dead letter queue")
-	void tooFewPartialChoiceReturnCodes() throws IOException, JMSException {
+	void tooFewPartialChoiceReturnCodes() throws JMSException {
 		final GroupVector<GqElement, GqGroup> pCC = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS - 1);
 		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any());
@@ -292,7 +292,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a request with too many partial choice return codes writes to dead letter queue")
-	void tooManyPartialChoiceReturnCodes() throws IOException, JMSException {
+	void tooManyPartialChoiceReturnCodes() throws JMSException {
 		final GroupVector<GqElement, GqGroup> pCC = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS + 1);
 		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any());
@@ -322,7 +322,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("a request with an invalid combination of voting options (two voting options from the same question) writes to the dead letter queue")
-	void twoPccForSameQuestion() throws IOException, JMSException {
+	void twoPccForSameQuestion() throws JMSException {
 		// Selected voting options: Q1_YES, Q1_NO, D
 		final byte[] combinedControlComponentPartialDecryptPayloadBytes = prepareRequestPayload(voteData, 0, 1, 9).elements();
 
@@ -446,9 +446,9 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 	 * @param voteData   the vote data to be processed.
 	 * @param selections the indexes of the voting options to be selected.
 	 * @return the request message as a byte array
-	 * @throws JsonProcessingException if the request message cannot be written as bytes
+	 * @if the request message cannot be written as bytes
 	 */
-	private ImmutableByteArray prepareRequestPayload(final VoteData voteData, final int... selections) throws JsonProcessingException {
+	private ImmutableByteArray prepareRequestPayload(final VoteData voteData, final int... selections) {
 		final ContextIds contextIds = voteData.contextIds;
 
 		// CreateVote
@@ -501,7 +501,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 		final CombinedControlComponentPartialDecryptPayload combinedControlComponentPartialDecryptPayload = new CombinedControlComponentPartialDecryptPayload(
 				controlComponentPartialDecryptPayloads);
 
-		return new ImmutableByteArray(objectMapper.writeValueAsBytes(combinedControlComponentPartialDecryptPayload));
+		return new ImmutableByteArray(jsonMapper.writeValueAsBytes(combinedControlComponentPartialDecryptPayload));
 	}
 
 	/**

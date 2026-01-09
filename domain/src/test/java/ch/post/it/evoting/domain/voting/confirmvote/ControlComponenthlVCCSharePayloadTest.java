@@ -9,14 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -33,6 +30,8 @@ import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
+import tools.jackson.databind.ObjectMapper;
+
 class ControlComponenthlVCCSharePayloadTest {
 
 	private static final Random random = RandomFactory.createRandom();
@@ -45,7 +44,7 @@ class ControlComponenthlVCCSharePayloadTest {
 	private final String hashLongVoteCastCodeShare = random.genRandomString(BASE64_ENCODED_HASH_OUTPUT_LENGTH, base64Alphabet);
 
 	@Test
-	void serialisationDeserialisationCycleWorks() throws IOException {
+	void serialisationDeserialisationCycleWorks() {
 		final ContextIds contextIds = new ContextIds(electionEventId, verificationCardSetId, verificationCardId);
 		final int nodeId = 1;
 		final int confirmationAttemptId = 0;

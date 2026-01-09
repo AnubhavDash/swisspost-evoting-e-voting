@@ -24,8 +24,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -37,13 +35,15 @@ import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("SetupComponentVerificationCardKeystoreService")
 @ExtendWith(MockitoExtension.class)
 class SetupComponentVerificationCardKeystoreServiceTest {
 	private static final Random random = RandomFactory.createRandom();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
-	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
 	private static final String DUMMY_KEYSTORE = "%s=".formatted(random.genRandomString(571, base64Alphabet));
 
 	private SetupComponentVerificationCardKeystoreRepository setupComponentVerificationCardKeystoreRepository;
@@ -68,7 +68,7 @@ class SetupComponentVerificationCardKeystoreServiceTest {
 	@ParameterizedTest
 	@MethodSource("loadVerificationCardKeystoreDoesNotThrowIfInValidPeriodProvider")
 	void loadVerificationCardKeystoreDoesNotThrowIfInValidPeriod(final LocalDateTime now, final LocalDateTime start, final LocalDateTime finish)
-			throws JsonProcessingException {
+			{
 		setupCommonMocks(start, finish);
 		final String electionEventId = uuidGenerator.generate();
 		final String verificationCardSetId = uuidGenerator.generate();

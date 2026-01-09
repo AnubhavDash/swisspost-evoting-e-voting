@@ -25,8 +25,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.reactive.function.client.WebClient;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.domain.configuration.setupvoting.SetupComponentLVCCAllowListPayload;
 import ch.post.it.evoting.domain.generators.SetupComponentLVCCAllowListPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
@@ -38,6 +36,7 @@ import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentLVCCAll
 
 import reactor.core.publisher.Mono;
 import reactor.util.retry.RetryBackoffSpec;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("A UploadLongVoteCastReturnCodesAllowListService")
 @ExtendWith(MockitoExtension.class)
@@ -54,9 +53,9 @@ class UploadLongVoteCastReturnCodesAllowListServiceTest {
 			@TempDir
 			final Path tempDir) throws IOException {
 		final OnlinePathResolver pathResolver = new OnlinePathResolver(tempDir, Path.of(""), Path.of(""));
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 		final SetupComponentLVCCAllowListPayloadFileRepository setupComponentLVCCAllowListPayloadFileRepository = new SetupComponentLVCCAllowListPayloadFileRepository(
-				objectMapper, pathResolver);
+				mapper, pathResolver);
 
 		setupComponentLVCCAllowListPayloadService =
 				new SetupComponentLVCCAllowListPayloadService(setupComponentLVCCAllowListPayloadFileRepository);

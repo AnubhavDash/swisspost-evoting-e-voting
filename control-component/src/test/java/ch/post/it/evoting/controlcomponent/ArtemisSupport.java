@@ -17,8 +17,10 @@ import jakarta.jms.Message;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
@@ -46,6 +48,7 @@ import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @ContextConfiguration(initializers = TestKeyStoreInitializer.class)
 @SpringBootTest(properties = { "application.bootstrap.enabled=true" })
+@ExtendWith(MockitoExtension.class)
 public abstract class ArtemisSupport {
 
 	protected static final String DEAD_LETTER_QUEUE = "DLA.control-components";

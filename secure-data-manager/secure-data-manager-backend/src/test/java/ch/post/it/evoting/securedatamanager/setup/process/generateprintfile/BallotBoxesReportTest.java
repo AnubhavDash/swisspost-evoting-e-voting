@@ -14,9 +14,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.LatinAlphabet;
@@ -74,7 +73,7 @@ class BallotBoxesReportTest {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serialize() throws JsonProcessingException {
+	void serialize() {
 		final String serializedBallotBoxesReport = OBJECT_MAPPER.writeValueAsString(ballotBoxesReport);
 
 		assertEquals(rootNode.toString(), serializedBallotBoxesReport);
@@ -82,7 +81,7 @@ class BallotBoxesReportTest {
 
 	@Test
 	@DisplayName("deserialized gives expected BallotBoxesReport")
-	void deserialize() throws JsonProcessingException {
+	void deserialize() {
 		final BallotBoxesReport deserializedBallotBoxesReport = OBJECT_MAPPER.readValue(rootNode.toString(), BallotBoxesReport.class);
 
 		assertEquals(ballotBoxesReport, deserializedBallotBoxesReport);
@@ -90,7 +89,7 @@ class BallotBoxesReportTest {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original BallotBoxesReport")
-	void cycle() throws JsonProcessingException {
+	void cycle() {
 		final String serializedBallotBoxesReport = OBJECT_MAPPER.writeValueAsString(ballotBoxesReport);
 		final BallotBoxesReport deserializedBallotBoxesReport = OBJECT_MAPPER.readValue(serializedBallotBoxesReport, BallotBoxesReport.class);
 

@@ -15,9 +15,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -105,7 +104,7 @@ class VotingServerConfirmPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("serializing a ConfirmationKey gives the expected json")
-	void serializeConfirmationKey() throws JsonProcessingException {
+	void serializeConfirmationKey() {
 		final String serializedVotingServerConfirmPayload = mapper.writeValueAsString(votingServerConfirmPayload);
 		assertEquals(rootNode.toString(), serializedVotingServerConfirmPayload);
 	}

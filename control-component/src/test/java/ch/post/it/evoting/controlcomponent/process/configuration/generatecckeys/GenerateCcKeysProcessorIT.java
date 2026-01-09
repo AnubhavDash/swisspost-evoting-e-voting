@@ -30,8 +30,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.controlcomponent.ArtemisSupport;
 import ch.post.it.evoting.controlcomponent.TestDatabaseCleanUpService;
 import ch.post.it.evoting.controlcomponent.TestSigner;
@@ -43,6 +41,9 @@ import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPay
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 
+import tools.jackson.databind.ObjectReader;
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("GenerateCcKeysProcessor consuming")
 class GenerateCcKeysProcessorIT extends ArtemisSupport {
 
@@ -53,7 +54,7 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 	private byte[] modifiedElectionContextPayloadBytes;
 
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 
 	@Autowired
 	private TestDatabaseCleanUpService testDatabaseCleanUpService;
@@ -68,7 +69,7 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 		final TestSigner sdmSigner = new TestSigner(KEYSTORE_FILENAME_PATH, KEYSTORE_PASSWORD_FILENAME_PATH, Alias.SDM_CONFIG);
 		sdmSigner.sign(electionEventContextPayload, ChannelSecurityContextData.electionEventContext(electionEventId));
 
-		electionContextPayloadBytes = objectMapper.writeValueAsBytes(electionEventContextPayload);
+		electionContextPayloadBytes = jsonMapper.writeValueAsBytes(electionEventContextPayload);
 
 		// Modified request payload.
 		final String modifiedSeed = "NE_20271124_TT05";
@@ -77,7 +78,7 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 				electionEventContextPayload.getElectionEventContext(),
 				electionEventContextPayload.getTenantId());
 		sdmSigner.sign(modifiedElectionEventContextPayload, ChannelSecurityContextData.electionEventContext(electionEventId));
-		modifiedElectionContextPayloadBytes = objectMapper.writeValueAsBytes(modifiedElectionEventContextPayload);
+		modifiedElectionContextPayloadBytes = jsonMapper.writeValueAsBytes(modifiedElectionEventContextPayload);
 	}
 
 	@AfterEach
@@ -106,7 +107,7 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("an identical command sent twice sends previously computed response")
-	void identicalCommandTwice() throws JMSException, IOException {
+	void identicalCommandTwice() throws JMSException {
 		// Send to request queue the ElectionContextPayload for the first time.
 		final String correlationId = UUID.randomUUID().toString();
 		multicastJmsTemplate.convertAndSend(CONTROL_COMPONENTS_ADDRESS, electionContextPayloadBytes, jmsMessage -> {
@@ -134,12 +135,14 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 		assertEquals(correlationId, firstResponseMessage.getJMSCorrelationID());
 		assertEquals(correlationId, secondResponseMessage.getJMSCorrelationID());
 
-		final ControlComponentPublicKeysPayload firstResponse = objectMapper.reader()
+		final ObjectReader reader = jsonMapper.readerFor(ControlComponentPublicKeysPayload.class);
+
+		final ControlComponentPublicKeysPayload firstResponse = reader
 				.withAttribute("group", electionEventContextPayload.getEncryptionGroup())
-				.readValue(firstResponseMessage.getBody(byte[].class), ControlComponentPublicKeysPayload.class);
-		final ControlComponentPublicKeysPayload secondResponse = objectMapper.reader()
+				.readValue(firstResponseMessage.getBody(byte[].class));
+		final ControlComponentPublicKeysPayload secondResponse = reader
 				.withAttribute("group", electionEventContextPayload.getEncryptionGroup())
-				.readValue(secondResponseMessage.getBody(byte[].class), ControlComponentPublicKeysPayload.class);
+				.readValue(secondResponseMessage.getBody(byte[].class));
 
 		// It's expected that the signature of the payloads differ as the signature contains the timestamp.
 		// This is why we check the hash equality and not the message body equality.
@@ -195,7 +198,7 @@ class GenerateCcKeysProcessorIT extends ArtemisSupport {
 		final TestSigner wrongSigner = new TestSigner(KEYSTORE_FILENAME_PATH, KEYSTORE_PASSWORD_FILENAME_PATH, Alias.SDM_TALLY);
 		wrongSigner.sign(electionEventContextPayload,
 				ChannelSecurityContextData.electionEventContext(electionEventContextPayload.getElectionEventContext().electionEventId()));
-		final byte[] wrongSignatureElectionContextPayloadBytes = objectMapper.writeValueAsBytes(electionEventContextPayload);
+		final byte[] wrongSignatureElectionContextPayloadBytes = jsonMapper.writeValueAsBytes(electionEventContextPayload);
 
 		// Send to request queue the ElectionContextPayload.
 		final String correlationId = UUID.randomUUID().toString();

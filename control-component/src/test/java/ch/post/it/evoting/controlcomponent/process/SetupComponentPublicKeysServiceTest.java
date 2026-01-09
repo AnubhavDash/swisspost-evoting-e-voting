@@ -12,16 +12,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -31,10 +27,11 @@ import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.SetupComponentPublicKeysPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupComponentPublicKeysPayloadGenerator;
 
+import tools.jackson.databind.json.JsonMapper;
+
 @DisplayName("SetupComponentPublicKeysServiceTest")
 class SetupComponentPublicKeysServiceTest {
 
-	private static final ObjectMapper objectMapper = mock(ObjectMapper.class);
 	private static final SetupComponentPublicKeysRepository SETUP_COMPONENT_PUBLIC_KEYS_REPOSITORY = mock(SetupComponentPublicKeysRepository.class);
 	private static final ElectionEventService electionEventService = mock(ElectionEventService.class);
 	private static final BallotBoxService ballotBoxService = mock(BallotBoxService.class);
@@ -44,8 +41,8 @@ class SetupComponentPublicKeysServiceTest {
 	private static String electionEventId;
 
 	@BeforeAll
-	static void setUpAll() throws IOException {
-		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+	static void setUpAll() {
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 		final SetupComponentPublicKeysPayloadGenerator setupComponentPublicKeysPayloadGenerator = new SetupComponentPublicKeysPayloadGenerator();
 		final SetupComponentPublicKeysPayload setupComponentPublicKeysPayload = setupComponentPublicKeysPayloadGenerator.generate();
 		setupComponentPublicKeys = setupComponentPublicKeysPayload.getSetupComponentPublicKeys();
@@ -73,17 +70,6 @@ class SetupComponentPublicKeysServiceTest {
 		when(electionEventService.getEncryptionGroup(any())).thenReturn(encryptionGroup);
 
 		setupComponentPublicKeysService = new SetupComponentPublicKeysService(mapper, electionEventService, SETUP_COMPONENT_PUBLIC_KEYS_REPOSITORY);
-	}
-
-	@Test
-	@DisplayName("saving with failed serialization of SetupComponentPublicKeys throws UncheckedIOException")
-	void failedToSerializeSetupComponentPublicKeysThrows() throws JsonProcessingException {
-		when(objectMapper.writeValueAsBytes(any())).thenThrow(JsonProcessingException.class);
-		setupComponentPublicKeysService = new SetupComponentPublicKeysService(objectMapper, electionEventService,
-				SETUP_COMPONENT_PUBLIC_KEYS_REPOSITORY);
-		final UncheckedIOException exception = assertThrows(UncheckedIOException.class,
-				() -> setupComponentPublicKeysService.save(electionEventId, setupComponentPublicKeys));
-		assertEquals("Failed to serialize setup component public keys.", exception.getMessage());
 	}
 
 	@Test

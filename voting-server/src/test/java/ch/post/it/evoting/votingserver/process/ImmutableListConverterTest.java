@@ -7,8 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.UncheckedIOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.RepeatedTest;
@@ -19,6 +17,8 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.converters.ImmutableListConverter;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+
+import tools.jackson.core.JacksonException;
 
 class ImmutableListConverterTest {
 
@@ -50,7 +50,7 @@ class ImmutableListConverterTest {
 
 	@Test
 	void convertToEntityAttributeWhenByteArrayCannotBeConvertedThenThrows() {
-		assertThrows(UncheckedIOException.class, () -> converter.convertToEntityAttribute(new byte[] { 0b0 }));
+		assertThrows(JacksonException.class, () -> converter.convertToEntityAttribute(new byte[] { 0b0 }));
 	}
 
 	@RepeatedTest(100)

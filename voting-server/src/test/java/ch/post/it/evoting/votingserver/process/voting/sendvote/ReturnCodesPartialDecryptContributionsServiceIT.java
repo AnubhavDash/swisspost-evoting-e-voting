@@ -28,8 +28,8 @@ import org.springframework.core.io.Resource;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -75,7 +75,7 @@ class ReturnCodesPartialDecryptContributionsServiceIT extends ArtemisSupport {
 	@Autowired
 	private BroadcastIntegrationTestService broadcastIntegrationTestService;
 	@Autowired
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 
 	@BeforeEach
 	void beforeEach() {
@@ -97,7 +97,7 @@ class ReturnCodesPartialDecryptContributionsServiceIT extends ArtemisSupport {
 
 		final Resource payloadsResource = new ClassPathResource("/process/voting/sendvote/voting-server-encrypted-vote-payload.json");
 
-		final VotingServerEncryptedVotePayload requestPayload = objectMapper.readValue(payloadsResource.getFile(),
+		final VotingServerEncryptedVotePayload requestPayload = jsonMapper.readValue(payloadsResource.getFile(),
 				VotingServerEncryptedVotePayload.class);
 
 		final ExecutorService executorService = Executors.newFixedThreadPool(1, new CustomizableThreadFactory("http-pool-"));
@@ -123,7 +123,7 @@ class ReturnCodesPartialDecryptContributionsServiceIT extends ArtemisSupport {
 
 		final Resource ccPartialDecryptPayloadsResource = new ClassPathResource(
 				"/process/voting/sendvote/control-component-partial-decrypt-payloads.json");
-		final ImmutableList<ControlComponentPartialDecryptPayload> ccPartialDecryptPayloads = objectMapper
+		final ImmutableList<ControlComponentPartialDecryptPayload> ccPartialDecryptPayloads = jsonMapper
 				.readValue(ccPartialDecryptPayloadsResource.getFile(), new TypeReference<>() {
 				});
 
@@ -132,7 +132,7 @@ class ReturnCodesPartialDecryptContributionsServiceIT extends ArtemisSupport {
 		broadcastIntegrationTestService.awaitBroadcastRequestsSaved(120, SECONDS);
 
 		final Resource ccLCCSharePayloadsResource = new ClassPathResource("/process/voting/sendvote/control-component-LCC-share-payloads.json");
-		final ImmutableList<ControlComponentlCCSharePayload> ccLCCSharePayloads = objectMapper
+		final ImmutableList<ControlComponentlCCSharePayload> ccLCCSharePayloads = jsonMapper
 				.readValue(ccLCCSharePayloadsResource.getFile(), new TypeReference<>() {
 				});
 

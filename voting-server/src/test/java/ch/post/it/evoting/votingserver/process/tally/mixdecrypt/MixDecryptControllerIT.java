@@ -41,12 +41,11 @@ import org.junit.jupiter.api.TestMethodOrder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
 import org.springframework.http.MediaType;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
@@ -70,8 +69,11 @@ import ch.post.it.evoting.votingserver.TestDatabaseCleanUpService;
 import ch.post.it.evoting.votingserver.TestSigner;
 import ch.post.it.evoting.votingserver.process.ElectionEventService;
 
+import tools.jackson.databind.ObjectMapper;
+
 @DisplayName("MixDecryptOnlineController end to end integration test")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@AutoConfigureWebTestClient
 class MixDecryptControllerIT extends ArtemisSupport {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MixDecryptControllerIT.class);
@@ -280,28 +282,24 @@ class MixDecryptControllerIT extends ArtemisSupport {
 			LOGGER.debug("Message received. [correlationId: {}]", correlationId);
 
 			// Create response
-			try {
-				final MixDecryptOnlineRequestPayload payload = domainMapper.readValue(body, MixDecryptOnlineRequestPayload.class);
+			final MixDecryptOnlineRequestPayload payload = domainMapper.readValue(body, MixDecryptOnlineRequestPayload.class);
 
-				assert (payload.controlComponentShufflePayloads().size() == nodeId - 1);
+			assert (payload.controlComponentShufflePayloads().size() == nodeId - 1);
 
-				final ControlComponentBallotBoxPayload controlComponentBallotBoxPayload = controlComponentBallotBoxPayloads.get(nodeId - 1);
-				final ControlComponentShufflePayload controlComponentShufflePayload = mixnetShufflePayloads.get(nodeId - 1);
+			final ControlComponentBallotBoxPayload controlComponentBallotBoxPayload = controlComponentBallotBoxPayloads.get(nodeId - 1);
+			final ControlComponentShufflePayload controlComponentShufflePayload = mixnetShufflePayloads.get(nodeId - 1);
 
-				final byte[] responsePayload = domainMapper.writeValueAsBytes(
-						new MixDecryptOnlineResponsePayload(controlComponentBallotBoxPayload, controlComponentShufflePayload));
+			final byte[] responsePayload = domainMapper.writeValueAsBytes(
+					new MixDecryptOnlineResponsePayload(controlComponentBallotBoxPayload, controlComponentShufflePayload));
 
-				// Send response
-				jmsTemplate.convertAndSend(VOTING_SERVER_ADDRESS, responsePayload, jmsMessage -> {
-					jmsMessage.setJMSCorrelationID(correlationId);
-					jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, MixDecryptOnlineResponsePayload.class.getName());
-					jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
-					return jmsMessage;
-				});
-				LOGGER.debug("Response sent. [correlationId: {}]", correlationId);
-			} catch (final IOException e) {
-				LOGGER.error("Unexpected error.", e);
-			}
+			// Send response
+			jmsTemplate.convertAndSend(VOTING_SERVER_ADDRESS, responsePayload, jmsMessage -> {
+				jmsMessage.setJMSCorrelationID(correlationId);
+				jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, MixDecryptOnlineResponsePayload.class.getName());
+				jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+				return jmsMessage;
+			});
+			LOGGER.debug("Response sent. [correlationId: {}]", correlationId);
 		};
 	}
 

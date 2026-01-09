@@ -17,15 +17,11 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.AnyNestedCondition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
-
-import com.fasterxml.jackson.core.StreamReadConstraints;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
 
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamal;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory;
@@ -76,40 +72,27 @@ import ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowService;
 
 import reactor.util.retry.Retry;
 import reactor.util.retry.RetryBackoffSpec;
+import tools.jackson.core.StreamReadConstraints;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
+@EnableCaching
 public class SecureDataManagerConfig {
 	private static final Logger LOGGER = LoggerFactory.getLogger(SecureDataManagerConfig.class);
 
 	@Bean
-	public ObjectMapper objectMapper() {
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
-
-		objectMapper.tokenStreamFactory().setStreamReadConstraints(StreamReadConstraints
+	public JsonMapper jsonMapper() {
+		final StreamReadConstraints streamReadConstraints = StreamReadConstraints
 				.builder()
 				.maxStringLength(Integer.MAX_VALUE)
-				.build());
+				.build();
 
-		return objectMapper;
+		return DomainObjectMapper.getNewInstance(streamReadConstraints);
 	}
 
 	@Bean
 	public static PropertySourcesPlaceholderConfigurer propertyPlaceholderConfigurer() {
 		return new PropertySourcesPlaceholderConfigurer();
-	}
-
-	@Bean
-	public ObjectReader readerForDeserialization() {
-		final ObjectMapper mapper = mapperForDeserialization();
-		return mapper.reader();
-	}
-
-	private ObjectMapper mapperForDeserialization() {
-		final ObjectMapper mapper = new ObjectMapper();
-		mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-		mapper.disable(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES);
-		mapper.findAndRegisterModules();
-		return mapper;
 	}
 
 	@Bean

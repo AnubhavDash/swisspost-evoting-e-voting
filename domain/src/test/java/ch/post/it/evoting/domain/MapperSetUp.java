@@ -5,9 +5,9 @@ package ch.post.it.evoting.domain;
 
 import org.junit.jupiter.api.BeforeAll;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+
+import tools.jackson.databind.ObjectMapper;
 
 public class MapperSetUp {
 

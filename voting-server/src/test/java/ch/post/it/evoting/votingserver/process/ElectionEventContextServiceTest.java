@@ -20,8 +20,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
@@ -30,6 +28,8 @@ import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @Service
 class ElectionEventContextServiceTest {
@@ -46,7 +46,7 @@ class ElectionEventContextServiceTest {
 		final String electionEventId = electionEventContext.electionEventId();
 		final ElectionEventEntity electionEventEntity = new ElectionEventEntity(electionEventId, electionEventContextPayload.getEncryptionGroup());
 
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		final VerificationCardSetRepository verificationCardSetRepository = mock(VerificationCardSetRepository.class);
@@ -57,7 +57,7 @@ class ElectionEventContextServiceTest {
 		final VerificationCardSetService verificationCardSetService = spy(
 				new VerificationCardSetService(electionEventService, verificationCardSetRepository));
 		final BallotBoxService ballotBoxService = spy(
-				new BallotBoxService(objectMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
+				new BallotBoxService(mapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 
 		when(electionEventService.retrieveElectionEventEntity(anyString())).thenReturn(electionEventEntity);
 		when(electionEventContextRepository.save(any()))

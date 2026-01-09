@@ -8,15 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -28,10 +22,13 @@ import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
+
 @DisplayName("A controlComponentExtractedVerificationCardsPayload")
 class ControlComponentExtractedVerificationCardsPayloadTest {
 
-	private static final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
 
 	private static ControlComponentExtractedVerificationCardsPayload controlComponentExtractedVerificationCardsPayload;
 	private static String electionEventId;
@@ -41,7 +38,7 @@ class ControlComponentExtractedVerificationCardsPayloadTest {
 	private static ObjectNode rootNode;
 
 	@BeforeAll
-	static void setupAll() throws JsonProcessingException {
+	static void setupAll() {
 
 		// Create payload.
 		final ControlComponentExtractedVerificationCardsPayloadGenerator generator = new ControlComponentExtractedVerificationCardsPayloadGenerator();
@@ -64,14 +61,14 @@ class ControlComponentExtractedVerificationCardsPayloadTest {
 
 	@Test
 	@DisplayName("serialized gives expected json")
-	void serializePayload() throws JsonProcessingException {
+	void serializePayload() {
 		final String serializedPayload = mapper.writeValueAsString(controlComponentExtractedVerificationCardsPayload);
 		assertEquals(rootNode.toString(), serializedPayload);
 	}
 
 	@Test
 	@DisplayName("deserialized gives expected payload")
-	void deserializePayload() throws IOException {
+	void deserializePayload() {
 		final ControlComponentExtractedVerificationCardsPayload deserializedPayload = mapper.readValue(rootNode.toString(),
 				ControlComponentExtractedVerificationCardsPayload.class);
 		assertEquals(controlComponentExtractedVerificationCardsPayload, deserializedPayload);
@@ -79,7 +76,7 @@ class ControlComponentExtractedVerificationCardsPayloadTest {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original payload")
-	void cycle() throws IOException {
+	void cycle() {
 		final ControlComponentExtractedVerificationCardsPayload deserializedPayload =
 				mapper.readValue(mapper.writeValueAsString(controlComponentExtractedVerificationCardsPayload),
 						ControlComponentExtractedVerificationCardsPayload.class);

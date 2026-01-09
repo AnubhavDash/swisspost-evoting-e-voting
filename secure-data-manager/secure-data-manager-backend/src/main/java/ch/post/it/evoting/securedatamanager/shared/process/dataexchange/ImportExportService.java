@@ -34,7 +34,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
@@ -57,7 +57,7 @@ public class ImportExportService {
 	private static final String FILE_NAME_PARTIAL_PATTERN = "export-partial-[%s]-%s-%s.sdm"; // export-partial-[StepNumber]-{Seed}-{timestamp].sdm
 
 	private final String electionEventSeed;
-	private final ObjectMapper objectMapper;
+	private final JsonMapper jsonMapper;
 	private final PathResolver pathResolver;
 	private final CompressionService compressionService;
 	private final ElectionEventService electionEventService;
@@ -67,7 +67,7 @@ public class ImportExportService {
 	private final char[] importExportZipPassword;
 
 	public ImportExportService(
-			final ObjectMapper objectMapper,
+			final JsonMapper jsonMapper,
 			final PathResolver pathResolver,
 			final CompressionService compressionService,
 			final ElectionEventService electionEventService,
@@ -78,7 +78,7 @@ public class ImportExportService {
 			final String electionEventSeed,
 			@Value("${sdm.process.data-exchange.zip-password}")
 			final char[] importExportZipPassword) {
-		this.objectMapper = objectMapper;
+		this.jsonMapper = jsonMapper;
 		this.pathResolver = pathResolver;
 		this.compressionService = compressionService;
 		this.electionEventService = electionEventService;
@@ -189,7 +189,7 @@ public class ImportExportService {
 	private void createManifest(final String electionEventId, final int exchangeIndex, final Path zipDirectory) {
 		final ImportExportManifest manifest = new ImportExportManifest(electionEventId, electionEventSeed, exchangeIndex);
 		try {
-			Files.write(zipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST), objectMapper.writeValueAsBytes(manifest));
+			Files.write(zipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST), jsonMapper.writeValueAsBytes(manifest));
 		} catch (final IOException e) {
 			throw new UncheckedIOException(
 					String.format("Cannot write the manifest file. [electionEventId: %s, exchangeIndex: %s]", electionEventId, exchangeIndex), e);
@@ -198,7 +198,7 @@ public class ImportExportService {
 
 	private ImportExportManifest readManifest(final Path unzipDirectory) {
 		try {
-			return objectMapper.readValue(Files.readAllBytes(unzipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST)), ImportExportManifest.class);
+			return jsonMapper.readValue(Files.readAllBytes(unzipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST)), ImportExportManifest.class);
 		} catch (final IOException e) {
 			throw new UncheckedIOException(CANNOT_READ_MANIFEST_FILE_MESSAGE, e);
 		}
@@ -207,7 +207,7 @@ public class ImportExportService {
 	private void deleteDirectory(final Path directory) {
 		try {
 			FileSystemUtils.deleteRecursively(directory);
-		} catch (final IOException e) {
+		} catch (final IOException _) {
 			LOGGER.warn("Fail to remove directory. [directory: {}]", directory);
 		}
 	}
