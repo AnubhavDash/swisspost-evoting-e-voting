@@ -51,7 +51,8 @@ export async function getAuthenticationChallenge(
 	const EA_id: string = validateEA(extendedAuthenticationFactor, l_EA);
 
 	const hashService: HashService = new HashService();
-	const argon2Service: Argon2Service = new Argon2Service(Argon2Profile.LESS_MEMORY);
+	const randomService: RandomService = new RandomService();
+	const argon2Service: Argon2Service = new Argon2Service(randomService, Argon2Profile.LESS_MEMORY);
 	const base64Service: Base64Service = new Base64Service();
 
 	// Operation.

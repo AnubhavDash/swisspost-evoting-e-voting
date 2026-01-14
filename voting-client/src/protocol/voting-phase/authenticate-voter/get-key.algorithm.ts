@@ -22,6 +22,7 @@ import {ElGamalMultiRecipientPublicKey} from "crypto-primitives-ts/lib/esm/elgam
 import {byteArrayToInteger, stringToByteArray} from "crypto-primitives-ts/lib/esm/conversions";
 import {validateBase64String, validateUUID} from "../../../domain/validations/validations";
 import {validateSVK} from "../../../domain/validations/start-voting-key-validation";
+import {RandomService} from "crypto-primitives-ts/lib/esm/math/random_service";
 
 const VERIFICATION_CARD_KEYSTORE_MAX_LENGTH: number = 600;
 const VERIFICATION_CARD_KEYSTORE_MIN_LENGTH: number = 56;
@@ -59,8 +60,9 @@ export async function getKey(
 	const hashService: HashService = new HashService();
 	const base64Service: Base64Service = new Base64Service();
 	const symmetricService: SymmetricService = new SymmetricService();
+	const randomService: RandomService = new RandomService();
 	const nonceLength: number = SymmetricEncryptionAlgorithm.AES256_GCM_NOPADDING().nonceLength;
-	const argon2Service: Argon2Service = new Argon2Service(Argon2Profile.LESS_MEMORY);
+	const argon2Service: Argon2Service = new Argon2Service(randomService, Argon2Profile.LESS_MEMORY);
 	const saltLength: number = 16;
 
 	// Cross-checks.

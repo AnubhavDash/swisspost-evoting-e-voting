@@ -94,7 +94,6 @@
 			<artifactId>snakeyaml</artifactId>
 		</dependency>
 
-
 		<!-- DEV DEPENDENCIES -->
 
 		<!-- ch.post.evoting -->

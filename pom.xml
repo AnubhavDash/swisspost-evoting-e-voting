@@ -28,6 +28,8 @@
 	</modules>
 
 	<properties>
+		<hash-generator-maven-plugin.version>1.0.0.0-b0</hash-generator-maven-plugin.version>
+
 		<jacoco.version>0.8.14</jacoco.version>
 		<java.version>25</java.version>
 
@@ -35,7 +37,7 @@
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 		<maven.compiler.release>${java.version}</maven.compiler.release>
 
-		<maven-dependency-check.version>12.1.8</maven-dependency-check.version>
+		<maven-dependency-check.version>12.1.9</maven-dependency-check.version>
 		<maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
 
 		<maven-enforcer-plugin.version>3.6.2</maven-enforcer-plugin.version>
@@ -43,10 +45,10 @@
 		<maven-enforcer-plugin.requiredMavenVersion>[3.9.11]</maven-enforcer-plugin.requiredMavenVersion>
 		<maven-failsafe-plugin.version>3.5.4</maven-failsafe-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
-		<maven-release-plugin.version>3.1.1</maven-release-plugin.version>
-		<versions-maven-plugin.version>2.19.1</versions-maven-plugin.version>
+		<maven-release-plugin.version>3.2.0</maven-release-plugin.version>
+		<versions-maven-plugin.version>2.20.1</versions-maven-plugin.version>
 		<spring-boot-maven-plugin.version>4.0.0</spring-boot-maven-plugin.version>
-		<sonar-maven-plugin.version>5.5.0.6356</sonar-maven-plugin.version>
+		<sonar-maven-plugin.version>5.3.0.6276</sonar-maven-plugin.version>
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.build.outputTimestamp>2025-10-16T15:42:20+02:00</project.build.outputTimestamp>
@@ -154,7 +156,7 @@
 			<plugin>
 				<groupId>ch.post.it.evoting.hashgenerator</groupId>
 				<artifactId>hash-generator-maven-plugin</artifactId>
-				<version>1.0.0.0-b0</version>
+				<version>${hash-generator-maven-plugin.version}</version>
 				<executions>
 					<execution>
 						<goals>

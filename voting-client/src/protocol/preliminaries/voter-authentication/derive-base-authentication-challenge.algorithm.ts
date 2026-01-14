@@ -14,6 +14,7 @@ import {validateSVK} from "../../../domain/validations/start-voting-key-validati
 import {validateUUID} from "../../../domain/validations/validations";
 import {DeriveBaseAuthenticationChallengeContext} from "./derive-base-authentication-challenge.types";
 import {checkNotNull} from "crypto-primitives-ts/lib/esm/validation/preconditions";
+import {RandomService} from "crypto-primitives-ts/lib/esm/math/random_service";
 
 
 /**
@@ -54,7 +55,8 @@ export async function deriveBaseAuthenticationChallenge(
 	const EA_id: string = validateEA(extendedAuthenticationFactor, l_EA);
 
 	const hashService: HashService = new HashService();
-	const argon2Service: Argon2Service = new Argon2Service(Argon2Profile.LESS_MEMORY);
+	const randomService: RandomService = new RandomService();
+	const argon2Service: Argon2Service = new Argon2Service(randomService, Argon2Profile.LESS_MEMORY);
 	const base64Service: Base64Service = new Base64Service();
 
 	// Operation.
