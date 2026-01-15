@@ -26,6 +26,7 @@ import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCipherte
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
+import ch.post.it.evoting.cryptoprimitives.internal.math.TestRandomService;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
@@ -33,9 +34,13 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
+import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.symmetric.Symmetric;
 import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricFactory;
-import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
+import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
+import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivation;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivationFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
@@ -44,8 +49,28 @@ import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTableEnt
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
 
 @DisplayName("GenCMTableAlgorithm calling genCMTable with")
-class GenCMTableAlgorithmTest extends TestGroupSetup {
+class GenCMTableAlgorithmTest {
+	protected static final TestRandomService randomService = new TestRandomService();
+	protected static GqGroup gqGroup;
+	protected static GqGroupGenerator gqGroupGenerator;
+	protected static ElGamalGenerator elGamalGenerator;
+	protected static GqGroup otherGqGroup;
+	protected static GqGroupGenerator otherGqGroupGenerator;
+	protected static ElGamalGenerator otherGroupElGamalGenerator;
+	protected static ZqGroup zqGroup;
+	protected static ZqGroupGenerator zqGroupGenerator;
 
+	@BeforeAll
+	static void testGroupSetup() {
+		gqGroup = GroupTestData.getLargeGqGroup();
+		gqGroupGenerator = new GqGroupGenerator(gqGroup);
+		elGamalGenerator = new ElGamalGenerator(gqGroup);
+		otherGqGroup = GroupTestData.getDifferentGqGroup(gqGroup);
+		otherGqGroupGenerator = new GqGroupGenerator(otherGqGroup);
+		otherGroupElGamalGenerator = new ElGamalGenerator(otherGqGroup);
+		zqGroup = ZqGroup.sameOrderAs(gqGroup);
+		zqGroupGenerator = new ZqGroupGenerator(zqGroup);
+	}
 	private static final Random random = RandomFactory.createRandom();
 
 	private static GenCMTableAlgorithm genCMTableAlgorithm;
@@ -70,12 +95,12 @@ class GenCMTableAlgorithmTest extends TestGroupSetup {
 
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		final String electionEventId = uuidGenerator.generate();
-		final ImmutableList<CorrectnessInformation> correctnessInformation = new PrimesMappingTableGenerator().generate(n).pTable().stream()
+		final ImmutableList<CorrectnessInformation> correctnessInformation = new PrimesMappingTableGenerator(gqGroup).generate(n).pTable().stream()
 				.map(PrimesMappingTableEntry::correctnessInformation)
 				.collect(toImmutableList());
 		final int N_e = randomService.genRandomInteger(1, 10);
 		final ImmutableList<String> verificationCardIds = IntStream.range(0, N_e)
-				.mapToObj(i -> uuidGenerator.generate())
+				.mapToObj(_ -> uuidGenerator.generate())
 				.collect(toImmutableList());
 
 		genCMTableContext = new GenCMTableContext.Builder()
@@ -88,7 +113,7 @@ class GenCMTableAlgorithmTest extends TestGroupSetup {
 
 		final ElGamalMultiRecipientPrivateKey setupSecretKey = new ElGamalMultiRecipientPrivateKey(
 				IntStream.range(0, MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS)
-						.mapToObj(i -> zqGroupGenerator.genRandomZqElementMember())
+						.mapToObj(_ -> zqGroupGenerator.genRandomZqElementMember())
 						.collect(GroupVector.toGroupVector()));
 		final GroupVector<ElGamalMultiRecipientCiphertext, GqGroup> encryptedPreChoiceReturnCodes = elGamalGenerator.genRandomCiphertextVector(N_e,
 				n);
