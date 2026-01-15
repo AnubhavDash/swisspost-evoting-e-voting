@@ -57,9 +57,9 @@ public class GetMixnetInitialCiphertextsService {
 		checkNotNull(correlationId);
 		checkNotNull(controlComponentVotesHashPayloads);
 
-		checkArgument(controlComponentVotesHashPayloads.size() == ControlComponentNode.ids().size(),
+		checkArgument(controlComponentVotesHashPayloads.size() == ControlComponentNode.numberOfIds(),
 				"The Control Component Votes Hash Payloads must have %s elements.",
-				ControlComponentNode.ids().size());
+				ControlComponentNode.numberOfIds());
 
 		final ControlComponentVotesHashPayload controlComponentVotesHashPayload = controlComponentVotesHashPayloads.get(0);
 		final String electionEventId = controlComponentVotesHashPayload.getElectionEventId();

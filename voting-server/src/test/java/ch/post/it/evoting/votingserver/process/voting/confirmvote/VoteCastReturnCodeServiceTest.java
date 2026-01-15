@@ -4,6 +4,7 @@
 package ch.post.it.evoting.votingserver.process.voting.confirmvote;
 
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_CHOICE_RETURN_CODE_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -314,7 +315,7 @@ class VoteCastReturnCodeServiceTest {
 						controlComponentlVCCSharePayload3,
 						controlComponentlVCCSharePayload4));
 
-		final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(4, 5);
+		final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH, 5);
 		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
 
 		doReturn(0).when(verificationCardStateService).getNextConfirmationAttemptId(anyString());

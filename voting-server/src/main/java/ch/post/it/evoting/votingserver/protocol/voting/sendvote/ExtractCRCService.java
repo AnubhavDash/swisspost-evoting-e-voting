@@ -18,6 +18,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.domain.voting.sendvote.ControlComponentlCCSharePayload;
 import ch.post.it.evoting.domain.voting.sendvote.LongChoiceReturnCodeShare;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
+import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 import ch.post.it.evoting.votingserver.process.ElectionEventService;
@@ -79,7 +80,8 @@ public class ExtractCRCService {
 
 		// Retrieve short Choice Return Codes by combining CCR shares and looking up the Return Codes Mapping Table.
 		final PrimesMappingTable primesMappingTable = verificationCardService.getPrimesMappingTable(verificationCardId);
-		final ImmutableList<String> blankCorrectnessInformation = primesMappingTableAlgorithms.getBlankCorrectnessInformation(primesMappingTable);
+		final ImmutableList<CorrectnessInformation> blankCorrectnessInformation = primesMappingTableAlgorithms.getBlankCorrectnessInformation(
+				primesMappingTable);
 
 		final ImmutableList<GroupVector<GqElement, GqGroup>> lCCShares = controlComponentLCCSharePayloads.stream()
 				.map(ControlComponentlCCSharePayload::getLongChoiceReturnCodeShare)

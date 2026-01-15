@@ -41,10 +41,10 @@ public record DisputeResolverInput(
 		checkNotNull(controlComponentExtractedVerificationCardsPayloads);
 
 		// Check that the number of payloads matches the number of control component nodes.
-		checkArgument(controlComponentExtractedElectionEventPayloads.size() == ControlComponentNode.ids().size(),
+		checkArgument(controlComponentExtractedElectionEventPayloads.size() == ControlComponentNode.numberOfIds(),
 				"The number of control component extracted election event payloads must match the number of control component nodes.");
 
-		checkArgument(controlComponentExtractedVerificationCardsPayloads.size() == ControlComponentNode.ids().size(),
+		checkArgument(controlComponentExtractedVerificationCardsPayloads.size() == ControlComponentNode.numberOfIds(),
 				"The number of control component extracted verification cards payloads must match the number of control component nodes.");
 
 		// Check that the payloads do not contain duplicate node ids.

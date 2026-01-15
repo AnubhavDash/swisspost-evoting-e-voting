@@ -37,6 +37,7 @@ import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.tally.BallotBoxStatus;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.common.SafePasswordHolder;
+import ch.post.it.evoting.evotinglibraries.domain.election.ActualVotingOption;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
@@ -246,7 +247,7 @@ public class MixOfflineFacade {
 			final ProcessPlaintextsOutput processPlaintextsOutput) {
 
 		final GroupVector<GroupVector<PrimeGqElement, GqGroup>, GqGroup> encodedSelectedVotingOptions = processPlaintextsOutput.getListOfDecryptedVotes();
-		final ImmutableList<ImmutableList<String>> actualSelectedVotingOptions = processPlaintextsOutput.getListOfDecodedVotes();
+		final ImmutableList<ImmutableList<ActualVotingOption>> actualSelectedVotingOptions = processPlaintextsOutput.getListOfDecodedVotes();
 		final ImmutableList<ImmutableList<String>> decodedWriteInVotes = processPlaintextsOutput.getListOfDecodedWriteIns();
 
 		final TallyComponentVotesPayload tallyComponentVotesPayload = new TallyComponentVotesPayload(encryptionGroup, electionEventId, ballotBoxId,

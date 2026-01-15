@@ -46,7 +46,8 @@ public class DeriveCredentialIdAlgorithm {
 	 * @return the derived credentialID<sub>id</sub>.
 	 * @throws NullPointerException      if any parameter is null.
 	 * @throws IllegalArgumentException  if the Start Voting Key's size is not
-	 *                                   l<sub>SVK</sub>={@value ch.post.it.evoting.evotinglibraries.domain.common.Constants#SVK_LENGTH}.
+	 *                                   l<sub>SVK</sub>={@value
+	 *                                   ch.post.it.evoting.evotinglibraries.domain.common.Constants#START_VOTING_KEY_LENGTH}.
 	 * @throws FailedValidationException if the election event id is not a valid UUID or the start voting key is not a valid Base32 string.
 	 */
 	@SuppressWarnings("java:S117")

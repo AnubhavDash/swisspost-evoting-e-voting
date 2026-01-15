@@ -4,6 +4,7 @@
 package ch.post.it.evoting.securedatamanager.setup.process.precompute;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BIRTH_YEAR;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SIGNING_KEY_LENGTH;
@@ -287,7 +288,7 @@ class VerificationCardSetPreComputationPersistenceServiceTest {
 					ElectionSetupUtils.genStartVotingKey(),
 					ElectionSetupUtils.genStartVotingKey(),
 					ElectionSetupUtils.genStartVotingKey());
-			final ImmutableList<String> ballotCastingKeys = random.genUniqueDecimalStrings(9, 3);
+			final ImmutableList<String> ballotCastingKeys = random.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH, 3);
 			final ElGamalMultiRecipientKeyPair keyPair = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, 1, RandomFactory.createRandom());
 			final ImmutableList<ElGamalMultiRecipientKeyPair> keyPairs = Stream.generate(() -> keyPair).limit(3).collect(toImmutableList());
 			final ImmutableList<String> allowList = ImmutableList.of("+ivmzla8ALXHkq4ssfQU9wlE8GvwUOHFDik3MYW5D4I=",

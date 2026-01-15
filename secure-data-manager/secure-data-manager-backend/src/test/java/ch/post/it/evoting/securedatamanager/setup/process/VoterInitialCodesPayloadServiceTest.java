@@ -4,6 +4,7 @@
 package ch.post.it.evoting.securedatamanager.setup.process;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.CONFIG_FILE_NAME_VOTER_INITIAL_CODES_PAYLOAD;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -81,7 +82,7 @@ class VoterInitialCodesPayloadServiceTest {
 				ElectionSetupUtils.genStartVotingKey(),
 				ElectionSetupUtils.genStartVotingKey());
 		final ImmutableList<String> extendedAuthenticationFactor = random.genUniqueDecimalStrings(8, NUMBER_OF_VOTER_INITIAL_CODES);
-		final ImmutableList<String> BCKs = random.genUniqueDecimalStrings(9, NUMBER_OF_VOTER_INITIAL_CODES);
+		final ImmutableList<String> BCKs = random.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH, NUMBER_OF_VOTER_INITIAL_CODES);
 
 		final ImmutableList<VoterInitialCodes> voterInitialCodes = IntStream.range(0, NUMBER_OF_VOTER_INITIAL_CODES)
 				.mapToObj(i -> new VoterInitialCodes(

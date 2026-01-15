@@ -63,7 +63,7 @@ class DisputeResolverInputTest {
 	@DisplayName("unexpected number of control component extracted election event payloads throws an IllegalArgumentException.")
 	void instantiateFailsWhenUnexpectedNumberOfElectionEventPayloads() {
 		final ImmutableList<ControlComponentExtractedElectionEventPayload> unexpectedElectionEventPayloads = controlComponentExtractedElectionEventPayloads.stream()
-				.limit(ControlComponentNode.ids().size() - 1)
+				.limit(ControlComponentNode.numberOfIds() - 1)
 				.collect(toImmutableList());
 
 		final IllegalArgumentException illegalArgumentException = assertThrows(IllegalArgumentException.class, () -> new DisputeResolverInput(
@@ -79,7 +79,7 @@ class DisputeResolverInputTest {
 	@DisplayName("unexpected number of control component extracted verification cards payloads throws an IllegalArgumentException.")
 	void instantiateFailsWhenUnexpectedNumberOfVerificationCardsPayloads() {
 		final ImmutableList<ControlComponentExtractedVerificationCardsPayload> unexpectedVerificationCardsPayloads = controlComponentExtractedVerificationCardsPayloads.stream()
-				.limit(ControlComponentNode.ids().size() - 1)
+				.limit(ControlComponentNode.numberOfIds() - 1)
 				.collect(toImmutableList());
 
 		final IllegalArgumentException illegalArgumentException = assertThrows(IllegalArgumentException.class, () -> new DisputeResolverInput(
@@ -97,7 +97,7 @@ class DisputeResolverInputTest {
 		final ImmutableList<ControlComponentExtractedElectionEventPayload> duplicatedPayloads =
 				Stream.concat(
 						Stream.of(controlComponentExtractedElectionEventPayloads.getFirst()),
-						controlComponentExtractedElectionEventPayloads.stream().limit(ControlComponentNode.ids().size() - 1)
+						controlComponentExtractedElectionEventPayloads.stream().limit(ControlComponentNode.numberOfIds() - 1)
 				).collect(toImmutableList());
 
 		final IllegalArgumentException illegalArgumentException = assertThrows(IllegalArgumentException.class, () -> new DisputeResolverInput(
@@ -115,7 +115,7 @@ class DisputeResolverInputTest {
 		final ImmutableList<ControlComponentExtractedVerificationCardsPayload> duplicatedPayloads =
 				Stream.concat(
 						Stream.of(controlComponentExtractedVerificationCardsPayloads.getFirst()),
-						controlComponentExtractedVerificationCardsPayloads.stream().limit(ControlComponentNode.ids().size() - 1)
+						controlComponentExtractedVerificationCardsPayloads.stream().limit(ControlComponentNode.numberOfIds() - 1)
 				).collect(toImmutableList());
 
 		final IllegalArgumentException illegalArgumentException = assertThrows(IllegalArgumentException.class, () -> new DisputeResolverInput(

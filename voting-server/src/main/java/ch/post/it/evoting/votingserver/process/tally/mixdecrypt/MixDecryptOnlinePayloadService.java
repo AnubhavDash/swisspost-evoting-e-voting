@@ -116,7 +116,7 @@ public class MixDecryptOnlinePayloadService {
 
 		LOGGER.info("Retrieved ControlComponentBallotBoxPayloadEntities for ballot box. [ballotBoxId: {}]", ballotBoxId);
 
-		if (controlComponentBallotBoxPayloadEntities.size() != ControlComponentNode.ids().size()) {
+		if (controlComponentBallotBoxPayloadEntities.size() != ControlComponentNode.numberOfIds()) {
 			return Optional.empty();
 		}
 
@@ -128,7 +128,7 @@ public class MixDecryptOnlinePayloadService {
 
 		LOGGER.info("Retrieved ControlComponentShufflePayloadEntities for ballot box. [ballotBoxId: {}]", ballotBoxId);
 
-		if (shufflePayloadEntities.size() != ControlComponentNode.ids().size()) {
+		if (shufflePayloadEntities.size() != ControlComponentNode.numberOfIds()) {
 			return Optional.empty();
 		}
 

@@ -4,7 +4,7 @@
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -414,7 +414,7 @@ class CombineEncLongCodeSharesInputTest extends TestGroupSetup {
 	}
 
 	private static Stream<Arguments> provideOtherCCSizeArguments() {
-		final int otherSize = ControlComponentNode.ids().size() + 1;
+		final int otherSize = ControlComponentNode.numberOfIds() + 1;
 		final GroupVector<GroupVector<ElGamalMultiRecipientPublicKey, GqGroup>, GqGroup> otherSizePublicKeyVectors = Stream.generate(
 						() -> Stream.generate(() -> elGamalGenerator.genRandomPublicKey(1))
 								.limit(numberOfEligibleVoters)

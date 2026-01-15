@@ -28,6 +28,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.PrimeGqElement;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.election.ActualVotingOption;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.tally.TallyComponentVotesPayload;
@@ -41,7 +42,7 @@ class TallyComponentVotesServiceTest {
 
 	private static TallyComponentVotesService tallyComponentVotesService;
 	private static GroupVector<GroupVector<PrimeGqElement, GqGroup>, GqGroup> votes;
-	private static ImmutableList<ImmutableList<String>> decodedVotes;
+	private static ImmutableList<ImmutableList<ActualVotingOption>> decodedVotes;
 	private static ImmutableList<ImmutableList<String>> decodedWriteIns;
 
 	@BeforeAll
@@ -58,7 +59,7 @@ class TallyComponentVotesServiceTest {
 		votes = GroupVector.of(GroupVector.from(primeGroupMembers), GroupVector.from(primeGroupMembers));
 		decodedVotes = votes.stream()
 				.map(actualSelectedVotingOption -> actualSelectedVotingOption.stream()
-						.map(v -> "124124aa|154153")
+						.map(v -> new ActualVotingOption("124124aa|154153"))
 						.collect(toImmutableList()))
 				.collect(toImmutableList());
 		decodedWriteIns = votes.stream()

@@ -67,17 +67,17 @@ public class PathService {
 		controlComponentExtractedElectionEventPayloadsPaths = inputDirectoryFiles.stream()
 				.filter(filePath -> filePath.getFileName().toString().matches(CONTROL_COMPONENT_EXTRACTED_ELECTION_EVENT_PAYLOAD_NAME_REGEX))
 				.collect(toImmutableList());
-		checkState(controlComponentExtractedElectionEventPayloadsPaths.size() == ControlComponentNode.ids().size(),
+		checkState(controlComponentExtractedElectionEventPayloadsPaths.size() == ControlComponentNode.numberOfIds(),
 				"There must be exactly one control component extracted election event payload for each control component node. [expected: %s, found: %s]",
-				ControlComponentNode.ids().size(), controlComponentExtractedElectionEventPayloadsPaths.size());
+				ControlComponentNode.numberOfIds(), controlComponentExtractedElectionEventPayloadsPaths.size());
 
 		// Validate that the input directory contains the expected control component extracted verification cards payloads.
 		controlComponentExtractedVerificationCardsPayloadsPaths = inputDirectoryFiles.stream()
 				.filter(filePath -> filePath.getFileName().toString().matches(CONTROL_COMPONENT_EXTRACTED_VERIFICATION_CARDS_PAYLOAD_NAME_REGEX))
 				.collect(toImmutableList());
-		checkState(controlComponentExtractedVerificationCardsPayloadsPaths.size() == ControlComponentNode.ids().size(),
+		checkState(controlComponentExtractedVerificationCardsPayloadsPaths.size() == ControlComponentNode.numberOfIds(),
 				"There must be exactly one control component extracted verification cards payload for each control component node. [expected: %s, found: %s]",
-				ControlComponentNode.ids().size(), controlComponentExtractedVerificationCardsPayloadsPaths.size());
+				ControlComponentNode.numberOfIds(), controlComponentExtractedVerificationCardsPayloadsPaths.size());
 
 		// Validate that the output directory does not already contain the dispute resolver resolved confirmed votes payload file.
 		disputeResolverResolvedConfirmedVotesPayloadPath = validatedOutputDirectory.resolve(DISPUTE_RESOLVER_RESOLVED_CONFIRMED_VOTES_PAYLOAD_NAME);

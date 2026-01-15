@@ -147,7 +147,7 @@ public class DownloadEncryptedLongReturnCodeSharesService {
 		return flux.bufferUntil(_ -> {
 					final long requestPayloadSize = setupComponentVerificationDataPayloadFileRepository.getPayloadSize(electionEventId,
 							verificationCardSetId);
-					final long responsePayloadSize = ControlComponentNode.ids().size() * requestPayloadSize;
+					final long responsePayloadSize = ControlComponentNode.numberOfIds() * requestPayloadSize;
 					final long actualConsumption = consumedBytes.addAndGet(responsePayloadSize);
 					if (actualConsumption > maxSize) {
 						LOGGER.debug("size limit reached, cutting the flux after this element [actualConsumption: {}, limit: {}]", actualConsumption,

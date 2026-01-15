@@ -83,7 +83,7 @@ public class MixDecryptService {
 				nodeId, electionEventId, ballotBoxId, correlationId);
 
 		// Check mixing progress
-		if (nodeId < ControlComponentNode.ids().size()) {
+		if (nodeId < ControlComponentNode.numberOfIds()) {
 
 			// Prepare request for the next node
 			final ImmutableList<ControlComponentShufflePayload> shufflePayloads = mixDecryptOnlinePayloadService.getControlComponentShufflePayloadsOrderByNodeId(

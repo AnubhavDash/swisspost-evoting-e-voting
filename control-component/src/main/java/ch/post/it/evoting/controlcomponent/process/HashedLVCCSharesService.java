@@ -46,8 +46,8 @@ public class HashedLVCCSharesService {
 			final boolean isVerified) {
 		validateUUID(verificationCardId);
 		checkNotNull(controlComponenthlVCCPayloads);
-		checkArgument(controlComponenthlVCCPayloads.size() == ControlComponentNode.ids().size(),
-				"There must be %s hashed Long Vote Cast Return Code shares.", ControlComponentNode.ids().size());
+		checkArgument(controlComponenthlVCCPayloads.size() == ControlComponentNode.numberOfIds(),
+				"There must be %s hashed Long Vote Cast Return Code shares.", ControlComponentNode.numberOfIds());
 
 		final ImmutableList<String> hashedLVCCShares = controlComponenthlVCCPayloads.stream()
 				.map(ControlComponenthlVCCSharePayload::getHashLongVoteCastReturnCodeShare)

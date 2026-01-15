@@ -22,6 +22,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.symmetric.Symmetric;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivation;
+import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTable;
 
 /**
@@ -72,7 +73,7 @@ public class ExtractCRCAlgorithm {
 		final GqGroup p_q_g = context.encryptionGroup();
 		final String ee = context.electionEventId();
 		final String vc_id = context.verificationCardId();
-		final ImmutableList<String> tau_hat = context.blankCorrectnessInformation();
+		final ImmutableList<CorrectnessInformation> tau_hat = context.blankCorrectnessInformation();
 
 		// Input.
 		final ImmutableList<GroupVector<GqElement, GqGroup>> lCC_j_id_vector = input.longChoiceReturnCodeShares();
@@ -92,8 +93,7 @@ public class ExtractCRCAlgorithm {
 					.map(lCC_j_id -> lCC_j_id.get(final_i))
 					.reduce(identity, GqElement::multiply);
 
-			final ImmutableByteArray lCC_id_i = hash.recursiveHash(pC_id_i, HashableString.from(vc_id), HashableString.from(ee),
-					HashableString.from(tau_hat.get(i)));
+			final ImmutableByteArray lCC_id_i = hash.recursiveHash(pC_id_i, HashableString.from(vc_id), HashableString.from(ee), tau_hat.get(i));
 
 			final String key = base64.base64Encode(hash.recursiveHash(lCC_id_i));
 

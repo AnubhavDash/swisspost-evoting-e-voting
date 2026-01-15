@@ -45,7 +45,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.agr
 @DisplayName("verifySetupComponentPublicKeys with")
 class VerifySetupComponentPublicKeysServiceTest {
 
-	private static final int NODE_ID = ControlComponentNode.ONE.id();
+	private static final int NODE_ID = ControlComponentNode.first().id();
 
 	private static String electionEventId;
 	private static GqGroup encryptionGroup;

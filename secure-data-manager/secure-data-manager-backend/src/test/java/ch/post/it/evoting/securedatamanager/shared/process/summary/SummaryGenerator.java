@@ -4,10 +4,10 @@
 package ch.post.it.evoting.securedatamanager.shared.process.summary;
 
 import static ch.post.it.evoting.cryptoprimitives.math.RandomFactory.createRandom;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_ACTUAL_VOTING_OPTION_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_XS_TOKEN_LENGTH;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -334,7 +334,7 @@ public class SummaryGenerator {
 	}
 
 	public CandidatePositionSummary generateCandidatePositionSummary() {
-		final int length = random.genRandomInteger(MAXIMUM_ACTUAL_VOTING_OPTION_LENGTH) + 1;
+		final int length = random.genRandomInteger(MAXIMUM_XS_TOKEN_LENGTH) + 1;
 		final String candidateIdentification = random.genRandomString(length, Base16Alphabet.getInstance());
 
 		return new CandidatePositionSummary(candidateIdentification);

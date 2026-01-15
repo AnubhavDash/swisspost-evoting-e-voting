@@ -112,8 +112,8 @@ class SetupTallyEBServiceTest {
 				() -> setupTallyEBService.setupTallyEB(electionEventContextPayload, electoralBoardMembersPasswords,
 						tooFewControlComponentPublicKeys));
 
-		final String expected = String.format("Wrong number of control component public keys. [expected: %s, actual: %s]", ControlComponentNode.ids(),
-				tooFewControlComponentPublicKeys.size());
+		final String expected = String.format("Wrong number of control component public keys. [expected: %s, actual: %s]",
+				ControlComponentNode.numberOfIds(), tooFewControlComponentPublicKeys.size());
 		assertEquals(expected, Throwables.getRootCause(exception).getMessage());
 	}
 

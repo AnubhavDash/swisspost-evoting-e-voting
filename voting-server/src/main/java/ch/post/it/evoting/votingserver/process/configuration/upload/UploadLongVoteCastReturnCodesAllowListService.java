@@ -67,7 +67,7 @@ public class UploadLongVoteCastReturnCodesAllowListService {
 			final ImmutableList<LongVoteCastReturnCodesAllowListResponsePayload> longVoteCastReturnCodesAllowListResponsePayloads) {
 		checkNotNull(correlationId);
 		checkNotNull(longVoteCastReturnCodesAllowListResponsePayloads);
-		checkArgument(longVoteCastReturnCodesAllowListResponsePayloads.size() == ControlComponentNode.ids().size());
+		checkArgument(longVoteCastReturnCodesAllowListResponsePayloads.size() == ControlComponentNode.numberOfIds());
 
 		final String contextId = ContextIdExtractor.extract(longVoteCastReturnCodesAllowListResponsePayloads.get(0));
 

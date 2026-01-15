@@ -36,8 +36,8 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.utils.Conversions;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivation;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivationFactory;
+import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.common.Constants;
 
 @DisplayName("ExtractVCC algorithm calling extractVCC with")
 class ExtractVCCAlgorithmTest extends TestGroupSetup {
@@ -73,7 +73,7 @@ class ExtractVCCAlgorithmTest extends TestGroupSetup {
 		extractVCCContext = new ExtractVCCContext(gqGroup, electionEventId, verificationCardId);
 
 		final GroupVector<GqElement, GqGroup> longVoteCastReturnCodeShares = gqGroupGenerator.genRandomGqElementVector(
-				Constants.NUMBER_OF_CONTROL_COMPONENTS);
+				ControlComponentNode.numberOfIds());
 		final String encodedLVCC = getEncodedLVCC(gqGroup, longVoteCastReturnCodeShares, verificationCardId, electionEventId);
 		extractVCCInput = new ExtractVCCInput(longVoteCastReturnCodeShares,
 				hashedLongReturnCode -> Optional.of(encodedLVCC));

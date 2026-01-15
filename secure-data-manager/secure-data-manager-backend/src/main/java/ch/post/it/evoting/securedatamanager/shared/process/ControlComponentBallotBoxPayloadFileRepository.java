@@ -57,7 +57,7 @@ public class ControlComponentBallotBoxPayloadFileRepository {
 		checkNotNull(controlComponentBallotBoxPayloads);
 
 		final int numberOfPayloads = controlComponentBallotBoxPayloads.size();
-		final int expectedNumberOfPayloads = ControlComponentNode.ids().size();
+		final int expectedNumberOfPayloads = ControlComponentNode.numberOfIds();
 		checkArgument(numberOfPayloads == expectedNumberOfPayloads, "Wrong number of payload to save. [actual: %s, expected: %s]", numberOfPayloads,
 				expectedNumberOfPayloads);
 

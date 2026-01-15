@@ -3,6 +3,7 @@
  */
 package ch.post.it.evoting.votingserver.process.voting;
 
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateBase64Encoded;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
@@ -32,7 +33,7 @@ public record AuthenticationChallenge(String derivedVoterIdentifier, String deri
 									  @JsonDeserialize(using = BigIntegerDeserializer.class)
 									  BigInteger authenticationNonce) implements HashableList {
 
-	private static final int l_HB64 = 44;
+	private static final int l_HB64 = BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 
 	/**
 	 * @throws NullPointerException      if any parameter is null.

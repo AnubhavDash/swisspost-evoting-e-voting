@@ -126,7 +126,8 @@ public class SetupTallyEBAlgorithm {
 
 		final AuxiliaryInformation i_aux_CCM = AuxiliaryInformation.of(hContext, "SetupTallyCCM");
 
-		final VerifyCCSchnorrProofsContext verifyCCSchnorrProofsContext = new VerifyCCSchnorrProofsContext(p_q_g, ControlComponentNode.ids().size(),
+		final VerifyCCSchnorrProofsContext verifyCCSchnorrProofsContext = new VerifyCCSchnorrProofsContext(p_q_g,
+				ControlComponentNode.numberOfIds(),
 				delta_max);
 		final VerifyCCSchnorrProofsInput verifyCCSchnorrProofsInput = new VerifyCCSchnorrProofsInput(EL_pk_vector, pi_ELpk_vector, i_aux_CCM);
 		final boolean VerifSch = verifyCCSchnorrProofsAlgorithm.verifyCCSchnorrProofs(verifyCCSchnorrProofsContext, verifyCCSchnorrProofsInput);

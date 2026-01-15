@@ -135,7 +135,7 @@ public class BroadcastIntegrationTestService {
 				final long count = StreamSupport.stream(inProgressMessageRepository.findAll().spliterator(), false)
 						.filter(ipm -> ipm.getCorrelationId().equals(correlationId))
 						.count();
-				if (count == ControlComponentNode.ids().size()) {
+				if (count == ControlComponentNode.numberOfIds()) {
 					future.complete(true);
 				}
 			}, 0, 100, TimeUnit.MILLISECONDS);

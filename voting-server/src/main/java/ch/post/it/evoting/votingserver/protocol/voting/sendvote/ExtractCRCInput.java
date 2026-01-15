@@ -5,8 +5,7 @@ package ch.post.it.evoting.votingserver.protocol.voting.sendvote;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 import static ch.post.it.evoting.cryptoprimitives.utils.Validations.allEqual;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.NUMBER_OF_CONTROL_COMPONENTS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -16,6 +15,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
+import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTable;
 
@@ -40,7 +40,7 @@ public record ExtractCRCInput(ImmutableList<GroupVector<GqElement, GqGroup>> lon
 	 *                                       <li>The {@code longChoiceReturnCodeShares} size is not {@value ch.post.it.evoting.evotinglibraries.domain.common.Constants#NUMBER_OF_CONTROL_COMPONENTS}.</li>
 	 *                                       <li>The GqGroup of each GroupVector of {@code longChoiceReturnCodeShares} is not the same.</li>
 	 *                                       <li>Not all GroupVectors of {@code longChoiceReturnCodeShares} have the same size.</li>
-	 *                                       <li>Not all GroupVectors of {@code longChoiceReturnCodeShares} size are in range [1, {@value ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants#MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS}].</li>
+	 *                                       <li>Not all GroupVectors of {@code longChoiceReturnCodeShares} size are in range [1, {@value ch.post.it.evoting.evotinglibraries.domain.common.Constants#MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS}].</li>
 	 *                                   </ul>
 	 * @throws FailedValidationException if the verification card id is not a valid UUID.
 	 */
@@ -48,8 +48,9 @@ public record ExtractCRCInput(ImmutableList<GroupVector<GqElement, GqGroup>> lon
 		checkNotNull(longChoiceReturnCodeShares);
 		checkNotNull(returnCodesMappingTable);
 
-		checkArgument(longChoiceReturnCodeShares.size() == NUMBER_OF_CONTROL_COMPONENTS,
-				String.format("There must be long Choice Return Code shares from %s control-components.", NUMBER_OF_CONTROL_COMPONENTS));
+		checkArgument(longChoiceReturnCodeShares.size() == ControlComponentNode.numberOfIds(),
+				String.format("There must be long Choice Return Code shares from %s control-components.",
+						ControlComponentNode.numberOfIds()));
 
 		// Cross-checks.
 		checkArgument(allEqual(longChoiceReturnCodeShares.stream(), GroupVector::size),

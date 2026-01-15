@@ -46,8 +46,8 @@ public class GenVerCardSetKeysService {
 			final ImmutableList<ControlComponentPublicKeys> controlComponentPublicKeys) {
 		checkNotNull(electionEventContextPayload);
 		checkNotNull(controlComponentPublicKeys);
-		checkArgument(controlComponentPublicKeys.size() == ControlComponentNode.ids().size(),
-				"Wrong number of control component public keys. [expected: %s, actual: %s]", ControlComponentNode.ids(),
+		checkArgument(controlComponentPublicKeys.size() == ControlComponentNode.numberOfIds(),
+				"Wrong number of control component public keys. [expected: %s, actual: %s]", ControlComponentNode.numberOfIds(),
 				controlComponentPublicKeys.size());
 
 		final GqGroup encryptionGroup = electionEventContextPayload.getEncryptionGroup();

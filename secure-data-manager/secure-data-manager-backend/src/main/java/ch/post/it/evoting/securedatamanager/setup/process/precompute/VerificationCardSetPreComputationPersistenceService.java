@@ -8,6 +8,7 @@ import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BIRTH_
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.EXTENDED_AUTHENTICATION_FACTORS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
+import static ch.post.it.evoting.securedatamanager.setup.Constants.VERIFICATION_CARD_SET_PREFIX;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -272,8 +273,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 	private ImmutableList<VoterType> getVotersFromConfigurationAnonymized(final VerificationCardSetEntity verificationCardSetEntity,
 			final Configuration configuration) {
 
-		final String authorizationIdentification = verificationCardSetEntity.getAlias()
-				.substring(ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSet.PREFIX.length());
+		final String authorizationIdentification = verificationCardSetEntity.getAlias().substring(VERIFICATION_CARD_SET_PREFIX.length());
 
 		// Get the voters for the corresponding authorization identification
 		return configuration.getRegister().getVoter().stream()

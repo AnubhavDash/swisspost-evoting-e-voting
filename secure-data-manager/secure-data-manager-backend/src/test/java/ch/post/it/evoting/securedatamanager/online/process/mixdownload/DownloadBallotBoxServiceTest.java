@@ -143,7 +143,7 @@ class DownloadBallotBoxServiceTest extends TestGroupSetup {
 			sut.download(electionEventId, ballotBoxId);
 
 			verify(ballotBoxService).hasStatus(any(), any());
-			final int n_NODE_IDS = ControlComponentNode.ids().size();
+			final int n_NODE_IDS = ControlComponentNode.numberOfIds();
 			verify(controlComponentShufflePayloadFileRepository, times(n_NODE_IDS)).savePayload(any());
 			verify(ballotBoxService).updateStatus(any(), any());
 		}

@@ -126,7 +126,8 @@ class CombinedControlComponentPartialDecryptPayloadTest extends MapperSetUp {
 
 		final IllegalArgumentException exceptionTooSmallList = assertThrows(IllegalArgumentException.class,
 				() -> new CombinedControlComponentPartialDecryptPayload(payloads));
-		assertEquals(String.format("There must be exactly %s %ss.", ControlComponentNode.ids().size(), payloads.get(0).getClass().getSimpleName()),
+		assertEquals(String.format("There must be exactly %s %ss.", ControlComponentNode.numberOfIds(),
+						payloads.get(0).getClass().getSimpleName()),
 				Throwables.getRootCause(exceptionTooSmallList).getMessage());
 	}
 

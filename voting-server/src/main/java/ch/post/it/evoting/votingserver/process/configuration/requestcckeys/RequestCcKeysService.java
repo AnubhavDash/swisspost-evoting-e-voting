@@ -88,7 +88,7 @@ public class RequestCcKeysService {
 		checkNotNull(correlationId);
 		checkNotNull(controlComponentPublicKeysPayloads);
 
-		checkArgument(controlComponentPublicKeysPayloads.size() == ControlComponentNode.ids().size());
+		checkArgument(controlComponentPublicKeysPayloads.size() == ControlComponentNode.numberOfIds());
 
 		responseCompletionService.notifyResponseCompleted(correlationId, controlComponentPublicKeysPayloads);
 

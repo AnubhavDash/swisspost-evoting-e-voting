@@ -78,7 +78,8 @@ public class GenVerCardSetKeysAlgorithm {
 				psi_max);
 
 		// Operation.
-		final VerifyCCSchnorrProofsContext verifyCCSchnorrProofsContext = new VerifyCCSchnorrProofsContext(p_q_g, ControlComponentNode.ids().size(),
+		final VerifyCCSchnorrProofsContext verifyCCSchnorrProofsContext = new VerifyCCSchnorrProofsContext(p_q_g,
+				ControlComponentNode.numberOfIds(),
 				psi_max);
 		final VerifyCCSchnorrProofsInput verifyCCSchnorrProofsInput = new VerifyCCSchnorrProofsInput(pk_CCR, pi_pkCCR,
 				AuxiliaryInformation.of(ee, "GenKeysCCR"));

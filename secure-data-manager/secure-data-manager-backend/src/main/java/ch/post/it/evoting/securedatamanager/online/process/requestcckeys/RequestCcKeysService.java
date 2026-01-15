@@ -98,9 +98,9 @@ public class RequestCcKeysService {
 				electionEventId);
 
 		// Check the consistency of the Control component public keys.
-		checkState(controlComponentPublicKeysPayloads.size() == ControlComponentNode.ids().size(),
+		checkState(controlComponentPublicKeysPayloads.size() == ControlComponentNode.numberOfIds(),
 				"There number of Control Component public keys payloads expected is incorrect. [received: %s, expected: %s, electionEventId: %s]",
-				controlComponentPublicKeysPayloads.size(), ControlComponentNode.ids().size(), electionEventId);
+				controlComponentPublicKeysPayloads.size(), ControlComponentNode.numberOfIds(), electionEventId);
 
 		final ImmutableSet<Integer> payloadNodeIds = controlComponentPublicKeysPayloads.stream()
 				.map(ControlComponentPublicKeysPayload::getControlComponentPublicKeys)

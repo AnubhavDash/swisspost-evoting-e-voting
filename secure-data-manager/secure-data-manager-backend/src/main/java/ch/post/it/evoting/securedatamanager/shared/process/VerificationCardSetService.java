@@ -33,7 +33,7 @@ public class VerificationCardSetService {
 
 	public ImmutableList<VerificationCardSetEntity> getVerificationCardSets(final String electionEventId) {
 		validateUUID(electionEventId);
-		return  ImmutableList.from(verificationCardSetRepository.findByElectionEventId(electionEventId));
+		return ImmutableList.from(verificationCardSetRepository.findByElectionEventId(electionEventId));
 	}
 
 	public ImmutableList<VerificationCardSetEntity> getVerificationCardSets(final Status status) {

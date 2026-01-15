@@ -4,7 +4,7 @@
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -39,6 +39,9 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivation;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivationFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
+import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTableEntry;
+import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
 
 @DisplayName("GenCMTableAlgorithm calling genCMTable with")
 class GenCMTableAlgorithmTest extends TestGroupSetup {
@@ -67,8 +70,8 @@ class GenCMTableAlgorithmTest extends TestGroupSetup {
 
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		final String electionEventId = uuidGenerator.generate();
-		final ImmutableList<String> correctnessInformation = IntStream.range(0, n)
-				.mapToObj(i -> uuidGenerator.generate())
+		final ImmutableList<CorrectnessInformation> correctnessInformation = new PrimesMappingTableGenerator().generate(n).pTable().stream()
+				.map(PrimesMappingTableEntry::correctnessInformation)
 				.collect(toImmutableList());
 		final int N_e = randomService.genRandomInteger(1, 10);
 		final ImmutableList<String> verificationCardIds = IntStream.range(0, N_e)

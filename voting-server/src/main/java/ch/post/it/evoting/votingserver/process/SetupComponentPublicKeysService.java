@@ -134,7 +134,7 @@ public class SetupComponentPublicKeysService {
 		checkNotNull(correlationId);
 		checkNotNull(setupComponentPublicKeysResponsePayloads);
 
-		checkArgument(setupComponentPublicKeysResponsePayloads.size() == ControlComponentNode.ids().size());
+		checkArgument(setupComponentPublicKeysResponsePayloads.size() == ControlComponentNode.numberOfIds());
 
 		responseCompletionService.notifyResponseCompleted(correlationId, setupComponentPublicKeysResponsePayloads);
 

@@ -167,7 +167,7 @@ public class VerifyMixOfflineService {
 		final ImmutableList<Integer> ballotBoxPayloadsNodeIds = controlComponentBallotBoxPayloads.stream()
 				.map(ControlComponentBallotBoxPayload::getNodeId)
 				.collect(toImmutableList());
-		checkState(ControlComponentNode.ids().size() == ballotBoxPayloadsNodeIds.size() && ControlComponentNode.ids()
+		checkState(ControlComponentNode.numberOfIds() == ballotBoxPayloadsNodeIds.size() && ControlComponentNode.ids()
 						.equals(ballotBoxPayloadsNodeIds.toImmutableSet()),
 				"Wrong number of control component ballot box payloads.");
 
@@ -181,7 +181,7 @@ public class VerifyMixOfflineService {
 		final ImmutableList<Integer> shufflePayloadsNodeIds = controlComponentShufflePayloads.stream()
 				.map(ControlComponentShufflePayload::getNodeId)
 				.collect(toImmutableList());
-		checkState(ControlComponentNode.ids().size() == shufflePayloadsNodeIds.size() && ControlComponentNode.ids()
+		checkState(ControlComponentNode.numberOfIds() == shufflePayloadsNodeIds.size() && ControlComponentNode.ids()
 						.equals(shufflePayloadsNodeIds.toImmutableSet()),
 				"Wrong number of control component shuffle payloads.");
 

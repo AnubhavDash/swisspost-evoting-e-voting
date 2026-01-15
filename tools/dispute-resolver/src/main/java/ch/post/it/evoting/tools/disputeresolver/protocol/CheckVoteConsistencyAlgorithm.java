@@ -40,7 +40,7 @@ public class CheckVoteConsistencyAlgorithm {
 	@SuppressWarnings("java:S117")
 	public boolean checkVoteConsistency(final ImmutableList<ImmutableList<ExtractedVerificationCard>> input) {
 		checkNotNull(input);
-		checkArgument(input.size() == ControlComponentNode.ids().size(),
+		checkArgument(input.size() == ControlComponentNode.numberOfIds(),
 				"There must be as many CCR's extracted verification cards as node ids.");
 
 		// Input.

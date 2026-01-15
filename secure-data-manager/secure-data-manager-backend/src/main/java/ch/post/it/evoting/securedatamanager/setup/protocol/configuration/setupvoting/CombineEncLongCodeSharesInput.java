@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -235,8 +235,8 @@ public class CombineEncLongCodeSharesInput {
 							.distinct()
 							.count() == 1,
 					"The size of the control component's vectors must all be equal.");
-			checkArgument(voterChoiceReturnCodeGenerationPublicKeysVectors.size() == ControlComponentNode.ids().size(),
-					"There must be exactly %s control component's vectors.", ControlComponentNode.ids().size());
+			checkArgument(voterChoiceReturnCodeGenerationPublicKeysVectors.size() == ControlComponentNode.numberOfIds(),
+					"There must be exactly %s control component's vectors.", ControlComponentNode.numberOfIds());
 
 			checkArgument(encryptedHashedPartialChoiceReturnCodes.getElementSize() ==
 							exponentiatedEncryptedHashedPartialChoiceReturnCodes.getFirst().getElementSize(),

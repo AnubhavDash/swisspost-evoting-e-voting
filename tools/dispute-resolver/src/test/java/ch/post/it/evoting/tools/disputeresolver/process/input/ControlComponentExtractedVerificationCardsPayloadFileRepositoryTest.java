@@ -82,10 +82,10 @@ class ControlComponentExtractedVerificationCardsPayloadFileRepositoryTest {
 	@DisplayName("throws an exception when the payload file name node id is invalid.")
 	void findAllThrowsWhenPayloadFileNameNodeIdIsInvalid() {
 		// Save all control component extracted verification cards payloads to the file system and intentionally use an invalid file name node id for some payloads.
-		final int firstNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.ids().size());
+		final int firstNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.numberOfIds());
 		int secondNodeIndexToSwap;
 		do {
-			secondNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.ids().size());
+			secondNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.numberOfIds());
 		} while (secondNodeIndexToSwap == firstNodeIndexToSwap);
 
 		final int firstNodeId = firstNodeIndexToSwap + 1;
@@ -93,7 +93,7 @@ class ControlComponentExtractedVerificationCardsPayloadFileRepositoryTest {
 
 		Path firstNodePayloadPath = null;
 		Path secondNodePayloadPath = null;
-		final List<Path> controlComponentVerificationCardsPayloadsPaths = new ArrayList<>(ControlComponentNode.ids().size());
+		final List<Path> controlComponentVerificationCardsPayloadsPaths = new ArrayList<>(ControlComponentNode.numberOfIds());
 		for (final ControlComponentExtractedVerificationCardsPayload controlComponentExtractedVerificationCardsPayload : controlComponentExtractedVerificationCardsPayloads) {
 			final int nodeId = controlComponentExtractedVerificationCardsPayload.getNodeId();
 
@@ -129,7 +129,7 @@ class ControlComponentExtractedVerificationCardsPayloadFileRepositoryTest {
 
 		final String firstExceptionMessage = String.format(
 				"The control component extracted verification cards payload file name does not match the node id in the payload. [path: %s, payloadNodeId: %s, fileNameNodeId: %s]",
-		secondNodePayloadPath, secondNodeId, firstNodeId);
+				secondNodePayloadPath, secondNodeId, firstNodeId);
 
 		final String secondExceptionMessage = String.format(
 				"The control component extracted verification cards payload file name does not match the node id in the payload. [path: %s, payloadNodeId: %s, fileNameNodeId: %s]",

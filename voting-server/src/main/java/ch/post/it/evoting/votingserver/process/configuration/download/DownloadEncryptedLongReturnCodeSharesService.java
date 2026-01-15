@@ -33,7 +33,7 @@ public class DownloadEncryptedLongReturnCodeSharesService {
 				encLongCodeShareRepository.findByVerificationCardSetIdAndChunkId(verificationCardSetId, chunkId));
 
 		final int numberOfEncLongCodeShares = encLongCodeShareEntities.size();
-		final int numberOfControlComponents = ControlComponentNode.ids().size();
+		final int numberOfControlComponents = ControlComponentNode.numberOfIds();
 
 		if (numberOfEncLongCodeShares != numberOfControlComponents) {
 			throw new IllegalStateException(String.format(

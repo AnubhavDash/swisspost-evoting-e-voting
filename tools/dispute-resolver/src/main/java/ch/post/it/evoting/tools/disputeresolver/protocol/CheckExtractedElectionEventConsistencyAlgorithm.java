@@ -38,7 +38,7 @@ public class CheckExtractedElectionEventConsistencyAlgorithm {
 		// Input.
 		final ImmutableList<ExtractedElectionEvent> eee_vector = checkNotNull(input);
 
-		checkArgument(eee_vector.size() == ControlComponentNode.ids().size(),
+		checkArgument(eee_vector.size() == ControlComponentNode.numberOfIds(),
 				"There must be as many CCR's extracted election events as node ids.");
 
 		// Operation.

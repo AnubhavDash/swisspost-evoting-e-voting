@@ -62,8 +62,8 @@ public class CombinedPartiallyDecryptedPCCService {
 
 		validateUUID(verificationCardId);
 		checkNotNull(controlComponentPartialDecryptPayloads);
-		checkArgument(controlComponentPartialDecryptPayloads.size() == ControlComponentNode.ids().size(),
-				"There must be %s partial decrypt payloads.", ControlComponentNode.ids().size());
+		checkArgument(controlComponentPartialDecryptPayloads.size() == ControlComponentNode.numberOfIds(),
+				"There must be %s partial decrypt payloads.", ControlComponentNode.numberOfIds());
 
 		final ImmutableList<PartiallyDecryptedEncryptedPCC> combinedPartiallyDecryptedPCC = controlComponentPartialDecryptPayloads.stream()
 				.map(ControlComponentPartialDecryptPayload::getPartiallyDecryptedEncryptedPCC)

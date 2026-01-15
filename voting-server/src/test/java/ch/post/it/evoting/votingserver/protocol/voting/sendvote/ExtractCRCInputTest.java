@@ -4,7 +4,7 @@
 package ch.post.it.evoting.votingserver.protocol.voting.sendvote;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -25,7 +25,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
-import ch.post.it.evoting.evotinglibraries.domain.common.Constants;
+import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
 import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTable;
 
 @DisplayName("ExtractCRCInput constructed with")
@@ -39,7 +39,7 @@ class ExtractCRCInputTest extends TestGroupSetup {
 	@BeforeEach
 	void setUp() {
 		psi = secureRandom.nextInt(1, 5);
-		longChoiceReturnCodeShares = IntStream.range(0, Constants.NUMBER_OF_CONTROL_COMPONENTS)
+		longChoiceReturnCodeShares = IntStream.range(0, ControlComponentNode.numberOfIds())
 				.mapToObj(i -> gqGroupGenerator.genRandomGqElementVector(psi))
 				.collect(toImmutableList());
 		returnCodesMappingTable = hashedLongReturnCode -> Optional.of("encryptedShortReturnCode");
@@ -85,7 +85,7 @@ class ExtractCRCInputTest extends TestGroupSetup {
 				MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS);
 
 		// Too few.
-		final ImmutableList<GroupVector<GqElement, GqGroup>> tooFewCRC = IntStream.range(0, Constants.NUMBER_OF_CONTROL_COMPONENTS)
+		final ImmutableList<GroupVector<GqElement, GqGroup>> tooFewCRC = IntStream.range(0, ControlComponentNode.numberOfIds())
 				.mapToObj(i -> GroupVector.<GqElement, GqGroup>of())
 				.collect(toImmutableList());
 
@@ -94,7 +94,7 @@ class ExtractCRCInputTest extends TestGroupSetup {
 		assertEquals(errorMessage, Throwables.getRootCause(tooFewException).getMessage());
 
 		// Too many.
-		final ImmutableList<GroupVector<GqElement, GqGroup>> tooManyCRC = IntStream.range(0, Constants.NUMBER_OF_CONTROL_COMPONENTS)
+		final ImmutableList<GroupVector<GqElement, GqGroup>> tooManyCRC = IntStream.range(0, ControlComponentNode.numberOfIds())
 				.mapToObj(i -> gqGroupGenerator.genRandomGqElementVector(MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS + 1))
 				.collect(toImmutableList());
 

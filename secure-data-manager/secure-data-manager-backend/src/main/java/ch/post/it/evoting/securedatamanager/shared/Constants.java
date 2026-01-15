@@ -89,6 +89,7 @@ public final class Constants {
 	public static final String DATE_TIME_FORMAT_PATTERN = "uuuuMMdd_HHmm";
 
 	private Constants() {
+		// Avoid instantiation.
 	}
 
 }

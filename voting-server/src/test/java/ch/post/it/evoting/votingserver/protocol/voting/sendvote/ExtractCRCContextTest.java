@@ -3,7 +3,7 @@
  */
 package ch.post.it.evoting.votingserver.protocol.voting.sendvote;
 
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -21,6 +21,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.domain.ElectionSetupUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
 @DisplayName("ExtractCRCContext constructed with")
@@ -31,7 +32,7 @@ class ExtractCRCContextTest {
 	private String electionEventId;
 	private String verificationCardId;
 	private GqGroup encryptionGroup;
-	private ImmutableList<String> blankCorrectnessInformation;
+	private ImmutableList<CorrectnessInformation> blankCorrectnessInformation;
 
 	@BeforeEach
 	void setUp() {
@@ -75,14 +76,14 @@ class ExtractCRCContextTest {
 				MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS);
 
 		// Too few.
-		final ImmutableList<String> emptyBlankCorrectnessInformation = ImmutableList.emptyList();
+		final ImmutableList<CorrectnessInformation> emptyBlankCorrectnessInformation = ImmutableList.emptyList();
 
 		final IllegalArgumentException tooFewException = assertThrows(IllegalArgumentException.class,
 				() -> new ExtractCRCContext(encryptionGroup, electionEventId, verificationCardId, emptyBlankCorrectnessInformation));
 		assertEquals(errorMessage, Throwables.getRootCause(tooFewException).getMessage());
 
 		// Too many.
-		final ImmutableList<String> tooManyBlankCorrectnessInformation = ElectionSetupUtils.genBlankCorrectnessInformation(
+		final ImmutableList<CorrectnessInformation> tooManyBlankCorrectnessInformation = ElectionSetupUtils.genBlankCorrectnessInformation(
 				MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS + 1);
 
 		final IllegalArgumentException tooManyException = assertThrows(IllegalArgumentException.class,

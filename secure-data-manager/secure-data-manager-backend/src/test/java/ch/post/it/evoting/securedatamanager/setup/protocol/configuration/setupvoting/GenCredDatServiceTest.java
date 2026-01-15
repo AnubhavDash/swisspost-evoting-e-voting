@@ -8,7 +8,7 @@ import static ch.post.it.evoting.cryptoprimitives.hashing.Argon2Factory.createAr
 import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
 import static ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory.createBase64;
 import static ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricFactory.createSymmetric;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BCK_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -148,7 +148,7 @@ class GenCredDatServiceTest {
 		final String verificationCardId = uuidGenerator.generate();
 		final String startVotingKey = ElectionSetupUtils.genStartVotingKey();
 		final String extendedAuthenticationFactor = String.join("", random.genUniqueDecimalStrings(4, 2));
-		final String ballotCastingKey = random.genUniqueDecimalStrings(BCK_LENGTH, 1).get(0);
+		final String ballotCastingKey = random.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH, 1).get(0);
 		return new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, extendedAuthenticationFactor,
 				ballotCastingKey);
 	}

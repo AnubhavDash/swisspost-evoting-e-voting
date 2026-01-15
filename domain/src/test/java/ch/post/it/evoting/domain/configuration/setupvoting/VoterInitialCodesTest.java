@@ -3,8 +3,8 @@
  */
 package ch.post.it.evoting.domain.configuration.setupvoting;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BCK_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SVK_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.START_VOTING_KEY_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -46,7 +46,7 @@ class VoterInitialCodesTest {
 
 		startVotingKey = ElectionSetupUtils.genStartVotingKey();
 		extendedAuthenticationFactor = String.join("", RANDOM.genUniqueDecimalStrings(4, 2));
-		ballotCastingKey = RANDOM.genUniqueDecimalStrings(BCK_LENGTH, 1).get(0);
+		ballotCastingKey = RANDOM.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH, 1).get(0);
 	}
 
 	@Test
@@ -108,17 +108,17 @@ class VoterInitialCodesTest {
 
 	@Test
 	void constructWithNonValidStartVotingKeyThrows() {
-		final String tooShortStartVotingKey = RANDOM.genRandomString(SVK_LENGTH - 1, usabilityBase32Alphabet);
+		final String tooShortStartVotingKey = RANDOM.genRandomString(START_VOTING_KEY_LENGTH - 1, usabilityBase32Alphabet);
 		assertThrows(FailedValidationException.class,
 				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, tooShortStartVotingKey,
 						extendedAuthenticationFactor, ballotCastingKey));
 
-		final String tooLongStartVotingKey = RANDOM.genRandomString(SVK_LENGTH + 1, usabilityBase32Alphabet);
+		final String tooLongStartVotingKey = RANDOM.genRandomString(START_VOTING_KEY_LENGTH + 1, usabilityBase32Alphabet);
 		assertThrows(FailedValidationException.class,
 				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, tooLongStartVotingKey,
 						extendedAuthenticationFactor, ballotCastingKey));
 
-		final String base64StartVotingKey = RANDOM.genRandomString(SVK_LENGTH, base64Alphabet);
+		final String base64StartVotingKey = RANDOM.genRandomString(START_VOTING_KEY_LENGTH, base64Alphabet);
 		assertThrows(FailedValidationException.class,
 				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, base64StartVotingKey, extendedAuthenticationFactor,
 						ballotCastingKey));
@@ -127,13 +127,13 @@ class VoterInitialCodesTest {
 	@Test
 	void constructWithWrongSizeBallotCastingKeyThrow() {
 		final String expectedErrorMessage = String.format("The ballot casting key should be a string of l_BCK decimal numbers. [l_BCK: %s]",
-				BCK_LENGTH);
-		final String tooShortBallotCastingKey = RANDOM.genUniqueDecimalStrings(BCK_LENGTH - 1, 1).get(0);
+				BALLOT_CASTING_KEY_LENGTH);
+		final String tooShortBallotCastingKey = RANDOM.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH - 1, 1).get(0);
 		final IllegalArgumentException exception1 = assertThrows(IllegalArgumentException.class,
 				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, extendedAuthenticationFactor,
 						tooShortBallotCastingKey));
 		assertEquals(expectedErrorMessage, Throwables.getRootCause(exception1).getMessage());
-		final String tooLongBallotCastingKey = RANDOM.genUniqueDecimalStrings(BCK_LENGTH + 1, 1).get(0);
+		final String tooLongBallotCastingKey = RANDOM.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH + 1, 1).get(0);
 		final IllegalArgumentException exception2 = assertThrows(IllegalArgumentException.class,
 				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, extendedAuthenticationFactor,
 						tooLongBallotCastingKey));

@@ -72,7 +72,7 @@ public class ComputeEncryptedLongReturnCodeSharesService {
 		validateUUID(verificationCardSetId);
 		checkArgument(chunkCount >= 0);
 
-		final int expectedCount = ControlComponentNode.ids().size() * chunkCount;
+		final int expectedCount = ControlComponentNode.numberOfIds() * chunkCount;
 		final long actualCount = encLongCodeShareRepository.countByVerificationCardSetId(verificationCardSetId);
 
 		LOGGER.debug("Asked for computing status. [electionEventId: {}, verificationCardSetId: {}, expectedCount: {}, actualCount: {}]",

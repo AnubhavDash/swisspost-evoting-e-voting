@@ -79,10 +79,10 @@ class ControlComponentExtractedElectionEventPayloadFileRepositoryTest {
 	@DisplayName("throws an exception when the payload file name node id is invalid.")
 	void findAllThrowsWhenPayloadFileNameNodeIdIsInvalid() {
 		// Save all control component extracted election event payloads to the file system and intentionally use an invalid file name node id for some payloads.
-		final int firstNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.ids().size());
+		final int firstNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.numberOfIds());
 		int secondNodeIndexToSwap;
 		do {
-			secondNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.ids().size());
+			secondNodeIndexToSwap = randomService.genRandomInteger(ControlComponentNode.numberOfIds());
 		} while (secondNodeIndexToSwap == firstNodeIndexToSwap);
 
 		final int firstNodeId = firstNodeIndexToSwap + 1;
@@ -90,7 +90,7 @@ class ControlComponentExtractedElectionEventPayloadFileRepositoryTest {
 
 		Path firstNodePayloadPath = null;
 		Path secondNodePayloadPath = null;
-		final List<Path> controlComponentExtractedElectionEventPayloadsPaths = new ArrayList<>(ControlComponentNode.ids().size());
+		final List<Path> controlComponentExtractedElectionEventPayloadsPaths = new ArrayList<>(ControlComponentNode.numberOfIds());
 		for (final ControlComponentExtractedElectionEventPayload controlComponentExtractedElectionEventPayload : controlComponentExtractedElectionEventPayloads) {
 			final int nodeId = controlComponentExtractedElectionEventPayload.getNodeId();
 

@@ -87,7 +87,7 @@ class ControlComponentPublicKeysConfigServiceTest {
 					.map(ControlComponentPublicKeys::nodeId)
 					.collect(toImmutableList());
 
-			assertEquals(ControlComponentNode.ids().size(), controlComponentPublicKeys.size());
+			assertEquals(ControlComponentNode.numberOfIds(), controlComponentPublicKeys.size());
 			assertTrue(payloadsNodeIds.containsAll(ControlComponentNode.ids()));
 		}
 

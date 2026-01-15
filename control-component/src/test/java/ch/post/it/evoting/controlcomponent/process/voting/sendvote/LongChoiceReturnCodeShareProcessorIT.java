@@ -15,8 +15,8 @@ import static ch.post.it.evoting.domain.SharedQueue.MESSAGE_HEADER_MESSAGE_TYPE;
 import static ch.post.it.evoting.domain.SharedQueue.MESSAGE_HEADER_NODE_ID;
 import static ch.post.it.evoting.domain.SharedQueue.MESSAGE_HEADER_TENANT_ID;
 import static ch.post.it.evoting.domain.SharedQueue.VOTING_SERVER_ADDRESS;
-import static ch.post.it.evoting.evotinglibraries.domain.VotingOptionsConstants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -120,9 +120,12 @@ import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
+import ch.post.it.evoting.evotinglibraries.domain.election.ActualVotingOption;
+import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTableEntry;
+import ch.post.it.evoting.evotinglibraries.domain.election.SemanticInformation;
 import ch.post.it.evoting.evotinglibraries.domain.election.SetupComponentPublicKeys;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
@@ -364,13 +367,31 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 		// GenVerDat
 		final String question1 = "question1";
 		final String question2 = "question2";
-		final String election1 = "election1";
-		final ImmutableList<String> correctnessInformation = ImmutableList.of(question1, question1, question1, question2, question2, question2,
-				election1, election1, election1, election1);
-		final ImmutableList<String> actualVotingOptions = ImmutableList.of("Q1|YES", "Q1|NO", "Q1|EMPTY", "Q2|YES", "Q2|NO", "Q2|EMPTY", "E1|A",
-				"E2|B", "E1|C", "E1|D");
-		final ImmutableList<String> semanticInformation = ImmutableList.of("NON_BLANK|Q1|YES", "NON_BLANK|Q1|NO", "BLANK|Q1|EMPTY",
-				"NON_BLANK|Q2|YES", "NON_BLANK|Q2|NO", "BLANK|Q2|EMPTY", "NON_BLANK|A", "NON_BLANK|B", "NON_BLANK|C", "BLANK|D");
+		final String election1 = "C|election1";
+		final ImmutableList<CorrectnessInformation> correctnessInformation = ImmutableList.of(question1, question1, question1, question2, question2,
+						question2, election1, election1, election1, election1).stream()
+				.map(CorrectnessInformation::new)
+				.collect(toImmutableList());
+		final ImmutableList<ActualVotingOption> actualVotingOptions = ImmutableList.of("Q1|YES", "Q1|NO", "Q1|EMPTY", "Q2|YES", "Q2|NO", "Q2|EMPTY",
+						"E1|A|0", "E2|B|0", "E1|C|0", "E1|D")
+				.stream()
+				.map(ActualVotingOption::new)
+				.collect(toImmutableList());
+		final ImmutableList<SemanticInformation> semanticInformation = ImmutableList.of(
+						"NON_BLANK|DE:Q1|FR:Q1|IT:Q1|RM:Q1|DE:JA|FR:OUI|IT:SI|RM:GEY",
+						"NON_BLANK|DE:Q1|FR:Q1|IT:Q1|RM:Q1|DE:NO|FR:NON|IT:NO|RM:NO",
+						"BLANK|DE:Q1|FR:Q1|IT:Q1|RM:Q1|DE:EMPTY|FR:VIDE|IT:VUOTO|RM:VOT",
+						"NON_BLANK|DE:Q2|FR:Q2|IT:Q2|RM:Q2|DE:JA|FR:OUI|IT:SI|RM:GEY",
+						"NON_BLANK|DE:Q2|FR:Q2|IT:Q2|RM:Q2|DE:NO|FR:NON|IT:NO|RM:NO",
+						"BLANK|DE:Q2|FR:Q2|IT:Q2|RM:Q2|DE:EMPTY|FR:VIDE|IT:VUOTO|RM:VOT",
+						"NON_BLANK|A Family name|A Call name|02.02.1965",
+						"NON_BLANK|B Family name|B Call name|15.07.1970",
+						"NON_BLANK|C Family name|C Call name|30.12.1980",
+						"BLANK|EMPTY_CANDIDATE_POSITION-0"
+				)
+				.stream()
+				.map(SemanticInformation::new)
+				.collect(toImmutableList());
 		final GroupVector<PrimeGqElement, GqGroup> encodedVotingOptions = getSmallPrimeGroupMembers(gqGroup, correctnessInformation.size());
 		final PrimesMappingTable primesMappingTable = new PrimesMappingTableGenerator(gqGroup).generate(actualVotingOptions, encodedVotingOptions,
 				semanticInformation, correctnessInformation);
@@ -382,7 +403,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 		// GenKeysCCR
 		final int psiMax = electionEventContext.maximumNumberOfSelections();
 		final ImmutableList<ElGamalMultiRecipientKeyPair> ccrEncryptionKeyPairs = Stream.generate(() -> elGamalGenerator.genRandomKeyPair(psiMax))
-				.limit(ControlComponentNode.ids().size())
+				.limit(ControlComponentNode.numberOfIds())
 				.collect(toImmutableList());
 
 		// Save election event. The election must be in the CONFIGURED state for this processor.
@@ -464,7 +485,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 				.collect(GroupVector.toGroupVector());
 		final GroupVector<ElGamalMultiRecipientPublicKey, GqGroup> ccmElectionPublicKeys = Stream.generate(
 						() -> elGamalGenerator.genRandomKeyPair(DELTA_SUP))
-				.limit(ControlComponentNode.ids().size())
+				.limit(ControlComponentNode.numberOfIds())
 				.map(ElGamalMultiRecipientKeyPair::getPublicKey)
 				.collect(GroupVector.toGroupVector());
 		final SetupComponentPublicKeys setupComponentPublicKeys = new SetupComponentPublicKeysPayloadGenerator(gqGroup).generate(
@@ -525,7 +546,8 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 
 		final int n = p_tilde.size();
 
-		final ImmutableList<String> tau = primesMappingTableAlgorithms.getCorrectnessInformation(primesMappingTable, ImmutableList.emptyList());
+		final ImmutableList<CorrectnessInformation> tau = primesMappingTableAlgorithms.getCorrectnessInformation(primesMappingTable,
+				ImmutableList.emptyList());
 
 		// Algorithm.
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
@@ -542,9 +564,8 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 						final PrimeGqElement p_k_tilde = p_tilde.get(k);
 						final GqElement pCC_id_k = p_k_tilde.exponentiate(k_id);
 						final GqElement hpCC_id_k = hash.hashAndSquare(pCC_id_k.getValue(), gqGroup);
-						final String ci = tau.get(k);
-						final ImmutableByteArray lpCC_id_k = hash.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee),
-								HashableString.from(ci));
+						final CorrectnessInformation ci = tau.get(k);
+						final ImmutableByteArray lpCC_id_k = hash.recursiveHash(hpCC_id_k, HashableString.from(vc_id), HashableString.from(ee), ci);
 						L_pCC_id.add(base64.base64Encode(lpCC_id_k));
 
 						pCC_id_elements.add(pCC_id_k);
@@ -613,10 +634,10 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 		final GqElement publicKId = gqGroup.getGenerator().exponentiate(verificationCardSetSecretKey);
 
 		final GroupVector<PrimesMappingTableEntry, GqGroup> pTable = primesMappingTable.pTable();
-		final ImmutableList<String> sigma = pTable.stream()
+		final ImmutableList<SemanticInformation> sigma = pTable.stream()
 				.map(PrimesMappingTableEntry::semanticInformation)
 				.collect(toImmutableList());
-		final ImmutableList<String> v_tilde = pTable.stream()
+		final ImmutableList<ActualVotingOption> v_tilde = pTable.stream()
 				.map(PrimesMappingTableEntry::actualVotingOption)
 				.collect(toImmutableList());
 		final GroupVector<PrimeGqElement, GqGroup> p_tilde = pTable.stream()
@@ -632,9 +653,9 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 				Stream.of("EncodedVotingOptions"),
 				p_tilde.stream().map(p_tilde_i -> integerToString(p_tilde_i.getValue())),
 				Stream.of("ActualVotingOptions"),
-				v_tilde.stream(),
+				v_tilde.stream().map(ActualVotingOption::value),
 				Stream.of("SemanticInformation"),
-				sigma.stream()
+				sigma.stream().map(SemanticInformation::value)
 		).collect(toImmutableList()));
 
 		final ExponentiationProof piExp = zkp.genExponentiationProof(

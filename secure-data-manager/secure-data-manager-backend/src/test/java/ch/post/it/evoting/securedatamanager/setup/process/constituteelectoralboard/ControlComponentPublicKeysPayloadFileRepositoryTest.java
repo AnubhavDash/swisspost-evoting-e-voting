@@ -55,7 +55,7 @@ class ControlComponentPublicKeysPayloadFileRepositoryTest {
 			final ImmutableList<ControlComponentPublicKeysPayload> publicKeys = controlComponentPublicKeysPayloadFileRepository.findAllOrderByNodeId(
 					ELECTION_EVENT_ID);
 
-			assertEquals(publicKeys.size(), ControlComponentNode.ids().size());
+			assertEquals(publicKeys.size(), ControlComponentNode.numberOfIds());
 		}
 
 		@Test

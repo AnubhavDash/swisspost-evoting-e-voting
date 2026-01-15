@@ -125,7 +125,7 @@ public class MessageHandler {
 				.collect(MoreCollectors.onlyElement());
 
 		if (configuration.broadcastRequest()) {
-			checkState(nodes.containsAll(ControlComponentNode.ids()) && nodes.size() == ControlComponentNode.ids().size());
+			checkState(nodes.containsAll(ControlComponentNode.ids()) && nodes.size() == ControlComponentNode.numberOfIds());
 		} else {
 			checkState(nodes.size() == 1);
 		}
@@ -202,7 +202,7 @@ public class MessageHandler {
 			//Lock all inProgressMessages with the same correlationId to avoid concurrent modifications and having an incorrect count
 			inProgressMessageService.storeResponse(correlationId, nodeId, messageBody, messageType);
 			final int count = inProgressMessageService.countAllInProgressMessagesWithResponsePayload(correlationId);
-			if (count == ControlComponentNode.ids().size()) {
+			if (count == ControlComponentNode.numberOfIds()) {
 				LOGGER.info("All nodes have returned their contributions. [correlationId: {}]", correlationId);
 				handleResponseForAggregatedMessages(correlationId, messageType);
 			} else {
@@ -231,7 +231,7 @@ public class MessageHandler {
 				.sorted(Comparator.comparingInt(configuration.nodeIdExtractor::apply))
 				.collect(toImmutableList());
 
-		checkState(payloads.size() == ControlComponentNode.ids().size(),
+		checkState(payloads.size() == ControlComponentNode.numberOfIds(),
 				"The number of payloads does not correspond to the number of control component nodes");
 
 		inProgressMessageService.removeInProgressMessages(correlationId);
