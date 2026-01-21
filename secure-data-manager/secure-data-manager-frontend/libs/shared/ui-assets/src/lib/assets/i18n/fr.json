@@ -456,6 +456,7 @@
 			"label": "Caractéristique d'authentification étendue",
 			"yob": "Année de naissance",
 			"dob": "Date de naissance",
+			"egovtoken": "Jeton eGov",
 			"unknown": "Inconnu"
 		}
 	},

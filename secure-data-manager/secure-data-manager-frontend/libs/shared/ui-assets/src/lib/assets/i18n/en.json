@@ -456,6 +456,7 @@
 			"label": "Extended Authentication Factor",
 			"yob": "Year of Birth",
 			"dob": "Date of Birth",
+			"egovtoken": "eGov Token",
 			"unknown": "Unknown"
 		}
 	},

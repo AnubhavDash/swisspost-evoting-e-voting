@@ -98,6 +98,40 @@
 			{{ 'startvoting.validation.yob.required' | translate }}
 		</p>
 	}
+} @else if (configuration.identification === ExtendedFactor.EGovToken) {
+	<h2>{{ 'startvoting.enteregovtoken' | translate }}</h2>
+	<p>{{ 'startvoting.pressstart' | translate }}</p>
+
+	<h3 class="m-0">
+		<label class="section-title" for="eGovToken">
+			{{ 'startvoting.egovtoken' | translate }}
+		</label>
+	</h3>
+	<vp-clearable-input buttonLabel="startvoting.egovtoken.clear">
+		<input
+			[class.is-invalid]="
+				(formSubmitted && extendedFactor?.invalid) ||
+				extendedFactorBackendError.error
+			"
+			[formControl]="extendedFactor"
+			aria-describedby="eGovToken-required extended-factor-invalid"
+			class="form-control form-control-monospace"
+			id="eGovToken"
+			mask="00000000000000000000000000000000"
+			[showMaskTyped]="true"
+			required
+			type="text"
+		/>
+	</vp-clearable-input>
+	@if (
+		formSubmitted &&
+		extendedFactor?.invalid &&
+		!extendedFactorBackendError.error
+	) {
+		<p class="alert alert-warning mt-3" id="eGovToken-required">
+			{{ 'startvoting.validation.egovtoken.required' | translate }}
+		</p>
+	}
 }
 
 <!-- ExtendedFactor error -->

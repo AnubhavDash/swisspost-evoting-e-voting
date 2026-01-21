@@ -9,9 +9,10 @@
 			"type": "string",
 			"enum": [
 				"dob",
-				"yob"
+				"yob",
+				"egovtoken"
 			],
-			"description": "The type of the extended authentication. Can be 'dob' (Date Of Birth) or yob (Year Of Birth)."
+			"description": "The type of the extended authentication. Can be 'dob' (Date Of Birth), 'yob' (Year Of Birth), or 'egovtoken' (eGov Token)."
 		},
 		"contestsCapabilities": {
 			"type": "object",

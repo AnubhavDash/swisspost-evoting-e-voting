@@ -455,6 +455,7 @@
 			"label": "Fattore di autenticazione esteso",
 			"yob": "Anno di nascita",
 			"dob": "Data di nascita",
+			"egovtoken": "Token eGov",
 			"unknown": "Sconosciuto"
 		}
 	},

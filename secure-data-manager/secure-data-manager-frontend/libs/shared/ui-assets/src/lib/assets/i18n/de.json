@@ -456,6 +456,7 @@
 			"label": "Erweitertes Authentifizierungsmerkmal",
 			"yob": "Geburtsjahr",
 			"dob": "Geburtsdatum",
+			"egovtoken": "eGov-Token",
 			"unknown": "Unbekannt"
 		}
 	},
