@@ -59,7 +59,7 @@ describe("getHashContext", () => {
 		const differentGroup: GqGroup = new GqGroup(ImmutableBigInteger.fromNumber(59), ImmutableBigInteger.fromNumber(29), ImmutableBigInteger.fromNumber(3));
 		const actualVotingOption: string = "question-id|answer-id";
 		const encodedVotingOption: PrimeGqElement = PrimeGqElement.fromValue(7, differentGroup);
-		const pTableEntry: PrimesMappingTableEntry = new PrimesMappingTableEntry(actualVotingOption, encodedVotingOption, "BLANK|semantic Information", "correctness-information");
+		const pTableEntry: PrimesMappingTableEntry = new PrimesMappingTableEntry(actualVotingOption, encodedVotingOption, "BLANK|EMPTY_CANDIDATE_POSITION-0", "correctness-information");
 		const differentPrimesMappingTable: PrimesMappingTable = new PrimesMappingTable(GroupVector.of(pTableEntry));
 
 		expect(() => getHashContext(encryptionGroup, electionEventId, verificationCardSetId, differentPrimesMappingTable, electionPublicKey, choiceReturnCodesEncryptionPublicKey))

@@ -29,10 +29,11 @@ import {checkArgument, checkNotNull} from "crypto-primitives-ts/lib/esm/validati
 import {ElGamalMultiRecipientMessage} from "crypto-primitives-ts/lib/esm/elgamal/elgamal_multi_recipient_message";
 import {getBlankCorrectnessInformation} from "../../preliminaries/electoral-model/primes-mapping-table/get-blank-correctness-information.algorithm";
 import {ElGamalMultiRecipientPublicKey} from "crypto-primitives-ts/lib/esm/elgamal/elgamal_multi_recipient_public_key";
-import {MAXIMUM_WRITE_IN_OPTION_LENGTH} from "../../../domain/voting-options-constants";
+import {MAXIMUM_WRITE_IN_OPTION_LENGTH} from "../../../domain/constants";
 import {ElGamalMultiRecipientCiphertext} from "crypto-primitives-ts/lib/esm/elgamal/elgamal_multi_recipient_ciphertext";
-import {validateActualVotingOptions, validateUUID} from "../../../domain/validations/validations";
+import {validateUUID} from "../../../domain/validations/validations";
 import {getActualVotingOptions} from "../../preliminaries/electoral-model/primes-mapping-table/get-actual-voting-options.algorithm";
+import {validateActualVotingOption} from "../../../domain/validations/primes-mapping-table-entry-validation";
 
 const l_w: number = MAXIMUM_WRITE_IN_OPTION_LENGTH;
 
@@ -64,7 +65,7 @@ export function createVote(
 	const delta: number = getDelta(pTable);
 
 	// Input.
-	const v_id_hat: ImmutableArray<string> = validateActualVotingOptions(selectedActualVotingOptions);
+	const v_id_hat: ImmutableArray<string> = checkNotNull(selectedActualVotingOptions).map(selectedActualVotingOption => validateActualVotingOption(selectedActualVotingOption));
 	const s_id_hat: ImmutableArray<string> = checkNotNull(selectedWriteIns);
 	checkArgument(s_id_hat.every(s_i_hat => !s_i_hat.includes(LATIN_ALPHABET.get(0))),
 		`All selected write-in options must not contain the rank 0 character. [rank 0 character: ${LATIN_ALPHABET.get(0)}]`);

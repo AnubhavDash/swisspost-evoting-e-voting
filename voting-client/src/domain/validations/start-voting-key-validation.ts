@@ -4,7 +4,7 @@
 
 import {checkNotNull} from "crypto-primitives-ts/lib/esm/validation/preconditions";
 import {SVK_ALPHABET} from "../start-voting-key-alphabet";
-import {CHARACTER_LENGTH_OF_START_VOTING_KEY} from "../voting-options-constants";
+import {START_VOTING_KEY_LENGTH} from "../constants";
 import {validateInAlphabet} from "./validations";
 
 /**
@@ -21,5 +21,5 @@ import {validateInAlphabet} from "./validations";
  */
 export function validateSVK(toValidate: string): string {
 	checkNotNull(toValidate);
-	return validateInAlphabet(toValidate, `^[${SVK_ALPHABET.join("")}]{${CHARACTER_LENGTH_OF_START_VOTING_KEY}}$`);
+	return validateInAlphabet(toValidate, `^[${SVK_ALPHABET.join("")}]{${START_VOTING_KEY_LENGTH}}$`);
 }

@@ -3,7 +3,7 @@
  */
 import {ChosenAnswer, ChosenCandidate, ElectionAnswers, ElectionInformationAnswers, VoteAnswers, VoterAnswers} from "e-voting-libraries-ui-kit";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
-import {ACTUAL_VOTING_OPTION_DELIMITER} from "../voting-options-constants";
+import {ACTUAL_VOTING_OPTION_DELIMITER} from "../constants";
 import {PrimesMappingTable} from "./primes-mapping-table";
 import {checkArgument} from "crypto-primitives-ts/lib/esm/validation/preconditions";
 import {
