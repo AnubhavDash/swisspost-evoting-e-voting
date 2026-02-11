@@ -15,12 +15,12 @@ import org.junit.jupiter.api.Test;
 
 import tools.jackson.databind.json.JsonMapper;
 
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 @DisplayName("ReturnCodesMappingTableService")
 class ReturnCodesMappingTableServiceTest {
 
-	private static final JsonMapper jsonMapper = spy(DomainObjectMapper.getNewInstance());
+	private static final JsonMapper jsonMapper = spy(DomainJsonMapper.getNewInstance());
 	private static final VerificationCardSetService verificationCardSetService = mock(VerificationCardSetService.class);
 	private static final ReturnCodesMappingTableRepository returnCodesMappingTableEntryRepository = mock(
 			ReturnCodesMappingTableRepository.class);

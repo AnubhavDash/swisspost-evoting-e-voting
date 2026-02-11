@@ -12,18 +12,18 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.node.ObjectNode;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VotingCardSearchDto.Metadata;
 
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
+
 class VotingCardSearchDtoTest {
-	private static final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 
 	private static ImmutableList<VotingCardDto> votingCards;

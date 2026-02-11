@@ -38,7 +38,7 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator;
 import ch.post.it.evoting.domain.configuration.setupvoting.ComputingStatus;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationData;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationDataPayload;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
@@ -68,7 +68,7 @@ class ComputeEncryptedLongReturnCodeSharesServiceTest {
 	@BeforeAll
 	static void setupAll() {
 		messageHandler = mock(MessageHandler.class);
-		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 		final IdempotenceService<IdempotenceContext> idempotenceService = new IdempotenceService<>(HashService.getInstance(),
 				IDEMPOTENT_EXECUTION_REPOSITORY
 		);

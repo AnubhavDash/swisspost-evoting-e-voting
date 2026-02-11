@@ -18,7 +18,6 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.security.SignatureException;
 import java.util.Optional;
 
@@ -49,7 +48,7 @@ import ch.post.it.evoting.domain.voting.confirmvote.ControlComponentlVCCSharePay
 import ch.post.it.evoting.domain.voting.confirmvote.LongVoteCastReturnCodeShare;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.votingserver.messaging.InProgressMessage;
@@ -86,8 +85,8 @@ class VoteCastReturnCodeServiceTest {
 
 	private static final Random random = RandomFactory.createRandom();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
-	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
-	private static final Serializer serializer = new Serializer(objectMapper);
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
+	private static final Serializer serializer = new Serializer(jsonMapper);
 	private static final String FIRST_CORRELATION_ID = "1234567788990";
 	private static final String SECOND_CORRELATION_ID = "9876543210";
 	private static VoteCastReturnCodeService voteCastReturnCodeService;
@@ -116,7 +115,7 @@ class VoteCastReturnCodeServiceTest {
 		final VerificationCardSetService verificationCardSetService = new VerificationCardSetService(electionEventService,
 				verificationCardSetRepository);
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
-		ballotBoxService = spy(new BallotBoxService(objectMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
+		ballotBoxService = spy(new BallotBoxService(jsonMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 		verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService, ballotBoxService);
 		signatureKeystoreService = mock(SignatureKeystore.class);
 
@@ -400,10 +399,10 @@ class VoteCastReturnCodeServiceTest {
 	void testExceptionSerializationDeserialization() {
 		final ConfirmationKeyInvalidException exception = new ConfirmationKeyInvalidException("blabla", 23);
 
-		final byte[] bytes = objectMapper.writeValueAsBytes(exception);
+		final byte[] bytes = jsonMapper.writeValueAsBytes(exception);
 		assertNotNull(bytes);
 
-		final ConfirmationKeyInvalidException exception2 = objectMapper.readValue(bytes, ConfirmationKeyInvalidException.class);
+		final ConfirmationKeyInvalidException exception2 = jsonMapper.readValue(bytes, ConfirmationKeyInvalidException.class);
 		assertNotNull(exception2);
 	}
 

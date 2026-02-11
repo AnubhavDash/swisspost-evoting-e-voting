@@ -25,7 +25,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.evotinglibraries.domain.election.SetupComponentPublicKeys;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.SetupComponentPublicKeysPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupComponentPublicKeysPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
@@ -52,7 +52,7 @@ class SetupComponentPublicKeysServiceTest {
 
 	@BeforeAll
 	static void setUpAll() {
-		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 		final SetupComponentPublicKeysPayloadGenerator setupComponentPublicKeysPayloadGenerator = new SetupComponentPublicKeysPayloadGenerator();
 		setupComponentPublicKeysPayload = setupComponentPublicKeysPayloadGenerator.generate();
 		setupComponentPublicKeys = setupComponentPublicKeysPayload.getSetupComponentPublicKeys();

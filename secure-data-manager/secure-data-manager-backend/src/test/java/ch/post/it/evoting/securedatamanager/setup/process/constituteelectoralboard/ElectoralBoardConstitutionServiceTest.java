@@ -46,7 +46,7 @@ import ch.post.it.evoting.evotinglibraries.domain.configuration.ControlComponent
 import ch.post.it.evoting.evotinglibraries.domain.election.ControlComponentPublicKeys;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
@@ -91,7 +91,7 @@ class ElectoralBoardConstitutionServiceTest {
 	static void setUp(
 			@TempDir
 			final Path tempDir) throws IOException, SignatureException {
-		final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 
 		final ControlComponentPublicKeysPayloadGenerator controlComponentPublicKeysPayloadGenerator = new ControlComponentPublicKeysPayloadGenerator();
 		final int maximumNumberOfWriteInsPlusOne = 16;

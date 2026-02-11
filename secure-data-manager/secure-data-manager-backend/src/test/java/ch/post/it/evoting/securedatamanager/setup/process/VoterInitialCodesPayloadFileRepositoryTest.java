@@ -31,7 +31,7 @@ import ch.post.it.evoting.domain.ElectionSetupUtils;
 import ch.post.it.evoting.domain.configuration.setupvoting.VoterInitialCodes;
 import ch.post.it.evoting.domain.configuration.setupvoting.VoterInitialCodesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 @DisplayName("A VoterInitialCodesPayloadFileRepository")
 class VoterInitialCodesPayloadFileRepositoryTest {
@@ -51,7 +51,7 @@ class VoterInitialCodesPayloadFileRepositoryTest {
 			@TempDir
 			final Path tempDir) throws IOException {
 
-		mapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainJsonMapper.getNewInstance();
 
 		final SetupPathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 

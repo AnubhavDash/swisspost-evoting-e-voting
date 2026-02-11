@@ -30,7 +30,7 @@ import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.cryptoprimitives.test.tools.TestGroupSetup;
 import ch.post.it.evoting.domain.multitenancy.TenantConstants;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.SetupComponentPublicKeysPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupComponentPublicKeysPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
@@ -48,7 +48,7 @@ import tools.jackson.databind.json.JsonMapper;
 @AutoConfigureWebTestClient
 class UploadSetupComponentPublicKeysControllerIT extends TestGroupSetup {
 
-	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 
 	private String electionEventId;
 	private SetupComponentPublicKeysPayload setupComponentPublicKeysPayload;
@@ -101,7 +101,7 @@ class UploadSetupComponentPublicKeysControllerIT extends TestGroupSetup {
 		final String targetUrl = String.format("/api/v1/processor/configuration/setupkeys/electionevent/%s", electionEventId);
 
 		// Request payload.
-		final byte[] setupComponentPublicKeysPayloadBytes = objectMapper.writeValueAsBytes(setupComponentPublicKeysPayload);
+		final byte[] setupComponentPublicKeysPayloadBytes = jsonMapper.writeValueAsBytes(setupComponentPublicKeysPayload);
 
 		webTestClient.post().uri(targetUrl)
 				.contentType(MediaType.APPLICATION_JSON)
@@ -114,8 +114,8 @@ class UploadSetupComponentPublicKeysControllerIT extends TestGroupSetup {
 	static class Configuration {
 
 		@Bean
-		JsonMapper setupComponentPublicKeysControllerITObjectMapper() {
-			return DomainObjectMapper.getNewInstance();
+		JsonMapper setupComponentPublicKeysControllerITJsonMapper() {
+			return DomainJsonMapper.getNewInstance();
 		}
 	}
 

@@ -30,7 +30,7 @@ import com.google.common.base.Throwables;
 import ch.post.it.evoting.domain.configuration.setupvoting.SetupComponentLVCCAllowListPayload;
 import ch.post.it.evoting.domain.generators.SetupComponentLVCCAllowListPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 
@@ -39,7 +39,7 @@ class SetupComponentLVCCAllowListPayloadServiceTest {
 
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final String NON_EXISTING_VERIFICATION_CARD_SET_ID = uuidGenerator.generate();
-	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 
 	private static PathResolver pathResolver;
 	private static String electionEventId;

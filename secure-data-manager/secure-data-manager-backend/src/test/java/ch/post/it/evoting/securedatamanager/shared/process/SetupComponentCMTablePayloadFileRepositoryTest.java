@@ -31,7 +31,7 @@ import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.SetupComponentCMTablePayload;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 
 import tools.jackson.core.JacksonException;
@@ -52,7 +52,7 @@ class SetupComponentCMTablePayloadFileRepositoryTest {
 
 	@BeforeAll
 	static void setUpAll() throws URISyntaxException, IOException {
-		mapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainJsonMapper.getNewInstance();
 		final Path path = Paths.get(
 				SetupComponentCMTablePayloadFileRepositoryTest.class.getResource("/returnCodesMappingTablePayloadFileRepositoryTest/").toURI());
 		final PathResolver pathResolver = new SetupPathResolver(path, Path.of(""), Path.of(""), Path.of(""), Path.of(""));

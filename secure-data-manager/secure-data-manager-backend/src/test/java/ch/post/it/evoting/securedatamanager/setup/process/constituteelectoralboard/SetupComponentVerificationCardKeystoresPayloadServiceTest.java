@@ -31,7 +31,7 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.SetupComponentVerificationCardKeystoresPayload;
 import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
@@ -50,7 +50,7 @@ class SetupComponentVerificationCardKeystoresPayloadServiceTest {
 	private static final String ELECTION_EVENT_ID = uuidGenerator.generate();
 	private static final String VERIFICATION_CARD_SET_ID = uuidGenerator.generate();
 
-	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 	private static PathResolver pathResolver;
 
 	private static SetupComponentVerificationCardKeystoresPayload validSetupComponentVerificationCardKeystoresPayload(final String electionEventId,

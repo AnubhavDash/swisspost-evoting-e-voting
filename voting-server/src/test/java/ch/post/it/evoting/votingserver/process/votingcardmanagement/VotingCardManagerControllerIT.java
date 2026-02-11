@@ -36,7 +36,7 @@ import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
 import ch.post.it.evoting.votingserver.multitenancy.TenantLookupService;
 import ch.post.it.evoting.votingserver.process.ElectionEventContextService;
@@ -502,7 +502,7 @@ class VotingCardManagerControllerIT {
 		@Primary
 		JsonMapper jsonMapper() {
 			// Override default object mapper instantiated when using WebTestClient.
-			return DomainObjectMapper.getNewInstance();
+			return DomainJsonMapper.getNewInstance();
 		}
 	}
 }

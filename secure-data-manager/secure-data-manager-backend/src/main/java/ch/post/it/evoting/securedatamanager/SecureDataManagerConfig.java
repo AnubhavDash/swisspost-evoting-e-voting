@@ -45,7 +45,7 @@ import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivationFactory;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProof;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ZeroKnowledgeProofFactory;
 import ch.post.it.evoting.evotinglibraries.direct.trust.SignatureKeystoreFactory;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.channelsecurity.StreamableSymmetricEncryptionDecryptionService;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.channelsecurity.XMLSignatureService;
@@ -87,7 +87,7 @@ public class SecureDataManagerConfig {
 				.maxStringLength(Integer.MAX_VALUE)
 				.build();
 
-		return DomainObjectMapper.getNewInstance(streamReadConstraints);
+		return DomainJsonMapper.getNewInstance(streamReadConstraints);
 	}
 
 	@Bean

@@ -26,7 +26,7 @@ import ch.post.it.evoting.cryptoprimitives.internal.hashing.HashService;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
 import ch.post.it.evoting.domain.configuration.SetupComponentCMTablePayload;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceContext;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
@@ -36,7 +36,7 @@ import ch.post.it.evoting.votingserver.process.ReturnCodesMappingTableService;
 
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("UploadReturnCodesMappingTableController")
 class UploadReturnCodesMappingTableControllerTest {
@@ -53,7 +53,7 @@ class UploadReturnCodesMappingTableControllerTest {
 	static void setUpAll() {
 		signatureKeystoreService = mock(SignatureKeystore.class);
 		idempotentExecutionRepository = mock(IdempotentExecutionRepository.class);
-		final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 		final IdempotenceService<IdempotenceContext> idempotenceService = new IdempotenceService<>(HashService.getInstance(),
 				idempotentExecutionRepository
 		);

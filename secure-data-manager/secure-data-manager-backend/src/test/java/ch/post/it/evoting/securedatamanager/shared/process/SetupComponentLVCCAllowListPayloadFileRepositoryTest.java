@@ -22,7 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 import ch.post.it.evoting.domain.configuration.setupvoting.SetupComponentLVCCAllowListPayload;
 import ch.post.it.evoting.domain.generators.SetupComponentLVCCAllowListPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 
@@ -47,7 +47,7 @@ class SetupComponentLVCCAllowListPayloadFileRepositoryTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		mapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainJsonMapper.getNewInstance();
 
 		pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 

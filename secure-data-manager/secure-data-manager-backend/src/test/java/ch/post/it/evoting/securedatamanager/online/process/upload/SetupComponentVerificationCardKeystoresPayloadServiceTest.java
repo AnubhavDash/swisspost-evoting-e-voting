@@ -30,7 +30,7 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.SetupComponentVerificationCardKeystoresPayload;
 import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
@@ -60,7 +60,7 @@ class SetupComponentVerificationCardKeystoresPayloadServiceTest {
 		final PathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final SetupComponentVerificationCardKeystoresPayloadFileRepository setupComponentVerificationCardKeystoresPayloadFileRepository =
-				new SetupComponentVerificationCardKeystoresPayloadFileRepository(DomainObjectMapper.getNewInstance(), pathResolver);
+				new SetupComponentVerificationCardKeystoresPayloadFileRepository(DomainJsonMapper.getNewInstance(), pathResolver);
 
 		final SetupComponentVerificationCardKeystoresPayload setupComponentVerificationCardKeystoresPayload = validSetupComponentVerificationCardKeystoresPayload(
 				ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID);

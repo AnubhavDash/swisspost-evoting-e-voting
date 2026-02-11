@@ -29,14 +29,14 @@ import ch.post.it.evoting.cryptoprimitives.internal.math.RandomService;
 import ch.post.it.evoting.domain.generators.ControlComponentExtractedVerificationCardsPayloadGenerator;
 import ch.post.it.evoting.domain.tally.disputeresolver.ControlComponentExtractedVerificationCardsPayload;
 import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.tools.disputeresolver.process.PathService;
 
 import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("ControlComponentExtractedVerificationCardsPayloadFileRepositoryTest calling findAll")
 class ControlComponentExtractedVerificationCardsPayloadFileRepositoryTest {
-	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 	private static final RandomService randomService = new RandomService();
 
 	private final PathService pathService = mock(PathService.class);

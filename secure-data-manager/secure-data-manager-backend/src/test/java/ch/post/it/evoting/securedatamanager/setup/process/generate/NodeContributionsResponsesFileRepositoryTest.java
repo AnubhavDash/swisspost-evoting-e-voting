@@ -17,7 +17,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupPathResolver;
 import ch.post.it.evoting.securedatamanager.shared.process.ControlComponentCodeSharesPayloadFileRepository;
@@ -33,7 +33,7 @@ class NodeContributionsResponsesFileRepositoryTest {
 	private static final String ELECTION_EVENT_ID = "7E6225DF3A10F4A5D63D76EA7E0E7916";
 	private static final String VERIFICATION_CARD_SET_ID = "5B78F34995FAE5EA69DBD3A7608F5397";
 
-	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 
 	private static ControlComponentCodeSharesPayloadFileRepository nodeContributionsResponsesRepository;
 
@@ -44,7 +44,7 @@ class NodeContributionsResponsesFileRepositoryTest {
 				ControlComponentCodeSharesPayloadFileRepository.class.getResource("/nodeContributionsResponsesFileRepositoryTest/valid").toURI());
 		final PathResolver pathResolver = new SetupPathResolver(path, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
-		nodeContributionsResponsesRepository = new ControlComponentCodeSharesPayloadFileRepository(objectMapper, pathResolver);
+		nodeContributionsResponsesRepository = new ControlComponentCodeSharesPayloadFileRepository(jsonMapper, pathResolver);
 	}
 
 	@Test
@@ -85,7 +85,7 @@ class NodeContributionsResponsesFileRepositoryTest {
 				ControlComponentCodeSharesPayloadFileRepository.class.getResource("/nodeContributionsResponsesFileRepositoryTest/invalid").toURI());
 		final PathResolver pathResolver = new SetupPathResolver(path, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
-		final ControlComponentCodeSharesPayloadFileRepository repository = new ControlComponentCodeSharesPayloadFileRepository(objectMapper,
+		final ControlComponentCodeSharesPayloadFileRepository repository = new ControlComponentCodeSharesPayloadFileRepository(jsonMapper,
 				pathResolver);
 
 		final Path verificationCardSetPath = pathResolver.resolveVerificationCardSetPath(ELECTION_EVENT_ID, VERIFICATION_CARD_SET_ID);

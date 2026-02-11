@@ -9,7 +9,6 @@ import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -27,10 +26,10 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -41,7 +40,7 @@ class VoterReturnCodesPayloadTest {
 
 	private static ObjectNode rootNode;
 
-	private final ObjectMapper mapper = DomainObjectMapper.getNewInstance();
+	private final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 	private final String electionEventId = uuidGenerator.generate();
 	private final String verificationCardSetId = uuidGenerator.generate();
 

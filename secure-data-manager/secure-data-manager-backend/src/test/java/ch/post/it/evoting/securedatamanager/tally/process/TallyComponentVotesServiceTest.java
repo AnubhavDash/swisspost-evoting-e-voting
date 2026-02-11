@@ -29,7 +29,7 @@ import ch.post.it.evoting.cryptoprimitives.math.PrimeGqElement;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.election.ActualVotingOption;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.tally.TallyComponentVotesPayload;
 
@@ -72,7 +72,7 @@ class TallyComponentVotesServiceTest {
 		when(pathResolverMock.resolveBallotBoxPath(anyString(), anyString())).thenReturn(tempDir);
 
 		final TallyComponentVotesFileRepository tallyComponentVotesFileRepository = new TallyComponentVotesFileRepository(pathResolverMock,
-				DomainObjectMapper.getNewInstance());
+				DomainJsonMapper.getNewInstance());
 		tallyComponentVotesService = new TallyComponentVotesService(tallyComponentVotesFileRepository);
 	}
 

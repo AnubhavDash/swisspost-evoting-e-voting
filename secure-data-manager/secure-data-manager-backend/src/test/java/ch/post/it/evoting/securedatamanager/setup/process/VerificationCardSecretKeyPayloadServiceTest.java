@@ -27,7 +27,7 @@ import com.google.common.base.Throwables;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
 import tools.jackson.databind.json.JsonMapper;
@@ -43,7 +43,7 @@ class VerificationCardSecretKeyPayloadServiceTest {
 	private static final String VERIFICATION_CARD_ID = uuidGenerator.generate();
 	private static final String INVALID_ID = "invalidId";
 
-	private static JsonMapper objectMapper;
+	private static JsonMapper jsonMapper;
 	private static SetupPathResolver pathResolver;
 	private static VerificationCardSecretKeyPayloadService verificationCardSecretKeyPayloadService;
 
@@ -51,12 +51,12 @@ class VerificationCardSecretKeyPayloadServiceTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		objectMapper = DomainObjectMapper.getNewInstance();
+		jsonMapper = DomainJsonMapper.getNewInstance();
 
 		final SetupPathResolver pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 		final VerificationCardSecretKeyPayloadFileRepository verificationCardSecretKeyPayloadFileRepository =
-				new VerificationCardSecretKeyPayloadFileRepository(objectMapper, pathResolver);
+				new VerificationCardSecretKeyPayloadFileRepository(jsonMapper, pathResolver);
 
 		final VerificationCardSecretKeyPayload verificationCardSecretKeyPayload = validVerificationCardSecretKeyPayload(ELECTION_EVENT_ID,
 				VERIFICATION_CARD_SET_ID, VERIFICATION_CARD_ID);
@@ -90,7 +90,7 @@ class VerificationCardSecretKeyPayloadServiceTest {
 			pathResolver = new SetupPathResolver(tempDir, Path.of(""), Path.of(""), Path.of(""), Path.of(""));
 
 			final VerificationCardSecretKeyPayloadFileRepository verificationCardSecretKeyPayloadFileRepositoryTemp =
-					new VerificationCardSecretKeyPayloadFileRepository(objectMapper, pathResolver);
+					new VerificationCardSecretKeyPayloadFileRepository(jsonMapper, pathResolver);
 
 			verificationCardSecretKeyPayloadServiceTemp = new VerificationCardSecretKeyPayloadService(
 					verificationCardSecretKeyPayloadFileRepositoryTemp);

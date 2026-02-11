@@ -34,7 +34,7 @@ import ch.post.it.evoting.domain.configuration.setupvoting.ComputingStatus;
 import ch.post.it.evoting.domain.generators.ControlComponentCodeSharesPayloadGenerator;
 import ch.post.it.evoting.domain.generators.SetupComponentVerificationDataPayloadGenerator;
 import ch.post.it.evoting.domain.reactor.Box;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeSharesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationDataPayload;
 import ch.post.it.evoting.votingserver.ArtemisSupport;
@@ -45,14 +45,14 @@ import ch.post.it.evoting.votingserver.process.VerificationCardSetEntity;
 import ch.post.it.evoting.votingserver.process.VerificationCardSetRepository;
 
 import reactor.core.publisher.Flux;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("ComputeDownloadEncryptedLongCodeSharesController integration test")
 @AutoConfigureWebTestClient
 class ComputeDownloadEncryptedLongCodeSharesControllerIT extends ArtemisSupport {
 
 	private static SetupComponentVerificationDataPayload requestPayload;
-	private final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 	@Autowired
 	private BroadcastIntegrationTestService broadcastIntegrationTestService;
 	@Autowired
@@ -171,7 +171,7 @@ class ComputeDownloadEncryptedLongCodeSharesControllerIT extends ArtemisSupport 
 				.next()
 				.map(Box::boxed)
 				.map(controlComponentCodeSharesPayloadBytes -> controlComponentCodeSharesPayloadBytes.stream()
-						.map(immutableByteArray -> objectMapper.readValue(immutableByteArray.elements(), ControlComponentCodeSharesPayload.class))
+						.map(immutableByteArray -> jsonMapper.readValue(immutableByteArray.elements(), ControlComponentCodeSharesPayload.class))
 						.collect(toImmutableList()))
 				.block();
 

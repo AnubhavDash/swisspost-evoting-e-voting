@@ -26,12 +26,12 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.w3c.dom.Element;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.ech.xmlns.ech_0155._5.ExtensionType;
 import ch.ech.xmlns.ech_0222._3.Delivery;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.channelsecurity.XMLSignatureService;
@@ -48,7 +48,7 @@ import ch.post.it.evoting.securedatamanager.tally.process.TallyPathResolver;
 @ExtendWith(MockitoExtension.class)
 class TallyComponentFilesServiceTest {
 
-	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 
 	private static final TallyPathResolver pathResolverTempMock = mock(TallyPathResolver.class);
 	private static final TallyPathResolver pathResolverMock = mock(TallyPathResolver.class);
@@ -70,7 +70,7 @@ class TallyComponentFilesServiceTest {
 
 		testFolderPath = Paths.get(Objects.requireNonNull(TallyComponentFilesServiceTest.class.getResource("/")).toURI());
 
-		final ElectionEventContextPayload electionEventContextPayload = objectMapper.readValue(
+		final ElectionEventContextPayload electionEventContextPayload = jsonMapper.readValue(
 				testFolderPath.resolve(CONFIG_FILE_NAME_ELECTION_EVENT_CONTEXT_PAYLOAD).toFile(), ElectionEventContextPayload.class);
 		electionEventId = electionEventContextPayload.getElectionEventContext().electionEventId();
 		seed = electionEventContextPayload.getSeed();
@@ -114,7 +114,7 @@ class TallyComponentFilesServiceTest {
 				new TallyComponentEch0222FileRepository(pathResolverTempMock, keystoreRepository, xmlSignatureService, seed));
 
 		final TallyComponentVotesService tallyComponentVotesService = new TallyComponentVotesService(
-				new TallyComponentVotesFileRepository(pathResolverTempMock, DomainObjectMapper.getNewInstance()));
+				new TallyComponentVotesFileRepository(pathResolverTempMock, DomainJsonMapper.getNewInstance()));
 
 		when(ballotBoxServiceMock.getBallotBoxes(electionEventId)).thenReturn(ballotBoxes);
 

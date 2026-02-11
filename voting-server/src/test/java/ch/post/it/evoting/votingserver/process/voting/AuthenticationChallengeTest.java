@@ -16,9 +16,9 @@ import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 class AuthenticationChallengeTest {
 
@@ -27,14 +27,14 @@ class AuthenticationChallengeTest {
 
 	@Test
 	void test() {
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		final String derivedVoterIdentifier = uuidGenerator.generate();
 		final String derivedAuthenticationChallenge = random.genRandomString(BASE64_ENCODED_HASH_OUTPUT_LENGTH, base64Alphabet);
 		final BigInteger nonce = random.genRandomInteger(TWO_POW_256);
 		final AuthenticationChallenge authenticationChallenge = new AuthenticationChallenge(derivedVoterIdentifier, derivedAuthenticationChallenge,
 				nonce);
-		final String serialized = objectMapper.writeValueAsString(authenticationChallenge);
+		final String serialized = jsonMapper.writeValueAsString(authenticationChallenge);
 		assertNotNull(serialized);
 	}
 }

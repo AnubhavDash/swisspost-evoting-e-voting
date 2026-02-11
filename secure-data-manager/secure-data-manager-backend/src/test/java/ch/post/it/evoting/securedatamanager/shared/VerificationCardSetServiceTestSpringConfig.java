@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 import tools.jackson.databind.json.JsonMapper;
 
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.securedatamanager.online.process.download.DownloadEncryptedLongReturnCodeSharesService;
 import ch.post.it.evoting.securedatamanager.online.process.download.DownloadVerificationCardSetService;
 import ch.post.it.evoting.securedatamanager.setup.process.generate.EncryptedNodeLongReturnCodeSharesService;
@@ -44,7 +44,7 @@ public class VerificationCardSetServiceTestSpringConfig {
 
 	@Bean
 	public JsonMapper jsonMapper() {
-		return DomainObjectMapper.getNewInstance();
+		return DomainJsonMapper.getNewInstance();
 	}
 
 	@Bean

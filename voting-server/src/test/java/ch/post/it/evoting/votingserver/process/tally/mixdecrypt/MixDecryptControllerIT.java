@@ -58,7 +58,7 @@ import ch.post.it.evoting.domain.tally.MixDecryptOnlineRawPayload;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlineRequestPayload;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlineResponsePayload;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ControlComponentShufflePayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ControlComponentVotesHashPayload;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
@@ -69,7 +69,7 @@ import ch.post.it.evoting.votingserver.TestDatabaseCleanUpService;
 import ch.post.it.evoting.votingserver.TestSigner;
 import ch.post.it.evoting.votingserver.process.ElectionEventService;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("MixDecryptOnlineController end to end integration test")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -86,7 +86,7 @@ class MixDecryptControllerIT extends ArtemisSupport {
 
 	private static String ballotBoxId;
 	private static String electionEventId;
-	private static ObjectMapper domainMapper;
+	private static JsonMapper domainMapper;
 	private static ImmutableList<ControlComponentBallotBoxPayload> controlComponentBallotBoxPayloads;
 	private static ImmutableList<ControlComponentShufflePayload> responseControlComponentShufflePayloads;
 
@@ -116,7 +116,7 @@ class MixDecryptControllerIT extends ArtemisSupport {
 			@Autowired
 			final ElectionEventService electionEventService) {
 
-		domainMapper = DomainObjectMapper.getNewInstance();
+		domainMapper = DomainJsonMapper.getNewInstance();
 
 		// Responses for each node
 		final ControlComponentBallotBoxPayloadGenerator controlComponentBallotBoxPayloadGenerator = new ControlComponentBallotBoxPayloadGenerator();

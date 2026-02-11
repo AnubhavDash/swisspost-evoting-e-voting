@@ -33,7 +33,7 @@ import ch.post.it.evoting.domain.tally.BallotBoxStatus;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlinePayload;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlineRawPayload;
 import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ControlComponentShufflePayload;
 import ch.post.it.evoting.evotinglibraries.domain.tally.ControlComponentBallotBoxPayload;
 import ch.post.it.evoting.securedatamanager.online.WebClientFactory;
@@ -56,7 +56,7 @@ class DownloadBallotBoxServiceTest extends TestGroupSetup {
 	private final String ballotBoxId = "64EA41B3881E4BEF81A2CDDAB7597ECB";
 	private final int l = RANDOM.nextInt(5) + 1;
 
-	private final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+	private final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 	private final BallotBoxService ballotBoxService = mock(BallotBoxService.class);
 	private final ControlComponentShufflePayloadFileRepository controlComponentShufflePayloadFileRepository = mock(
 			ControlComponentShufflePayloadFileRepository.class);

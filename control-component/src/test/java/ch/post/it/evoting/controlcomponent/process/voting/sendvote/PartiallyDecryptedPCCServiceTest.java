@@ -39,7 +39,7 @@ import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationPro
 import ch.post.it.evoting.domain.voting.sendvote.PartiallyDecryptedEncryptedPCC;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
 import tools.jackson.core.JacksonException;
@@ -52,7 +52,7 @@ class PartiallyDecryptedPCCServiceTest extends TestGroupSetup {
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 
 	@Spy
-	private final JsonMapper jsonMapper = DomainObjectMapper.getNewInstance();
+	private final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 
 	@Mock
 	private VerificationCardService verificationCardService;

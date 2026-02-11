@@ -33,7 +33,7 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 import tools.jackson.databind.json.JsonMapper;
 
@@ -43,7 +43,7 @@ class SetupComponentVerificationCardKeystoreServiceTest {
 	private static final Random random = RandomFactory.createRandom();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
-	private static final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 	private static final String DUMMY_KEYSTORE = "%s=".formatted(random.genRandomString(571, base64Alphabet));
 
 	private SetupComponentVerificationCardKeystoreRepository setupComponentVerificationCardKeystoreRepository;
@@ -60,7 +60,7 @@ class SetupComponentVerificationCardKeystoreServiceTest {
 
 		doNothing().when(identifierValidationService).validateContextIds(any());
 
-		setupComponentVerificationCardKeystoreService = new SetupComponentVerificationCardKeystoreService(objectMapper,
+		setupComponentVerificationCardKeystoreService = new SetupComponentVerificationCardKeystoreService(jsonMapper,
 				verificationCardSetService, setupComponentVerificationCardKeystoreRepository, electionEventContextService, electionEventService,
 				identifierValidationService);
 	}
@@ -76,7 +76,7 @@ class SetupComponentVerificationCardKeystoreServiceTest {
 
 		final var setupComponentVerificationCardKeystoreEntity = new SetupComponentVerificationCardKeystoreEntity(
 				new VerificationCardEntity(),
-				new ImmutableByteArray(objectMapper.writeValueAsBytes(new VerificationCardKeystore(verificationCardId, DUMMY_KEYSTORE))));
+				new ImmutableByteArray(jsonMapper.writeValueAsBytes(new VerificationCardKeystore(verificationCardId, DUMMY_KEYSTORE))));
 		when(setupComponentVerificationCardKeystoreRepository.findById(any())).thenReturn(Optional.of(setupComponentVerificationCardKeystoreEntity));
 
 		assertDoesNotThrow(

@@ -22,7 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import ch.post.it.evoting.domain.generators.DisputeResolverResolvedConfirmedVotesPayloadGenerator;
 import ch.post.it.evoting.domain.tally.disputeresolver.DisputeResolverResolvedConfirmedVotesPayload;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.tools.disputeresolver.process.PathService;
 
 import tools.jackson.databind.json.JsonMapper;
@@ -30,7 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 @DisplayName("DisputeResolverResolvedConfirmedVotesPayloadFileRepository calling save")
 class DisputeResolverResolvedConfirmedVotesPayloadFileRepositoryTest {
 
-	private static final JsonMapper mapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper mapper = DomainJsonMapper.getNewInstance();
 
 	private Path output;
 	private final PathService pathService = mock(PathService.class);

@@ -21,7 +21,7 @@ import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
@@ -36,7 +36,7 @@ class SuccessfulAuthenticationAttemptsConverterTest {
 
 	@BeforeAll
 	static void setupAll() {
-		final JsonMapper jsonMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 		converter = new SuccessfulAuthenticationAttemptsConverter(jsonMapper);
 	}
 

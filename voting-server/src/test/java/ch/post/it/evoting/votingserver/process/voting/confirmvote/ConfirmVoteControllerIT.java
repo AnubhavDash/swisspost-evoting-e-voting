@@ -37,7 +37,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -51,7 +50,7 @@ import ch.post.it.evoting.domain.multitenancy.TenantConstants;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.KeystoreRepository;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
@@ -82,7 +81,7 @@ import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyA
 class ConfirmVoteControllerIT extends TestGroupSetup {
 
 	private static final Random random = RandomFactory.createRandom();
-	private static final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+	private static final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
 
 	private String credentialId;
@@ -146,7 +145,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
 
 		// Request payload.
-		final byte[] confirmVotePayloadBytes = objectMapper.writeValueAsBytes(confirmVotePayload);
+		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
 
 		// Expected response payload.
 		final ConfirmVoteResponsePayload confirmVoteResponsePayload = new ConfirmVoteResponsePayload(shortVoteCastReturnCode);
@@ -156,7 +155,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.bodyValue(confirmVotePayloadBytes)
 				.exchange()
 				.expectStatus().isOk()
-				.expectBody().json(objectMapper.writeValueAsString(confirmVoteResponsePayload));
+				.expectBody().json(jsonMapper.writeValueAsString(confirmVoteResponsePayload));
 	}
 
 	@Test
@@ -167,7 +166,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
 
 		// Request payload.
-		final byte[] confirmVotePayloadBytes = objectMapper.writeValueAsBytes(confirmVotePayload);
+		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
 
 		webTestClient.post().uri(targetUrl)
 				.contentType(MediaType.APPLICATION_JSON)
@@ -176,7 +175,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.expectStatus().isUnauthorized()
 				.expectBody()
 				.consumeWith(consumer -> {
-					final JsonNode jsonNode = objectMapper.readTree(consumer.getResponseBody());
+					final JsonNode jsonNode = jsonMapper.readTree(consumer.getResponseBody());
 					checkNotNull(jsonNode);
 
 					assertEquals(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID.name(), jsonNode.get("errorStatus").asString());
@@ -198,10 +197,10 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
 
 		// Request payload.
-		final byte[] confirmVotePayloadBytes = objectMapper.writeValueAsBytes(confirmVotePayload);
+		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
 
 		// Expected response payload.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = jsonMapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "START_VOTING_KEY_INVALID");
 
 		webTestClient.post().uri(targetUrl)
@@ -219,10 +218,10 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.when(idempotenceService)
 				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
 		// Request payload.
-		final byte[] confirmVotePayloadBytes = objectMapper.writeValueAsBytes(confirmVotePayload);
+		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
 
 		// Expected response payload.
-		final ObjectNode errorMessageNode = objectMapper.createObjectNode();
+		final ObjectNode errorMessageNode = jsonMapper.createObjectNode();
 		errorMessageNode.put("errorStatus", "CONFIRMATION_KEY_INVALID");
 		errorMessageNode.put("numberOfRemainingAttempts", 4);
 
@@ -250,7 +249,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 
 		@Bean
 		public JsonMapper jsonMapper() {
-			return DomainObjectMapper.getNewInstance();
+			return DomainJsonMapper.getNewInstance();
 		}
 	}
 

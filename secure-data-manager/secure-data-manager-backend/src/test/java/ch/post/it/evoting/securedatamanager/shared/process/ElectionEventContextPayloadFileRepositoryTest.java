@@ -22,7 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
@@ -44,7 +44,7 @@ class ElectionEventContextPayloadFileRepositoryTest {
 	static void setUpAll(
 			@TempDir
 			final Path tempDir) throws IOException {
-		mapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainJsonMapper.getNewInstance();
 		final GqGroup gqGroup = GroupTestData.getLargeGqGroup();
 		electionEventContextPayloadGenerator = new ElectionEventContextPayloadGenerator(gqGroup);
 

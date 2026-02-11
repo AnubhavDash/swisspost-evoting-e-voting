@@ -34,7 +34,7 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ElGamalGenerator
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.ZqGroupGenerator;
 import ch.post.it.evoting.cryptoprimitives.zeroknowledgeproofs.ExponentiationProof;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeShare;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeSharesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
@@ -42,14 +42,14 @@ import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationEx
 import ch.post.it.evoting.votingserver.process.configuration.EncLongCodeShareEntity;
 import ch.post.it.evoting.votingserver.process.configuration.EncLongCodeShareRepository;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("DownloadEncryptedLongReturnCodeSharesService calling")
 class DownloadEncryptedLongReturnCodeSharesServiceTest {
 
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 
-	private static ObjectMapper objectMapper;
+	private static JsonMapper jsonMapper;
 	private static EncLongCodeShareRepository encLongCodeShareRepository;
 	private static DownloadEncryptedLongReturnCodeSharesService downloadEncryptedLongReturnCodeSharesService;
 
@@ -59,7 +59,7 @@ class DownloadEncryptedLongReturnCodeSharesServiceTest {
 
 	@BeforeAll
 	static void setupAll() {
-		objectMapper = DomainObjectMapper.getNewInstance();
+		jsonMapper = DomainJsonMapper.getNewInstance();
 		encLongCodeShareRepository = mock(EncLongCodeShareRepository.class);
 		downloadEncryptedLongReturnCodeSharesService = new DownloadEncryptedLongReturnCodeSharesService(encLongCodeShareRepository);
 	}
@@ -123,7 +123,7 @@ class DownloadEncryptedLongReturnCodeSharesServiceTest {
 							ImmutableByteArray.of((byte) 0b0101010));
 					final ControlComponentCodeSharesPayload controlComponentCodeSharesPayload = new ControlComponentCodeSharesPayload(gqGroup,
 							electionEventId, verificationCardSetId, nodeId, chunkId, controlComponentCodeShares, payloadSignature);
-					final ImmutableByteArray controlComponentCodeSharesPayloadBytes = new ImmutableByteArray(objectMapper.writeValueAsBytes(
+					final ImmutableByteArray controlComponentCodeSharesPayloadBytes = new ImmutableByteArray(jsonMapper.writeValueAsBytes(
 							controlComponentCodeSharesPayload));
 					return new EncLongCodeShareEntity(verificationCardSetId, chunkId, nodeId, controlComponentCodeSharesPayloadBytes);
 				})

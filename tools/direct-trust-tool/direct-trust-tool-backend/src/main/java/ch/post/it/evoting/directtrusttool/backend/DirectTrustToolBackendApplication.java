@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 import tools.jackson.databind.json.JsonMapper;
 
@@ -21,8 +21,8 @@ public class DirectTrustToolBackendApplication {
 	}
 
 	@Bean
-	public JsonMapper evotingMapper(){
-		return DomainObjectMapper.getNewInstance();
+	public JsonMapper jsonMapper(){
+		return DomainJsonMapper.getNewInstance();
 	}
 
 	@Bean

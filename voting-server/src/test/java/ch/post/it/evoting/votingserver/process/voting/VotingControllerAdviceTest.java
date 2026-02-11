@@ -14,7 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput;
 
 import tools.jackson.databind.JsonNode;
@@ -28,7 +28,7 @@ class VotingControllerAdviceTest {
 
 	@BeforeAll
 	static void setupAll() {
-		mapper = DomainObjectMapper.getNewInstance();
+		mapper = DomainJsonMapper.getNewInstance();
 		votingControllerAdvice = new VotingControllerAdvice(mapper);
 	}
 

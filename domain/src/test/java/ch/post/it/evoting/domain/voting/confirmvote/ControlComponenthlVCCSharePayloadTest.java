@@ -26,11 +26,11 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.cryptoprimitives.test.tools.generator.GqGroupGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 class ControlComponenthlVCCSharePayloadTest {
 
@@ -55,9 +55,9 @@ class ControlComponenthlVCCSharePayloadTest {
 				new ImmutableByteArray("randomSignatureContents".getBytes(StandardCharsets.UTF_8)));
 		final ControlComponenthlVCCSharePayload responsePayload = new ControlComponenthlVCCSharePayload(encryptionGroup,
 				nodeId, hashLongVoteCastCodeShare, confirmationKey, confirmationAttemptId, signature);
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
-		final ControlComponenthlVCCSharePayload responsePayloadCycled = objectMapper.readValue(
-				objectMapper.writeValueAsBytes(responsePayload), ControlComponenthlVCCSharePayload.class);
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
+		final ControlComponenthlVCCSharePayload responsePayloadCycled = jsonMapper.readValue(
+				jsonMapper.writeValueAsBytes(responsePayload), ControlComponenthlVCCSharePayload.class);
 		assertEquals(responsePayload, responsePayloadCycled);
 
 	}

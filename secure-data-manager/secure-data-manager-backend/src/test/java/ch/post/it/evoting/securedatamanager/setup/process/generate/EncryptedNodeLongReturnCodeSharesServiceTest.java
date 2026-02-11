@@ -28,18 +28,18 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.evotinglibraries.domain.ControlComponentNode;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeShare;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeSharesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationDataPayload;
 import ch.post.it.evoting.securedatamanager.setup.process.generate.ControlComponentCodeSharesPayloadService.ControlComponentCodeSharesPayloadsChunk;
 import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentVerificationDataPayloadFileRepository;
+
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("EncryptedNodeLongCodeSharesService")
 class EncryptedNodeLongReturnCodeSharesServiceTest {
@@ -49,7 +49,7 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 	private static final String VERIFICATION_CARD_SET_ID = "5B78F34995FAE5EA69DBD3A7608F5397";
 
 	private Path testPath;
-	private ObjectMapper objectMapper;
+	private JsonMapper jsonMapper;
 	private ControlComponentCodeSharesPayloadsChunk controlComponentCodeSharesPayloadsChunk;
 	private ImmutableList<ControlComponentCodeSharesPayload> controlComponentCodeSharesPayloadList;
 	private EncryptedNodeLongReturnCodeSharesService encryptedNodeLongReturnCodeSharesService;
@@ -63,16 +63,16 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 
 	private void prepare(final String dataset) throws URISyntaxException, IOException {
 		testPath = Paths.get(EncryptedNodeLongReturnCodeSharesService.class.getResource("/encryptedNodeLongCodeSharesServiceTest").toURI());
-		objectMapper = DomainObjectMapper.getNewInstance();
+		jsonMapper = DomainJsonMapper.getNewInstance();
 
-		controlComponentCodeSharesPayloadList = objectMapper.readValue(
+		controlComponentCodeSharesPayloadList = jsonMapper.readValue(
 				testPath.resolve(dataset).resolve("controlComponentCodeSharesPayload.0.json").toFile(), new TypeReference<>() {
 				});
 
 		controlComponentCodeSharesPayloadsChunk = new ControlComponentCodeSharesPayloadsChunk(controlComponentCodeSharesPayloadList, 0);
 
 		setupComponentVerificationDataPayloadFileRepository = mock(SetupComponentVerificationDataPayloadFileRepository.class);
-		final SetupComponentVerificationDataPayload setupComponentVerificationDataPayload = objectMapper.readValue(
+		final SetupComponentVerificationDataPayload setupComponentVerificationDataPayload = jsonMapper.readValue(
 				testPath.resolve("setupComponentVerificationDataPayload.0.json").toFile(), SetupComponentVerificationDataPayload.class);
 		when(setupComponentVerificationDataPayloadFileRepository.retrieve(anyString(), anyString(), anyInt()))
 				.thenReturn(setupComponentVerificationDataPayload);
@@ -262,7 +262,7 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 		@MethodSource("inconsistentSetupComponentVerificationDataPayloadContent")
 		void getSetupComponentWithInconsistentValues(final String jsonPath, final String exceptionMessage) throws IOException {
 
-			final SetupComponentVerificationDataPayload setupComponentVerificationDataPayloadWrongChunk = objectMapper.readValue(
+			final SetupComponentVerificationDataPayload setupComponentVerificationDataPayloadWrongChunk = jsonMapper.readValue(
 					testPath.resolve(jsonPath).toFile(),
 					SetupComponentVerificationDataPayload.class);
 			when(setupComponentVerificationDataPayloadFileRepository.retrieve(anyString(), anyString(), anyInt()))

@@ -49,7 +49,7 @@ import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.KeystoreRepository;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
@@ -288,7 +288,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 		@Bean
 		JsonMapper jsonMapper() {
 			// Override default object mapper instantiated when using WebTestClient.
-			return DomainObjectMapper.getNewInstance();
+			return DomainJsonMapper.getNewInstance();
 		}
 	}
 }

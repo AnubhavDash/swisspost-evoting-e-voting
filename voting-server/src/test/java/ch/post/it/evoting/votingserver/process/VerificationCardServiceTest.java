@@ -32,7 +32,7 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.SetupComponentVoterAuthenticationData;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.votingserver.process.voting.VerifyAuthenticationChallengeException;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.InvalidVerificationCardStateException;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VerificationCardNotFoundException;
@@ -66,10 +66,10 @@ class VerificationCardServiceTest {
 		final VerificationCardStateService verificationCardStateService = new VerificationCardStateService(verificationCardStateRepository);
 		final ElectionEventRepository electionEventRepository = mock(ElectionEventRepository.class);
 		final ElectionEventService electionEventService = new ElectionEventService(electionEventRepository);
-		final JsonMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		final BallotBoxService ballotBoxService = spy(
-				new BallotBoxService(objectMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
+				new BallotBoxService(jsonMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 
 		verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService,
 				ballotBoxService);

@@ -16,7 +16,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.converters.ImmutableListConverter;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 
 import tools.jackson.core.JacksonException;
 
@@ -30,7 +30,7 @@ class ImmutableListConverterTest {
 
 	@BeforeAll
 	static void setupAll() {
-		converter = new ImmutableListConverter(DomainObjectMapper.getNewInstance());
+		converter = new ImmutableListConverter(DomainJsonMapper.getNewInstance());
 	}
 
 	@BeforeEach

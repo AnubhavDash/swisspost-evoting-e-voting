@@ -23,7 +23,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import tools.jackson.databind.ObjectMapper;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.controlcomponent.process.BallotBoxEntity;
@@ -38,13 +37,15 @@ import ch.post.it.evoting.domain.generators.ControlComponentBallotBoxPayloadGene
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupComponentPublicKeysPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("getMixnetInitialCiphertexts called with")
 class GetMixnetInitialCiphertextsServiceTest {
@@ -76,7 +77,7 @@ class GetMixnetInitialCiphertextsServiceTest {
 		verificationCardSetContext = electionEventContextPayload.getElectionEventContext()
 				.verificationCardSetContexts()
 				.get(0);
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 		ballotBoxEntityBuilder = new BallotBoxEntity.Builder()
 				.setBallotBoxId(verificationCardSetContext.getBallotBoxId())
 				.setVerificationCardSetEntity(new VerificationCardSetEntity())
@@ -85,7 +86,7 @@ class GetMixnetInitialCiphertextsServiceTest {
 				.setTestBallotBox(verificationCardSetContext.isTestBallotBox())
 				.setNumberOfEligibleVoters(verificationCardSetContext.getNumberOfEligibleVoters())
 				.setGracePeriod(verificationCardSetContext.getGracePeriod())
-				.setPrimesMappingTable(new ImmutableByteArray(objectMapper.writeValueAsBytes(verificationCardSetContext.getPrimesMappingTable())));
+				.setPrimesMappingTable(new ImmutableByteArray(jsonMapper.writeValueAsBytes(verificationCardSetContext.getPrimesMappingTable())));
 		ballotBoxEntity = ballotBoxEntityBuilder.build();
 
 		final int psi = primesMappingTableAlgorithms.getPsi(verificationCardSetContext.getPrimesMappingTable());

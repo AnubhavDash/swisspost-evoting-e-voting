@@ -29,10 +29,10 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("ElectionContextServiceTest")
 class ElectionEventContextServiceTest {
@@ -84,7 +84,7 @@ class ElectionEventContextServiceTest {
 
 		final BallotBoxService ballotBoxService = mock(BallotBoxService.class);
 		doNothing().when(ballotBoxService).saveAllFromContexts(any());
-		final ObjectMapper objectMapper = DomainObjectMapper.getNewInstance();
+		final JsonMapper jsonMapper = DomainJsonMapper.getNewInstance();
 		verificationCardSets.forEach((key, value) -> {
 			final BallotBoxEntity ballotBoxEntity = new BallotBoxEntity.Builder()
 					.setBallotBoxId(key.getBallotBoxId())
@@ -94,7 +94,7 @@ class ElectionEventContextServiceTest {
 					.setTestBallotBox(key.isTestBallotBox())
 					.setNumberOfEligibleVoters(key.getNumberOfEligibleVoters())
 					.setGracePeriod(key.getGracePeriod())
-					.setPrimesMappingTable(new ImmutableByteArray(objectMapper.writeValueAsBytes(key.getPrimesMappingTable())))
+					.setPrimesMappingTable(new ImmutableByteArray(jsonMapper.writeValueAsBytes(key.getPrimesMappingTable())))
 					.build();
 
 			when(ballotBoxService.getBallotBoxByVerificationCardSetId(value.getVerificationCardSetId())).thenReturn(ballotBoxEntity);

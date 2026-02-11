@@ -51,7 +51,7 @@ import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.VoteTexts;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainObjectMapper;
+import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.KeystoreRepository;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
@@ -288,8 +288,8 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 	static class Configuration {
 
 		@Bean
-		JsonMapper authenticateVoterControllerITObjectMapper() {
-			return DomainObjectMapper.getNewInstance();
+		JsonMapper authenticateVoterControllerITJsonMapper() {
+			return DomainJsonMapper.getNewInstance();
 		}
 	}
 }
