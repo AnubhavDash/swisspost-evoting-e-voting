@@ -37,7 +37,7 @@
 		<artemis-jakarta-client.version>2.44.0</artemis-jakarta-client.version>
 		<bouncycastle.version>1.83</bouncycastle.version>
 		<caffeine.version>3.2.3</caffeine.version>
-		<flyway-core.version>11.20.3</flyway-core.version>
+		<flyway-core.version>12.0.0</flyway-core.version>
 		<guava.version>33.5.0-jre</guava.version>
 		<jackson.version>3.0.4</jackson.version>
 		<jackson.annotation.version>2.20.1</jackson.annotation.version>
@@ -50,7 +50,8 @@
 		<jaxb-runtime.version>4.0.6</jaxb-runtime.version>
 		<logback.version>1.5.25</logback.version>
 		<picocli.version>4.7.7</picocli.version>
-		<reactor-bom.version>2024.0.14</reactor-bom.version>
+		<netty-bom.version>4.2.10.Final</netty-bom.version>
+		<reactor-bom.version>2025.0.3</reactor-bom.version>
 		<rsocket-bom.version>1.1.5</rsocket-bom.version>
 		<slf4j.version>2.0.17</slf4j.version>
 		<snakeyaml.version>2.5</snakeyaml.version>
@@ -185,6 +186,14 @@
 						<artifactId>spring-boot-starter</artifactId>
 					</exclusion>
 				</exclusions>
+			</dependency>
+
+			<dependency>
+				<groupId>io.netty</groupId>
+				<artifactId>netty-bom</artifactId>
+				<version>${netty-bom.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
 			</dependency>
 
 			<dependency>
