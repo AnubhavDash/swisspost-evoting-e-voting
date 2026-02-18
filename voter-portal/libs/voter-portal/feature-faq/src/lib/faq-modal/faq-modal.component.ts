@@ -1,12 +1,12 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterViewInit, Component, inject, Input } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ConfigurationService } from '@vp/voter-portal-ui-services';
-import { ExtendedFactor, FAQSection, FAQSectionContent } from '@vp/voter-portal-util-types';
-import { Observable } from 'rxjs';
+import {AfterViewInit, Component, inject, Input} from '@angular/core';
+import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
+import {TranslateService} from '@ngx-translate/core';
+import {ConfigurationService} from '@vp/voter-portal-ui-services';
+import {ExtendedAuthenticationFactorType, FAQSection, FAQSectionContent} from '@vp/voter-portal-util-types';
+import {Observable} from 'rxjs';
 
 @Component({
 	selector: 'vp-faq',
@@ -22,7 +22,7 @@ export class FAQModalComponent implements AfterViewInit {
 	@Input() activeFAQSection: FAQSection | undefined;
 
 	readonly FAQSection = FAQSection;
-	readonly ExtendedFactor = ExtendedFactor;
+	readonly ExtendedFactor = ExtendedAuthenticationFactorType;
 	readonly allowedCharacters =
 		"ÀÁÂÃÄÅ àáâãäå ÈÉÊË èéêë ÌÍÎÏ ìíîï ÒÓÔÕÖ òóôõö ÙÚÛÜ ùúûü Ææ Çç Œœ Þþ Ññ Øø Šš Ýý Ÿÿ Žž ¢ () ð Ð ß ' , - . /";
 

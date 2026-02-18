@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.shared.process.summary;
 
@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType;
 import ch.post.it.evoting.securedatamanager.shared.process.summary.preconfigure.PreconfigureSummary;
 
 class ConfigurationSummaryTest {
@@ -28,7 +29,7 @@ class ConfigurationSummaryTest {
 	private LocalDateTime evotingToDate;
 	private int gracePeriod;
 	private int voterTotal;
-	private ImmutableList<String> extendedAuthenticationType;
+	private ExtendedAuthenticationFactorType extendedAuthenticationFactorType;
 	private ElectoralBoardSummary electoralBoard;
 	private ImmutableList<ElectionGroupSummary> electionGroups;
 	private ImmutableList<VoteSummary> votes;
@@ -48,7 +49,7 @@ class ConfigurationSummaryTest {
 		evotingToDate = configurationSummary.getEvotingToDate();
 		gracePeriod = configurationSummary.getGracePeriod();
 		voterTotal = configurationSummary.getVoterTotal();
-		extendedAuthenticationType = configurationSummary.getExtendedAuthenticationType();
+		extendedAuthenticationFactorType = configurationSummary.getExtendedAuthenticationFactorType();
 		electoralBoard = configurationSummary.getElectoralBoard();
 		electionGroups = configurationSummary.getElectionGroups();
 		votes = configurationSummary.getVotes();
@@ -69,7 +70,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -91,7 +92,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -112,7 +113,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -134,7 +135,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -156,7 +157,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -178,7 +179,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -200,7 +201,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -222,7 +223,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(null)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -244,7 +245,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -269,7 +270,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(-40)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -294,7 +295,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(0)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -319,7 +320,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(-5)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -344,7 +345,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(null)
+				.withExtendedAuthenticationFactoryType(null)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -366,7 +367,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(null)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -388,7 +389,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(null)
 				.withVotes(votes)
@@ -410,7 +411,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(null)
@@ -432,7 +433,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
@@ -454,7 +455,7 @@ class ConfigurationSummaryTest {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)

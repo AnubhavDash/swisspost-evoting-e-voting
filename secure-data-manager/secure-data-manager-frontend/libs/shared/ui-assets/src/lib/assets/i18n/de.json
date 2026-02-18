@@ -101,78 +101,6 @@
 		"title": "Vorkonfiguration des Urnengangs",
 		"instruction": "Bitte überprüfen Sie die Informationen und starten Sie die Vorkonfiguration.",
 		"encryptionGroupSeed": "Verschlüsselungsparameter-Seed",
-		"eventSummary": {
-			"electionEvent": {
-				"title": "Urnengang",
-				"alias": "Alias",
-				"name": "Name",
-				"seed": "Seed-Wert",
-				"contestDate": "Datum des Urnengangs",
-				"electionDate": "Periode des Urnengangs",
-				"gracePeriod": "Karenzfrist",
-				"totalVoters": "Gesamtzahl Stimmberechtigte",
-				"extendedFactor": {
-					"title": "Erweitertes Authentifizierungsmerkmal",
-					"birthDate": "Geburtsdatum",
-					"birthYear": "Geburtsjahr"
-				}
-			},
-			"electoralBoard": {
-				"title": "Wahlbehörde",
-				"id": "Id",
-				"name": "Name",
-				"description": "Beschreibung",
-				"boardMembers": "Mitglieder der Wahlbehörde"
-			},
-			"authorizations": {
-				"emptyRegular": "Es sind keine regulären Urnen konfiguriert.",
-				"emptyTest": "Es sind keine Test-Urnen konfiguriert.",
-				"titleRegular": "Reguläre Urnen",
-				"titleTest": "Test-Urnen",
-				"name": "Name",
-				"type": "Typ",
-				"date": "Datum",
-				"numberOfVoters": "Anzahl Wähler"
-			},
-			"elections": {
-				"empty": "Es sind keine Wahlen konfiguriert.",
-				"title": "Wahl",
-				"id": "Id",
-				"position": "Position",
-				"description": "Beschreibung",
-				"type": {
-					"title": "Typ",
-					"1": "Proporzwahl",
-					"2": "Majorzwahl"
-				},
-				"primarySecondary": {
-					"title": "Haupt- / Nebenwahl",
-					"0": "Nein",
-					"1": "Hauptwahl",
-					"2": "Nebenwahl"
-				},
-				"numberOfMandates": "Anzahl der Mandate",
-				"candidateAccumulation": "Kumulieren",
-				"writeInsAllowed": "WriteIns erlaubt",
-				"testAuthorizations": "Test-Urnen",
-				"regularAuthorizations": "Reguläre Urnen",
-				"emptyTestAuthorizations": "Keine Test-Urnen",
-				"emptyRegularAuthorizations": "Keine regulären Urnen"
-			},
-			"votes": {
-				"empty": "Es sind keine Abstimmungen konfiguriert.",
-				"title": "Abstimmung",
-				"id": "Id",
-				"position": "Position",
-				"testAuthorizations": "Test-Urnen",
-				"regularAuthorizations": "Reguläre Urnen",
-				"emptyTestAuthorizations": "Keine Test-Urnen",
-				"emptyRegularAuthorizations": "Keine regulären Urnen",
-				"questions": "Abstimmungsfragen"
-			},
-			"dateFrom": "Von",
-			"dateTo": "bis"
-		},
 		"confirmation": "Ich bestätige, dass alle Informationen korrekt sind.",
 		"pageActions": {
 			"instruction": "Bitte überprüfen Sie die Informationen und starten Sie die Vorkonfiguration.",
@@ -452,11 +380,11 @@
 			"showNot": "Nicht angezeigt",
 			"unknown": "Unbekannt"
 		},
-		"extendedAuthenticationFactor": {
+		"extendedAuthenticationFactorType": {
 			"label": "Erweitertes Authentifizierungsmerkmal",
-			"yob": "Geburtsjahr",
-			"dob": "Geburtsdatum",
-			"egovtoken": "eGov-Token",
+			"birthDate": "Geburtsdatum",
+			"birthYear": "Geburtsjahr",
+			"eGovToken": "eGovToken",
 			"unknown": "Unbekannt"
 		}
 	},

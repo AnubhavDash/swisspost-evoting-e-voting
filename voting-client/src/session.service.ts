@@ -1,10 +1,12 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 import {PrimitivesParams} from "./domain/primitives-params.types";
 import {VoterAuthenticationData} from "./domain/authenticate-voter.types";
+import {ExtendedAuthenticationFactor} from "./domain/extended-authentication-factor";
+import {ExtendedAuthenticationFactorType} from "./domain/extended-authentication-factor-type";
 
 export class SessionService {
 	private static instance: SessionService;
@@ -31,12 +33,22 @@ export class SessionService {
 	}
 
 	/**
-	 * Get / Set the extended authentication factor.
-	 * @param {string} [value] - the extended authentication factor.
+	 * Get / Set the extended authentication factor type.
+	 * @param {ExtendedAuthenticationFactorType} [value] - the extended authentication factor type.
 	 *
-	 * @returns {string} - the extended authentication factor.
+	 * @returns {ExtendedAuthenticationFactorType} - the extended authentication factor.
 	 */
-	public extendedAuthenticationFactor(value?: string): string {
+	public extendedAuthenticationFactorType(value?: ExtendedAuthenticationFactorType): ExtendedAuthenticationFactorType {
+		return this.session("extendedAuthenticationFactorType", value);
+	}
+
+	/**
+	 * Get / Set the extended authentication factor.
+	 * @param {ExtendedAuthenticationFactor} [value] - the extended authentication factor.
+	 *
+	 * @returns {ExtendedAuthenticationFactor} - the extended authentication factor.
+	 */
+	public extendedAuthenticationFactor(value?: ExtendedAuthenticationFactor): ExtendedAuthenticationFactor {
 		return this.session("extendedAuthenticationFactor", value);
 	}
 

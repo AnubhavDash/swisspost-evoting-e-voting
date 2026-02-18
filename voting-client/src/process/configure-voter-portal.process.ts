@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {validateUUID} from "../domain/validations/validations";
@@ -7,12 +7,16 @@ import {checkArgument} from "crypto-primitives-ts/lib/esm/validation/preconditio
 import {VotingServerService} from "./voting-server.service";
 import {ConfigureVoterPortalResponsePayload} from "../domain/configure-voter-portal.types";
 import {VotingClientTimeError} from "../domain/voting-client-time-error";
+import {SessionService} from "../session.service";
+import {ExtendedAuthenticationFactorType} from "../domain/extended-authentication-factor-type";
 
 export class ConfigureVoterPortalProcess {
 
+	private readonly sessionService: SessionService;
 	private readonly votingServerService: VotingServerService;
 
 	constructor() {
+		this.sessionService = SessionService.getInstance();
 		this.votingServerService = new VotingServerService();
 	}
 
@@ -41,6 +45,9 @@ export class ConfigureVoterPortalProcess {
 		config.electionEventId = configureVoterPortalResponsePayload.electionEventId;
 		config.header.logo = configureVoterPortalResponsePayload.logo;
 		config.favicon = configureVoterPortalResponsePayload.favicon;
+
+		// Save extended authentication factor type in session.
+		this.sessionService.extendedAuthenticationFactorType(ExtendedAuthenticationFactorType.from(config.extendedAuthenticationFactorType));
 
 		return config;
 	}

@@ -1,8 +1,8 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Action, createReducer, on } from '@ngrx/store';
-import { ExtendedFactor, SharedState } from '@vp/voter-portal-util-types';
+import {Action, createReducer, on} from '@ngrx/store';
+import {ExtendedAuthenticationFactorType, SharedState} from '@vp/voter-portal-util-types';
 import {
 	ChooseActions,
 	InitializationActions,
@@ -23,7 +23,7 @@ export const initialState: SharedState = {
 	error: null,
 	config: {
 		electionEventId: '',
-		identification: ExtendedFactor.DateOfBirth,
+		extendedAuthenticationFactorType: ExtendedAuthenticationFactorType.BirthDate,
 		contestsCapabilities: {
 			writeIns: false,
 		},

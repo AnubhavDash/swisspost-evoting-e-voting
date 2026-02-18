@@ -101,78 +101,6 @@
 		"title": "Préconfiguration du scrutin",
 		"instruction": "Veuillez valider le scrutin et démarrer la préconfiguration.",
 		"encryptionGroupSeed": "Graine du paramètre de chiffrement",
-		"eventSummary": {
-			"electionEvent": {
-				"title": "Scrutin",
-				"alias": "Alias",
-				"name": "Nom",
-				"seed": "Valeur du seed",
-				"contestDate": "Date du scrutin",
-				"electionDate": "Période du scrutin",
-				"gracePeriod": "Période de grâce",
-				"totalVoters": "Nombre total d'électeurs",
-				"extendedFactor": {
-					"title": "Caractéristique d'authentification étendue",
-					"birthDate": "Date de naissance",
-					"birthYear": "Année de naissance"
-				}
-			},
-			"electoralBoard": {
-				"title": "Commission électorale",
-				"id": "Identifiant",
-				"name": "Nom",
-				"description": "Description",
-				"boardMembers": "Membres de la commission"
-			},
-			"authorizations": {
-				"emptyRegular": "Aucune urne régulière n'a été configurée.",
-				"emptyTest": "Aucune urne de test n'a été configurée.",
-				"titleRegular": "Urnes régulières",
-				"titleTest": "Urnes de Test",
-				"name": "Nom",
-				"type": "Type",
-				"date": "Date",
-				"numberOfVoters": "Nombre d'électeurs"
-			},
-			"elections": {
-				"empty": "Aucune élection n'a été configurée.",
-				"title": "Élection",
-				"id": "Identifiant",
-				"position": "Position",
-				"description": "Description",
-				"type": {
-					"title": "Type",
-					"1": "Élection proportionnelle",
-					"2": "Élection majoritaire"
-				},
-				"primarySecondary": {
-					"title": "Élection primaire/secondaire",
-					"0": "Non",
-					"1": "Élection primaire",
-					"2": "Élection secondaire"
-				},
-				"numberOfMandates": "Nombre de mandats",
-				"candidateAccumulation": "Cumul des candidats",
-				"writeInsAllowed": "Write-ins autorisés",
-				"testAuthorizations": "Urnes de test",
-				"regularAuthorizations": "Urnes régulières",
-				"emptyTestAuthorizations": "Aucune urne de test",
-				"emptyRegularAuthorizations": "Aucune urne régulière"
-			},
-			"votes": {
-				"empty": "Aucune votation n'a été configurée.",
-				"title": "Votation",
-				"id": "Identifiant",
-				"position": "Position",
-				"testAuthorizations": "Urnes de test",
-				"regularAuthorizations": "Urnes régulières",
-				"emptyTestAuthorizations": "Aucune urne de test",
-				"emptyRegularAuthorizations": "Aucune urne régulière",
-				"questions": "Questions"
-			},
-			"dateFrom": "De",
-			"dateTo": "à"
-		},
 		"confirmation": "Je confirme que toutes les informations sont correctes.",
 		"pageActions": {
 			"instruction": "Veuillez valider le scrutin et démarrer la préconfiguration.",
@@ -452,11 +380,11 @@
 			"showNot": "Pas affichée",
 			"unknown": "Inconnu"
 		},
-		"extendedAuthenticationFactor": {
+		"extendedAuthenticationFactorType": {
 			"label": "Caractéristique d'authentification étendue",
-			"yob": "Année de naissance",
-			"dob": "Date de naissance",
-			"egovtoken": "Jeton eGov",
+			"birthDate": "Date de naissance",
+			"birthYear": "Année de naissance",
+			"eGovToken": "eGovToken",
 			"unknown": "Inconnu"
 		}
 	},

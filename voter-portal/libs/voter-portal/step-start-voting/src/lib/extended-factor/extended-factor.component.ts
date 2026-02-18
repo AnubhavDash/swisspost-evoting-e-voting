@@ -1,11 +1,11 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {AfterViewInit, Component, ElementRef, inject, Input, ViewChild,} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {NgbCalendar, NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
 import {ConfigurationService, SwpDateAdapter} from '@vp/voter-portal-ui-services';
-import {ErrorStatus, ExtendedFactor} from '@vp/voter-portal-util-types';
+import {ErrorStatus, ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
 import {NgxMaskPipe} from 'ngx-mask';
 import {TranslateService} from "@ngx-translate/core";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
@@ -33,7 +33,7 @@ export class ExtendedFactorComponent implements AfterViewInit {
 	dateMaskExpression = '';
 	dateSpecialCharacters: string[] = [];
 
-	readonly ExtendedFactor = ExtendedFactor;
+	readonly ExtendedFactor = ExtendedAuthenticationFactorType;
 	readonly ErrorMessage = ErrorStatus;
 
 	constructor() {
@@ -63,15 +63,15 @@ export class ExtendedFactorComponent implements AfterViewInit {
 	}
 
 	public ngAfterViewInit(): void {
-		if (this.configuration.identification === ExtendedFactor.YearOfBirth) {
+		if (this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.BirthYear) {
 			this.extendedFactor.addValidators(Validators.pattern(/^\d{4}$/));
 		}
 
-		if (this.configuration.identification === ExtendedFactor.DateOfBirth) {
+		if (this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.BirthDate) {
 			this.extendedFactor.addValidators(Validators.pattern(/^\d{8}$/));
 		}
 
-		if (this.configuration.identification === ExtendedFactor.EGovToken) {
+		if (this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.EGovToken) {
 			this.extendedFactor.addValidators(Validators.pattern(/^[a-zA-Z0-9]{32}$/));
 		}
 	}

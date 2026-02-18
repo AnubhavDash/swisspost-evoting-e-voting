@@ -101,78 +101,6 @@
 		"title": "Preconfigurazione dell'Evento Elettorale",
 		"instruction": "Si prega di validare l'evento elettorale e avviare la preconfigurazione.",
 		"encryptionGroupSeed": "Seme del parametro di crittografia",
-		"eventSummary": {
-			"electionEvent": {
-				"title": "Scheda elettorale",
-				"alias": "Alias",
-				"name": "Nome",
-				"seed": "Seed",
-				"contestDate": "Data di votatione",
-				"electionDate": "Data delle elezioni",
-				"gracePeriod": "Periodo di grazia",
-				"totalVoters": "Numero totale di votanti",
-				"extendedFactor": {
-					"title": "Fattore di autorizzazione esteso",
-					"birthDate": "Data di nascita",
-					"birthYear": "Anno di nascita"
-				}
-			},
-			"electoralBoard": {
-				"title": "Scheda di elezione",
-				"id": "ID",
-				"name": "Nome",
-				"description": "Descrizione",
-				"boardMembers": "Membri della scheda"
-			},
-			"authorizations": {
-				"emptyRegular": "Nessuna autorizzazione regolare.",
-				"emptyTest": "Nessuna autorizzazione di test.",
-				"titleRegular": "Autorizzazioni regolare",
-				"titleTest": "Autorizzazioni di Test",
-				"name": "Nome",
-				"type": "Tipo",
-				"date": "Data",
-				"numberOfVoters": "Numero di votanti"
-			},
-			"elections": {
-				"empty": "Nessuna elezione configurata.",
-				"title": "Elezione",
-				"id": "ID",
-				"position": "Posizione",
-				"description": "Descrizione",
-				"type": {
-					"title": "Tipo",
-					"1": "Voto proporzionale",
-					"2": "Voto di maggioranza"
-				},
-				"primarySecondary": {
-					"title": "Elezione principale/secondaria",
-					"0": "No",
-					"1": "Elezione principale",
-					"2": "Elezione secondaria"
-				},
-				"numberOfMandates": "Numero di mandati",
-				"candidateAccumulation": "Accumulo dei candidati",
-				"writeInsAllowed": "Write-ins permesso",
-				"testAuthorizations": "Autorizzazioni di test",
-				"regularAuthorizations": "Autorizzazioni regolari",
-				"emptyTestAuthorizations": "Nessuna urna di test",
-				"emptyRegularAuthorizations": "Nessuna urna regolare"
-			},
-			"votes": {
-				"empty": "Nessun voto configurato.",
-				"title": "Votazione",
-				"id": "ID",
-				"position": "Posizione",
-				"testAuthorizations": "Autorizzazioni di test",
-				"regularAuthorizations": "Autorizzazioni regolari",
-				"emptyTestAuthorizations": "Nessuna urna di test",
-				"emptyRegularAuthorizations": "Nessuna urna regolare",
-				"questions": "Domande di voto"
-			},
-			"dateFrom": "Da",
-			"dateTo": "a"
-		},
 		"confirmation": "Confermo che tutte le informazioni sono corrette.",
 		"pageActions": {
 			"instruction": "Si prega di validare l'evento elettorale e avviare la preconfigurazione.",
@@ -451,11 +379,11 @@
 			"showNot": "Non visualizzato",
 			"unknown": "Sconosciuto"
 		},
-		"extendedAuthenticationFactor": {
+		"extendedAuthenticationFactorType": {
 			"label": "Fattore di autenticazione esteso",
-			"yob": "Anno di nascita",
-			"dob": "Data di nascita",
-			"egovtoken": "Token eGov",
+			"birthDate": "Data di nascita",
+			"birthYear": "Anno di nascita",
+			"eGovToken": "eGovToken",
 			"unknown": "Sconosciuto"
 		}
 	},

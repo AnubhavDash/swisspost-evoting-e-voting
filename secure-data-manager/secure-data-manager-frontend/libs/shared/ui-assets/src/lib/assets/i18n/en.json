@@ -101,78 +101,6 @@
 		"title": "Preconfiguration of Election Event",
 		"instruction": "Please validate the election event configuration and start the preconfiguration.",
 		"encryptionGroupSeed": "Encryption parameter seed",
-		"eventSummary": {
-			"electionEvent": {
-				"title": "Election Event",
-				"alias": "Alias",
-				"name": "Name",
-				"seed": "Seed Value",
-				"contestDate": "Contest Date",
-				"electionDate": "Contest period",
-				"gracePeriod": "Grace Period",
-				"totalVoters": "Total Number of Voters",
-				"extendedFactor": {
-					"title": "Extended Authentication Factor",
-					"birthDate": "Date of Birth",
-					"birthYear": "Year of Birth"
-				}
-			},
-			"electoralBoard": {
-				"title": "Electoral Board",
-				"id": "Id",
-				"name": "Name",
-				"description": "Description",
-				"boardMembers": "Board Members"
-			},
-			"authorizations": {
-				"emptyRegular": "There are no regular ballot boxes configured.",
-				"emptyTest": "There are no test ballot boxes configured.",
-				"titleRegular": "Regular Ballot Boxes",
-				"titleTest": "Test Ballot Boxes",
-				"name": "Name",
-				"type": "Type",
-				"date": "Date",
-				"numberOfVoters": "Number of Voters"
-			},
-			"elections": {
-				"empty": "There are no elections configured.",
-				"title": "Election",
-				"id": "Id",
-				"position": "Position",
-				"description": "Description",
-				"type": {
-					"title": "Type",
-					"1": "Proportional election",
-					"2": "Majority election"
-				},
-				"primarySecondary": {
-					"title": "Primary/Secondary election",
-					"0": "No",
-					"1": "Primary election",
-					"2": "Secondary election"
-				},
-				"numberOfMandates": "Number of Mandates",
-				"candidateAccumulation": "Candidate Accumulation",
-				"writeInsAllowed": "Write-ins Allowed",
-				"testAuthorizations": "Test Ballot Boxes",
-				"regularAuthorizations": "Regular Ballot Boxes",
-				"emptyTestAuthorizations": "No test ballot boxes",
-				"emptyRegularAuthorizations": "No regular ballot boxes"
-			},
-			"votes": {
-				"empty": "There are no votes configured.",
-				"title": "Vote",
-				"id": "Id",
-				"position": "Position",
-				"testAuthorizations": "Test Ballot Boxes",
-				"regularAuthorizations": "Regular Ballot Boxes",
-				"emptyTestAuthorizations": "No test ballot boxes",
-				"emptyRegularAuthorizations": "No regular ballot boxes",
-				"questions": "Questions"
-			},
-			"dateFrom": "From",
-			"dateTo": "to"
-		},
 		"confirmation": "I confirm that all the information is correct.",
 		"pageActions": {
 			"instruction": "Please validate the Election event and start the preconfiguration.",
@@ -452,11 +380,11 @@
 			"showNot": "Not displayed",
 			"unknown": "Unknown"
 		},
-		"extendedAuthenticationFactor": {
+		"extendedAuthenticationFactorType": {
 			"label": "Extended Authentication Factor",
-			"yob": "Year of Birth",
-			"dob": "Date of Birth",
-			"egovtoken": "eGov Token",
+			"birthDate": "Date of Birth",
+			"birthYear": "Year of Birth",
+			"eGovToken": "eGovToken",
 			"unknown": "Unknown"
 		}
 	},

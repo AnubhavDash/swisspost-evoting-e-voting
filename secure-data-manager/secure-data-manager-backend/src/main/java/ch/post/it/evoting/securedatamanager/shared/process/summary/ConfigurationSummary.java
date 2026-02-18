@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.shared.process.summary;
 
@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.Language;
 import ch.post.it.evoting.securedatamanager.shared.process.summary.preconfigure.PreconfigureSummary;
 
@@ -27,7 +28,7 @@ public class ConfigurationSummary {
 	private final LocalDateTime evotingToDate;
 	private final int gracePeriod;
 	private final int voterTotal;
-	private final ImmutableList<String> extendedAuthenticationType;
+	private final ExtendedAuthenticationFactorType extendedAuthenticationFactorType;
 	private final ElectoralBoardSummary electoralBoard;
 	private final ImmutableList<ElectionGroupSummary> electionGroups;
 	private final ImmutableList<VoteSummary> votes;
@@ -58,7 +59,7 @@ public class ConfigurationSummary {
 			final LocalDateTime evotingToDate,
 			final int gracePeriod,
 			final int voterTotal,
-			final ImmutableList<String> extendedAuthenticationType,
+			final ExtendedAuthenticationFactorType extendedAuthenticationFactorType,
 			final ElectoralBoardSummary electoralBoard,
 			final ImmutableList<ElectionGroupSummary> electionGroups,
 			final ImmutableList<VoteSummary> votes,
@@ -81,7 +82,7 @@ public class ConfigurationSummary {
 		this.gracePeriod = gracePeriod;
 		checkArgument(voterTotal > 0, "There must be at least one voter.");
 		this.voterTotal = voterTotal;
-		this.extendedAuthenticationType = checkNotNull(extendedAuthenticationType);
+		this.extendedAuthenticationFactorType = checkNotNull(extendedAuthenticationFactorType);
 		this.electoralBoard = checkNotNull(electoralBoard);
 		this.electionGroups = checkNotNull(electionGroups);
 		this.votes = checkNotNull(votes);
@@ -122,8 +123,8 @@ public class ConfigurationSummary {
 		return voterTotal;
 	}
 
-	public ImmutableList<String> getExtendedAuthenticationType() {
-		return extendedAuthenticationType;
+	public ExtendedAuthenticationFactorType getExtendedAuthenticationFactorType() {
+		return extendedAuthenticationFactorType;
 	}
 
 	public ElectoralBoardSummary getElectoralBoard() {
@@ -159,7 +160,7 @@ public class ConfigurationSummary {
 		private LocalDateTime evotingToDate;
 		private int gracePeriod;
 		private int voterTotal;
-		private ImmutableList<String> extendedAuthenticationType;
+		private ExtendedAuthenticationFactorType extendedAuthenticationFactorType;
 		private ElectoralBoardSummary electoralBoard;
 		private ImmutableList<ElectionGroupSummary> electionGroups;
 		private ImmutableList<VoteSummary> votes;
@@ -207,8 +208,8 @@ public class ConfigurationSummary {
 			return this;
 		}
 
-		public Builder withExtendedAuthenticationType(final ImmutableList<String> extendedAuthenticationType) {
-			this.extendedAuthenticationType = extendedAuthenticationType;
+		public Builder withExtendedAuthenticationFactoryType(final ExtendedAuthenticationFactorType extendedAuthenticationFactorType) {
+			this.extendedAuthenticationFactorType = extendedAuthenticationFactorType;
 			return this;
 		}
 
@@ -245,7 +246,7 @@ public class ConfigurationSummary {
 		public ConfigurationSummary build() {
 			return new ConfigurationSummary(contestId, contestDescription, contestDate, electionEventSeed, evotingFromDate, evotingToDate,
 					gracePeriod,
-					voterTotal, extendedAuthenticationType, electoralBoard, electionGroups, votes, authorizations, preconfigureSummary,
+					voterTotal, extendedAuthenticationFactorType, electoralBoard, electionGroups, votes, authorizations, preconfigureSummary,
 					configurationSignature);
 		}
 	}

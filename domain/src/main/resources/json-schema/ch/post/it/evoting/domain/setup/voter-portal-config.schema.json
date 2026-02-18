@@ -5,14 +5,14 @@
 	"description": "The configuration of the Voter Portal.",
 	"type": "object",
 	"properties": {
-		"identification": {
+		"extendedAuthenticationFactorType": {
 			"type": "string",
 			"enum": [
-				"dob",
-				"yob",
-				"egovtoken"
+				"birthDate",
+				"birthYear",
+				"eGovToken"
 			],
-			"description": "The type of the extended authentication. Can be 'dob' (Date Of Birth), 'yob' (Year Of Birth), or 'egovtoken' (eGov Token)."
+			"description": "The type of the extended authentication. Can be 'birthDate', 'birthYear' or 'eGovToken'."
 		},
 		"contestsCapabilities": {
 			"type": "object",
@@ -217,7 +217,7 @@
 		}
 	},
 	"required": [
-		"identification",
+		"extendedAuthenticationFactorType",
 		"contestsCapabilities",
 		"requestTimeout",
 		"translatePlaceholders"

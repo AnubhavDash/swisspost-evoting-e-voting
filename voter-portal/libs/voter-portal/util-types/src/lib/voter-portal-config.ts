@@ -1,14 +1,14 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
-import { TranslatableText } from 'e-voting-libraries-ui-kit';
-import { ExtendedFactor } from './extended-factor';
-import { HeaderConfig } from './header-config';
+import {TranslatableText} from 'e-voting-libraries-ui-kit';
+import {ExtendedAuthenticationFactorType} from './extended-authentication-factor-type';
+import {HeaderConfig} from './header-config';
 
 export interface VoterPortalConfig {
 	electionEventId: string;
-	identification: ExtendedFactor;
+	extendedAuthenticationFactorType: ExtendedAuthenticationFactorType;
 	contestsCapabilities: ContestsCapabilities;
 	requestTimeout: RequestTimeout;
 	header?: HeaderConfig;

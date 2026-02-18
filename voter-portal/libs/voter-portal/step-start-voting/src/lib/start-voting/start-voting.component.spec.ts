@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {DebugElement} from '@angular/core';
@@ -19,7 +19,7 @@ import {StartVotingComponent} from './start-voting.component';
 import {CancelState, ConfigurationService, ProcessCancellationService,} from '@vp/voter-portal-ui-services';
 import {FAQService} from '@vp/voter-portal-feature-faq';
 import {UiComponentsModule} from '@vp/voter-portal-ui-components';
-import {ExtendedFactor} from '@vp/voter-portal-util-types';
+import {ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
 import {IconComponent} from "@vp/shared-ui-components";
 
 describe('StartVotingComponent', () => {
@@ -166,8 +166,8 @@ describe('StartVotingComponent', () => {
 		it('should show the proper message if the voting process was left', () => {
 			processCancellationService.cancelState = CancelState.LEAVE_PROCESS;
 
-			Object.values(ExtendedFactor).forEach((extendedFactor) => {
-				component.configuration.identification = extendedFactor;
+			Object.values(ExtendedAuthenticationFactorType).forEach((extendedFactor) => {
+				component.configuration.extendedAuthenticationFactorType = extendedFactor;
 				fixture.detectChanges();
 
 				const leaveMessage = getInfoMessage('leaveMessage');

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.shared.process.summary;
 
@@ -23,6 +23,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateUtils;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
@@ -113,7 +114,8 @@ public class SummaryService {
 		final XMLGregorianCalendar evotingFromDate = contest.getEvotingFromDate();
 		final XMLGregorianCalendar evotingToDate = contest.getEvotingToDate();
 		final int voterTotal = configuration.getHeader().getVoterTotal();
-		final ImmutableList<String> extendedAuthenticationType = ImmutableList.from(contest.getExtendedAuthenticationKeys().getKeyName());
+		final ExtendedAuthenticationFactorType extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.from(
+				contest.getExtendedAuthenticationKeys().getKeyName().getFirst());
 
 		final ElectoralBoardType electoralBoard = contest.getElectoralBoard();
 		final ElectoralBoardSummary electoralBoardSummary = new ElectoralBoardSummary.Builder()
@@ -143,7 +145,7 @@ public class SummaryService {
 				.withEvotingToDate(LocalDateTimeUtils.fromXMLGregorianCalendar(evotingToDate))
 				.withGracePeriod(authorizations.get(0).getAuthorizationGracePeriod())
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoardSummary)
 				.withElectionGroups(electionGroupList)
 				.withVotes(voteList)

@@ -1,12 +1,12 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {inject, Injectable} from '@angular/core';
 import {
 	AdditionalFAQs,
 	AdditionalLegalTerms,
 	ContestsCapabilities,
-	ExtendedFactor,
+	ExtendedAuthenticationFactorType,
 	HeaderConfig,
 	RequestTimeout,
 	ResponsiveConfig,
@@ -26,7 +26,7 @@ export class ConfigurationService implements VoterPortalConfig {
 	private readonly translateStore = inject(TranslateStore);
 
 	electionEventId!: string;
-	identification!: ExtendedFactor;
+	extendedAuthenticationFactorType!: ExtendedAuthenticationFactorType;
 	contestsCapabilities!: ContestsCapabilities;
 	requestTimeout!: RequestTimeout;
 	header?: HeaderConfig;

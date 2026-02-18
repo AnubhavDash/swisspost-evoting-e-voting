@@ -1,20 +1,16 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.setup.process.precompute;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BIRTH_DATE;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.EXTENDED_AUTHENTICATION_FACTORS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static ch.post.it.evoting.securedatamanager.setup.Constants.VERIFICATION_CARD_SET_PREFIX;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
 
 import java.security.SignatureException;
-import java.util.Objects;
 import java.util.stream.IntStream;
 
 import org.slf4j.Logger;
@@ -39,6 +35,7 @@ import ch.post.it.evoting.domain.configuration.setupvoting.VoterInitialCodes;
 import ch.post.it.evoting.domain.configuration.setupvoting.VoterInitialCodesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactor;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType;
 import ch.post.it.evoting.evotinglibraries.domain.configuration.SetupComponentTallyDataPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationData;
@@ -121,7 +118,6 @@ public class VerificationCardSetPreComputationPersistenceService {
 	 * Persists the payloads containing the information from the output of the GenVerDat algorithm.
 	 */
 	public void persistPreComputationPayloads(final PrecomputeContext precomputeContext, final ImmutableList<GenVerDatOutput> genVerDatOutputs) {
-
 		checkNotNull(precomputeContext);
 		checkNotNull(genVerDatOutputs);
 
@@ -138,7 +134,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 		final VerificationCardSetEntity verificationCardSetEntity = verificationCardSetService.getVerificationCardSet(verificationCardSetId);
 		final String ballotBoxDescription = verificationCardSetEntity.getBallotBoxEntity().getDescription();
 		final ImmutableList<VoterType> voters = getVotersFromConfigurationAnonymized(verificationCardSetEntity, configuration);
-		final ImmutableList<String> extendedAuthenticationFactors = voters.stream().parallel()
+		final ImmutableList<ExtendedAuthenticationFactor> extendedAuthenticationFactors = voters.stream().parallel()
 				.map(VoterType::getExtendedAuthenticationKeys)
 				.map(ExtendedAuthenticationKeysType::getExtendedAuthenticationKey)
 				.map(extendedAuthenticationKeyTypes -> parseExtendedAuthenticationFactor(extendedAuthenticationKeyTypes.getFirst()))
@@ -179,6 +175,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 
 	private void persistSetupComponentVerificationData(final PrecomputeContext precomputeContext, final GqGroup encryptionGroup,
 			final ImmutableList<GenVerDatOutput> genVerDatOutputs) {
+
 		final String electionEventId = precomputeContext.electionEventId();
 		final String verificationCardSetId = precomputeContext.verificationCardSetId();
 
@@ -214,6 +211,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 
 	private void persistVerificationCardSecretKeyPayload(final PrecomputeContext precomputeContext, final GqGroup encryptionGroup,
 			final ImmutableList<String> verificationCardIds, final ImmutableList<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs) {
+
 		final String electionEventId = precomputeContext.electionEventId();
 		final String verificationCardSetId = precomputeContext.verificationCardSetId();
 
@@ -232,7 +230,8 @@ public class VerificationCardSetPreComputationPersistenceService {
 
 	private void persistVoterInitialCodesPayload(final PrecomputeContext precomputeContext, final ImmutableList<GenVerDatOutput> genVerDatOutputs,
 			final ImmutableList<String> verificationCardIds, final ImmutableList<String> startVotingKeys, final ImmutableList<VoterType> voters,
-			final ImmutableList<String> extendedAuthenticationFactors) {
+			final ImmutableList<ExtendedAuthenticationFactor> extendedAuthenticationFactors) {
+
 		final String electionEventId = precomputeContext.electionEventId();
 		final String verificationCardSetId = precomputeContext.verificationCardSetId();
 
@@ -281,29 +280,20 @@ public class VerificationCardSetPreComputationPersistenceService {
 				.collect(toImmutableList());
 	}
 
-	private String parseExtendedAuthenticationFactor(final ExtendedAuthenticationKeyType extendedAuthenticationKeyType) {
+	private ExtendedAuthenticationFactor parseExtendedAuthenticationFactor(final ExtendedAuthenticationKeyType extendedAuthenticationKeyType) {
 		final String extendedAuthenticationKeyTypeName = extendedAuthenticationKeyType.getName();
-
-		final ExtendedAuthenticationFactor extendedAuthenticationFactor = EXTENDED_AUTHENTICATION_FACTORS.get(extendedAuthenticationKeyTypeName);
-		checkState(Objects.nonNull(extendedAuthenticationFactor), "Unsupported extended authentication factor. [name: %s]",
-				extendedAuthenticationKeyTypeName);
-
 		final String extendedAuthenticationKeyTypeValue = extendedAuthenticationKeyType.getValue();
 
-		checkState(extendedAuthenticationKeyTypeValue.matches(extendedAuthenticationFactor.regex()),
-				"The extended authentication factor does not have the correct format. [value: %s]", extendedAuthenticationKeyTypeValue);
+		final ExtendedAuthenticationFactorType extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.from(
+				extendedAuthenticationKeyTypeName);
 
-		if (extendedAuthenticationKeyTypeName.equals(BIRTH_DATE)) {
-			final String[] extendedAuthenticationFactorSplit = extendedAuthenticationKeyTypeValue.split("-");
-			return extendedAuthenticationFactorSplit[2] + extendedAuthenticationFactorSplit[1] + extendedAuthenticationFactorSplit[0];
-		}
-
-		return extendedAuthenticationKeyTypeValue;
+		return new ExtendedAuthenticationFactor(extendedAuthenticationKeyTypeValue, extendedAuthenticationFactorType);
 	}
 
 	private void persistSetupComponentTallyDataPayload(final PrecomputeContext precomputeContext, final GqGroup encryptionGroup,
 			final ImmutableList<String> verificationCardIds, final ImmutableList<ElGamalMultiRecipientKeyPair> verificationCardKeyPairs,
 			final String ballotBoxDescription) {
+
 		final String electionEventId = precomputeContext.electionEventId();
 		final String verificationCardSetId = precomputeContext.verificationCardSetId();
 
@@ -326,7 +316,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 
 	private void persistVoterAuthenticationData(final PrecomputeContext precomputeContext,
 			final ElectionEventContextPayload electionEventContextPayload, final ImmutableList<String> verificationCardIds,
-			final ImmutableList<String> startVotingKeys, final ImmutableList<String> extendedAuthenticationFactors,
+			final ImmutableList<String> startVotingKeys, final ImmutableList<ExtendedAuthenticationFactor> extendedAuthenticationFactors,
 			final Configuration configuration) {
 
 		final String electionEventId = precomputeContext.electionEventId();

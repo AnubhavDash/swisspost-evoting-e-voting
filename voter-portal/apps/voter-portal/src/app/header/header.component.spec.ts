@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {DebugElement} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
@@ -14,7 +14,7 @@ import {UiComponentsModule} from '@vp/voter-portal-ui-components';
 import {ConfigurationService} from '@vp/voter-portal-ui-services';
 import {LanguageSelectorActions} from '@vp/voter-portal-ui-state';
 import {MockTranslateServiceProvider, RandomArray, RandomElectionEventId, RandomItem, setState} from '@vp/shared-util-testing';
-import {ExtendedFactor, Language, VoterPortalConfig} from '@vp/voter-portal-util-types';
+import {ExtendedAuthenticationFactorType, Language, VoterPortalConfig} from '@vp/voter-portal-util-types';
 import {MockComponent, MockModule, MockProvider} from 'ng-mocks';
 
 import {HeaderComponent} from './header.component';
@@ -39,7 +39,7 @@ describe('HeaderComponent', () => {
 	beforeEach(async () => {
 		voterPortalConfig = {
 			electionEventId: RandomElectionEventId(),
-			identification: ExtendedFactor.YearOfBirth,
+			extendedAuthenticationFactorType: ExtendedAuthenticationFactorType.BirthYear,
 			contestsCapabilities: {
 				writeIns: true,
 			},

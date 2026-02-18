@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {getKey} from "../protocol/voting-phase/authenticate-voter/get-key.algorithm";
@@ -18,7 +18,6 @@ import {
 	VerificationCardState
 } from "../domain/authenticate-voter.types";
 import {validateSVK} from "../domain/validations/start-voting-key-validation";
-import {validateIdentificationAndConvert} from "../domain/validations/extended-authentication-factor-validation";
 import {validateUUID} from "../domain/validations/validations";
 import {LATIN_ALPHABET} from "../domain/latin-alphabet";
 import {validateVoteTexts} from "../domain/validations/vote-texts-validation";
@@ -27,6 +26,9 @@ import {getShortChoiceReturnCodes} from "../domain/short-choice-return-code-buil
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
 import {validateAuthenticateVoterResponsePayload} from "../domain/validations/authenticate-voter-response-validation";
 import {serializeImmutableBigInteger} from "../domain/primitives-serializer";
+import {ExtendedAuthenticationFactor} from "../domain/extended-authentication-factor";
+import {checkArgument} from "../../vendor/crypto-primitives-ts/src/validation/preconditions";
+import {ExtendedAuthenticationFactorType} from "../domain/extended-authentication-factor-type";
 
 export class AuthenticateVoterProcess {
 
@@ -50,26 +52,23 @@ export class AuthenticateVoterProcess {
 	 *  - Returns an AuthenticateVoterResponse to the Voter Portal.
 	 *
 	 * @param {string} startVotingKey - the voter start voting key.
-	 * @param {string} extendedAuthenticationFactor - the voter extended authentication factor (i.e. birthdate).
+	 * @param {string} extendedAuthenticationFactorValue - the voter extended authentication factor (i.e. birthdate).
 	 * @param {string} electionEventId - the election event id.
-	 * @param {string} identification - the identification type received from the Voter-Portal.
 	 * @returns {Promise<AuthenticateVoterResponse>}, the authenticateVoter response expected by the Voter-Portal.
 	 */
 	public async authenticateVoter(
 		startVotingKey: string,
-		extendedAuthenticationFactor: string,
-		electionEventId: string,
-		identification: string
+		extendedAuthenticationFactorValue: string,
+		electionEventId: string
 	): Promise<AuthenticateVoterResponse> {
 
 		this.validateStartVotingKeyInput(startVotingKey);
-		const extendedAuthenticationFactorLength = validateIdentificationAndConvert(identification);
+		const extendedAuthenticationFactor = this.validateAndConvertExtendedAuthenticationFactor(extendedAuthenticationFactorValue);
 
 		// Call GetAuthenticationChallenge algorithm.
 		const authenticationChallengeOutput: AuthenticationChallengeOutput = await getAuthenticationChallenge(
 			{
 				electionEventId: electionEventId,
-				extendedAuthenticationFactorLength: extendedAuthenticationFactorLength
 			},
 			"authenticateVoter",
 			startVotingKey,
@@ -143,7 +142,6 @@ export class AuthenticateVoterProcess {
 		return authenticateVoterResponse;
 	}
 
-
 	/**
 	 * Throws a Voter Portal input error if the start voting key is not valid.
 	 * @param {string} startVotingKey - the voter start voting key.
@@ -154,6 +152,27 @@ export class AuthenticateVoterProcess {
 		} catch (_error) {
 			throw new VoterPortalInputError(AuthenticateVoterProcess.START_VOTING_KEY_INVALID_ERROR_CODE, _error.message);
 		}
+	}
+
+	private validateAndConvertExtendedAuthenticationFactor(extendedAuthenticationFactorValue: string): ExtendedAuthenticationFactor {
+		const extendedAuthenticationFactorType: ExtendedAuthenticationFactorType = this.sessionService.extendedAuthenticationFactorType();
+
+		let eaf: string;
+		if (ExtendedAuthenticationFactorType.BIRTH_DATE.equals(extendedAuthenticationFactorType)) {
+			// Convert from ddmmyyyy to yyyy-mm-dd.
+			const day: string = extendedAuthenticationFactorValue.substring(0, 2);
+			const month: string = extendedAuthenticationFactorValue.substring(2, 4);
+			const year: string = extendedAuthenticationFactorValue.substring(4, 8);
+			eaf = `${year}-${month}-${day}`;
+		} else {
+			eaf = extendedAuthenticationFactorValue;
+		}
+		const extendedAuthenticationFactor: ExtendedAuthenticationFactor = new ExtendedAuthenticationFactor(eaf, extendedAuthenticationFactorType);
+
+		checkArgument(extendedAuthenticationFactorType.equals(extendedAuthenticationFactor.type),
+			`The extended authentication factor type does not match the expected type. [expected: ${extendedAuthenticationFactorType.toString()}, received: ${extendedAuthenticationFactor.type.toString()}]`);
+
+		return extendedAuthenticationFactor;
 	}
 
 	/**

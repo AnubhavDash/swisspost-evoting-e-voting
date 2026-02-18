@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {SendVoteProcess} from "./process/send-vote.process";
@@ -16,9 +16,9 @@ import {ConfigureVoterPortalProcess} from "./process/configure-voter-portal.proc
  * Provides an api for the worker calls.
  */
 class WorkerApi {
-	public static authenticateVoter(startVotingKey: string, extendedAuthenticationFactor: string, electionEventId: string, identification: string): Promise<AuthenticateVoterResponse> {
+	public static authenticateVoter(startVotingKey: string, extendedAuthenticationFactorValue: string, electionEventId: string): Promise<AuthenticateVoterResponse> {
 		const authenticateVoterProcess: AuthenticateVoterProcess = new AuthenticateVoterProcess();
-		return authenticateVoterProcess.authenticateVoter(startVotingKey, extendedAuthenticationFactor, electionEventId, identification);
+		return authenticateVoterProcess.authenticateVoter(startVotingKey, extendedAuthenticationFactorValue, electionEventId);
 	}
 
 	public static sendVote(voterAnswers: VoterAnswers): Promise<SendVoteResponse> {

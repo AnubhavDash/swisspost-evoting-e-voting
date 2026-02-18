@@ -42,15 +42,16 @@ jms:
 # Actuator
 management:
   endpoints:
-    enabled-by-default: false
-  endpoint:
-    health:
-      enabled: true
-      probes:
-        enabled: true
+    access:
+      default: none
     jmx:
       exposure:
         exclude: "*"
+  endpoint:
+    health:
+      access: read_only
+      probes:
+        enabled: true
 
 logging:
   pattern:

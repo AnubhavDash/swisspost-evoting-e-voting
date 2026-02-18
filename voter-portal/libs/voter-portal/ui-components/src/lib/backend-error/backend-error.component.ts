@@ -1,14 +1,14 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { TranslateService } from '@ngx-translate/core';
-import { ConfigurationService } from '@vp/voter-portal-ui-services';
-import { getBackendError, getLoading } from '@vp/voter-portal-ui-state';
-import { BackendError, ErrorStatus, Nullable } from '@vp/voter-portal-util-types';
-import { Observable, Subscription } from 'rxjs';
-import { filter } from 'rxjs/operators';
+import {Component, inject, Input, OnDestroy, OnInit} from '@angular/core';
+import {Store} from '@ngrx/store';
+import {TranslateService} from '@ngx-translate/core';
+import {ConfigurationService} from '@vp/voter-portal-ui-services';
+import {getBackendError, getLoading} from '@vp/voter-portal-ui-state';
+import {BackendError, ErrorStatus, Nullable} from '@vp/voter-portal-util-types';
+import {Observable, Subscription} from 'rxjs';
+import {filter} from 'rxjs/operators';
 
 function matches(
 	error: BackendError,
@@ -73,7 +73,7 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 			case ErrorStatus.TimestampMisaligned:
 				return 'pagenotfound.VOTING_CLIENT_TIME_ERROR.message';
 			case ErrorStatus.ExtendedFactorInvalid:
-				return `backenderror.${errorStatus}.${this.configuration.identification}`;
+				return `backenderror.${errorStatus}.${this.configuration.extendedAuthenticationFactorType}`;
 			default:
 				return `backenderror.${ErrorStatus.Default}`;
 		}

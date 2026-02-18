@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {WorkerWrapper} from "./worker-wrapper";
@@ -20,14 +20,13 @@ export class OnlineVotingApi {
 	 * Authenticates the voter to the Voting-Server.
 	 *
 	 * @param {string} startVotingKey - the start voting key of a voter.
-	 * @param {string} extendedAuthenticationFactor - the extended authentication factor, such as a year of birth OR date of birth.
+	 * @param {string} extendedAuthenticationFactorValue - the extended authentication factor, such as a year of birth OR date of birth.
 	 * @param {string} electionEventId - the related election event identifier.
-	 * @param {string} identification - the identification type received from the Voter-Portal.
 	 * @returns {Promise<AuthenticateVoterResponse>} the authenticateVoter response.
 	 */
-	static authenticateVoter(startVotingKey: string, extendedAuthenticationFactor: string, electionEventId: string, identification: string): Promise<AuthenticateVoterResponse> {
+	static authenticateVoter(startVotingKey: string, extendedAuthenticationFactorValue: string, electionEventId: string): Promise<AuthenticateVoterResponse> {
 		// @ts-ignore
-		return this.workerWrapper.invoke("authenticateVoter", startVotingKey, extendedAuthenticationFactor, electionEventId, identification);
+		return this.workerWrapper.invoke("authenticateVoter", startVotingKey, extendedAuthenticationFactorValue, electionEventId);
 	}
 
 	/**

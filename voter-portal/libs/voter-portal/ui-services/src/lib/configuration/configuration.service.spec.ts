@@ -1,11 +1,11 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {TestBed} from '@angular/core/testing';
 import {MockProvider} from 'ng-mocks';
 import {InterpolatableTranslationObject, TranslateService, TranslateStore,} from '@ngx-translate/core';
 import {MockStoreProvider, RandomBetween, RandomElectionEventId, RandomInt, RandomString, setState,} from '@vp/shared-util-testing';
-import {ExtendedFactor, VoterPortalConfig} from '@vp/voter-portal-util-types';
+import {ExtendedAuthenticationFactorType, VoterPortalConfig} from '@vp/voter-portal-util-types';
 import {MockStore} from '@ngrx/store/testing';
 import {of} from 'rxjs';
 
@@ -34,9 +34,9 @@ describe('ConfigurationService', () => {
 
 		mockConfig = {
 			electionEventId: RandomElectionEventId(),
-			identification: RandomBetween(
-				ExtendedFactor.DateOfBirth,
-				ExtendedFactor.YearOfBirth,
+			extendedAuthenticationFactorType: RandomBetween(
+				ExtendedAuthenticationFactorType.BirthDate,
+				ExtendedAuthenticationFactorType.BirthYear,
 			),
 			contestsCapabilities: {writeIns: RandomBetween(true, false)},
 			requestTimeout: {

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
@@ -8,7 +8,7 @@ import {TranslateModule} from '@ngx-translate/core';
 import {TranslationListDirective} from '@vp/voter-portal-ui-directives';
 import {ConfigurationService} from '@vp/voter-portal-ui-services';
 import {MockTranslateServiceProvider, RandomElectionEventId, RandomKey} from '@vp/shared-util-testing';
-import {ExtendedFactor, FAQSection, VoterPortalConfig} from '@vp/voter-portal-util-types';
+import {ExtendedAuthenticationFactorType, FAQSection, VoterPortalConfig} from '@vp/voter-portal-util-types';
 import {MockDirective, MockPipe, MockProvider} from 'ng-mocks';
 
 import {FAQModalComponent} from '@vp/voter-portal-feature-faq';
@@ -23,7 +23,7 @@ describe('FAQModalComponent', () => {
 	beforeEach(async () => {
 		dismiss = jest.fn();
 		voterPortalConfig = {
-			identification: ExtendedFactor.YearOfBirth,
+			extendedAuthenticationFactorType: ExtendedAuthenticationFactorType.BirthYear,
 			contestsCapabilities: {
 				writeIns: true,
 			},
@@ -133,7 +133,7 @@ describe('FAQModalComponent', () => {
 			).nativeElement;
 
 			expect(howtoStartSection.textContent).toContain(
-				'faq.howtostart.content.' + voterPortalConfig.identification,
+				'faq.howtostart.content.' + voterPortalConfig.extendedAuthenticationFactorType,
 			);
 		});
 	});

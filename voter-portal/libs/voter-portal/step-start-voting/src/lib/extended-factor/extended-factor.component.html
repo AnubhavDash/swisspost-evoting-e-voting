@@ -1,18 +1,18 @@
 <!--
-  ~ (c) Copyright 2025 Swiss Post Ltd.
+  ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <!-- Date of birth -->
-@if (configuration.identification === ExtendedFactor.DateOfBirth) {
-	<h2>{{ 'startvoting.enterdob' | translate }}</h2>
+@if (configuration.extendedAuthenticationFactorType === ExtendedFactor.BirthDate) {
+	<h2>{{ 'startvoting.enterbirthdate' | translate }}</h2>
 	<p>{{ 'startvoting.pressstart' | translate }}</p>
 
 	<h3 class="m-0">
 		<label class="section-title" for="dateOfBirth">
-			{{ 'startvoting.dob' | translate }}
+			{{ 'startvoting.birthdate' | translate }}
 		</label>
 	</h3>
 	<div class="input-group input-group-lg">
-		<vp-clearable-input buttonLabel="startvoting.dob.clear">
+		<vp-clearable-input buttonLabel="startvoting.birthdate.clear">
 			<input
 				#dateOfBirthInput
 				[class.is-invalid]="
@@ -60,19 +60,19 @@
 		!extendedFactorBackendError.error
 	) {
 		<p class="alert alert-warning mt-3" id="dateOfBirth-required">
-			{{ 'startvoting.validation.dob.required' | translate }}
+			{{ 'startvoting.validation.birthDate.required' | translate }}
 		</p>
 	}
-} @else if (configuration.identification === ExtendedFactor.YearOfBirth) {
-	<h2>{{ 'startvoting.enteryob' | translate }}</h2>
+} @else if (configuration.extendedAuthenticationFactorType === ExtendedFactor.BirthYear) {
+	<h2>{{ 'startvoting.enterbirthyear' | translate }}</h2>
 	<p>{{ 'startvoting.pressstart' | translate }}</p>
 
 	<h3 class="m-0">
 		<label class="section-title" for="yearOfBirth">
-			{{ 'startvoting.yob' | translate }}
+			{{ 'startvoting.birthyear' | translate }}
 		</label>
 	</h3>
-	<vp-clearable-input buttonLabel="startvoting.yob.clear">
+	<vp-clearable-input buttonLabel="startvoting.birthyear.clear">
 		<input
 			[class.is-invalid]="
 				(formSubmitted && extendedFactor?.invalid) ||
@@ -95,10 +95,10 @@
 		!extendedFactorBackendError.error
 	) {
 		<p class="alert alert-warning mt-3" id="yearOfBirth-required">
-			{{ 'startvoting.validation.yob.required' | translate }}
+			{{ 'startvoting.validation.birthyear.required' | translate }}
 		</p>
 	}
-} @else if (configuration.identification === ExtendedFactor.EGovToken) {
+} @else if (configuration.extendedAuthenticationFactorType === ExtendedFactor.EGovToken) {
 	<h2>{{ 'startvoting.enteregovtoken' | translate }}</h2>
 	<p>{{ 'startvoting.pressstart' | translate }}</p>
 
@@ -117,7 +117,7 @@
 			aria-describedby="eGovToken-required extended-factor-invalid"
 			class="form-control form-control-monospace"
 			id="eGovToken"
-			mask="00000000000000000000000000000000"
+			mask="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 			[showMaskTyped]="true"
 			required
 			type="text"

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {DebugElement} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
@@ -13,7 +13,7 @@ import {MockTranslateServiceProvider, RandomString} from '@vp/shared-util-testin
 import {ExtendedFactorComponent} from './extended-factor.component';
 import {UiComponentsModule} from '@vp/voter-portal-ui-components';
 import {ConfigurationService} from '@vp/voter-portal-ui-services';
-import {ExtendedFactor} from '@vp/voter-portal-util-types';
+import {ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
 import {IconComponent} from "@vp/shared-ui-components";
 
 describe('ExtendedFactorComponent', () => {
@@ -61,7 +61,7 @@ describe('ExtendedFactorComponent', () => {
 	});
 
 	it('should not crash if there is no extended factor', () => {
-		component.configuration.identification = '' as ExtendedFactor;
+		component.configuration.extendedAuthenticationFactorType = '' as ExtendedAuthenticationFactorType;
 		fixture.detectChanges();
 		const divs = fixture.debugElement.queryAll(By.css('div'));
 		expect(divs.length).toBe(0);
@@ -73,7 +73,7 @@ describe('ExtendedFactorComponent', () => {
 		};
 
 		beforeEach(() => {
-			component.configuration.identification = ExtendedFactor.DateOfBirth;
+			component.configuration.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.BirthDate;
 			fixture.detectChanges();
 			dateOfBirthInput = fixture.debugElement.query(By.css('#dateOfBirth'));
 			yearOfBirthInput = fixture.debugElement.query(By.css('#yearOfBirth'));
@@ -123,7 +123,7 @@ describe('ExtendedFactorComponent', () => {
 		};
 
 		beforeEach(() => {
-			component.configuration.identification = ExtendedFactor.YearOfBirth;
+			component.configuration.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.BirthYear;
 			fixture.detectChanges();
 			dateOfBirthInput = fixture.debugElement.query(By.css('#dateOfBirth'));
 			yearOfBirthInput = fixture.debugElement.query(By.css('#yearOfBirth'));

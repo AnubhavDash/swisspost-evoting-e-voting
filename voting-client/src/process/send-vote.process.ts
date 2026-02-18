@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {Vote} from "../protocol/voting-phase/send-vote/create-vote.types";
@@ -26,6 +26,7 @@ import {PrimesMappingTable} from "../domain/election/primes-mapping-table";
 import {getSelectedWriteIns} from "../domain/election/selected-write-ins-builder";
 import {getShortChoiceReturnCodes} from "../domain/short-choice-return-code-builder";
 import {validateSendVoteResponsePayload} from "../domain/validations/send-vote-validation";
+import {ExtendedAuthenticationFactor} from "../domain/extended-authentication-factor";
 
 export class SendVoteProcess {
 	private readonly sessionService: SessionService;
@@ -73,13 +74,12 @@ export class SendVoteProcess {
 			this.sessionService.verificationCardSecretKey()
 		);
 
-		const extendedAuthenticationFactor: string = this.sessionService.extendedAuthenticationFactor();
+		const extendedAuthenticationFactor: ExtendedAuthenticationFactor = this.sessionService.extendedAuthenticationFactor();
 
 		// Call GetAuthenticationChallenge algorithm
 		const authenticationChallengeOutput: AuthenticationChallengeOutput = await getAuthenticationChallenge(
 			{
-				electionEventId: voterAuthenticationData.electionEventId,
-				extendedAuthenticationFactorLength: extendedAuthenticationFactor.length
+				electionEventId: voterAuthenticationData.electionEventId
 			},
 			"sendVote",
 			this.sessionService.startVotingKey(),

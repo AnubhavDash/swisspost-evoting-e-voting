@@ -1,17 +1,10 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Injectable } from '@angular/core';
-import {
-	AuthenticateVoterResponse,
-	BackendError,
-	OvApi,
-	ShortChoiceReturnCode,
-	Voter,
-	VoterPortalConfig,
-} from '@vp/voter-portal-util-types';
-import { BackendService } from '@vp/voter-portal-data-access';
-import { VoterAnswers } from 'e-voting-libraries-ui-kit';
+import {Injectable} from '@angular/core';
+import {AuthenticateVoterResponse, BackendError, OvApi, ShortChoiceReturnCode, Voter, VoterPortalConfig,} from '@vp/voter-portal-util-types';
+import {BackendService} from '@vp/voter-portal-data-access';
+import {VoterAnswers} from 'e-voting-libraries-ui-kit';
 
 declare global {
 	const OvApi: () => OvApi;
@@ -38,8 +31,7 @@ export class OvBackendService implements BackendService {
 			authenticateVoterResponse = await this.ovApi.authenticateVoter(
 				voter.startVotingKey.toLowerCase(),
 				voter.extendedFactor,
-				config.electionEventId,
-				config.identification,
+				config.electionEventId
 			);
 		} catch (error) {
 			throw new BackendError(error);

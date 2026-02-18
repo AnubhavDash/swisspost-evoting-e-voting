@@ -1,6 +1,6 @@
 {
 	"electionEventId": "",
-	"identification": "dob",
+	"extendedAuthenticationFactoryType": "birthDate",
 	"contestsCapabilities": {
 		"writeIns": true
 	},

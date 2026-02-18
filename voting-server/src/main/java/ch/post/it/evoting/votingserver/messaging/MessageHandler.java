@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.votingserver.messaging;
 
@@ -189,7 +189,7 @@ public class MessageHandler {
 
 			final U payload = configuration.responseDeserializer().apply(messageBody);
 			final int nodeId = configuration.nodeIdExtractor().apply(payload);
-			final BiConsumer<String, ImmutableList<U>> responseHandler = configuration.ResponseHandler();
+			final BiConsumer<String, ImmutableList<U>> responseHandler = configuration.responseHandler();
 			final boolean aggregateResults = configuration.aggregateResponseResults();
 
 			self.processMessage(aggregateResults, correlationId, nodeId, messageBody, messageType, responseHandler, payload);
@@ -224,7 +224,7 @@ public class MessageHandler {
 
 		@SuppressWarnings("unchecked")
 		final Configuration<T, U> configuration = (Configuration<T, U>) getConfiguration(messageType);
-		final BiConsumer<String, ImmutableList<U>> responseHandler = configuration.ResponseHandler();
+		final BiConsumer<String, ImmutableList<U>> responseHandler = configuration.responseHandler();
 
 		final ImmutableList<InProgressMessage> allNodesResponses = inProgressMessageService.getAllNodesResponses(correlationId);
 
@@ -263,7 +263,8 @@ public class MessageHandler {
 			Function<T, String> contextIdExtractor,
 			Class<U> responseMessageType,
 			Function<U, Integer> nodeIdExtractor,
-			Function<ImmutableByteArray, U> responseDeserializer, BiConsumer<String, ImmutableList<U>> ResponseHandler,
+			Function<ImmutableByteArray, U> responseDeserializer,
+			BiConsumer<String, ImmutableList<U>> responseHandler,
 			boolean aggregateResponseResults) {
 	}
 }

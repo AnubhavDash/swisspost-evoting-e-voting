@@ -1,10 +1,11 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.domain.configuration.setupvoting;
 
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.START_VOTING_KEY_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType.BIRTH_YEAR;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -15,12 +16,14 @@ import org.junit.jupiter.api.Test;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
+import ch.post.it.evoting.cryptoprimitives.math.Base10Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.cryptoprimitives.math.UsabilityBase32Alphabet;
 import ch.post.it.evoting.domain.ElectionSetupUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactor;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
 class VoterInitialCodesTest {
@@ -33,7 +36,7 @@ class VoterInitialCodesTest {
 	private String votingCardId;
 	private String verificationCardId;
 	private String startVotingKey;
-	private String extendedAuthenticationFactor;
+	private ExtendedAuthenticationFactor extendedAuthenticationFactor;
 	private String ballotCastingKey;
 
 	@BeforeEach
@@ -45,7 +48,7 @@ class VoterInitialCodesTest {
 		verificationCardId = uuidGenerator.generate();
 
 		startVotingKey = ElectionSetupUtils.genStartVotingKey();
-		extendedAuthenticationFactor = String.join("", RANDOM.genUniqueDecimalStrings(4, 2));
+		extendedAuthenticationFactor = new ExtendedAuthenticationFactor(RANDOM.genRandomString(4, Base10Alphabet.getInstance()), BIRTH_YEAR);
 		ballotCastingKey = RANDOM.genUniqueDecimalStrings(BALLOT_CASTING_KEY_LENGTH, 1).get(0);
 	}
 
@@ -84,26 +87,6 @@ class VoterInitialCodesTest {
 				() -> new VoterInitialCodes("", votingCardId, verificationCardId, startVotingKey, extendedAuthenticationFactor, ballotCastingKey));
 		assertThrows(IllegalArgumentException.class,
 				() -> new VoterInitialCodes(" \t", votingCardId, verificationCardId, startVotingKey, extendedAuthenticationFactor, ballotCastingKey));
-	}
-
-	@Test
-	void constructWithIncorrectExtendedAuthenticationFactorLengthThrows() {
-		final String expectedErrorMessage = "The extended authentication factor does not have the correct format.";
-		final IllegalArgumentException exception1 = assertThrows(IllegalArgumentException.class,
-				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, "123", ballotCastingKey));
-		assertEquals(expectedErrorMessage, Throwables.getRootCause(exception1).getMessage());
-
-		final IllegalArgumentException exception2 = assertThrows(IllegalArgumentException.class,
-				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, "12345", ballotCastingKey));
-		assertEquals(expectedErrorMessage, Throwables.getRootCause(exception2).getMessage());
-
-		final IllegalArgumentException exception3 = assertThrows(IllegalArgumentException.class,
-				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, "1234567", ballotCastingKey));
-		assertEquals(expectedErrorMessage, Throwables.getRootCause(exception3).getMessage());
-
-		final IllegalArgumentException exception4 = assertThrows(IllegalArgumentException.class,
-				() -> new VoterInitialCodes(voterIdentification, votingCardId, verificationCardId, startVotingKey, "123456789", ballotCastingKey));
-		assertEquals(expectedErrorMessage, Throwables.getRootCause(exception4).getMessage());
 	}
 
 	@Test

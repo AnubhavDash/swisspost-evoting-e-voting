@@ -71,17 +71,18 @@ This configuration file should contain various parameters described below.
 
 ### Extended authentication factor (mandatory)
 
-To render the corresponding extended authentication factor UI component, the `identification` key must be configured
-with `dob` or `yob`.
+To render the corresponding extended authentication factor UI component, the `extendedAuthenticationFactorType` key must be configured
+with `birthDate`, `birthYear` or `eGovToken`.
 
-| Value | Description                                                      |
-|-------|------------------------------------------------------------------|
-| `dob` | "date of birth" rendered as a full date with `DD.MM.YYYY` format |
-| `yob` | "year of birth" rendered as a date with `YYYY` format            |
+| Value       | Description                                                      |
+|-------------|------------------------------------------------------------------|
+| `birthDate` | "date of birth" rendered as a full date with `DD.MM.YYYY` format |
+| `birthYear` | "year of birth" rendered as a date with `YYYY` format            |
+| `eGovToken` | "e-government token" not rendered.                               |
 
 ```json5
 {
-	"identification": "dob"
+	"extendedAuthenticationFactorType": "birthDate"
 }
 ```
 
@@ -281,7 +282,8 @@ Here are the customizable keys in the `additionalLegalTerms` node.
 
 ### Additional FAQs (optional)
 
-By configuring an `additionalFAQs` node, you add additional FAQ sections to the Help page. These additional FAQ sections are added at the top of the FAQ
+By configuring an `additionalFAQs` node, you add additional FAQ sections to the Help page. These additional FAQ sections are added at the top of the
+FAQ
 sections list in the order defined in this configuration.
 
 Here are the customizable keys in the `additionalFAQs` node.

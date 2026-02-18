@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 package ch.post.it.evoting.securedatamanager.shared.process.summary;
 
@@ -23,6 +23,7 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateUtils;
+import ch.post.it.evoting.evotinglibraries.domain.common.ExtendedAuthenticationFactorType;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.Language;
 import ch.post.it.evoting.securedatamanager.shared.process.summary.preconfigure.PreconfigureSummary;
 import ch.post.it.evoting.securedatamanager.shared.process.summary.preconfigure.VerificationCardSetSummary;
@@ -45,7 +46,7 @@ public class SummaryGenerator {
 		final LocalDateTime evotingToDate = evotingFromDate.plusSeconds(600);
 		final int gracePeriod = 900;
 		final int voterTotal = random.genRandomInteger(100) + 1;
-		final ImmutableList<String> extendedAuthenticationType = ImmutableList.of("birthDate");
+		final ExtendedAuthenticationFactorType extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.BIRTH_DATE;
 		final ElectoralBoardSummary electoralBoard = generateElectoralBoardSummary();
 		final ImmutableList<ElectionGroupSummary> electionGroups = Stream.generate(this::generateElectionGroupSummary)
 				.limit(random.genRandomInteger(3) + 1)
@@ -68,7 +69,7 @@ public class SummaryGenerator {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationType(extendedAuthenticationType)
+				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)
