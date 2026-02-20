@@ -19,7 +19,7 @@ import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.support.converter.MessageConverter;
 import org.springframework.jms.support.destination.DestinationResolver;
 import org.springframework.test.context.DynamicPropertyRegistrar;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import ch.post.it.evoting.domain.multitenancy.TenantConstants;
 
@@ -28,15 +28,15 @@ public class ContainersConfiguration {
 
 	@Bean
 	@ServiceConnection
-	public PostgreSQLContainer<?> postgreSQLContainer() {
-		try (final PostgreSQLContainer<?> postgreSQLContainer = new PostgreSQLContainer<>("postgres:17.6")) {
+	public PostgreSQLContainer postgreSQLContainer() {
+		try (final PostgreSQLContainer postgreSQLContainer = new PostgreSQLContainer("postgres:17.8")) {
 			postgreSQLContainer.start();
 			return postgreSQLContainer;
 		}
 	}
 
 	@Bean
-	DynamicPropertyRegistrar apiPropertiesRegistrar(final PostgreSQLContainer<?> postgreSQLContainer) {
+	DynamicPropertyRegistrar apiPropertiesRegistrar(final PostgreSQLContainer postgreSQLContainer) {
 		return registry -> {
 			registry.add("multitenancy.tenants." + TenantConstants.TEST_TENANT_ID + ".datasource.url", postgreSQLContainer::getJdbcUrl);
 			registry.add("multitenancy.tenants." + TenantConstants.TEST_TENANT_ID + ".datasource.username", postgreSQLContainer::getUsername);
@@ -85,13 +85,13 @@ public class ContainersConfiguration {
 		map.from(properties::getDeliveryDelay).as(Duration::toMillis).to(template::setDeliveryDelay);
 		map.from(properties::determineQosEnabled).to(template::setExplicitQosEnabled);
 		map.from(properties::getDeliveryMode)
-				
+
 				.as(JmsProperties.DeliveryMode::getValue)
 				.to(template::setDeliveryMode);
 		map.from(properties::getPriority).to(template::setPriority);
 		map.from(properties::getTimeToLive).as(Duration::toMillis).to(template::setTimeToLive);
 		map.from(properties::getReceiveTimeout)
-				
+
 				.as(Duration::toMillis)
 				.to(template::setReceiveTimeout);
 	}
