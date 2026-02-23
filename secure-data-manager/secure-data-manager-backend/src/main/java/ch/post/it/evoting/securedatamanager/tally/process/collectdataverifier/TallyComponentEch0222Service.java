@@ -15,6 +15,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.evotinglibraries.domain.tally.TallyComponentVotesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.xml.mapper.RawDataDeliveryMapper;
+import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.AuthorizationType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.Configuration;
 import ch.post.it.evoting.securedatamanager.shared.process.EvotingConfigService;
 
@@ -42,7 +43,7 @@ public class TallyComponentEch0222Service {
 	 * @throws FailedValidationException if the election event id is not a valid UUID.
 	 */
 	public void generate(final String electionEventId,
-			final ImmutableMap<String, TallyComponentVotesPayload> authorizationNameToTallyComponentVotesPayloadMap) {
+			final ImmutableMap<AuthorizationType, TallyComponentVotesPayload> authorizationNameToTallyComponentVotesPayloadMap) {
 		validateUUID(electionEventId);
 
 		LOGGER.debug("Generating tally component eCH-0222 file... [electionEventId: {}]", electionEventId);
