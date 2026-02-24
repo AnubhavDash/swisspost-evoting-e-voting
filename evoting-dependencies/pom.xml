@@ -24,10 +24,10 @@
 		<crypto-primitives.version>1.6.0.0-b7</crypto-primitives.version>
 		<direct-trust-tool.version>${project.version}</direct-trust-tool.version>
 		<domain.version>${project.version}</domain.version>
-		<e-voting-libraries.version>1.6.0.0-b24</e-voting-libraries.version>
+		<e-voting-libraries.version>1.6.0.0-b25</e-voting-libraries.version>
 		<file-cryptor.version>${project.version}</file-cryptor.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
-		<testdata.version>1.6.0.0-b12</testdata.version>
+		<testdata.version>1.6.0.0-b13</testdata.version>
 		<voter-portal.version>${project.version}</voter-portal.version>
 		<voting-server.version>${project.version}</voting-server.version>
 		<xml-signature.version>${project.version}</xml-signature.version>
