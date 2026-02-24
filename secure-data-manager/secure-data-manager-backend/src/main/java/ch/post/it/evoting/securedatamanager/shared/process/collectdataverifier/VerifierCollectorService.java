@@ -1,14 +1,13 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
-package ch.post.it.evoting.securedatamanager.shared.process;
+package ch.post.it.evoting.securedatamanager.shared.process.collectdataverifier;
 
 import static ch.post.it.evoting.evotinglibraries.domain.validations.EncryptionParametersSeedValidation.validateSeed;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static ch.post.it.evoting.evotinglibraries.xml.XsdConstants.TALLY_COMPONENT_ECH_0222_VERSION;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.DATE_TIME_FORMAT_PATTERN;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.TALLY_COMPONENT_ECH_0222_XML;
-import static ch.post.it.evoting.securedatamanager.shared.Constants.VERIFIER_DATASET_MANIFEST;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.io.FileOutputStream;
@@ -17,26 +16,26 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.util.FileSystemUtils;
-
-import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
+import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.domain.validations.PasswordValidation;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.channelsecurity.StreamableSymmetricEncryptionDecryptionService;
 import ch.post.it.evoting.evotinglibraries.toolbox.OutputToInputStreamConverter;
+import ch.post.it.evoting.securedatamanager.shared.process.CompressionService;
+import ch.post.it.evoting.securedatamanager.shared.process.FileSystemService;
+import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
+import ch.post.it.evoting.securedatamanager.shared.process.VerifierExportType;
 
 @Service
 public class VerifierCollectorService {
@@ -44,49 +43,56 @@ public class VerifierCollectorService {
 	private static final ImmutableByteArray ASSOCIATED_DATA = ImmutableByteArray.EMPTY;
 	private static final String FILE_NAME_PATTERN = "Dataset-%s-%s-%s.zip"; // Dataset-{$Type}-{Seed}-{timestamp}.zip ($Type is context or tally)
 
-	private final JsonMapper jsonMapper;
 	private final PathResolver pathResolver;
 	private final CompressionService compressionService;
-	private final ImportExportFileSystemService importExportFileSystemService;
+	private final CollectFileSystemService collectFileSystemService;
+	private final VerifierDatasetManifestService verifierDatasetManifestService;
 	private final StreamableSymmetricEncryptionDecryptionService symmetricEncryptionDecryptionService;
 
 	private final char[] verifierExportZipPassword;
 	private final String electionEventSeed;
-	private final String buildVersion;
+	private final FileSystemService fileSystemService;
 
 	public VerifierCollectorService(
-			final JsonMapper jsonMapper,
 			final PathResolver pathResolver,
 			final CompressionService compressionService,
-			final ImportExportFileSystemService importExportFileSystemService,
+			final CollectFileSystemService collectFileSystemService,
+			final VerifierDatasetManifestService verifierDatasetManifestService,
 			final StreamableSymmetricEncryptionDecryptionService symmetricEncryptionDecryptionService,
 			@Value("${sdm.process.collect-data-verifier.zip-password}")
 			final char[] verifierExportZipPassword,
 			@Value("${sdm.election-event-seed}")
 			final String electionEventSeed,
-			@Value("${build.version}")
-			final String buildVersion) {
-		this.jsonMapper = jsonMapper;
+			final FileSystemService fileSystemService) {
 		this.pathResolver = pathResolver;
 		this.compressionService = compressionService;
-		this.importExportFileSystemService = importExportFileSystemService;
+		this.collectFileSystemService = collectFileSystemService;
+		this.verifierDatasetManifestService = verifierDatasetManifestService;
 		this.symmetricEncryptionDecryptionService = symmetricEncryptionDecryptionService;
 		this.verifierExportZipPassword = PasswordValidation.validate(verifierExportZipPassword, "verifier export zip", StandardCharsets.ISO_8859_1);
 		this.electionEventSeed = validateSeed(electionEventSeed);
-		this.buildVersion = buildVersion;
+		this.fileSystemService = fileSystemService;
 	}
 
+	/**
+	 * Collects the SDM files needed for the Verifier, based on the provided export type and election event ID, and creates an encrypted zip file with
+	 * them.
+	 *
+	 * @param verifierExportType the type of data to be collected, must not be null.
+	 * @param electionEventId    the ID of the election event for which the data is being collected, must be a valid UUID.
+	 * @throws NullPointerException      if any of the parameters is null.
+	 * @throws FailedValidationException if the election event ID is not a valid UUID.
+	 */
 	public void collectDataset(final VerifierExportType verifierExportType, final String electionEventId) {
 		checkNotNull(verifierExportType);
 		validateUUID(electionEventId);
 
-		final Path zipDirectory = createTemporaryDirectory();
+		LOGGER.debug("Collecting dataset... [verifierExportType: {}, electionEventId: {}]", verifierExportType, electionEventId);
 
-		createManifest(electionEventId, verifierExportType, zipDirectory);
-		LOGGER.info("Manifest created. [electionEventId: {}, verifierExportType: {}]", electionEventId, verifierExportType);
-
+		final Path temporaryCollectDirectoryPath = fileSystemService.createTemporaryDirectory();
 		try {
-			importExportFileSystemService.collectForVerifier(verifierExportType, electionEventId, zipDirectory);
+			verifierDatasetManifestService.createManifest(electionEventId, verifierExportType, temporaryCollectDirectoryPath);
+			collectFileSystemService.collect(verifierExportType, electionEventId, temporaryCollectDirectoryPath);
 
 			final String datasetFilename = getExportFilename(verifierExportType, true);
 			final Path filePath = pathResolver.resolveVerifierOutputPath().resolve(datasetFilename);
@@ -94,24 +100,33 @@ public class VerifierCollectorService {
 			try (final OutputToInputStreamConverter converter = new OutputToInputStreamConverter();
 					final InputStream zipInputStream = converter.convert(os -> {
 						try {
-							compressionService.zipDirectory(os, zipDirectory);
+							compressionService.zipDirectory(os, temporaryCollectDirectoryPath);
 						} catch (final IOException e) {
 							throw new UncheckedIOException(e);
 						}
 					});
 					final OutputStream outputStream = new FileOutputStream(filePath.toString())) {
-
 				symmetricEncryptionDecryptionService.genStreamCiphertext(outputStream, zipInputStream, verifierExportZipPassword,
 						ASSOCIATED_DATA);
 			}
 		} catch (final IOException e) {
 			throw new UncheckedIOException("Error during export.", e);
+		} finally {
+			fileSystemService.deleteDirectory(temporaryCollectDirectoryPath);
 		}
-
-		deleteDirectory(zipDirectory);
 	}
 
+	/**
+	 * Generates the export filename for the given verifier export type, election event seed and current timestamp.
+	 *
+	 * @param verifierExportType the type of data to be collected, must not be null.
+	 * @param withExportTime     a boolean indicating whether to include the export time in the filename. If true, the current timestamp will be
+	 *                           included; if false, a wildcard character will be used instead.
+	 * @return the generated export filename.
+	 * @throws NullPointerException if the verifier export type is null.
+	 */
 	public String getExportFilename(final VerifierExportType verifierExportType, final boolean withExportTime) {
+		checkNotNull(verifierExportType);
 		final String verifierExportTypeName = verifierExportType.toString().toLowerCase(Locale.ENGLISH);
 
 		final String exportTime;
@@ -129,41 +144,6 @@ public class VerifierCollectorService {
 	public String getExportECH0222Filename(final VerifierExportType verifierExportType) {
 		checkNotNull(verifierExportType);
 		return String.format(TALLY_COMPONENT_ECH_0222_XML, TALLY_COMPONENT_ECH_0222_VERSION, electionEventSeed);
-	}
-
-	private void createManifest(final String electionEventId, final VerifierExportType exportType, final Path zipDirectory) {
-
-		final VerifierDatasetManifest manifest = new VerifierDatasetManifest(electionEventId, buildVersion, exportType);
-		try {
-			final Path datasetPath = zipDirectory.resolve(exportType.rootPath());
-			Files.createDirectories(datasetPath);
-			Files.write(datasetPath.resolve(VERIFIER_DATASET_MANIFEST), jsonMapper.writeValueAsBytes(manifest));
-		} catch (final IOException e) {
-			throw new UncheckedIOException(
-					String.format("Cannot write the manifest file. [electionEventId: %s, exportType: %s]", electionEventId, exportType), e);
-		}
-	}
-
-	// The temporary directory is created with a random UUID, used immediately, and deleted after processing.
-	@SuppressWarnings("java:S5443")
-	private Path createTemporaryDirectory() {
-		try {
-			final Path temporaryDirectory = Files.createTempDirectory(UUID.randomUUID().toString()).toAbsolutePath();
-
-			LOGGER.info("Temporary directory for verifier export created. [path: {}]", temporaryDirectory);
-
-			return temporaryDirectory;
-		} catch (final IOException e) {
-			throw new UncheckedIOException("Unable to create temporary directory for verifier export.", e);
-		}
-	}
-
-	private void deleteDirectory(final Path directory) {
-		try {
-			FileSystemUtils.deleteRecursively(directory);
-		} catch (final IOException _) {
-			LOGGER.warn("Fail to remove temporary directory for verifier export. [directory: {}]", directory);
-		}
 	}
 
 }

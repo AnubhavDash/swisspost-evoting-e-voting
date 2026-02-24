@@ -48,7 +48,7 @@ public class TallyComponentFilesService {
 	}
 
 	/**
-	 * Generates and persists the tally output files.
+	 * Generates and persists the tally files.
 	 *
 	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
 	 * @throws NullPointerException      if the election event id is null.
@@ -65,6 +65,23 @@ public class TallyComponentFilesService {
 		tallyComponentEch0222Service.generate(electionEventId, authorizationNameToTallyComponentVotesPayloadMap);
 
 		LOGGER.info("Tally files successfully generated. [electionEventId: {}]", electionEventId);
+	}
+
+	/**
+	 * Copy the generated tally files to the output path.
+	 *
+	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
+	 * @throws NullPointerException      if the election event id is null.
+	 * @throws FailedValidationException if the election event id is not a valid UUID.
+	 */
+	public void copyToOutput(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		LOGGER.debug("Copying tally files... [electionEventId: {}]", electionEventId);
+
+		tallyComponentEch0222Service.copyToOutput(electionEventId);
+
+		LOGGER.info("Tally files successfully copied. [electionEventId: {}]", electionEventId);
 	}
 
 	/**

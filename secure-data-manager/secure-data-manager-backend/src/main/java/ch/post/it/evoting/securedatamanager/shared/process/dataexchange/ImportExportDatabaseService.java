@@ -4,6 +4,7 @@
 package ch.post.it.evoting.securedatamanager.shared.process.dataexchange;
 
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
+import static ch.post.it.evoting.securedatamanager.shared.Constants.DBDUMP_FILE_NAME;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.nio.file.Files.readAllBytes;
 
@@ -24,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.domain.tally.BallotBoxStatus;
+import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+import ch.post.it.evoting.securedatamanager.shared.Constants;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxEntity;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxStateEntity;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxStateRepository;
@@ -77,13 +80,25 @@ public class ImportExportDatabaseService {
 		this.verificationCardSetStateRepository = verificationCardSetStateRepository;
 	}
 
-	public void exportDatabase(final Path dbDump, final String electionEventId) {
-		checkNotNull(dbDump);
+	/**
+	 * Exports the database entities related to the specified election event ID into a dump file located in the provided temporary target directory
+	 * path.
+	 *
+	 * @param temporaryTargetDirectoryPath the path to the temporary directory where the database dump file will be created, must not be null.
+	 * @param electionEventId              the ID of the election event for which the database entities are being exported, must be a valid UUID.
+	 * @throws NullPointerException      if the temporary target directory path is null.
+	 * @throws FailedValidationException if the election event ID is not a valid UUID.
+	 */
+	public void exportDatabase(final Path temporaryTargetDirectoryPath, final String electionEventId) {
+		checkNotNull(temporaryTargetDirectoryPath);
 		validateUUID(electionEventId);
 
-		LOGGER.debug("Exporting database to dump file: {}", dbDump);
+		final Path databaseDumpPath = temporaryTargetDirectoryPath.resolve(Constants.DBDUMP_FILE_NAME);
+
+		LOGGER.debug("Exporting database... [databaseDumpPath: {}]", databaseDumpPath);
 
 		// Serialize DB entities.
+
 		final ElectionEventEntity electionEventEntity = electionEventRepository.findById(electionEventId)
 				.orElseThrow(() -> new IllegalStateException("Election Event not found"));
 		final ImmutableByteArray electionEvent = ImmutableByteArray.of(jsonMapper.writeValueAsBytes(electionEventEntity));
@@ -95,7 +110,8 @@ public class ImportExportDatabaseService {
 		final ImmutableByteArray ballotBoxStates = ImmutableByteArray.of(jsonMapper.writeValueAsBytes(ballotBoxStateEntities));
 
 		final List<VerificationCardSetStateEntity> verificationCardSetStateEntities = verificationCardSetStateRepository.findAll();
-		final ImmutableByteArray verificationCardSetStates = ImmutableByteArray.of(jsonMapper.writeValueAsBytes(verificationCardSetStateEntities));
+		final ImmutableByteArray verificationCardSetStates = ImmutableByteArray.of(
+				jsonMapper.writeValueAsBytes(verificationCardSetStateEntities));
 
 		final ElectoralBoardEntity electoralBoardEntity = electoralBoardRepository.findAll().getFirst();
 		final ImmutableByteArray electoralBoard = ImmutableByteArray.of(jsonMapper.writeValueAsBytes(electoralBoardEntity));
@@ -104,25 +120,38 @@ public class ImportExportDatabaseService {
 		final ImmutableByteArray workflowLogs = ImmutableByteArray.of(jsonMapper.writeValueAsBytes(workflowLogEntities));
 
 		final DatabaseDump databaseDump = new DatabaseDump(electionEvent, verificationCardSets, ballotBoxStates, verificationCardSetStates,
-				electoralBoard, workflowLogs);
+				electoralBoard,
+				workflowLogs);
 
 		// Write to dump file.
 		try {
-			Files.write(dbDump, jsonMapper.writeValueAsBytes(databaseDump));
-			LOGGER.info("Database export to dump file has been completed successfully: {}", dbDump);
+			Files.write(databaseDumpPath, jsonMapper.writeValueAsBytes(databaseDump));
+			LOGGER.info("Database export successful. [databaseDumpPath: {}]", databaseDumpPath);
 		} catch (final IOException e) {
-			LOGGER.error("An error occurred writing DB dump to: {}", dbDump, e);
+			LOGGER.error("An error occurred writing database dump. [databaseDumpPath: {}]", databaseDumpPath, e);
 		}
 	}
 
+	/**
+	 * Imports the database entities from the dump file located in the provided temporary source directory path and merges them into the database.
+	 *
+	 * @param temporarySourceDirectoryPath the path to the temporary directory where the database dump file is located, must not be null.
+	 * @throws NullPointerException if the temporary source directory path is null.
+	 */
 	@Transactional
-	public void importDatabase(final Path dbDump) throws IOException {
-		if (Files.notExists(dbDump)) {
-			LOGGER.warn("There is no dump database to import");
+	public void importDatabase(final Path temporarySourceDirectoryPath) throws IOException {
+		checkNotNull(temporarySourceDirectoryPath);
+
+		// Check if the dump file exists before trying to read it, to avoid creating empty entities in the database if the file is missing.
+		final Path databaseDumpPath = temporarySourceDirectoryPath.resolve(DBDUMP_FILE_NAME);
+		if (Files.notExists(databaseDumpPath)) {
+			LOGGER.warn("There is no dump database to import.");
 			return;
 		}
 
-		final DatabaseDump databaseDump = readDatabaseDump(dbDump);
+		LOGGER.debug("Importing database... [databaseDumpPath: {}]", databaseDumpPath);
+
+		final DatabaseDump databaseDump = readDatabaseDump(databaseDumpPath);
 
 		// Election event.
 		final ElectionEventEntity electionEventEntity = jsonMapper.readValue(databaseDump.electionEvent().elements(), ElectionEventEntity.class);
@@ -156,9 +185,10 @@ public class ImportExportDatabaseService {
 		}
 
 		// Workflow logs.
-		final List<WorkflowLog> workflowLogEntities = Arrays.asList(
-				jsonMapper.readValue(databaseDump.workflowLogs().elements(), WorkflowLog[].class));
-		workflowLogEntities.forEach(workflowLogEntity -> entityManager.merge(workflowLogEntity));
+		Arrays.stream(jsonMapper.readValue(databaseDump.workflowLogs().elements(), WorkflowLog[].class))
+				.forEach(workflowLogEntity -> entityManager.merge(workflowLogEntity));
+
+		LOGGER.info("Database import successful. [databaseDumpPath: {}]", databaseDumpPath);
 	}
 
 	private void importStates(final DatabaseDump databaseDump) {
@@ -209,6 +239,7 @@ public class ImportExportDatabaseService {
 	}
 
 	private record DatabaseDump(ImmutableByteArray electionEvent, ImmutableByteArray verificationCardSets, ImmutableByteArray ballotBoxStates,
-								ImmutableByteArray verificationCardSetStates, ImmutableByteArray electoralBoard, ImmutableByteArray workflowLogs) {
+								ImmutableByteArray verificationCardSetStates, ImmutableByteArray electoralBoard,
+								ImmutableByteArray workflowLogs) {
 	}
 }

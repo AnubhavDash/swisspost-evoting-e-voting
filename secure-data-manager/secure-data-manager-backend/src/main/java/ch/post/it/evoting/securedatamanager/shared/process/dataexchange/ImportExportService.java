@@ -5,7 +5,6 @@ package ch.post.it.evoting.securedatamanager.shared.process.dataexchange;
 
 import static ch.post.it.evoting.evotinglibraries.domain.validations.EncryptionParametersSeedValidation.validateSeed;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
-import static ch.post.it.evoting.securedatamanager.shared.Constants.CANNOT_READ_MANIFEST_FILE_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.CANNOT_UNZIP_FILE_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.DATE_TIME_FORMAT_PATTERN;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT_MESSAGE;
@@ -26,25 +25,21 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.util.FileSystemUtils;
-
-import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
+import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.domain.validations.PasswordValidation;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.channelsecurity.StreamableSymmetricEncryptionDecryptionService;
 import ch.post.it.evoting.evotinglibraries.toolbox.OutputToInputStreamConverter;
-import ch.post.it.evoting.securedatamanager.shared.Constants;
 import ch.post.it.evoting.securedatamanager.shared.process.CompressionService;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventService;
-import ch.post.it.evoting.securedatamanager.shared.process.ImportExportFileSystemService;
+import ch.post.it.evoting.securedatamanager.shared.process.FileSystemService;
 import ch.post.it.evoting.securedatamanager.shared.process.PathResolver;
 import ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowStep;
 
@@ -55,51 +50,66 @@ public class ImportExportService {
 	private static final ImmutableByteArray ASSOCIATED_DATA = ImmutableByteArray.EMPTY;
 	private static final String FILE_NAME_PATTERN = "export-[%s]-%s-%s.sdm"; // export-[StepNumber]-{Seed}-{timestamp].sdm
 	private static final String FILE_NAME_PARTIAL_PATTERN = "export-partial-[%s]-%s-%s.sdm"; // export-partial-[StepNumber]-{Seed}-{timestamp].sdm
+	public static final String EXCHANGE_INDEX_MUST_BE_POSITIVE = "Exchange index must be positive.";
 
-	private final String electionEventSeed;
-	private final JsonMapper jsonMapper;
 	private final PathResolver pathResolver;
+	private final FileSystemService fileSystemService;
 	private final CompressionService compressionService;
 	private final ElectionEventService electionEventService;
 	private final ImportExportDatabaseService importExportDatabaseService;
+	private final ImportExportManifestService importExportManifestService;
 	private final ImportExportFileSystemService importExportFileSystemService;
 	private final StreamableSymmetricEncryptionDecryptionService symmetricEncryptionDecryptionService;
+	private final String electionEventSeed;
 	private final char[] importExportZipPassword;
 
 	public ImportExportService(
-			final JsonMapper jsonMapper,
 			final PathResolver pathResolver,
+			final FileSystemService fileSystemService,
 			final CompressionService compressionService,
 			final ElectionEventService electionEventService,
 			final ImportExportDatabaseService importExportDatabaseService,
+			final ImportExportManifestService importExportManifestService,
 			final ImportExportFileSystemService importExportFileSystemService,
 			final StreamableSymmetricEncryptionDecryptionService symmetricEncryptionDecryptionService,
 			@Value("${sdm.election-event-seed}")
 			final String electionEventSeed,
 			@Value("${sdm.process.data-exchange.zip-password}")
 			final char[] importExportZipPassword) {
-		this.jsonMapper = jsonMapper;
 		this.pathResolver = pathResolver;
+		this.fileSystemService = fileSystemService;
 		this.compressionService = compressionService;
 		this.electionEventService = electionEventService;
 		this.importExportDatabaseService = importExportDatabaseService;
+		this.importExportManifestService = importExportManifestService;
 		this.importExportFileSystemService = importExportFileSystemService;
 		this.symmetricEncryptionDecryptionService = symmetricEncryptionDecryptionService;
-
 		this.electionEventSeed = validateSeed(electionEventSeed);
 		this.importExportZipPassword = PasswordValidation.validate(importExportZipPassword, "import export zip", StandardCharsets.ISO_8859_1);
 	}
 
+	/**
+	 * Import the election event data from the given file path and exchange index.
+	 *
+	 * @param exchangeIndex the exchange index of the import step. Must be positive.
+	 * @param importPath    the path of the file to import. Must be non-null and must exist.
+	 * @throws IllegalArgumentException if the import path does not exist or if the exchange index is negative.
+	 * @throws NullPointerException     if the import path is null.
+	 * @throws IllegalStateException    if the import content does not match the current election event, the current election event seed or the
+	 *                                  current import step.
+	 */
 	public void importElectionEventData(final int exchangeIndex, final Path importPath) {
+		checkArgument(exchangeIndex >= 0, EXCHANGE_INDEX_MUST_BE_POSITIVE);
 		checkNotNull(importPath);
 		checkArgument(Files.exists(importPath), "The import file does not exist.");
 
+		final Path unzippedDirectory = fileSystemService.createTemporaryDirectory();
 		try (final InputStream inputStream = Files.newInputStream(importPath);
 				final InputStream decryptedStream = symmetricEncryptionDecryptionService.getStreamPlaintext(inputStream, importExportZipPassword,
 						ASSOCIATED_DATA)) {
-			final Path unzipDirectory = unzip(decryptedStream);
+			unzipTo(decryptedStream, unzippedDirectory);
 
-			final ImportExportManifest manifest = readManifest(unzipDirectory);
+			final ImportExportManifest manifest = importExportManifestService.readManifest(unzippedDirectory);
 			LOGGER.debug("Manifest read. [electionEventId: {}, exchangeIndex: {}]", manifest.electionEventId(), manifest.exchangeIndex());
 
 			// Check if the import step exists
@@ -124,51 +134,70 @@ public class ImportExportService {
 					IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT_SEED_MESSAGE + ". [electionEventSeed: %s, manifestElectionEventSeed: %s]",
 					electionEventSeed, manifest.electionEventSeed());
 
-			importDatabase(unzipDirectory);
-			importExportFileSystemService.importFileSystem(unzipDirectory);
+			importExportDatabaseService.importDatabase(unzippedDirectory);
+			importExportFileSystemService.importFileSystem(unzippedDirectory);
 
-			deleteDirectory(unzipDirectory);
 		} catch (final IOException e) {
-			throw new UncheckedIOException(e);
+			throw new UncheckedIOException("Error during import.", e);
+		} finally {
+			fileSystemService.deleteDirectory(unzippedDirectory);
 		}
 	}
 
+	/**
+	 * Export the election event data for the given election event ID and exchange index.
+	 *
+	 * @param electionEventId the election event ID for which the data should be exported. Must be a valid UUID.
+	 * @param exchangeIndex   the exchange index of the export step. Must be positive.
+	 * @throws FailedValidationException if the election event ID is not a valid UUID.
+	 * @throws IllegalArgumentException  if the exchange index is negative.
+	 */
 	public void exportElectionEventData(final String electionEventId, final int exchangeIndex) {
 		validateUUID(electionEventId);
+		checkArgument(exchangeIndex >= 0, EXCHANGE_INDEX_MUST_BE_POSITIVE);
 
-		final Path zipDirectory = createTemporaryDirectory();
+		final Path temporaryExportDirectoryPath = fileSystemService.createTemporaryDirectory();
 
+		// Create export manifest.
 		final int convertedExchangeIndex = convertExchangeIndex(exchangeIndex);
-
-		createManifest(electionEventId, convertedExchangeIndex, zipDirectory);
+		importExportManifestService.createManifest(electionEventId, convertedExchangeIndex, temporaryExportDirectoryPath);
 		LOGGER.debug("Manifest created. [electionEventId: {}, exchangeIndex: {}]", electionEventId, convertedExchangeIndex);
 
 		try {
-			exportDatabase(zipDirectory, electionEventId);
-			importExportFileSystemService.exportFileSystem(electionEventId, zipDirectory, exchangeIndex);
+			importExportDatabaseService.exportDatabase(temporaryExportDirectoryPath, electionEventId);
+			importExportFileSystemService.exportFileSystem(electionEventId, temporaryExportDirectoryPath, exchangeIndex);
 
-			final String electionEventExportFilename = getExportFilename(exchangeIndex, true);
-			final Path filePath = pathResolver.resolveOutputPath().resolve(electionEventExportFilename);
-
+			final Path finalExportDirectoryPath = pathResolver.resolveOutputPath();
+			final Path finalExportFilePath = finalExportDirectoryPath.resolve(getExportFilename(exchangeIndex, true));
 			try (final OutputToInputStreamConverter converter = new OutputToInputStreamConverter();
 					final InputStream zipInputStream = converter.convert(os -> {
 						try {
-							compressionService.zipDirectory(os, zipDirectory);
+							compressionService.zipDirectory(os, temporaryExportDirectoryPath);
 						} catch (final IOException e) {
-							throw new UncheckedIOException(e);
+							throw new UncheckedIOException("Error during export zipping.", e);
 						}
 					});
-					final OutputStream outputStream = new FileOutputStream(filePath.toString())) {
+					final OutputStream outputStream = new FileOutputStream(finalExportFilePath.toString())) {
 				symmetricEncryptionDecryptionService.genStreamCiphertext(outputStream, zipInputStream, importExportZipPassword, ASSOCIATED_DATA);
 			}
 		} catch (final IOException e) {
 			throw new UncheckedIOException("Error during export.", e);
+		} finally {
+			fileSystemService.deleteDirectory(temporaryExportDirectoryPath);
 		}
-
-		deleteDirectory(zipDirectory);
 	}
 
+	/**
+	 * Get the export filename for the given exchange index, with an optional export time included in the filename.
+	 *
+	 * @param exchangeIndex  the exchange index of the export step. Must be positive.
+	 * @param withExportTime a boolean indicating whether the export time should be included in the filename. If true, the export time will be
+	 *                       included in the filename; if false, a wildcard will be used instead.
+	 * @return the export filename for the given exchange index, with an optional export time included in the filename.
+	 * @throws IllegalArgumentException if the exchange index is negative.
+	 */
 	public String getExportFilename(final int exchangeIndex, final boolean withExportTime) {
+		checkArgument(exchangeIndex >= 0, EXCHANGE_INDEX_MUST_BE_POSITIVE);
 		final String exportTime;
 		if (withExportTime) {
 			final LocalDateTime timestamp = LocalDateTimeUtils.now();
@@ -186,72 +215,18 @@ public class ImportExportService {
 		return String.format(FILE_NAME_PATTERN, exchangeIndex, electionEventSeed, exportTime);
 	}
 
-	private void createManifest(final String electionEventId, final int exchangeIndex, final Path zipDirectory) {
-		final ImportExportManifest manifest = new ImportExportManifest(electionEventId, electionEventSeed, exchangeIndex);
+	// Unzip the given input stream to the target directory.
+	private void unzipTo(final InputStream inputStream, final Path targetDirectory) {
 		try {
-			Files.write(zipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST), jsonMapper.writeValueAsBytes(manifest));
-		} catch (final IOException e) {
-			throw new UncheckedIOException(
-					String.format("Cannot write the manifest file. [electionEventId: %s, exchangeIndex: %s]", electionEventId, exchangeIndex), e);
-		}
-	}
-
-	private ImportExportManifest readManifest(final Path unzipDirectory) {
-		try {
-			return jsonMapper.readValue(Files.readAllBytes(unzipDirectory.resolve(Constants.IMPORT_EXPORT_MANIFEST)), ImportExportManifest.class);
-		} catch (final IOException e) {
-			throw new UncheckedIOException(CANNOT_READ_MANIFEST_FILE_MESSAGE, e);
-		}
-	}
-
-	private void deleteDirectory(final Path directory) {
-		try {
-			FileSystemUtils.deleteRecursively(directory);
-		} catch (final IOException _) {
-			LOGGER.warn("Fail to remove directory. [directory: {}]", directory);
-		}
-	}
-
-	private Path unzip(final InputStream inputStream) {
-		try {
-			final Path unzipDirectory = createTemporaryDirectory();
-			compressionService.unzipToDirectory(inputStream, unzipDirectory);
-			return unzipDirectory;
+			compressionService.unzipToDirectory(inputStream, targetDirectory);
 		} catch (final IOException e) {
 			throw new UncheckedIOException(CANNOT_UNZIP_FILE_MESSAGE, e);
 		}
 	}
 
-	private void importDatabase(final Path directory) {
-		try {
-			final Path dbDump = directory.resolve(Constants.DBDUMP_FILE_NAME);
-			importExportDatabaseService.importDatabase(dbDump);
-		} catch (final IOException e) {
-			throw new UncheckedIOException("Cannot import database.", e);
-		}
-	}
-
-	// The temporary directory is created with a random UUID, used immediately, and deleted after processing.
-	@SuppressWarnings("java:S5443")
-	private Path createTemporaryDirectory() {
-		try {
-			final Path temporaryDirectory = Files.createTempDirectory(UUID.randomUUID().toString()).toAbsolutePath();
-
-			LOGGER.info("Temporary directory created. [path: {}]", temporaryDirectory);
-
-			return temporaryDirectory;
-		} catch (final IOException e) {
-			throw new UncheckedIOException("Unable to create temporary directory", e);
-		}
-	}
-
-	private void exportDatabase(final Path directory, final String electionEventId) {
-		final Path dbDump = directory.resolve(Constants.DBDUMP_FILE_NAME);
-		importExportDatabaseService.exportDatabase(dbDump, electionEventId);
-	}
-
+	// The exchange index 50 is used for partial exports.
+	// It is converted to 5 for the export filename, to be consistent with the workflow step numbering.
 	private int convertExchangeIndex(final int exchangeIndex) {
-		// The exchange index 50 is used for partial exports. It is converted to 5.
 		if (exchangeIndex == 50) {
 			return 5;
 		}

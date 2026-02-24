@@ -59,6 +59,23 @@ public class TallyComponentEch0222Service {
 	}
 
 	/**
+	 * Generates and persists the eCH-0222 tally file.
+	 *
+	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
+	 * @throws NullPointerException      if the election event id is null.
+	 * @throws FailedValidationException if the election event id is not a valid UUID.
+	 */
+	public void copyToOutput(final String electionEventId) {
+		validateUUID(electionEventId);
+
+		LOGGER.debug("Copying tally component eCH-0222 file... [electionEventId: {}]", electionEventId);
+
+		tallyComponentEch0222FileRepository.copy(electionEventId);
+
+		LOGGER.info("Tally component eCH-0222 file successfully copied. [electionEventId: {}]", electionEventId);
+	}
+
+	/**
 	 * Loads the tally component eCH-0222 for the given election event id and validates its signature.
 	 * <p>
 	 * The result of this method is cached.
