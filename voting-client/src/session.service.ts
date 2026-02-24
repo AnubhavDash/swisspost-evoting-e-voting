@@ -81,6 +81,13 @@ export class SessionService {
 		return this.session("verificationCardSecretKey", value);
 	}
 
+	/**
+	 * Clears all data from the session.
+	 */
+	public clean(): void {
+		this.sessionState = {};
+	}
+
 	private session(name: string, value?: any) {
 		if (value) {
 			// @ts-ignore

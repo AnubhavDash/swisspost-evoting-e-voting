@@ -51,19 +51,33 @@ export class AuthenticateVoterProcess {
 	 *  - Calls the GetKey algorithm if the verification card state is "INITIAL" or "SENT".
 	 *  - Returns an AuthenticateVoterResponse to the Voter Portal.
 	 *
-	 * @param {string} startVotingKey - the voter start voting key.
-	 * @param {string} extendedAuthenticationFactorValue - the voter extended authentication factor (i.e. birthdate).
 	 * @param {string} electionEventId - the election event id.
+	 * @param {string} startVotingKey - the voter start voting key.
+	 * @param {string} [extendedAuthenticationFactorValue] - the voter extended authentication factor, i.e. birthdate (optional).
 	 * @returns {Promise<AuthenticateVoterResponse>}, the authenticateVoter response expected by the Voter-Portal.
 	 */
 	public async authenticateVoter(
+		electionEventId: string,
 		startVotingKey: string,
-		extendedAuthenticationFactorValue: string,
-		electionEventId: string
+		extendedAuthenticationFactorValue?: string
 	): Promise<AuthenticateVoterResponse> {
 
 		this.validateStartVotingKeyInput(startVotingKey);
+
+		// For eGov token mode, retrieve the validated token from the session service
+		if (!extendedAuthenticationFactorValue) {
+			const storedExtendedAuthenticationFactor = this.sessionService.extendedAuthenticationFactor();
+			if (!storedExtendedAuthenticationFactor) {
+				throw new Error('No extended authentication factor found in session.');
+			}
+			extendedAuthenticationFactorValue = storedExtendedAuthenticationFactor.value;
+		}
+
 		const extendedAuthenticationFactor = this.validateAndConvertExtendedAuthenticationFactor(extendedAuthenticationFactorValue);
+
+		// Store authentication challenge inputs in session.
+		this.sessionService.startVotingKey(startVotingKey);
+		this.sessionService.extendedAuthenticationFactor(extendedAuthenticationFactor);
 
 		// Call GetAuthenticationChallenge algorithm.
 		const authenticationChallengeOutput: AuthenticationChallengeOutput = await getAuthenticationChallenge(
@@ -74,10 +88,6 @@ export class AuthenticateVoterProcess {
 			startVotingKey,
 			extendedAuthenticationFactor
 		);
-
-		// Store authentication challenge inputs in session.
-		this.sessionService.startVotingKey(startVotingKey);
-		this.sessionService.extendedAuthenticationFactor(extendedAuthenticationFactor);
 
 		// Prepare and post payload to the Voting-Server.
 		const authenticateVoterRequestPayload: AuthenticateVoterRequestPayload = this.prepareAuthenticateVoterRequestPayload(electionEventId, authenticationChallengeOutput);

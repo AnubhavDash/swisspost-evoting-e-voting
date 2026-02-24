@@ -9,6 +9,7 @@ import {ConfigureVoterPortalResponsePayload} from "../domain/configure-voter-por
 import {VotingClientTimeError} from "../domain/voting-client-time-error";
 import {SessionService} from "../session.service";
 import {ExtendedAuthenticationFactorType} from "../domain/extended-authentication-factor-type";
+import {ExtendedAuthenticationFactor} from "../domain/extended-authentication-factor";
 
 export class ConfigureVoterPortalProcess {
 
@@ -22,9 +23,10 @@ export class ConfigureVoterPortalProcess {
 
 	/**
 	 * @param {string} electionEventId - the election event id.
+	 * @param {string} [eGovToken] - the eGov token received from the Guichet Unique after redirect (optional).
 	 * @returns {Promise<{}>} - the configureVoterPortal response expected by the Voter-Portal.
 	 */
-	public async configureVoterPortal(electionEventId: string): Promise<{}> {
+	public async configureVoterPortal(electionEventId: string, eGovToken?: string): Promise<{}> {
 		validateUUID(electionEventId);
 
 		const configureVoterPortalResponsePayload: ConfigureVoterPortalResponsePayload = await this.votingServerService.configureVoterPortal(electionEventId);
@@ -41,13 +43,20 @@ export class ConfigureVoterPortalProcess {
 		checkArgument(electionEventId === configureVoterPortalResponsePayload.electionEventId,
 			`The election event id in the response does not match the request. [expected: ${electionEventId}, received: ${configureVoterPortalResponsePayload.electionEventId}]`);
 
+		const extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.from(config.extendedAuthenticationFactorType);
+
+		// In eGov token mode, on first call (before redirect) no eGovToken is available yet: return config as-is.
+		if (ExtendedAuthenticationFactorType.E_GOV_TOKEN.equals(extendedAuthenticationFactorType) && !eGovToken) {
+			return config;
+		}
+
 		// Prepare the config for the Voter Portal
 		config.electionEventId = configureVoterPortalResponsePayload.electionEventId;
 		config.header.logo = configureVoterPortalResponsePayload.logo;
 		config.favicon = configureVoterPortalResponsePayload.favicon;
 
-		// Save extended authentication factor type in session.
-		this.sessionService.extendedAuthenticationFactorType(ExtendedAuthenticationFactorType.from(config.extendedAuthenticationFactorType));
+		// Save extended authentication factor in session.
+		this.sessionService.extendedAuthenticationFactor(new ExtendedAuthenticationFactor(eGovToken, extendedAuthenticationFactorType));
 
 		return config;
 	}

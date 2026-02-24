@@ -26,18 +26,15 @@ export class OvBackendService implements BackendService {
 		voter: Voter,
 		config: VoterPortalConfig,
 	): Promise<AuthenticateVoterResponse> {
-		let authenticateVoterResponse: AuthenticateVoterResponse;
 		try {
-			authenticateVoterResponse = await this.ovApi.authenticateVoter(
+			return await this.ovApi.authenticateVoter(
+				config.electionEventId,
 				voter.startVotingKey.toLowerCase(),
-				voter.extendedFactor,
-				config.electionEventId
+				voter.extendedFactor ?? undefined,
 			);
 		} catch (error) {
 			throw new BackendError(error);
 		}
-
-		return authenticateVoterResponse;
 	}
 
 	async sendVote(answers: VoterAnswers): Promise<ShortChoiceReturnCode[]> {
@@ -69,11 +66,17 @@ export class OvBackendService implements BackendService {
 
 	async configureVoterPortal(
 		electionEventId: string,
+		eGovRequestId?: string,
+		eGovToken?: string,
 	): Promise<VoterPortalConfig> {
 		try {
-			return await this.ovApi.configureVoterPortal(electionEventId);
+			return await this.ovApi.configureVoterPortal(electionEventId, eGovRequestId, eGovToken);
 		} catch (error) {
 			throw new BackendError(error);
 		}
+	}
+
+	cleanSessionService(): void {
+		this.ovApi.cleanSessionService();
 	}
 }

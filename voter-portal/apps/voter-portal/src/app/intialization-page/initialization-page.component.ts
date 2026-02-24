@@ -19,7 +19,9 @@ export class InitializationPageComponent implements OnInit {
 		const electionEventId = this.route.snapshot.paramMap.get(
 			'electionEventId'
 		) as string;
+		const eGovToken = this.route.snapshot.paramMap.get('eGovToken') ?? undefined;
+		const eGovRequestId = this.route.snapshot.paramMap.get('eGovRequestId') ?? undefined;
 
-		this.store.dispatch(InitializationActions.initializationLoading({electionEventId}));
+		this.store.dispatch(InitializationActions.initializationLoading({electionEventId, eGovRequestId, eGovToken}));
 	}
 }

@@ -34,6 +34,7 @@ export class ConfigurationService implements VoterPortalConfig {
 	additionalLegalTerms?: AdditionalLegalTerms;
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
+	eGovTokenRedirectUrl?: string;
 
 	// Additional property to handle the header height, header height + bars height
 	headerHeight: ResponsiveConfig<number> = {

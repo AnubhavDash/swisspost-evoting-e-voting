@@ -26,6 +26,14 @@ export const routes: Routes = [
 		} as RouteData
 	},
 	{
+		path: `${VotingRoutePath.Init}/:electionEventId/:eGovRequestId/:eGovToken`,
+		data: {
+			noHeader: true
+		} as RouteData,
+		canActivate: [isElectionEventIdValid],
+		component: InitializationPageComponent,
+	},
+	{
 		path: `${VotingRoutePath.Init}/:electionEventId`,
 		data: {
 			noHeader: true

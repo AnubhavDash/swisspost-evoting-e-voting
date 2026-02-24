@@ -7,7 +7,7 @@ import {Store} from '@ngrx/store';
 import {FAQService} from '@vp/voter-portal-feature-faq';
 import {CancelState, ConfigurationService, ProcessCancellationService,} from '@vp/voter-portal-ui-services';
 import {getBackendError, getLoading, SharedActions, StartVotingActions,} from '@vp/voter-portal-ui-state';
-import {ErrorStatus, FAQSection} from '@vp/voter-portal-util-types';
+import {ErrorStatus, ExtendedAuthenticationFactorType, FAQSection} from '@vp/voter-portal-util-types';
 import {Observable, take} from 'rxjs';
 import {focusFirstInvalidControl} from "@vp/voter-portal-util-helpers";
 
@@ -26,6 +26,7 @@ export class StartVotingComponent implements OnInit {
 	@ViewChild('startVotingInput')
 	startVotingInput: ElementRef<HTMLInputElement> | null = null;
 	readonly CancelState = CancelState;
+	readonly ExtendedAuthenticationFactorType = ExtendedAuthenticationFactorType;
 	readonly ErrorMessage = ErrorStatus;
 	isLoading$: Observable<boolean> = this.store.select(getLoading);
 	voterForm: FormGroup;
@@ -39,7 +40,7 @@ export class StartVotingComponent implements OnInit {
 			],
 		});
 
-		if (this.configuration.extendedAuthenticationFactorType) {
+		if (this.configuration.extendedAuthenticationFactorType !== ExtendedAuthenticationFactorType.EGovToken) {
 			this.voterForm.addControl(
 				'extendedFactor',
 				this.fb.control('', Validators.required),
@@ -61,7 +62,7 @@ export class StartVotingComponent implements OnInit {
 	}
 
 	submitFormOnEnter(): void {
-		if (this.voterForm.get('extendedFactor')?.value) {
+		if (this.voterForm.get('extendedFactor')?.value || this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.EGovToken) {
 			this.start();
 		}
 	}

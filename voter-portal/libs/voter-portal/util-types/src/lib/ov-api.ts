@@ -8,9 +8,9 @@ import {VoterPortalConfig} from './voter-portal-config';
 
 export interface OvApi {
 	authenticateVoter(
+		electionEventId: string,
 		svk: string,
-		extendedFactor: string,
-		electionEventId: string
+		extendedFactor?: string,
 	): Promise<AuthenticateVoterResponse>;
 
 	sendVote(
@@ -21,5 +21,7 @@ export interface OvApi {
 
 	isBrowserCompatible(): Promise<boolean>;
 
-	configureVoterPortal(electionEventId: string): Promise<VoterPortalConfig>;
+	configureVoterPortal(electionEventId: string, eGovRequestId?: string, eGovToken?: string): Promise<VoterPortalConfig>;
+
+	cleanSessionService(): void;
 }

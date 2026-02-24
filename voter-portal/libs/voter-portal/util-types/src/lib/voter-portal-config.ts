@@ -16,6 +16,7 @@ export interface VoterPortalConfig {
 	additionalLegalTerms?: AdditionalLegalTerms;
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
+	eGovTokenRedirectUrl?: string;
 }
 
 // Contests capabilities
