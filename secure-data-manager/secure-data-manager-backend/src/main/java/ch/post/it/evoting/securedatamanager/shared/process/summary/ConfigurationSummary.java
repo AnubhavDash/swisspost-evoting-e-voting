@@ -208,7 +208,7 @@ public class ConfigurationSummary {
 			return this;
 		}
 
-		public Builder withExtendedAuthenticationFactoryType(final ExtendedAuthenticationFactorType extendedAuthenticationFactorType) {
+		public Builder withExtendedAuthenticationFactorType(final ExtendedAuthenticationFactorType extendedAuthenticationFactorType) {
 			this.extendedAuthenticationFactorType = extendedAuthenticationFactorType;
 			return this;
 		}

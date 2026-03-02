@@ -69,7 +69,7 @@ public class SummaryGenerator {
 				.withEvotingToDate(evotingToDate)
 				.withGracePeriod(gracePeriod)
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
+				.withExtendedAuthenticationFactorType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoard)
 				.withElectionGroups(electionGroups)
 				.withVotes(votes)

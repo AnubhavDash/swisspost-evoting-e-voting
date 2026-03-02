@@ -1,6 +1,6 @@
 {
 	"electionEventId": "",
-	"extendedAuthenticationFactoryType": "birthDate",
+	"extendedAuthenticationFactorType": "birthDate",
 	"contestsCapabilities": {
 		"writeIns": true
 	},

@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {RandomInt} from '@vp/shared-util-testing';
 import {
@@ -216,6 +216,10 @@ class MockOvBackendService implements BackendService {
 		);
 
 		return firstValueFrom(voterPortalConfig$);
+	}
+
+	cleanSessionService(): void {
+		/* do nothing */
 	}
 }
 

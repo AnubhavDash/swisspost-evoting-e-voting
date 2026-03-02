@@ -145,7 +145,7 @@ public class SummaryService {
 				.withEvotingToDate(LocalDateTimeUtils.fromXMLGregorianCalendar(evotingToDate))
 				.withGracePeriod(authorizations.get(0).getAuthorizationGracePeriod())
 				.withVoterTotal(voterTotal)
-				.withExtendedAuthenticationFactoryType(extendedAuthenticationFactorType)
+				.withExtendedAuthenticationFactorType(extendedAuthenticationFactorType)
 				.withElectoralBoard(electoralBoardSummary)
 				.withElectionGroups(electionGroupList)
 				.withVotes(voteList)
