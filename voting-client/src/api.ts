@@ -65,12 +65,12 @@ export class OnlineVotingApi {
 	/**
 	 * Gets the Voter Portal configuration.
 	 * Handles the eGov token redirect flow:
-	 * - On first access (no token/eGovRequestId): fetches config, generates eGovRequestId, stores in localStorage, redirects to Guichet Unique.
-	 * - On return from GU (token+eGovRequestId present): validates eGovRequestId against localStorage, stores token in sessionStorage, fetches config normally.
+	 * - On first access (no token/eGovRequestId): fetches config, generates eGovRequestId, stores in localStorage, redirects to eGov portal.
+	 * - On return from eGov portal (token+eGovRequestId present): validates eGovRequestId against localStorage, stores token in sessionStorage, fetches config normally.
 	 *
 	 * @param {string} electionEventId - the election event id.
-	 * @param {string} [eGovRequestId] - the eGov request ID returned from the Guichet Unique (optional).
-	 * @param {string} [eGovToken] - the eGov token received from the Guichet Unique (optional).
+	 * @param {string} [eGovRequestId] - the eGov request ID returned from the eGov portal (optional).
+	 * @param {string} [eGovToken] - the eGov token received from the eGov portal (optional).
 	 * @returns {Promise<VoterPortalConfig>} - the configuration.
 	 */
 	static async configureVoterPortal(electionEventId: string, eGovRequestId?: string, eGovToken?: string): Promise<VoterPortalConfig> {
@@ -89,7 +89,7 @@ export class OnlineVotingApi {
 		if (config.extendedAuthenticationFactorType === 'eGovToken' && !eGovToken && config.eGovTokenRedirectUrl) {
 			const generatedEGovRequestId = crypto.randomUUID();
 
-			localStorage.setItem('eGov_pendingRequestId', generatedEGovRequestId);
+			localStorage.setItem('eGovPendingRequestId', generatedEGovRequestId);
 
 			const redirectUrl = new URL(config.eGovTokenRedirectUrl);
 			redirectUrl.searchParams.set('eGovRequestId', generatedEGovRequestId);
@@ -115,7 +115,7 @@ export class OnlineVotingApi {
 	 * On success, removes the pending authentication from localStorage.
 	 */
 	private static validateEGovRequestID(eGovRequestId: string): void {
-		const storedEGovRequestID = localStorage.getItem('eGov_pendingRequestId');
+		const storedEGovRequestID = localStorage.getItem('eGovPendingRequestId');
 		if (!storedEGovRequestID) {
 			throw new Error('No pending eGovRequestId found.');
 		}
@@ -124,7 +124,7 @@ export class OnlineVotingApi {
 			throw new Error('eGovRequestId does not match the pending authentication.');
 		}
 
-		localStorage.removeItem('eGov_pendingRequestId');
+		localStorage.removeItem('eGovPendingRequestId');
 	}
 
 }

@@ -23,7 +23,7 @@ export class ConfigureVoterPortalProcess {
 
 	/**
 	 * @param {string} electionEventId - the election event id.
-	 * @param {string} [eGovToken] - the eGov token received from the Guichet Unique after redirect (optional).
+	 * @param {string} [eGovToken] - the eGov token received from the eGov portal after redirect (optional).
 	 * @returns {Promise<{}>} - the configureVoterPortal response expected by the Voter-Portal.
 	 */
 	public async configureVoterPortal(electionEventId: string, eGovToken?: string): Promise<{}> {
