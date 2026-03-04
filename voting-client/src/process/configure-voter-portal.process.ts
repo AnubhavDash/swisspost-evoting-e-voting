@@ -44,19 +44,22 @@ export class ConfigureVoterPortalProcess {
 			`The election event id in the response does not match the request. [expected: ${electionEventId}, received: ${configureVoterPortalResponsePayload.electionEventId}]`);
 
 		const extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.from(config.extendedAuthenticationFactorType);
+		this.sessionService.extendedAuthenticationFactorType(extendedAuthenticationFactorType);
 
-		// In eGov token mode, on first call (before redirect) no eGovToken is available yet: return config as-is.
-		if (ExtendedAuthenticationFactorType.E_GOV_TOKEN.equals(extendedAuthenticationFactorType) && !eGovToken) {
-			return config;
+		if (ExtendedAuthenticationFactorType.E_GOV_TOKEN.equals(extendedAuthenticationFactorType)) {
+			if (!eGovToken) {
+				// In eGov token mode, on first call (before redirect) no eGoToken is available yet: return config as-is.|
+				return config;
+			} else {
+				// Save extended authentication factor in session.
+				this.sessionService.extendedAuthenticationFactor(new ExtendedAuthenticationFactor(eGovToken, extendedAuthenticationFactorType));
+			}
 		}
 
 		// Prepare the config for the Voter Portal
 		config.electionEventId = configureVoterPortalResponsePayload.electionEventId;
 		config.header.logo = configureVoterPortalResponsePayload.logo;
 		config.favicon = configureVoterPortalResponsePayload.favicon;
-
-		// Save extended authentication factor in session.
-		this.sessionService.extendedAuthenticationFactor(new ExtendedAuthenticationFactor(eGovToken, extendedAuthenticationFactorType));
 
 		return config;
 	}
