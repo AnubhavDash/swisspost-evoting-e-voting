@@ -327,6 +327,6 @@
 	"finalization.thankyou": "Grazie per aver votato",
 	"finalization.votingprocesssuccessful": "La procedura di voto è terminata con successo. Potete chiudere il vostro browser.",
 	"finalization.votealreadyregistered": "Il suo voto è già stato registrato.",
-	"finalization.checkcode": "Qui sotto trova il suo codice di finalizzazione. Esso deve corrispondere al codice presente {{config:voting_card_2}}, Se i codici ne correspondent pas, la preghiamo di contattare {{config:support}}.",
+	"finalization.checkcode": "Qui sotto trova il suo codice di finalizzazione. Esso deve corrispondere al codice presente {{config:voting_card_2}}, Se i codici non corrispondono, la preghiamo di contattare {{config:support}}.",
 	"finalization.clearbrowsercacherecommanded": "Consigliamo di svuotare la cache del browser dopo ogni procedura di voto, per far sì che non si possa in alcun modo risalire ai dati del vostro voto. Le istruzioni sono disponibili <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/it/readme.md#cancellare-la-cronologia-delle-esplorazioni\">qui</a>."
 }

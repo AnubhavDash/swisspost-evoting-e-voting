@@ -268,7 +268,7 @@
 	"leaveprocess.yes": "Oui, interrompre la procédure de vote",
 	"leaveprocess.no": "Non, poursuivre le vote",
 	"quitprocess.title": "Etes-vous sûr(e) de vouloir interrompre la procédure de vote?",
-	"quitprocess.note": "Veuillez noter que votre vote est confirmé. Lorsque vous vous reconnectez le code de finalisation sera affiché.",
+	"quitprocess.note": "Veuillez noter que votre vote est confirmé. Lorsque vous vous reconnectez, le code de finalisation sera affiché.",
 	"quitprocess.yes": "Oui, interrompre la procédure de vote",
 	"quitprocess.no": "Non, poursuivre le vote",
 	"faq.howtostart.title": "Comment commencer?",
