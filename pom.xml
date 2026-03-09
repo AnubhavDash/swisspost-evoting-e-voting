@@ -28,7 +28,7 @@
 	</modules>
 
 	<properties>
-		<hash-generator-maven-plugin.version>1.0.0.0-b0</hash-generator-maven-plugin.version>
+		<hash-generator-maven-plugin.version>1.0.0.0-b2</hash-generator-maven-plugin.version>
 
 		<jacoco.version>0.8.14</jacoco.version>
 		<java.version>25</java.version>
