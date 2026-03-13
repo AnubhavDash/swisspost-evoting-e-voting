@@ -136,5 +136,18 @@ describe('FAQModalComponent', () => {
 				'faq.howtostart.content.' + voterPortalConfig.extendedAuthenticationFactorType,
 			);
 		});
+
+		it.each(Object.values(ExtendedAuthenticationFactorType))('should use the correct translation key for factor type %s', (factorType) => {
+			TestBed.inject(ConfigurationService).extendedAuthenticationFactorType = factorType;
+			fixture.detectChanges();
+
+			const howtoStartSection: HTMLElement = fixture.debugElement.query(
+				By.css(`#${FAQSection.HowToStart}-content`),
+			).nativeElement;
+
+			expect(howtoStartSection.textContent).toContain(
+				'faq.howtostart.content.' + factorType,
+			);
+		});
 	});
 });

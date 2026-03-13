@@ -8,9 +8,10 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {By} from '@angular/platform-browser';
 import {RouterTestingModule} from '@angular/router/testing';
 import {NgbDatepickerModule} from '@ng-bootstrap/ng-bootstrap';
-import {provideMockStore} from '@ngrx/store/testing';
+import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {TranslateModule} from '@ngx-translate/core';
-import {MockComponent, MockModule, MockProvider} from 'ng-mocks';
+import {MockComponent, MockModule, MockPipe, MockProvider} from 'ng-mocks';
+import {MarkdownPipe} from 'e-voting-libraries-ui-kit';
 import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
 import {MockTranslateServiceProvider, RandomInt, RandomStartVotingKey, TranslationListTestingDirective} from '@vp/shared-util-testing';
 import {ExtendedFactorComponent} from '../extended-factor/extended-factor.component';
@@ -19,14 +20,16 @@ import {StartVotingComponent} from './start-voting.component';
 import {CancelState, ConfigurationService, ProcessCancellationService,} from '@vp/voter-portal-ui-services';
 import {FAQService} from '@vp/voter-portal-feature-faq';
 import {UiComponentsModule} from '@vp/voter-portal-ui-components';
-import {ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
+import {BackendError, ErrorStatus, ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
 import {IconComponent} from "@vp/shared-ui-components";
+import {getBackendError} from '@vp/voter-portal-ui-state';
 
 describe('StartVotingComponent', () => {
 	let fixture: ComponentFixture<StartVotingComponent>;
 	let component: StartVotingComponent;
 	let processCancellationService: ProcessCancellationService;
 	let faqService: FAQService;
+	let store: MockStore;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
@@ -54,6 +57,7 @@ describe('StartVotingComponent', () => {
 				StartVotingComponent,
 				TranslationListTestingDirective,
 				MockComponent(ExtendedFactorComponent),
+				MockPipe(MarkdownPipe),
 			],
 		}).compileComponents();
 	});
@@ -62,6 +66,7 @@ describe('StartVotingComponent', () => {
 		fixture = TestBed.createComponent(StartVotingComponent);
 		component = fixture.componentInstance;
 
+		store = TestBed.inject(MockStore);
 		processCancellationService = TestBed.inject(ProcessCancellationService);
 		faqService = TestBed.inject(FAQService);
 
@@ -176,6 +181,19 @@ describe('StartVotingComponent', () => {
 					`startvoting.leave.${extendedFactor}`,
 				);
 			});
+		});
+	});
+
+	describe('eGov token configuration', () => {
+		it('should not have an extendedFactor form control when factor type is EGovToken', async () => {
+			const configService = TestBed.inject(ConfigurationService);
+			configService.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.EGovToken;
+
+			// Need to recreate the component with the updated config
+			const egovFixture = TestBed.createComponent(StartVotingComponent);
+			const egovComponent = egovFixture.componentInstance;
+
+			expect(egovComponent.voterForm.get('extendedFactor')).toBeFalsy();
 		});
 	});
 });

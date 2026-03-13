@@ -113,12 +113,10 @@
 		class="mt-3"
 	></vp-backenderror>
 
-	@if (configuration.extendedAuthenticationFactorType !== ExtendedAuthenticationFactorType.EGovToken) {
-		<vp-extended-factor
-			[formSubmitted]="formSubmitted"
-			[voterForm]="voterForm"
-		></vp-extended-factor>
-	}
+	<vp-extended-factor
+		[formSubmitted]="formSubmitted"
+		[voterForm]="voterForm"
+	></vp-extended-factor>
 
 	<vp-footer>
 		<section aria-live="polite" class="visually-hidden">
@@ -128,8 +126,8 @@
 		</section>
 
 		<button
-			[disabled]="isLoading$ | async"
-			class="btn btn-dark"
+				[disabled]="(isLoading$ | async)"
+				class="btn btn-dark"
 			id="btn_start_voting"
 			type="submit"
 		>

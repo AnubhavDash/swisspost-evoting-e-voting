@@ -70,9 +70,5 @@ export class ExtendedFactorComponent implements AfterViewInit {
 		if (this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.BirthDate) {
 			this.extendedFactor.addValidators(Validators.pattern(/^\d{8}$/));
 		}
-
-		if (this.configuration.extendedAuthenticationFactorType === ExtendedAuthenticationFactorType.EGovToken) {
-			this.extendedFactor.addValidators(Validators.pattern(/^[a-zA-Z0-9]{32}$/));
-		}
 	}
 }

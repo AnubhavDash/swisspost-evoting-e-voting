@@ -6,7 +6,7 @@ import {Store} from '@ngrx/store';
 import {TranslateService} from '@ngx-translate/core';
 import {ConfigurationService} from '@vp/voter-portal-ui-services';
 import {getBackendError, getLoading} from '@vp/voter-portal-ui-state';
-import {BackendError, ErrorStatus, Nullable} from '@vp/voter-portal-util-types';
+import {BackendError, ErrorStatus, ExtendedAuthenticationFactorType, Nullable} from '@vp/voter-portal-util-types';
 import {Observable, Subscription} from 'rxjs';
 import {filter} from 'rxjs/operators';
 
@@ -73,9 +73,30 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 			case ErrorStatus.TimestampMisaligned:
 				return 'pagenotfound.VOTING_CLIENT_TIME_ERROR.message';
 			case ErrorStatus.ExtendedFactorInvalid:
-				return `backenderror.${errorStatus}.${this.configuration.extendedAuthenticationFactorType}`;
+				return this.getExtendedFactorInvalidKey(errorStatus);
 			default:
 				return `backenderror.${ErrorStatus.Default}`;
+		}
+	}
+
+	private getExtendedFactorInvalidKey(errorStatus: ErrorStatus): string {
+		const factorType = this.configuration.extendedAuthenticationFactorType;
+
+		if (factorType === ExtendedAuthenticationFactorType.EGovToken) {
+			return `backenderror.${errorStatus}.${factorType.toLowerCase()}`;
+		}
+
+		const attemptsSuffix = this.getAttemptsSuffix(this.error?.numberOfRemainingAttempts);
+		return `backenderror.${errorStatus}.${factorType.toLowerCase()}.${attemptsSuffix}`;
+	}
+
+	private getAttemptsSuffix(remainingAttempts: number | undefined): string {
+		if (remainingAttempts === 4) {
+			return '1';
+		} else if (remainingAttempts !== undefined && remainingAttempts >= 1) {
+			return '2';
+		} else {
+			return '3';
 		}
 	}
 }

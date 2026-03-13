@@ -7,7 +7,7 @@ import {PageNotFoundComponent} from './page-not-found/page-not-found.component';
 import {FinalizationPageComponent} from "./finalization-page/finalization-page.component";
 import {InitializationPageComponent} from "./intialization-page/initialization-page.component";
 import {NavigateAwayAction, RouteData, VotingRoutePath} from "@vp/voter-portal-util-types";
-import {areLegalTermsAccepted, confirmDeactivationIfNeeded, isConfigLoaded, isElectionEventIdValid} from "@vp/voter-portal-ui-guards";
+import {areLegalTermsAccepted, confirmDeactivationIfNeeded, isConfigLoaded, isEGovParamsValid, isElectionEventIdValid} from "@vp/voter-portal-ui-guards";
 import {ChooseComponent} from "@vp/voter-portal-step-choose";
 import {ConfirmComponent} from "@vp/voter-portal-step-confirm";
 import {LegalTermsComponent} from "@vp/voter-portal-step-legal-terms";
@@ -30,7 +30,7 @@ export const routes: Routes = [
 		data: {
 			noHeader: true
 		} as RouteData,
-		canActivate: [isElectionEventIdValid],
+		canActivate: [isElectionEventIdValid, isEGovParamsValid],
 		component: InitializationPageComponent,
 	},
 	{

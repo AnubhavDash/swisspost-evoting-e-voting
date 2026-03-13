@@ -14,6 +14,10 @@
 			],
 			"description": "The type of the extended authentication. Can be 'birthDate', 'birthYear' or 'eGovToken'."
 		},
+			"eGovTokenRedirectUrl": {
+			"type": "string",
+			"description": "Url of the e-government portal. Used only for the eGovToken extended authentication factor type."
+		},
 		"contestsCapabilities": {
 			"type": "object",
 			"properties": {

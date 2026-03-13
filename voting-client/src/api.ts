@@ -87,6 +87,7 @@ export class OnlineVotingApi {
 
 		// First access with eGovToken authentication factor type: generate eGovRequestId and redirect to eGov portal.
 		if (config.extendedAuthenticationFactorType === 'eGovToken' && !eGovToken && config.eGovTokenRedirectUrl) {
+
 			const generatedEGovRequestId = crypto.randomUUID();
 
 			localStorage.setItem('eGovPendingRequestId', generatedEGovRequestId);

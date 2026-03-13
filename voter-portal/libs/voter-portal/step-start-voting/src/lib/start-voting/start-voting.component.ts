@@ -25,6 +25,7 @@ export class StartVotingComponent implements OnInit {
 
 	@ViewChild('startVotingInput')
 	startVotingInput: ElementRef<HTMLInputElement> | null = null;
+
 	readonly CancelState = CancelState;
 	readonly ExtendedAuthenticationFactorType = ExtendedAuthenticationFactorType;
 	readonly ErrorMessage = ErrorStatus;
