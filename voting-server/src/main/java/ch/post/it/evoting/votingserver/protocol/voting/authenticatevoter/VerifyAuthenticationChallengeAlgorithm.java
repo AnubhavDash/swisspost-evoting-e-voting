@@ -10,6 +10,7 @@ import static ch.post.it.evoting.cryptoprimitives.utils.Conversions.stringToByte
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.math.BigInteger;
+import java.security.MessageDigest;
 import java.time.Instant;
 
 import org.springframework.stereotype.Service;
@@ -109,13 +110,13 @@ public class VerifyAuthenticationChallengeAlgorithm {
 						HashableString.from(authStep),
 						HashableBigInteger.from(nonce)),
 				128);
+		final ImmutableByteArray bhhAuth_id = base64.base64Decode(hhAuth_id);
 
 		for (final long T_i : ImmutableList.of(T_1, T_0, T_2)) {
 			final ImmutableByteArray k = concat(stringToByteArray(hAuth_id), stringToByteArray("Auth"), integerToByteArray(BigInteger.valueOf(T_i)));
 			final ImmutableByteArray bhhAuth_id_i_prime = argon2.getArgon2id(k, salt_id);
-			final String hhAuth_id_i_prime = base64.base64Encode(bhhAuth_id_i_prime);
 
-			if (hhAuth_id_i_prime.equals(hhAuth_id)) {
+			if (MessageDigest.isEqual(bhhAuth_id_i_prime.elements(), bhhAuth_id.elements())) {
 				// Corresponds to L_authChallenge(credentialID_id) ← L_authChallenge(credentialID_id) || hhAuth_id
 				verificationCardService.setLastTimeStepAndSuccessfulAuthenticationChallenge(credentialID_id, T_i, hhAuth_id);
 				return VerifyAuthenticationChallengeOutput.success();
