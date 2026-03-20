@@ -31,7 +31,7 @@ import ch.post.it.evoting.securedatamanager.shared.process.Status;
 import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetEntity;
 
 /**
- * Creates the elections_config.json from the configuration-anonymized.xml and generates the election ids.
+ * Creates the election event entity from the configuration-anonymized.xml and generates the election ids.
  */
 public class ElectionFactory {
 
