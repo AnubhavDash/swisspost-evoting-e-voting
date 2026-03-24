@@ -142,6 +142,10 @@ class MockOvBackendService implements BackendService {
 					throwBackendError({
 						errorStatus: ErrorStatus.StartVotingKeyInvalid,
 					});
+				} else if (voter.startVotingKey.startsWith('blocked')) {
+					throwBackendError({
+						errorStatus: ErrorStatus.VotingCardBlocked,
+					});
 				}
 
 				return ballot;
