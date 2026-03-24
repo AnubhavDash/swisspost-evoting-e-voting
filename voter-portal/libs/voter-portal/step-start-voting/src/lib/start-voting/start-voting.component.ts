@@ -6,7 +6,7 @@ import {FormBuilder, FormControl, FormGroup, Validators,} from '@angular/forms';
 import {Store} from '@ngrx/store';
 import {FAQService} from '@vp/voter-portal-feature-faq';
 import {CancelState, ConfigurationService, ProcessCancellationService,} from '@vp/voter-portal-ui-services';
-import {getBackendError, getLoading, SharedActions, StartVotingActions,} from '@vp/voter-portal-ui-state';
+import {getBackendError, getLoading, getStartBlocked, SharedActions, StartVotingActions,} from '@vp/voter-portal-ui-state';
 import {ErrorStatus, ExtendedAuthenticationFactorType, FAQSection} from '@vp/voter-portal-util-types';
 import {filter, Observable, take} from 'rxjs';
 import {focusBackendErrorMessage, focusFirstInvalidControl} from "@vp/voter-portal-util-helpers";
@@ -30,6 +30,7 @@ export class StartVotingComponent implements OnInit {
 	readonly ExtendedAuthenticationFactorType = ExtendedAuthenticationFactorType;
 	readonly ErrorMessage = ErrorStatus;
 	isLoading$: Observable<boolean> = this.store.select(getLoading);
+	isStartBlocked$: Observable<boolean> = this.store.select(getStartBlocked);
 	voterForm: FormGroup;
 	formSubmitted = false;
 

@@ -17,6 +17,7 @@ export interface VoterPortalConfig {
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
 	eGovTokenRedirectUrl?: string;
+	maxExtendedFactorAttempts?: number;
 }
 
 // Contests capabilities

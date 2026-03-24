@@ -43,7 +43,7 @@ export class SharedStateEffects {
 			exhaustMap((action) => {
 				this.backendService.cleanSessionService();
 				return from(
-					this.backendService.configureVoterPortal(action.electionEventId, action.eGovRequestId, action.eGovToken),
+					this.backendService.configureVoterPortal(action.electionEventId, action.requestId, action.eGovToken),
 				).pipe(
 					map((voterPortalConfig) =>
 						InitializationActions.initializationLoaded({

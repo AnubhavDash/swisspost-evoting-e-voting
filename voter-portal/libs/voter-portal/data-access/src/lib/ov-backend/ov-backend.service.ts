@@ -66,11 +66,11 @@ export class OvBackendService implements BackendService {
 
 	async configureVoterPortal(
 		electionEventId: string,
-		eGovRequestId?: string,
+		requestId?: string,
 		eGovToken?: string,
 	): Promise<VoterPortalConfig> {
 		try {
-			return await this.ovApi.configureVoterPortal(electionEventId, eGovRequestId, eGovToken);
+			return await this.ovApi.configureVoterPortal(electionEventId, requestId, eGovToken);
 		} catch (error) {
 			throw new BackendError(error);
 		}

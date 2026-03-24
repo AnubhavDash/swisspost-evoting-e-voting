@@ -21,7 +21,7 @@ export interface OvApi {
 
 	isBrowserCompatible(): Promise<boolean>;
 
-	configureVoterPortal(electionEventId: string, eGovRequestId?: string, eGovToken?: string): Promise<VoterPortalConfig>;
+	configureVoterPortal(electionEventId: string, requestId?: string, eGovToken?: string): Promise<VoterPortalConfig>;
 
 	cleanSessionService(): void;
 }

@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {Action, createReducer, on} from '@ngrx/store';
-import {ExtendedAuthenticationFactorType, SharedState} from '@vp/voter-portal-util-types';
+import {ErrorStatus, ExtendedAuthenticationFactorType, SharedState} from '@vp/voter-portal-util-types';
 import {
 	ChooseActions,
 	InitializationActions,
@@ -36,6 +36,9 @@ export const initialState: SharedState = {
 	currentLanguage: '',
 	voteSentButNotCastInPreviousSession: false,
 	voteCastInPreviousSession: false,
+	eGovTokenBlocked: false,
+	extendedFactorBlocked: false,
+	extendedFactorFailedAttempts: 0,
 };
 
 const stateReducer = createReducer(
@@ -120,11 +123,27 @@ const stateReducer = createReducer(
 			loading: false,
 		}),
 	),
-	on(StartVotingActions.authenticationFailed, (state, { error }) => ({
-		...state,
-		error,
-		loading: false,
-	})),
+	on(StartVotingActions.authenticationFailed, (state, { error }) => {
+		const isExtendedFactorError = error.errorStatus === ErrorStatus.ExtendedFactorInvalid;
+		const factorType = state.config.extendedAuthenticationFactorType;
+		const updatedAttempts = isExtendedFactorError
+			? state.extendedFactorFailedAttempts + 1
+			: state.extendedFactorFailedAttempts;
+		const maxAttempts = state.config.maxExtendedFactorAttempts ?? 3;
+		const isExtendedFactorBlocked = isExtendedFactorError
+			&& factorType !== ExtendedAuthenticationFactorType.EGovToken
+			&& updatedAttempts >= maxAttempts;
+
+		return {
+			...state,
+			error,
+			loading: false,
+			extendedFactorFailedAttempts: updatedAttempts,
+			eGovTokenBlocked: state.eGovTokenBlocked ||
+				(isExtendedFactorError && factorType === ExtendedAuthenticationFactorType.EGovToken),
+			extendedFactorBlocked: state.extendedFactorBlocked || isExtendedFactorBlocked,
+		};
+	}),
 	on(ChooseActions.formSubmitted, (state) => ({
 		...state,
 		hasSubmittedAnswer: true,
@@ -182,6 +201,9 @@ const stateReducer = createReducer(
 		error: state.error,
 		currentLanguage: state.currentLanguage,
 		hasAcceptedLegalTerms: true,
+		eGovTokenBlocked: state.eGovTokenBlocked,
+		extendedFactorBlocked: state.extendedFactorBlocked,
+		extendedFactorFailedAttempts: state.extendedFactorFailedAttempts,
 	})),
 	on(SharedActions.serverErrorCleared, (state) => ({
 		...state,

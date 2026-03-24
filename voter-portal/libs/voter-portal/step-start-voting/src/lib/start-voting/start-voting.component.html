@@ -126,7 +126,7 @@
 		</section>
 
 		<button
-				[disabled]="(isLoading$ | async)"
+				[disabled]="(isLoading$ | async) || (isStartBlocked$ | async)"
 				class="btn btn-dark"
 			id="btn_start_voting"
 			type="submit"

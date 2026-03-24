@@ -8,6 +8,9 @@ import {ConfirmVoteResponse} from "./domain/confirm-vote.types";
 import {AuthenticateVoterResponse} from "./domain/authenticate-voter.types";
 import {VoterPortalConfig} from "./domain/configure-voter-portal.types";
 import {VoterAnswers} from "e-voting-libraries-ui-kit";
+import {MessageDigest} from "crypto-primitives-ts/lib/esm/hashing/message_digest";
+import {ImmutableUint8Array} from "crypto-primitives-ts/lib/esm/immutable_uint8Array";
+import {Base64Service} from "crypto-primitives-ts/lib/esm/math/base64_service";
 
 /**
  * Provides an API to the Voter-Portal to communicate with the Voting-Server for all the voting phases described in the protocol.
@@ -65,18 +68,18 @@ export class OnlineVotingApi {
 	/**
 	 * Gets the Voter Portal configuration.
 	 * Handles the eGov token redirect flow:
-	 * - On first access (no token/eGovRequestId): fetches config, generates eGovRequestId, stores in localStorage, redirects to eGov portal.
-	 * - On return from eGov portal (token+eGovRequestId present): validates eGovRequestId against localStorage, stores token in sessionStorage, fetches config normally.
+	 * - On first access (no token): fetches config, generates requestId, stores plain in localStorage, redirects to eGov portal with hashed requestId.
+	 * - On return from eGov portal (token+requestId present): validates requestId against hashed localStorage value, fetches config normally.
 	 *
 	 * @param {string} electionEventId - the election event id.
-	 * @param {string} [eGovRequestId] - the eGov request ID returned from the eGov portal (optional).
+	 * @param {string} [requestId] - the hashed request ID extracted from the return URL (optional).
 	 * @param {string} [eGovToken] - the eGov token received from the eGov portal (optional).
 	 * @returns {Promise<VoterPortalConfig>} - the configuration.
 	 */
-	static async configureVoterPortal(electionEventId: string, eGovRequestId?: string, eGovToken?: string): Promise<VoterPortalConfig> {
-		// Return from eGov Portal: validate the eGovRequestId against localStorage
-		if (eGovToken && eGovRequestId) {
-			this.validateEGovRequestID(eGovRequestId);
+	static async configureVoterPortal(electionEventId: string, requestId?: string, eGovToken?: string): Promise<VoterPortalConfig> {
+		// Return from eGov Portal: validate the requestId against localStorage
+		if (eGovToken && requestId) {
+			this.validateRequestId(requestId);
 			// @ts-ignore
 			return await this.workerWrapper.invoke("configureVoterPortal", electionEventId, eGovToken);
 		}
@@ -85,15 +88,22 @@ export class OnlineVotingApi {
 		// @ts-ignore
 		const config: VoterPortalConfig = await this.workerWrapper.invoke("configureVoterPortal", electionEventId);
 
-		// First access with eGovToken authentication factor type: generate eGovRequestId and redirect to eGov portal.
+		// First access with eGovToken authentication factor type: generate requestId and redirect to eGov portal.
 		if (config.extendedAuthenticationFactorType === 'eGovToken' && !eGovToken && config.eGovTokenRedirectUrl) {
 
-			const generatedEGovRequestId = crypto.randomUUID();
+			const requestId = crypto.randomUUID();
+			localStorage.setItem('eGovPendingRequestId', requestId);
 
-			localStorage.setItem('eGovPendingRequestId', generatedEGovRequestId);
+			const hashedId = this.digest(requestId);
+			const encodedHashedId = encodeURIComponent(hashedId);
+
+			const baseUrl = window.location.href.split('#')[0];
+			const returnUrl = `${baseUrl}#/init/${electionEventId}/${encodedHashedId}/`;
 
 			const redirectUrl = new URL(config.eGovTokenRedirectUrl);
-			redirectUrl.searchParams.set('eGovRequestId', generatedEGovRequestId);
+			redirectUrl.searchParams.set('eeId', electionEventId);
+			redirectUrl.searchParams.set('requestId', encodedHashedId);
+			redirectUrl.searchParams.set('returnUrl', encodeURIComponent(returnUrl));
 			window.location.href = redirectUrl.toString();
 
 			// Return a never-resolving promise since the page is redirecting
@@ -112,20 +122,31 @@ export class OnlineVotingApi {
 	}
 
 	/**
-	 * Validates the eGovRequestId against the pending authentication stored in localStorage.
-	 * On success, removes the pending authentication from localStorage.
+	 * Validates the hashed request ID against the plain request ID stored in localStorage.
+	 * Hashes the stored plain value and compares it with the received hash.
+	 * On success, removes the pending request ID from localStorage.
 	 */
-	private static validateEGovRequestID(eGovRequestId: string): void {
-		const storedEGovRequestID = localStorage.getItem('eGovPendingRequestId');
-		if (!storedEGovRequestID) {
-			throw new Error('No pending eGovRequestId found.');
+	private static validateRequestId(requestId: string): void {
+		const storedRequestId = localStorage.getItem('eGovPendingRequestId');
+		if (!storedRequestId) {
+			throw new Error('No pending requestId found.');
 		}
 
-		if (storedEGovRequestID !== eGovRequestId) {
-			throw new Error('eGovRequestId does not match the pending authentication.');
+		const storedHash = this.digest(storedRequestId);
+		if (storedHash !== requestId) {
+			throw new Error('requestId does not match the pending authentication.');
 		}
 
 		localStorage.removeItem('eGovPendingRequestId');
+	}
+
+	/**
+	 * Computes digest of the given string and returns the base64-encoded result.
+	 */
+	private static digest(value: string): string {
+		const data = ImmutableUint8Array.from(new TextEncoder().encode(value));
+		const hash = new MessageDigest().digest(data);
+		return new Base64Service().base64Encode(hash.value());
 	}
 
 }

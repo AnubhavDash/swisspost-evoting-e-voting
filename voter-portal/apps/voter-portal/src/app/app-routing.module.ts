@@ -26,7 +26,7 @@ export const routes: Routes = [
 		} as RouteData
 	},
 	{
-		path: `${VotingRoutePath.Init}/:electionEventId/:eGovRequestId/:eGovToken`,
+		path: `${VotingRoutePath.Init}/:electionEventId/:requestId/:eGovToken`,
 		data: {
 			noHeader: true
 		} as RouteData,
