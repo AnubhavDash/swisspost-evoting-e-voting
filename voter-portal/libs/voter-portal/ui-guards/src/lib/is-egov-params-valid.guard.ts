@@ -4,7 +4,7 @@
 import {inject} from '@angular/core';
 import {ActivatedRouteSnapshot, Router, UrlTree} from '@angular/router';
 
-const BASE64_REGEX = /^[A-Za-z0-9+/]{43}$/;
+const BASE64_REGEX = /^[A-Za-z0-9+/]{43}=?$/;
 const EGOV_TOKEN_REGEX = /^[0-9A-F]{32}$/;
 
 export const isEGovParamsValid = (route: ActivatedRouteSnapshot): boolean | UrlTree => {
