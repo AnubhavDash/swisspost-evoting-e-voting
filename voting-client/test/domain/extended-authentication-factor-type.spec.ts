@@ -83,21 +83,21 @@ describe("ExtendedAuthenticationFactorType", function (): void {
 		describe("E_GOV_TOKEN", function (): void {
 
 			test.each([
-				"abcdefghij1234567890ABCDEFGHIJ12",
-				"abcdefghijklmnopqrstuvwxyz123456",
-				"ABCDEFGHIJKLMNOPQRSTUVWXYZ123456",
+				"1234567890ABCDEF1234567890ABCDEF",
 				"12345678901234567890123456789012",
-				"aA1bB2cC3dD4eE5fF6gG7hH8iI9jJ0kK"
+				"ABCDEFABCDEFABCDEFABCDEFABCDEFAB",
+				"00000000000000000000000000000000",
+				"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
 			])("with valid 32 character alphanumeric token %s should return true", function (value: string): void {
 				expect(ExtendedAuthenticationFactorType.E_GOV_TOKEN.matches(value)).toBe(true);
 			});
 
 			test.each([
-				["abcdefghij1234567890ABCDEFGHIJ1", "31 characters"],
-				["abcdefghij1234567890ABCDEFGHIJ123", "33 characters"],
-				["abcdefghij1234567890ABCDEFGHI!@#", "special characters"],
-				["abcdefghij 234567890ABCDEFGHIJ12", "contains space"],
-				["abcdefghij-234567890ABCDEFGHIJ12", "contains dash"],
+				["1234567890ABCDEF1234567890ABCDE", "31 characters"],
+				["1234567890ABCDEF1234567890ABCDEF1", "33 characters"],
+				["1234567890ABCDEF1234567890ABC!@#", "special characters"],
+				["123456789 ABCDEF1234567890ABCDEF", "contains space"],
+				["1234567890ABCDE-123456789ABCDEF", "contains dash"],
 				["", "empty string"]
 			])("with invalid format %s (%s) should return false", function (value: string): void {
 				expect(ExtendedAuthenticationFactorType.E_GOV_TOKEN.matches(value)).toBe(false);

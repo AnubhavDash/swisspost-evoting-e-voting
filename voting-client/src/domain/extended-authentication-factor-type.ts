@@ -5,7 +5,7 @@ export class ExtendedAuthenticationFactorType {
 
 	static readonly BIRTH_DATE = new ExtendedAuthenticationFactorType("birthDate", /^\d{4}-\d{2}-\d{2}$/);
 	static readonly BIRTH_YEAR = new ExtendedAuthenticationFactorType("birthYear", /^\d{4}$/);
-	static readonly E_GOV_TOKEN = new ExtendedAuthenticationFactorType("eGovToken", /^[0-9a-zA-Z]{32}$/);
+	static readonly E_GOV_TOKEN = new ExtendedAuthenticationFactorType("eGovToken", /^[0-9A-F]{32}$/);
 
 	private static readonly byName = new Map<string, ExtendedAuthenticationFactorType>([
 		[ExtendedAuthenticationFactorType.BIRTH_DATE.name, ExtendedAuthenticationFactorType.BIRTH_DATE],

@@ -17,8 +17,8 @@ describe("ExtendedAuthenticationFactor", function (): void {
 			["1944-06-01", ExtendedAuthenticationFactorType.BIRTH_DATE],
 			["1990", ExtendedAuthenticationFactorType.BIRTH_YEAR],
 			["2000", ExtendedAuthenticationFactorType.BIRTH_YEAR],
-			["abcdefghij1234567890ABCDEFGHIJ12", ExtendedAuthenticationFactorType.E_GOV_TOKEN],
-			["ABCDEFGHIJKLMNOPQRSTUVWXYZ123456", ExtendedAuthenticationFactorType.E_GOV_TOKEN],
+			["1234567890ABCDEF1234567890ABCDEF", ExtendedAuthenticationFactorType.E_GOV_TOKEN],
+			["ABCDEFBCDEFACDEFABDEFABCEFABCDFA", ExtendedAuthenticationFactorType.E_GOV_TOKEN],
 			["12345678901234567890123456789012", ExtendedAuthenticationFactorType.E_GOV_TOKEN]
 		])("with value %s and type %s should create instance", function (value: string, type: ExtendedAuthenticationFactorType): void {
 			const factor = new ExtendedAuthenticationFactor(value, type);
@@ -50,8 +50,8 @@ describe("ExtendedAuthenticationFactor", function (): void {
 			["1990-01-15", ExtendedAuthenticationFactorType.BIRTH_YEAR, "birth date value with BIRTH_YEAR type"],
 			["1990-01-15", ExtendedAuthenticationFactorType.E_GOV_TOKEN, "birth date value with E_GOV_TOKEN type"],
 			["1990", ExtendedAuthenticationFactorType.E_GOV_TOKEN, "birth year value with E_GOV_TOKEN type"],
-			["abcdefghij1234567890ABCDEFGHIJ12", ExtendedAuthenticationFactorType.BIRTH_DATE, "eGov token value with BIRTH_DATE type"],
-			["abcdefghij1234567890ABCDEFGHIJ12", ExtendedAuthenticationFactorType.BIRTH_YEAR, "eGov token value with BIRTH_YEAR type"],
+			["1234567890ABCDEF1234567890ABCDEF", ExtendedAuthenticationFactorType.BIRTH_DATE, "eGov token value with BIRTH_DATE type"],
+			["1234567890ABCDEF1234567890ABCDEF", ExtendedAuthenticationFactorType.BIRTH_YEAR, "eGov token value with BIRTH_YEAR type"],
 			["invalid", ExtendedAuthenticationFactorType.BIRTH_DATE, "invalid format value"],
 			["", ExtendedAuthenticationFactorType.BIRTH_DATE, "empty string value"]
 		])("with %s (%s) should throw IllegalArgumentError", function (value: string, type: ExtendedAuthenticationFactorType): void {
@@ -66,7 +66,7 @@ describe("ExtendedAuthenticationFactor", function (): void {
 		test.each([
 			["2000-12-31", ExtendedAuthenticationFactorType.BIRTH_DATE],
 			["1944", ExtendedAuthenticationFactorType.BIRTH_YEAR],
-			["ABCDEFGHIJKLMNOPQRSTUVWXYZ123456", ExtendedAuthenticationFactorType.E_GOV_TOKEN]
+			["1234567890ABCDEF1234567890ABCDEF", ExtendedAuthenticationFactorType.E_GOV_TOKEN]
 		])("should return the value %s passed to constructor", function (value: string, type: ExtendedAuthenticationFactorType): void {
 			const factor = new ExtendedAuthenticationFactor(value, type);
 
