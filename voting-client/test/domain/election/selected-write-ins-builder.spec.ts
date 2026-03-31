@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {ElectionAnswers, ElectionTexts, VoterAnswers} from "e-voting-libraries-ui-kit";
 import {getSelectedWriteIns} from "../../../src/domain/election/selected-write-ins-builder";

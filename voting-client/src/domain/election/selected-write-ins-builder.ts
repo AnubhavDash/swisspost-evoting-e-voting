@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {VoterAnswers} from "e-voting-libraries-ui-kit";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";

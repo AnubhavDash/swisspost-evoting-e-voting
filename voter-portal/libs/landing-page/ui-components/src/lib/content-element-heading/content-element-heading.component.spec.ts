@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {DynamicHeadingComponent} from '@vp/shared-ui-components';
 import {MockComponent, MockPipe} from 'ng-mocks';

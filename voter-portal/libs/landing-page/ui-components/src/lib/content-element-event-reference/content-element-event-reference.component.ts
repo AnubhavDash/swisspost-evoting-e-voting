@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {ActivatedRoute} from "@angular/router";
 import {TenantConfigurationService} from "@vp/landing-page-data-access";

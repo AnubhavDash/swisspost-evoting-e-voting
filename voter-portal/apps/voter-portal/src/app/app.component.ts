@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {LocationStrategy} from '@angular/common';
 import {AfterViewInit, Component, HostBinding, HostListener, inject, OnInit, ViewChild} from '@angular/core';

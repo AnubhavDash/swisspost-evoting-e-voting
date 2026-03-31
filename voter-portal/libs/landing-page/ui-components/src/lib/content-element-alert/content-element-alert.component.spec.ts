@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {IconComponent} from '@vp/shared-ui-components';
 import {NgTemplateOutlet} from '@angular/common';

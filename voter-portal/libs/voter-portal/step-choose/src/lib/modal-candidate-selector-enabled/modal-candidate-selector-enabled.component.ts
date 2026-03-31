@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { Candidate } from 'e-voting-libraries-ui-kit';

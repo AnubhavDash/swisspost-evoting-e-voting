@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 -- ELECTION EVENT
@@ -138,7 +138,7 @@ CREATE TABLE ENC_LONG_CODE_SHARE
 CREATE SEQUENCE ENC_LONG_CODE_SHARE_SEQ;
 
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 -- VERIFICATION CARD

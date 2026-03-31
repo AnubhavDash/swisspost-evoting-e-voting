@@ -733,11 +733,11 @@
 			<properties>
 
 				<!-- OpenJDK -->
-				<openjdk-jre.version>jdk-25.0.1+8-jre</openjdk-jre.version>
+				<openjdk-jre.version>jdk-25.0.2+10-jre</openjdk-jre.version>
 				<openjdk-jre.win64.url>
-					https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jre_x64_windows_hotspot_25.0.1_8.zip
+					https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.2%2B10/OpenJDK25U-jre_x64_windows_hotspot_25.0.2_10.zip
 				</openjdk-jre.win64.url>
-				<openjdk-jre.win64.sha256>317ffcdd88eec2914506ba8456a6d1717f8efb9b148d2214ae793cfa9ec7b54d</openjdk-jre.win64.sha256>
+				<openjdk-jre.win64.sha256>1919e7e1603bc5937187139db2d65824f8d95ef42d0423ae9f9f1d9eb97842f6</openjdk-jre.win64.sha256>
 
 				<!-- docker registry for failsafe testContainers -->
 				<docker.registry/>

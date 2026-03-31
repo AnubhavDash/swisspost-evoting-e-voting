@@ -2,7 +2,7 @@
 	"name": "secure-data-manager-frontend",
 	"version": "1.6.0-0-SNAPSHOT",
 	"author": "Swiss Post Ltd.",
-	"license": "(c) Copyright 2025 Swiss Post Ltd.",
+	"license": "(c) Copyright 2026 Swiss Post Ltd.",
 	"description": "Secure Data Manager",
 	"main": "electron/main.js",
 	"scripts": {

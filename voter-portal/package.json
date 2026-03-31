@@ -2,7 +2,7 @@
 	"name": "@vp/root",
 	"version": "1.6.0-0-SNAPSHOT",
 	"author": "Swiss Post Ltd.",
-	"license": "(c) Copyright 2025 Swiss Post Ltd.",
+	"license": "(c) Copyright 2026 Swiss Post Ltd.",
 	"scripts": {
 		"start:landing-page": "nx serve landing-page",
 		"start:landing-page:standalone": "nx serve landing-page --configuration=development-standalone",

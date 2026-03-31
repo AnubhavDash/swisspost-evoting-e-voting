@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {Component, DestroyRef, inject, Input, OnChanges, SimpleChanges} from '@angular/core';
 import {Title} from '@angular/platform-browser';

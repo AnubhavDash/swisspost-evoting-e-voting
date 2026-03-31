@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {AfterViewInit, Component, computed, inject, Signal,} from '@angular/core';
 import {Store} from '@ngrx/store';

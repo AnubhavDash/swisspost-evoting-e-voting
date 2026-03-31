@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 
 import {getKey} from "../../../../src/protocol/voting-phase/authenticate-voter/get-key.algorithm";

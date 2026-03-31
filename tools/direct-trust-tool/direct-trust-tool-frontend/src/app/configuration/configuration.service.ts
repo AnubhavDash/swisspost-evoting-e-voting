@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {computed, Injectable, signal} from "@angular/core";
 import {API_BASE_PATH, EvotingComponents} from "../app.module";

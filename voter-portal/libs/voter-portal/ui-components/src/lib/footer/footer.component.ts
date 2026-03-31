@@ -1,5 +1,5 @@
 /*
- * (c) Copyright 2025 Swiss Post Ltd.
+ * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { Component, inject, input } from '@angular/core';
 import { ProcessCancellationService } from '@vp/voter-portal-ui-services';
