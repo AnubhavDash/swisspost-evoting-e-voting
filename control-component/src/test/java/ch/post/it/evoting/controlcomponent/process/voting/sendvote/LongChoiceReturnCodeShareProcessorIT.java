@@ -17,6 +17,7 @@ import static ch.post.it.evoting.domain.SharedQueue.MESSAGE_HEADER_TENANT_ID;
 import static ch.post.it.evoting.domain.SharedQueue.VOTING_SERVER_ADDRESS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -221,7 +222,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 			jmsMessage.setJMSCorrelationID(correlationId);
 			jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, CombinedControlComponentPartialDecryptPayload.class.getName());
 			jmsMessage.setStringProperty(MESSAGE_HEADER_NODE_ID, "1");
-			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getValue(TENANT_ID));
 			return jmsMessage;
 		});
 
@@ -248,7 +249,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 			jmsMessage.setJMSCorrelationID(correlationId);
 			jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, CombinedControlComponentPartialDecryptPayload.class.getName());
 			jmsMessage.setStringProperty(MESSAGE_HEADER_NODE_ID, "1");
-			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getValue(TENANT_ID));
 			return jmsMessage;
 		});
 
@@ -278,7 +279,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 			jmsMessage.setJMSCorrelationID(correlationId);
 			jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, CombinedControlComponentPartialDecryptPayload.class.getName());
 			jmsMessage.setStringProperty(MESSAGE_HEADER_NODE_ID, "1");
-			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getValue(TENANT_ID));
 			return jmsMessage;
 		});
 		final Message responseMessage = jmsTemplate.receive(VOTING_SERVER_ADDRESS);
@@ -308,7 +309,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 			jmsMessage.setJMSCorrelationID(correlationId);
 			jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, CombinedControlComponentPartialDecryptPayload.class.getName());
 			jmsMessage.setStringProperty(MESSAGE_HEADER_NODE_ID, "1");
-			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getValue(TENANT_ID));
 			return jmsMessage;
 		});
 		final Message responseMessage = jmsTemplate.receive(VOTING_SERVER_ADDRESS);
@@ -335,7 +336,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 			jmsMessage.setJMSCorrelationID(correlationId);
 			jmsMessage.setStringProperty(MESSAGE_HEADER_MESSAGE_TYPE, CombinedControlComponentPartialDecryptPayload.class.getName());
 			jmsMessage.setStringProperty(MESSAGE_HEADER_NODE_ID, "1");
-			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getTenantId());
+			jmsMessage.setStringProperty(MESSAGE_HEADER_TENANT_ID, contextHolder.getValue(TENANT_ID));
 			return jmsMessage;
 		});
 		final Message responseMessage = jmsTemplate.receive(VOTING_SERVER_ADDRESS);
