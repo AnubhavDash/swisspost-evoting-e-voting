@@ -382,7 +382,7 @@
 			"label": "Fattore di autenticazione esteso",
 			"birthDate": "Data di nascita",
 			"birthYear": "Anno di nascita",
-			"eGovToken": "eGovToken",
+			"eGovToken": "Token di eGovernment",
 			"unknown": "Sconosciuto"
 		}
 	},

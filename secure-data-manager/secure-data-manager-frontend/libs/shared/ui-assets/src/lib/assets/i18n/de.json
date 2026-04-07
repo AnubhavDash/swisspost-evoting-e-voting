@@ -382,7 +382,7 @@
 			"label": "Erweitertes Authentifizierungsmerkmal",
 			"birthDate": "Geburtsdatum",
 			"birthYear": "Geburtsjahr",
-			"eGovToken": "eGovToken",
+			"eGovToken": "eGovernment-Token",
 			"unknown": "Unbekannt"
 		}
 	},

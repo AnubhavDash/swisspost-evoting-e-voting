@@ -382,7 +382,7 @@
 			"label": "Extended Authentication Factor",
 			"birthDate": "Date of Birth",
 			"birthYear": "Year of Birth",
-			"eGovToken": "eGovToken",
+			"eGovToken": "eGovernment Token",
 			"unknown": "Unknown"
 		}
 	},

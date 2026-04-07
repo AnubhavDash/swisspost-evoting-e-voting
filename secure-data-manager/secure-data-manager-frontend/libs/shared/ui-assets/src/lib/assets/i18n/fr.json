@@ -382,7 +382,7 @@
 			"label": "Caractéristique d'authentification étendue",
 			"birthDate": "Date de naissance",
 			"birthYear": "Année de naissance",
-			"eGovToken": "eGovToken",
+			"eGovToken": "Jeton eGovernment",
 			"unknown": "Inconnu"
 		}
 	},
