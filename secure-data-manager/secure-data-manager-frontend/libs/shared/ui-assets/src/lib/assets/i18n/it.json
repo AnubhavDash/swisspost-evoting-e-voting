@@ -539,12 +539,6 @@
 				"title": "Direct Trust",
 				"directTrustLocation": "Posizione del Direct Trust Keystore (.p12)",
 				"directTrustPwdLocation": "Posizione della password del Direct Trust Keystore (.txt)"
-			},
-			"chunksSection": {
-				"title": "Chunks",
-				"choiceCodeGenerationChunkSize": "Numero massimo di schede elettorali da calcolare per ogni chunk",
-				"normalElectionEvent": "100 (Dimensione evento normale)",
-				"bigElectionEvent": "20 (Dimensione evento grande)"
 			}
 		}
 	},

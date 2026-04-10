@@ -32,10 +32,6 @@ export class ManageSettingsComponent implements OnInit {
 	hidePassword = true;
 	useProxy = false;
 
-	chunkSizes = [
-		{value: '100', label: 'normalElectionEvent'},
-		{value: '20', label: 'bigElectionEvent'},
-	];
 	passwordPolicies = [
 		'length',
 		'digit',
@@ -61,7 +57,6 @@ export class ManageSettingsComponent implements OnInit {
 		workspaceFolder: FormControl<string>;
 		voterPortalConfigurationFolder: FormControl<string>;
 		password: FormControl<string>;
-		choiceCodeGenerationChunkSize: FormControl<number>;
 		directTrustLocation: FormControl<string>;
 		directTrustPwdLocation: FormControl<string>;
 		proxyConfig: FormControl<string>;
@@ -93,7 +88,6 @@ export class ManageSettingsComponent implements OnInit {
 					'',
 					{validators: [Validators.required, PasswordValidators.validate]},
 				],
-				choiceCodeGenerationChunkSize: [100],
 				directTrustLocation: [''],
 				directTrustPwdLocation: [''],
 				proxyConfig: [''],
@@ -119,8 +113,6 @@ export class ManageSettingsComponent implements OnInit {
 			tallyFolder: this.settings?.tallyFolder,
 			voterPortalConfigurationFolder: this.settings?.voterPortalConfigurationFolder,
 			password: this.settings?.exportPwd,
-			choiceCodeGenerationChunkSize:
-			this.settings?.choiceCodeGenerationChunkSize,
 			directTrustLocation: this.settings?.directTrustLocation,
 			directTrustPwdLocation: this.settings?.directTrustPwdLocation,
 			twoWaySSLLocation: this.settings?.twoWaySSLLocation,
@@ -233,11 +225,6 @@ export class ManageSettingsComponent implements OnInit {
 			return {verifierFolderRequired: true};
 		}
 
-		const choiceCodeGenerationChunkSize = form.controls['choiceCodeGenerationChunkSize'].value;
-		if (!choiceCodeGenerationChunkSize || choiceCodeGenerationChunkSize.trim() === '') {
-			return {choiceCodeGenerationChunkSizeRequired: true};
-		}
-
 		return null;
 	}
 
@@ -319,7 +306,6 @@ export class ManageSettingsComponent implements OnInit {
 			voterPortalConfigurationFolder: this.settingsForm.controls['voterPortalConfigurationFolder'].value,
 			exportPwd: this.settingsForm.controls['password'].value,
 			verifierDatasetPwd: this.settingsForm.controls['password'].value,
-			choiceCodeGenerationChunkSize: this.settingsForm.controls['choiceCodeGenerationChunkSize'].value,
 			directTrustLocation: this.settingsForm.controls['directTrustLocation'].value,
 			directTrustPwdLocation: this.settingsForm.controls['directTrustPwdLocation'].value,
 			proxyConfig: this.useProxy ? this.settingsForm.controls['proxyConfig'].value : '',

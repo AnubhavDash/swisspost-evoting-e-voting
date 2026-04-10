@@ -543,12 +543,6 @@
 				"title": "Direct Trust",
 				"directTrustLocation": "Speicherort des Direct-Trust-Keystores (.p12-Datei)",
 				"directTrustPwdLocation": "Speicherort des Direct-Trust-Passworts (.txt-Datei)"
-			},
-			"chunksSection": {
-				"title": "Chunks",
-				"choiceCodeGenerationChunkSize": "Maximale Anzahl Stimmrechtsausweise, die für jeden Chunk berechnet werden sollen",
-				"normalElectionEvent": "100 (Normaler Urnengang)",
-				"bigElectionEvent": "20 (Grosser Urnengang)"
 			}
 		}
 	},

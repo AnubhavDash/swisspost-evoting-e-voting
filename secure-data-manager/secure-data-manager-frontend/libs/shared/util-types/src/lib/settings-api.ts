@@ -31,7 +31,6 @@ export interface Settings {
 	voterPortalConfigurationFolder: string;
 	exportPwd: string;
 	verifierDatasetPwd: string;
-	choiceCodeGenerationChunkSize: number;
 	directTrustLocation: string;
 	directTrustPwdLocation: string;
 	electionEventDescription?: string;

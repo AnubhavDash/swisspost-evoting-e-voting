@@ -7,9 +7,12 @@ import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImm
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BALLOT_CASTING_KEY_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SIGNING_KEY_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.math.BigInteger;
@@ -22,11 +25,8 @@ import java.util.stream.Stream;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamal;
@@ -49,9 +49,10 @@ import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventService;
 import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetEntity;
 import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetService;
 
-@ExtendWith(MockitoExtension.class)
+@DisplayName("VerificationCardSetPreComputeService")
 class VerificationCardSetPreComputeServiceTest {
 
+	private static final ElGamal elGamal = ElGamalFactory.createElGamal();
 	private static final Random random = RandomFactory.createRandom();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final String ELECTION_EVENT_ID = uuidGenerator.generate();
@@ -65,22 +66,12 @@ class VerificationCardSetPreComputeServiceTest {
 	private static final BigInteger G = new BigInteger("2");
 
 	private static GqGroup gqGroup;
-
-	private final ElGamal elGamal = ElGamalFactory.createElGamal();
-	@Mock
-	private GenVerDatService genVerDatService;
-	@Mock
-	private ElectionEventService electionEventService;
-	@Mock
-	private ElectionEventContextPayloadService electionEventContextPayloadService;
-	@Mock
-	private VerificationCardSetService verificationCardSetService;
-	@Mock
-	private VerificationCardSetPreComputationPersistenceService verificationCardSetPrecomputationPersistenceService;
-	@Mock
-	private SetupKeyPairService setupKeyPairService;
-
-	private VerificationCardSetPreComputeService verificationCardSetPreComputeService;
+	private static GenVerDatService genVerDatService;
+	private static ElectionEventService electionEventService;
+	private static ElectionEventContextPayloadService electionEventContextPayloadService;
+	private static VerificationCardSetService verificationCardSetService;
+	private static VerificationCardSetPreComputationPersistenceService verificationCardSetPrecomputationPersistenceService;
+	private static VerificationCardSetPreComputeService verificationCardSetPreComputeService;
 
 	@BeforeAll
 	static void setUp() throws NoSuchAlgorithmException, NoSuchProviderException {
@@ -91,10 +82,14 @@ class VerificationCardSetPreComputeServiceTest {
 		// Generate the signing key pair.
 		final KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA", BouncyCastleProvider.PROVIDER_NAME);
 		generator.initialize(SIGNING_KEY_LENGTH);
-	}
 
-	@BeforeEach
-	void setUpEach() {
+		genVerDatService = mock(GenVerDatService.class);
+		electionEventService = mock(ElectionEventService.class);
+		electionEventContextPayloadService = mock(ElectionEventContextPayloadService.class);
+		verificationCardSetService = mock(VerificationCardSetService.class);
+		verificationCardSetPrecomputationPersistenceService = mock(VerificationCardSetPreComputationPersistenceService.class);
+
+		final SetupKeyPairService setupKeyPairService = mock(SetupKeyPairService.class);
 		final ElGamalMultiRecipientKeyPair keyPair = ElGamalMultiRecipientKeyPair.genKeyPair(gqGroup, 1, RandomFactory.createRandom());
 		when(setupKeyPairService.load(any())).thenReturn(keyPair);
 
@@ -104,8 +99,19 @@ class VerificationCardSetPreComputeServiceTest {
 	}
 
 	@Test
-	void precompute() {
+	@DisplayName("negative chunk size throws IllegalArgumentException")
+	void negativeChunkSize() {
+		final int negativeChunkSize = -1;
+		final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+				() -> new VerificationCardSetPreComputeService(genVerDatService, null,
+						electionEventService, verificationCardSetService, electionEventContextPayloadService,
+						verificationCardSetPrecomputationPersistenceService, negativeChunkSize));
+		assertEquals(String.format("The chunk size must be non-negative. [chunkSize: %s]", negativeChunkSize), exception.getMessage());
+	}
 
+	@Test
+	@DisplayName("precompute does not throw")
+	void precompute() {
 		when(electionEventService.exists(ELECTION_EVENT_ID)).thenReturn(true);
 
 		when(verificationCardSetService.getVerificationCardSet(VERIFICATION_CARD_SET_ID)).thenReturn(new VerificationCardSetEntity(

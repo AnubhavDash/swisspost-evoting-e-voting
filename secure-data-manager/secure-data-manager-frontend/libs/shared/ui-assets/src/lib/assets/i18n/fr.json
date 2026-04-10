@@ -541,12 +541,6 @@
 				"directTrustLocation": "Emplacement du keystore de direct trust (.p12)",
 				"directTrustPwdLocation": "Emplacement du mot de passe du keystore de direct trust (.txt)"
 			},
-			"chunksSection": {
-				"title": "Chunks",
-				"choiceCodeGenerationChunkSize": "Nombre maximal de cartes de vote à calculer pour chaque chunk",
-				"normalElectionEvent": "100 (Scrutin normal)",
-				"bigElectionEvent": "20 (Scrutin important)"
-			},
 			"proxy": {
 				"title": "Proxy",
 				"config": "Configuration du proxy selon les paramètres Spring habituels. Un paramètre par ligne. Exemple : http.proxyHost=proxy.example.com"

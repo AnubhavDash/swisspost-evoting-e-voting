@@ -539,12 +539,6 @@
 				"title": "Direct Trust",
 				"directTrustLocation": "Direct Trust keystore location (.p12 file)",
 				"directTrustPwdLocation": "Direct Trust password location (.txt file)"
-			},
-			"chunksSection": {
-				"title": "Chunks",
-				"choiceCodeGenerationChunkSize": "Maximum number of voting cards for each chunk to be computed",
-				"normalElectionEvent": "100 (Normal election event size)",
-				"bigElectionEvent": "20 (Big election event size)"
 			}
 		}
 	},
