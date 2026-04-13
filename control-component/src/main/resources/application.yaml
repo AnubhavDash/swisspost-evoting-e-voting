@@ -35,9 +35,25 @@ spring:
   jms:
     listener:
       auto-startup: false
-jms:
-  listener:
-    concurrency: 4-8
+
+control-component:
+  fixed-based-optimisation:
+    # The desired block width for the BigIntegerExponentiationOptimizer for the Gq groups.
+    block-width: HUGE
+  heartbeat:
+    cron: 0 */30 * * * *
+  jms:
+    listener:
+      concurrency: 4-8
+  process:
+    send-vote:
+      fixed-based-optimisation:
+        # The desired block width for the BigIntegerExponentiationOptimizer during the partial decrypt.
+        block-width: BIG
+    mix-decrypt:
+      fixed-based-optimisation:
+        # The desired block width for the BigIntegerExponentiationOptimizer during the mix dec online.
+        block-width: BIG
 
 # Actuator
 management:
@@ -56,6 +72,3 @@ management:
 logging:
   pattern:
     correlation: "%clr([tenantId: %X{tenantId:---}]){faint} "
-
-heartbeat:
-  cron: 0 */30 * * * *

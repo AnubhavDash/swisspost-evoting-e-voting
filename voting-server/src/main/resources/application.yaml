@@ -35,8 +35,15 @@ spring:
           batch_size: 1000
           batch_versioned_data: true
 
-# RSocket
 voting-server:
+  fixed-based-optimisation:
+    # The desired block width for the BigIntegerExponentiationOptimizer.
+    block-width: HUGE
+  heartbeat:
+    cron: 0 0/30 * * * *
+  jms:
+    listener:
+      concurrency: 8-16
   rsocket:
     server:
       # Redefined here because we have a RSocketServerCustomizer bean. Should match spring.rsocket.server.fragment-size to avoid potential incompatibilities.
@@ -59,10 +66,3 @@ management:
 logging:
   pattern:
     correlation: "%clr([tenantId: %X{tenantId:---}]){faint} "
-
-jms:
-  listener:
-    concurrency: 8-16
-
-heartbeat:
-  cron: 0 0/30 * * * *

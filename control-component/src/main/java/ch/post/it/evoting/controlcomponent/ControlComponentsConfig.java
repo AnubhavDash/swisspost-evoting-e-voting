@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.controlcomponent;
 
-import java.util.Map;
-
 import jakarta.jms.ConnectionFactory;
 
 import org.flywaydb.core.Flyway;
@@ -35,6 +33,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
@@ -60,6 +59,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.agr
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.disputeresolver.ConfirmVoteAgreementAlgorithm;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 
 import reactor.core.publisher.Hooks;
 import tools.jackson.databind.json.JsonMapper;
@@ -67,6 +67,13 @@ import tools.jackson.databind.json.JsonMapper;
 @Configuration
 @EnableCaching
 public class ControlComponentsConfig {
+
+	@Bean
+	public BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer(
+			@Value("${control-component.fixed-based-optimisation.block-width}")
+			final BigIntegersOptimizations.BlockWidth gqGroupBlockWidth) {
+		return new BigIntegerExponentiationOptimizer(gqGroupBlockWidth);
+	}
 
 	@Bean
 	public Hash hash() {

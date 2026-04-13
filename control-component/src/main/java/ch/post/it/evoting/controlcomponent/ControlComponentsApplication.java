@@ -37,7 +37,7 @@ public class ControlComponentsApplication {
 		logJarHash();
 	}
 
-	@Scheduled(cron = "${heartbeat.cron}")
+	@Scheduled(cron = "${control-component.heartbeat.cron}")
 	public void heartbeat() {
 		LOGGER.info("Control Component is running.");
 		logJarHash();

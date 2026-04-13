@@ -93,7 +93,7 @@ public class VerificationCardSetPreComputeService {
 		final ImmutableList<GenVerDatOutput> genVerDatOutputs = genVerDatService.genVerDat(precomputeContext, numberOfEligibleVoters, chunkSize,
 				electionEventContextPayload, setupPublicKey, primesMappingTable);
 
-		final GqGroup encryptionGroup = electionEventContextPayloadService.loadEncryptionGroup(electionEventId);
+		final GqGroup encryptionGroup = electionEventContextPayload.getEncryptionGroup();
 		checkState(genVerDatOutputs.stream().parallel().map(GenVerDatOutput::getGroup).allMatch(group -> group.equals(encryptionGroup)),
 				"The group from the GenVerDat outputs does not correspond to the encryption group.");
 

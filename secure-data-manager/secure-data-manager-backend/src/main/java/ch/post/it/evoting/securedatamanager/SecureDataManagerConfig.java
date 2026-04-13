@@ -33,6 +33,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.math.Base16;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.cryptoprimitives.mixnet.Mixnet;
@@ -63,6 +64,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.VerifyMixDecOfflineAlgorithm;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.VerifyVotingClientProofsAlgorithm;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.securedatamanager.shared.KeystoreRepository;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxService;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventService;
@@ -79,6 +81,13 @@ import tools.jackson.databind.json.JsonMapper;
 @EnableCaching
 public class SecureDataManagerConfig {
 	private static final Logger LOGGER = LoggerFactory.getLogger(SecureDataManagerConfig.class);
+
+	@Bean
+	public BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer(
+			@Value("${sdm.fixed-based-optimisation.block-width}")
+			final BigIntegersOptimizations.BlockWidth gqGroupBlockWidth) {
+		return new BigIntegerExponentiationOptimizer(gqGroupBlockWidth);
+	}
 
 	@Bean
 	public JsonMapper jsonMapper() {

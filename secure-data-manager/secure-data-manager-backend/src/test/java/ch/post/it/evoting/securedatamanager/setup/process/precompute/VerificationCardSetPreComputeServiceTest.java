@@ -41,6 +41,8 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.ElectionSetupUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
+import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupKeyPairService;
 import ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting.GenVerDatOutput;
 import ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting.GenVerDatService;
@@ -118,7 +120,9 @@ class VerificationCardSetPreComputeServiceTest {
 				VERIFICATION_CARD_SET_ID, null, null, "", "", "", 10, null
 		));
 
-		when(electionEventContextPayloadService.loadEncryptionGroup(any())).thenReturn(gqGroup);
+		final ElectionEventContextPayloadGenerator electionEventContextPayloadGenerator = new ElectionEventContextPayloadGenerator(gqGroup);
+		final ElectionEventContextPayload electionEventContextPayload = electionEventContextPayloadGenerator.generate();
+		when(electionEventContextPayloadService.load(any())).thenReturn(electionEventContextPayload);
 
 		when(genVerDatService.genVerDat(any(), anyInt(), anyInt(), any(), any(), any())).thenReturn(
 				ImmutableList.of(getGenVerDatOutput(

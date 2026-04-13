@@ -173,7 +173,7 @@ public class MessageHandler {
 	@JmsListener(
 			destination = VOTING_SERVER_ADDRESS,
 			containerFactory = "customFactory",
-			concurrency = "${jms.listener.concurrency}")
+			concurrency = "${voting-server.jms.listener.concurrency}")
 	public <T, U> void onMessage(final Message message) throws JMSException {
 		try {
 			checkNotNull(message);

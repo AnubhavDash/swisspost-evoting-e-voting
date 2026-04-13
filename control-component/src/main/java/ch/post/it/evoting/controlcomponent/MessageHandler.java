@@ -67,7 +67,7 @@ public class MessageHandler {
 
 	@JmsListener(
 			destination = CONTROL_COMPONENT_QUEUE + "${nodeID}",
-			concurrency = "${jms.listener.concurrency}",
+			concurrency = "${control-component.jms.listener.concurrency}",
 			containerFactory = "customFactory"
 	)
 	public <T extends Hashable, U extends Hashable> void onMessage(final Message message) throws JMSException {

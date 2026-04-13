@@ -34,7 +34,7 @@ public class VotingServerApplication {
 		logJarHash();
 	}
 
-	@Scheduled(cron = "${heartbeat.cron}")
+	@Scheduled(cron = "${voting-server.heartbeat.cron}")
 	public void heartbeat() {
 		LOGGER.info("Voting Server is running.");
 		logJarHash();
