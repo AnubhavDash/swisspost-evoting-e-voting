@@ -38,7 +38,7 @@ class ArtemisVersionConsistencyTest {
 
 		// Read artemis version from Dockerfile
 		final String dockerfileContent = Files.readString(MESSAGE_BROKER_DOCKERFILE);
-		final Pattern dockerPattern = Pattern.compile("FROM apache/activemq-artemis:(\\d+\\.\\d+\\.\\d+)");
+		final Pattern dockerPattern = Pattern.compile("FROM apache/artemis:(\\d+\\.\\d+\\.\\d+)");
 		final Matcher dockerMatcher = dockerPattern.matcher(dockerfileContent);
 		assertTrue(dockerMatcher.find(), "Could not find artemis version in " + MESSAGE_BROKER_DOCKERFILE);
 		final String dockerVersion = dockerMatcher.group(1);

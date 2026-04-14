@@ -130,7 +130,7 @@
 		</dependency>
 		<!-- patches outdated artemis-jakarta-client in spring-boot-starter-artemis-->
 		<dependency>
-			<groupId>org.apache.activemq</groupId>
+			<groupId>org.apache.artemis</groupId>
 			<artifactId>artemis-jakarta-client</artifactId>
 			<exclusions>
 				<exclusion>

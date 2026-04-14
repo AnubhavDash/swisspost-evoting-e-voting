@@ -34,7 +34,7 @@
 
 		<!-- PROD properties -->
 		<!-- version used to patch artemis brought in spring-boot-starter-artemis. Must be aligned with the message broker activemq-artemis version. -->
-		<artemis-jakarta-client.version>2.44.0</artemis-jakarta-client.version>
+		<artemis-jakarta-client.version>2.52.0</artemis-jakarta-client.version>
 		<bouncycastle.version>1.83</bouncycastle.version>
 		<caffeine.version>3.2.3</caffeine.version>
 		<flyway-core.version>12.0.2</flyway-core.version>
@@ -319,6 +319,12 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-artemis</artifactId>
 				<version>${spring-boot.version}</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.apache.activemq</groupId>
+						<artifactId>artemis-jakarta-client</artifactId>
+					</exclusion>
+				</exclusions>
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
@@ -358,7 +364,7 @@
 
 			<!-- org.apache.activemq -->
 			<dependency>
-				<groupId>org.apache.activemq</groupId>
+				<groupId>org.apache.artemis</groupId>
 				<artifactId>artemis-jakarta-client</artifactId>
 				<version>${artemis-jakarta-client.version}</version>
 			</dependency>
