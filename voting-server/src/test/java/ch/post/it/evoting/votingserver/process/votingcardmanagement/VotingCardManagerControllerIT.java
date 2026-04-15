@@ -8,7 +8,6 @@ import static ch.post.it.evoting.votingserver.multitenancy.ContextWebFilter.HEAD
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
@@ -388,8 +387,10 @@ class VotingCardManagerControllerIT {
 		@DisplayName("with a valid parameter returns successfully")
 		@Test
 		void happyPath() {
+			final VotingCardDto votingCardDto = new VotingCardDto(uuidGenerator.generate(), uuidGenerator.generate(), uuidGenerator.generate(),
+					votingCardId, VerificationCardState.BLOCKED, LocalDateTimeUtils.now());
 
-			doNothing().when(verificationCardService).blockVotingCard(votingCardId);
+			when(verificationCardService.blockVotingCard(votingCardId)).thenReturn(votingCardDto);
 
 			webTestClient
 					.put()

@@ -58,7 +58,12 @@ public class VotingCardManagerController {
 
 		LOGGER.debug("Received request to get voting card. [votingCardId: {}]", votingCardId);
 
-		return verificationCardService.getVotingCard(votingCardId);
+		final VotingCardDto votingCard = verificationCardService.getVotingCard(votingCardId);
+
+		LOGGER.info("Voting card successfully retrieved. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}, votingCardId: {}]",
+				votingCard.electionEventId(), votingCard.verificationCardSetId(), votingCard.verificationCardId(), votingCard.votingCardId());
+
+		return votingCard;
 	}
 
 	/**
@@ -81,18 +86,23 @@ public class VotingCardManagerController {
 	 * Block the specified voting card.
 	 *
 	 * @param votingCardId the voting card id. Must be non-null and a valid UUID.
+	 * @return the blocked voting card.
 	 */
 	@PutMapping("votingcards/{" + VOTING_CARD_ID + "}/block")
-	public void blockVotingCard(
+	public VotingCardDto blockVotingCard(
 			@PathVariable(VOTING_CARD_ID)
 			final String votingCardId) {
 		validateUUID(votingCardId);
 
 		LOGGER.debug("Received request to block a voting card. [votingCardId: {}]", votingCardId);
 
-		verificationCardService.blockVotingCard(votingCardId);
+		final VotingCardDto blockedVotingCard = verificationCardService.blockVotingCard(votingCardId);
 
-		LOGGER.info("Voting card blocked. [votingCardId: {}]", votingCardId);
+		LOGGER.info("Voting card blocked. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}, votingCardId: {}]",
+				blockedVotingCard.electionEventId(), blockedVotingCard.verificationCardSetId(), blockedVotingCard.verificationCardId(),
+				blockedVotingCard.votingCardId());
+
+		return blockedVotingCard;
 	}
 
 	/**

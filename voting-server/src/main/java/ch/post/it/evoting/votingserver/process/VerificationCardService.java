@@ -349,7 +349,7 @@ public class VerificationCardService {
 	}
 
 	@Transactional
-	public void blockVotingCard(final String votingCardId) {
+	public VotingCardDto blockVotingCard(final String votingCardId) {
 		validateUUID(votingCardId);
 
 		final VerificationCardEntity verificationCardEntity = verificationCardRepository.findByVotingCardId(votingCardId).orElseThrow(
@@ -367,6 +367,14 @@ public class VerificationCardService {
 		verificationCardStateEntity.updateState(VerificationCardState.BLOCKED);
 
 		verificationCardStateService.saveVerificationCardState(verificationCardStateEntity);
+
+		return new VotingCardDto(
+				verificationCardEntity.getVoterAuthenticationData().electionEventId(),
+				verificationCardEntity.getVerificationCardSetEntity().getVerificationCardSetId(),
+				verificationCardEntity.getVerificationCardId(),
+				verificationCardEntity.getVotingCardId(),
+				verificationCardStateEntity.getState(),
+				verificationCardStateEntity.getStateDate());
 	}
 
 	/**
