@@ -144,8 +144,8 @@ public class SetupTallyEBAlgorithm {
 							HashableBigInteger.from(BigInteger.valueOf(i))), PW.stream()).collect(HashableList.toHashableList()));
 
 			final GqElement EB_pk_i = g.exponentiate(EB_sk_i);
-
-			final SchnorrProof pi_EB_i = zeroKnowledgeProof.genSchnorrProof(EB_sk_i, EB_pk_i, i_aux_EB);
+			final AuxiliaryInformation i_aux_EB_prime = i_aux_EB.append(integerToString(i));
+			final SchnorrProof pi_EB_i = zeroKnowledgeProof.genSchnorrProof(EB_sk_i, EB_pk_i, i_aux_EB_prime);
 
 			EB_pk_elements.add(EB_pk_i);
 			pi_EB_elements.add(pi_EB_i);

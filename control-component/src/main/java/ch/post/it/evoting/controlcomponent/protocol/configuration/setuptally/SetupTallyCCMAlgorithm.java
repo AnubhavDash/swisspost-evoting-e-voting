@@ -77,7 +77,8 @@ public class SetupTallyCCMAlgorithm {
 				.mapToObj(i -> {
 					final ZqElement EL_sk_j_i = EL_sk_j.get(i);
 					final GqElement EL_pk_j_i = EL_pk_j.get(i);
-					return zeroKnowledgeProof.genSchnorrProof(EL_sk_j_i, EL_pk_j_i, i_aux);
+					final AuxiliaryInformation i_aux_prime = i_aux.append(integerToString(i));
+					return zeroKnowledgeProof.genSchnorrProof(EL_sk_j_i, EL_pk_j_i, i_aux_prime);
 				})
 				.collect(toGroupVector());
 

@@ -66,7 +66,10 @@ public class GenKeysCCRAlgorithm {
 		final AuxiliaryInformation i_aux = AuxiliaryInformation.of(ee, "GenKeysCCR", integerToString(j));
 		final GroupVector<SchnorrProof, ZqGroup> pi_pkCCR_j = IntStream.range(0, psi_max)
 				.parallel()
-				.mapToObj(i -> zeroKnowledgeProof.genSchnorrProof(sk_CCR_j.get(i), pk_CCR_j.get(i), i_aux))
+				.mapToObj(i -> {
+					final AuxiliaryInformation i_aux_prime = i_aux.append(integerToString(i));
+					return zeroKnowledgeProof.genSchnorrProof(sk_CCR_j.get(i), pk_CCR_j.get(i), i_aux_prime);
+				})
 				.collect(GroupVector.toGroupVector());
 
 		final ZqElement k_j_prime = ZqElement.create(random.genRandomInteger(q), ZqGroup.sameOrderAs(p_q_g));
