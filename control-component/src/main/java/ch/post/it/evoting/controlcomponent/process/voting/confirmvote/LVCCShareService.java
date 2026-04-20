@@ -199,7 +199,8 @@ public class LVCCShareService {
 					String.format("Long Vote Cast Return Codes Share not found. [verificationCardId: %s]", verificationCardId));
 		}
 
-		allEqual(longVoteCastReturnCodesShares.stream(), LVCCShareEntity::getLongVoteCastReturnCodeShare);
+		checkState(allEqual(longVoteCastReturnCodesShares.stream(), LVCCShareEntity::getLongVoteCastReturnCodeShare),
+				"All long Vote Cast Return Code shares must be the same. [contextIds: %s]", confirmationKey.contextIds());
 
 		return longVoteCastReturnCodesShares.get(0);
 	}
@@ -208,7 +209,7 @@ public class LVCCShareService {
 			final GqGroup encryptionGroup) {
 
 		return jsonMapper.readerFor(GqElement.class).withAttribute(GROUP, encryptionGroup)
-					.readValue(longVoteCastReturnCodeShareBytes.elements());
+				.readValue(longVoteCastReturnCodeShareBytes.elements());
 	}
 
 }
