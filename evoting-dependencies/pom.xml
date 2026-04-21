@@ -35,7 +35,7 @@
 		<!-- PROD properties -->
 		<!-- version used to patch artemis brought in spring-boot-starter-artemis. Must be aligned with the message broker activemq-artemis version. -->
 		<artemis-jakarta-client.version>2.52.0</artemis-jakarta-client.version>
-		<bouncycastle.version>1.83</bouncycastle.version>
+		<bouncycastle.version>1.84</bouncycastle.version>
 		<caffeine.version>3.2.3</caffeine.version>
 		<flyway-core.version>12.3.0</flyway-core.version>
 		<guava.version>33.5.0-jre</guava.version>
