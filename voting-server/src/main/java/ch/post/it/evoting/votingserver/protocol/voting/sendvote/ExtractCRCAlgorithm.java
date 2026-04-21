@@ -8,6 +8,8 @@ import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.KEY_DE
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -85,7 +87,7 @@ public class ExtractCRCAlgorithm {
 				"The blank correctness information and long Choice Return Code shares must have the same size psi.");
 
 		// Operation.
-		ImmutableList<String> CC_id = ImmutableList.emptyList();
+		final List<String> CC_id = new ArrayList<>(psi);
 		for (int i = 0; i < psi; i++) {
 			final int final_i = i;
 			final GqElement identity = p_q_g.getIdentity();
@@ -123,11 +125,11 @@ public class ExtractCRCAlgorithm {
 						ImmutableList.emptyList());
 
 				final String CC_id_i = byteArrayToString(CC_id_i_bytes);
-				CC_id = CC_id.append(CC_id_i);
+				CC_id.add(CC_id_i);
 			}
 		}
 
-		return new ExtractCRCOutput(CC_id);
+		return new ExtractCRCOutput(ImmutableList.from(CC_id));
 	}
 
 }
