@@ -35,7 +35,7 @@ import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.BallotType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.Configuration;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ContestDescriptionInformationType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ContestType;
-import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupBallotType;
+import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionInformationType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionType;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectoralBoardType;
@@ -129,8 +129,8 @@ public class SummaryService {
 		final ImmutableList<AuthorizationSummary> authorizationsList = authorizations.stream()
 				.map(authorizationType -> getAuthorizationSummary(authorizationType, configuration.getRegister()))
 				.collect(toImmutableList());
-		final ImmutableList<ElectionGroupSummary> electionGroupList = contest.getElectionGroupBallot().stream()
-				.map(electionGroupBallotType -> getElectionGroupSummary(electionGroupBallotType, authorizationsList)).collect(toImmutableList());
+		final ImmutableList<ElectionGroupSummary> electionGroupList = contest.getElectionGroup().stream()
+				.map(electionGroupType -> getElectionGroupSummary(electionGroupType, authorizationsList)).collect(toImmutableList());
 
 		final ImmutableList<VoteSummary> voteList = contest.getVoteInformation().stream()
 				.map(voteInformationType -> getVoteSummary(voteInformationType, authorizationsList))
@@ -202,23 +202,23 @@ public class SummaryService {
 				.build();
 	}
 
-	private ElectionGroupSummary getElectionGroupSummary(final ElectionGroupBallotType electionGroupBallotType,
+	private ElectionGroupSummary getElectionGroupSummary(final ElectionGroupType electionGroupType,
 			final ImmutableList<AuthorizationSummary> authorizations) {
-		final String domainOfInfluence = electionGroupBallotType.getDomainOfInfluence();
+		final String domainOfInfluence = electionGroupType.getDomainOfInfluence();
 		final ImmutableList<AuthorizationSummary> electionGroupAuthorizations = authorizations.stream()
 				.filter(authorizationSummary -> authorizationSummary.getAuthorizationObjects().stream()
 						.anyMatch(authorizationObjectSummary -> authorizationObjectSummary.getDomainOfInfluenceId().equals(domainOfInfluence)))
 				.collect(toImmutableList());
-		final ImmutableList<DescriptionSummary> descriptionList = electionGroupBallotType.getElectionGroupDescription()
+		final ImmutableList<DescriptionSummary> descriptionList = electionGroupType.getElectionGroupDescription()
 				.getElectionGroupDescriptionInfo()
 				.stream()
 				.map(electionGroupDescriptionInfo -> new DescriptionSummary(electionGroupDescriptionInfo.getLanguage().value(),
 						electionGroupDescriptionInfo.getElectionGroupDescriptionShort(),
 						electionGroupDescriptionInfo.getElectionGroupDescription()))
 				.collect(toImmutableList());
-		return new ElectionGroupSummary(electionGroupBallotType.getElectionGroupIdentification(), descriptionList,
-				electionGroupBallotType.getElectionGroupPosition(), electionGroupAuthorizations,
-				electionGroupBallotType.getElectionInformation().stream().map(this::getElectionSummary).collect(toImmutableList()));
+		return new ElectionGroupSummary(electionGroupType.getElectionGroupIdentification(), descriptionList,
+				electionGroupType.getElectionGroupPosition(), electionGroupAuthorizations,
+				electionGroupType.getElectionInformation().stream().map(this::getElectionSummary).collect(toImmutableList()));
 	}
 
 	private ElectionSummary getElectionSummary(final ElectionInformationType electionInformationType) {

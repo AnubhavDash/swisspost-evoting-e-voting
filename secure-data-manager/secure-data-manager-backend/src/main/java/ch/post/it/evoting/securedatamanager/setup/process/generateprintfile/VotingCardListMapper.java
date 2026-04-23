@@ -87,11 +87,11 @@ public class VotingCardListMapper {
 				.map(VoteInformationType::getVote)
 				.toList();
 
-		final List<ElectionInformationTypeExtended> electionInformationTypeExtendedList = configuration.getContest().getElectionGroupBallot().stream()
+		final List<ElectionInformationTypeExtended> electionInformationTypeExtendedList = configuration.getContest().getElectionGroup().stream()
 				.parallel()
-				.flatMap(electionGroupBallotType -> electionGroupBallotType.getElectionInformation().stream().parallel()
+				.flatMap(electionGroupType -> electionGroupType.getElectionInformation().stream().parallel()
 						.map(electionInformationType -> new ElectionInformationTypeExtended(electionInformationType,
-								electionGroupBallotType.getDomainOfInfluence())))
+								electionGroupType.getDomainOfInfluence())))
 				.toList();
 
 		final List<VotingCardType> votingCardTypesList = configuration.getRegister().getVoter().stream().parallel()

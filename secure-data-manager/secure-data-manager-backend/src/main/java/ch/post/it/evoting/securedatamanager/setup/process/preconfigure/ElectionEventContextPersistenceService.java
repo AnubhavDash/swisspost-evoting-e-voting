@@ -113,7 +113,7 @@ public class ElectionEventContextPersistenceService {
 				.map(VoteInformationType::getVote)
 				.map(VoteTextsMapper.INSTANCE::voteTypeToVoteTexts)
 				.collect(toImmutableList());
-		final ImmutableList<ElectionTexts> electionsTexts = configuration.getContest().getElectionGroupBallot()
+		final ImmutableList<ElectionTexts> electionsTexts = configuration.getContest().getElectionGroup()
 				.stream()
 				.map(ElectionTextsMapper.INSTANCE::electionTypeToElectionTexts)
 				.collect(toImmutableList());

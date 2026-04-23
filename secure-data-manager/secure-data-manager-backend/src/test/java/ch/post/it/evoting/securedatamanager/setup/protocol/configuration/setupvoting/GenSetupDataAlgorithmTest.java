@@ -32,7 +32,7 @@ import ch.post.it.evoting.evotinglibraries.xml.XmlFileRepository;
 import ch.post.it.evoting.evotinglibraries.xml.XsdConstants;
 import ch.post.it.evoting.evotinglibraries.xml.primesmappingtable.PartialPrimesMappingTableEntryBuilder;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.Configuration;
-import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupBallotType;
+import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupType;
 
 /**
  * Tests of GenSetupDataAlgorithm.
@@ -55,7 +55,7 @@ class GenSetupDataAlgorithmTest {
 		final Configuration configuration = repository.read(configurationPath, XsdConstants.CANTON_CONFIG_XSD, Configuration.class);
 
 		final ImmutableList<String> domainsOfInfluence = Stream.concat(
-						configuration.getContest().getElectionGroupBallot().stream().map(ElectionGroupBallotType::getDomainOfInfluence),
+						configuration.getContest().getElectionGroup().stream().map(ElectionGroupType::getDomainOfInfluence),
 						configuration.getContest().getVoteInformation().stream().map(voteInformation -> voteInformation.getVote().getDomainOfInfluence()))
 				.collect(toImmutableList());
 		partialPrimesMappingTableEntries = PartialPrimesMappingTableEntryBuilder.create(configuration, domainsOfInfluence);

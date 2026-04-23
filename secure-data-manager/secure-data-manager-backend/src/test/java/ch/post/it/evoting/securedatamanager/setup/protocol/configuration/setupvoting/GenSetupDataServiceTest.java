@@ -32,7 +32,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.ele
 import ch.post.it.evoting.evotinglibraries.xml.XmlFileRepository;
 import ch.post.it.evoting.evotinglibraries.xml.XsdConstants;
 import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.Configuration;
-import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupBallotType;
+import ch.post.it.evoting.evotinglibraries.xml.xmlns.evotingconfig.ElectionGroupType;
 import ch.post.it.evoting.securedatamanager.shared.process.EvotingConfigService;
 import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetEntity;
 import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetService;
@@ -69,7 +69,7 @@ class GenSetupDataServiceTest {
 		seed = "NE_20231124_TT05";
 
 		final ImmutableList<String> domainsOfInfluence = Stream.concat(
-						configuration.getContest().getElectionGroupBallot().stream().map(ElectionGroupBallotType::getDomainOfInfluence),
+						configuration.getContest().getElectionGroup().stream().map(ElectionGroupType::getDomainOfInfluence),
 						configuration.getContest().getVoteInformation().stream().map(voteInformation -> voteInformation.getVote().getDomainOfInfluence()))
 				.collect(toImmutableList());
 		final ImmutableList<VerificationCardSetEntity> verificationCardSetIds = IntStream.range(0, 4)
