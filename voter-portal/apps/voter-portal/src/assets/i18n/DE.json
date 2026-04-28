@@ -279,7 +279,7 @@
 	"faq.whatisvotingcard.1": "{{config:voting_card_5}} enthält die notwendigen Codes für die Stimmabgabe. Er wird Ihnen auf dem Postweg zugestellt.",
 	"faq.whatisvotingcard.2": "{{config:voting_card_6}} finden Sie:",
 	"faq.whatisvotingcard.listitem.1": "den Initialisierungscode (gekennzeichnet mit einem DREIECK): Sie müssen diesen Code sowie Ihr Authentifizierungsmerkmal auf dem Startbildschirm des Portals eintippen, um sich zu identifizieren und den Stimmabgabeprozess zu starten.",
-	"faq.whatisvotingcard.listitem.2": "die Prüfcodes (gekennzeichnet mit einem DIAMANTEN): Überprüfen Sie, ob die angezeigten Codes mit den Codes {{config:voting_card_2}} übereinstimmen.  Ist dies der Fall, ist Ihre Stimme richtig verschlüsselt und übermittelt worden.",
+	"faq.whatisvotingcard.listitem.2": "die Prüfcodes (gekennzeichnet mit einem DIAMANTEN): Überprüfen Sie, ob die angezeigten Codes mit den Codes {{config:voting_card_2}} übereinstimmen. Ist dies der Fall, ist Ihre Stimme richtig verschlüsselt und übermittelt worden.",
 	"faq.whatisvotingcard.listitem.3": "den Bestätigungscode (gekennzeichnet durch ein FÜNFECK): Geben Sie diesen Code ein, um zu bestätigen, dass die angezeigten Prüfcodes korrekt sind. Nach der Eingabe des Bestätigungscodes wird Ihre Stimme in die elektronische Urne abgegeben.",
 	"faq.whatisvotingcard.listitem.4": "den Finalisierungscode (gekennzeichnet mit einem STERN): Überprüfen Sie, ob dieser Code mit dem Code {{config:voting_card_2}} übereinstimmt. Ist dies der Fall, ist Ihre Stimme in die elektronische Urne abgegeben worden.",
 	"faq.whatisstartvotingkey.title": "Was ist der Initialisierungscode?",

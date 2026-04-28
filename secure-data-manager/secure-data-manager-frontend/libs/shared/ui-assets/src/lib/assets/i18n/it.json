@@ -98,12 +98,12 @@
 		}
 	},
 	"preConfigure": {
-		"title": "Preconfigurazione dell'Evento Elettorale",
-		"instruction": "Si prega di validare l'evento elettorale e avviare la preconfigurazione.",
+		"title": "Preconfigurazione dell’Evento Elettorale",
+		"instruction": "Si prega di validare l’evento elettorale e avviare la preconfigurazione.",
 		"encryptionGroupSeed": "Seme del parametro di crittografia",
 		"confirmation": "Confermo che tutte le informazioni sono corrette.",
 		"pageActions": {
-			"instruction": "Si prega di validare l'evento elettorale e avviare la preconfigurazione.",
+			"instruction": "Si prega di validare l’evento elettorale e avviare la preconfigurazione.",
 			"loadingSummary": "Caricamento riepilogo scrutinio...",
 			"preConfigure": "Preconfigura",
 			"reload": "Ricarica",
@@ -111,7 +111,7 @@
 			"complete": "La preconfigurazione è stata elaborata con successo!",
 			"error": {
 				"DEFAULT": "La preconfigurazione non è riuscita. Riprovare.",
-				"LOADING_SUMMARY_ERROR": "Il caricamento del riepilogo dell'evento elettorale è fallito. Riprovare.",
+				"LOADING_SUMMARY_ERROR": "Il caricamento del riepilogo dell’evento elettorale è fallito. Riprovare.",
 				"IO_EXCEPTION": "Il caricamento del file di preconfigurazione è fallito. Si prega di verificare che la cartella di input esista e riprovare.",
 				"UNCHECKED_IO_EXCEPTION": "Il caricamento del file di preconfigurazione è fallito. Si prega di verificare che la cartella di input esista e riprovare."
 			}
@@ -133,7 +133,7 @@
 	},
 	"dataExchange": {
 		"exportInfo": {
-			"title": "Informazioni sull'esportazione",
+			"title": "Informazioni sull’esportazione",
 			"targetFolder": "Cartella di destinazione",
 			"filename": "Nome file esportato"
 		},
@@ -148,7 +148,7 @@
 			"instruction": "Si prega di verificare la cartella di esportazione.",
 			"pageActions": {
 				"export": "Esporta",
-				"complete": "L'esportazione è stata creata con successo.",
+				"complete": "L’esportazione è stata creata con successo.",
 				"goTo": {
 					"1": "Vai a Online-PC",
 					"2": "Vai a Setup-PC",
@@ -159,8 +159,8 @@
 				"instruction": "Si prega di verificare la cartella di esportazione.",
 				"inProgress": "Esportazione in corso...",
 				"error": {
-					"DEFAULT": "L'esportazione non è riuscita. Riprovare.",
-					"OUTPUT_FOLDER_MISSING": "L'esportazione non è riuscita. Si prega di verificare che la cartella di output esista e riprovare."
+					"DEFAULT": "L’esportazione non è riuscita. Riprovare.",
+					"OUTPUT_FOLDER_MISSING": "L’esportazione non è riuscita. Si prega di verificare che la cartella di output esista e riprovare."
 				}
 			}
 		},
@@ -182,7 +182,7 @@
 			},
 			"pageActions": {
 				"import": "Importa",
-				"complete": "L'importazione è stata elaborata con successo!",
+				"complete": "L’importazione è stata elaborata con successo!",
 				"instruction": "Si prega di selezionare il file di importazione richiesto.",
 				"importNumber": {
 					"1": "[1]",
@@ -193,13 +193,13 @@
 				},
 				"inProgress": "Importazione in corso...",
 				"error": {
-					"DEFAULT": "L'importazione non è riuscita. Riprovare.",
-					"CHECK_ZIP_PASSWORD": "L'importazione non è riuscita. Si prega di verificare la password del file ZIP e riprovare.",
-					"USB_DIRECTORY_NOT_EXIST": "L'importazione non è riuscita. Si prega di verificare che la cartella USB esista e riprovare.",
-					"IMPORT_STEP_NOT_EXIST": "L'importazione non corrisponde a un passo di importazione valido. Si prega di controllare il contenuto dell'importazione e riprovare.",
-					"IMPORT_CONTENT_NOT_MATCH_CURRENT_IMPORT_STEP": "L'importazione non corrisponde al passo di importazione corrente. Si prega di controllare il contenuto dell'importazione e riprovare.",
-					"IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT": "L'importazione non corrisponde all'evento elettorale corrente. Si prega di controllare il contenuto dell'importazione e riprovare.",
-					"IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT_SEED": "L'importazione non corrisponde al seed dell'evento elettorale corrente. Si prega di controllare il contenuto dell'importazione e riprovare."
+					"DEFAULT": "L’importazione non è riuscita. Riprovare.",
+					"CHECK_ZIP_PASSWORD": "L’importazione non è riuscita. Si prega di verificare la password del file ZIP e riprovare.",
+					"USB_DIRECTORY_NOT_EXIST": "L’importazione non è riuscita. Si prega di verificare che la cartella USB esista e riprovare.",
+					"IMPORT_STEP_NOT_EXIST": "L’importazione non corrisponde a un passo di importazione valido. Si prega di controllare il contenuto dell’importazione e riprovare.",
+					"IMPORT_CONTENT_NOT_MATCH_CURRENT_IMPORT_STEP": "L’importazione non corrisponde al passo di importazione corrente. Si prega di controllare il contenuto dell’importazione e riprovare.",
+					"IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT": "L’importazione non corrisponde all’evento elettorale corrente. Si prega di controllare il contenuto dell’importazione e riprovare.",
+					"IMPORT_CONTENT_NOT_MATCH_CURRENT_ELECTION_EVENT_SEED": "L’importazione non corrisponde al seed dell’evento elettorale corrente. Si prega di controllare il contenuto dell’importazione e riprovare."
 				}
 			}
 		}
@@ -245,7 +245,7 @@
 		},
 		"voterPortalUrlSection": {
 			"title": "URL del portale di voto",
-			"ready": "Il portale di voto è pronto, si prega di copiare l'URL.",
+			"ready": "Il portale di voto è pronto, si prega di copiare l’URL.",
 			"url": "URL",
 			"copy": "Copia URL"
 		}
@@ -371,7 +371,7 @@
 			"NOT_SYNCHRONIZED": "Non sincronizzato",
 			"SYNCHRONIZED": "Sincronizzato"
 		},
-		"information" : "File di configurazione",
+		"information": "File di configurazione",
 		"displayWriteInFAQ": {
 			"label": "FAQ sui voti scritti",
 			"show": "Visualizzato",
@@ -399,7 +399,7 @@
 			"mixAndDownloadNotComplete": "<strong>{{count}}</strong> di <strong>{{total}}</strong> urne mescolate e scaricate.",
 			"mixAndDownloadComplete": "Tutte le urne sono state mescolate e scaricate.",
 			"exportTemporary": "Esportazione parziale",
-			"error": "L'esportazione non è riuscita."
+			"error": "L’esportazione non è riuscita."
 		},
 		"confirmation": {
 			"title": "Conferma mescolamento e scaricamento urne",
@@ -416,7 +416,7 @@
 			"back": "Indietro"
 		},
 		"error": {
-			"INVALID_SIGNATURE": "Impossibile validare la firma dell'hash della password."
+			"INVALID_SIGNATURE": "Impossibile validare la firma dell’hash della password."
 		}
 	},
 	"decrypt": {
@@ -428,11 +428,11 @@
 			"decryptionInProgress": "Decrittazione in corso...",
 			"error": {
 				"DEFAULT": "La decrittazione non è riuscita.",
-				"INVALID_SIGNATURE": "Impossibile validare la firma dell'hash della password."
+				"INVALID_SIGNATURE": "Impossibile validare la firma dell’hash della password."
 			}
 		},
 		"tallySection": {
-			"fullTallyNotReady": "<strong>{{count}}</strong> di <strong>{{total}}</strong> urne decrittate. Per contare l'evento elettorale, si prega di decrittare le urne elettorali rimanenti.",
+			"fullTallyNotReady": "<strong>{{count}}</strong> di <strong>{{total}}</strong> urne decrittate. Per contare l’evento elettorale, si prega di decrittare le urne elettorali rimanenti.",
 			"fullTallyReady": "Tutte le urne sono state decrittate, si prega di raccogliere il dataset di conteggio del Verifier."
 		}
 	},
@@ -486,8 +486,8 @@
 		}
 	},
 	"manageSettings": {
-		"title": "Gestisci proprietà dell'evento elettorale",
-		"instruction": "Verifica la configurazione SDM per l'evento elettorale di seguito.",
+		"title": "Gestisci proprietà dell’evento elettorale",
+		"instruction": "Verifica la configurazione SDM per l’evento elettorale di seguito.",
 		"pageActions": {
 			"instruction": "Si prega di controllare la configurazione.",
 			"delete": "Elimina",
@@ -499,11 +499,11 @@
 			"overallSection": {
 				"title": "Complessivo",
 				"electionEventSeed": {
-					"label": "Seed dell'evento elettorale",
+					"label": "Seed dell’evento elettorale",
 					"policy": {
 						"instruction": "Il valore del seed dovrebbe corrispondere al seguente formato: CT_YYYYMMDD_XY01.",
 						"prefix": "CT: abbreviazione cantonale, ad esempio SG, TG...",
-						"date": "Data del sondaggio nel formato 'YYYYMMDD'.",
+						"date": "Data del sondaggio nel formato ’YYYYMMDD’.",
 						"suffix": "XY01: Test a Test (TT) / Test a Prod (TP) / Prod a Prod (PP), seguito dal numero di sequenza ascendente.",
 						"delimiter": "Un delimitatore di trattino basso \"_\" tra ogni parte.",
 						"ruleMet": "Soddisfatto:",

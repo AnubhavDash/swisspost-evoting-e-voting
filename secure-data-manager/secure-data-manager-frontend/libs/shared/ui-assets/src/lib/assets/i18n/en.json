@@ -371,7 +371,7 @@
 			"NOT_SYNCHRONIZED": "Not synchronized",
 			"SYNCHRONIZED": "Synchronized"
 		},
-		"information" : "Configuration file",
+		"information": "Configuration file",
 		"displayWriteInFAQ": {
 			"label": "Write-in FAQ",
 			"show": "Displayed",
