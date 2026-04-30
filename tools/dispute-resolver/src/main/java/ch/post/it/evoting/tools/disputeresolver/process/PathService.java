@@ -16,6 +16,8 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -66,6 +68,7 @@ public class PathService {
 		// Validate that the input directory contains the expected control component extracted election event payloads.
 		controlComponentExtractedElectionEventPayloadsPaths = inputDirectoryFiles.stream()
 				.filter(filePath -> filePath.getFileName().toString().matches(CONTROL_COMPONENT_EXTRACTED_ELECTION_EVENT_PAYLOAD_NAME_REGEX))
+				.sorted(Comparator.comparingInt(PathService::getNodeId))
 				.collect(toImmutableList());
 		checkState(controlComponentExtractedElectionEventPayloadsPaths.size() == ControlComponentNode.numberOfIds(),
 				"There must be exactly one control component extracted election event payload for each control component node. [expected: %s, found: %s]",
@@ -74,6 +77,7 @@ public class PathService {
 		// Validate that the input directory contains the expected control component extracted verification cards payloads.
 		controlComponentExtractedVerificationCardsPayloadsPaths = inputDirectoryFiles.stream()
 				.filter(filePath -> filePath.getFileName().toString().matches(CONTROL_COMPONENT_EXTRACTED_VERIFICATION_CARDS_PAYLOAD_NAME_REGEX))
+				.sorted(Comparator.comparingInt(PathService::getNodeId))
 				.collect(toImmutableList());
 		checkState(controlComponentExtractedVerificationCardsPayloadsPaths.size() == ControlComponentNode.numberOfIds(),
 				"There must be exactly one control component extracted verification cards payload for each control component node. [expected: %s, found: %s]",
@@ -146,7 +150,7 @@ public class PathService {
 
 	private ImmutableList<Path> listFilesPaths(final Path path) {
 		final ImmutableList<Path> payloadsPaths;
-		try (final var stream = Files.list(path)) {
+		try (final Stream<Path> stream = Files.list(path)) {
 			payloadsPaths = stream
 					.filter(filePath -> Files.isRegularFile(filePath, LinkOption.NOFOLLOW_LINKS))
 					.collect(toImmutableList());

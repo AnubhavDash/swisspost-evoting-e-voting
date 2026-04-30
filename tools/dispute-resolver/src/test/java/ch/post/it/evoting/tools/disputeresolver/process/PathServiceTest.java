@@ -47,6 +47,7 @@ class PathServiceTest {
 	@Nested
 	@DisplayName("instantiated with")
 	class InstantiationTests {
+
 		@Test
 		@DisplayName("valid paths instantiates as expected.")
 		void instantiationHappyPath() {
