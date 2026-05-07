@@ -2,14 +2,18 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ModalListSelectorComponent } from './modal-list-selector.component';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
-import { TranslatePipe } from '@ngx-translate/core';
-import { SortByPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
-import { MockList, mockSortBy, mockTranslateText } from '@vp/shared-util-testing';
-import { NgbActiveModal, NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import { IconComponent } from '@vp/shared-ui-components';
 import { By } from '@angular/platform-browser';
+import { NgbActiveModal, NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockList,
+	mockSortBy,
+	mockTranslateText,
+} from '@vp/shared-util-testing';
+import { SortByPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
+import { ModalListSelectorComponent } from './modal-list-selector.component';
 
 describe('ModalListSelectorComponent', () => {
 	let component: ModalListSelectorComponent;
@@ -33,7 +37,9 @@ describe('ModalListSelectorComponent', () => {
 		fixture = TestBed.createComponent(ModalListSelectorComponent);
 		component = fixture.componentInstance;
 
-		component.list = MockList();
+		fixture.componentRef.setInput('list', MockList());
+		fixture.componentRef.setInput('candidates', []);
+		fixture.componentRef.setInput('isSelected', false);
 
 		fixture.detectChanges();
 	});
@@ -61,6 +67,6 @@ describe('ModalListSelectorComponent', () => {
 
 	it('should call selectList() and close modal with list when button is clicked', () => {
 		getSelectListButton().nativeElement.click();
-		expect(modalClose).toHaveBeenNthCalledWith(1, component.list);
+		expect(modalClose).toHaveBeenNthCalledWith(1, component.list());
 	});
 });

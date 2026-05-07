@@ -1,16 +1,27 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {VerifyVoteQuestionComponent} from './verify-vote-question.component';
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {MarkdownPipe, QuestionBase, StandardAnswer, TieBreakAnswer, TranslateTextPipe,} from 'e-voting-libraries-ui-kit';
-import {TranslateModule} from '@ngx-translate/core';
-import {MockComponent, MockPipe, MockProvider} from 'ng-mocks';
-import {MockStandardAnswer, MockStandardQuestion, MockTranslateServiceProvider, mockTranslateText,} from '@vp/shared-util-testing';
-import {Store} from '@ngrx/store';
-import {Signal, signal} from '@angular/core';
-import {AnswerComponent} from '@vp/voter-portal-ui-components';
-import {IconComponent} from "@vp/shared-ui-components";
+import { Signal, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Store } from '@ngrx/store';
+import { TranslateModule } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockStandardAnswer,
+	MockStandardQuestion,
+	MockTranslateServiceProvider,
+	mockTranslateText,
+} from '@vp/shared-util-testing';
+import { AnswerComponent } from '@vp/voter-portal-ui-components';
+import {
+	MarkdownPipe,
+	QuestionBase,
+	StandardAnswer,
+	TieBreakAnswer,
+	TranslateTextPipe,
+} from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
+import { VerifyVoteQuestionComponent } from './verify-vote-question.component';
 
 describe('VerifyVoteQuestionComponent', () => {
 	type TestAnswerType = StandardAnswer | TieBreakAnswer;
@@ -34,7 +45,7 @@ describe('VerifyVoteQuestionComponent', () => {
 				MockProvider(Store, {
 					selectSignal: <K>() => signal(<K>null) as Signal<K>,
 				}),
-				MockTranslateServiceProvider({})
+				MockTranslateServiceProvider({}),
 			],
 		}).compileComponents();
 
@@ -42,7 +53,9 @@ describe('VerifyVoteQuestionComponent', () => {
 		component = fixture.componentInstance;
 
 		component.shortChoiceReturnCode = '1234';
-		component.question = MockStandardQuestion();
+		fixture.componentRef.setInput('voteIdentification', 'test-vote-id');
+		fixture.componentRef.setInput('ballotIdentification', 'test-ballot-id');
+		fixture.componentRef.setInput('question', MockStandardQuestion());
 
 		fixture.detectChanges();
 	});
@@ -74,7 +87,7 @@ describe('VerifyVoteQuestionComponent', () => {
 
 	it('should show screenreader message "common.screenreader.nooptionselected" if empty answer is selected', () => {
 		component.shortChoiceReturnCode = '1234';
-		component.chosenAnswer = MockStandardAnswer({isEmptyAnswer: true});
+		component.chosenAnswer = MockStandardAnswer({ isEmptyAnswer: true });
 		component.isEmptyAnswer = true;
 		fixture.detectChanges();
 

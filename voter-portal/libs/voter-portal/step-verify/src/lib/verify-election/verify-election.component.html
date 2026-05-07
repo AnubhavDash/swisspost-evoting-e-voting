@@ -3,19 +3,19 @@
   -->
 
 <vp-accordion-election
-	[electionInformation]="electionInformation"
+	[electionInformation]="electionInformation()"
 	[headingLevel]="4"
 >
 	<ng-template #listTemplate>
 		<vp-answer-list
 			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation"
+			[electionInformation]="electionInformation()"
 		/>
 	</ng-template>
 	<ng-template #candidateTemplate let-emptyPosition="emptyPosition">
 		<vp-answer-candidate
 			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation"
+			[electionInformation]="electionInformation()"
 			[emptyPosition]="emptyPosition"
 			[headingLevel]="6"
 		/>

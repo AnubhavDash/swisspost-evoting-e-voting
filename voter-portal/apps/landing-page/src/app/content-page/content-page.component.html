@@ -3,6 +3,6 @@
   -->
 <vp-mode-element>
 	@for (contentElement of contentConfiguration | async; track $index) {
-		<vp-content-element [contentElement]="contentElement"></vp-content-element>
+		<vp-content-element [contentElement]="contentElement" />
 	}
 </vp-mode-element>

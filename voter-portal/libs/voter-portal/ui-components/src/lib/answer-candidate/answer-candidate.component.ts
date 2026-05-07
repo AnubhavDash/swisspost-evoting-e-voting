@@ -5,31 +5,44 @@ import {
 	AfterContentInit,
 	Component,
 	inject,
-	Input,
+	input,
 	Signal,
 } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { TranslatePipe } from '@ngx-translate/core';
+import {
+	DynamicHeadingComponent,
+	IconComponent,
+} from '@vp/shared-ui-components';
+import { getCandidateShortChoiceReturnCode } from '@vp/voter-portal-ui-state';
 import { CandidateShortChoiceReturnCode } from '@vp/voter-portal-util-types';
 import {
 	Candidate,
 	ElectionInformation,
 	ElectionInformationAnswers,
 	EmptyPosition,
+	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { getCandidateShortChoiceReturnCode } from '@vp/voter-portal-ui-state';
-import { Store } from '@ngrx/store';
+import { AnswerComponent } from '../answer/answer.component';
 
 @Component({
 	selector: 'vp-answer-candidate',
 	templateUrl: './answer-candidate.component.html',
-	standalone: false,
+	imports: [
+		AnswerComponent,
+		DynamicHeadingComponent,
+		IconComponent,
+		TranslatePipe,
+		TranslateTextPipe,
+	],
 })
 export class AnswerCandidateComponent implements AfterContentInit {
-	@Input({ required: true }) headingLevel!: number;
-	@Input({ required: true }) emptyPosition!: EmptyPosition;
-	@Input({ required: true }) electionInformation!: ElectionInformation;
-	@Input({ required: true }) electionInformationAnswers:
-		| ElectionInformationAnswers
-		| undefined;
+	readonly headingLevel = input.required<number>();
+	readonly emptyPosition = input.required<EmptyPosition>();
+	readonly electionInformation = input.required<ElectionInformation>();
+	readonly electionInformationAnswers = input.required<
+		ElectionInformationAnswers | undefined
+	>();
 
 	candidate?: Candidate;
 	writeIn?: string;
@@ -41,7 +54,7 @@ export class AnswerCandidateComponent implements AfterContentInit {
 	private readonly store = inject(Store);
 
 	get isAnswerUnknown(): boolean {
-		return !this.electionInformationAnswers;
+		return !this.electionInformationAnswers();
 	}
 
 	get isPositionEmpty(): boolean | undefined {
@@ -50,38 +63,39 @@ export class AnswerCandidateComponent implements AfterContentInit {
 	}
 
 	get numberOfMandates(): number {
-		return this.electionInformation.election.numberOfMandates;
+		return this.electionInformation().election.numberOfMandates;
 	}
 
 	get positionOnList(): number {
-		return this.emptyPosition.positionOnList;
+		return this.emptyPosition().positionOnList;
 	}
 
 	ngAfterContentInit() {
 		const electionIdentification =
-			this.electionInformation.election.electionIdentification;
-		const positionOnList = this.emptyPosition.positionOnList;
+			this.electionInformation().election.electionIdentification;
+		const positionOnList = this.emptyPosition().positionOnList;
 		this.candidateShortChoiceReturnCode = this.store.selectSignal(
 			getCandidateShortChoiceReturnCode(electionIdentification, positionOnList),
 		);
 
-		if (!this.electionInformationAnswers) return;
+		const electionInformationAnswers = this.electionInformationAnswers();
+		if (!electionInformationAnswers) return;
 
-		const answerIndex = this.emptyPosition.positionOnList - 1;
+		const answerIndex = this.emptyPosition().positionOnList - 1;
 
-		if (this.electionInformationAnswers.chosenWriteIns) {
+		if (electionInformationAnswers.chosenWriteIns) {
 			const chosenWriteIn =
-				this.electionInformationAnswers.chosenWriteIns[answerIndex];
+				electionInformationAnswers.chosenWriteIns[answerIndex];
 			if (chosenWriteIn?.writeIn) this.writeIn = chosenWriteIn.writeIn;
 		}
 
 		if (this.writeIn) return;
 
 		const chosenCandidate =
-			this.electionInformationAnswers.chosenCandidates[answerIndex];
+			electionInformationAnswers.chosenCandidates[answerIndex];
 		this.candidate =
 			chosenCandidate &&
-			this.electionInformation.candidates.find((candidate) => {
+			this.electionInformation().candidates.find((candidate) => {
 				return (
 					candidate.candidateIdentification ===
 					chosenCandidate.candidateIdentification

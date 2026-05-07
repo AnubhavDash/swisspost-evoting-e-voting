@@ -2,6 +2,10 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <p
-		[innerHTML]="element.text | translateText | markdown: { allowLinks: true, allowBlock: true }"
-		class="text-break"
+	[innerHTML]="
+		element().text
+			| translateText
+			| markdown: { allowLinks: true, allowBlock: true }
+	"
+	class="text-break"
 ></p>

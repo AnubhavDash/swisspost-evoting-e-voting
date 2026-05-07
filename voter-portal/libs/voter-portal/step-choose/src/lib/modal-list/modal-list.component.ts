@@ -1,22 +1,44 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Candidate, List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+	FormControl,
+	FormGroup,
+	FormsModule,
+	ReactiveFormsModule,
+} from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import {
+	Candidate,
+	List,
+	SortByPipe,
+	TranslateTextPipe,
+} from 'e-voting-libraries-ui-kit';
+import { ModalListSelectorComponent } from '../modal-list-selector/modal-list-selector.component';
 
 @Component({
 	selector: 'vp-modal-list',
 	templateUrl: './modal-list.component.html',
 	providers: [TranslateTextPipe],
-	standalone: false,
+	imports: [
+		ReactiveFormsModule,
+		FormsModule,
+		ClearableInputComponent,
+		IconComponent,
+		ModalListSelectorComponent,
+		TranslatePipe,
+		SortByPipe,
+	],
 })
 export class ModalListComponent implements OnInit {
-	@Input({ required: true }) lists!: List[];
-	@Input({ required: true }) candidates!: Candidate[];
-	@Input({ required: true }) chosenList!: List | undefined;
+	lists!: List[];
+	candidates!: Candidate[];
+	chosenList!: List | undefined;
 	readonly activeModal = inject(NgbActiveModal);
 	readonly filter = new FormGroup({
 		displayListLine1: new FormControl<string>('', { nonNullable: true }),

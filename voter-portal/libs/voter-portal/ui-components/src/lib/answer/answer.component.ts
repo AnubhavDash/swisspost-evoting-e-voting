@@ -6,20 +6,21 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	ElementRef,
-	HostBinding,
 	HostListener,
 	inject,
-	Input,
+	input,
 } from '@angular/core';
 
 @Component({
 	selector: 'vp-answer',
-	standalone: false,
 	template: ` <ng-content /> `,
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		'[class.active]': 'isActive()',
+	},
 })
 export class AnswerComponent implements AfterContentInit {
-	@HostBinding('class.active') @Input() isActive?: boolean;
+	readonly isActive = input<boolean>();
 
 	formControl: HTMLInputElement | null = null;
 	private readonly el = inject(ElementRef);

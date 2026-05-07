@@ -11,7 +11,6 @@ import {
 
 @Directive({
 	selector: '[vpTranslationList]',
-	standalone: false,
 })
 export class TranslationListTestingDirective {
 	private readonly templateRef = inject<

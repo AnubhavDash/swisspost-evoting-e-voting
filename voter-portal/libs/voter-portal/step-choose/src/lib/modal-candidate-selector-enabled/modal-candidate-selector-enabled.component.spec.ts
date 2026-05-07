@@ -1,16 +1,16 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { ChangeDetectorRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ModalCandidateSelectorEnabledComponent } from './modal-candidate-selector-enabled.component';
-import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
-import { TranslatePipe } from '@ngx-translate/core';
-import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
-import { MockCandidate } from '@vp/shared-util-testing';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { IconComponent } from '@vp/shared-ui-components';
 import { By } from '@angular/platform-browser';
-import { ChangeDetectorRef } from "@angular/core";
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { MockCandidate } from '@vp/shared-util-testing';
+import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
+import { ModalCandidateSelectorEnabledComponent } from './modal-candidate-selector-enabled.component';
 
 describe('ModalCandidateSelectorEnabledComponent', () => {
 	let component: ModalCandidateSelectorEnabledComponent;
@@ -38,7 +38,8 @@ describe('ModalCandidateSelectorEnabledComponent', () => {
 		fixture = TestBed.createComponent(ModalCandidateSelectorEnabledComponent);
 		component = fixture.componentInstance;
 
-		component.candidate = MockCandidate();
+		fixture.componentRef.setInput('candidate', MockCandidate());
+		fixture.componentRef.setInput('isAlreadySelected', false);
 
 		detectChanges();
 	});
@@ -60,7 +61,7 @@ describe('ModalCandidateSelectorEnabledComponent', () => {
 	});
 
 	it('should display the "Accumulate" button when candidate is already selected', () => {
-		component.isAlreadySelected = true;
+		fixture.componentRef.setInput('isAlreadySelected', true);
 
 		detectChanges();
 
@@ -71,7 +72,7 @@ describe('ModalCandidateSelectorEnabledComponent', () => {
 	});
 
 	it('should display the "Select" button when candidate is not already selected', () => {
-		component.isAlreadySelected = false;
+		fixture.componentRef.setInput('isAlreadySelected', false);
 
 		detectChanges();
 
@@ -83,6 +84,6 @@ describe('ModalCandidateSelectorEnabledComponent', () => {
 
 	it('should call selectCandidate() and close modal with candidate when button is clicked', () => {
 		getButton().nativeElement.click();
-		expect(modalClose).toHaveBeenNthCalledWith(1, component.candidate);
+		expect(modalClose).toHaveBeenNthCalledWith(1, component.candidate());
 	});
 });

@@ -4,6 +4,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
 	getDefinedBackendError,
 	getDefinedShortChoiceReturnCodes,
@@ -14,7 +15,7 @@ import { take } from 'rxjs/operators';
 @Component({
 	selector: 'vp-progress',
 	templateUrl: './send-vote-modal.component.html',
-	standalone: false,
+	imports: [TranslatePipe],
 })
 export class SendVoteModalComponent implements OnInit {
 	private readonly store = inject(Store);

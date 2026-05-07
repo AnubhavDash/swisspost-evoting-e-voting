@@ -1,20 +1,39 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {DebugElement} from '@angular/core';
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators,} from '@angular/forms';
-import {By} from '@angular/platform-browser';
-import {NgbDatepickerModule} from '@ng-bootstrap/ng-bootstrap';
-import {TranslateModule} from '@ngx-translate/core';
-import {MockComponent, MockModule, MockProvider} from 'ng-mocks';
-import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
-import {MockTranslateServiceProvider, RandomString} from '@vp/shared-util-testing';
-import {ExtendedFactorComponent} from './extended-factor.component';
-import {UiComponentsModule} from '@vp/voter-portal-ui-components';
-import {ConfigurationService} from '@vp/voter-portal-ui-services';
-import {ExtendedAuthenticationFactorType} from '@vp/voter-portal-util-types';
-import {IconComponent} from "@vp/shared-ui-components";
+import { DebugElement } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+	FormControl,
+	FormGroup,
+	FormsModule,
+	ReactiveFormsModule,
+	Validators,
+} from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockTranslateServiceProvider,
+	RandomString,
+} from '@vp/shared-util-testing';
+import {
+	BackendErrorComponent,
+	ClearableInputComponent,
+} from '@vp/voter-portal-ui-components';
+import { ConditionallyDescribedByDirective } from '@vp/voter-portal-ui-directives';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import { ExtendedAuthenticationFactorType } from '@vp/voter-portal-util-types';
+import {
+	MockComponent,
+	MockDirective,
+	MockModule,
+	MockPipe,
+	MockProvider,
+} from 'ng-mocks';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
+import { ExtendedFactorComponent } from './extended-factor.component';
 
 describe('ExtendedFactorComponent', () => {
 	let component: ExtendedFactorComponent;
@@ -34,21 +53,26 @@ describe('ExtendedFactorComponent', () => {
 			imports: [
 				FormsModule,
 				ReactiveFormsModule,
-				MockModule(UiComponentsModule),
-				MockModule(NgbDatepickerModule),
 				NgxMaskDirective,
+				ExtendedFactorComponent,
+				MockModule(NgbDatepickerModule),
+				MockComponent(ClearableInputComponent),
 				MockComponent(IconComponent),
-				TranslateModule,
+				MockComponent(BackendErrorComponent),
+				MockDirective(ConditionallyDescribedByDirective),
+				MockPipe(TranslatePipe),
 			],
-			declarations: [ExtendedFactorComponent],
 			providers: [
 				MockProvider(ConfigurationService),
 				provideNgxMask(),
-				MockTranslateServiceProvider({
-					FR: {
-						datepicker: {placeholder: 'dd.mm.yyyy'},
-					}
-				}, 'FR'),
+				MockTranslateServiceProvider(
+					{
+						FR: {
+							datepicker: { placeholder: 'dd.mm.yyyy' },
+						},
+					},
+					'FR',
+				),
 			],
 		}).compileComponents();
 	});
@@ -56,12 +80,13 @@ describe('ExtendedFactorComponent', () => {
 	beforeEach(() => {
 		fixture = TestBed.createComponent(ExtendedFactorComponent);
 		component = fixture.componentInstance;
-		component.voterForm = getContestFormGroup();
-		component.formSubmitted = false;
+		fixture.componentRef.setInput('voterForm', getContestFormGroup());
+		fixture.componentRef.setInput('formSubmitted', false);
 	});
 
 	it('should not crash if there is no extended factor', () => {
-		component.configuration.extendedAuthenticationFactorType = '' as ExtendedAuthenticationFactorType;
+		component.configuration.extendedAuthenticationFactorType =
+			'' as ExtendedAuthenticationFactorType;
 		fixture.detectChanges();
 		const divs = fixture.debugElement.queryAll(By.css('div'));
 		expect(divs.length).toBe(0);
@@ -73,7 +98,8 @@ describe('ExtendedFactorComponent', () => {
 		};
 
 		beforeEach(() => {
-			component.configuration.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.BirthDate;
+			component.configuration.extendedAuthenticationFactorType =
+				ExtendedAuthenticationFactorType.BirthDate;
 			fixture.detectChanges();
 			dateOfBirthInput = fixture.debugElement.query(By.css('#dateOfBirth'));
 			yearOfBirthInput = fixture.debugElement.query(By.css('#yearOfBirth'));
@@ -92,13 +118,13 @@ describe('ExtendedFactorComponent', () => {
 		});
 
 		it('should show validation error "dateOfBirth-required" if form is submitted and invalid', () => {
-			component.formSubmitted = true;
+			fixture.componentRef.setInput('formSubmitted', true);
 			fixture.detectChanges();
 			expect(getDobRequiredAlert()).toBeTruthy();
 		});
 
 		it('should not show validation error "dateOfBirth-required" if form is submitted and valid', () => {
-			component.formSubmitted = true;
+			fixture.componentRef.setInput('formSubmitted', true);
 			component.extendedFactor.setValue('01011975');
 
 			fixture.detectChanges();
@@ -123,7 +149,8 @@ describe('ExtendedFactorComponent', () => {
 		};
 
 		beforeEach(() => {
-			component.configuration.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.BirthYear;
+			component.configuration.extendedAuthenticationFactorType =
+				ExtendedAuthenticationFactorType.BirthYear;
 			fixture.detectChanges();
 			dateOfBirthInput = fixture.debugElement.query(By.css('#dateOfBirth'));
 			yearOfBirthInput = fixture.debugElement.query(By.css('#yearOfBirth'));
@@ -142,13 +169,13 @@ describe('ExtendedFactorComponent', () => {
 		});
 
 		it('should show validation error "yearOfBirth-required" if form is submitted and invalid', () => {
-			component.formSubmitted = true;
+			fixture.componentRef.setInput('formSubmitted', true);
 			fixture.detectChanges();
 			expect(getYobRequiredAlert()).toBeTruthy();
 		});
 
 		it('should not show validation error "yearOfBirth-required" if form is submitted and valid', () => {
-			component.formSubmitted = true;
+			fixture.componentRef.setInput('formSubmitted', true);
 			component.extendedFactor.setValue('1975');
 			fixture.detectChanges();
 			expect(getYobRequiredAlert()).toBeFalsy();
@@ -169,7 +196,8 @@ describe('ExtendedFactorComponent', () => {
 
 	describe('eGov token', () => {
 		beforeEach(() => {
-			component.configuration.extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.EGovToken;
+			component.configuration.extendedAuthenticationFactorType =
+				ExtendedAuthenticationFactorType.EGovToken;
 			fixture.detectChanges();
 		});
 

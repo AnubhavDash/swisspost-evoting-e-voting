@@ -1,40 +1,53 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { NgClass } from '@angular/common';
 import {
 	AfterContentInit,
 	ChangeDetectionStrategy,
 	Component,
 	DestroyRef,
-	EventEmitter,
 	inject,
-	Input,
-	Output,
+	input,
+	output,
 } from '@angular/core';
-import { ConfirmationModalConfig, FormGroupFrom } from '@vp/voter-portal-util-types';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { AnswerComponent } from '@vp/voter-portal-ui-components';
+import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
+import {
+	ConfirmationModalConfig,
+	FormGroupFrom,
+} from '@vp/voter-portal-util-types';
 import {
 	ChosenList,
 	ElectionInformation,
 	List,
+	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ChooseFormService } from '../choose-form.service';
 import { filter } from 'rxjs/operators';
+import { ChooseFormService } from '../choose-form.service';
 import { ModalListComponent } from '../modal-list/modal-list.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
 
 @Component({
 	selector: 'vp-choose-election-list',
 	templateUrl: './choose-election-list.component.html',
 	providers: [ChooseFormService],
-	standalone: false,
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		AnswerComponent,
+		NgClass,
+		IconComponent,
+		TranslatePipe,
+		TranslateTextPipe,
+	],
 })
 export class ChooseElectionListComponent implements AfterContentInit {
-	@Input({ required: true }) electionInformation!: ElectionInformation;
-	@Input({ required: true }) chosenCandidateCount!: number;
-	@Output() listSelected: EventEmitter<List> = new EventEmitter();
+	readonly electionInformation = input.required<ElectionInformation>();
+	readonly chosenCandidateCount = input.required<number>();
+	readonly listSelected = output<List | undefined>();
 
 	chosenList?: List;
 	chosenListFormGroup!: FormGroupFrom<ChosenList>;
@@ -48,7 +61,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
 	ngAfterContentInit(): void {
 		this.chosenListFormGroup = this.chooseFormService.createChosenListFormGroup(
-			this.electionInformation,
+			this.electionInformation(),
 		);
 		this.observeChosenListChange();
 	}
@@ -70,15 +83,15 @@ export class ChooseElectionListComponent implements AfterContentInit {
 		const modalRef = this.modalService.open(ModalListComponent, modalOptions);
 
 		Object.assign(modalRef.componentInstance, {
-			lists: this.electionInformation.lists,
-			candidates: this.electionInformation.candidates,
+			lists: this.electionInformation().lists,
+			candidates: this.electionInformation().candidates,
 			chosenList: this.chosenList,
 		});
 
 		modalRef.result
 			.then((chosenList: List) => {
 				const showConfirmModal: boolean =
-					this.chosenList !== undefined || this.chosenCandidateCount > 0;
+					this.chosenList !== undefined || this.chosenCandidateCount() > 0;
 				if (showConfirmModal) {
 					this.confirmListChange(chosenList);
 				} else {
@@ -121,15 +134,16 @@ export class ChooseElectionListComponent implements AfterContentInit {
 		listIdentification.valueChanges
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((listIdentification) => {
+				const electionInformation = this.electionInformation();
 				if (
 					listIdentification ===
-					this.electionInformation.emptyList.listIdentification
+					electionInformation.emptyList.listIdentification
 				) {
 					this.chosenList = undefined;
 					return;
 				}
 
-				this.chosenList = this.electionInformation.lists.find(
+				this.chosenList = electionInformation.lists.find(
 					(list) => list.listIdentification === listIdentification,
 				);
 			});

@@ -1,15 +1,15 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {By} from '@angular/platform-browser';
-import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
-import {TranslateModule} from '@ngx-translate/core';
-import {MockTranslateServiceProvider} from '@vp/shared-util-testing';
-import {MockDirective, MockProvider} from 'ng-mocks';
-import {TranslationListDirective} from "@vp/voter-portal-ui-directives";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { MockTranslateServiceProvider } from '@vp/shared-util-testing';
+import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
+import { MockDirective, MockProvider } from 'ng-mocks';
 
-import {ConfirmationModalComponent} from './confirmation-modal.component';
+import { ConfirmationModalComponent } from './confirmation-modal.component';
 
 describe('ConfirmationModalComponent', () => {
 	let component: ConfirmationModalComponent;
@@ -23,10 +23,13 @@ describe('ConfirmationModalComponent', () => {
 
 		await TestBed.configureTestingModule({
 			imports: [TranslateModule],
-			declarations: [ConfirmationModalComponent, MockDirective(TranslationListDirective)],
+			declarations: [
+				ConfirmationModalComponent,
+				MockDirective(TranslationListDirective),
+			],
 			providers: [
-				MockProvider(NgbActiveModal, {dismiss, close}),
-				MockTranslateServiceProvider({})
+				MockProvider(NgbActiveModal, { dismiss, close }),
+				MockTranslateServiceProvider({}),
 			],
 		}).compileComponents();
 	});
@@ -109,7 +112,7 @@ describe('ConfirmationModalComponent', () => {
 
 			fixture.detectChanges();
 
-			expect(cancelButton.textContent).toBe(cancelLabel);
+			expect(cancelButton.textContent?.trim()).toBe(cancelLabel);
 		});
 
 		it('should call the "close" method with true when the confirm button is clicked', () => {

@@ -1,20 +1,28 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
 	AfterContentInit,
 	ChangeDetectionStrategy,
 	Component,
 	DestroyRef,
 	ElementRef,
-	EventEmitter,
 	inject,
-	Input,
+	input,
 	OnChanges,
-	Output,
+	output,
 	SimpleChanges,
-	ViewChild,
+	viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { AnswerComponent } from '@vp/voter-portal-ui-components';
+import { ConditionallyDescribedByDirective } from '@vp/voter-portal-ui-directives';
+import { getAccumulation, isEligible } from '@vp/voter-portal-util-helpers';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
 import {
 	Candidate,
@@ -24,39 +32,48 @@ import {
 	ElectionInformation,
 	EmptyPosition,
 	TranslatableText,
+	TranslateTextPipe,
 	WriteInPosition,
 } from 'e-voting-libraries-ui-kit';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChooseElectionCandidateWriteInComponent } from '../choose-election-candidate-write-in/choose-election-candidate-write-in.component';
 import { ChooseFormService } from '../choose-form.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
-import { getAccumulation, isEligible } from '@vp/voter-portal-util-helpers';
-import { FormControl } from '@angular/forms';
 
 @Component({
 	selector: 'vp-choose-election-candidate',
 	templateUrl: './choose-election-candidate.component.html',
 	providers: [ChooseFormService],
-	standalone: false,
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		AnswerComponent,
+		ChooseElectionCandidateWriteInComponent,
+		NgTemplateOutlet,
+		NgClass,
+		ConditionallyDescribedByDirective,
+		IconComponent,
+		TranslatePipe,
+		TranslateTextPipe,
+	],
 })
 export class ChooseElectionCandidateComponent
 	implements AfterContentInit, OnChanges
 {
-	@ViewChild('clearButton') clearButton?: ElementRef<HTMLButtonElement>;
-	@ViewChild('selectionButton') selectionButton?: ElementRef<HTMLButtonElement>;
-	@Input({ required: true }) electionInformation!: ElectionInformation;
-	@Input({ required: true }) emptyPosition!: EmptyPosition;
-	@Input({ required: true }) nextAvailablePosition!: number;
-	@Input({ required: true })
-	candidatesChosenInCurrentElection!: ChosenCandidate[];
-	@Input({ required: true }) candidatesChosenInPrimaryElection!:
-		| Array<ChosenCandidate>
-		| undefined;
-	@Input({ required: true }) writeInsChosenInPrimaryElection!:
-		| Array<ChosenWriteIn>
-		| undefined;
-	@Output() candidateAccumulated: EventEmitter<Candidate> = new EventEmitter();
+	readonly clearButton =
+		viewChild<ElementRef<HTMLButtonElement>>('clearButton');
+	readonly selectionButton =
+		viewChild<ElementRef<HTMLButtonElement>>('selectionButton');
+	readonly electionInformation = input.required<ElectionInformation>();
+	readonly emptyPosition = input.required<EmptyPosition>();
+	readonly nextAvailablePosition = input.required<number>();
+	readonly candidatesChosenInCurrentElection =
+		input.required<ChosenCandidate[]>();
+	readonly candidatesChosenInPrimaryElection = input.required<
+		Array<ChosenCandidate> | undefined
+	>();
+	readonly writeInsChosenInPrimaryElection = input.required<
+		Array<ChosenWriteIn> | undefined
+	>();
+	readonly candidateAccumulated = output<Candidate>();
 
 	chosenCandidateFormGroup!: FormGroupFrom<ChosenCandidate>;
 	chosenCandidate?: Candidate;
@@ -72,19 +89,19 @@ export class ChooseElectionCandidateComponent
 	private readonly destroyRef = inject(DestroyRef);
 
 	get headingLevel(): number {
-		return this.electionInformation.lists.length === 0 ? 3 : 4;
+		return this.electionInformation().lists.length === 0 ? 3 : 4;
 	}
 
 	get positionOnList(): number {
-		return this.emptyPosition.positionOnList;
+		return this.emptyPosition().positionOnList;
 	}
 
 	get numberOfMandates(): number {
-		return this.electionInformation.election.numberOfMandates;
+		return this.electionInformation().election.numberOfMandates;
 	}
 
 	get electionIdentification(): string {
-		return this.electionInformation.election.electionIdentification;
+		return this.electionInformation().election.electionIdentification;
 	}
 
 	get isPositionEmpty(): boolean {
@@ -100,14 +117,14 @@ export class ChooseElectionCandidateComponent
 	get isMaximumAccumulationReached(): boolean {
 		return (
 			this.candidateAccumulation ===
-			this.electionInformation.election.candidateAccumulation
+			this.electionInformation().election.candidateAccumulation
 		);
 	}
 
 	get isAccumulationPossible(): boolean {
 		return (
 			this.isCandidateEligible &&
-			this.nextAvailablePosition >= 0 &&
+			this.nextAvailablePosition() >= 0 &&
 			!this.isMaximumAccumulationReached
 		);
 	}
@@ -126,14 +143,15 @@ export class ChooseElectionCandidateComponent
 	ngAfterContentInit() {
 		this.chosenCandidateFormGroup =
 			this.chooseFormService.createChosenCandidateFormGroup(
-				this.electionInformation,
+				this.electionInformation(),
 			);
 		this.updateChosenCandidateWhenFromValueChanges();
 
-		if (this.electionInformation.election.writeInsAllowed) {
+		const electionInformation = this.electionInformation();
+		if (electionInformation.election.writeInsAllowed) {
 			this.chosenWriteInFormGroup =
 				this.chooseFormService.createChosenWriteInFormGroup(
-					this.electionInformation,
+					electionInformation,
 					this.positionOnList,
 				);
 			this.updateChosenWriteInWhenFromValueChanges();
@@ -151,10 +169,12 @@ export class ChooseElectionCandidateComponent
 		);
 
 		Object.assign(modalRef.componentInstance, {
-			electionInformation: this.electionInformation,
+			electionInformation: this.electionInformation(),
 			chosenCandidate: this.chosenCandidate,
-			candidatesChosenInCurrentElection: this.candidatesChosenInCurrentElection,
-			candidatesChosenInPrimaryElection: this.candidatesChosenInPrimaryElection,
+			candidatesChosenInCurrentElection:
+				this.candidatesChosenInCurrentElection(),
+			candidatesChosenInPrimaryElection:
+				this.candidatesChosenInPrimaryElection(),
 		});
 
 		modalRef.result
@@ -200,12 +220,15 @@ export class ChooseElectionCandidateComponent
 	}
 
 	accumulateCandidate() {
+		if (!this.chosenCandidate) return;
+
 		this.candidateAccumulated.emit(this.chosenCandidate);
 		this.isFeedbackShown = { accumulation: true };
 
 		setTimeout(() => {
-			if (!this.isMaximumAccumulationReached || !this.clearButton) return;
-			this.clearButton.nativeElement.focus();
+			const clearButton = this.clearButton();
+			if (!this.isMaximumAccumulationReached || !clearButton) return;
+			clearButton.nativeElement.focus();
 		});
 	}
 
@@ -216,8 +239,9 @@ export class ChooseElectionCandidateComponent
 		this.isFeedbackShown = { deletion: true };
 
 		setTimeout(() => {
-			if (this.selectionButton) {
-				this.selectionButton.nativeElement.focus();
+			const selectionButton = this.selectionButton();
+			if (selectionButton) {
+				selectionButton.nativeElement.focus();
 			}
 		});
 	}
@@ -238,7 +262,7 @@ export class ChooseElectionCandidateComponent
 					return;
 				}
 
-				this.chosenCandidate = this.electionInformation.candidates.find(
+				this.chosenCandidate = this.electionInformation().candidates.find(
 					(candidate) => {
 						return (
 							candidate.candidateIdentification === candidateIdentification
@@ -265,7 +289,7 @@ export class ChooseElectionCandidateComponent
 				}
 
 				this.chosenWriteInPosition =
-					this.electionInformation.writeInPositions[this.positionOnList - 1];
+					this.electionInformation().writeInPositions[this.positionOnList - 1];
 			});
 	}
 
@@ -280,7 +304,7 @@ export class ChooseElectionCandidateComponent
 
 		this.isCandidateEligible = isEligible(
 			this.chosenCandidate,
-			this.candidatesChosenInPrimaryElection,
+			this.candidatesChosenInPrimaryElection(),
 		);
 
 		if (!this.isCandidateEligible) this.chosenCandidateFormGroup.reset();
@@ -297,7 +321,7 @@ export class ChooseElectionCandidateComponent
 
 		this.candidateAccumulation = getAccumulation(
 			this.chosenCandidate,
-			this.candidatesChosenInCurrentElection,
+			this.candidatesChosenInCurrentElection(),
 		);
 	}
 }

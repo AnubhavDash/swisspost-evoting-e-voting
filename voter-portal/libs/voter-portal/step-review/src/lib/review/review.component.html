@@ -6,7 +6,7 @@
 	{{ 'review.main.reviewandseal' | translate }}
 </h1>
 
-<vp-backenderror class="sticky-top pt-1"></vp-backenderror>
+<vp-backenderror class="sticky-top pt-1" />
 
 <h2>
 	{{ 'review.main.review' | translate }}
@@ -47,7 +47,7 @@
 	class="alert alert-primary d-flex align-items-start gap-3"
 	id="review-main-warning-aftersealingnochange"
 >
-	<vp-icon name="info-circle-fill"></vp-icon>
+	<vp-icon name="info-circle-fill" />
 	<div>
 		<ng-container
 			*vpTranslationList="
@@ -69,7 +69,7 @@
 		id="btn_seal_vote"
 		type="button"
 	>
-		<vp-icon name="lock"></vp-icon>
+		<vp-icon name="lock" />
 		{{ 'review.main.sealballot' | translate }}
 	</button>
 
@@ -79,7 +79,7 @@
 		routerLink="/choose"
 		type="button"
 	>
-		<vp-icon name="pencil-fill"></vp-icon>
+		<vp-icon name="pencil-fill" />
 		<span>{{ 'review.main.changechoices' | translate }}</span>
 	</button>
 </vp-footer>

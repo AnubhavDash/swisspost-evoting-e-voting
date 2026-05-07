@@ -5,16 +5,20 @@
 	<ol id="voting-progress-stepper" class="stepper">
 		@for (step of steps; track step; let i = $index) {
 			<li
-					[attr.aria-current]="step === currentStep ? 'step' : undefined"
-					[attr.aria-live]="step === currentStep ? 'polite' : undefined"
-					[attr.tabindex]="step === currentStep ? -1 : undefined"
-					class="stepper-item"
+				[attr.aria-current]="step === currentStep ? 'step' : undefined"
+				[attr.aria-live]="step === currentStep ? 'polite' : undefined"
+				[attr.tabindex]="step === currentStep ? -1 : undefined"
+				class="stepper-item"
 			>
-
 				<div class="stepper-indicator">
-					<span class="visually-hidden">{{ 'stepper.stepindex' | translate: {index: i + 1} }}</span>
+					<span class="visually-hidden">{{
+						'stepper.stepindex' | translate: { index: i + 1 }
+					}}</span>
 					@if (currentStepIndex && i < currentStepIndex) {
-						<vp-icon name="check-lg" [label]="'stepper.completed' | translate"></vp-icon>
+						<vp-icon
+							name="check-lg"
+							[label]="'stepper.completed' | translate"
+						/>
 					} @else {
 						<span aria-hidden="true">{{ i + 1 }}</span>
 					}
@@ -22,7 +26,7 @@
 
 				<div class="stepper-symbol">
 					@if (votingStepSymbol[step]; as symbol) {
-						<vp-icon [name]="symbol"/>
+						<vp-icon [name]="symbol" />
 					}
 				</div>
 

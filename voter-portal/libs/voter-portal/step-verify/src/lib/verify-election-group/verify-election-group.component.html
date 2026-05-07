@@ -2,12 +2,12 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 @for (
-	electionInformation of electionTexts.electionsInformation
+	electionInformation of electionTexts().electionsInformation
 		| sortBy: 'election.electionPosition';
 	track $index
 ) {
 	<vp-verify-election
-		[electionGroupIdentification]="electionTexts.electionGroupIdentification"
+		[electionGroupIdentification]="electionTexts().electionGroupIdentification"
 		[electionInformation]="electionInformation"
 	/>
 }

@@ -1,15 +1,15 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { ChooseElectionGroupComponent } from './choose-election-group.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
-import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { mockSortBy } from '@vp/shared-util-testing';
-import { ChooseFormService } from '../choose-form.service';
 import { ElectionTexts, SortByPipe } from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
+import { ChooseElectionComponent } from '../choose-election/choose-election.component';
+import { ChooseFormService } from '../choose-form.service';
+import { ChooseElectionGroupComponent } from './choose-election-group.component';
 
 const MockChooseFormService = {
 	createElectionAnswersFormGroup: jest.fn().mockReturnValue(new FormGroup({})),
@@ -38,14 +38,14 @@ describe('ChooseElectionGroupComponent', () => {
 		fixture = TestBed.createComponent(ChooseElectionGroupComponent);
 		component = fixture.componentInstance;
 
-		component.electionTexts = {
+		fixture.componentRef.setInput('electionTexts', {
 			electionGroupIdentification: 'test-election-group-id',
 			electionGroupPosition: 1,
 			electionsInformation: [
 				{ election: { electionPosition: 1 } },
 				{ election: { electionPosition: 2 } },
 			],
-		} as ElectionTexts;
+		} as ElectionTexts);
 
 		fixture.detectChanges();
 	});
@@ -59,7 +59,7 @@ describe('ChooseElectionGroupComponent', () => {
 			By.css('vp-choose-election'),
 		);
 		expect(chooseElectionComponents.length).toBe(
-			component.electionTexts.electionsInformation.length,
+			component.electionTexts().electionsInformation.length,
 		);
 	});
 });

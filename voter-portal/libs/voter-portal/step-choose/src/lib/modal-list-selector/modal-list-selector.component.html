@@ -4,7 +4,7 @@
 <div class="row flex-column gap-2 flex-sm-row gap-sm-0">
 	<div class="col">
 		<h3 class="list--name h6 mb-1 fw-normal">
-			<span>{{ list.displayListLine1 | translateText }}</span>
+			<span>{{ list().displayListLine1 | translateText }}</span>
 		</h3>
 
 		<button
@@ -13,9 +13,7 @@
 			class="btn btn-sm btn-link align-with-text mt-1"
 			type="button"
 		>
-			<vp-icon
-				[name]="areDetailsCollapsed ? 'chevron-down' : 'chevron-up'"
-			></vp-icon>
+			<vp-icon [name]="areDetailsCollapsed ? 'chevron-down' : 'chevron-up'" />
 			<span>{{ 'listselection.listresult.details' | translate }}</span>
 		</button>
 	</div>
@@ -27,13 +25,13 @@
 			id="select-list"
 			type="button"
 		>
-			<vp-icon name="check2"></vp-icon>
+			<vp-icon name="check2" />
 			<span aria-hidden="true">{{
 				'listselection.listresult.select' | translate
 			}}</span>
 			<span class="visually-hidden">
 				{{ 'listselection.listresult.select.screenreader' | translate }}
-				{{ list.displayListLine1 | translateText }}
+				{{ list().displayListLine1 | translateText }}
 			</span>
 		</button>
 	</div>
@@ -48,11 +46,11 @@
 			) {
 				<li>{{ listCandidate.displayCandidateLine1 | translateText }}</li>
 			}
-			@if (list.displayListLine2) {
-				<li>{{ list.displayListLine2 | translateText }}</li>
+			@if (list().displayListLine2; as displayListLine2) {
+				<li>{{ displayListLine2 | translateText }}</li>
 			}
-			@if (list.displayListLine3) {
-				<li>{{ list.displayListLine3 | translateText }}</li>
+			@if (list().displayListLine3; as displayListLine3) {
+				<li>{{ displayListLine3 | translateText }}</li>
 			}
 		</ul>
 	</div>

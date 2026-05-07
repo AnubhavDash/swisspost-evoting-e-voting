@@ -1,19 +1,24 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {Location} from '@angular/common';
-import {TestBed} from '@angular/core/testing';
-import {Router, RouterModule, RouterOutlet} from '@angular/router';
+import { Location } from '@angular/common';
+import { TestBed } from '@angular/core/testing';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
 
-import {routes} from './app-routing.module';
-import {LegalTermsComponent} from "@vp/voter-portal-step-legal-terms";
-import {MockComponent} from "ng-mocks";
-import {areLegalTermsAccepted, confirmDeactivationIfNeeded, isConfigLoaded, isElectionEventIdValid} from "@vp/voter-portal-ui-guards";
-import {VotingRoutePath} from "@vp/voter-portal-util-types";
-import {RandomElectionEventId, RandomString} from "@vp/shared-util-testing";
-import {Component} from "@angular/core";
-import {By} from "@angular/platform-browser";
-import {PageNotFoundComponent} from "./page-not-found/page-not-found.component";
+import { Component } from '@angular/core';
+import { By } from '@angular/platform-browser';
+import { RandomElectionEventId, RandomString } from '@vp/shared-util-testing';
+import { LegalTermsComponent } from '@vp/voter-portal-step-legal-terms';
+import {
+	areLegalTermsAccepted,
+	confirmDeactivationIfNeeded,
+	isConfigLoaded,
+	isElectionEventIdValid,
+} from '@vp/voter-portal-ui-guards';
+import { VotingRoutePath } from '@vp/voter-portal-util-types';
+import { MockComponent } from 'ng-mocks';
+import { routes } from './app.routes';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 jest.mock('@vp/voter-portal-ui-guards', () => ({
 	isConfigLoaded: jest.fn(),
@@ -25,26 +30,24 @@ jest.mock('@vp/voter-portal-ui-guards', () => ({
 @Component({
 	standalone: true,
 	imports: [RouterOutlet],
-	template: `
-		<router-outlet/>`
+	template: ` <router-outlet />`,
 })
-class MockAppComponent {
-}
+class MockAppComponent {}
 
 describe('AppRoutingModule', () => {
 	let router: Router;
 	let location: Location;
 	// all voting route paths except 'init' which required more complex path construction.
-	const votingRoutePaths = Object.values(VotingRoutePath).filter(votingRoutePath => votingRoutePath !== VotingRoutePath.Init);
+	const votingRoutePaths = Object.values(VotingRoutePath).filter(
+		(votingRoutePath) => votingRoutePath !== VotingRoutePath.Init,
+	);
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
-				MockComponent(PageNotFoundComponent)
-			],
+			declarations: [MockComponent(PageNotFoundComponent)],
 			imports: [
 				RouterModule.forRoot(routes),
-				MockComponent(LegalTermsComponent)
+				MockComponent(LegalTermsComponent),
 			],
 		}).compileComponents();
 
@@ -89,9 +92,11 @@ describe('AppRoutingModule', () => {
 	});
 
 	describe('areLegalTermsAccepted', () => {
-		const guardedSteps = votingRoutePaths.filter(votingRoutePath => votingRoutePath !== VotingRoutePath.LegalTerms);
+		const guardedSteps = votingRoutePaths.filter(
+			(votingRoutePath) => votingRoutePath !== VotingRoutePath.LegalTerms,
+		);
 
-		guardedSteps.forEach(step => {
+		guardedSteps.forEach((step) => {
 			it(`should prevent navigation to "${step}" when legal terms are not accepted`, async () => {
 				(areLegalTermsAccepted as jest.Mock).mockReturnValueOnce(false);
 				expect(await canActivate(step)).toBeFalsy();
@@ -105,7 +110,7 @@ describe('AppRoutingModule', () => {
 	});
 
 	describe('confirmDeactivationIfNeeded', () => {
-		votingRoutePaths.forEach(step => {
+		votingRoutePaths.forEach((step) => {
 			const path = step;
 
 			it(`should prevent navigation away from "${step}" when a confirmation is needed`, async () => {
@@ -133,7 +138,9 @@ describe('AppRoutingModule', () => {
 
 		fixture.detectChanges();
 
-		const myComponentDebugElement = fixture.debugElement.query(By.directive(PageNotFoundComponent));
+		const myComponentDebugElement = fixture.debugElement.query(
+			By.directive(PageNotFoundComponent),
+		);
 		expect(myComponentDebugElement).toBeTruthy();
 	});
 });

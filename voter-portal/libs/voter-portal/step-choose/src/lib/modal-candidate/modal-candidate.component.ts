@@ -7,14 +7,22 @@ import {
 	Component,
 	DestroyRef,
 	inject,
-	Input,
 	OnChanges,
 	signal,
 	SimpleChanges,
 	WritableSignal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+	FormControl,
+	FormGroup,
+	FormsModule,
+	ReactiveFormsModule,
+} from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormControl, FormGroup } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import {
 	Candidate,
 	ChosenCandidate,
@@ -23,23 +31,30 @@ import {
 	List,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
+import { ModalCandidateWriteInSelectorComponent } from '../modal-candidate-write-in-selector/modal-candidate-write-in-selector.component';
 
 @Component({
 	selector: 'vp-modal-candidate',
 	templateUrl: './modal-candidate.component.html',
 	providers: [TranslateTextPipe],
-	standalone: false,
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		ReactiveFormsModule,
+		FormsModule,
+		ClearableInputComponent,
+		IconComponent,
+		ModalCandidateSelectorComponent,
+		ModalCandidateWriteInSelectorComponent,
+		TranslatePipe,
+		TranslateTextPipe,
+	],
 })
 export class ModalCandidateComponent implements AfterContentInit, OnChanges {
-	@Input({ required: true }) electionInformation!: ElectionInformation;
-	@Input({ required: true }) chosenCandidate!: Candidate | undefined;
-	@Input({ required: true })
+	electionInformation!: ElectionInformation;
+	chosenCandidate!: Candidate | undefined;
 	candidatesChosenInCurrentElection!: ChosenCandidate[];
-	@Input({ required: true }) candidatesChosenInPrimaryElection!:
-		| Array<ChosenCandidate>
-		| undefined;
+	candidatesChosenInPrimaryElection!: Array<ChosenCandidate> | undefined;
 
 	readonly activeModal = inject(NgbActiveModal);
 	readonly filters = new FormGroup({
@@ -129,21 +144,25 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 			);
 		}
 
-		this.filteredCandidates.set(candidates.filter((candidate) => {
-			const candidateText = this.translateTextPipe.transform(
-				candidate.displayCandidateLine1,
-			);
-			const matchesDisplayCandidateFilter =
-				!displayCandidateLine1 ||
-				candidateText
-					.toLowerCase()
-					.includes(displayCandidateLine1.toLowerCase());
-			const matchesOnlyChosenCandidatesFilter =
-				!onlyCandidatesChosenInCurrentElection ||
-				this.chosenCandidateIds.has(candidate.candidateIdentification);
+		this.filteredCandidates.set(
+			candidates.filter((candidate) => {
+				const candidateText = this.translateTextPipe.transform(
+					candidate.displayCandidateLine1,
+				);
+				const matchesDisplayCandidateFilter =
+					!displayCandidateLine1 ||
+					candidateText
+						.toLowerCase()
+						.includes(displayCandidateLine1.toLowerCase());
+				const matchesOnlyChosenCandidatesFilter =
+					!onlyCandidatesChosenInCurrentElection ||
+					this.chosenCandidateIds.has(candidate.candidateIdentification);
 
-			return matchesDisplayCandidateFilter && matchesOnlyChosenCandidatesFilter;
-		}));
+				return (
+					matchesDisplayCandidateFilter && matchesOnlyChosenCandidatesFilter
+				);
+			}),
+		);
 	}
 
 	private updateChosenCandidateIds() {

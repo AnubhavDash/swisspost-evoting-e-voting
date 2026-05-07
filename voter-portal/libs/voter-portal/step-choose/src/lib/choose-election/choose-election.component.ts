@@ -1,10 +1,26 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {AfterContentInit, AfterViewInit, Component, DestroyRef, inject, Input,} from '@angular/core';
-import {ControlContainer} from '@angular/forms';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {FAQSection, FormArrayFrom, FormGroupFrom} from '@vp/voter-portal-util-types';
+import {
+	AfterContentInit,
+	AfterViewInit,
+	Component,
+	DestroyRef,
+	inject,
+	input,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ControlContainer, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { FAQService } from '@vp/voter-portal-feature-faq';
+import { AccordionElectionComponent } from '@vp/voter-portal-ui-components';
+import { getRawValueObservable } from '@vp/voter-portal-util-helpers';
+import {
+	FAQSection,
+	FormArrayFrom,
+	FormGroupFrom,
+} from '@vp/voter-portal-util-types';
 import {
 	Candidate,
 	CandidatePosition,
@@ -15,22 +31,31 @@ import {
 	ElectionRelation,
 	List,
 	ReferencedElectionInformation,
+	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import {FAQService} from '@vp/voter-portal-feature-faq';
-import {ChooseFormService} from '../choose-form.service';
-import {debounceTime, distinctUntilChanged, Observable} from 'rxjs';
-import {getRawValueObservable} from '@vp/voter-portal-util-helpers';
+import { debounceTime, distinctUntilChanged, Observable } from 'rxjs';
+import { ChooseElectionCandidateComponent } from '../choose-election-candidate/choose-election-candidate.component';
+import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
+import { ChooseFormService } from '../choose-form.service';
 
 @Component({
 	selector: 'vp-choose-election',
 	templateUrl: './choose-election.component.html',
 	providers: [ChooseFormService],
-	standalone: false,
+	imports: [
+		AccordionElectionComponent,
+		ReactiveFormsModule,
+		IconComponent,
+		ChooseElectionListComponent,
+		ChooseElectionCandidateComponent,
+		TranslatePipe,
+		TranslateTextPipe,
+	],
 })
 export class ChooseElectionComponent
 	implements AfterContentInit, AfterViewInit
 {
-	@Input({ required: true }) electionInformation!: ElectionInformation;
+	readonly electionInformation = input.required<ElectionInformation>();
 
 	electionInformationAnswerFormGroup!: FormGroupFrom<ElectionInformationAnswers>;
 	candidatesChosenInCurrentElection: ChosenCandidate[] = [];
@@ -54,20 +79,20 @@ export class ChooseElectionComponent
 	}
 
 	get numberOfMandates(): number {
-		return this.electionInformation.election.numberOfMandates;
+		return this.electionInformation().election.numberOfMandates;
 	}
 
 	ngAfterContentInit(): void {
 		this.electionInformationAnswerFormGroup =
 			this.chooseFormService.createElectionInformationAnswersFormGroup(
-				this.electionInformation,
+				this.electionInformation(),
 			);
 
 		this.referencedPrimaryElection =
 			this.getReferencedPrimaryElectionInformation()?.referencedElection;
 		if (this.referencedPrimaryElection) {
 			this.candidatesChosenInPrimaryElection = [];
-			if (this.electionInformation.election.writeInsAllowed) {
+			if (this.electionInformation().election.writeInsAllowed) {
 				this.writeInsChosenInPrimaryElection = [];
 			}
 		}
@@ -86,7 +111,7 @@ export class ChooseElectionComponent
 				// unselect the list if to many candidates where removed
 				if (
 					this.chosenCandidateCount <
-					this.electionInformation.election.minimalCandidateSelectionInList
+					this.electionInformation().election.minimalCandidateSelectionInList
 				) {
 					this.electionInformationAnswerFormGroup.controls.chosenList?.reset();
 				}
@@ -105,7 +130,7 @@ export class ChooseElectionComponent
 						this.getChosenCandidatesWithIdentification(chosenCandidates);
 				});
 			// and if the election has write-ins, update writeInsChosenInPrimaryElection with all changes in the chosenWriteIns of the primary election
-			if (this.electionInformation.election.writeInsAllowed) {
+			if (this.electionInformation().election.writeInsAllowed) {
 				this.observeChosenWriteInsChanges(primaryElectionInformationAnswers)
 					.pipe(takeUntilDestroyed(this.destroyRef))
 					.subscribe(
@@ -156,12 +181,14 @@ export class ChooseElectionComponent
 			);
 
 		const newChosenCandidates: ChosenCandidate[] =
-			this.electionInformation.emptyList.emptyPositions.map((emptyPosition) => {
-				const candidatePosition = candidatePositionMap.get(
-					emptyPosition.positionOnList,
-				);
-				return (candidatePosition as ChosenCandidate) ?? {};
-			});
+			this.electionInformation().emptyList.emptyPositions.map(
+				(emptyPosition) => {
+					const candidatePosition = candidatePositionMap.get(
+						emptyPosition.positionOnList,
+					);
+					return (candidatePosition as ChosenCandidate) ?? {};
+				},
+			);
 
 		this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
 			newChosenCandidates,
@@ -188,7 +215,7 @@ export class ChooseElectionComponent
 	private getReferencedPrimaryElectionInformation():
 		| ReferencedElectionInformation
 		| undefined {
-		return this.electionInformation.election.referencedElectionsInformation?.find(
+		return this.electionInformation().election.referencedElectionsInformation?.find(
 			(referencedElectionInformation) => {
 				return (
 					referencedElectionInformation.electionRelation ===

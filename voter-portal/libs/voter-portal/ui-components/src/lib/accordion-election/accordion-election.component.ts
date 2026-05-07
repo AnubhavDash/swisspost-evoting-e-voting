@@ -1,24 +1,44 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {Component, ContentChild, Input, TemplateRef} from '@angular/core';
-import {ElectionInformation, EmptyPosition} from 'e-voting-libraries-ui-kit';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, TemplateRef, contentChild, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import {
+	AccordionComponent,
+	DynamicHeadingComponent,
+} from '@vp/shared-ui-components';
+import {
+	ElectionInformation,
+	EmptyPosition,
+	SortByPipe,
+	TranslateTextPipe,
+} from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-accordion-election',
-	standalone: false,
 	templateUrl: './accordion-election.component.html',
+	imports: [
+		AccordionComponent,
+		DynamicHeadingComponent,
+		NgTemplateOutlet,
+		TranslatePipe,
+		TranslateTextPipe,
+		SortByPipe,
+	],
 })
 export class AccordionElectionComponent {
-	@ContentChild('listTemplate') listTemplate?: TemplateRef<{}>;
-	@ContentChild('candidateTemplate') candidateTemplate?: TemplateRef<{
-		emptyPosition: EmptyPosition;
-	}>;
-	@Input({ required: true }) electionInformation!: ElectionInformation;
-	@Input() chosenCandidateCount?: number;
-	@Input() headingLevel = 3;
+	readonly listTemplate = contentChild<TemplateRef<{}>>('listTemplate');
+	readonly candidateTemplate = contentChild<
+		TemplateRef<{
+			emptyPosition: EmptyPosition;
+		}>
+	>('candidateTemplate');
+	readonly electionInformation = input.required<ElectionInformation>();
+	readonly chosenCandidateCount = input<number>();
+	readonly headingLevel = input(3);
 
 	get numberOfMandates(): number {
-		return this.electionInformation.election.numberOfMandates;
+		return this.electionInformation().election.numberOfMandates;
 	}
 }

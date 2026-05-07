@@ -11,10 +11,7 @@ import {
 	inject,
 } from '@angular/core';
 
-@Directive({
-	selector: 'textarea[vpMultilineInput]',
-	standalone: false,
-})
+@Directive({ selector: 'textarea[vpMultilineInput]' })
 export class MultilineInputDirective
 	implements OnInit, AfterViewInit, OnDestroy
 {

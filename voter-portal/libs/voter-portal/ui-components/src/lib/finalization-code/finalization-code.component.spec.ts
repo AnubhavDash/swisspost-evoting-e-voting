@@ -1,13 +1,15 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {By} from '@angular/platform-browser';
-import {IconComponent} from "@vp/shared-ui-components";
-import {MockStoreProvider, MockTranslateServiceProvider} from "@vp/shared-util-testing";
-import {UiComponentsModule} from "@vp/voter-portal-ui-components";
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {FinalizationCodeComponent} from './finalization-code.component';
-import {MockComponent, MockModule} from "ng-mocks";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockStoreProvider,
+	MockTranslateServiceProvider,
+} from '@vp/shared-util-testing';
+import { MockComponent } from 'ng-mocks';
+import { FinalizationCodeComponent } from './finalization-code.component';
 
 class MockState {
 	voteCastReturnCode = '12345678';
@@ -20,14 +22,10 @@ describe('FinalizationCodeComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [FinalizationCodeComponent],
-			imports: [
-				MockModule(UiComponentsModule),
-				MockComponent(IconComponent)
-			],
+			imports: [FinalizationCodeComponent, MockComponent(IconComponent)],
 			providers: [
 				MockStoreProvider(initialState),
-				MockTranslateServiceProvider({})
+				MockTranslateServiceProvider({}),
 			],
 		}).compileComponents();
 	});

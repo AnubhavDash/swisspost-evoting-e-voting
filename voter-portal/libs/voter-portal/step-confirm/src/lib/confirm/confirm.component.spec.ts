@@ -1,16 +1,18 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {By} from '@angular/platform-browser';
-import {MockStore} from '@ngrx/store/testing';
-import {TranslateModule} from '@ngx-translate/core';
-import {IconComponent} from "@vp/shared-ui-components";
-import {ConfirmActions} from '@vp/voter-portal-ui-state';
-import {ConfirmComponent} from './confirm.component';
-import {MockStoreProvider, MockTranslateServiceProvider} from '@vp/shared-util-testing';
-import {UiComponentsModule} from '@vp/voter-portal-ui-components';
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {MockComponent, MockModule} from 'ng-mocks';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { MockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockStoreProvider,
+	MockTranslateServiceProvider,
+} from '@vp/shared-util-testing';
+import { ConfirmActions } from '@vp/voter-portal-ui-state';
+import { MockComponent } from 'ng-mocks';
+import { ConfirmComponent } from './confirm.component';
 
 class MockState {
 	voteCastReturnCode = '12345678';
@@ -24,15 +26,14 @@ describe('ConfirmComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ConfirmComponent],
 			imports: [
-				MockModule(UiComponentsModule),
-				MockComponent(IconComponent),
 				TranslateModule,
+				ConfirmComponent,
+				MockComponent(IconComponent),
 			],
 			providers: [
 				MockStoreProvider(initialState),
-				MockTranslateServiceProvider({})
+				MockTranslateServiceProvider({}),
 			],
 		}).compileComponents();
 	});

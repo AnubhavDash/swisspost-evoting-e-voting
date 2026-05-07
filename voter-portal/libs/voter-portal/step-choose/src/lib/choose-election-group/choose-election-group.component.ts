@@ -1,19 +1,25 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterContentInit, Component, inject, Input } from '@angular/core';
+import { AfterContentInit, Component, inject, input } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
-import { ElectionAnswers, ElectionTexts } from 'e-voting-libraries-ui-kit';
+import {
+	ElectionAnswers,
+	ElectionTexts,
+	SortByPipe,
+} from 'e-voting-libraries-ui-kit';
+import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { ChooseFormService } from '../choose-form.service';
 
 @Component({
 	selector: 'vp-choose-election-group',
 	templateUrl: './choose-election-group.component.html',
 	providers: [ChooseFormService],
-	standalone: false,
+	imports: [ReactiveFormsModule, ChooseElectionComponent, SortByPipe],
 })
 export class ChooseElectionGroupComponent implements AfterContentInit {
-	@Input({ required: true }) electionTexts!: ElectionTexts;
+	readonly electionTexts = input.required<ElectionTexts>();
 
 	electionAnswer!: FormGroupFrom<ElectionAnswers>;
 
@@ -21,7 +27,7 @@ export class ChooseElectionGroupComponent implements AfterContentInit {
 
 	ngAfterContentInit() {
 		this.electionAnswer = this.chooseFormService.createElectionAnswersFormGroup(
-			this.electionTexts,
+			this.electionTexts(),
 		);
 	}
 }

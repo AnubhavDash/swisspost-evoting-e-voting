@@ -2,17 +2,21 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
-@if (candidateTemplate) {
-	<vp-accordion [headingLevel]="headingLevel">
+@if (candidateTemplate(); as candidateTemplate) {
+	<vp-accordion [headingLevel]="headingLevel()">
 		<ng-container title>
 			<span data-test="title">
 				<span class="h6 mb-1">{{
-					electionInformation.election.electionDescription | translateText
+					electionInformation().election.electionDescription | translateText
 				}}</span>
-				@if (chosenCandidateCount !== undefined) {
+				@if (chosenCandidateCount() !== undefined) {
 					{{
 						'choose.candidates.subtitle'
-							| translate: { chosenCandidateCount, numberOfMandates }
+							| translate
+								: {
+										chosenCandidateCount: chosenCandidateCount(),
+										numberOfMandates,
+								  }
 					}}
 				}
 			</span>
@@ -22,21 +26,27 @@
 			<ng-content />
 
 			<div class="election">
-				@if (listTemplate && electionInformation.lists.length > 0) {
+				@if (
+					electionInformation().lists.length > 0 && listTemplate();
+					as listTemplate
+				) {
 					<div class="list mb-3">
-						<vp-dynamic-heading [level]="headingLevel + 1" class="fw-bold mb-2">
+						<vp-dynamic-heading
+							[level]="headingLevel() + 1"
+							class="fw-bold mb-2"
+						>
 							{{ 'listandcandidates.list' | translate }}
 						</vp-dynamic-heading>
 						<ng-container [ngTemplateOutlet]="listTemplate" />
 					</div>
 				}
 
-				<vp-dynamic-heading [level]="headingLevel + 1" class="fw-bold mb-2">
+				<vp-dynamic-heading [level]="headingLevel() + 1" class="fw-bold mb-2">
 					{{ 'listandcandidates.candidates' | translate }}
 				</vp-dynamic-heading>
 				<ol class="candidates list-unstyled mb-0 d-flex flex-column gap-2">
 					@for (
-						emptyPosition of electionInformation.emptyList.emptyPositions
+						emptyPosition of electionInformation().emptyList.emptyPositions
 							| sortBy: 'positionOnList';
 						track $index
 					) {

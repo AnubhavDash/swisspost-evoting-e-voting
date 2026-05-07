@@ -1,15 +1,21 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectorRef, DebugElement, DestroyRef } from '@angular/core';
 import {
 	ComponentFixture,
 	fakeAsync,
 	TestBed,
 	tick,
 } from '@angular/core/testing';
-import { ChooseElectionCandidateComponent } from './choose-election-candidate.component';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule, TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { AnswerComponent } from '@vp/voter-portal-ui-components';
+import { ConditionallyDescribedByDirective } from '@vp/voter-portal-ui-directives';
 import {
 	Candidate,
 	ChosenCandidate,
@@ -18,17 +24,17 @@ import {
 	EmptyPosition,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { ChangeDetectorRef, DebugElement, DestroyRef, SimpleChange } from '@angular/core';
-import { ChooseElectionComponent } from '../choose-election/choose-election.component';
-import { ChooseFormService } from '../choose-form.service';
-import { TranslateModule } from '@ngx-translate/core';
-import { AnswerComponent, UiComponentsModule } from '@vp/voter-portal-ui-components';
-import { UiDirectivesModule } from '@vp/voter-portal-ui-directives';
-import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { By } from '@angular/platform-browser';
-import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
+import {
+	MockComponent,
+	MockDirective,
+	MockModule,
+	MockPipe,
+	MockProvider,
+} from 'ng-mocks';
 import { ChooseElectionCandidateWriteInComponent } from '../choose-election-candidate-write-in/choose-election-candidate-write-in.component';
-import {IconComponent} from "@vp/shared-ui-components";
+import { ChooseFormService } from '../choose-form.service';
+import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
+import { ChooseElectionCandidateComponent } from './choose-election-candidate.component';
 
 const MockChooseFormService = {
 	createChosenCandidateFormGroup: jest.fn().mockReturnValue(
@@ -37,8 +43,9 @@ const MockChooseFormService = {
 			candidateListIdentification: new FormControl(),
 		}),
 	),
-	createWriteInAnswer: jest.fn().mockReturnValue(
+	createChosenWriteInFormGroup: jest.fn().mockReturnValue(
 		new FormGroup({
+			writeInPositionIdentification: new FormControl('test-write-in-id'),
 			writeIn: new FormControl(),
 		}),
 	),
@@ -79,52 +86,54 @@ describe('ChooseElectionCandidateComponent', () => {
 		modalOpen = jest.fn().mockReturnValue(modalRef);
 
 		await TestBed.configureTestingModule({
-			declarations: [
-				ChooseElectionCandidateComponent,
-				MockComponent(AnswerComponent),
-				MockComponent(ChooseElectionCandidateWriteInComponent),
-				MockPipe(TranslateTextPipe),
-			],
 			imports: [
+				NgTemplateOutlet,
+				NgClass,
+				ChooseElectionCandidateComponent,
 				MockModule(ReactiveFormsModule),
 				MockModule(TranslateModule),
-				MockModule(UiComponentsModule),
-				MockModule(UiDirectivesModule),
 				MockModule(NgbModule),
-				MockComponent(IconComponent)
+				MockComponent(AnswerComponent),
+				MockComponent(ChooseElectionCandidateWriteInComponent),
+				MockComponent(IconComponent),
+				MockDirective(ConditionallyDescribedByDirective),
+				MockPipe(TranslatePipe),
+				MockPipe(TranslateTextPipe),
 			],
 			providers: [
 				MockProvider(NgbModal, {
 					open: modalOpen,
 				}),
 				MockProvider(DestroyRef),
+				MockProvider(ChooseFormService, MockChooseFormService),
 			],
-		})
-			.overrideComponent(ChooseElectionComponent, {
-				set: {
-					providers: [MockProvider(ChooseFormService, MockChooseFormService)],
-				},
-			})
-			.compileComponents();
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(ChooseElectionCandidateComponent);
 		component = fixture.componentInstance;
 
-		component.emptyPosition = emptyPosition;
-		component.electionInformation = {
+		fixture.componentRef.setInput('emptyPosition', emptyPosition);
+		fixture.componentRef.setInput('electionInformation', {
 			election: {
 				electionIdentification: 'test-election-id',
 			},
 			candidates: [candidate, implicitlyEligibleCandidate],
 			lists: [],
 			writeInPositions: [writeInPosition],
-		} as unknown as ElectionInformation;
+		} as unknown as ElectionInformation);
+		fixture.componentRef.setInput('nextAvailablePosition', 0);
+		fixture.componentRef.setInput('candidatesChosenInCurrentElection', []);
+		fixture.componentRef.setInput(
+			'candidatesChosenInPrimaryElection',
+			undefined,
+		);
+		fixture.componentRef.setInput('writeInsChosenInPrimaryElection', undefined);
 
 		detectChanges();
 	});
 
 	function allowWriteIns() {
-		component.electionInformation.election.writeInsAllowed = true;
+		component.electionInformation().election.writeInsAllowed = true;
 		component.ngAfterContentInit();
 	}
 
@@ -167,7 +176,10 @@ describe('ChooseElectionCandidateComponent', () => {
 		}
 
 		it('should not reset the chosenCandidateAnswer and set isCandidateEligible to true when candidatesChosenInPrimaryElection is undefined', () => {
-			component.candidatesChosenInPrimaryElection = undefined;
+			fixture.componentRef.setInput(
+				'candidatesChosenInPrimaryElection',
+				undefined,
+			);
 			setChosenCandidate(candidate);
 
 			expect(component.isCandidateEligible).toBe(true);
@@ -177,7 +189,7 @@ describe('ChooseElectionCandidateComponent', () => {
 		});
 
 		it('should not reset the chosenCandidateAnswer and set isCandidateEligible to true when chosenCandidate.eligibility is implicit', () => {
-			component.candidatesChosenInPrimaryElection = [];
+			fixture.componentRef.setInput('candidatesChosenInPrimaryElection', []);
 			setChosenCandidate(implicitlyEligibleCandidate);
 
 			expect(component.isCandidateEligible).toBe(true);
@@ -187,7 +199,9 @@ describe('ChooseElectionCandidateComponent', () => {
 		});
 
 		it('should not reset the chosenCandidateAnswer and set isCandidateEligible to true when the candidate is selected in the primary election', () => {
-			component.candidatesChosenInPrimaryElection = [candidate];
+			fixture.componentRef.setInput('candidatesChosenInPrimaryElection', [
+				candidate,
+			]);
 			setChosenCandidate(candidate);
 
 			expect(component.isCandidateEligible).toBe(true);
@@ -197,7 +211,7 @@ describe('ChooseElectionCandidateComponent', () => {
 		});
 
 		it('should reset the chosenCandidateAnswer and set isCandidateEligible to false when the candidate is not selected in the primary election', () => {
-			component.candidatesChosenInPrimaryElection = [];
+			fixture.componentRef.setInput('candidatesChosenInPrimaryElection', []);
 			setChosenCandidate(candidate);
 
 			expect(component.isCandidateEligible).toBe(false);
@@ -211,13 +225,11 @@ describe('ChooseElectionCandidateComponent', () => {
 		function setCandidatesChosenInCurrentElection(
 			candidatesChosenInCurrentElection: ChosenCandidate[],
 		) {
-			component.candidatesChosenInCurrentElection =
-				candidatesChosenInCurrentElection;
-			component.ngOnChanges({
-				candidatesChosenInCurrentElection: {
-					currentValue: candidatesChosenInCurrentElection,
-				} as SimpleChange,
-			});
+			fixture.componentRef.setInput(
+				'candidatesChosenInCurrentElection',
+				candidatesChosenInCurrentElection,
+			);
+			detectChanges();
 		}
 
 		it('should update the candidateAccumulation when candidatesChosenInCurrentElection changes', () => {
@@ -397,9 +409,9 @@ describe('ChooseElectionCandidateComponent', () => {
 
 			describe('accumulation is greater than 1', () => {
 				beforeEach(() => {
-					component.electionInformation.election.candidateAccumulation = 2;
+					component.electionInformation().election.candidateAccumulation = 2;
 					component.isCandidateEligible = true;
-					component.nextAvailablePosition = 0;
+					fixture.componentRef.setInput('nextAvailablePosition', 0);
 					detectChanges();
 
 					getControls();
@@ -453,7 +465,7 @@ describe('ChooseElectionCandidateComponent', () => {
 				});
 
 				it('should disable the accumulation button and show a feedback when nextAvailablePosition is false', () => {
-					component.nextAvailablePosition = -1;
+					fixture.componentRef.setInput('nextAvailablePosition', -1);
 					detectChanges();
 
 					const noMoreSeatsFeedback = fixture.debugElement.query(
@@ -467,7 +479,7 @@ describe('ChooseElectionCandidateComponent', () => {
 
 				it('should disable the accumulation button and show a feedback when candidateAccumulation is equal to election.candidateAccumulation', () => {
 					component.candidateAccumulation =
-						component.electionInformation.election.candidateAccumulation;
+						component.electionInformation().election.candidateAccumulation;
 					detectChanges();
 
 					const maxAccumulationReachedFeedback = fixture.debugElement.query(

@@ -2,9 +2,9 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <button (click)="selectCandidate()" class="btn btn-outline-dark" type="button">
-	@if (isAlreadySelected) {
+	@if (isAlreadySelected()) {
 		<!-- Accumulate -->
-		<vp-icon name="plus-lg"></vp-icon>
+		<vp-icon name="plus-lg" />
 		<span aria-hidden="true">{{
 			'candidateselection.candidateresult.accumulate' | translate
 		}}</span>
@@ -12,17 +12,17 @@
 			{{
 				'candidateselection.candidateresult.accumulate.screenreader' | translate
 			}}
-			{{ candidate.displayCandidateLine1 | translateText }}
+			{{ candidate().displayCandidateLine1 | translateText }}
 		</span>
 	} @else {
 		<!-- Select -->
-		<vp-icon name="check2"></vp-icon>
+		<vp-icon name="check2" />
 		<span aria-hidden="true">{{
 			'candidateselection.candidateresult.select' | translate
 		}}</span>
 		<span class="visually-hidden">
 			{{ 'candidateselection.candidateresult.select.screenreader' | translate }}
-			{{ candidate.displayCandidateLine1 | translateText }}
+			{{ candidate().displayCandidateLine1 | translateText }}
 		</span>
 	}
 </button>

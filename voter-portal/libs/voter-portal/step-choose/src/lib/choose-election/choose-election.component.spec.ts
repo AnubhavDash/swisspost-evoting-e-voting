@@ -1,6 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { DestroyRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
 	ControlContainer,
@@ -11,7 +12,15 @@ import {
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	MockElectionInformation,
+	mockSortBy,
+	MockStoreProvider,
+} from '@vp/shared-util-testing';
+import { FAQService } from '@vp/voter-portal-feature-faq';
+import { AccordionElectionComponent } from '@vp/voter-portal-ui-components';
+import { FAQSection } from '@vp/voter-portal-util-types';
 import {
 	Candidate,
 	ElectionInformationAnswers,
@@ -19,20 +28,11 @@ import {
 	SortByPipe,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { FAQSection } from '@vp/voter-portal-util-types';
-import {
-	MockElectionInformation,
-	mockSortBy,
-	MockStoreProvider,
-} from '@vp/shared-util-testing';
-import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
+import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseElectionCandidateComponent } from '../choose-election-candidate/choose-election-candidate.component';
-import { ChooseElectionComponent } from './choose-election.component';
-import { AccordionElectionComponent } from '@vp/voter-portal-ui-components';
-import { FAQService } from '@vp/voter-portal-feature-faq';
-import { DestroyRef } from '@angular/core';
+import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
 import { ChooseFormService } from '../choose-form.service';
-import {IconComponent} from "@vp/shared-ui-components";
+import { ChooseElectionComponent } from './choose-election.component';
 
 const MockChooseFormService = {
 	createElectionInformationAnswersFormGroup: jest.fn().mockReturnValue(
@@ -61,7 +61,11 @@ describe('ChooseElectionComponent', () => {
 				MockPipe(TranslateTextPipe),
 				MockPipe(SortByPipe, mockSortBy),
 			],
-			imports: [MockModule(ReactiveFormsModule), MockModule(TranslateModule), MockComponent(IconComponent),],
+			imports: [
+				MockModule(ReactiveFormsModule),
+				MockModule(TranslateModule),
+				MockComponent(IconComponent),
+			],
 			providers: [
 				MockProvider(DestroyRef),
 				MockProvider(ControlContainer, {
@@ -86,9 +90,12 @@ describe('ChooseElectionComponent', () => {
 			.control as FormArray;
 		faqService = TestBed.inject(FAQService);
 
-		component.electionInformation = MockElectionInformation({
-			hasLists: false,
-		});
+		fixture.componentRef.setInput(
+			'electionInformation',
+			MockElectionInformation({
+				hasLists: false,
+			}),
+		);
 
 		fixture.detectChanges();
 	});
@@ -106,11 +113,11 @@ describe('ChooseElectionComponent', () => {
 			fixture.debugElement.query(By.css('[data-test="writeins-faq-button"]'));
 
 		it('should show accumulation instructions when candidateAccumulation is greater than 1', () => {
-			component.electionInformation.election.candidateAccumulation = 1;
+			component.electionInformation().election.candidateAccumulation = 1;
 			fixture.detectChanges();
 			expect(getAccumulationInstructions()).toBeNull();
 
-			component.electionInformation.election.candidateAccumulation = 2;
+			component.electionInformation().election.candidateAccumulation = 2;
 			fixture.detectChanges();
 			expect(getAccumulationInstructions()).toBeTruthy();
 		});
@@ -118,14 +125,14 @@ describe('ChooseElectionComponent', () => {
 		it('should show write-ins FAQ button when writeInsAllowed is true', () => {
 			expect(getWriteInsFaqButton()).toBeNull();
 
-			component.electionInformation.election.writeInsAllowed = true;
+			component.electionInformation().election.writeInsAllowed = true;
 			fixture.detectChanges();
 
 			expect(getWriteInsFaqButton()).toBeTruthy();
 		});
 
 		it('should call FAQService.showFAQ when clicking the write-ins FAQ button', () => {
-			component.electionInformation.election.writeInsAllowed = true;
+			component.electionInformation().election.writeInsAllowed = true;
 			fixture.detectChanges();
 			getWriteInsFaqButton().nativeElement.click();
 
@@ -142,8 +149,9 @@ describe('ChooseElectionComponent', () => {
 		};
 
 		beforeEach(() => {
-			const chosenCandidateFormGroups =
-				component.electionInformation.emptyList.emptyPositions.map(
+			const chosenCandidateFormGroups = component
+				.electionInformation()
+				.emptyList.emptyPositions.map(
 					() =>
 						new FormGroup({
 							candidateIdentification: new FormControl<string | null>(null),
@@ -240,13 +248,14 @@ describe('ChooseElectionComponent', () => {
 			);
 
 			// create primary election reference
-			component.electionInformation.election.referencedElectionsInformation = [
-				{
-					electionRelation: ElectionRelation.PRIMARY,
-					referencedElection:
-						primaryElectionInformationAnswers.electionIdentification,
-				},
-			];
+			component.electionInformation().election.referencedElectionsInformation =
+				[
+					{
+						electionRelation: ElectionRelation.PRIMARY,
+						referencedElection:
+							primaryElectionInformationAnswers.electionIdentification,
+					},
+				];
 
 			component.ngAfterContentInit();
 			component.ngAfterViewInit();

@@ -4,7 +4,7 @@
 
 <h5
 	[innerHTML]="
-		question.ballotQuestion.question
+		question().ballotQuestion.question
 			| translateText
 			| markdown: { allowLinks: false, allowBlock: true }
 	"

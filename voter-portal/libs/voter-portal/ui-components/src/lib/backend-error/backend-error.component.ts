@@ -1,14 +1,22 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {Component, inject, Input, OnDestroy, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {TranslateService} from '@ngx-translate/core';
-import {ConfigurationService} from '@vp/voter-portal-ui-services';
-import {getBackendError, getLoading} from '@vp/voter-portal-ui-state';
-import {BackendError, ErrorStatus, ExtendedAuthenticationFactorType, Nullable} from '@vp/voter-portal-util-types';
-import {Observable, Subscription} from 'rxjs';
-import {filter} from 'rxjs/operators';
+import { AsyncPipe } from '@angular/common';
+import { Component, inject, input, OnDestroy, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import { getBackendError, getLoading } from '@vp/voter-portal-ui-state';
+import {
+	BackendError,
+	ErrorStatus,
+	ExtendedAuthenticationFactorType,
+	Nullable,
+} from '@vp/voter-portal-util-types';
+import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { Observable, Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 
 function matches(
 	error: BackendError,
@@ -22,17 +30,18 @@ function matches(
 @Component({
 	selector: 'vp-backenderror',
 	templateUrl: './backend-error.component.html',
-	standalone: false,
+	imports: [TranslationListDirective, AsyncPipe, TranslatePipe, MarkdownPipe],
 })
 export class BackendErrorComponent implements OnInit, OnDestroy {
 	readonly translate = inject(TranslateService);
 	private readonly configuration = inject(ConfigurationService);
 	private readonly store = inject(Store);
 
-	@Input() exclude: ErrorStatus | ErrorStatus[] = [];
-	@Input() includeOnly: ErrorStatus | ErrorStatus[] =
-		Object.values(ErrorStatus);
-	@Input() alertId: string | undefined;
+	readonly exclude = input<ErrorStatus | ErrorStatus[]>([]);
+	readonly includeOnly = input<ErrorStatus | ErrorStatus[]>(
+		Object.values(ErrorStatus),
+	);
+	readonly alertId = input<string>();
 	loading$: Observable<boolean> = this.store.select(getLoading);
 	error: Nullable<BackendError>;
 	private subscription$!: Subscription;
@@ -44,7 +53,8 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 				filter((error) => {
 					return (
 						!error ||
-						(matches(error, this.includeOnly) && !matches(error, this.exclude))
+						(matches(error, this.includeOnly()) &&
+							!matches(error, this.exclude()))
 					);
 				}),
 			)
@@ -86,7 +96,9 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 			return `backenderror.${errorStatus}.${factorType.toLowerCase()}`;
 		}
 
-		const attemptsSuffix = this.getAttemptsSuffix(this.error?.numberOfRemainingAttempts);
+		const attemptsSuffix = this.getAttemptsSuffix(
+			this.error?.numberOfRemainingAttempts,
+		);
 		return `backenderror.${errorStatus}.${factorType.toLowerCase()}.${attemptsSuffix}`;
 	}
 

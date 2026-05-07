@@ -1,12 +1,9 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { ChangeDetectorRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ModalCandidateSelectorComponent } from './modal-candidate-selector.component';
-import { MockComponent, MockPipe } from 'ng-mocks';
-import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
-import { ModalCandidateSelectorEnabledComponent } from '../modal-candidate-selector-enabled/modal-candidate-selector-enabled.component';
-import { ModalCandidateSelectorDisabledComponent } from '../modal-candidate-selector-disabled/modal-candidate-selector-disabled.component';
+import { By } from '@angular/platform-browser';
 import {
 	MockElectionInformation,
 	RandomBetween,
@@ -14,8 +11,11 @@ import {
 	RandomItem,
 } from '@vp/shared-util-testing';
 import { getAccumulation, isEligible } from '@vp/voter-portal-util-helpers';
-import { By } from '@angular/platform-browser';
-import { ChangeDetectorRef } from "@angular/core";
+import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockPipe } from 'ng-mocks';
+import { ModalCandidateSelectorDisabledComponent } from '../modal-candidate-selector-disabled/modal-candidate-selector-disabled.component';
+import { ModalCandidateSelectorEnabledComponent } from '../modal-candidate-selector-enabled/modal-candidate-selector-enabled.component';
+import { ModalCandidateSelectorComponent } from './modal-candidate-selector.component';
 
 jest.mock('@vp/voter-portal-util-helpers', () => ({
 	getAccumulation: jest.fn(),
@@ -44,19 +44,30 @@ describe('ModalCandidateSelectorComponent', () => {
 		fixture = TestBed.createComponent(ModalCandidateSelectorComponent);
 		component = fixture.componentInstance;
 
-		component.electionInformation = MockElectionInformation({
+		const electionInformation = MockElectionInformation({
 			minimumCandidateAccumulation: 2,
 		});
-		component.candidate = RandomItem(component.electionInformation.candidates);
-		component.candidatesChosenInCurrentElection =
-			component.electionInformation.candidates.map((candidate) => {
+		fixture.componentRef.setInput('electionInformation', electionInformation);
+		fixture.componentRef.setInput(
+			'candidate',
+			RandomItem(electionInformation.candidates),
+		);
+		fixture.componentRef.setInput('isSelectedOnCurrentPosition', false);
+		fixture.componentRef.setInput(
+			'candidatesChosenInCurrentElection',
+			electionInformation.candidates.map((candidate) => {
 				return {
 					candidateIdentification: RandomBetween(
 						candidate.candidateIdentification,
 						null,
 					),
 				};
-			});
+			}),
+		);
+		fixture.componentRef.setInput(
+			'candidatesChosenInPrimaryElection',
+			undefined,
+		);
 
 		detectChanges();
 	});
@@ -91,7 +102,7 @@ describe('ModalCandidateSelectorComponent', () => {
 
 	it('should set hasReachedMaximumAccumulation to true when accumulation matches maximum', () => {
 		const maxCandidateAccumulation =
-			component.electionInformation.election.candidateAccumulation;
+			component.electionInformation().election.candidateAccumulation;
 		(getAccumulation as jest.Mock).mockReturnValue(maxCandidateAccumulation);
 
 		component.ngAfterContentInit();
@@ -101,7 +112,7 @@ describe('ModalCandidateSelectorComponent', () => {
 
 	it('should set hasReachedMaximumAccumulation to false when accumulation is less than the maximum', () => {
 		const maxCandidateAccumulation =
-			component.electionInformation.election.candidateAccumulation;
+			component.electionInformation().election.candidateAccumulation;
 		(getAccumulation as jest.Mock).mockReturnValue(
 			maxCandidateAccumulation - 1,
 		);
@@ -113,7 +124,7 @@ describe('ModalCandidateSelectorComponent', () => {
 
 	it('should render the enabled selector when the candidate is eligible, not selected on the current position and has not reached the maximum accumulation', () => {
 		component.isEligible = true;
-		component.isSelectedOnCurrentPosition = false;
+		fixture.componentRef.setInput('isSelectedOnCurrentPosition', false);
 		component.hasReachedMaximumAccumulation = false;
 
 		detectChanges();
@@ -132,7 +143,7 @@ describe('ModalCandidateSelectorComponent', () => {
 	});
 
 	it('should render the disabled selector when the candidate is selected on the current position', () => {
-		component.isSelectedOnCurrentPosition = true;
+		fixture.componentRef.setInput('isSelectedOnCurrentPosition', true);
 
 		detectChanges();
 

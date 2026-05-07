@@ -2,9 +2,10 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChooseVoteQuestionComponent } from './choose-vote-question.component';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
+import { TranslateModule } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
 	MarkdownPipe,
 	QuestionBase,
@@ -13,11 +14,10 @@ import {
 	TieBreakAnswer,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { AnswerComponent } from '@vp/voter-portal-ui-components';
-import { TranslateModule } from '@ngx-translate/core';
+import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { ChooseFormService } from '../choose-form.service';
-import {IconComponent} from "@vp/shared-ui-components";
+import { ChooseVoteQuestionComponent } from './choose-vote-question.component';
 
 const MockChooseFormService = {
 	createChosenAnswerFormGroup: jest.fn().mockReturnValue(
@@ -45,7 +45,11 @@ describe('ChooseVoteQuestionComponent', () => {
 				MockPipe(SortByPipe),
 				MockPipe(TranslateTextPipe),
 			],
-			imports: [ReactiveFormsModule, MockModule(TranslateModule), MockComponent(IconComponent),],
+			imports: [
+				ReactiveFormsModule,
+				MockModule(TranslateModule),
+				MockComponent(IconComponent),
+			],
 		})
 			.overrideComponent(ChooseElectionComponent, {
 				set: {
@@ -59,13 +63,13 @@ describe('ChooseVoteQuestionComponent', () => {
 		);
 		component = fixture.componentInstance;
 
-		component.voteIdentification = 'test-vote-id';
-		component.ballotIdentification = 'test-ballot-id';
-		component.question = {
+		fixture.componentRef.setInput('voteIdentification', 'test-vote-id');
+		fixture.componentRef.setInput('ballotIdentification', 'test-ballot-id');
+		fixture.componentRef.setInput('question', {
 			questionIdentification: 'test-question-id',
 			ballotQuestion: {},
 			answers: [],
-		} as unknown as TestQuestionType;
+		} as unknown as TestQuestionType);
 
 		fixture.detectChanges();
 	});

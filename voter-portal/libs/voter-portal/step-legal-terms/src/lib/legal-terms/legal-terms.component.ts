@@ -6,24 +6,45 @@ import {
 	DestroyRef,
 	inject,
 	OnInit,
-	ViewChild,
+	viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { TranslateService } from '@ngx-translate/core';
-import {ConfigurationService, ProcessCancellationService} from '@vp/voter-portal-ui-services';
-import { getHasAcceptedLegalTerms, LegalTermsActions } from '@vp/voter-portal-ui-state';
-import { NgForm } from '@angular/forms';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {focusFirstInvalidControl} from "@vp/voter-portal-util-helpers";
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import {
+	AnswerComponent,
+	FooterComponentComponent,
+} from '@vp/voter-portal-ui-components';
+import {
+	ConfigurationService,
+	ProcessCancellationService,
+} from '@vp/voter-portal-ui-services';
+import {
+	getHasAcceptedLegalTerms,
+	LegalTermsActions,
+} from '@vp/voter-portal-ui-state';
+import { focusFirstInvalidControl } from '@vp/voter-portal-util-helpers';
+import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-legal-terms',
 	templateUrl: './legal-terms.component.html',
-	standalone: false,
+	imports: [
+		ReactiveFormsModule,
+		FormsModule,
+		AnswerComponent,
+		FooterComponentComponent,
+		IconComponent,
+		TranslatePipe,
+		MarkdownPipe,
+		TranslateTextPipe,
+	],
 })
 export class LegalTermsComponent implements OnInit {
-	@ViewChild('agreementForm') agreementForm!: NgForm;
+	readonly agreementForm = viewChild.required<NgForm>('agreementForm');
 	private readonly route = inject(ActivatedRoute);
 	private readonly store = inject(Store);
 	private readonly translate = inject(TranslateService);
@@ -42,7 +63,7 @@ export class LegalTermsComponent implements OnInit {
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe(() => {
 				// reset all checkboxes to be unchecked
-				this.agreementForm.reset();
+				this.agreementForm().reset();
 			});
 	}
 
@@ -51,7 +72,7 @@ export class LegalTermsComponent implements OnInit {
 	}
 
 	agree(): void {
-		if (this.agreementForm.invalid) {
+		if (this.agreementForm().invalid) {
 			focusFirstInvalidControl();
 			return;
 		}

@@ -14,13 +14,13 @@
 	class="small text-muted text-center fst-italic mb-0 mt-1"
 	id="selector-disabled-message-{{ selectorIndex }}"
 >
-	@if (!isEligible) {
+	@if (!isEligible()) {
 		{{ 'candidateselection.candidateresult.noteligible' | translate }}
-	} @else if (isSelectedOnCurrentPosition) {
+	} @else if (isSelectedOnCurrentPosition()) {
 		{{
 			'candidateselection.candidateresult.alreadyselectedonposition' | translate
 		}}
-	} @else if (maximumAccumulation > 1 && hasReachedMaximumAccumulation) {
+	} @else if (maximumAccumulation() > 1 && hasReachedMaximumAccumulation()) {
 		{{
 			'candidateselection.candidateresult.maximumaccumulationreached'
 				| translate
