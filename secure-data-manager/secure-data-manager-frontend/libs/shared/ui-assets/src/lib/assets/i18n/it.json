@@ -520,7 +520,8 @@
 				"twoWaySSLPwdLocation": "Posizione della password TLS bidirezionale (.file txt)",
 				"useProxy": "Utilizare un proxy",
 				"proxyConfig": "Configurazione del proxy",
-				"proxyConfigPlaceholder": "http.proxyHost=proxy.example.com"
+				"proxyConfigPlaceholder": "http.proxyHost=proxy.example.com",
+				"proxyConfigError": "Configurazione proxy non valida. Ogni riga deve utilizzare una proprietà proxy nota (ad es. http.proxyHost, http.proxyPort) con un valore valido. I caratteri speciali non sono consentiti."
 			},
 			"dataSection": {
 				"title": "Spazio di lavoro e scambio dati",
