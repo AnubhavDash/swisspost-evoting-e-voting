@@ -250,6 +250,21 @@ The logo and the favicon are uploaded to the Voting Server via the Secure Data M
 }
 ```
 
+### Empty list position (optional)
+
+When the election includes an empty list, configure the `emptyListPosition` key to set its position in the list selection modal. Defaults to `END`.
+
+| Value   | Description                                        |
+|---------|-----------------------------------------|
+| `START` | The empty list appears at the top of the lists.    |
+| `END`   | The empty list appears at the bottom of the lists. |
+
+```json5
+{
+	"emptyListPosition": "START"
+}
+```
+
 ### Additional Legal Terms (optional)
 
 By configuring an `additionalLegalTerms` node, you add additional legal terms to the Legal Terms page. These additional

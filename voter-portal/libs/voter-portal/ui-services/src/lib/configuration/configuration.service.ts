@@ -1,11 +1,12 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {inject, Injectable} from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
 	AdditionalFAQs,
 	AdditionalLegalTerms,
 	ContestsCapabilities,
+	EmptyListPosition,
 	ExtendedAuthenticationFactorType,
 	HeaderConfig,
 	RequestTimeout,
@@ -13,9 +14,9 @@ import {
 	TranslatePlaceholders,
 	VoterPortalConfig,
 } from '@vp/voter-portal-util-types';
-import {Store} from '@ngrx/store';
-import {getConfig} from '@vp/voter-portal-ui-state';
-import {TranslateService, TranslateStore} from '@ngx-translate/core';
+import { Store } from '@ngrx/store';
+import { getConfig } from '@vp/voter-portal-ui-state';
+import { TranslateService, TranslateStore } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,6 +37,7 @@ export class ConfigurationService implements VoterPortalConfig {
 	favicon?: string;
 	eGovTokenRedirectUrl?: string;
 	maxExtendedFactorAttempts?: number;
+	emptyListPosition?: EmptyListPosition;
 
 	// Additional property to handle the header height, header height + bars height
 	headerHeight: ResponsiveConfig<number> = {
@@ -48,10 +50,10 @@ export class ConfigurationService implements VoterPortalConfig {
 			Object.assign(this, config);
 
 			if (config.header) {
-				this.headerHeight = {...config.header.logoHeight};
+				this.headerHeight = { ...config.header.logoHeight };
 
 				const headerBars = config.header.bars ?? [];
-				headerBars.forEach(bar => {
+				headerBars.forEach((bar) => {
 					this.headerHeight.desktop += bar.height.desktop;
 					this.headerHeight.mobile += bar.height.mobile;
 				});

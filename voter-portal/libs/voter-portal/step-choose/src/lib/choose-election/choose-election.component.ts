@@ -29,6 +29,7 @@ import {
 	ElectionInformation,
 	ElectionInformationAnswers,
 	ElectionRelation,
+	EmptyList,
 	List,
 	ReferencedElectionInformation,
 	TranslateTextPipe,
@@ -171,10 +172,13 @@ export class ChooseElectionComponent
 	 * Fills all the positions of the chosenCandidates with the corresponding candidate positions of the given list, and empties the remaining positions.
 	 * If the empty list is chosen, all positions are emptied.
 	 */
-	chooseListCandidatePositions(list: List | undefined): void {
+	chooseListCandidatePositions(list: List | EmptyList | undefined): void {
 		const candidatePositionMap: ReadonlyMap<number, CandidatePosition> =
 			new Map(
-				list?.candidatePositions.map((candidatePosition) => [
+				('candidatePositions' in (list ?? {})
+					? (list as List).candidatePositions
+					: []
+				).map((candidatePosition) => [
 					candidatePosition.positionOnList,
 					candidatePosition,
 				]),

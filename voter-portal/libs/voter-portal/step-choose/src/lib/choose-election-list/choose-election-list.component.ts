@@ -24,6 +24,7 @@ import {
 import {
 	ChosenList,
 	ElectionInformation,
+	EmptyList,
 	List,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
@@ -47,7 +48,7 @@ import { ModalListComponent } from '../modal-list/modal-list.component';
 export class ChooseElectionListComponent implements AfterContentInit {
 	readonly electionInformation = input.required<ElectionInformation>();
 	readonly chosenCandidateCount = input.required<number>();
-	readonly listSelected = output<List | undefined>();
+	readonly listSelected = output<List | EmptyList | undefined>();
 
 	chosenList?: List;
 	chosenListFormGroup!: FormGroupFrom<ChosenList>;
@@ -66,7 +67,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 		this.observeChosenListChange();
 	}
 
-	selectList(list: List): void {
+	selectList(list: List | EmptyList): void {
 		this.chosenListFormGroup.controls.listIdentification.setValue(
 			list.listIdentification,
 		);
@@ -79,17 +80,21 @@ export class ChooseElectionListComponent implements AfterContentInit {
 	}
 
 	openListSelectionModal(): void {
-		const modalOptions = { fullscreen: 'xl', size: 'xl' };
+		const modalOptions = {
+			fullscreen: 'lg',
+			size: 'lg',
+			modalDialogClass: 'selection-modal',
+		};
 		const modalRef = this.modalService.open(ModalListComponent, modalOptions);
-
 		Object.assign(modalRef.componentInstance, {
 			lists: this.electionInformation().lists,
 			candidates: this.electionInformation().candidates,
 			chosenList: this.chosenList,
+			emptyList: this.electionInformation().emptyList,
 		});
 
 		modalRef.result
-			.then((chosenList: List) => {
+			.then((chosenList: List | EmptyList) => {
 				const showConfirmModal: boolean =
 					this.chosenList !== undefined || this.chosenCandidateCount() > 0;
 				if (showConfirmModal) {
@@ -115,7 +120,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 			.subscribe(() => this.unselectList());
 	}
 
-	private confirmListChange(newList: List): void {
+	private confirmListChange(newList: List | EmptyList): void {
 		const changeModalConfig = {
 			content: 'listandcandidates.changelistquestion.text',
 			confirmLabel: 'listandcandidates.changelistquestion.yes',

@@ -2,9 +2,9 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 
-import {TranslatableText} from 'e-voting-libraries-ui-kit';
-import {ExtendedAuthenticationFactorType} from './extended-authentication-factor-type';
-import {HeaderConfig} from './header-config';
+import { TranslatableText } from 'e-voting-libraries-ui-kit';
+import { ExtendedAuthenticationFactorType } from './extended-authentication-factor-type';
+import { HeaderConfig } from './header-config';
 
 export interface VoterPortalConfig {
 	electionEventId: string;
@@ -18,6 +18,12 @@ export interface VoterPortalConfig {
 	favicon?: string;
 	eGovTokenRedirectUrl?: string;
 	maxExtendedFactorAttempts?: number;
+	emptyListPosition?: EmptyListPosition;
+}
+
+export enum EmptyListPosition {
+	Start = 'START',
+	End = 'END',
 }
 
 // Contests capabilities

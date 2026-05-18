@@ -4,6 +4,7 @@
 	"contestsCapabilities": {
 		"writeIns": true
 	},
+	"emptyListPosition": "START",
 	"requestTimeout": {
 		"authenticateVoter": 10000,
 		"sendVote": 10000,
