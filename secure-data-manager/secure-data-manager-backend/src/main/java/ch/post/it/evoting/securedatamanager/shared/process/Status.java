@@ -15,8 +15,9 @@ public enum Status {
 	COMPUTED(5),
 	VCS_DOWNLOADED(6),
 	GENERATED(7),
-	CONSTITUTED(8),
-	UPLOADED(9);
+	VERIFIED(8),
+	CONSTITUTED(9),
+	UPLOADED(10);
 
 	private final int index;
 

@@ -9,9 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -42,8 +39,6 @@ class CombineEncLongCodeSharesAlgorithmTest {
 	private CombineEncLongCodeSharesContext context;
 	private CombineEncLongCodeSharesInput input;
 	private CombineEncLongCodeSharesAlgorithm combineEncLongCodeSharesAlgorithm;
-	private VerifyEncryptedPCCExponentiationProofsAlgorithm verifyEncryptedPCCExponentiationProofsAlgorithm;
-	private VerifyEncryptedCKExponentiationProofsAlgorithm verifyEncryptedCKExponentiationProofsAlgorithm;
 
 	@BeforeEach
 	void setUp() {
@@ -56,13 +51,7 @@ class CombineEncLongCodeSharesAlgorithmTest {
 		final ElGamal elGamal = ElGamalFactory.createElGamal();
 		final Hash hash = HashFactory.createHash();
 		final Base64 base64 = BaseEncodingFactory.createBase64();
-		verifyEncryptedPCCExponentiationProofsAlgorithm = mock(VerifyEncryptedPCCExponentiationProofsAlgorithm.class);
-		verifyEncryptedCKExponentiationProofsAlgorithm = mock(VerifyEncryptedCKExponentiationProofsAlgorithm.class);
-		combineEncLongCodeSharesAlgorithm = new CombineEncLongCodeSharesAlgorithm(hash, elGamal, base64,
-				verifyEncryptedPCCExponentiationProofsAlgorithm, verifyEncryptedCKExponentiationProofsAlgorithm);
-
-		when(verifyEncryptedPCCExponentiationProofsAlgorithm.verifyEncryptedPCCExponentiationProofs(any(), any())).thenReturn(true);
-		when(verifyEncryptedCKExponentiationProofsAlgorithm.verifyEncryptedCKExponentiationProofs(any(), any())).thenReturn(true);
+		combineEncLongCodeSharesAlgorithm = new CombineEncLongCodeSharesAlgorithm(hash, elGamal, base64);
 	}
 
 	@Test
@@ -97,45 +86,13 @@ class CombineEncLongCodeSharesAlgorithmTest {
 	}
 
 	@Test
-	@DisplayName("invalid pCC proofs throws IllegalStateException")
-	void invalidPCCProofsThrows() {
-		when(verifyEncryptedPCCExponentiationProofsAlgorithm.verifyEncryptedPCCExponentiationProofs(any(), any())).thenReturn(false);
-
-		final IllegalStateException exception = assertThrows(IllegalStateException.class,
-				() -> combineEncLongCodeSharesAlgorithm.combineEncLongCodeShares(context, input));
-
-		final String expectedMessage = String.format(
-				"The proofs of correct exponentiation of the partial Choice Return Codes or of the Confirmation Keys are invalid. [j: %s, ee: %s, vcs: %s]",
-				1, context.getElectionEventId(), context.getVerificationCardSetId());
-		final String actualMessage = exception.getMessage();
-
-		assertEquals(expectedMessage, actualMessage);
-	}
-
-	@Test
-	@DisplayName("invalid CK proofs throws IllegalStateException")
-	void invalidCKProofsThrows() {
-		when(verifyEncryptedCKExponentiationProofsAlgorithm.verifyEncryptedCKExponentiationProofs(any(), any())).thenReturn(false);
-
-		final IllegalStateException exception = assertThrows(IllegalStateException.class,
-				() -> combineEncLongCodeSharesAlgorithm.combineEncLongCodeShares(context, input));
-
-		final String expectedMessage = String.format(
-				"The proofs of correct exponentiation of the partial Choice Return Codes or of the Confirmation Keys are invalid. [j: %s, ee: %s, vcs: %s]",
-				1, context.getElectionEventId(), context.getVerificationCardSetId());
-		final String actualMessage = exception.getMessage();
-
-		assertEquals(expectedMessage, actualMessage);
-	}
-
-	@Test
 	@DisplayName("The context and input are not null")
 	void testWithNonNullContextAndInput() {
 		final CombineEncLongCodeSharesOutput output = combineEncLongCodeSharesAlgorithm.combineEncLongCodeShares(context, input);
 
 		assertNotNull(output);
 
-		final int N_E = input.getExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors().getElementSize();
+		final int N_E = input.exponentiatedEncryptedHashedPartialChoiceReturnCodesVectors().getElementSize();
 
 		final ImmutableList<Integer> sizes = ImmutableList.of(output.getEncryptedPreChoiceReturnCodesVector().size(),
 				output.getPreVoteCastReturnCodesVector().size(), output.getLongVoteCastReturnCodesAllowList().size());
@@ -175,33 +132,12 @@ class CombineEncLongCodeSharesAlgorithmTest {
 		final ElGamalMultiRecipientPrivateKey setupSecretKey = new ElGamalGenerator(encryptionGroup)
 				.genRandomPrivateKey(context.getMaximumNumberOfVotingOptions());
 
-		final ImmutableList<SetupComponentVerificationData> setupComponentVerificationData = payload.getSetupComponentVerificationData();
-
-		return new CombineEncLongCodeSharesInput.Builder().setSetupSecretKey(setupSecretKey).setEncryptedHashedPartialChoiceReturnCodes(
-						setupComponentVerificationData.stream().map(SetupComponentVerificationData::encryptedHashedSquaredPartialChoiceReturnCodes)
-								.collect(toGroupVector())).setEncryptedHashedConfirmationKeys(
-						setupComponentVerificationData.stream().map(SetupComponentVerificationData::encryptedHashedSquaredConfirmationKey)
-								.collect(toGroupVector())).setVoterChoiceReturnCodeGenerationPublicKeysVectors(
-						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-								.map(share -> share.stream().map(ControlComponentCodeShare::voterChoiceReturnCodeGenerationPublicKey)
-										.collect(toGroupVector())).collect(toGroupVector())).setVoterVoteCastReturnCodeGenerationPublicKeysVectors(
-						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-								.map(share -> share.stream().map(ControlComponentCodeShare::voterVoteCastReturnCodeGenerationPublicKey)
-										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedPartialChoiceReturnCodesVectors(
-								controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-										.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedPartialChoiceReturnCodes)
-												.collect(toGroupVector())).collect(toGroupVector()))
-				.setProofsOfCorrectPartialChoiceReturnCodesExponentiation(
-						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-								.map(share -> share.stream().map(ControlComponentCodeShare::encryptedPartialChoiceReturnCodeExponentiationProof)
-										.collect(toGroupVector())).collect(toGroupVector())).setExponentiatedEncryptedHashedConfirmationKeysVectors(
-								controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-										.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedConfirmationKey)
-												.collect(toGroupVector())).collect(toGroupVector()))
-				.setProofsOfCorrectConfirmationKeysExponentiation(
-						controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
-								.map(share -> share.stream().map(ControlComponentCodeShare::encryptedConfirmationKeyExponentiationProof)
-										.collect(toGroupVector())).collect(toGroupVector())).build();
-
+		return new CombineEncLongCodeSharesInput(setupSecretKey,
+				controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
+						.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedPartialChoiceReturnCodes)
+								.collect(toGroupVector())).collect(toGroupVector()),
+				controlComponentCodeSharesPayloads.stream().map(ControlComponentCodeSharesPayload::getControlComponentCodeShares)
+						.map(share -> share.stream().map(ControlComponentCodeShare::exponentiatedEncryptedConfirmationKey)
+								.collect(toGroupVector())).collect(toGroupVector()));
 	}
 }

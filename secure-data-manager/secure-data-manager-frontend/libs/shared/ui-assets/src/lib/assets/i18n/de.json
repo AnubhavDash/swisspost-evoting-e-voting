@@ -20,6 +20,9 @@
 		"TIME_OUT": "Zeitüberschreitung. Bitte versuchen Sie es erneut.",
 		"CONNECTION_ERROR": "Verbindungsfehler. Bitte versuchen Sie es erneut."
 	},
+	"progress": {
+		"estimatedRemaining": "~{{minutes}} Min. verbleibend"
+	},
 	"header": {
 		"votingServerConnection": {
 			"title": "Verbindung zum Voting Server",
@@ -48,6 +51,7 @@
 		"EXPORT_TO_ONLINE_3": "Exportieren [3]",
 		"IMPORT_FROM_SETUP_3": "Importieren [3]",
 		"UPLOAD_CONFIGURATION_1": "Konfiguration 1 hochladen",
+		"VERIFY_CCR_EXPONENTIATION_PROOFS": "CCR-Beweise prüfen",
 		"CONSTITUTE_ELECTORAL_BOARD": "Wahlbehörde",
 		"COLLECT_DATA_VERIFIER_SETUP": "Verifier (Setup)",
 		"EXPORT_TO_ONLINE_4": "Exportieren [4]",
@@ -248,6 +252,19 @@
 			"ready": "Das Wahl- und Abstimmungsportal ist bereit, bitte kopieren Sie die URL.",
 			"url": "URL",
 			"copy": "URL kopieren"
+		}
+	},
+	"verifyCcrExponentiationProofs": {
+		"title": "Überprüfung der CCR-Exponentiationsbeweise",
+		"instruction": "Bitte starten Sie die Überprüfung der CCR-Exponentiationsbeweise.",
+		"pageActions": {
+			"verify": "Überprüfen",
+			"instruction": "Bitte starten Sie die Überprüfung.",
+			"inProgress": "Überprüfung läuft...",
+			"processCompleted": "Die CCR-Exponentiationsbeweise wurden erfolgreich überprüft!",
+			"error": {
+				"DEFAULT": "Die Überprüfung der CCR-Exponentiationsbeweise ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+			}
 		}
 	},
 	"constituteElectoralBoard": {

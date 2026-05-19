@@ -9,7 +9,6 @@ import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash
 import static ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory.createBase64;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -61,15 +60,8 @@ class CombineEncLongCodeSharesServiceTest {
 
 	@BeforeAll
 	static void setUpAll() {
-		final VerifyEncryptedPCCExponentiationProofsAlgorithm verifyEncryptedPCCExponentiationProofsAlgorithm = mock(
-				VerifyEncryptedPCCExponentiationProofsAlgorithm.class);
-		final VerifyEncryptedCKExponentiationProofsAlgorithm verifyEncryptedCKExponentiationProofsAlgorithm = mock(
-				VerifyEncryptedCKExponentiationProofsAlgorithm.class);
-		when(verifyEncryptedPCCExponentiationProofsAlgorithm.verifyEncryptedPCCExponentiationProofs(any(), any())).thenReturn(true);
-		when(verifyEncryptedCKExponentiationProofsAlgorithm.verifyEncryptedCKExponentiationProofs(any(), any())).thenReturn(true);
-
 		final CombineEncLongCodeSharesAlgorithm combineEncLongCodeSharesAlgorithm = new CombineEncLongCodeSharesAlgorithm(createHash(),
-				createElGamal(), createBase64(), verifyEncryptedPCCExponentiationProofsAlgorithm, verifyEncryptedCKExponentiationProofsAlgorithm);
+				createElGamal(), createBase64());
 		combineEncLongCodeSharesService = new CombineEncLongCodeSharesService(combineEncLongCodeSharesAlgorithm);
 
 		final ElectionEventContextPayloadGenerator electionEventContextPayloadGenerator = new ElectionEventContextPayloadGenerator();

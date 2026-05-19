@@ -20,6 +20,9 @@
 		"TIME_OUT": "La richiesta è scaduta. Si prega di riprovare.",
 		"CONNECTION_ERROR": "Errore di connessione. Si prega di riprovare."
 	},
+	"progress": {
+		"estimatedRemaining": "~{{minutes}} min rimanenti"
+	},
 	"header": {
 		"votingServerConnection": {
 			"title": "Connessione al voting server",
@@ -48,6 +51,7 @@
 		"EXPORT_TO_ONLINE_3": "Esporta [3]",
 		"IMPORT_FROM_SETUP_3": "Importa [3]",
 		"UPLOAD_CONFIGURATION_1": "Carica configurazione 1",
+		"VERIFY_CCR_EXPONENTIATION_PROOFS": "Verifica prove CCR",
 		"CONSTITUTE_ELECTORAL_BOARD": "Commissione elettorale",
 		"COLLECT_DATA_VERIFIER_SETUP": "Verifier (Setup)",
 		"EXPORT_TO_ONLINE_4": "Esporta [4]",
@@ -248,6 +252,19 @@
 			"ready": "Il portale di voto è pronto, si prega di copiare l’URL.",
 			"url": "URL",
 			"copy": "Copia URL"
+		}
+	},
+	"verifyCcrExponentiationProofs": {
+		"title": "Verifica delle prove di esponenziazione CCR",
+		"instruction": "Si prega di avviare la verifica delle prove di esponenziazione CCR.",
+		"pageActions": {
+			"verify": "Verificare",
+			"instruction": "Si prega di avviare la verifica.",
+			"inProgress": "Verifica in corso...",
+			"processCompleted": "Le prove di esponenziazione CCR sono state verificate con successo!",
+			"error": {
+				"DEFAULT": "La verifica delle prove di esponenziazione CCR non è riuscita. Riprovare."
+			}
 		}
 	},
 	"constituteElectoralBoard": {

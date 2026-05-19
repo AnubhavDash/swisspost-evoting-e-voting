@@ -19,6 +19,7 @@ export * from './lib/print-info';
 export * from './lib/settings-api';
 export * from './lib/sdm-route';
 export * from './lib/tally-file-info';
+export * from './lib/task-progress';
 export * from './lib/voter-portal-sdm-config';
 export * from './lib/voting-server-health';
 export * from './lib/workflow-exception-code';

@@ -13,6 +13,7 @@ import java.util.Objects;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.evotinglibraries.domain.common.Constants;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.domain.validations.Validations;
 
@@ -145,7 +146,7 @@ public class CombineEncLongCodeSharesContext {
 		 *                                       <li>the verification card id list has duplicates.</li>
 		 *                                       <li>the verification card id list is empty.</li>
 		 *                                       <li>the maximum number of voting options is smaller or equal to zero.</li>
-		 *                                       <li>the maximum number of voting options is strictly greater than {@value VotingOptionsConstants#MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS}.</li>
+		 *                                       <li>the maximum number of voting options is strictly greater than {@value Constants#MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS}.</li>
 		 *                                       <li>the number of voting options is smaller or equal to zero.</li>
 		 *                                       <li>the number of voting options is strictly greater than the maximum number of voting options.</li>
 		 *                                   </ul>
@@ -154,7 +155,7 @@ public class CombineEncLongCodeSharesContext {
 			checkNotNull(encryptionGroup);
 			validateUUID(electionEventId);
 			validateUUID(verificationCardSetId);
-			checkNotNull(verificationCardIds).stream().parallel().forEach(Validations::validateUUID);
+			checkNotNull(verificationCardIds).stream().forEach(Validations::validateUUID);
 			checkArgument(hasNoDuplicates(verificationCardIds), "The verification card id list must not have duplicates.");
 			checkArgument(!verificationCardIds.isEmpty(), "The vector of verification card ids must have at least one element.");
 

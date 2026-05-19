@@ -20,6 +20,9 @@
 		"TIME_OUT": "The operation has timed out. Please try again.",
 		"CONNECTION_ERROR": "The connection to the server has failed. Please check the connection and try again."
 	},
+	"progress": {
+		"estimatedRemaining": "~{{minutes}} min remaining"
+	},
 	"header": {
 		"votingServerConnection": {
 			"title": "Voting Server Connection",
@@ -48,6 +51,7 @@
 		"EXPORT_TO_ONLINE_3": "Export [3]",
 		"IMPORT_FROM_SETUP_3": "Import [3]",
 		"UPLOAD_CONFIGURATION_1": "Upload Configuration 1",
+		"VERIFY_CCR_EXPONENTIATION_PROOFS": "Verify CCR Proofs",
 		"CONSTITUTE_ELECTORAL_BOARD": "Electoral Board",
 		"COLLECT_DATA_VERIFIER_SETUP": "Verifier (Setup)",
 		"EXPORT_TO_ONLINE_4": "Export [4]",
@@ -248,6 +252,19 @@
 			"ready": "The Voter Portal is ready, please copy the URL.",
 			"url": "URL",
 			"copy": "Copy URL"
+		}
+	},
+	"verifyCcrExponentiationProofs": {
+		"title": "Verification of CCR Exponentiation Proofs",
+		"instruction": "Please start the verification of the CCR exponentiation proofs.",
+		"pageActions": {
+			"verify": "Verify",
+			"instruction": "Please start the verification.",
+			"inProgress": "Verification in progress...",
+			"processCompleted": "CCR exponentiation proofs have been successfully verified!",
+			"error": {
+				"DEFAULT": "The verification of the CCR exponentiation proofs has failed. Please try again."
+			}
 		}
 	},
 	"constituteElectoralBoard": {

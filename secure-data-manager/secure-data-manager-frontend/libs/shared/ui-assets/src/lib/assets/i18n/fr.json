@@ -20,6 +20,9 @@
 		"TIME_OUT": "La demande a expiré. Veuillez réessayer s’il vous plaît.",
 		"CONNECTION_ERROR": "Une erreur de connexion s’est produite. Veuillez vérifier votre connexion et réessayer."
 	},
+	"progress": {
+		"estimatedRemaining": "~{{minutes}} min restantes"
+	},
 	"header": {
 		"votingServerConnection": {
 			"title": "Connexion au voting server",
@@ -48,6 +51,7 @@
 		"EXPORT_TO_ONLINE_3": "Exporter [3]",
 		"IMPORT_FROM_SETUP_3": "Importer [3]",
 		"UPLOAD_CONFIGURATION_1": "Transférer la configuration 1",
+		"VERIFY_CCR_EXPONENTIATION_PROOFS": "Vérifier preuves CCR",
 		"CONSTITUTE_ELECTORAL_BOARD": "Constituer une commission électorale",
 		"COLLECT_DATA_VERIFIER_SETUP": "Verifier (Setup)",
 		"EXPORT_TO_ONLINE_4": "Exporter [4]",
@@ -248,6 +252,19 @@
 			"ready": "Le portail de vote est prêt, veuillez copier l’URL.",
 			"url": "URL",
 			"copy": "Copier l’URL"
+		}
+	},
+	"verifyCcrExponentiationProofs": {
+		"title": "Vérification des preuves d'exponentiation CCR",
+		"instruction": "Veuillez démarrer la vérification des preuves d'exponentiation CCR.",
+		"pageActions": {
+			"verify": "Vérifier",
+			"instruction": "Veuillez démarrer la vérification.",
+			"inProgress": "Vérification en cours...",
+			"processCompleted": "Les preuves d'exponentiation CCR ont été vérifiées avec succès !",
+			"error": {
+				"DEFAULT": "La vérification des preuves d'exponentiation CCR a échoué. Veuillez réessayer."
+			}
 		}
 	},
 	"constituteElectoralBoard": {

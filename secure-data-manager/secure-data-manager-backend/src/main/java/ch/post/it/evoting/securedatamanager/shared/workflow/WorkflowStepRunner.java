@@ -24,16 +24,19 @@ public class WorkflowStepRunner {
 	};
 
 	private final WorkflowService workflowService;
+	private final TaskProgressService taskProgressService;
 	private final ExecutorService fixedThreadExecutorService;
 	private final ExecutorService singleThreadExecutorService;
 	private final WorkflowExceptionHandler workflowExceptionHandler;
 
 	public WorkflowStepRunner(
 			final WorkflowService workflowService,
+			final TaskProgressService taskProgressService,
 			final ExecutorService fixedThreadExecutorService,
 			final ExecutorService singleThreadExecutorService,
 			final WorkflowExceptionHandler workflowExceptionHandler) {
 		this.workflowService = workflowService;
+		this.taskProgressService = taskProgressService;
 		this.fixedThreadExecutorService = fixedThreadExecutorService;
 		this.singleThreadExecutorService = singleThreadExecutorService;
 		this.workflowExceptionHandler = workflowExceptionHandler;
@@ -241,11 +244,20 @@ public class WorkflowStepRunner {
 		// Once the pre-task is completed successfully, run the rest of the workflow tasks. If it fails, do nothing.
 		// Once all workflow tasks are completed, run the post-workflow task.
 		preWorkflowFuture.thenRun(() -> {
+			// Start tracking progress. Total items is the sum of subtask counts across all tasks.
+			final int totalItems = workflowTasks.stream().mapToInt(WorkflowTask::subtaskCount).sum();
+			taskProgressService.startTracking(workflowStep, totalItems);
+
 			// Prepare and run the workflow tasks.
 			final CompletableFuture<Void>[] workflowFutures = workflowTasks.stream()
 					.map(workflowTask -> CompletableFuture.runAsync(workflowTask.runnableTask(), executorService)
 							.whenComplete(((_, throwable) -> {
 								if (throwable == null) {
+									// Increment progress for tasks with the default subtask count (1).
+									// Tasks with a higher subtask count manage their own progress increments.
+									if (workflowTask.subtaskCount() == 1) {
+										taskProgressService.incrementProgress(workflowStep);
+									}
 									workflowTask.successAction().run();
 								} else {
 									workflowTask.failureAction().accept(throwable);
@@ -256,6 +268,9 @@ public class WorkflowStepRunner {
 			// Once all workflow tasks are completed, execute the action appropriately.
 			CompletableFuture.allOf(workflowFutures)
 					.whenComplete(((_, throwable) -> {
+						// Stop tracking and send the final push before notifying complete or error.
+						taskProgressService.stopTracking(workflowStep);
+
 						completeAction.run();
 
 						if (throwable == null) {
