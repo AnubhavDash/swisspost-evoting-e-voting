@@ -16,7 +16,7 @@ import {delay, map} from 'rxjs/operators';
 import {BackendService} from '@vp/voter-portal-data-access';
 import * as mockVoteTexts from './mock-vote-texts.json';
 import * as mockElectionTexts from './mock-election-texts.json';
-import * as mockVoterPortalConfig from './mock-voter-portal-config.json';
+import * as mockVoterPortalConfig from './mock-voter-portal-configuration.json';
 import {ElectionTexts, isVariantBallot, isVoteTexts, Texts, VoterAnswers, VoteTexts,} from 'e-voting-libraries-ui-kit';
 
 function generateId(length: number) {

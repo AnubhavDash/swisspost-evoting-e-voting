@@ -31,7 +31,7 @@ public final class JsonSchemaConstants {
 	public static final Schema CONTROL_COMPONENT_LCC_SHARE_PAYLOAD_SCHEMA = registry.getSchema(
 			SchemaLocation.of("https://evoting.ch/domain/voting/sendvote/ControlComponentlCCSharePayload.schema.json"));
 	public static final Schema VOTER_PORTAL_CONFIG_SCHEMA = registry.getSchema(
-			SchemaLocation.of("https://evoting.ch/domain/setup/voter-portal-config.schema.json"));
+			SchemaLocation.of("https://evoting.ch/domain/setup/voter-portal-configuration.schema.json"));
 
 	private JsonSchemaConstants() {
 		// Intentionally left blank.

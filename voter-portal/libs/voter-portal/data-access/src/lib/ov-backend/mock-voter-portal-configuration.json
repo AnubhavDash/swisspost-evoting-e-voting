@@ -4,6 +4,7 @@
 	"contestsCapabilities": {
 		"writeIns": true
 	},
+	"landingPageRedirectUrl": "",
 	"emptyListPosition": "START",
 	"requestTimeout": {
 		"authenticateVoter": 10000,

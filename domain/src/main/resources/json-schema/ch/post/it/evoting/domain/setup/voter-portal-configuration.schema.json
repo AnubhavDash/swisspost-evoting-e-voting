@@ -47,6 +47,10 @@
 			"additionalProperties": false,
 			"description": "Capabilities specific to the contests."
 		},
+		"landingPageRedirectUrl": {
+			"type": "string",
+			"description": "Url of the landing page."
+		},
 		"requestTimeout": {
 			"type": "object",
 			"properties": {
@@ -246,9 +250,22 @@
 	"required": [
 		"extendedAuthenticationFactorType",
 		"contestsCapabilities",
+		"landingPageRedirectUrl",
 		"requestTimeout",
 		"translatePlaceholders"
 	],
+	"if": {
+		"properties": {
+			"extendedAuthenticationFactorType": {
+				"const": "eGovToken"
+			}
+		}
+	},
+	"then": {
+		"required": [
+			"eGovTokenRedirectUrl"
+		]
+	},
 	"additionalProperties": false,
 	"$defs": {
 		"text": {
