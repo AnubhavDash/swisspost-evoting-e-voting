@@ -6,7 +6,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BootstrapIconName, IconComponent } from '@vp/shared-ui-components';
 import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
-import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 
 function checkContents(contents: string | string[]) {
 	if (!contents || !contents.length) {
@@ -21,7 +21,7 @@ function checkContents(contents: string | string[]) {
 		TranslationListDirective,
 		IconComponent,
 		TranslatePipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class ConfirmationModalComponent implements OnInit {

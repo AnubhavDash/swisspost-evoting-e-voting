@@ -6,7 +6,7 @@
 	[innerHTML]="
 		question().ballotQuestion.question
 			| translateText
-			| markdown: { allowLinks: false, allowBlock: true }
+			| richText: { allowBlocks: true }
 	"
 	class="d-inline fs-inherit"
 >

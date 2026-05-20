@@ -12,7 +12,7 @@ import {
 import { Store } from '@ngrx/store';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	StandardAnswer,
 	TieBreakAnswer,
@@ -35,7 +35,7 @@ describe('ReviewVoteQuestionComponent', () => {
 			declarations: [
 				ReviewVoteQuestionComponent,
 				MockComponent(AnswerComponent),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 				MockPipe(TranslateTextPipe),
 			],
 			imports: [MockModule(ReactiveFormsModule)],

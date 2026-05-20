@@ -13,7 +13,7 @@ import {
 import { isEmptyAnswer } from '@vp/voter-portal-util-helpers';
 import {
 	AnswerBase,
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
@@ -26,7 +26,7 @@ import {
 		IconComponent,
 		TranslatePipe,
 		TranslateTextPipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class VerifyVoteQuestionComponent<

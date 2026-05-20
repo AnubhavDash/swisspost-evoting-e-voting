@@ -21,7 +21,7 @@ import {
 	FAQSection,
 	FAQSectionContent,
 } from '@vp/voter-portal-util-types';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -38,7 +38,7 @@ import { Observable } from 'rxjs';
 		NgbAccordionBody,
 		TranslationListDirective,
 		TranslatePipe,
-		MarkdownPipe,
+		RichTextPipe,
 		TranslateTextPipe,
 	],
 })

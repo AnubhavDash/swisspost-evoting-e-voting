@@ -22,7 +22,7 @@ import {
 } from '@vp/voter-portal-ui-directives';
 import {
 	ConcatPipe,
-	MarkdownPipe,
+	RichTextPipe,
 	SortByPipe,
 } from 'e-voting-libraries-ui-kit';
 import {
@@ -60,7 +60,7 @@ describe('ReviewComponent', () => {
 				MockPipe(TranslatePipe),
 				MockPipe(ConcatPipe, mockConcat),
 				MockPipe(SortByPipe, mockSortBy),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 			],
 			providers: [
 				MockProvider(Store, {

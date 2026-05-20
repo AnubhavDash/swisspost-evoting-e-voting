@@ -12,7 +12,7 @@ import {ExtendedAuthenticationFactorType, FAQSection, VoterPortalConfig} from '@
 import {MockDirective, MockPipe, MockProvider} from 'ng-mocks';
 
 import {FAQModalComponent} from '@vp/voter-portal-feature-faq';
-import {MarkdownPipe} from 'e-voting-libraries-ui-kit';
+import {RichTextPipe} from 'e-voting-libraries-ui-kit';
 
 describe('FAQModalComponent', () => {
 	let component: FAQModalComponent;
@@ -44,7 +44,7 @@ describe('FAQModalComponent', () => {
 			declarations: [
 				FAQModalComponent,
 				MockDirective(TranslationListDirective),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 			],
 			imports: [
 				NgbAccordionModule,

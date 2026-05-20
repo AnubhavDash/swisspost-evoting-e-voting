@@ -73,7 +73,7 @@
 			"FR": "l’équipe d’assistance (evoting@post.ch)",
 			"IT": "l’assistenza (evoting@post.ch)",
 			"RM": "il team da support (evoting@post.ch)",
-			"EN": "the [support team](mailto:en@support.ch)"
+			"EN": "the <a href=\"mailto:en@support.ch\">support team</a>"
 		},
 		"voting_card_remark_1": {
 			"DE": "",
@@ -141,18 +141,18 @@
 				},
 				"terms": [
 					{
-						"DE": "Die Erläuterungen des Bundesrates zu den eidgenössischen Abstimmungsvorlagen ([Art. 11 Abs. 2 des Bundesgesetztes über die politischen Rechte, BPR: SR 161.1](https://www.your-website.com)) sowie zu den kantonalen, regionalen und kommunalen Vorlagen werden elektronisch bereitgestellt.",
-						"FR": "Les explications du gouvernement fédéral sur les propositions de votation fédérales ([art. 11, alinéa 2, de la loi fédérale sur les droits politiques, RPB : RS 161.1](https://www.your-website.com)) ainsi que sur les propositions cantonales, régionales et communales sont fournies électroniquement.",
-						"IT": "Le spiegazioni del Consiglio federale sulle proposte di voto federali ([art. 11, comma 2, della legge federale sui diritti politici, RPB: RS 161.1](https://www.your-website.com)) nonché sulle proposte cantonali, regionali e comunali sono fornite elettronicamente.",
-						"RM": "Las spiegaziuns dal Cussegl federal davart las propostas federalas da votaziun ([art. 11, alinea 2, da la lescha federala sin ils dretgs politics, RPB: RS 161.1](https://www.your-website.com)) uschia sco per las propostas cantonalas, regionalas e communalas vegnan furnidas electronicamain.",
-						"EN": "The explanations from the Federal Council on federal voting proposals ([art. 11, paragraph 2, of the Federal Act on Political Rights, RPB: RS 161.1](https://www.your-website.com)) as well as on cantonal, regional, and municipal proposals are provided electronically."
+						"DE": "Die Erläuterungen des Bundesrates zu den eidgenössischen Abstimmungsvorlagen (<a href=\"https://www.your-website.com\">Art. 11 Abs. 2 des Bundesgesetztes über die politischen Rechte, BPR: SR 161.1</a>) sowie zu den kantonalen, regionalen und kommunalen Vorlagen werden elektronisch bereitgestellt.",
+						"FR": "Les explications du gouvernement fédéral sur les propositions de votation fédérales (<a href=\"https://www.your-website.com\">art. 11, alinéa 2, de la loi fédérale sur les droits politiques, RPB : RS 161.1</a>) ainsi que sur les propositions cantonales, régionales et communales sont fournies électroniquement.",
+						"IT": "Le spiegazioni del Consiglio federale sulle proposte di voto federali (<a href=\"https://www.your-website.com\">art. 11, comma 2, della legge federale sui diritti politici, RPB: RS 161.1</a>) nonché sulle proposte cantonali, regionali e comunali sono fornite elettronicamente.",
+						"RM": "Las spiegaziuns dal Cussegl federal davart las propostas federalas da votaziun (<a href=\"https://www.your-website.com\">art. 11, alinea 2, da la lescha federala sin ils dretgs politics, RPB: RS 161.1</a>) uschia sco per las propostas cantonalas, regionalas e communalas vegnan furnidas electronicamain.",
+						"EN": "The explanations from the Federal Council on federal voting proposals (<a href=\"https://www.your-website.com\">art. 11, paragraph 2, of the Federal Act on Political Rights, RPB: RS 161.1</a>) as well as on cantonal, regional, and municipal proposals are provided electronically."
 					},
 					{
-						"DE": "[Zu den Abstimmungsvorlagen und Erläuterungen](https://www.your-website.com).",
-						"FR": "[Vers les modèles de vote et explications](https://www.your-website.com).",
-						"IT": "[Verso i modelli di voto e le spiegazioni](https://www.your-website.com).",
-						"RM": "[Vers las propostas da votaziun e las spiegaziuns](https://www.your-website.com).",
-						"EN": "[Towards the voting models and explanations](https://www.your-website.com)."
+						"DE": "<a href=\"https://www.your-website.com\">Zu den Abstimmungsvorlagen und Erläuterungen</a>.",
+						"FR": "<a href=\"https://www.your-website.com\">Vers les modèles de vote et explications</a>.",
+						"IT": "<a href=\"https://www.your-website.com\">Verso i modelli di voto e le spiegazioni</a>.",
+						"RM": "<a href=\"https://www.your-website.com\">Vers las propostas da votaziun e las spiegaziuns</a>.",
+						"EN": "<a href=\"https://www.your-website.com\">Towards the voting models and explanations</a>."
 					}
 				],
 				"confirm": {

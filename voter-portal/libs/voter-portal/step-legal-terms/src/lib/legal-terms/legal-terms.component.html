@@ -25,7 +25,7 @@
 					[innerHTML]="
 						term
 							| translateText
-							| markdown: { allowLinks: true, allowBlock: true }
+							| richText: { allowLinks: true, allowBlocks: true }
 					"
 				></p>
 			}
@@ -53,14 +53,14 @@
 		<h2>{{ 'legalterms.title' | translate }}</h2>
 	}
 
-	<p [innerHTML]="'legalterms.legalwarning' | translate" class="mt-4"></p>
+	<p [innerHTML]="'legalterms.legalwarning' | translate | richText: { allowLinks: true, allowBlocks: true }" class="mt-4"></p>
 
 	<ul class="mt-3">
-		<li [innerHTML]="'legalterms.law.bullet1' | translate"></li>
-		<li [innerHTML]="'legalterms.law.bullet2' | translate"></li>
-		<li [innerHTML]="'legalterms.law.bullet3' | translate"></li>
-		<li [innerHTML]="'legalterms.law.bullet4' | translate"></li>
-		<li [innerHTML]="'legalterms.law.bullet5' | translate"></li>
+		<li [innerHTML]="'legalterms.law.bullet1' | translate | richText: { allowLinks: true, allowBlocks: true }"></li>
+		<li [innerHTML]="'legalterms.law.bullet2' | translate | richText: { allowLinks: true, allowBlocks: true }"></li>
+		<li [innerHTML]="'legalterms.law.bullet3' | translate | richText: { allowLinks: true, allowBlocks: true }"></li>
+		<li [innerHTML]="'legalterms.law.bullet4' | translate | richText: { allowLinks: true, allowBlocks: true }"></li>
+		<li [innerHTML]="'legalterms.law.bullet5' | translate | richText: { allowLinks: true, allowBlocks: true }"></li>
 	</ul>
 
 	<vp-answer class="my-4 my-sm-5">

@@ -7,7 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	SortByPipe,
 	StandardAnswer,
@@ -41,7 +41,7 @@ describe('ChooseVoteQuestionComponent', () => {
 			declarations: [
 				ChooseVoteQuestionComponent,
 				MockComponent(AnswerComponent),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 				MockPipe(SortByPipe),
 				MockPipe(TranslateTextPipe),
 			],

@@ -14,7 +14,7 @@ import {
 } from '@vp/shared-util-testing';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	StandardAnswer,
 	TieBreakAnswer,
@@ -38,7 +38,7 @@ describe('VerifyVoteQuestionComponent', () => {
 				VerifyVoteQuestionComponent,
 				MockComponent(AnswerComponent),
 				MockPipe(TranslateTextPipe, mockTranslateText),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 			],
 			imports: [MockComponent(IconComponent), TranslateModule],
 			providers: [

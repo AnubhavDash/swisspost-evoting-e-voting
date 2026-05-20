@@ -12,7 +12,7 @@ import {
 	AnswerBase,
 	Ballot,
 	ChosenAnswer,
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	SortByPipe,
 	TranslateTextPipe,
@@ -31,7 +31,7 @@ import { ChooseFormService } from '../choose-form.service';
 		TranslatePipe,
 		TranslateTextPipe,
 		SortByPipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class ChooseVoteQuestionComponent<

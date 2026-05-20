@@ -4,11 +4,11 @@
 import { Component, input } from '@angular/core';
 import { HeadingContentElement } from '@vp/landing-page-utils-types';
 import { DynamicHeadingComponent } from '@vp/shared-ui-components';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-content-element-heading',
-	imports: [TranslateTextPipe, DynamicHeadingComponent, MarkdownPipe],
+	imports: [TranslateTextPipe, DynamicHeadingComponent, RichTextPipe],
 	templateUrl: './content-element-heading.component.html',
 })
 export class ContentElementHeadingComponent {

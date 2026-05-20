@@ -9,7 +9,7 @@ import { getChosenAnswer } from '@vp/voter-portal-ui-state';
 import { isEmptyAnswer } from '@vp/voter-portal-util-helpers';
 import {
 	AnswerBase,
-	MarkdownPipe,
+	RichTextPipe,
 	QuestionBase,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
@@ -17,7 +17,7 @@ import {
 @Component({
 	selector: 'vp-review-vote-question',
 	templateUrl: './review-vote-question.component.html',
-	imports: [AnswerComponent, TranslatePipe, TranslateTextPipe, MarkdownPipe],
+	imports: [AnswerComponent, TranslatePipe, TranslateTextPipe, RichTextPipe],
 })
 export class ReviewVoteQuestionComponent<
 	TQuestion extends QuestionBase<TAnswer>,

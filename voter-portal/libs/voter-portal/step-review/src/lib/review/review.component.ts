@@ -32,7 +32,7 @@ import {
 	ElectionTexts,
 	isElectionTexts,
 	isVoteTexts,
-	MarkdownPipe,
+	RichTextPipe,
 	SortByPipe,
 	VoteTexts,
 } from 'e-voting-libraries-ui-kit';
@@ -57,7 +57,7 @@ import { SendVoteModalComponent } from '../send-vote-modal/send-vote-modal.compo
 		TranslatePipe,
 		ConcatPipe,
 		SortByPipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class ReviewComponent {

@@ -3,7 +3,7 @@
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DynamicHeadingComponent } from '@vp/shared-ui-components';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe } from 'ng-mocks';
 import { ContentElementHeadingComponent } from './content-element-heading.component';
 
@@ -16,7 +16,7 @@ describe('ContentElementHeadingComponent', () => {
 			imports: [
 				ContentElementHeadingComponent,
 				MockComponent(DynamicHeadingComponent),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 				MockPipe(TranslateTextPipe),
 			],
 		}).compileComponents();

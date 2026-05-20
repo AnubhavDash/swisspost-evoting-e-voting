@@ -8,7 +8,7 @@ import { IconComponent } from '@vp/shared-ui-components';
 import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
 import { ProcessCancellationService } from '@vp/voter-portal-ui-services';
 import { CancelMode } from '@vp/voter-portal-util-types';
-import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-modal-invalid-codes',
@@ -17,7 +17,7 @@ import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
 		TranslationListDirective,
 		IconComponent,
 		TranslatePipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class ModalInvalidCodesComponent {

@@ -3,11 +3,11 @@
  */
 import { Component, input } from '@angular/core';
 import { ParagraphContentElement } from '@vp/landing-page-utils-types';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-content-element-paragraph',
-	imports: [TranslateTextPipe, MarkdownPipe],
+	imports: [TranslateTextPipe, RichTextPipe],
 	templateUrl: './content-element-paragraph.component.html',
 })
 export class ContentElementParagraphComponent {

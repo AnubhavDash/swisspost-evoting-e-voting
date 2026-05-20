@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockPipe } from 'ng-mocks';
 import { ContentElementParagraphComponent } from './content-element-paragraph.component';
 
@@ -15,7 +15,7 @@ describe('ContentElementParagraphComponent', () => {
 			imports: [
 				ContentElementParagraphComponent,
 				MockPipe(TranslateTextPipe),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 			],
 		}).compileComponents();
 

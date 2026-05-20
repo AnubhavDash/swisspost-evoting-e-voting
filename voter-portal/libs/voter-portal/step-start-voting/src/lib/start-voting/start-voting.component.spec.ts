@@ -16,7 +16,7 @@ import {
 	RandomInt,
 	RandomStartVotingKey,
 } from '@vp/shared-util-testing';
-import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 import {
 	MockComponent,
 	MockDirective,
@@ -72,7 +72,7 @@ describe('StartVotingComponent', () => {
 				MockDirective(MultilineInputDirective),
 				MockDirective(ConditionallyDescribedByDirective),
 				MockPipe(TranslatePipe, (key: string) => key),
-				MockPipe(MarkdownPipe, (text: string) => text ?? ''),
+				MockPipe(RichTextPipe, (text: string) => text ?? ''),
 			],
 			providers: [
 				provideMockStore({}),

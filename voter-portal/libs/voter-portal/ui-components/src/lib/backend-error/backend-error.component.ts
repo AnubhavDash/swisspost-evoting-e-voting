@@ -14,7 +14,7 @@ import {
 	ExtendedAuthenticationFactorType,
 	Nullable,
 } from '@vp/voter-portal-util-types';
-import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 import { Observable, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
@@ -30,7 +30,7 @@ function matches(
 @Component({
 	selector: 'vp-backenderror',
 	templateUrl: './backend-error.component.html',
-	imports: [TranslationListDirective, AsyncPipe, TranslatePipe, MarkdownPipe],
+	imports: [TranslationListDirective, AsyncPipe, TranslatePipe, RichTextPipe],
 })
 export class BackendErrorComponent implements OnInit, OnDestroy {
 	readonly translate = inject(TranslateService);

@@ -27,7 +27,7 @@ import {
 	LegalTermsActions,
 } from '@vp/voter-portal-ui-state';
 import { focusFirstInvalidControl } from '@vp/voter-portal-util-helpers';
-import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
 	selector: 'vp-legal-terms',
@@ -39,7 +39,7 @@ import { MarkdownPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 		FooterComponentComponent,
 		IconComponent,
 		TranslatePipe,
-		MarkdownPipe,
+		RichTextPipe,
 		TranslateTextPipe,
 	],
 })

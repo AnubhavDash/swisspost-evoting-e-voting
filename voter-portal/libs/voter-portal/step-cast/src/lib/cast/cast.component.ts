@@ -37,7 +37,7 @@ import {
 import {
 	isElectionTexts,
 	isVoteTexts,
-	MarkdownPipe,
+	RichTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { NgxMaskDirective } from 'ngx-mask';
 import { take } from 'rxjs/operators';
@@ -57,7 +57,7 @@ import { take } from 'rxjs/operators';
 		FooterComponentComponent,
 		RouterLink,
 		TranslatePipe,
-		MarkdownPipe,
+		RichTextPipe,
 	],
 })
 export class CastComponent {

@@ -23,7 +23,7 @@ import {
 	TranslationListDirective,
 } from '@vp/voter-portal-ui-directives';
 import { VerifyActions } from '@vp/voter-portal-ui-state';
-import { MarkdownPipe } from 'e-voting-libraries-ui-kit';
+import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockDirective, MockPipe, MockProvider } from 'ng-mocks';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { CastComponent } from './cast.component';
@@ -49,7 +49,7 @@ describe('CastComponent', () => {
 				MockDirective(ConditionallyDescribedByDirective),
 				MockDirective(TranslationListDirective),
 				MockPipe(TranslatePipe),
-				MockPipe(MarkdownPipe),
+				MockPipe(RichTextPipe),
 			],
 			providers: [
 				MockStoreProvider({ loading: false }),
