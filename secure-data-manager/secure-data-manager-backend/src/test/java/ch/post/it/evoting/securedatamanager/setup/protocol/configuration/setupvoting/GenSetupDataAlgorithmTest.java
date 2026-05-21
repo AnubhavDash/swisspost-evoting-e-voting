@@ -6,6 +6,7 @@ package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupv
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mockStatic;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -16,12 +17,15 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory;
+import ch.post.it.evoting.cryptoprimitives.internal.securitylevel.SecurityLevelConfig;
+import ch.post.it.evoting.cryptoprimitives.internal.securitylevel.SecurityLevelInternal;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
@@ -98,8 +102,10 @@ class GenSetupDataAlgorithmTest {
 	@Test
 	@DisplayName("calling genSetupData with a correct argument generates a keypair with the right size.")
 	void genSetupData() {
-		final GenSetupDataOutput output = genSetupDataAlgorithm.genSetupData(context, "NE_20231124_TT05");
-
-		assertEquals(output.getMaximumNumberOfVotingOptions(), output.getSetupKeyPair().size());
+		try (final MockedStatic<SecurityLevelConfig> mockedSecurityLevel = mockStatic(SecurityLevelConfig.class)) {
+			mockedSecurityLevel.when(SecurityLevelConfig::getSystemSecurityLevel).thenReturn(SecurityLevelInternal.STANDARD);
+			final GenSetupDataOutput output = genSetupDataAlgorithm.genSetupData(context, "NE_20231124_TT05");
+			assertEquals(output.getMaximumNumberOfVotingOptions(), output.getSetupKeyPair().size());
+		}
 	}
 }

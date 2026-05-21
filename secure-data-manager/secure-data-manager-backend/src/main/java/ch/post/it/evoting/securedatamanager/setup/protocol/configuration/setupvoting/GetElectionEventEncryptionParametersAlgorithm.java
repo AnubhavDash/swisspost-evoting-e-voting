@@ -14,7 +14,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamal;
-import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.PrimeGqElement;
@@ -53,9 +52,8 @@ public class GetElectionEventEncryptionParametersAlgorithm {
 
 		final BigInteger prod_p_i = p_vector.stream()
 				.skip((long) n_sup - psi_sup)
-				.parallel()
-				.reduce(p_vector.getGroup().getIdentity(), GqElement::multiply, GqElement::multiply)
-				.getValue();
+				.map(PrimeGqElement::getValue)
+				.reduce(BigInteger.ONE, BigInteger::multiply);
 
 		final BigInteger p = p_q_g.getP();
 		checkState(prod_p_i.compareTo(p) < 0,
