@@ -86,10 +86,9 @@ public class VotingCardManagerController {
 	 * Block the specified voting card.
 	 *
 	 * @param votingCardId the voting card id. Must be non-null and a valid UUID.
-	 * @return the blocked voting card.
 	 */
 	@PutMapping("votingcards/{" + VOTING_CARD_ID + "}/block")
-	public VotingCardDto blockVotingCard(
+	public void blockVotingCard(
 			@PathVariable(VOTING_CARD_ID)
 			final String votingCardId) {
 		validateUUID(votingCardId);
@@ -101,8 +100,6 @@ public class VotingCardManagerController {
 		LOGGER.info("Voting card blocked. [electionEventId: {}, verificationCardSetId: {}, verificationCardId: {}, votingCardId: {}]",
 				blockedVotingCard.electionEventId(), blockedVotingCard.verificationCardSetId(), blockedVotingCard.verificationCardId(),
 				blockedVotingCard.votingCardId());
-
-		return blockedVotingCard;
 	}
 
 	/**
