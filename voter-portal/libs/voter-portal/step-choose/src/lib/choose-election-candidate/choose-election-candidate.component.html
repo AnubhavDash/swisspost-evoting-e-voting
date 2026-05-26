@@ -1,7 +1,6 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-
 <vp-answer [isActive]="!isPositionEmpty">
 	@if (chosenWriteInPosition) {
 		<vp-choose-election-candidate-write-in
@@ -14,7 +13,7 @@
 		</vp-choose-election-candidate-write-in>
 	} @else {
 		<div class="row g-3 align-items-center justify-content-between">
-			<div class="col-12 col-sm-5">
+			<div class="col-12 col-md-5">
 				@if (chosenCandidate?.displayCandidateLine4; as displayCandidateLine4) {
 					<p class="fs-small mb-0">
 						<small>{{ displayCandidateLine4 | translateText }}</small>
@@ -53,7 +52,7 @@
 			</div>
 			<div
 				class="col-12"
-				[ngClass]="isPositionEmpty ? 'col-sm-6 col-md-5' : 'col-sm-auto'"
+				[ngClass]="isPositionEmpty ? 'col-md-7' : 'col-sm-auto'"
 			>
 				<ng-container [ngTemplateOutlet]="candidateButtons" />
 			</div>
@@ -62,16 +61,22 @@
 </vp-answer>
 
 <ng-template #candidateButtons>
-	<div class="d-flex flex-wrap align-items-center justify-content-sm-end gap-1">
+	<div
+		class="d-md-flex flex-wrap align-items-center justify-content-sm-end gap-1"
+	>
 		<!-- Candidate modal opening button -->
 		<button
 			#selectionButton
 			(blur)="removeScreenReaderFeedbacks()"
-			(click)="openCandidateSelectionModal()"
-			[ngClass]="isPositionEmpty ? 'btn-outline-dark w-100' : 'btn-link my-n2'"
-			aria-describedby="feedback-{{
-				positionOnList
-			}}-candidateSelected feedback-{{ positionOnList }}-candidateDeleted"
+			(click)="selectionRequested.emit()"
+			[ngClass]="
+				isPositionEmpty ? ' btn-link text-decoration-none' : 'btn-link my-n2'
+			"
+			aria-describedby="feedback-{{ positionOnList }}-election-{{
+				electionIdentification
+			}}-candidateSelected feedback-{{ positionOnList }}-election-{{
+				electionIdentification
+			}}-candidateDeleted"
 			class="btn"
 			id="candidate-{{ positionOnList }}-election-{{
 				electionIdentification
@@ -80,7 +85,9 @@
 		>
 			@if (isPositionEmpty) {
 				<span aria-hidden="true">
-					{{ 'listandcandidates.choose' | translate }}
+					<vp-icon name="person-fill"></vp-icon>
+
+					{{ 'candidateselection.title' | translate }}
 				</span>
 				<span class="visually-hidden">
 					{{
@@ -110,7 +117,6 @@
 					{{ 'listandcandidates.choosecomplete.screenreader' | translate }}
 				</p>
 			}
-
 			@if (isFeedbackShown.deletion) {
 				<p
 					id="feedback-{{ positionOnList }}-election-{{
@@ -132,12 +138,14 @@
 					(blur)="removeScreenReaderFeedbacks()"
 					(click)="accumulateCandidate()"
 					[disabled]="!isAccumulationPossible"
-					aria-describedby="feedback-{{
-						positionOnList
-					}}-candidateAccumulated feedback-{{
-						positionOnList
-					}}-notEligible feedback-{{ positionOnList }}-noMoreSeats feedback-{{
-						positionOnList
+					aria-describedby="feedback-{{ positionOnList }}-election-{{
+						electionIdentification
+					}}-candidateAccumulated feedback-{{ positionOnList }}-election-{{
+						electionIdentification
+					}}-notEligible feedback-{{ positionOnList }}-election-{{
+						electionIdentification
+					}}-noMoreSeats feedback-{{ positionOnList }}-election-{{
+						electionIdentification
 					}}-maxAccumulationReached"
 					class="btn btn-link my-n2"
 					id="candidate-{{ positionOnList }}-election-{{

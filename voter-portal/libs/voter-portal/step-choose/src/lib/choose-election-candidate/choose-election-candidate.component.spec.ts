@@ -11,7 +11,7 @@ import {
 } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { NgbModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule, TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
@@ -33,7 +33,6 @@ import {
 } from 'ng-mocks';
 import { ChooseElectionCandidateWriteInComponent } from '../choose-election-candidate-write-in/choose-election-candidate-write-in.component';
 import { ChooseFormService } from '../choose-form.service';
-import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
 import { ChooseElectionCandidateComponent } from './choose-election-candidate.component';
 
 const MockChooseFormService = {
@@ -54,7 +53,6 @@ const MockChooseFormService = {
 describe('ChooseElectionCandidateComponent', () => {
 	let component: ChooseElectionCandidateComponent;
 	let fixture: ComponentFixture<ChooseElectionCandidateComponent>;
-	let modalOpen: jest.Mock;
 
 	const emptyPosition = {
 		positionOnList: 1,
@@ -72,19 +70,12 @@ describe('ChooseElectionCandidateComponent', () => {
 		writeInPositionIdentification: 'test-write-in-id',
 		position: emptyPosition.positionOnList,
 	};
-	const modalRef = {
-		componentInstance: {},
-		result: Promise.resolve(undefined),
-	};
-
 	function detectChanges() {
 		fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
 		fixture.detectChanges();
 	}
 
 	beforeEach(async () => {
-		modalOpen = jest.fn().mockReturnValue(modalRef);
-
 		await TestBed.configureTestingModule({
 			imports: [
 				NgTemplateOutlet,
@@ -101,9 +92,6 @@ describe('ChooseElectionCandidateComponent', () => {
 				MockPipe(TranslateTextPipe),
 			],
 			providers: [
-				MockProvider(NgbModal, {
-					open: modalOpen,
-				}),
 				MockProvider(DestroyRef),
 				MockProvider(ChooseFormService, MockChooseFormService),
 			],
@@ -315,48 +303,11 @@ describe('ChooseElectionCandidateComponent', () => {
 				expect(selectionButton).toBeTruthy();
 			});
 
-			it('should open ModalCandidateComponent when clicking the selection button', () => {
+			it('should emit selectionRequested when clicking the selection button', () => {
+				const emitSpy = jest.spyOn(component.selectionRequested, 'emit');
+
 				selectionButton.nativeElement.click();
-				expect(modalOpen).toHaveBeenNthCalledWith(
-					1,
-					ModalCandidateComponent,
-					expect.any(Object),
-				);
-			});
-
-			it('should select the candidate when the modal result resolves with a chosenCandidate', () => {
-				modalOpen.mockReturnValueOnce({
-					...modalRef,
-					result: Promise.resolve(candidate),
-				});
-				selectionButton.nativeElement.click();
-
-				expect(
-					component.chosenCandidateFormGroup.value.candidateIdentification,
-				).toBe(candidate.candidateIdentification);
-				expect(component.chosenWriteInFormGroup?.value.writeIn).toBeNull();
-			});
-
-			it('should initiate a write-in when the modal result resolves with undefined', () => {
-				modalOpen.mockReturnValueOnce({
-					...modalRef,
-					result: Promise.resolve(undefined),
-				});
-				selectionButton.nativeElement.click();
-
-				expect(component.chosenWriteInFormGroup?.value.writeIn).toBe('');
-				expect(
-					component.chosenCandidateFormGroup.value.candidateIdentification,
-				).toBeNull();
-			});
-
-			it('should show the selection feedback when the modal result resolves', () => {
-				expect(getSelectionFeedback()).toBeNull();
-
-				selectionButton.nativeElement.focus();
-				selectionButton.nativeElement.click();
-				detectChanges();
-				expect(getSelectionFeedback()).toBeTruthy();
+				expect(emitSpy).toHaveBeenCalled();
 			});
 		});
 

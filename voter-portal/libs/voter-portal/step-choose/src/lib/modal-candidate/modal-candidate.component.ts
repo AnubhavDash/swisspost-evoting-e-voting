@@ -5,11 +5,10 @@ import {
 	AfterContentInit,
 	ChangeDetectionStrategy,
 	Component,
+	computed,
 	DestroyRef,
 	inject,
-	OnChanges,
 	signal,
-	SimpleChanges,
 	WritableSignal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -32,7 +31,7 @@ import {
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
-import { ModalCandidateWriteInSelectorComponent } from '../modal-candidate-write-in-selector/modal-candidate-write-in-selector.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'vp-modal-candidate',
@@ -40,19 +39,18 @@ import { ModalCandidateWriteInSelectorComponent } from '../modal-candidate-write
 	providers: [TranslateTextPipe],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
+		CommonModule,
 		ReactiveFormsModule,
 		FormsModule,
 		ClearableInputComponent,
 		IconComponent,
 		ModalCandidateSelectorComponent,
-		ModalCandidateWriteInSelectorComponent,
 		TranslatePipe,
 		TranslateTextPipe,
 	],
 })
-export class ModalCandidateComponent implements AfterContentInit, OnChanges {
+export class ModalCandidateComponent implements AfterContentInit {
 	electionInformation!: ElectionInformation;
-	chosenCandidate!: Candidate | undefined;
 	candidatesChosenInCurrentElection!: ChosenCandidate[];
 	candidatesChosenInPrimaryElection!: Array<ChosenCandidate> | undefined;
 
@@ -66,13 +64,42 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 	});
 
 	filteredCandidates: WritableSignal<Candidate[]> = signal([]);
+	selectedCandidateIds: WritableSignal<Set<string>> = signal(new Set<string>());
+	accumulationCountById: WritableSignal<Map<string, number>> = signal(
+		new Map<string, number>(),
+	);
+
+	// Full when unique selected candidates + their extra accumulated slots reach numberOfMandates
+	readonly isSelectionFull = computed(() => {
+		const extraCount = [...this.accumulationCountById().values()].reduce(
+			(a, b) => a + b,
+			0,
+		);
+		return (
+			this.selectedCandidateIds().size + extraCount >=
+			this.electionInformation.election.numberOfMandates
+		);
+	});
+
+	readonly accumulationCountByCandidate = computed(() => {
+		const map = new Map<string, number>();
+		for (const id of this.selectedCandidateIds()) {
+			// one vote by default + extras
+			map.set(id, 1 + (this.accumulationCountById().get(id) ?? 0));
+		}
+		return map;
+	});
+
+	readonly totalVotesAssigned = computed(() =>
+		[...this.accumulationCountByCandidate().values()].reduce(
+			(a, b) => a + b,
+			0,
+		),
+	);
 
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly translateTextPipe = inject(TranslateTextPipe);
 	private sortedCandidates: Candidate[] = [];
-	private chosenCandidateIds!: ReadonlySet<
-		Candidate['candidateIdentification']
-	>;
 	private candidateIdsByList!: ReadonlyMap<
 		List['listIdentification'],
 		ReadonlySet<Candidate['candidateIdentification']>
@@ -90,9 +117,21 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 		};
 	}
 
-	ngOnChanges(changes: SimpleChanges) {
-		if (changes['candidatesChosenInCurrentElection'])
-			this.updateChosenCandidateIds();
+	get filteredCandidatesByList(): Array<{
+		list: List;
+		candidates: Candidate[];
+	}> {
+		return this.electionInformation.lists
+			.map((list) => ({
+				list,
+				candidates: this.filteredCandidates().filter(
+					(candidate) =>
+						this.candidateIdsByList
+							.get(list.listIdentification)
+							?.has(candidate.candidateIdentification) ?? false,
+				),
+			}))
+			.filter((group) => group.candidates.length > 0);
 	}
 
 	ngAfterContentInit() {
@@ -106,7 +145,31 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 			),
 		];
 
-		this.updateChosenCandidateIds();
+		const initialIds = new Set(
+			this.candidatesChosenInCurrentElection
+				.map((c) => c.candidateIdentification)
+				.filter((id) => id !== null),
+		);
+		this.selectedCandidateIds.set(initialIds);
+
+		// candidates appearing more than once are cumulated
+		const idCounts = new Map<string, number>();
+		for (const c of this.candidatesChosenInCurrentElection) {
+			if (c.candidateIdentification) {
+				idCounts.set(
+					c.candidateIdentification,
+					(idCounts.get(c.candidateIdentification) ?? 0) + 1,
+				);
+			}
+		}
+
+		const initialAccumulationCounts = new Map(
+			[...idCounts.entries()]
+				.filter(([, count]) => count > 1)
+				.map(([id, count]) => [id, count - 1]),
+		);
+
+		this.accumulationCountById.set(initialAccumulationCounts);
 
 		this.filterCandidates();
 		this.filters.valueChanges
@@ -125,6 +188,56 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 				return [list.listIdentification, new Set(candidateIds)];
 			}),
 		);
+	}
+
+	isCandidateSelected(candidate: Candidate): boolean {
+		return this.selectedCandidateIds().has(candidate.candidateIdentification);
+	}
+
+	toggleCandidate(candidate: Candidate): void {
+		const ids = new Set(this.selectedCandidateIds());
+		if (ids.has(candidate.candidateIdentification)) {
+			ids.delete(candidate.candidateIdentification);
+			// remove all accumulations when deselecting
+			const accumulationCounts = new Map(this.accumulationCountById());
+			accumulationCounts.delete(candidate.candidateIdentification);
+			this.accumulationCountById.set(accumulationCounts);
+		} else if (!this.isSelectionFull()) {
+			ids.add(candidate.candidateIdentification);
+		}
+		this.selectedCandidateIds.set(ids);
+		this.filterCandidates();
+	}
+
+	accumulateCandidate(candidate: Candidate): void {
+		if (!this.selectedCandidateIds().has(candidate.candidateIdentification))
+			return;
+		if (this.isSelectionFull()) return;
+		const counts = new Map(this.accumulationCountById());
+		const currentExtra = counts.get(candidate.candidateIdentification) ?? 0;
+		if (
+			currentExtra <
+			this.electionInformation.election.candidateAccumulation - 1
+		) {
+			counts.set(candidate.candidateIdentification, currentExtra + 1);
+			this.accumulationCountById.set(counts);
+		}
+	}
+
+	confirmSelection(): void {
+		const selected: Candidate[] = [];
+		for (const id of this.selectedCandidateIds()) {
+			const candidate = this.electionInformation.candidates.find(
+				(c) => c.candidateIdentification === id,
+			);
+			if (candidate) {
+				const totalCount = 1 + (this.accumulationCountById().get(id) ?? 0);
+				for (let i = 0; i < totalCount; i++) {
+					selected.push(candidate);
+				}
+			}
+		}
+		this.activeModal.close(selected);
 	}
 
 	private filterCandidates() {
@@ -156,23 +269,12 @@ export class ModalCandidateComponent implements AfterContentInit, OnChanges {
 						.includes(displayCandidateLine1.toLowerCase());
 				const matchesOnlyChosenCandidatesFilter =
 					!onlyCandidatesChosenInCurrentElection ||
-					this.chosenCandidateIds.has(candidate.candidateIdentification);
+					this.selectedCandidateIds().has(candidate.candidateIdentification);
 
 				return (
 					matchesDisplayCandidateFilter && matchesOnlyChosenCandidatesFilter
 				);
 			}),
-		);
-	}
-
-	private updateChosenCandidateIds() {
-		this.chosenCandidateIds = new Set(
-			this.candidatesChosenInCurrentElection
-				.map((candidate) => candidate.candidateIdentification)
-				.filter(
-					(candidateIdentification): candidateIdentification is string =>
-						candidateIdentification !== null,
-				),
 		);
 	}
 }

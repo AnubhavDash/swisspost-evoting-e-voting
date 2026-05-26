@@ -45,6 +45,22 @@
 		</p>
 	}
 
+	<ng-template #candidateHeaderTemplate>
+		<div class="d-flex justify-content-between">
+			<div>
+				<!-- Placeholder for future "reinitiate to original list" button -->
+			</div>
+			<button
+				(click)="openCandidateSelectionModal()"
+				class="btn btn-link text-decoration-none mb-2"
+				type="button"
+			>
+				<vp-icon name="person-fill"></vp-icon>
+				{{ 'candidateselection.title' | translate }}
+			</button>
+		</div>
+	</ng-template>
+
 	<ng-template #listTemplate>
 		<vp-choose-election-list
 			(listSelected)="chooseListCandidatePositions($event)"
@@ -56,12 +72,14 @@
 	<ng-template #candidateTemplate let-emptyPosition="emptyPosition">
 		<vp-choose-election-candidate
 			(candidateAccumulated)="accumulateCandidate($event)"
+			(selectionRequested)="openCandidateSelectionModal()"
 			[electionInformation]="electionInformation()"
 			[emptyPosition]="emptyPosition"
 			[candidatesChosenInCurrentElection]="candidatesChosenInCurrentElection"
 			[candidatesChosenInPrimaryElection]="candidatesChosenInPrimaryElection"
 			[writeInsChosenInPrimaryElection]="writeInsChosenInPrimaryElection"
 			[nextAvailablePosition]="nextAvailablePosition"
+			[chosenCandidateCount]="chosenCandidateCount"
 		/>
 	</ng-template>
 </vp-accordion-election>

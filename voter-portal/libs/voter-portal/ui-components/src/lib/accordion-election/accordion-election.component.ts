@@ -29,6 +29,7 @@ import {
 })
 export class AccordionElectionComponent {
 	readonly listTemplate = contentChild<TemplateRef<{}>>('listTemplate');
+	readonly candidateHeaderTemplate = contentChild<TemplateRef<{}>>('candidateHeaderTemplate');
 	readonly candidateTemplate = contentChild<
 		TemplateRef<{
 			emptyPosition: EmptyPosition;

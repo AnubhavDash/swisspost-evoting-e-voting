@@ -14,7 +14,7 @@ import {
 } from '@vp/shared-util-testing';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DestroyRef, SimpleChange } from '@angular/core';
+import { DestroyRef } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
 	CandidatePosition,
@@ -54,7 +54,6 @@ describe('ModalCandidateComponent', () => {
 		component = fixture.componentInstance;
 
 		component.electionInformation = MockElectionInformation({ hasLists: true });
-		component.chosenCandidate = MockCandidate();
 		component.candidatesChosenInCurrentElection =
 			component.electionInformation.candidates.map((candidate) => {
 				return {
@@ -70,42 +69,6 @@ describe('ModalCandidateComponent', () => {
 
 	it('should create', () => {
 		expect(component).toBeTruthy();
-	});
-
-	it('should update chosenCandidateIds when candidatesChosenInCurrentElection changes', () => {
-		const chosenCandidate1 = {
-			candidateIdentification: 'test-chosen-candidate-1',
-		};
-		const chosenCandidate2 = {
-			candidateIdentification: 'test-chosen-candidate-2',
-		};
-
-		component.candidatesChosenInCurrentElection = [chosenCandidate1];
-		component.ngOnChanges({
-			candidatesChosenInCurrentElection: {} as SimpleChange,
-		});
-
-		expect(
-			component['chosenCandidateIds'].has(
-				chosenCandidate1.candidateIdentification,
-			),
-		).toBe(true);
-
-		component.candidatesChosenInCurrentElection = [chosenCandidate2];
-		component.ngOnChanges({
-			candidatesChosenInCurrentElection: {} as SimpleChange,
-		});
-
-		expect(
-			component['chosenCandidateIds'].has(
-				chosenCandidate1.candidateIdentification,
-			),
-		).toBe(false);
-		expect(
-			component['chosenCandidateIds'].has(
-				chosenCandidate2.candidateIdentification,
-			),
-		).toBe(true);
 	});
 
 	it('should sort candidates based on eligibility', () => {
@@ -166,9 +129,9 @@ describe('ModalCandidateComponent', () => {
 		});
 
 		it('should filter candidates based on onlyCandidatesChosenInCurrentElection', () => {
-			component['chosenCandidateIds'] = new Set([
+			component.selectedCandidateIds.set(new Set([
 				JohnDoe.candidateIdentification,
-			]);
+			]));
 
 			component.filters.controls.onlyCandidatesChosenInCurrentElection.setValue(
 				true,

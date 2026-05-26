@@ -2,7 +2,12 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { DestroyRef } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+	ComponentFixture,
+	fakeAsync,
+	TestBed,
+	tick,
+} from '@angular/core/testing';
 import {
 	ControlContainer,
 	FormArray,
@@ -11,6 +16,7 @@ import {
 	ReactiveFormsModule,
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
@@ -32,6 +38,7 @@ import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseElectionCandidateComponent } from '../choose-election-candidate/choose-election-candidate.component';
 import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
 import { ChooseFormService } from '../choose-form.service';
+import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
 import { ChooseElectionComponent } from './choose-election.component';
 
 const MockChooseFormService = {
@@ -50,8 +57,14 @@ describe('ChooseElectionComponent', () => {
 	let fixture: ComponentFixture<ChooseElectionComponent>;
 	let electionsInformation: FormArray;
 	let faqService: FAQService;
+	let modalOpen: jest.Mock;
 
 	beforeEach(async () => {
+		modalOpen = jest.fn().mockReturnValue({
+			componentInstance: {},
+			result: Promise.resolve(undefined),
+		});
+
 		await TestBed.configureTestingModule({
 			declarations: [
 				ChooseElectionComponent,
@@ -67,6 +80,7 @@ describe('ChooseElectionComponent', () => {
 				MockComponent(IconComponent),
 			],
 			providers: [
+				MockProvider(NgbModal, { open: modalOpen }),
 				MockProvider(DestroyRef),
 				MockProvider(ControlContainer, {
 					control: new FormArray([]),
@@ -289,5 +303,48 @@ describe('ChooseElectionComponent', () => {
 				chosenCandidateWithoutId,
 			);
 		});
+	});
+
+	describe('candidate selection modal', () => {
+		beforeEach(() => {
+			const chosenCandidateFormGroups = component
+				.electionInformation()
+				.emptyList.emptyPositions.map(
+					() =>
+						new FormGroup({
+							candidateIdentification: new FormControl<string | null>(null),
+						}),
+				);
+			component.electionInformationAnswerFormGroup.controls.chosenCandidates =
+				new FormArray(chosenCandidateFormGroups);
+		});
+
+		it('should open ModalCandidateComponent', () => {
+			component.openCandidateSelectionModal();
+
+			expect(modalOpen).toHaveBeenCalledWith(
+				ModalCandidateComponent,
+				expect.any(Object),
+			);
+		});
+
+		it('should apply selected candidates when the modal result resolves', fakeAsync(() => {
+			const mockCandidate = {
+				candidateIdentification: 'test-candidate-id',
+			} as Candidate;
+			modalOpen.mockReturnValueOnce({
+				componentInstance: {},
+				result: Promise.resolve([mockCandidate]),
+			});
+
+			component.openCandidateSelectionModal();
+			tick();
+
+			expect(
+				component.electionInformationAnswerFormGroup.controls.chosenCandidates.at(
+					0,
+				).value,
+			).toEqual({ candidateIdentification: 'test-candidate-id' });
+		}));
 	});
 });

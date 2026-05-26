@@ -31,6 +31,12 @@
 		background-color: tint-color(app.$primary, 85%);
 	}
 
+	.modal-subtitle {
+		margin: 0;
+		font-weight: 400;
+		font-size: 1rem;
+	}
+
 	.modal-content {
 		height: 100%;
 
@@ -84,6 +90,8 @@
 		margin-block: 1.25rem 0.5rem;
 		font-weight: app.$font-weight-bold;
 		font-size: 0.875rem;
+		display: flex;
+		align-items: baseline;
 
 		vp-icon {
 			margin-inline-end: 0.5rem;

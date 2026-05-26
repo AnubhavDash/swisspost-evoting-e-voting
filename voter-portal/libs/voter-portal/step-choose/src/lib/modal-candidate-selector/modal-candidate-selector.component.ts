@@ -6,7 +6,10 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	input,
+	output,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
 import { getAccumulation, isEligible } from '@vp/voter-portal-util-helpers';
 import {
 	Candidate,
@@ -14,32 +17,37 @@ import {
 	ElectionInformation,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { ModalCandidateSelectorDisabledComponent } from '../modal-candidate-selector-disabled/modal-candidate-selector-disabled.component';
-import { ModalCandidateSelectorEnabledComponent } from '../modal-candidate-selector-enabled/modal-candidate-selector-enabled.component';
 
 @Component({
 	selector: 'vp-modal-candidate-selector',
 	templateUrl: './modal-candidate-selector.component.html',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		ModalCandidateSelectorEnabledComponent,
-		ModalCandidateSelectorDisabledComponent,
-		TranslateTextPipe,
-	],
+	imports: [TranslateTextPipe, TranslatePipe, IconComponent],
 })
 export class ModalCandidateSelectorComponent implements AfterContentInit {
 	readonly electionInformation = input.required<ElectionInformation>();
 	readonly candidate = input.required<Candidate>();
-	readonly isSelectedOnCurrentPosition = input.required<boolean>();
+	readonly isSelected = input.required<boolean>();
 	readonly candidatesChosenInCurrentElection =
 		input.required<Array<ChosenCandidate>>();
 	readonly candidatesChosenInPrimaryElection = input.required<
 		Array<ChosenCandidate> | undefined
 	>();
+	readonly isSelectionFull = input<boolean>(false);
+	readonly accumulationCount = input<number>(0);
+
+	selectedChange = output<void>();
+	accumulateChange = output<void>();
 
 	isEligible!: boolean;
 	candidateAccumulation!: number;
-	hasReachedMaximumAccumulation!: boolean;
+
+	get isEnabled(): boolean {
+		return (
+			this.isEligible &&
+			!(this.isSelectionFull() && !this.isSelected())
+		);
+	}
 
 	ngAfterContentInit() {
 		this.isEligible = isEligible(
@@ -50,8 +58,5 @@ export class ModalCandidateSelectorComponent implements AfterContentInit {
 			this.candidate(),
 			this.candidatesChosenInCurrentElection(),
 		);
-		this.hasReachedMaximumAccumulation =
-			this.candidateAccumulation ===
-			this.electionInformation().election.candidateAccumulation;
 	}
 }

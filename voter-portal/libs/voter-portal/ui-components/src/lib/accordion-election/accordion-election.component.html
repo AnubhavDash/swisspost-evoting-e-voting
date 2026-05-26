@@ -44,6 +44,11 @@
 				<vp-dynamic-heading [level]="headingLevel() + 1" class="fw-bold mb-2">
 					{{ 'listandcandidates.candidates' | translate }}
 				</vp-dynamic-heading>
+
+				@if (candidateHeaderTemplate(); as candidateHeaderTemplate) {
+					<ng-container [ngTemplateOutlet]="candidateHeaderTemplate" />
+				}
+
 				<ol class="candidates list-unstyled mb-0 d-flex flex-column gap-2">
 					@for (
 						emptyPosition of electionInformation().emptyList.emptyPositions

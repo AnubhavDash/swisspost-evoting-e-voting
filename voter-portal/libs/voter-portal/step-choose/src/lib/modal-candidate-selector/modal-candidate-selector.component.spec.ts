@@ -12,10 +12,11 @@ import {
 } from '@vp/shared-util-testing';
 import { getAccumulation, isEligible } from '@vp/voter-portal-util-helpers';
 import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
-import { MockComponent, MockPipe } from 'ng-mocks';
-import { ModalCandidateSelectorDisabledComponent } from '../modal-candidate-selector-disabled/modal-candidate-selector-disabled.component';
-import { ModalCandidateSelectorEnabledComponent } from '../modal-candidate-selector-enabled/modal-candidate-selector-enabled.component';
+import { MockPipe } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from './modal-candidate-selector.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
+import { MockComponent } from 'ng-mocks';
 
 jest.mock('@vp/voter-portal-util-helpers', () => ({
 	getAccumulation: jest.fn(),
@@ -33,11 +34,11 @@ describe('ModalCandidateSelectorComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
+			imports: [
 				ModalCandidateSelectorComponent,
-				MockPipe(TranslateTextPipe),
-				MockComponent(ModalCandidateSelectorEnabledComponent),
-				MockComponent(ModalCandidateSelectorDisabledComponent),
+				MockPipe(TranslateTextPipe, (v) => (typeof v === 'string' ? v : '')),
+				MockPipe(TranslatePipe, (v) => v),
+				MockComponent(IconComponent),
 			],
 		}).compileComponents();
 
@@ -52,7 +53,7 @@ describe('ModalCandidateSelectorComponent', () => {
 			'candidate',
 			RandomItem(electionInformation.candidates),
 		);
-		fixture.componentRef.setInput('isSelectedOnCurrentPosition', false);
+		fixture.componentRef.setInput('isSelected', false);
 		fixture.componentRef.setInput(
 			'candidatesChosenInCurrentElection',
 			electionInformation.candidates.map((candidate) => {
@@ -72,16 +73,9 @@ describe('ModalCandidateSelectorComponent', () => {
 		detectChanges();
 	});
 
-	function getEnabledSelector() {
-		return fixture.debugElement.query(
-			By.directive(ModalCandidateSelectorEnabledComponent),
-		);
-	}
-
-	function getDisabledSelector() {
-		return fixture.debugElement.query(
-			By.directive(ModalCandidateSelectorDisabledComponent),
-		);
+	function getCheckbox(): HTMLInputElement {
+		return fixture.debugElement.query(By.css('input[type=checkbox]'))
+			.nativeElement;
 	}
 
 	it('should create the component', () => {
@@ -100,63 +94,53 @@ describe('ModalCandidateSelectorComponent', () => {
 		expect(component.candidateAccumulation).toBe(randomNumber);
 	});
 
-	it('should set hasReachedMaximumAccumulation to true when accumulation matches maximum', () => {
-		const maxCandidateAccumulation =
-			component.electionInformation().election.candidateAccumulation;
-		(getAccumulation as jest.Mock).mockReturnValue(maxCandidateAccumulation);
-
-		component.ngAfterContentInit();
-
-		expect(component.hasReachedMaximumAccumulation).toBe(true);
-	});
-
-	it('should set hasReachedMaximumAccumulation to false when accumulation is less than the maximum', () => {
-		const maxCandidateAccumulation =
-			component.electionInformation().election.candidateAccumulation;
-		(getAccumulation as jest.Mock).mockReturnValue(
-			maxCandidateAccumulation - 1,
-		);
-
-		component.ngAfterContentInit();
-
-		expect(component.hasReachedMaximumAccumulation).toBe(false);
-	});
-
-	it('should render the enabled selector when the candidate is eligible, not selected on the current position and has not reached the maximum accumulation', () => {
+	it('should render an enabled checkbox when the candidate is eligible and selection is not full', () => {
 		component.isEligible = true;
-		fixture.componentRef.setInput('isSelectedOnCurrentPosition', false);
-		component.hasReachedMaximumAccumulation = false;
+		fixture.componentRef.setInput('isSelected', false);
+		fixture.componentRef.setInput('isSelectionFull', false);
 
 		detectChanges();
 
-		expect(getEnabledSelector()).toBeTruthy();
-		expect(getDisabledSelector()).toBeNull();
+		expect(getCheckbox().disabled).toBe(false);
 	});
 
-	it('should render the disabled selector when the candidate is not eligible', () => {
+	it('should render a disabled checkbox when the candidate is not eligible', () => {
 		component.isEligible = false;
 
 		detectChanges();
 
-		expect(getDisabledSelector()).toBeTruthy();
-		expect(getEnabledSelector()).toBeNull();
+		expect(getCheckbox().disabled).toBe(true);
 	});
 
-	it('should render the disabled selector when the candidate is selected on the current position', () => {
-		fixture.componentRef.setInput('isSelectedOnCurrentPosition', true);
+	it('should render an enabled checked checkbox when the candidate is selected on the current position', () => {
+		component.isEligible = true;
+		fixture.componentRef.setInput('isSelected', true);
 
 		detectChanges();
 
-		expect(getDisabledSelector()).toBeTruthy();
-		expect(getEnabledSelector()).toBeNull();
+		expect(getCheckbox().disabled).toBe(false);
+		expect(getCheckbox().checked).toBe(true);
 	});
 
-	it('should render the disabled selector when the candidate has reached the maximum accumulation', () => {
-		component.hasReachedMaximumAccumulation = true;
+	it('should render a disabled checkbox when selection is full and candidate is not selected on the current position', () => {
+		component.isEligible = true;
+		fixture.componentRef.setInput('isSelectionFull', true);
+		fixture.componentRef.setInput('isSelected', false);
 
 		detectChanges();
 
-		expect(getDisabledSelector()).toBeTruthy();
-		expect(getEnabledSelector()).toBeNull();
+		expect(getCheckbox().disabled).toBe(true);
+	});
+
+	it('should emit selectedChange when an enabled checkbox is clicked', () => {
+		component.isEligible = true;
+		fixture.componentRef.setInput('isSelected', false);
+		fixture.componentRef.setInput('isSelectionFull', false);
+		detectChanges();
+
+		const emitSpy = jest.spyOn(component.selectedChange, 'emit');
+		getCheckbox().click();
+
+		expect(emitSpy).toHaveBeenCalled();
 	});
 });

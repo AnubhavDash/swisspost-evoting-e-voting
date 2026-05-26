@@ -38,6 +38,8 @@ import { debounceTime, distinctUntilChanged, Observable } from 'rxjs';
 import { ChooseElectionCandidateComponent } from '../choose-election-candidate/choose-election-candidate.component';
 import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
 import { ChooseFormService } from '../choose-form.service';
+import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'vp-choose-election',
@@ -69,6 +71,7 @@ export class ChooseElectionComponent
 	private readonly chooseFormService = inject(ChooseFormService);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly faqService = inject(FAQService);
+	private readonly modalService = inject(NgbModal);
 
 	get electionsInformationFormArray() {
 		return this.controlContainer
@@ -149,6 +152,55 @@ export class ChooseElectionComponent
 	 */
 	showWriteInsFAQ() {
 		this.faqService.showFAQ(FAQSection.HowToUseWriteIns);
+	}
+
+	openCandidateSelectionModal() {
+		const modalOptions = {
+			fullscreen: 'lg',
+			size: 'lg',
+			modalDialogClass: 'selection-modal',
+		};
+		const modalRef = this.modalService.open(
+			ModalCandidateComponent,
+			modalOptions,
+		);
+
+		Object.assign(modalRef.componentInstance, {
+			electionInformation: this.electionInformation(),
+			candidatesChosenInCurrentElection: this.candidatesChosenInCurrentElection,
+			candidatesChosenInPrimaryElection: this.candidatesChosenInPrimaryElection,
+		});
+
+		modalRef.result
+			.then((selectedCandidates: Candidate[]) => {
+				if (selectedCandidates) {
+					this.applySelectedCandidates(selectedCandidates);
+				}
+			})
+			.catch(() => {
+				/* do nothing when modal is dismissed */
+			});
+	}
+
+	/**
+	 * Fills the candidate positions from the array of selected candidates
+	 */
+	applySelectedCandidates(candidates: Candidate[]): void {
+		const emptyPositions = this.electionInformation().emptyList.emptyPositions;
+		const newChosenCandidates: ChosenCandidate[] = emptyPositions.map(
+			(_, index) => {
+				const candidate = candidates[index];
+				return candidate
+					? {
+							candidateIdentification: candidate.candidateIdentification,
+						}
+					: ({} as ChosenCandidate);
+			},
+		);
+
+		this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
+			newChosenCandidates,
+		);
 	}
 
 	/**

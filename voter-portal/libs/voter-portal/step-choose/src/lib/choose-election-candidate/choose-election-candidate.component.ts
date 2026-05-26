@@ -17,7 +17,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
@@ -37,7 +36,6 @@ import {
 } from 'e-voting-libraries-ui-kit';
 import { ChooseElectionCandidateWriteInComponent } from '../choose-election-candidate-write-in/choose-election-candidate-write-in.component';
 import { ChooseFormService } from '../choose-form.service';
-import { ModalCandidateComponent } from '../modal-candidate/modal-candidate.component';
 
 @Component({
 	selector: 'vp-choose-election-candidate',
@@ -65,6 +63,7 @@ export class ChooseElectionCandidateComponent
 	readonly electionInformation = input.required<ElectionInformation>();
 	readonly emptyPosition = input.required<EmptyPosition>();
 	readonly nextAvailablePosition = input.required<number>();
+	readonly chosenCandidateCount = input<number>();
 	readonly candidatesChosenInCurrentElection =
 		input.required<ChosenCandidate[]>();
 	readonly candidatesChosenInPrimaryElection = input.required<
@@ -74,6 +73,7 @@ export class ChooseElectionCandidateComponent
 		Array<ChosenWriteIn> | undefined
 	>();
 	readonly candidateAccumulated = output<Candidate>();
+	readonly selectionRequested = output<void>();
 
 	chosenCandidateFormGroup!: FormGroupFrom<ChosenCandidate>;
 	chosenCandidate?: Candidate;
@@ -85,7 +85,6 @@ export class ChooseElectionCandidateComponent
 		{};
 
 	private readonly chooseFormService = inject(ChooseFormService);
-	private readonly modalService = inject(NgbModal);
 	private readonly destroyRef = inject(DestroyRef);
 
 	get headingLevel(): number {
@@ -138,6 +137,7 @@ export class ChooseElectionCandidateComponent
 			this.updateCandidateAccumulation();
 		if (changes['candidatesChosenInPrimaryElection'])
 			this.preventIneligibleCandidate();
+		if (changes['chosenCandidateCount']) this.updateCandidateAccumulation();
 	}
 
 	ngAfterContentInit() {
@@ -159,37 +159,6 @@ export class ChooseElectionCandidateComponent
 
 		this.updateCandidateAccumulation();
 		this.preventIneligibleCandidate();
-	}
-
-	openCandidateSelectionModal() {
-		const modalOptions = { fullscreen: 'xl', size: 'xl' };
-		const modalRef = this.modalService.open(
-			ModalCandidateComponent,
-			modalOptions,
-		);
-
-		Object.assign(modalRef.componentInstance, {
-			electionInformation: this.electionInformation(),
-			chosenCandidate: this.chosenCandidate,
-			candidatesChosenInCurrentElection:
-				this.candidatesChosenInCurrentElection(),
-			candidatesChosenInPrimaryElection:
-				this.candidatesChosenInPrimaryElection(),
-		});
-
-		modalRef.result
-			.then((chosenCandidate: Candidate) => {
-				if (chosenCandidate) {
-					this.selectCandidate(chosenCandidate);
-				} else {
-					this.selectWriteIn();
-				}
-
-				this.isFeedbackShown = { selection: true };
-			})
-			.catch(() => {
-				/* do nothing when modal is dismissed */
-			});
 	}
 
 	selectCandidate(candidate: Candidate, candidatePosition?: CandidatePosition) {
