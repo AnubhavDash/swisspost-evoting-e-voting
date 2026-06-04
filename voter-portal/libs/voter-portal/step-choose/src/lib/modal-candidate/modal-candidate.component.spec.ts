@@ -1,29 +1,28 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { DestroyRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ModalCandidateComponent } from './modal-candidate.component';
-import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
-import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
 import {
 	MockCandidate,
 	MockElectionInformation,
 	mockTranslateText,
-	RandomBetween,
 	RandomItem,
 } from '@vp/shared-util-testing';
-import { TranslatePipe } from '@ngx-translate/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DestroyRef } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import {
 	CandidatePosition,
 	Eligibility,
 	List,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
-import {IconComponent} from "@vp/shared-ui-components";
+import { ModalCandidateComponent } from './modal-candidate.component';
 
 describe('ModalCandidateComponent', () => {
 	let component: ModalCandidateComponent;
@@ -39,7 +38,11 @@ describe('ModalCandidateComponent', () => {
 				MockPipe(TranslatePipe),
 			],
 			imports: [FormsModule, ReactiveFormsModule, IconComponent],
-			providers: [MockProvider(DestroyRef), MockProvider(NgbActiveModal), MockComponent(IconComponent)],
+			providers: [
+				MockProvider(DestroyRef),
+				MockProvider(NgbActiveModal),
+				MockComponent(IconComponent),
+			],
 		})
 			.overrideComponent(ModalCandidateComponent, {
 				set: {
@@ -54,15 +57,6 @@ describe('ModalCandidateComponent', () => {
 		component = fixture.componentInstance;
 
 		component.electionInformation = MockElectionInformation({ hasLists: true });
-		component.candidatesChosenInCurrentElection =
-			component.electionInformation.candidates.map((candidate) => {
-				return {
-					candidateIdentification: RandomBetween(
-						candidate.candidateIdentification,
-						null,
-					),
-				};
-			});
 
 		fixture.detectChanges();
 	});
@@ -128,19 +122,15 @@ describe('ModalCandidateComponent', () => {
 			expect(component.filteredCandidates()).toEqual([JohnDoe]);
 		});
 
-		it('should filter candidates based on onlyCandidatesChosenInCurrentElection', () => {
-			component.selectedCandidateIds.set(new Set([
-				JohnDoe.candidateIdentification,
-			]));
-
-			component.filters.controls.onlyCandidatesChosenInCurrentElection.setValue(
-				true,
+		it('should filter candidates based on chosenCandidatesOnly', () => {
+			component.accumulationByCandidate.set(
+				new Map([[JohnDoe, 1]]),
 			);
+
+			component.filters.controls.chosenCandidatesOnly.setValue(true);
 			expect(component.filteredCandidates()).toEqual([JohnDoe]);
 
-			component.filters.controls.onlyCandidatesChosenInCurrentElection.setValue(
-				false,
-			);
+			component.filters.controls.chosenCandidatesOnly.setValue(false);
 			expect(component.filteredCandidates()).toEqual([JohnDoe, JaneSmith]);
 		});
 

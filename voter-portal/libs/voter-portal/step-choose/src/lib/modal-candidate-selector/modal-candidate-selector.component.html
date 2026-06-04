@@ -5,9 +5,9 @@
 	<div class="form-check d-flex column-gap-2 align-items-start">
 		<input
 			[checked]="isSelected()"
-			[disabled]="!isEnabled"
+			[disabled]="!isEnabled()"
 			[attr.aria-describedby]="
-				!isEnabled
+				!isEnabled()
 					? 'selector-disabled-message-' + candidate().candidateIdentification
 					: null
 			"
@@ -50,12 +50,12 @@
 			}
 		</label>
 
-		@if (!isEnabled) {
+		@if (!isEnabled()) {
 			<p
 				class="visually-hidden"
 				id="selector-disabled-message-{{ candidate().candidateIdentification }}"
 			>
-				@if (!isEligible) {
+				@if (!isEligible()) {
 					{{ 'candidateselection.candidateresult.noteligible' | translate }}
 				} @else {
 					{{ 'candidateselection.candidateresult.selectionfull' | translate }}
@@ -74,12 +74,7 @@
 			</span>
 		}
 
-		@if (
-			isSelected() &&
-			accumulationCount() <
-				electionInformation().election.candidateAccumulation &&
-			electionInformation().election.candidateAccumulation > 1
-		) {
+		@if (canBeAccumulated()) {
 			<button
 				(click)="accumulateChange.emit()"
 				[disabled]="isSelectionFull()"

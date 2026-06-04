@@ -8,7 +8,17 @@
 		track electionInformation
 	) {
 		<ng-container formArrayName="electionsInformation">
-			<vp-choose-election [electionInformation]="electionInformation" />
+			@let electionId = electionInformation.election.electionIdentification;
+			@let constraints = constraintsByElectionId().get(electionId);
+
+			<vp-choose-election
+				[electionInformation]="electionInformation"
+				[allowedCandidateIds]="constraints?.allowedCandidateIds"
+				[allowedWriteIns]="constraints?.allowedWriteIns"
+				(answerChanged)="
+					updateSecondaryElectionConstraints(electionInformation, $event)
+				"
+			/>
 		</ng-container>
 	}
 </ng-container>

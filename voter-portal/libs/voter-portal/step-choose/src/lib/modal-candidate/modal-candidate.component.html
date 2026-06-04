@@ -116,10 +116,12 @@
 								<div class="form-check form-switch mb-3">
 									<input
 										class="form-check-input"
-										formControlName="onlyCandidatesChosenInCurrentElection"
+										formControlName="chosenCandidatesOnly"
 										id="candidate-filter--selected"
 										role="switch"
-										[attr.aria-checked]="filters.controls.onlyCandidatesChosenInCurrentElection.value"
+										[attr.aria-checked]="
+											filters.controls.chosenCandidatesOnly.value
+										"
 										type="checkbox"
 									/>
 									<label
@@ -179,20 +181,10 @@
 									<vp-modal-candidate-selector
 										[electionInformation]="electionInformation"
 										[candidate]="candidate"
-										[isSelected]="
-											isCandidateSelected(candidate)
-										"
 										[isSelectionFull]="isSelectionFull()"
+										[allowedCandidateIds]="allowedCandidateIds"
 										[accumulationCount]="
-											accumulationCountByCandidate().get(
-												candidate.candidateIdentification
-											) ?? 0
-										"
-										[candidatesChosenInCurrentElection]="
-											candidatesChosenInCurrentElection
-										"
-										[candidatesChosenInPrimaryElection]="
-											candidatesChosenInPrimaryElection
+											accumulationByCandidate().get(candidate) ?? 0
 										"
 										(selectedChange)="toggleCandidate(candidate)"
 										(accumulateChange)="accumulateCandidate(candidate)"
@@ -213,18 +205,10 @@
 								<vp-modal-candidate-selector
 									[electionInformation]="electionInformation"
 									[candidate]="candidate"
-									[isSelected]="isCandidateSelected(candidate)"
 									[isSelectionFull]="isSelectionFull()"
+									[allowedCandidateIds]="allowedCandidateIds"
 									[accumulationCount]="
-										accumulationCountByCandidate().get(
-											candidate.candidateIdentification
-										) ?? 0
-									"
-									[candidatesChosenInCurrentElection]="
-										candidatesChosenInCurrentElection
-									"
-									[candidatesChosenInPrimaryElection]="
-										candidatesChosenInPrimaryElection
+										accumulationByCandidate().get(candidate) ?? 0
 									"
 									(selectedChange)="toggleCandidate(candidate)"
 									(accumulateChange)="accumulateCandidate(candidate)"

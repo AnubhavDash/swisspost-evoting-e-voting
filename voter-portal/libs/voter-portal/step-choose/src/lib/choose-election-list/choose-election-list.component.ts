@@ -47,7 +47,7 @@ import { ModalListComponent } from '../modal-list/modal-list.component';
 })
 export class ChooseElectionListComponent implements AfterContentInit {
 	readonly electionInformation = input.required<ElectionInformation>();
-	readonly chosenCandidateCount = input.required<number>();
+	readonly filledPositionCount = input.required<number>();
 	readonly listSelected = output<List | EmptyList | undefined>();
 
 	chosenList?: List;
@@ -96,7 +96,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 		modalRef.result
 			.then((chosenList: List | EmptyList) => {
 				const showConfirmModal: boolean =
-					this.chosenList !== undefined || this.chosenCandidateCount() > 0;
+					this.chosenList !== undefined || this.filledPositionCount() > 0;
 				if (showConfirmModal) {
 					this.confirmListChange(chosenList);
 				} else {

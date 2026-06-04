@@ -16,7 +16,6 @@ import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { ChooseFormService } from '../choose-form.service';
 import { ChooseElectionListComponent } from './choose-election-list.component';
-import { ConfigurationService } from '@vp/voter-portal-ui-services';
 
 const MockChooseFormService = {
 	createChosenListFormGroup: jest.fn().mockReturnValue(
@@ -40,7 +39,7 @@ describe('ChooseElectionListComponent', () => {
 				MockPipe(TranslatePipe, (value) => value),
 			],
 			imports: [ReactiveFormsModule],
-			providers: [MockProvider(DestroyRef), MockProvider(ConfigurationService)],
+			providers: [MockProvider(DestroyRef)],
 		})
 			.overrideComponent(ChooseElectionComponent, {
 				set: {
@@ -54,7 +53,7 @@ describe('ChooseElectionListComponent', () => {
 
 		const electionInformation = MockElectionInformation({ hasLists: true });
 		fixture.componentRef.setInput('electionInformation', electionInformation);
-		fixture.componentRef.setInput('chosenCandidateCount', 1);
+		fixture.componentRef.setInput('filledPositionCount', 1);
 		list = RandomItem(electionInformation.lists);
 
 		fixture.detectChanges();

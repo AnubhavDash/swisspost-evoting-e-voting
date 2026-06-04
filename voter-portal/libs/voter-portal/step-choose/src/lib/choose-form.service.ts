@@ -116,17 +116,35 @@ export class ChooseFormService {
 	createElectionInformationAnswersFormGroup(
 		electionInformation: ElectionInformation,
 	): FormGroupFrom<ElectionInformationAnswers> {
-		const emptyPositionIdFormGroups =
-			electionInformation.emptyList.emptyPositions.map((emptyPosition) => {
-				return this.fb.nonNullable.group({
-					emptyPositionIdentification: emptyPosition.emptyPositionIdentification,
-				});
-			});
+		const emptyPositionIdFormGroups: FormGroupFrom<EmptyPositionId>[] = [];
+		const chosenCandidatesFormGroups: FormGroupFrom<ChosenCandidate>[] = [];
+		const writeInFormGroups: FormGroupFrom<ChosenWriteIn>[] = [];
+
+		electionInformation.emptyList.emptyPositions.forEach((emptyPosition) => {
+			emptyPositionIdFormGroups.push(
+				this.createEmptyPositionIdFormGroup(emptyPosition),
+			);
+
+			chosenCandidatesFormGroups.push(
+				this.createChosenCandidateFormGroup(electionInformation),
+			);
+
+			const writeInFormGroup = this.createChosenWriteInFormGroup(
+				electionInformation,
+				emptyPosition.positionOnList,
+			);
+			if (writeInFormGroup) {
+				writeInFormGroups.push(writeInFormGroup);
+			}
+		});
 
 		const electionInformationAnswerFormGroup: FormGroupFrom<ElectionInformationAnswers> =
 			this.fb.nonNullable.group({
-				electionIdentification: electionInformation.election.electionIdentification,
-				chosenCandidates: this.fb.array<FormGroupFrom<ChosenCandidate>>([]),
+				electionIdentification:
+					electionInformation.election.electionIdentification,
+				chosenCandidates: this.fb.array<FormGroupFrom<ChosenCandidate>>(
+					chosenCandidatesFormGroups,
+				),
 				emptyListIds: this.fb.nonNullable.group({
 					listIdentification: electionInformation.emptyList.listIdentification,
 					emptyPositionIds: this.fb.array<FormGroupFrom<EmptyPositionId>>(
@@ -135,10 +153,10 @@ export class ChooseFormService {
 				}),
 			});
 
-		if (electionInformation.election.writeInsAllowed) {
+		if (writeInFormGroups.length) {
 			electionInformationAnswerFormGroup.addControl(
 				'chosenWriteIns',
-				this.fb.array<FormGroupFrom<ChosenWriteIn>>([]),
+				this.fb.array<FormGroupFrom<ChosenWriteIn>>(writeInFormGroups),
 			);
 		}
 
@@ -168,7 +186,15 @@ export class ChooseFormService {
 		return chosenListFormGroup;
 	}
 
-	createChosenCandidateFormGroup(
+	private createEmptyPositionIdFormGroup(
+		emptyPosition: EmptyPositionId,
+	): FormGroupFrom<EmptyPositionId> {
+		return this.fb.nonNullable.group<EmptyPositionId>({
+			emptyPositionIdentification: emptyPosition.emptyPositionIdentification,
+		});
+	}
+
+	private createChosenCandidateFormGroup(
 		electionInformation: ElectionInformation,
 	): FormGroupFrom<ChosenCandidate> {
 		const chosenCandidateFormGroup = this.fb.nonNullable.group<ChosenCandidate>(
@@ -184,16 +210,10 @@ export class ChooseFormService {
 			);
 		}
 
-		const chosenCandidatesFormArray =
-			this.controlContainer?.control?.get('chosenCandidates');
-		if (chosenCandidatesFormArray instanceof FormArray) {
-			chosenCandidatesFormArray.push(chosenCandidateFormGroup);
-		}
-
 		return chosenCandidateFormGroup;
 	}
 
-	createChosenWriteInFormGroup(
+	private createChosenWriteInFormGroup(
 		electionInformation: ElectionInformation,
 		candidatePosition: number,
 	): FormGroupFrom<ChosenWriteIn> | undefined {
@@ -206,7 +226,8 @@ export class ChooseFormService {
 		if (!writeInPosition) return;
 
 		const chosenWriteInFormGroup = this.fb.nonNullable.group<ChosenWriteIn>({
-			writeInPositionIdentification: writeInPosition.writeInPositionIdentification,
+			writeInPositionIdentification:
+				writeInPosition.writeInPositionIdentification,
 			writeIn: null,
 		});
 
