@@ -5,8 +5,11 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	ElementRef,
+	inject,
 	input,
 	output,
+	signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
@@ -31,6 +34,9 @@ export class ChooseElectionCandidateComponent {
 
 	readonly deleted = output<void>();
 	readonly accumulated = output<void>();
+
+	isStrikeAnimating = signal(false);
+	private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
 	readonly isAtMandateLimit = computed(() => {
 		return (
@@ -68,4 +74,23 @@ export class ChooseElectionCandidateComponent {
 				: 'listandcandidates.maxcumulreached.screenreader',
 		};
 	});
+
+	unselectCandidate() {
+		this.isStrikeAnimating.set(true);
+
+		requestAnimationFrame(() => {
+			const strikable =
+				this.elementRef.nativeElement.querySelector<HTMLElement>(
+					'.strike-animation',
+				);
+			const animations = strikable?.getAnimations?.({ subtree: true }) ?? [];
+
+			Promise.allSettled(animations.map((a: Animation) => a.finished)).then(
+				() => {
+					this.isStrikeAnimating.set(false);
+					this.deleted.emit();
+				},
+			);
+		});
+	}
 }

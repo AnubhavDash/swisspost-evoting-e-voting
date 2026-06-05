@@ -4,6 +4,8 @@
 
 <vp-answer
 	[isActive]="true"
+	[class.strike-animation]="isStrikeAnimating()"
+	[attr.inert]="isStrikeAnimating() || null"
 	class="d-flex flex-column align-items-start flex-md-row align-items-md-center"
 >
 	<div class="flex-fill">
@@ -44,7 +46,7 @@
 	</button>
 
 	<button
-		(click)="deleted.emit()"
+		(click)="unselectCandidate()"
 		class="btn btn-link text-decoration-none btn-delete"
 		type="button"
 	>

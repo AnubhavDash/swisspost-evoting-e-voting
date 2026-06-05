@@ -1,7 +1,12 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+	ComponentFixture,
+	fakeAsync,
+	TestBed,
+	tick,
+} from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
@@ -109,12 +114,14 @@ describe('ChooseElectionCandidateComponent', () => {
 		expect(accumulatedSpy).toHaveBeenCalledTimes(1);
 	});
 
-	it('should emit deleted when clicking delete button', () => {
+	it('should emit deleted when clicking delete button', fakeAsync(() => {
 		const deletedSpy = jest.fn();
 		component.deleted.subscribe(deletedSpy);
 
 		fixture.debugElement.query(By.css('.btn-delete')).nativeElement.click();
 
+		tick(16); // flush requestAnimationFrame + Promise microtasks
+
 		expect(deletedSpy).toHaveBeenCalledTimes(1);
-	});
+	}));
 });
