@@ -1,24 +1,24 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { ChangeDetectorRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { MockElectionInformation, RandomItem } from '@vp/shared-util-testing';
-import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import {
+	Candidate,
+	ElectionInformation,
+	TranslateTextPipe,
+} from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from './modal-candidate-selector.component';
 
 describe('ModalCandidateSelectorComponent', () => {
 	let component: ModalCandidateSelectorComponent;
 	let fixture: ComponentFixture<ModalCandidateSelectorComponent>;
-
-	function detectChanges() {
-		fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
-		fixture.detectChanges();
-	}
+	let electionInformation: ElectionInformation;
+	let candidate: Candidate;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
@@ -30,22 +30,20 @@ describe('ModalCandidateSelectorComponent', () => {
 			],
 		}).compileComponents();
 
+		electionInformation = MockElectionInformation({
+			minimumCandidateAccumulation: 2,
+		});
+		candidate = RandomItem(electionInformation.candidates);
+
 		fixture = TestBed.createComponent(ModalCandidateSelectorComponent);
 		component = fixture.componentInstance;
 
-		const electionInformation = MockElectionInformation({
-			minimumCandidateAccumulation: 2,
-		});
 		fixture.componentRef.setInput('electionInformation', electionInformation);
-		fixture.componentRef.setInput(
-			'candidate',
-			RandomItem(electionInformation.candidates),
-		);
+		fixture.componentRef.setInput('candidate', candidate);
 		fixture.componentRef.setInput('accumulationCount', 0);
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
 		fixture.componentRef.setInput('isSelectionFull', false);
-
-		detectChanges();
+		fixture.detectChanges();
 	});
 
 	function getCheckbox(): HTMLInputElement {
@@ -53,41 +51,57 @@ describe('ModalCandidateSelectorComponent', () => {
 			.nativeElement;
 	}
 
-	it('should create the component', () => {
+	it('should create', () => {
 		expect(component).toBeTruthy();
 	});
 
 	it('should compute isEligible based on allowedCandidateIds', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
-		detectChanges();
+		fixture.detectChanges();
 		expect(component.isEligible()).toBe(true);
 
 		fixture.componentRef.setInput(
 			'allowedCandidateIds',
 			new Set([component.candidate().candidateIdentification]),
 		);
-		detectChanges();
+		fixture.detectChanges();
 		expect(component.isEligible()).toBe(true);
 
 		fixture.componentRef.setInput('allowedCandidateIds', new Set(['other-id']));
-		detectChanges();
+		fixture.detectChanges();
 		expect(component.isEligible()).toBe(false);
 	});
 
-	it('should render an enabled checkbox when the candidate is eligible and selection is not full', () => {
+	it('should render a disabled checkbox when the candidate is not eligible and not selected', () => {
+		fixture.componentRef.setInput('allowedCandidateIds', new Set(['other-id']));
+		fixture.componentRef.setInput('accumulationCount', 0);
+		fixture.componentRef.setInput('isSelectionFull', false);
+		fixture.detectChanges();
+
+		expect(component.isEligible()).toBe(false);
+		expect(getCheckbox().disabled).toBe(true);
+	});
+
+	it('should render a disabled checkbox when selection is full and candidate is not selected', () => {
+		fixture.componentRef.setInput('accumulationCount', 0);
+		fixture.componentRef.setInput('isSelectionFull', true);
+		fixture.detectChanges();
+
+		expect(getCheckbox().disabled).toBe(true);
+	});
+
+	it('should render enabled checkbox when candidate is eligible and not at limit', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
 		fixture.componentRef.setInput('accumulationCount', 0);
 		fixture.componentRef.setInput('isSelectionFull', false);
-
-		detectChanges();
+		fixture.detectChanges();
 
 		expect(getCheckbox().disabled).toBe(false);
 	});
 
 	it('should render a disabled checkbox when the candidate is not eligible', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', new Set(['other-id']));
-
-		detectChanges();
+		fixture.detectChanges();
 
 		expect(getCheckbox().disabled).toBe(true);
 	});
@@ -95,8 +109,7 @@ describe('ModalCandidateSelectorComponent', () => {
 	it('should render an enabled checked checkbox when the candidate is selected on the current position', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
 		fixture.componentRef.setInput('accumulationCount', 1);
-
-		detectChanges();
+		fixture.detectChanges();
 
 		expect(getCheckbox().disabled).toBe(false);
 		expect(getCheckbox().checked).toBe(true);
@@ -106,8 +119,7 @@ describe('ModalCandidateSelectorComponent', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
 		fixture.componentRef.setInput('isSelectionFull', true);
 		fixture.componentRef.setInput('accumulationCount', 0);
-
-		detectChanges();
+		fixture.detectChanges();
 
 		expect(getCheckbox().disabled).toBe(true);
 	});
@@ -116,7 +128,7 @@ describe('ModalCandidateSelectorComponent', () => {
 		fixture.componentRef.setInput('allowedCandidateIds', undefined);
 		fixture.componentRef.setInput('accumulationCount', 0);
 		fixture.componentRef.setInput('isSelectionFull', false);
-		detectChanges();
+		fixture.detectChanges();
 
 		const emitSpy = jest.spyOn(component.selectedChange, 'emit');
 		getCheckbox().click();

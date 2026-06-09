@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import {
 	AccordionComponent,
 	DynamicHeadingComponent,
+	IconComponent,
 } from '@vp/shared-ui-components';
 import {
 	ElectionInformation,
@@ -21,7 +22,7 @@ import {
 	SortByPipe,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { ElectionCandidateGroupDirective } from 'libs/voter-portal/ui-components/src/lib/accordion-election/election-candidate-group.directive';
+import { ElectionCandidateGroupDirective } from './election-candidate-group.directive';
 
 @Component({
 	selector: 'vp-accordion-election',
@@ -33,6 +34,7 @@ import { ElectionCandidateGroupDirective } from 'libs/voter-portal/ui-components
 		TranslatePipe,
 		TranslateTextPipe,
 		SortByPipe,
+		IconComponent,
 	],
 })
 export class AccordionElectionComponent {

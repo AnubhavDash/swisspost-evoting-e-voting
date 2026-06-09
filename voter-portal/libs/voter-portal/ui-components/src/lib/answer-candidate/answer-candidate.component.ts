@@ -18,6 +18,8 @@ import { getCandidateShortChoiceReturnCode } from '@vp/voter-portal-ui-state';
 import { CandidateShortChoiceReturnCode } from '@vp/voter-portal-util-types';
 import {
 	Candidate,
+	ChosenCandidate,
+	ChosenWriteIn,
 	ElectionInformation,
 	ElectionInformationAnswers,
 	EmptyPosition,
@@ -81,25 +83,28 @@ export class AnswerCandidateComponent implements AfterContentInit {
 		const electionInformationAnswers = this.electionInformationAnswers();
 		if (!electionInformationAnswers) return;
 
-		const answerIndex = this.emptyPosition().positionOnList - 1;
+		const { chosenCandidates, chosenWriteIns } = electionInformationAnswers;
 
-		if (electionInformationAnswers.chosenWriteIns) {
-			const chosenWriteIn =
-				electionInformationAnswers.chosenWriteIns[answerIndex];
-			if (chosenWriteIn?.writeIn) this.writeIn = chosenWriteIn.writeIn;
+		const chosenCandidatesOrWriteIns: (ChosenCandidate | ChosenWriteIn)[] = [
+			...chosenCandidates.filter(
+				({ candidateIdentification }) => !!candidateIdentification,
+			),
+			...(chosenWriteIns ?? []).filter(({ writeIn }) => !!writeIn),
+		];
+
+		const chosenCandidateOrWriteIn =
+			chosenCandidatesOrWriteIns[positionOnList - 1];
+
+		if (!chosenCandidateOrWriteIn) return;
+
+		if ('candidateIdentification' in chosenCandidateOrWriteIn) {
+			const chosenCandidateId =
+				chosenCandidateOrWriteIn.candidateIdentification;
+			this.candidate = this.electionInformation().candidates.find(
+				(candidate) => candidate.candidateIdentification === chosenCandidateId,
+			);
+		} else {
+			this.writeIn = chosenCandidateOrWriteIn.writeIn!;
 		}
-
-		if (this.writeIn) return;
-
-		const chosenCandidate =
-			electionInformationAnswers.chosenCandidates[answerIndex];
-		this.candidate =
-			chosenCandidate &&
-			this.electionInformation().candidates.find((candidate) => {
-				return (
-					candidate.candidateIdentification ===
-					chosenCandidate.candidateIdentification
-				);
-			});
 	}
 }

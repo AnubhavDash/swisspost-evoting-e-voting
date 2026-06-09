@@ -55,6 +55,10 @@ $breakpoint: md;
 		text-align: start;
 		align-items: baseline;
 	}
+
+	&.disabled {
+		pointer-events: initial;
+	}
 }
 
 .btn-check:focus + .btn:not(:hover),

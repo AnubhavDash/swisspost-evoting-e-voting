@@ -33,15 +33,15 @@ export class AnswerComponent implements AfterContentInit {
 	handleClick(e: MouseEvent) {
 		if (!this.formControl) return;
 
-		const target = e.target as Element;
-		const isFormControl = target.isEqualNode(this.formControl);
-		const isFormControlLabel =
-			target.localName === 'label' &&
-			target.getAttribute('for') === this.formControl.id;
+		const isFormControl = e.target === this.formControl;
+
+		const labelSelector = `label[for="${this.formControl.id}"]`;
+		const isLabel =
+			e.target instanceof HTMLElement &&
+			e.target.matches(`:is(${labelSelector}, ${labelSelector} *)`);
 
 		this.formControl.focus();
-
-		if (!isFormControl && !isFormControlLabel) {
+		if (!isFormControl && !isLabel) {
 			this.formControl.click();
 		}
 	}

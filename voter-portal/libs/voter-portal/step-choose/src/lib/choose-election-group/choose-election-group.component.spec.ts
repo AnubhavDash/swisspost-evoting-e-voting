@@ -6,7 +6,8 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { mockSortBy } from '@vp/shared-util-testing';
 import { ElectionTexts, SortByPipe } from 'e-voting-libraries-ui-kit';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
+import { ChooseElectionDirect } from '../choose-election-direct/choose-election-direct.component';
 import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { ChooseFormService } from '../choose-form.service';
 import { ChooseElectionGroupComponent } from './choose-election-group.component';
@@ -21,16 +22,17 @@ describe('ChooseElectionGroupComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
-				ChooseElectionGroupComponent,
-				MockComponent(ChooseElectionComponent),
-				MockPipe(SortByPipe, mockSortBy),
-			],
-			imports: [MockModule(ReactiveFormsModule)],
+			imports: [ChooseElectionGroupComponent],
+			providers: [MockProvider(ChooseFormService, MockChooseFormService)],
 		})
-			.overrideComponent(ChooseElectionComponent, {
+			.overrideComponent(ChooseElectionGroupComponent, {
 				set: {
-					providers: [MockProvider(ChooseFormService, MockChooseFormService)],
+					imports: [
+						ReactiveFormsModule,
+						MockPipe(SortByPipe, mockSortBy),
+						MockComponent(ChooseElectionComponent),
+						MockComponent(ChooseElectionDirect),
+					],
 				},
 			})
 			.compileComponents();
@@ -42,10 +44,16 @@ describe('ChooseElectionGroupComponent', () => {
 			electionGroupIdentification: 'test-election-group-id',
 			electionGroupPosition: 1,
 			electionsInformation: [
-				{ election: { electionPosition: 1 } },
-				{ election: { electionPosition: 2 } },
+				{
+					election: { electionPosition: 1 },
+					lists: [{ listIdentification: 'list-1' }],
+				},
+				{
+					election: { electionPosition: 2 },
+					lists: [{ listIdentification: 'list-2' }],
+				},
 			],
-		} as ElectionTexts);
+		} as unknown as ElectionTexts);
 
 		fixture.detectChanges();
 	});

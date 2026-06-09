@@ -22,7 +22,7 @@
 	</ng-container>
 
 	<ng-container body>
-		<ng-content />
+		<ng-content select="[instructions]" />
 
 		<div class="election">
 			<!-- List -->
@@ -32,6 +32,7 @@
 			) {
 				<div class="list mb-3">
 					<vp-dynamic-heading [level]="headingLevel() + 1" class="fw-bold mb-2">
+						<vp-icon name="card-list" class="me-2" />
 						{{ 'listandcandidates.list' | translate }}
 					</vp-dynamic-heading>
 					<ng-container [ngTemplateOutlet]="listTemplate" />
@@ -40,7 +41,13 @@
 
 			<!-- Candidates -->
 			<vp-dynamic-heading [level]="headingLevel() + 1" class="fw-bold mb-2">
+				<vp-icon name="person-fill" class="me-2" />
 				{{ 'listandcandidates.candidates' | translate }}
+				@if (filledPositionCount() !== undefined) {
+					<span class="fw-normal">
+						({{ filledPositionCount() }}/{{ numberOfMandates() }})
+					</span>
+				}
 			</vp-dynamic-heading>
 
 			@if (candidateHeaderTemplate(); as candidateHeaderTemplate) {
@@ -77,6 +84,8 @@
 					}"
 				/>
 			}
+
+			<ng-content />
 		</div>
 	</ng-container>
 </vp-accordion>
@@ -93,7 +102,7 @@
 		class="candidates list-unstyled mb-0 d-flex flex-column gap-2"
 		[class.mb-2]="isGroup || !isLastGroup"
 	>
-		@for (item of items; track $index) {
+		@for (item of items; track item) {
 			<li class="candidate">
 				<ng-container
 					[ngTemplateOutlet]="templateRef"

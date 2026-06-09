@@ -1,9 +1,10 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { NgClass } from '@angular/common';
 import { DestroyRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
 	MockElectionInformation,
@@ -13,15 +14,18 @@ import {
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import { List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
-import { ChooseElectionComponent } from '../choose-election/choose-election.component';
 import { ChooseFormService } from '../choose-form.service';
 import { ChooseElectionListComponent } from './choose-election-list.component';
 
 const MockChooseFormService = {
-	createChosenListFormGroup: jest.fn().mockReturnValue(
-		new FormGroup({
-			listIdentification: new FormControl(),
-		}),
+	createChosenListFormGroup: jest.fn().mockImplementation(
+		(electionInformation) =>
+			new FormGroup({
+				listIdentification: new FormControl(
+					electionInformation.emptyList.listIdentification,
+					{ nonNullable: true },
+				),
+			}),
 	),
 };
 
@@ -32,17 +36,17 @@ describe('ChooseElectionListComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
-				ChooseElectionListComponent,
-				MockComponent(AnswerComponent),
-				MockPipe(TranslateTextPipe, mockTranslateText),
-				MockPipe(TranslatePipe, (value) => value),
-			],
-			imports: [ReactiveFormsModule],
+			imports: [ChooseElectionListComponent],
 			providers: [MockProvider(DestroyRef)],
 		})
-			.overrideComponent(ChooseElectionComponent, {
+			.overrideComponent(ChooseElectionListComponent, {
 				set: {
+					imports: [
+						NgClass,
+						MockComponent(AnswerComponent),
+						MockPipe(TranslateTextPipe, mockTranslateText),
+						MockPipe(TranslatePipe, (value: string) => value),
+					],
 					providers: [MockProvider(ChooseFormService, MockChooseFormService)],
 				},
 			})

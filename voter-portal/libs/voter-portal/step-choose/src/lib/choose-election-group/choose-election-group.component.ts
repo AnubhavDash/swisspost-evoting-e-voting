@@ -19,8 +19,14 @@ import {
 	ElectionTexts,
 	SortByPipe,
 } from 'e-voting-libraries-ui-kit';
-import { ChooseElectionComponent } from '../choose-election/choose-election.component';
+import { ChooseElectionComponent } from 'libs/voter-portal/step-choose/src/lib/choose-election/choose-election.component';
+import { ChooseElectionDirect } from '../choose-election-direct/choose-election-direct.component';
 import { ChooseFormService } from '../choose-form.service';
+
+interface SecondaryElectionConstraints {
+	allowedCandidateIds: Set<string>;
+	allowedWriteIns: Set<string> | undefined;
+}
 
 interface SecondaryElectionConstraints {
 	allowedCandidateIds: Set<string>;
@@ -32,7 +38,12 @@ interface SecondaryElectionConstraints {
 	templateUrl: './choose-election-group.component.html',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	providers: [ChooseFormService],
-	imports: [ReactiveFormsModule, ChooseElectionComponent, SortByPipe],
+	imports: [
+		ReactiveFormsModule,
+		SortByPipe,
+		ChooseElectionComponent,
+		ChooseElectionDirect,
+	],
 })
 export class ChooseElectionGroupComponent implements AfterContentInit {
 	readonly electionTexts = input.required<ElectionTexts>();

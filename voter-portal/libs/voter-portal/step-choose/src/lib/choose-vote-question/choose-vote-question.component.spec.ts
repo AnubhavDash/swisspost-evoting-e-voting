@@ -3,19 +3,18 @@
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
-	RichTextPipe,
 	QuestionBase,
+	RichTextPipe,
 	SortByPipe,
 	StandardAnswer,
 	TieBreakAnswer,
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';
-import { ChooseElectionComponent } from '../choose-election/choose-election.component';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseFormService } from '../choose-form.service';
 import { ChooseVoteQuestionComponent } from './choose-vote-question.component';
 
@@ -38,21 +37,19 @@ describe('ChooseVoteQuestionComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
-				ChooseVoteQuestionComponent,
-				MockComponent(AnswerComponent),
-				MockPipe(RichTextPipe),
-				MockPipe(SortByPipe),
-				MockPipe(TranslateTextPipe),
-			],
-			imports: [
-				ReactiveFormsModule,
-				MockModule(TranslateModule),
-				MockComponent(IconComponent),
-			],
+			imports: [ChooseVoteQuestionComponent],
 		})
-			.overrideComponent(ChooseElectionComponent, {
+			.overrideComponent(ChooseVoteQuestionComponent, {
 				set: {
+					imports: [
+						ReactiveFormsModule,
+						MockComponent(AnswerComponent),
+						MockComponent(IconComponent),
+						MockPipe(RichTextPipe),
+						MockPipe(SortByPipe),
+						MockPipe(TranslateTextPipe),
+						MockPipe(TranslatePipe, (v: string) => v),
+					],
 					providers: [MockProvider(ChooseFormService, MockChooseFormService)],
 				},
 			})

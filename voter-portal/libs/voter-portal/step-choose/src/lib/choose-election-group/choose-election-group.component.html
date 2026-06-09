@@ -11,14 +11,25 @@
 			@let electionId = electionInformation.election.electionIdentification;
 			@let constraints = constraintsByElectionId().get(electionId);
 
-			<vp-choose-election
-				[electionInformation]="electionInformation"
-				[allowedCandidateIds]="constraints?.allowedCandidateIds"
-				[allowedWriteIns]="constraints?.allowedWriteIns"
-				(answerChanged)="
-					updateSecondaryElectionConstraints(electionInformation, $event)
-				"
-			/>
+			@if (electionInformation.lists.length > 0) {
+				<vp-choose-election
+					[electionInformation]="electionInformation"
+					[allowedCandidateIds]="constraints?.allowedCandidateIds"
+					[allowedWriteIns]="constraints?.allowedWriteIns"
+					(answerChanged)="
+						updateSecondaryElectionConstraints(electionInformation, $event)
+					"
+				/>
+			} @else {
+				<vp-choose-election-direct
+					[electionInformation]="electionInformation"
+					[allowedCandidateIds]="constraints?.allowedCandidateIds"
+					[allowedWriteIns]="constraints?.allowedWriteIns"
+					(answerChanged)="
+						updateSecondaryElectionConstraints(electionInformation, $event)
+					"
+				/>
+			}
 		</ng-container>
 	}
 </ng-container>

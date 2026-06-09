@@ -1,6 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { CommonModule } from '@angular/common';
 import { DestroyRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -15,6 +16,7 @@ import {
 } from '@vp/shared-util-testing';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import {
+	Candidate,
 	CandidatePosition,
 	Eligibility,
 	List,
@@ -30,22 +32,21 @@ describe('ModalCandidateComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
-				ModalCandidateComponent,
-				MockComponent(ClearableInputComponent),
-				MockComponent(ModalCandidateSelectorComponent),
-				MockPipe(TranslateTextPipe, mockTranslateText),
-				MockPipe(TranslatePipe),
-			],
-			imports: [FormsModule, ReactiveFormsModule, IconComponent],
-			providers: [
-				MockProvider(DestroyRef),
-				MockProvider(NgbActiveModal),
-				MockComponent(IconComponent),
-			],
+			imports: [ModalCandidateComponent],
+			providers: [MockProvider(DestroyRef), MockProvider(NgbActiveModal)],
 		})
 			.overrideComponent(ModalCandidateComponent, {
 				set: {
+					imports: [
+						CommonModule,
+						ReactiveFormsModule,
+						FormsModule,
+						MockComponent(ClearableInputComponent),
+						MockComponent(IconComponent),
+						MockComponent(ModalCandidateSelectorComponent),
+						MockPipe(TranslatePipe, (value: string) => value),
+						MockPipe(TranslateTextPipe, mockTranslateText),
+					],
 					providers: [
 						MockProvider(TranslateTextPipe, { transform: mockTranslateText }),
 					],
@@ -57,7 +58,6 @@ describe('ModalCandidateComponent', () => {
 		component = fixture.componentInstance;
 
 		component.electionInformation = MockElectionInformation({ hasLists: true });
-
 		fixture.detectChanges();
 	});
 
@@ -81,65 +81,66 @@ describe('ModalCandidateComponent', () => {
 		// Call ngAfterContentInit which sorts the candidates
 		component.ngAfterContentInit();
 
-		// Check that all non-explicit candidates are at the beginning
-		expect(component['sortedCandidates']).toEqual([
+		expect((component as any).sortedCandidates).toEqual([
 			candidateWithImplicitEligibility,
 			candidateWithExplicitEligibility,
 		]);
 	});
 
-	it('should display all candidates when no search term is provided', () => {
-		component.filters.controls.displayCandidateLine1.setValue('');
+	it('should expose search result properties', () => {
+		component.filters.controls.displayCandidateLine1.setValue('Alice');
+		component.filteredCandidates.set(component.electionInformation.candidates);
 
-		expect(component.filteredCandidates().length).toEqual(
-			component.electionInformation.candidates.length,
-		);
+		expect(component.searchResultsProperties).toEqual({
+			resultCount: component.electionInformation.candidates.length,
+			candidateCount: component.electionInformation.candidates.length,
+			searchTerm: 'Alice',
+		});
 	});
 
 	describe('filters', () => {
+		let johnDoe: Candidate;
+		let janeSmith: Candidate;
 		let randomList: List;
 
-		const JohnDoe = MockCandidate({ displayCandidateLine1: 'John Doe' });
-		const JaneSmith = MockCandidate({ displayCandidateLine1: 'Jane Smith' });
-
 		beforeEach(() => {
+			johnDoe = MockCandidate({ displayCandidateLine1: 'John Doe' });
+			janeSmith = MockCandidate({ displayCandidateLine1: 'Jane Smith' });
+			component.electionInformation.candidates = [johnDoe, janeSmith];
+
 			randomList = RandomItem(component.electionInformation.lists as List[]);
 			randomList.candidatePositions = [
 				{
-					candidateIdentification: JaneSmith.candidateIdentification,
+					candidateIdentification: janeSmith.candidateIdentification,
 				} as CandidatePosition,
 			];
 
-			// Call ngAfterContentInit which gets the candidate identifications for each list
 			component.ngAfterContentInit();
-
-			component['sortedCandidates'] = [JohnDoe, JaneSmith];
+			(component as any).sortedCandidates = [johnDoe, janeSmith];
 		});
 
-		it('should filter candidates based on displayCandidateLine1', () => {
-			component.filters.controls.displayCandidateLine1.setValue('John');
+		it('should filter candidates based on name search', () => {
+			component.filters.controls.displayCandidateLine1.setValue('john');
 
-			expect(component.filteredCandidates()).toEqual([JohnDoe]);
+			expect(component.filteredCandidates()).toEqual([johnDoe]);
 		});
 
 		it('should filter candidates based on chosenCandidatesOnly', () => {
-			component.accumulationByCandidate.set(
-				new Map([[JohnDoe, 1]]),
-			);
+			component.accumulationByCandidate.set(new Map([[johnDoe, 1]]));
 
 			component.filters.controls.chosenCandidatesOnly.setValue(true);
-			expect(component.filteredCandidates()).toEqual([JohnDoe]);
+			expect(component.filteredCandidates()).toEqual([johnDoe]);
 
 			component.filters.controls.chosenCandidatesOnly.setValue(false);
-			expect(component.filteredCandidates()).toEqual([JohnDoe, JaneSmith]);
+			expect(component.filteredCandidates()).toEqual([johnDoe, janeSmith]);
 		});
 
-		it('should filter candidates based on listIdentification', () => {
+		it('should filter candidates by list identification', () => {
 			component.filters.controls.listIdentification.setValue(
 				randomList.listIdentification,
 			);
 
-			expect(component.filteredCandidates()).toEqual([JaneSmith]);
+			expect(component.filteredCandidates()).toEqual([janeSmith]);
 		});
 	});
 });
