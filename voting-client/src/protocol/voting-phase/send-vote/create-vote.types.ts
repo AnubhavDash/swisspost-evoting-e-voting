@@ -31,6 +31,7 @@ export interface CreateVoteContext {
 /**
  * @property {ElGamalMultiRecipientCiphertext} encryptedVote - E1, the encrypted vote.
  * @property {ElGamalMultiRecipientCiphertext} encryptedPartialChoiceReturnCodes - E2, the encrypted partial Choice Return Codes.
+ * @property {string} encryptedAbstentionVector - ct_a_id, the encrypted abstention vector.
  * @property {ElGamalMultiRecipientCiphertext} exponentiatedEncryptedVote - E1_tilde, the exponentiated encrypted vote.
  * @property {ExponentiationProof} exponentiationProof - pi_Exp, the exponentiation proof.
  * @property {PlaintextEqualityProof} plaintextEqualityProof - pi_EqEnc, the plaintext equality proof.
@@ -38,6 +39,7 @@ export interface CreateVoteContext {
 export interface Vote {
 	encryptedVote: ElGamalMultiRecipientCiphertext;
 	encryptedPartialChoiceReturnCodes: ElGamalMultiRecipientCiphertext;
+	encryptedAbstentionVector: string;
 	exponentiatedEncryptedVote: ElGamalMultiRecipientCiphertext;
 	exponentiationProof: ExponentiationProof;
 	plaintextEqualityProof: PlaintextEqualityProof;

@@ -34,6 +34,7 @@ import {ElGamalMultiRecipientCiphertext} from "crypto-primitives-ts/lib/esm/elga
 import {validateUUID} from "../../../domain/validations/validations";
 import {getActualVotingOptions} from "../../preliminaries/electoral-model/primes-mapping-table/get-actual-voting-options.algorithm";
 import {validateActualVotingOption} from "../../../domain/validations/primes-mapping-table-entry-validation";
+import {genEncryptedAbstentionVector} from "../../preliminaries/abstention/gen-encrypted-abstention-vector.algorithm";
 
 const l_w: number = MAXIMUM_WRITE_IN_OPTION_LENGTH;
 
@@ -43,15 +44,17 @@ const l_w: number = MAXIMUM_WRITE_IN_OPTION_LENGTH;
  * @param {CreateVoteContext} context - the createVote context.
  * @param {ImmutableArray<string>} selectedActualVotingOptions - v_id_hat, the vector of selected actual voting options.
  * @param {ImmutableArray<string>} selectedWriteIns - s_id_hat, the vector of selected write-ins.
+ * @param {ZqElement[]} abstentionVector - a, the abstention vector consisting of 1s and 0s, where 1 means that the voter abstained.
  * @param {ZqElement} verificationCardSecretKey - k_id, the verification card secret key.
  * @returns {Vote} - the vote object.
  */
-export function createVote(
+export async function createVote(
 	context: CreateVoteContext,
 	selectedActualVotingOptions: ImmutableArray<string>,
 	selectedWriteIns: ImmutableArray<string>,
+	abstentionVector: ZqElement[],
 	verificationCardSecretKey: ZqElement
-): Vote {
+): Promise<Vote> {
 	// Context.
 	checkNotNull(context);
 	const p_q_g: GqGroup = checkNotNull(context.encryptionGroup);
@@ -67,6 +70,7 @@ export function createVote(
 	// Input.
 	const v_id_hat: ImmutableArray<string> = checkNotNull(selectedActualVotingOptions).map(selectedActualVotingOption => validateActualVotingOption(selectedActualVotingOption));
 	const s_id_hat: ImmutableArray<string> = checkNotNull(selectedWriteIns);
+	const a: ZqElement[] = checkNotNull(abstentionVector);
 	checkArgument(s_id_hat.every(s_i_hat => !s_i_hat.includes(LATIN_ALPHABET.get(0))),
 		`All selected write-in options must not contain the rank 0 character. [rank 0 character: ${LATIN_ALPHABET.get(0)}]`);
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.split('').every(char => LATIN_ALPHABET.includes(char))),
@@ -129,6 +133,17 @@ export function createVote(
 
 	const K_id: GqElement = p_q_g.generator.exponentiate(k_id);
 
+	const genEncryptedAbstentionVectorContext = {
+		encryptionGroup: p_q_g,
+		electionEventId: ee,
+		verificationCardSetId: vcs,
+		verificationCardId: vc_id,
+		primesMappingTable: pTable,
+		electionPublicKey: EL_pk,
+		choiceReturnCodesEncryptionPublicKey: pk_CCR
+	};
+	const ct_a_id = await genEncryptedAbstentionVector(genEncryptedAbstentionVectorContext, a, k_id)
+
 	const i_aux: ImmutableArray<string> = ImmutableArray.of("CreateVote", vc_id, getHashContext(p_q_g, ee, vcs, pTable, EL_pk, pk_CCR),
 		integerToString(E1.gamma.value), ...E1.phis.elements.map(phi_1_i => integerToString(phi_1_i.value)),
 		integerToString(E2.gamma.value), ...E2.phis.elements.map(phi_2_i => integerToString(phi_2_i.value)));
@@ -148,6 +163,7 @@ export function createVote(
 	return {
 		encryptedVote: E1,
 		encryptedPartialChoiceReturnCodes: E2,
+		encryptedAbstentionVector: ct_a_id,
 		exponentiatedEncryptedVote: E1_tilde,
 		exponentiationProof: pi_Exp,
 		plaintextEqualityProof: pi_EqEnc

@@ -6,6 +6,9 @@ import {Vote} from "../protocol/voting-phase/send-vote/create-vote.types";
 import {createVote} from "../protocol/voting-phase/send-vote/create-vote.algorithm";
 import {validateUUID} from "../domain/validations/validations";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
+import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
+import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
+import {ImmutableBigInteger} from "crypto-primitives-ts/lib/esm/immutable_big_integer";
 import {SessionService} from "../session.service";
 import {PrimitivesParams} from "../domain/primitives-params.types";
 import {VotingServerService} from "./voting-server.service";
@@ -58,8 +61,10 @@ export class SendVoteProcess {
 		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(voterAnswers, primesMappingTable);
 		const selectedWriteIns: ImmutableArray<string> = getSelectedWriteIns(voterAnswers);
 
+		const abstentionVector: ZqElement[] = [ZqElement.create(0, new ZqGroup(ImmutableBigInteger.fromNumber(2)))];
+
 		// Call CreateVote algorithm
-		const createVoteOutput: Vote = createVote(
+		const createVoteOutput: Vote = await createVote(
 			{
 				encryptionGroup: primitivesParams.encryptionGroup,
 				electionEventId: validateUUID(voterAuthenticationData.electionEventId),
@@ -71,6 +76,7 @@ export class SendVoteProcess {
 			},
 			selectedActualVotingOptions,
 			selectedWriteIns,
+			abstentionVector,
 			this.sessionService.verificationCardSecretKey()
 		);
 
