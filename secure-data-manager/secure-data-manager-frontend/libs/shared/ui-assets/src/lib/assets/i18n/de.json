@@ -268,16 +268,16 @@
 		}
 	},
 	"constituteElectoralBoard": {
-		"title": "Konstitution der Wahlbehörde",
+		"title": "Konstituierung der Wahlbehörde",
 		"instruction": "Bitte setzen Sie Ihr Passwort für die Wahlbehörde.",
 		"pageActions": {
 			"setAllPasswords": "Bitte setzen Sie alle Passwörter.",
 			"allPasswordsSet": "Sie können die Wahlbehörde konstituieren.",
 			"constitute": "Konstituieren",
 			"instruction": "Bitte beginnen Sie mit der Bildung des Wahlvorstands.",
-			"inProgress": "Konstitution läuft...",
+			"inProgress": "Konstituierung läuft...",
 			"complete": "Die Wahlbehörde wurde erfolgreich konstituiert.",
-			"error": "Die Konstitution ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+			"error": "Die Konstituierung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
 		}
 	},
 	"compute": {
