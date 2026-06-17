@@ -13,7 +13,7 @@ export interface VoterPortalConfig {
 	requestTimeout: RequestTimeout;
 	header?: HeaderConfig;
 	translatePlaceholders?: TranslatePlaceholders;
-	additionalLegalTerms?: AdditionalLegalTerms;
+	explanationSection?: ExplanationSection;
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
 	eGovTokenRedirectUrl?: string;
@@ -42,14 +42,12 @@ export interface RequestTimeout {
 export type TranslatePlaceholders = Record<string, TranslatableText>;
 
 // Additional legal terms
-export interface AdditionalLegalTerms {
+export interface ExplanationSection {
 	mainTitle: TranslatableText;
-	sections: LegalTermSection[];
-}
-
-export interface LegalTermSection {
 	sectionTitle: TranslatableText;
 	terms: TranslatableText[];
+	buttonText: TranslatableText;
+	buttonLink: TranslatableText;
 	confirm: TranslatableText;
 }
 

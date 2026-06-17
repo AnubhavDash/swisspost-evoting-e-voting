@@ -4,7 +4,7 @@
 import { inject, Injectable } from '@angular/core';
 import {
 	AdditionalFAQs,
-	AdditionalLegalTerms,
+	ExplanationSection,
 	ContestsCapabilities,
 	EmptyListPosition,
 	ExtendedAuthenticationFactorType,
@@ -32,7 +32,7 @@ export class ConfigurationService implements VoterPortalConfig {
 	requestTimeout!: RequestTimeout;
 	header?: HeaderConfig;
 	translatePlaceholders?: TranslatePlaceholders;
-	additionalLegalTerms?: AdditionalLegalTerms;
+	explanationSection?: ExplanationSection;
 	additionalFAQs?: AdditionalFAQs;
 	favicon?: string;
 	eGovTokenRedirectUrl?: string;

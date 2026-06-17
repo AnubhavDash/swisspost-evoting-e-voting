@@ -31,8 +31,8 @@
 				</div>
 
 				<div class="stepper-label">
-					@if (i === 0 && configuration.additionalLegalTerms) {
-						{{ configuration.additionalLegalTerms.mainTitle | translateText }}
+					@if (i === 0 && configuration.explanationSection) {
+						{{ configuration.explanationSection.mainTitle | translateText }}
 					} @else {
 						{{ 'stepper.' + step | translate }}
 					}

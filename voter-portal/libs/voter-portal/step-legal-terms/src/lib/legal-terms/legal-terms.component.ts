@@ -1,6 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+import { CommonModule } from '@angular/common';
 import {
 	Component,
 	DestroyRef,
@@ -33,6 +34,7 @@ import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 	selector: 'vp-legal-terms',
 	templateUrl: './legal-terms.component.html',
 	imports: [
+		CommonModule,
 		ReactiveFormsModule,
 		FormsModule,
 		AnswerComponent,

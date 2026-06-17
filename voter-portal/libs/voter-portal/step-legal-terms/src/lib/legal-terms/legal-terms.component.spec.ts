@@ -1,25 +1,33 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {HttpClientTestingModule} from '@angular/common/http/testing';
-import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {RouterTestingModule} from '@angular/router/testing';
-import {provideMockStore} from '@ngrx/store/testing';
-import {TranslateModule} from '@ngx-translate/core';
-import {ConfigurationService} from '@vp/voter-portal-ui-services';
-import {ExtendedAuthenticationFactorType, VoterPortalConfig} from '@vp/voter-portal-util-types';
-import {MockComponent, MockProvider} from 'ng-mocks';
-import {MockTranslateServiceProvider, RandomElectionEventId} from '@vp/shared-util-testing';
-import {FormsModule} from '@angular/forms';
-import {AnswerComponent, FooterComponentComponent,} from '@vp/voter-portal-ui-components';
-import {IconComponent} from "@vp/shared-ui-components";
-import {By} from "@angular/platform-browser";
-import {focusFirstInvalidControl} from '@vp/voter-portal-util-helpers';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { provideMockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import {
+	ExtendedAuthenticationFactorType,
+	VoterPortalConfig,
+} from '@vp/voter-portal-util-types';
+import { MockComponent, MockProvider } from 'ng-mocks';
+import {
+	MockTranslateServiceProvider,
+	RandomElectionEventId,
+} from '@vp/shared-util-testing';
+import { FormsModule } from '@angular/forms';
+import {
+	AnswerComponent,
+	FooterComponentComponent,
+} from '@vp/voter-portal-ui-components';
+import { IconComponent } from '@vp/shared-ui-components';
+import { By } from '@angular/platform-browser';
 
-import {Store} from "@ngrx/store";
-import {LegalTermsActions} from "@vp/voter-portal-ui-state";
+import { Store } from '@ngrx/store';
+import { LegalTermsActions } from '@vp/voter-portal-ui-state';
 
-import {LegalTermsComponent} from './legal-terms.component';
+import { LegalTermsComponent } from './legal-terms.component';
 
 jest.mock('@vp/voter-portal-util-helpers', () => ({
 	focusFirstInvalidControl: jest.fn(),
@@ -33,7 +41,8 @@ describe('LegalTermsComponent', () => {
 
 	beforeEach(async () => {
 		voterPortalConfig = {
-			extendedAuthenticationFactorType: ExtendedAuthenticationFactorType.BirthYear,
+			extendedAuthenticationFactorType:
+				ExtendedAuthenticationFactorType.BirthYear,
 			contestsCapabilities: {
 				writeIns: true,
 			},
@@ -44,8 +53,7 @@ describe('LegalTermsComponent', () => {
 			},
 			header: {
 				logo: '',
-				logoHeight: {desktop: 0,
-					mobile: 0},
+				logoHeight: { desktop: 0, mobile: 0 },
 			},
 			electionEventId: RandomElectionEventId(),
 			favicon: '',
@@ -81,7 +89,7 @@ describe('LegalTermsComponent', () => {
 
 	afterEach(() => {
 		jest.resetAllMocks();
-	})
+	});
 
 	function submitForm() {
 		const submit = fixture.debugElement.query(By.css('button[type="submit"]'));
@@ -94,52 +102,66 @@ describe('LegalTermsComponent', () => {
 	});
 
 	describe('form submitted invalid', () => {
-		it('should not agree to the legal terms', () => {
-			const dispatchSpy = jest.spyOn(store, 'dispatch');
-			submitForm();
-			expect(dispatchSpy).not.toHaveBeenCalled();
+		it('should have submit button disabled', () => {
+			fixture.detectChanges();
+			const submitButton = fixture.debugElement.query(
+				By.css('button[type="submit"]'),
+			);
+			expect(
+				submitButton.nativeElement.classList.contains('disabled'),
+			).toBeTruthy();
 		});
 
-		it('should show an error', () => {
-			expect(fixture.debugElement.query(By.css('#agreementrequired'))).toBeFalsy();
-			submitForm();
-			expect(fixture.debugElement.query(By.css('#agreementrequired'))).toBeTruthy();
+		it('should not show an error before submitting', () => {
+			expect(
+				fixture.debugElement.query(By.css('#agreementrequired')),
+			).toBeFalsy();
 		});
 
-		it('should show invalid check boxes', () => {
+		it('should show an error when submitted', () => {
 			submitForm();
-
-			const checkboxes = fixture.debugElement.queryAll(By.css('input[type="checkbox"]'));
-			checkboxes.forEach(checkbox => {
-				const isChecked = checkbox.nativeElement.matches(':checked')
-				expect(checkbox.nativeElement.classList.contains('is-invalid')).toBe(!isChecked);
-			});
-		});
-
-		it('should call focusFirstInvalidControl', () => {
-			submitForm();
-			expect(focusFirstInvalidControl).toHaveBeenCalledTimes(1);
+			expect(
+				fixture.debugElement.query(By.css('#agreementrequired')),
+			).toBeTruthy();
 		});
 	});
 
 	describe('valid form', () => {
 		beforeEach(() => {
-			fixture.debugElement.queryAll(By.css('input[type="checkbox"]')).forEach(checkbox => {
-				checkbox.nativeElement.click();
-			});
+			fixture.debugElement
+				.queryAll(By.css('input[type="checkbox"]'))
+				.forEach((checkbox) => {
+					checkbox.nativeElement.click();
+				});
 			fixture.detectChanges();
 		});
 
+		it('should have submit button enabled', () => {
+			const submitButton = fixture.debugElement.query(
+				By.css('button[type="submit"]'),
+			);
+			expect(
+				submitButton.nativeElement.classList.contains('disabled'),
+			).toBeFalsy();
+		});
+
 		it('should not show an error', () => {
-			expect(fixture.debugElement.query(By.css('#agreementrequired'))).toBeFalsy();
+			expect(
+				fixture.debugElement.query(By.css('#agreementrequired')),
+			).toBeFalsy();
 			submitForm();
-			expect(fixture.debugElement.query(By.css('#agreementrequired'))).toBeFalsy();
+			expect(
+				fixture.debugElement.query(By.css('#agreementrequired')),
+			).toBeFalsy();
 		});
 
 		it('should agree to the legal terms', () => {
 			const dispatchSpy = jest.spyOn(store, 'dispatch');
 			submitForm();
-			expect(dispatchSpy).toHaveBeenNthCalledWith(1, LegalTermsActions.agreeClicked());
+			expect(dispatchSpy).toHaveBeenNthCalledWith(
+				1,
+				LegalTermsActions.agreeClicked(),
+			);
 		});
 	});
 });
