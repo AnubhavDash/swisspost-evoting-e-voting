@@ -17,6 +17,9 @@ export const MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS: number = 150;
 export const MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS: number = 30;
 export const MAXIMUM_WRITE_IN_OPTION_LENGTH: number = 400;
 
+// Abstention.
+export const ABSTENTION_CHOICE_RETURN_CODE_LENGTH: number = 6;
+
 // Primes Mapping Table.
 export const ACTUAL_VOTING_OPTION_DELIMITER: string = "|";
 export const SEMANTIC_INFORMATION_DELIMITER: string = "|";
