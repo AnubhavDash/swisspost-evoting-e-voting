@@ -11,8 +11,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
-import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.ElectionTexts;
-import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.VoteTexts;
+import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.PresentationGroup;
 
 /**
  * Holds the information needed by the voting client during authentication. The presence of fields depends on if it is (and when) a re-login.
@@ -23,13 +22,12 @@ import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.VoteTexts;
  *     <li>authentication after vote has been confirmed: only {@code shortVoteCastReturnCode} is present.</li>
  * </ul>
  *
- * @param votesTexts              the votes' texts. Non-null during first authentication.
- * @param electionsTexts          the elections' texts as a json string. Non-null during first authentication.
+ * @param presentationGroups      the presentation group list containing the votesText and electionsTexts.
  * @param shortChoiceReturnCodes  the short Choice Return Codes. Non-null after vote has been sent but before cast. Must be non-empty.
  * @param shortVoteCastReturnCode the short Vote Cast Return Code. Non-null after vote has been cast.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record VoterMaterial(ImmutableList<VoteTexts> votesTexts, ImmutableList<ElectionTexts> electionsTexts,
+public record VoterMaterial(ImmutableList<PresentationGroup> presentationGroups,
 							ImmutableList<String> shortChoiceReturnCodes,
 							String shortVoteCastReturnCode) {
 
@@ -54,9 +52,9 @@ public record VoterMaterial(ImmutableList<VoteTexts> votesTexts, ImmutableList<E
 	 *
 	 * @throws NullPointerException if any parameter is null.
 	 */
-	public VoterMaterial(final ImmutableList<VoteTexts> votesTexts, final ImmutableList<ElectionTexts> electionsTexts) {
-		this(checkNotNull(votesTexts), checkNotNull(electionsTexts), null, null);
-		checkArgument(!votesTexts.isEmpty() || !electionsTexts.isEmpty(), "There must be at least one vote texts or election texts.");
+	public VoterMaterial(final ImmutableList<PresentationGroup> presentationGroups) {
+		this(checkNotNull(presentationGroups), null, null);
+		checkArgument(!presentationGroups.isEmpty(), "There must be at least one presentationGroup.");
 	}
 
 	/**
@@ -64,10 +62,10 @@ public record VoterMaterial(ImmutableList<VoteTexts> votesTexts, ImmutableList<E
 	 *
 	 * @throws NullPointerException if any parameter is null.
 	 */
-	public VoterMaterial(final ImmutableList<VoteTexts> votesTexts, final ImmutableList<ElectionTexts> electionsTexts,
+	public VoterMaterial(final ImmutableList<PresentationGroup> presentationGroups,
 			final ImmutableList<String> shortChoiceReturnCodes) {
-		this(checkNotNull(votesTexts), checkNotNull(electionsTexts), checkNotNull(shortChoiceReturnCodes), null);
-		checkArgument(!votesTexts.isEmpty() || !electionsTexts.isEmpty(), "There must be at least one vote texts or election texts.");
+		this(checkNotNull(presentationGroups), checkNotNull(shortChoiceReturnCodes), null);
+		checkArgument(!presentationGroups.isEmpty(), "There must be at least one presentationGroup.");
 	}
 
 	/**
@@ -76,7 +74,7 @@ public record VoterMaterial(ImmutableList<VoteTexts> votesTexts, ImmutableList<E
 	 * @throws NullPointerException if {@code shortVoteCastReturnCode} is null.
 	 */
 	public VoterMaterial(final String shortVoteCastReturnCode) {
-		this(ImmutableList.emptyList(), ImmutableList.emptyList(), null, checkNotNull(shortVoteCastReturnCode));
+		this(ImmutableList.emptyList(), null, checkNotNull(shortVoteCastReturnCode));
 	}
 
 }

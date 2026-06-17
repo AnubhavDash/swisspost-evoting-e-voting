@@ -7,7 +7,7 @@ import {
 	Voter,
 	VoterPortalConfig,
 } from '@vp/voter-portal-util-types';
-import { VoterAnswers } from 'e-voting-libraries-ui-kit';
+import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
 
 export abstract class BackendService {
 	/**
@@ -18,7 +18,7 @@ export abstract class BackendService {
 		config: VoterPortalConfig,
 	): Promise<AuthenticateVoterResponse>;
 
-	abstract sendVote(answers: VoterAnswers): Promise<ShortChoiceReturnCode[]>;
+	abstract sendVote(answers: PresentationGroupAnswers[]): Promise<ShortChoiceReturnCode[]>;
 
 	abstract confirmVote(confirmationKey: string): Promise<string>;
 

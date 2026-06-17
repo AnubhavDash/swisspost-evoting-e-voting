@@ -63,6 +63,7 @@ export const MockElectionInformation = (
 		emptyList,
 		writeInPositions: writeInPositions,
 		implicitWriteInCandidates,
+		abstentionPositions: []
 	};
 };
 

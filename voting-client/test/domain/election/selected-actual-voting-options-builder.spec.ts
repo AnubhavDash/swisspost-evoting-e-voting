@@ -5,7 +5,15 @@ import {
 	getSelectedActualVotingOptions,
 	sortSelectedActualVotingOptionsByPosition
 } from "../../../src/domain/election/selected-actual-voting-options-builder";
-import {Ballot, ElectionAnswers, ElectionTexts, StandardBallot, VoteAnswers, VoterAnswers, VoteTexts} from "e-voting-libraries-ui-kit";
+import {
+	Ballot,
+	ElectionAnswers,
+	ElectionTexts,
+	PresentationGroupAnswers,
+	StandardBallot,
+	VoteAnswers,
+	VoteTexts
+} from "e-voting-libraries-ui-kit";
 import {PrimesMappingTable} from "../../../src/domain/election/primes-mapping-table";
 import {parsePrimitivesParams} from "../../../src/domain/primitives-params-parser";
 import {
@@ -17,13 +25,15 @@ import {
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
 
 import authenticateVoterResponseJson from "../../tools/data/authenticate-voter-response.json";
-import voterAnswersJson from "../../tools/data/voter-answers.json";
+import presentationGroupAnswersJson from "../../tools/data/presentation-group-answers.json";
 
 describe('Selected actual voting options builder', function (): void {
-	const voterAnswers: VoterAnswers = {
+	const presentationGroupAnswers: PresentationGroupAnswers[] = [{
+		presentationGroupIdentification: "presentationGroupIdentification",
+		abstention: false,
 		voteAnswers: createVoteAnswers(),
 		electionAnswers: createElectionAnswers()
-	};
+	}];
 
 	test('with valid voter answers file should not throw', function (): void {
 		const primesMappingTable: PrimesMappingTable = parsePrimitivesParams(
@@ -31,7 +41,7 @@ describe('Selected actual voting options builder', function (): void {
 			authenticateVoterResponseJson.primesMappingTable
 		).primesMappingTable;
 
-		expect(() => getSelectedActualVotingOptions(voterAnswersJson, primesMappingTable)).not.toThrow();
+		expect(() => getSelectedActualVotingOptions(presentationGroupAnswersJson, primesMappingTable)).not.toThrow();
 	});
 
 	test('with valid voter answers should build valid actual voting options', function (): void {
@@ -40,7 +50,7 @@ describe('Selected actual voting options builder', function (): void {
 			authenticateVoterResponseJson.primesMappingTable
 		).primesMappingTable;
 
-		expect(() => getSelectedActualVotingOptions(voterAnswers, primesMappingTable)).not.toThrow();
+		expect(() => getSelectedActualVotingOptions(presentationGroupAnswers, primesMappingTable)).not.toThrow();
 	});
 
 	test('with wrong order voter answers should build sorted actual voting options', function (): void {
@@ -49,12 +59,14 @@ describe('Selected actual voting options builder', function (): void {
 			authenticateVoterResponseJson.primesMappingTable
 		).primesMappingTable;
 
-		const wrongOrderVoterAnswers: VoterAnswers = {
+		const wrongOrderPresentationGroupAnswers: PresentationGroupAnswers[] = [{
+			presentationGroupIdentification: "presentationGroupIdentification",
+			abstention: false,
 			voteAnswers: createVoteAnswers().reverse(),
 			electionAnswers: createElectionAnswers().reverse()
-		}
+		}];
 
-		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(wrongOrderVoterAnswers, primesMappingTable);
+		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(wrongOrderPresentationGroupAnswers, primesMappingTable);
 		expect(JSON.stringify(getCorrectnessInformation(primesMappingTable, selectedActualVotingOptions)))
 			.toStrictEqual(JSON.stringify(getBlankCorrectnessInformation(primesMappingTable)))
 	});
@@ -110,7 +122,8 @@ describe('Selected actual voting options builder', function (): void {
 	});
 
 	function createVoteAnswers(): VoteAnswers[] {
-		return (authenticateVoterResponseJson.voterMaterial.votesTexts as VoteTexts[]).map(voteText => ({
+		const votesTexts: VoteTexts[] = authenticateVoterResponseJson.voterMaterial.presentationGroups.flatMap(presentationGroup => presentationGroup.votesTexts) as VoteTexts[];
+		return votesTexts.map(voteText => ({
 			voteIdentification: voteText.voteIdentification,
 			votePosition: voteText.votePosition,
 			chosenAnswers: voteText.ballots.flatMap(ballot => {
@@ -141,7 +154,8 @@ describe('Selected actual voting options builder', function (): void {
 	}
 
 	function createElectionAnswers(): ElectionAnswers[] {
-		return (authenticateVoterResponseJson.voterMaterial.electionsTexts as ElectionTexts[]).map(electionText => ({
+		const electionsTexts: ElectionTexts[] = authenticateVoterResponseJson.voterMaterial.presentationGroups.flatMap(presentationGroup => presentationGroup.electionsTexts) as ElectionTexts[];
+		return electionsTexts.map(electionText => ({
 			electionGroupIdentification: electionText.electionGroupIdentification,
 			electionGroupPosition: electionText.electionGroupPosition,
 			electionsInformation: electionText.electionsInformation.map((electionInformation, electionIndex) => ({

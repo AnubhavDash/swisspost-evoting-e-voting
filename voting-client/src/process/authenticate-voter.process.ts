@@ -20,8 +20,6 @@ import {
 import {validateSVK} from "../domain/validations/start-voting-key-validation";
 import {validateUUID} from "../domain/validations/validations";
 import {LATIN_ALPHABET} from "../domain/latin-alphabet";
-import {validateVoteTexts} from "../domain/validations/vote-texts-validation";
-import {validateElectionTexts} from "../domain/validations/election-texts-validation";
 import {getShortChoiceReturnCodes} from "../domain/short-choice-return-code-builder";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
 import {validateAuthenticateVoterResponsePayload} from "../domain/validations/authenticate-voter-response-validation";
@@ -104,9 +102,6 @@ export class AuthenticateVoterProcess {
 		};
 
 		if (verificationCardState === VerificationCardState.INITIAL || verificationCardState === VerificationCardState.SENT) {
-			authenticateVoterResponsePayload.voterMaterial.votesTexts?.forEach(voteTexts => validateVoteTexts(voteTexts));
-			authenticateVoterResponsePayload.voterMaterial.electionsTexts?.forEach(electionTexts => validateElectionTexts(electionTexts));
-
 			// Store ids in session.
 			this.sessionService.voterAuthenticationData(authenticateVoterResponsePayload.voterAuthenticationData);
 
@@ -133,8 +128,7 @@ export class AuthenticateVoterProcess {
 			this.sessionService.verificationCardSecretKey(verificationCardSecretKey);
 
 			// Add the vote texts, the election texts and the write-ins alphabet.
-			authenticateVoterResponse.votesTexts = authenticateVoterResponsePayload.voterMaterial.votesTexts;
-			authenticateVoterResponse.electionsTexts = authenticateVoterResponsePayload.voterMaterial.electionsTexts;
+			authenticateVoterResponse.presentationGroups = authenticateVoterResponsePayload.voterMaterial.presentationGroups;
 			authenticateVoterResponse.writeInAlphabet = LATIN_ALPHABET.join("");
 
 			// In the SENT state, we also have the Choice Return Codes to return.

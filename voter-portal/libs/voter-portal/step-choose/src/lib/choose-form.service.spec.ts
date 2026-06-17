@@ -114,6 +114,7 @@ describe('ChooseFormService', () => {
 				voteIdentification: voteTexts.voteIdentification,
 				votePosition: voteTexts.votePosition,
 				chosenAnswers: [],
+				abstentionPositions: voteTexts.abstentionPositions,
 			});
 		});
 

@@ -10,6 +10,7 @@ import static com.google.common.base.Preconditions.checkState;
 
 import java.io.UncheckedIOException;
 import java.security.SignatureException;
+import java.util.Optional;
 import java.util.stream.StreamSupport;
 
 import org.slf4j.Logger;
@@ -26,6 +27,7 @@ import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextD
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetContext;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.ElectionTexts;
+import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.PresentationGroup;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.VoteTexts;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
@@ -90,23 +92,51 @@ public class ElectionEventContextService {
 		ballotBoxService.saveAllFromContexts(verificationCardSetContexts);
 	}
 
-	public VotesElectionsTexts getVerificationCardSetTexts(final String electionEventId, final String verificationCardSetId) {
+	public ImmutableList<PresentationGroup> getVerificationCardSetTexts(final String electionEventId, final String verificationCardSetId) {
 		final ElectionEventContextEntity electionEventContextEntity = electionEventContextRepository.findById(electionEventId)
 				.orElseThrow(() -> new IllegalStateException(
 						String.format("No election event context entity found. [electionEventId: %s]", electionEventId)));
 
 		final VerificationCardSetEntity verificationCardSetEntity = verificationCardSetService.getVerificationCardSetEntity(verificationCardSetId);
-
 		final ImmutableList<String> domainsOfInfluence = verificationCardSetEntity.getDomainsOfInfluence();
 
-		final ImmutableList<VoteTexts> votesTexts = electionEventContextEntity.getVotesTexts().stream()
+		return electionEventContextEntity.getPresentationGroups().stream()
+				.map(presentationGroup -> filterByDomainsOfInfluence(presentationGroup, domainsOfInfluence))
+				.filter(Optional::isPresent)
+				.map(Optional::get)
+				.collect(ImmutableList.toImmutableList());
+	}
+
+	/**
+	 * Filters the votes texts and elections texts of the given presentation group by the provided domains of influence.
+	 * <p>
+	 * A {@link PresentationGroup} requires at least one votes texts or elections texts, hence a new presentation group is only created when at least
+	 * one of the two filtered lists is non-empty. Otherwise, an empty {@link Optional} is returned, so the presentation group is dropped.
+	 *
+	 * @param presentationGroup  the presentation group to filter.
+	 * @param domainsOfInfluence the domains of influence to keep.
+	 * @return an {@link Optional} containing the filtered presentation group, or an empty {@link Optional} if nothing remains after filtering.
+	 */
+	private static Optional<PresentationGroup> filterByDomainsOfInfluence(final PresentationGroup presentationGroup,
+			final ImmutableList<String> domainsOfInfluence) {
+		final ImmutableList<VoteTexts> filteredVotesTexts = presentationGroup.votesTexts().stream()
 				.filter(voteTexts -> domainsOfInfluence.contains(voteTexts.domainOfInfluence()))
 				.collect(toImmutableList());
-		final ImmutableList<ElectionTexts> electionsTexts = electionEventContextEntity.getElectionsTexts().stream()
+		final ImmutableList<ElectionTexts> filteredElectionsTexts = presentationGroup.electionsTexts().stream()
 				.filter(electionTexts -> domainsOfInfluence.contains(electionTexts.domainOfInfluence()))
 				.collect(toImmutableList());
 
-		return new VotesElectionsTexts(votesTexts, electionsTexts);
+		if (filteredVotesTexts.isEmpty() && filteredElectionsTexts.isEmpty()) {
+			return Optional.empty();
+		}
+
+		return Optional.of(new PresentationGroup(
+				presentationGroup.presentationGroupIdentification(),
+				presentationGroup.presentationGroupDescriptions(),
+				presentationGroup.position(),
+				presentationGroup.abstentionAllowed(),
+				filteredVotesTexts,
+				filteredElectionsTexts));
 	}
 
 	/**
@@ -134,8 +164,8 @@ public class ElectionEventContextService {
 		final ElectionEventEntity electionEventEntity = electionEventService.retrieveElectionEventEntity(electionEventContext.electionEventId());
 
 		return new ElectionEventContextEntity(electionEventEntity, electionEventContext.startTime(), electionEventContext.finishTime(),
-				electionEventContext.electionEventAlias(), electionEventContext.electionEventDescription(), electionEventContext.votesTexts(),
-				electionEventContext.electionsTexts());
+				electionEventContext.electionEventAlias(), electionEventContext.electionEventDescription(),
+				electionEventContext.presentationGroups());
 	}
 
 	/**

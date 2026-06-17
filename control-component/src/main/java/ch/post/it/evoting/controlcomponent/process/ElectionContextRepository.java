@@ -9,5 +9,5 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional(readOnly = true)
-public interface ElectionContextRepository extends CrudRepository<ElectionContextEntity, String> {
+public interface ElectionContextRepository extends CrudRepository<ElectionEventContextEntity, String> {
 }

@@ -67,7 +67,7 @@ describe("GetActualVotingOptions algorithm", (): void => {
 			const encodedVotingOptions: PrimeGqElement[] = [
 				primitivesParams.primesMappingTable.pTable.elements[0].encodedVotingOption,
 				primitivesParams.primesMappingTable.pTable.elements[1].encodedVotingOption,
-				PrimeGqElement.fromValue(853, primitivesParams.encryptionGroup)
+				PrimeGqElement.fromValue(991, primitivesParams.encryptionGroup)
 			];
 
 			expect(() => getActualVotingOptions(primitivesParams.primesMappingTable, GroupVector.from(encodedVotingOptions)))

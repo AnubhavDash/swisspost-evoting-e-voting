@@ -7,6 +7,7 @@ export * from './lib/utilities/election-event-id';
 export * from './lib/utilities/election-texts';
 export * from './lib/utilities/forms';
 export * from './lib/utilities/observers';
+export * from './lib/utilities/presentation-groups';
 export * from './lib/utilities/random';
 export * from './lib/utilities/start-voting-key';
 export * from './lib/utilities/store';

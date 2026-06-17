@@ -23,7 +23,7 @@ import {
 	serializeImmutableBigInteger,
 	serializePlaintextEqualityProof
 } from "../domain/primitives-serializer";
-import {VoterAnswers} from "e-voting-libraries-ui-kit";
+import {PresentationGroupAnswers} from "e-voting-libraries-ui-kit";
 import {getSelectedActualVotingOptions} from "../domain/election/selected-actual-voting-options-builder";
 import {PrimesMappingTable} from "../domain/election/primes-mapping-table";
 import {getSelectedWriteIns} from "../domain/election/selected-write-ins-builder";
@@ -49,17 +49,17 @@ export class SendVoteProcess {
 	 *  - Sends a SendVoteRequestPayload to the Voting Server.
 	 *  - Returns a SendVoteResponse to the Voter Portal.
 	 *
-	 * @param {VoterAnswers} voterAnswers - the voter's answers.
+	 * @param {PresentationGroupAnswers[]} presentationGroupsAnswers - the voter's answers.
 	 *
 	 * @returns {Promise<SendVoteResponse>}, the sendVote response expected by the Voter-Portal.
 	 */
-	public async sendVote(voterAnswers: VoterAnswers): Promise<SendVoteResponse> {
+	public async sendVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<SendVoteResponse> {
 		const primitivesParams: PrimitivesParams = this.sessionService.primitivesParams();
 		const primesMappingTable: PrimesMappingTable = primitivesParams.primesMappingTable;
 		const voterAuthenticationData: VoterAuthenticationData = this.sessionService.voterAuthenticationData();
 
-		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(voterAnswers, primesMappingTable);
-		const selectedWriteIns: ImmutableArray<string> = getSelectedWriteIns(voterAnswers);
+		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(presentationGroupsAnswers, primesMappingTable);
+		const selectedWriteIns: ImmutableArray<string> = getSelectedWriteIns(presentationGroupsAnswers);
 
 		const abstentionVector: ZqElement[] = [ZqElement.create(0, new ZqGroup(ImmutableBigInteger.fromNumber(2)))];
 

@@ -51,7 +51,7 @@ class ElectionEventContextServiceTest {
 		final GqGroup encryptionGroup = GroupTestData.getGqGroup();
 		final ElectionEventEntity electionEventEntity = new ElectionEventEntity(electionEventId, encryptionGroup);
 
-		final ElectionContextEntity electionContextEntity = new ElectionContextEntity.Builder()
+		final ElectionEventContextEntity electionEventContextEntity = new ElectionEventContextEntity.Builder()
 				.setElectionEventEntity(electionEventEntity)
 				.setElectionEventAlias(electionEventContext.electionEventAlias())
 				.setElectionEventDescription(electionEventContext.electionEventDescription())
@@ -60,8 +60,7 @@ class ElectionEventContextServiceTest {
 				.setMaxNumberOfVotingOptions(electionEventContext.maximumNumberOfVotingOptions())
 				.setMaxNumberOfSelections(electionEventContext.maximumNumberOfSelections())
 				.setMaxNumberOfWriteInsPlusOne(electionEventContext.maximumNumberOfWriteInsPlusOne())
-				.setVotesTexts(electionEventContext.votesTexts())
-				.setElectionsTexts(electionEventContext.electionsTexts())
+				.setPresentationGroups(electionEventContext.presentationGroups())
 				.build();
 
 		final ImmutableMap<VerificationCardSetContext, VerificationCardSetEntity> verificationCardSets = electionEventContext.verificationCardSetContexts()
@@ -102,8 +101,8 @@ class ElectionEventContextServiceTest {
 					key.getPrimesMappingTable());
 		});
 
-		when(electionContextRepository.save(any())).thenReturn(electionContextEntity);
-		when(electionContextRepository.findById(electionEventContext.electionEventId())).thenReturn(Optional.ofNullable(electionContextEntity));
+		when(electionContextRepository.save(any())).thenReturn(electionEventContextEntity);
+		when(electionContextRepository.findById(electionEventContext.electionEventId())).thenReturn(Optional.ofNullable(electionEventContextEntity));
 
 		final ElectionEventService electionEventService = mock(ElectionEventService.class);
 		when(electionEventService.getElectionEventEntity(electionEventId)).thenReturn(electionEventEntity);

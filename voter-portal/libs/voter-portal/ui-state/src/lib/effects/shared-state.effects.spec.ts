@@ -78,8 +78,7 @@ describe('SharedStateEffects', () => {
 		it('should load the texts when the voting card is in its initial state', () => {
 			const mockAuthenticateVoterResponse: AuthenticateVoterResponse = {
 				verificationCardState: VerificationCardState.INITIAL,
-				votesTexts: [],
-				electionsTexts: [],
+				presentationGroups: [],
 				writeInAlphabet: '',
 			};
 
@@ -89,8 +88,7 @@ describe('SharedStateEffects', () => {
 
 			const expected = hot('---a', {
 				a: StartVotingActions.textsLoaded({
-					votesTexts: [],
-					electionsTexts: [],
+					presentationGroups: [],
 					writeInAlphabet: '',
 				}),
 			});
@@ -107,8 +105,7 @@ describe('SharedStateEffects', () => {
 			];
 			const mockAuthenticateVoterResponse: AuthenticateVoterResponse = {
 				verificationCardState: VerificationCardState.SENT,
-				votesTexts: [],
-				electionsTexts: [],
+				presentationGroups: [],
 				writeInAlphabet: '',
 				shortChoiceReturnCodes: mockShortChoiceReturnCodes,
 			};
@@ -119,8 +116,7 @@ describe('SharedStateEffects', () => {
 
 			const expected = hot('---a', {
 				a: StartVotingActions.shortChoiceReturnCodesLoaded({
-					votesTexts: [],
-					electionsTexts: [],
+					presentationGroups: [],
 					writeInAlphabet: '',
 					shortChoiceReturnCodes: mockShortChoiceReturnCodes,
 				}),

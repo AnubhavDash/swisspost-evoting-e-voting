@@ -5,12 +5,16 @@
 import {VotingOptionType} from "../election/voting-option.type";
 import {checkArgument, checkNotNull} from "crypto-primitives-ts/lib/esm/validation/preconditions";
 import {
+	ABSTENTION_POSITION,
+	ABSTENTION_POSITION_REGEX,
 	ACTUAL_VOTING_OPTION_DELIMITER,
 	CORRECTNESS_INFORMATION_CANDIDATE_PREFIX,
 	CORRECTNESS_INFORMATION_DELIMITER,
 	CORRECTNESS_INFORMATION_LIST_PREFIX,
 	EMPTY_CANDIDATE_POSITION,
 	EMPTY_CANDIDATE_POSITION_REGEX,
+	PRESENTATION_GROUP_POSITION,
+	PRESENTATION_GROUP_POSITION_REGEX,
 	SEMANTIC_INFORMATION_DELIMITER,
 	WRITE_IN_POSITION,
 	WRITE_IN_POSITION_REGEX
@@ -27,7 +31,7 @@ import {PrimeGqElement} from "crypto-primitives-ts/lib/esm/math/prime_gq_element
  * @param {string} correctnessInformation - the correctness information to validate. Must be non-null.
  */
 export function validate(actualVotingOption: string, encodedVotingOption: PrimeGqElement, semanticInformation: string,
-						 correctnessInformation: string): void {
+                         correctnessInformation: string): void {
 	validateActualVotingOption(actualVotingOption);
 	checkNotNull(encodedVotingOption);
 	validateSemanticInformation(semanticInformation);
@@ -140,7 +144,10 @@ function validateSemanticInformationFormat(semanticInformation: string, informat
 	const isNonBlankAnswer: boolean = prefix == VotingOptionType.NON_BLANK && information.length == answerInformationLength;
 	const isBlankAnswer: boolean = prefix == VotingOptionType.BLANK && information.length == answerInformationLength;
 
-	checkArgument(isNonBlankList || isBlankList || isCandidate || isBlankPosition || isWriteInPosition || isNonBlankAnswer || isBlankAnswer,
+	const abstentionInformationLength: number = 3; // prefix + presentation group position + abstention position
+	const isAbstention: boolean = prefix == VotingOptionType.ABSTENTION && information.length == abstentionInformationLength;
+
+	checkArgument(isNonBlankList || isBlankList || isCandidate || isBlankPosition || isWriteInPosition || isNonBlankAnswer || isBlankAnswer || isAbstention,
 		`The semantic information does not conform to any of the expected formats. [semanticInformation: ${semanticInformation}]`);
 
 	if (isBlankPosition) {
@@ -150,5 +157,9 @@ function validateSemanticInformationFormat(semanticInformation: string, informat
 	if (isWriteInPosition) {
 		checkArgument(new RegExp(WRITE_IN_POSITION_REGEX).test(information[1]),
 			`The semantic information of a write-in position should be in the format ${VotingOptionType.WRITE_IN}${SEMANTIC_INFORMATION_DELIMITER}${WRITE_IN_POSITION}[position number].`);
+	}
+	if (isAbstention) {
+		checkArgument(new RegExp(PRESENTATION_GROUP_POSITION_REGEX).test(information[1]) && new RegExp(ABSTENTION_POSITION_REGEX).test(information[2]),
+			`The semantic information of an abstention position should be in the format ${VotingOptionType.ABSTENTION}${SEMANTIC_INFORMATION_DELIMITER}${PRESENTATION_GROUP_POSITION}[position number]${SEMANTIC_INFORMATION_DELIMITER}${ABSTENTION_POSITION}[position number].`);
 	}
 }

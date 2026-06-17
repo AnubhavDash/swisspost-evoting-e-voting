@@ -8,7 +8,6 @@ import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -50,6 +49,7 @@ import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
+import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.PresentationGroup;
 import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.VoteTexts;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
@@ -259,8 +259,10 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 
 	private AuthenticateVoterResponsePayload authenticateVoterResponsePayload() {
 		final VoteTexts voteTexts = ElectionEventContextPayloadGenerator.generateVoteTexts();
-		final VoterMaterial voterMaterial = new VoterMaterial(ImmutableList.of(voteTexts), ImmutableList.emptyList(),
-				ImmutableList.of("1111", "2222", "3333", "4444"), "55555555");
+		final PresentationGroup presentationGroup = new PresentationGroup("PG1", voteTexts.voteDescription(), 1, false,
+				ImmutableList.of(voteTexts), ImmutableList.emptyList());
+		final VoterMaterial voterMaterial = new VoterMaterial(ImmutableList.of(presentationGroup), ImmutableList.of("1111", "2222", "3333", "4444"),
+				"55555555");
 
 		final VoterAuthenticationData voterAuthenticationData = new VoterAuthenticationData(electionEventId,
 				uuidGenerator.generate(),

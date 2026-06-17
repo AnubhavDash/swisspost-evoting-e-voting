@@ -12,10 +12,10 @@ import ch.post.it.evoting.domain.configuration.SetupComponentVoterAuthentication
 import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
+import ch.post.it.evoting.evotinglibraries.domain.electoralmodel.PresentationGroup;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.votingserver.process.BallotBoxService;
 import ch.post.it.evoting.votingserver.process.ElectionEventContextService;
-import ch.post.it.evoting.votingserver.process.ElectionEventContextService.VotesElectionsTexts;
 import ch.post.it.evoting.votingserver.process.SetupComponentPublicKeysService;
 import ch.post.it.evoting.votingserver.process.SetupComponentVerificationCardKeystoreService;
 import ch.post.it.evoting.votingserver.process.SetupComponentVoterAuthenticationDataPayloadService;
@@ -77,10 +77,8 @@ public class AuthenticateVoterService {
 
 		return switch (verificationCardState) {
 			case INITIAL -> {
-				final VotesElectionsTexts verificationCardSetTexts = electionEventContextService.getVerificationCardSetTexts(
-						electionEventId, verificationCardSetId);
-				final VoterMaterial voterMaterial = new VoterMaterial(verificationCardSetTexts.votesTexts(),
-						verificationCardSetTexts.electionsTexts());
+				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId, verificationCardSetId);
+				final VoterMaterial voterMaterial = new VoterMaterial(presentationGroups);
 
 				final VerificationCardKeystore verificationCardKeystore = setupComponentVerificationCardKeystoreService.loadVerificationCardKeystore(
 						electionEventId, verificationCardSetId, verificationCardId);
@@ -93,11 +91,9 @@ public class AuthenticateVoterService {
 						votingClientPublicKeys, primesMappingTable);
 			}
 			case SENT -> {
-				final VotesElectionsTexts verificationCardSetTexts = electionEventContextService.getVerificationCardSetTexts(
-						electionEventId, verificationCardSetId);
+				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId, verificationCardSetId);
 				final ImmutableList<String> shortChoiceReturnCodes = verificationCardService.getShortChoiceReturnCodes(credentialId);
-				final VoterMaterial voterMaterial = new VoterMaterial(verificationCardSetTexts.votesTexts(),
-						verificationCardSetTexts.electionsTexts(), shortChoiceReturnCodes);
+				final VoterMaterial voterMaterial = new VoterMaterial(presentationGroups, shortChoiceReturnCodes);
 
 				final VerificationCardKeystore verificationCardKeystore = setupComponentVerificationCardKeystoreService.loadVerificationCardKeystore(
 						electionEventId, verificationCardSetId, verificationCardId);

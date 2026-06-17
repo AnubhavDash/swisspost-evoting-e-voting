@@ -20,13 +20,12 @@ import java.nio.file.Paths;
 import java.util.Objects;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.w3c.dom.Element;
-
-import tools.jackson.databind.json.JsonMapper;
 
 import ch.ech.xmlns.ech_0155._5.ExtensionType;
 import ch.ech.xmlns.ech_0222._3.Delivery;
@@ -45,6 +44,8 @@ import ch.post.it.evoting.securedatamanager.shared.process.FileSystemService;
 import ch.post.it.evoting.securedatamanager.tally.process.TallyComponentVotesFileRepository;
 import ch.post.it.evoting.securedatamanager.tally.process.TallyComponentVotesService;
 import ch.post.it.evoting.securedatamanager.tally.process.TallyPathResolver;
+
+import tools.jackson.databind.json.JsonMapper;
 
 @ExtendWith(MockitoExtension.class)
 class TallyComponentFilesServiceTest {

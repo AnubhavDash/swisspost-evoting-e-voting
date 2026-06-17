@@ -64,8 +64,7 @@ const stateReducer = createReducer(
 	on(StartVotingActions.startClicked, (state) => ({
 		...state,
 		isAuthenticated: false,
-		votesTexts: null,
-		electionsTexts: null,
+		presentationGroups: null,
 		writeInAlphabet: null,
 		shortChoiceReturnCodes: null,
 		voteSentButNotCastInPreviousSession: false,
@@ -78,10 +77,9 @@ const stateReducer = createReducer(
 	// Authentication, verification card state is INITIAL
 	on(
 		StartVotingActions.textsLoaded,
-		(state, { votesTexts, electionsTexts, writeInAlphabet }) => ({
+		(state, { presentationGroups, writeInAlphabet }) => ({
 			...state,
-			votesTexts,
-			electionsTexts,
+			presentationGroups,
 			writeInAlphabet,
 			isAuthenticated: true,
 			voteAnswers: null,
@@ -95,11 +93,10 @@ const stateReducer = createReducer(
 		StartVotingActions.shortChoiceReturnCodesLoaded,
 		(
 			state,
-			{ shortChoiceReturnCodes, votesTexts, electionsTexts, writeInAlphabet },
+			{ shortChoiceReturnCodes, presentationGroups, writeInAlphabet },
 		) => ({
 			...state,
-			votesTexts,
-			electionsTexts,
+			presentationGroups,
 			writeInAlphabet,
 			isAuthenticated: true,
 			shortChoiceReturnCodes,
@@ -178,8 +175,7 @@ const stateReducer = createReducer(
 	on(VerifyActions.castVoteLoaded, (state, { voteCastReturnCode }) => ({
 		...state,
 		voteCastReturnCode,
-		votesTexts: null,
-		electionsTexts: null,
+		presentationGroups: null,
 		writeInAlphabet: null,
 		shortChoiceReturnCodes: null,
 		voteAnswers: null,

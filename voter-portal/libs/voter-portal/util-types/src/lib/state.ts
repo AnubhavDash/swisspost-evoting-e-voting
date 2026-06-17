@@ -4,9 +4,8 @@
 import { BackendError } from './backend-error';
 import {
 	ElectionAnswers,
-	ElectionTexts,
+	PresentationGroup,
 	VoteAnswers,
-	VoteTexts,
 } from 'e-voting-libraries-ui-kit';
 import { ShortChoiceReturnCode } from './short-choice-return-code';
 import { VoterPortalConfig } from './voter-portal-config';
@@ -21,8 +20,7 @@ export interface SharedState {
 	currentLanguage?: string;
 	error?: BackendError | null; // last known error (if any)
 	startVotingKey?: string;
-	votesTexts?: VoteTexts[] | null;
-	electionsTexts?: ElectionTexts[] | null;
+	presentationGroups?: PresentationGroup[] | null;
 	writeInAlphabet?: string | null;
 	voteAnswers?: VoteAnswers[] | null;
 	electionAnswers?: ElectionAnswers[] | null;

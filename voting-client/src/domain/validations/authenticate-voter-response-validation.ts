@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {
-	AuthenticateVoterResponsePayload,
+	AuthenticateVoterResponsePayload, PresentationGroup,
 	VerificationCardKeystore,
 	VerificationCardState,
 	VoterAuthenticationData,
@@ -13,6 +13,8 @@ import {checkArgument, checkNotNull} from "crypto-primitives-ts/lib/esm/validati
 import {validateBase64String, validateUUID} from "./validations";
 import {validateShortChoiceReturnCodes} from "./short-choice-return-code-validation";
 import {validateShortVoteCastReturnCodes} from "./short-vote-cast-return-code-validation";
+import {validateVoteTexts} from "./vote-texts-validation";
+import {validateElectionTexts} from "./election-texts-validation";
 
 /**
  * Validates the authenticate voter response payload.
@@ -51,25 +53,31 @@ function validateVoterMaterial(voterMaterial: VoterMaterial, verificationCardSta
 	checkNotNull(voterMaterial);
 	switch (verificationCardState) {
 		case VerificationCardState.INITIAL:
-			checkArgument(voterMaterial.votesTexts.length !== 0 || voterMaterial.electionsTexts.length !== 0,
-				"There must be at least one vote texts or election texts.");
+			checkArgument(voterMaterial.presentationGroups.length !== 0, "There must be at least one presentationGroup.");
+			validatePresentationGroup(voterMaterial.presentationGroups);
 			checkArgument(voterMaterial.shortChoiceReturnCodes === undefined);
 			checkArgument(voterMaterial.shortVoteCastReturnCode === undefined);
 			break;
 		case VerificationCardState.SENT:
-			checkArgument(voterMaterial.votesTexts.length !== 0 || voterMaterial.electionsTexts.length !== 0,
-				"There must be at least one vote texts or election texts.");
+			checkArgument(voterMaterial.presentationGroups.length !== 0, "There must be at least one presentationGroup.");
+			validatePresentationGroup(voterMaterial.presentationGroups);
 			validateShortChoiceReturnCodes(voterMaterial.shortChoiceReturnCodes);
 			checkArgument(voterMaterial.shortVoteCastReturnCode === undefined);
 			break;
 		case VerificationCardState.CONFIRMED:
-			checkArgument(voterMaterial.votesTexts.length === 0, "There must be no vote texts.");
-			checkArgument(voterMaterial.electionsTexts.length === 0, "There must be no election texts.");
+			checkArgument(voterMaterial.presentationGroups.length === 0, "There must be no presentationGroup.");
 			checkArgument(voterMaterial.shortChoiceReturnCodes === undefined);
 			validateShortVoteCastReturnCodes(voterMaterial.shortVoteCastReturnCode);
 			break;
 		default:
 	}
+}
+
+function validatePresentationGroup(presentationGroups: PresentationGroup[]): void {
+	presentationGroups.forEach(presentationGroups => {
+		presentationGroups.votesTexts.forEach(votesTexts => validateVoteTexts(votesTexts));
+		presentationGroups.electionsTexts.forEach(electionTexts => validateElectionTexts(electionTexts));
+	})
 }
 
 function validateVoterAuthenticationData(voterAuthenticationData: VoterAuthenticationData): void {

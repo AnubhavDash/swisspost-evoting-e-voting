@@ -8,7 +8,7 @@ import {ConfirmVoteProcess} from "./process/confirm-vote.process";
 import {ConfirmVoteResponse} from "./domain/confirm-vote.types";
 import {AuthenticateVoterProcess} from "./process/authenticate-voter.process";
 import {AuthenticateVoterResponse} from "./domain/authenticate-voter.types";
-import {VoterAnswers} from "e-voting-libraries-ui-kit";
+import {PresentationGroupAnswers, VoterAnswers} from "e-voting-libraries-ui-kit";
 import {CompatibilityCheckProcess} from "./process/compatibility-check.process";
 import {ConfigureVoterPortalProcess} from "./process/configure-voter-portal.process";
 import {SessionService} from "./session.service";
@@ -22,9 +22,9 @@ class WorkerApi {
 		return authenticateVoterProcess.authenticateVoter(electionEventId, startVotingKey, extendedAuthenticationFactorValue);
 	}
 
-	public static sendVote(voterAnswers: VoterAnswers): Promise<SendVoteResponse> {
+	public static sendVote(presentationGroupAnswers: PresentationGroupAnswers[]): Promise<SendVoteResponse> {
 		const sendVoteProcess: SendVoteProcess = new SendVoteProcess();
-		return sendVoteProcess.sendVote(voterAnswers);
+		return sendVoteProcess.sendVote(presentationGroupAnswers);
 	}
 
 	public static confirmVote(ballotCastingKey: string): Promise<ConfirmVoteResponse> {

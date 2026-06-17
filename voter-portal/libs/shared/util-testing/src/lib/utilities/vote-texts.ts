@@ -26,6 +26,10 @@ export const MockVoteTexts = (): VoteTexts => {
 			RM: `voteDescription-RM-${votePosition}`,
 		},
 		ballots: [],
+		abstentionPositions: [{
+				abstentionPositionIdentification: `abstentionPosition-${votePosition}`,
+				position: votePosition
+			}]
 	};
 };
 

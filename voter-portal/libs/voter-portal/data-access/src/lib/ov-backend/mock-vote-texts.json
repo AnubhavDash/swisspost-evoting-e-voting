@@ -282,6 +282,26 @@
 					}
 				]
 			}
+		],
+		"abstentionPositions": [
+			{
+				"abstentionPositionIdentification": "abstentionPositionIdentification-1",
+				"position": 1
+			},
+			{
+				"abstentionPositionIdentification": "abstentionPositionIdentification-2",
+				"position": 2
+			},
+			{
+				"abstentionPositionIdentification": "abstentionPositionIdentification-3",
+				"position": 3
+			},{
+				"abstentionPositionIdentification": "abstentionPositionIdentification-4",
+				"position": 4
+			},{
+				"abstentionPositionIdentification": "abstentionPositionIdentification-5",
+				"position": 5
+			}
 		]
 	}
 ]

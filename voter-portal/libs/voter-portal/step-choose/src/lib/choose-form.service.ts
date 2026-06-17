@@ -10,6 +10,7 @@ import {
 } from '@angular/forms';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
 import {
+	AbstentionPosition,
 	AnswerBase,
 	ChosenAnswer,
 	ChosenCandidate,
@@ -58,11 +59,25 @@ export class ChooseFormService {
 	}
 
 	createVoteAnswersFormGroup(voteTexts: VoteTexts): FormGroupFrom<VoteAnswers> {
-		const voteAnswerFormGroup = this.fb.nonNullable.group({
+		const voteAnswerFormGroup: FormGroupFrom<VoteAnswers> = this.fb.nonNullable.group({
 			voteIdentification: voteTexts.voteIdentification,
 			votePosition: voteTexts.votePosition,
 			chosenAnswers: this.fb.array<FormGroupFrom<ChosenAnswer>>([]),
 		});
+
+		if (voteTexts.abstentionPositions && voteTexts.abstentionPositions.length > 0) {
+			const abstentionPositionFormGroups = voteTexts.abstentionPositions.map((abstentionPosition) => {
+				return this.fb.nonNullable.group({
+					abstentionPositionIdentification: abstentionPosition.abstentionPositionIdentification,
+					position: abstentionPosition.position
+				});
+			});
+			voteAnswerFormGroup.addControl(
+				'abstentionPositions',
+				this.fb.array<FormGroupFrom<AbstentionPosition>>(abstentionPositionFormGroups),
+			);
+		}
+
 
 		const voteAnswersFormArray = this.controlContainer?.control;
 		if (voteAnswersFormArray instanceof FormArray) {
@@ -157,6 +172,19 @@ export class ChooseFormService {
 			electionInformationAnswerFormGroup.addControl(
 				'chosenWriteIns',
 				this.fb.array<FormGroupFrom<ChosenWriteIn>>(writeInFormGroups),
+			);
+		}
+
+		if (electionInformation.abstentionPositions && electionInformation.abstentionPositions.length > 0) {
+			const abstentionPositionFormGroups = electionInformation.abstentionPositions.map((abstentionPosition) => {
+					return this.fb.nonNullable.group({
+						abstentionPositionIdentification: abstentionPosition.abstentionPositionIdentification,
+						position: abstentionPosition.position
+					});
+				});
+			electionInformationAnswerFormGroup.addControl(
+				'abstentionPositions',
+				this.fb.array<FormGroupFrom<AbstentionPosition>>(abstentionPositionFormGroups),
 			);
 		}
 
