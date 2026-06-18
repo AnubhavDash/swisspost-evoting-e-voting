@@ -8,15 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
 import java.security.SecureRandom;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.node.ObjectNode;
 import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -29,6 +26,9 @@ import ch.post.it.evoting.evotinglibraries.domain.SerializationUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 
 @DisplayName("VotingServerConfirmPayload")
 class VotingServerConfirmPayloadTest extends MapperSetUp {
@@ -111,7 +111,7 @@ class VotingServerConfirmPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("deserializing a ConfirmationKey gives the expected ConfirmationKey")
-	void deserializeConfirmationKey() throws IOException {
+	void deserializeConfirmationKey() {
 		final VotingServerConfirmPayload deserializedVotingServerConfirmPayload = mapper.readValue(rootNode.toString(),
 				VotingServerConfirmPayload.class);
 		assertEquals(votingServerConfirmPayload, deserializedVotingServerConfirmPayload);
@@ -119,7 +119,7 @@ class VotingServerConfirmPayloadTest extends MapperSetUp {
 
 	@Test
 	@DisplayName("serializing then deserializing a ConfirmationKey gives the original ConfirmationKey")
-	void cycle() throws IOException {
+	void cycle() {
 		final String serializedVotingServerConfirmPayload = mapper.writeValueAsString(votingServerConfirmPayload);
 		final VotingServerConfirmPayload deserializedVotingServerConfirmPayload = mapper.readValue(serializedVotingServerConfirmPayload,
 				VotingServerConfirmPayload.class);

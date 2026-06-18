@@ -8,6 +8,7 @@
 		[class.disabled]="this.isDisabled()"
 		[aria-disabled]="this.isDisabled()"
 		(click)="emit($event)"
+		(keydown.enter)="emit($event)"
 	/>
 	<div class="flex-fill">
 		@if (candidate().displayCandidateLine4; as displayCandidateLine4) {

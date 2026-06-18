@@ -13,7 +13,6 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -57,11 +56,11 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 	private SetupComponentVerificationDataPayloadFileRepository setupComponentVerificationDataPayloadFileRepository;
 
 	@BeforeEach
-	void setup() throws URISyntaxException, IOException {
+	void setup() throws URISyntaxException {
 		prepare("valid");
 	}
 
-	private void prepare(final String dataset) throws URISyntaxException, IOException {
+	private void prepare(final String dataset) throws URISyntaxException {
 		testPath = Paths.get(EncryptedNodeLongReturnCodeSharesService.class.getResource("/encryptedNodeLongCodeSharesServiceTest").toURI());
 		jsonMapper = DomainJsonMapper.getNewInstance();
 
@@ -216,7 +215,7 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 		@ParameterizedTest
 		@DisplayName("Convert a NodeContributionsChunk with incorrect input throws")
 		@ValueSource(strings = { "inconsistent-eeid", "inconsistent-vcsid", "inconsistent-chunkid" })
-		void convertNodeContributionsChunkWithInconsistentInput(final String dataset) throws URISyntaxException, IOException {
+		void convertNodeContributionsChunkWithInconsistentInput(final String dataset) throws URISyntaxException {
 			prepare(dataset);
 			final IllegalStateException exception = assertThrows(IllegalStateException.class,
 					() -> encryptedNodeLongReturnCodeSharesService.convertControlComponentCodeSharesPayloadsChunk(ELECTION_EVENT_ID,
@@ -260,7 +259,7 @@ class EncryptedNodeLongReturnCodeSharesServiceTest {
 		@ParameterizedTest
 		@DisplayName("get a SetupComponentVerificationDataPayloadContent with inconsistent values throws")
 		@MethodSource("inconsistentSetupComponentVerificationDataPayloadContent")
-		void getSetupComponentWithInconsistentValues(final String jsonPath, final String exceptionMessage) throws IOException {
+		void getSetupComponentWithInconsistentValues(final String jsonPath, final String exceptionMessage) {
 
 			final SetupComponentVerificationDataPayload setupComponentVerificationDataPayloadWrongChunk = jsonMapper.readValue(
 					testPath.resolve(jsonPath).toFile(),

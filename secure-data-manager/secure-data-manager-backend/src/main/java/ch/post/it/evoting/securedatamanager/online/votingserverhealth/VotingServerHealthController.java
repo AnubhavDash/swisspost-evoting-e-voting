@@ -20,7 +20,7 @@ public class VotingServerHealthController {
 	private final Consumer<VotingServerHealth> listener = votingServerHealth -> {
 		try {
 			sseEmitter.send(votingServerHealth);
-		} catch (final Exception e) {
+		} catch (final Exception _) {
 			sseEmitter = null;
 			removeListener();
 		}

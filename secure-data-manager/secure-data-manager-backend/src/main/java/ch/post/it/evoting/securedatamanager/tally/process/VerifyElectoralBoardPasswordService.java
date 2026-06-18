@@ -80,7 +80,7 @@ public class VerifyElectoralBoardPasswordService {
 		try {
 			isSignatureValid = signatureKeystoreService.verifySignature(Alias.SDM_CONFIG, electoralBoardHashesPayload,
 					additionalContextData, signature.signatureContents());
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format("Could not verify the signature of the electoral board hashes payload. [electionEventId: %s]", electionEventId));
 		}

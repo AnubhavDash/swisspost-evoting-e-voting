@@ -69,7 +69,7 @@ public class ValidateElectoralBoardController {
 
 		try {
 			return verifyElectoralBoardPasswordService.verifyElectoralBoardMemberPassword(electionEventId, memberIndex, electoralBoardMemberPassword);
-		} catch (final InvalidPayloadSignatureException e) {
+		} catch (final InvalidPayloadSignatureException _) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, Constants.PAYLOAD_SIGNATURE_IS_INVALID);
 		}
 	}

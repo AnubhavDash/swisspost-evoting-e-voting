@@ -363,7 +363,7 @@ public class VerificationCardSetPreComputationPersistenceService {
 		final ImmutableByteArray signature;
 		try {
 			signature = signatureKeystoreService.generateSignature(payload, additionalContextData);
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(String.format("Failed to generate payload signature. [name: %s]", payload.getClass().getName()));
 		}
 

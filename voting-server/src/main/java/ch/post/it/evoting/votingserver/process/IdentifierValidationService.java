@@ -35,7 +35,7 @@ public class IdentifierValidationService {
 		final VerificationCardEntity verificationCardEntity;
 		try {
 			verificationCardEntity = verificationCardService.getVerificationCardEntityByCredentialId(credentialId);
-		} catch (final IllegalStateException e) {
+		} catch (final IllegalStateException _) {
 			throw new CredentialIdNotFoundException(
 					String.format("No verification card found for given credentialId. [electionEventId: %s, credentialId: %s]", electionEventId,
 							credentialId));

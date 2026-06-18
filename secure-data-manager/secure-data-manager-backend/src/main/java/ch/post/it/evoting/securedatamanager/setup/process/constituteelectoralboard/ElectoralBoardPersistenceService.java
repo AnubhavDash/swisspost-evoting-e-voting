@@ -127,7 +127,7 @@ public class ElectoralBoardPersistenceService {
 		try {
 			final ImmutableByteArray signature = signatureKeystoreService.generateSignature(payload, additionalContextData);
 			return new CryptoPrimitivesSignature(signature);
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format("Failed to generate payload signature. [%s, %s]", payload.getClass().getName(), additionalContextData));
 		}

@@ -10,11 +10,11 @@ export class CompatibilityCheckProcess {
 	public async isBrowserCompatible(): Promise<boolean> {
 		const wasmSupported = this.isWebAssemblySupported();
 
-		if (!wasmSupported) {
+		if (wasmSupported) {
+			return true;
+		} else {
 			console.warn("Compatibility check: WebAssembly is not supported in this browser, but is required by the voting system.");
 			return false;
-		} else {
-			return true;
 		}
 	}
 

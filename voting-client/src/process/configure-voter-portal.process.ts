@@ -47,12 +47,12 @@ export class ConfigureVoterPortalProcess {
 		this.sessionService.extendedAuthenticationFactorType(extendedAuthenticationFactorType);
 
 		if (ExtendedAuthenticationFactorType.E_GOV_TOKEN.equals(extendedAuthenticationFactorType)) {
-			if (!eGovToken) {
-				// In eGov token mode, on first call (before redirect) no eGoToken is available yet: return config as-is.|
-				return config;
-			} else {
+			if (eGovToken) {
 				// Save extended authentication factor in session.
 				this.sessionService.extendedAuthenticationFactor(new ExtendedAuthenticationFactor(eGovToken, extendedAuthenticationFactorType));
+			} else {
+				// In eGov token mode, on first call (before redirect) no eGoToken is available yet: return config as-is.
+				return config;
 			}
 		}
 
@@ -69,7 +69,7 @@ export class ConfigureVoterPortalProcess {
 		const utf8data = new Uint8Array(decodedData.length);
 		const decoder = new TextDecoder("utf-8");
 		for (let i = 0; i < decodedData.length; i++) {
-			utf8data[i] = decodedData.charCodeAt(i);
+			utf8data[i] = decodedData.codePointAt(i);
 		}
 		return decoder.decode(utf8data);
 	}

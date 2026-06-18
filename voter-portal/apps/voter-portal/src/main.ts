@@ -53,7 +53,7 @@ bootstrapApplication(AppComponent, {
 			},
 		),
 		provideEffects(),
-		!environment.production ? provideStoreDevtools() : [],
+		environment.production ? [] : provideStoreDevtools(),
 		provideHttpClient(withInterceptorsFromDi()),
 		provideTranslateService({
 			fallbackLang:

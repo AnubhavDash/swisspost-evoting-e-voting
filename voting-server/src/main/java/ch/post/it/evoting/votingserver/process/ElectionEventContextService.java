@@ -203,7 +203,7 @@ public class ElectionEventContextService {
 		try {
 			isSignatureValid = signatureKeystoreService.verifySignature(Alias.SDM_CONFIG, electionEventContextPayload,
 					additionalContextData, signature.signatureContents());
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format("Could not verify the signature of the election event context. [electionEventId: %s]", electionEventId));
 		}

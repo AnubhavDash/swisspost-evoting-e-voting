@@ -5,8 +5,6 @@ package ch.post.it.evoting.domain.configuration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -77,7 +75,7 @@ class SetupComponentVerificationCardKeystoresPayloadTest {
 
 	@Test
 	@DisplayName("deserialized gives expected payload")
-	void deserializePayload() throws IOException {
+	void deserializePayload() {
 		final SetupComponentVerificationCardKeystoresPayload deserializedPayload = mapper.readValue(rootNode.toString(),
 				SetupComponentVerificationCardKeystoresPayload.class);
 		assertEquals(setupComponentVerificationCardKeystoresPayload, deserializedPayload);
@@ -85,7 +83,7 @@ class SetupComponentVerificationCardKeystoresPayloadTest {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original payload")
-	void cycle() throws IOException {
+	void cycle() {
 		final SetupComponentVerificationCardKeystoresPayload deserializedPayload = mapper
 				.readValue(mapper.writeValueAsString(setupComponentVerificationCardKeystoresPayload),
 						SetupComponentVerificationCardKeystoresPayload.class);

@@ -29,7 +29,7 @@ export class ExportModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.workflowStates
-			.get(WorkflowStepUtil.getExportStep(parseInt(this.exchangeIndex)))
+			.get(WorkflowStepUtil.getExportStep(Number.parseInt(this.exchangeIndex)))
 			.pipe(takeUntilDestroyed(this.destroyRef))
 			.subscribe((state) => {
 				this.exportStatus = state.status;

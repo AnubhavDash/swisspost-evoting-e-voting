@@ -107,7 +107,7 @@ export async function createVote(
 
 	const identity: GqElement = p_q_g.identity;
 	const reducer = (product: GqElement, currentValue: PrimeGqElement | GqElement) => product.multiply(currentValue);
-	const rho: GqElement = p_hat.elements.reduce(reducer, identity);
+	const rho: GqElement = p_hat.elements.reduce((product, currentValue) => reducer(product, currentValue), identity);
 
 	const r_value: ImmutableBigInteger = randomService.genRandomInteger(q);
 	const r: ZqElement = ZqElement.create(r_value, ZqGroup.sameOrderAs(p_q_g));
@@ -128,7 +128,7 @@ export async function createVote(
 
 	const E1_tilde: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(E1.gamma, [E1.get(0)]).getCiphertextExponentiation(k_id);
 
-	const E2_tilde_phis_product: GqElement = E2.phis.elements.reduce(reducer, identity);
+	const E2_tilde_phis_product: GqElement = E2.phis.elements.reduce((product, currentValue) => reducer(product, currentValue), identity);
 	const E2_tilde: ElGamalMultiRecipientCiphertext = ElGamalMultiRecipientCiphertext.create(E2.gamma, [E2_tilde_phis_product]);
 
 	const K_id: GqElement = p_q_g.generator.exponentiate(k_id);
@@ -154,7 +154,7 @@ export async function createVote(
 	const exponentiations: GroupVector<GqElement, GqGroup> = GroupVector.of(K_id, gamma_1_k_id, phi_1_0_k_id);
 	const pi_Exp: ExponentiationProof = zeroKnowledgeProofService.genExponentiationProof(bases, k_id, exponentiations, i_aux);
 
-	const pk_CCR_tilde: GqElement = pk_CCR.stream().slice(0, psi).reduce(reducer, identity);
+	const pk_CCR_tilde: GqElement = pk_CCR.stream().slice(0, psi).reduce((product, currentValue) => reducer(product, currentValue), identity);
 
 	const randomness: GroupVector<ZqElement, ZqGroup> = GroupVector.of(r.multiply(k_id), r_prime);
 	const pi_EqEnc: PlaintextEqualityProof = zeroKnowledgeProofService.genPlaintextEqualityProof(E1_tilde, E2_tilde, EL_pk.get(0), pk_CCR_tilde, randomness, i_aux);

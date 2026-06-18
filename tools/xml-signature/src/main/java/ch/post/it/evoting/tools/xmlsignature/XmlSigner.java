@@ -50,7 +50,7 @@ public class XmlSigner {
 		final Path realPath;
 		try {
 			realPath = path.toRealPath(LinkOption.NOFOLLOW_LINKS);
-		} catch (final IOException e) {
+		} catch (final IOException _) {
 			throw new IllegalStateException(String.format("The xml file does not exist or an I/O error occurred. [path: %s]", path));
 		}
 

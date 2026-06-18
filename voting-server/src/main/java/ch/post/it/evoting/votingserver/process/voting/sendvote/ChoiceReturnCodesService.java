@@ -197,7 +197,7 @@ public class ChoiceReturnCodesService {
 		try {
 			final ImmutableByteArray signature = signatureKeystoreService.generateSignature(payload, additionalContextData);
 			return new CryptoPrimitivesSignature(signature);
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format("Could not generate voting server encrypted vote payload signature. [contextIds: %s]", contextIds));
 		}
@@ -249,7 +249,7 @@ public class ChoiceReturnCodesService {
 			try {
 				isSignatureValid = signatureKeystoreService.verifySignature(Alias.getControlComponentByNodeId(nodeId), payload, additionalContextData,
 						signature.signatureContents());
-			} catch (final SignatureException e) {
+			} catch (final SignatureException _) {
 				throw new IllegalStateException(
 						String.format("Could not verify the signature of the long return codes share payload. [nodeId: %s, contextIds: %s]",
 								nodeId, contextIds));

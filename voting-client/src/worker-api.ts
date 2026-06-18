@@ -89,12 +89,12 @@ self.onmessage = function handleRequestFromApi(workerMessage: MessageEvent): voi
 			// Prepare log error
 			let loggedMessage: string;
 			let loggedCause: string;
-			if (!promiseError.cause) {
-				loggedMessage = "Unexpected error.";
-				loggedCause = (promiseError.message ? promiseError.message : promiseError.name);
-			} else {
+			if (promiseError.cause) {
 				loggedMessage = promiseError.message;
 				loggedCause = promiseError.cause;
+			} else {
+				loggedMessage = "Unexpected error.";
+				loggedCause = (promiseError.message ? promiseError.message : promiseError.name);
 			}
 
 			const consoleError: ConsoleError = {

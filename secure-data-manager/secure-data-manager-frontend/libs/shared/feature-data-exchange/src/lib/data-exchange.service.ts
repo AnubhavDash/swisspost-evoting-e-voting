@@ -27,7 +27,7 @@ export class DataExchangeService {
 	}
 
 	export(exchangeIndex: string): Observable<unknown> {
-		return this.httpClient.post(this.exportUrl, parseInt(exchangeIndex, 10));
+		return this.httpClient.post(this.exportUrl, Number.parseInt(exchangeIndex, 10));
 	}
 
 	import(sdmZipFile: File, exchangeIndex: string): Observable<any> {

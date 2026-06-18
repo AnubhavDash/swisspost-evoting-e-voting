@@ -78,7 +78,7 @@ export class BackendError extends Error {
 			this.errorStatus === ErrorStatus.ConfirmationKeyInvalid &&
 			errorArgs?.length
 		) {
-			this.numberOfRemainingAttempts = parseInt(errorArgs[0]);
+			this.numberOfRemainingAttempts = Number.parseInt(errorArgs[0]);
 		}
 	}
 }

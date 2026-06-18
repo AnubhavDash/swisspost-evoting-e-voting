@@ -8,8 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -67,7 +65,7 @@ class LongVoteCastReturnCodesAllowListResponsePayloadTest {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original object")
-	void cycle() throws IOException {
+	void cycle() {
 		final LongVoteCastReturnCodesAllowListResponsePayload deserializedPayload = mapper.readValue(
 				mapper.writeValueAsString(longVoteCastReturnCodesAllowListResponsePayload), LongVoteCastReturnCodesAllowListResponsePayload.class);
 

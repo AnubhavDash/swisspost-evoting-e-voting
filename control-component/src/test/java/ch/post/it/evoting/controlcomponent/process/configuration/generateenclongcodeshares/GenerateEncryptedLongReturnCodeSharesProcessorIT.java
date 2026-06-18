@@ -20,7 +20,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.SignatureException;
 import java.util.UUID;
@@ -200,7 +199,7 @@ class GenerateEncryptedLongReturnCodeSharesProcessorIT extends ArtemisSupport {
 
 	@Test
 	@DisplayName("Happy Path concurrent Generate Encrypted Long Return Code Shares Processing")
-	void happyPathConcurrentGenerateEncryptedLongReturnCodeSharesProcessing() throws SignatureException, IOException, JMSException {
+	void happyPathConcurrentGenerateEncryptedLongReturnCodeSharesProcessing() throws SignatureException, JMSException {
 		when(signatureKeystoreService.generateSignature(any(), any())).thenReturn(
 				new ImmutableByteArray(electionEventId.getBytes(StandardCharsets.UTF_8)));
 		when(signatureKeystoreService.verifySignature(eq(Alias.SDM_CONFIG), any(), any(), any())).thenReturn(true);

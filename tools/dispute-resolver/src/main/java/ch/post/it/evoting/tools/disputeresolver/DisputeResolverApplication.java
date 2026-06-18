@@ -5,6 +5,7 @@ package ch.post.it.evoting.tools.disputeresolver;
 
 import static ch.post.it.evoting.evotinglibraries.domain.JarHashLogger.getFingerprintLogMessage;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.NoSuchAlgorithmException;
@@ -44,7 +45,12 @@ public class DisputeResolverApplication {
 	}
 
 	private static void logJarHash() {
-		final Path jarPath = new ApplicationHome(DisputeResolverApplication.class).getSource().toPath();
+		final File source = new ApplicationHome(DisputeResolverApplication.class).getSource();
+		if (source == null || source.isDirectory()) {
+			LOGGER.warn("Unable to determine application source location. JAR fingerprint will not be logged.");
+			return;
+		}
+		final Path jarPath = source.toPath();
 
 		try {
 			final String fingerprintLogMessage = getFingerprintLogMessage(jarPath);

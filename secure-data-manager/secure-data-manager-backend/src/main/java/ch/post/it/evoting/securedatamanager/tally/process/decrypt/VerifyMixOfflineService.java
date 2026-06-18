@@ -212,7 +212,7 @@ public class VerifyMixOfflineService {
 		try {
 			isSignatureValid = signatureKeystore.verifySignature(Alias.SDM_CONFIG, setupComponentPublicKeysPayload, additionalContextData,
 					signature.signatureContents());
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format("Could not verify the signature of the setup component public keys. [electionEventId: %s]", electionEventId));
 		}
@@ -240,7 +240,7 @@ public class VerifyMixOfflineService {
 		try {
 			isSignatureValid = signatureKeystore.verifySignature(Alias.SDM_CONFIG, setupComponentTallyDataPayload, additionalContextData,
 					setupComponentTallyDataPayload.getSignature().signatureContents());
-		} catch (final SignatureException e) {
+		} catch (final SignatureException _) {
 			throw new IllegalStateException(
 					String.format(
 							"Could not verify the signature of the setup component tally data payload. [electionEventId: %s, verificationCardSetId: %s]",

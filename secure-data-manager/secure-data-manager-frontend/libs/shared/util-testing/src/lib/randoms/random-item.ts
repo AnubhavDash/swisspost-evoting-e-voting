@@ -17,7 +17,7 @@ export function RandomItem<T>(
     );
 
   if (filter) {
-    arr = arr.filter(filter);
+    arr = arr.filter((value, index) => filter(value, index));
   }
 
   if (!arr.length)

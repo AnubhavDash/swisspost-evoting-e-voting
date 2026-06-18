@@ -6,8 +6,6 @@ package ch.post.it.evoting.votingserver.process.votingcardmanagement;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -63,14 +61,14 @@ class VotingCardSearchDtoTest {
 
 	@Test
 	@DisplayName("deserialized gives expected Dto")
-	void deserialize() throws IOException {
+	void deserialize() {
 		final VotingCardSearchDto deserializedDto = mapper.readValue(rootNode.toString(), VotingCardSearchDto.class);
 		assertEquals(votingCardSearchDto, deserializedDto);
 	}
 
 	@Test
 	@DisplayName("serialized then deserialized gives original Dto")
-	void cycle() throws IOException {
+	void cycle() {
 		final VotingCardSearchDto deserializedDto = mapper.readValue(mapper.writeValueAsString(votingCardSearchDto), VotingCardSearchDto.class);
 
 		assertEquals(votingCardSearchDto, deserializedDto);

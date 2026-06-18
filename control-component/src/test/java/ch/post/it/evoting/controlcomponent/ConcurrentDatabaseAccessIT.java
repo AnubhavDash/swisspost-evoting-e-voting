@@ -122,7 +122,7 @@ class ConcurrentDatabaseAccessIT {
 			try {
 				contextHolder.setValue(TENANT_ID, TEST_TENANT_ID);
 				electionEventService.getElectionEventEntity(ELECTION_EVENT_ID);
-			} catch (final IllegalStateException ignored) {
+			} catch (final IllegalStateException _) {
 				checkLatch.countDown();
 
 				awaitOneSecondWithRuntimeException(checkLatch);
@@ -138,7 +138,7 @@ class ConcurrentDatabaseAccessIT {
 			try {
 				contextHolder.setValue(TENANT_ID, TEST_TENANT_ID);
 				electionEventService.getElectionEventEntity(ELECTION_EVENT_ID);
-			} catch (final IllegalStateException ignored) {
+			} catch (final IllegalStateException _) {
 				checkLatch.countDown();
 
 				awaitOneSecondWithRuntimeException(checkLatch);
@@ -191,7 +191,7 @@ class ConcurrentDatabaseAccessIT {
 				ballotBox.setMixed();
 				ballotBoxRepository.save(ballotBox);
 				saveLatch.countDown();
-			} catch (final IllegalStateException ignored) {
+			} catch (final IllegalStateException _) {
 				// Ignored.
 			}
 		};
@@ -210,7 +210,7 @@ class ConcurrentDatabaseAccessIT {
 				ballotBox.setMixed();
 				ballotBoxRepository.save(ballotBox);
 				saveLatch.countDown();
-			} catch (final IllegalStateException ignored) {
+			} catch (final IllegalStateException _) {
 				// Ignored.
 			}
 		};
@@ -257,7 +257,7 @@ class ConcurrentDatabaseAccessIT {
 		final boolean awaited;
 		try {
 			awaited = countDownLatch.await(timeout, TimeUnit.SECONDS);
-		} catch (final InterruptedException e) {
+		} catch (final InterruptedException _) {
 			throw new IllegalStateException("We should not reach this state.");
 		}
 		if (!awaited) {

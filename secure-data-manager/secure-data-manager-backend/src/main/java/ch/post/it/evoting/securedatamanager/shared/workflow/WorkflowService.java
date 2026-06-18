@@ -244,7 +244,7 @@ public class WorkflowService {
 		try {
 			emitter.send(state);
 			LOGGER.info("Message sent. [step: {}, status: {}, contextId: {}]", state.step(), state.status(), state.contextId());
-		} catch (final IOException e) {
+		} catch (final IOException _) {
 			emitter.complete();
 		}
 	}

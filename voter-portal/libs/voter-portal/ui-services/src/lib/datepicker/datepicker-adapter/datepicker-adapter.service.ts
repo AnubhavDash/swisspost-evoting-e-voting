@@ -12,9 +12,9 @@ export class SwpDateAdapter extends NgbDateAdapter<string> {
 	fromModel(value: string): NgbDateStruct | null {
 		if (value && /\d{8}/.test(value)) {
 			return {
-				day: parseInt(value.substring(0, 2), 10),
-				month: parseInt(value.substring(2, 4), 10),
-				year: parseInt(value.substring(4, 8), 10),
+				day: Number.parseInt(value.substring(0, 2), 10),
+				month: Number.parseInt(value.substring(2, 4), 10),
+				year: Number.parseInt(value.substring(4, 8), 10),
 			};
 		}
 

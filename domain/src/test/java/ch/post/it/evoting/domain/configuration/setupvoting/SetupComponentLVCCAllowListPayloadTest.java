@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
 import java.util.Base64;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -71,7 +70,7 @@ class SetupComponentLVCCAllowListPayloadTest {
 
 	@Test
 	@DisplayName("deserialized gives expected result")
-	void deserializePayload() throws IOException {
+	void deserializePayload() {
 		final SetupComponentLVCCAllowListPayload deserializedPayload = mapper.readValue(rootNode.toString(),
 				SetupComponentLVCCAllowListPayload.class);
 		assertEquals(setupComponentLVCCAllowListPayload, deserializedPayload);
@@ -82,7 +81,7 @@ class SetupComponentLVCCAllowListPayloadTest {
 
 	@Test
 	@DisplayName("serialized then deserialized gives original object")
-	void cycle() throws IOException {
+	void cycle() {
 		final SetupComponentLVCCAllowListPayload deserializedPayload = mapper.readValue(
 				mapper.writeValueAsString(setupComponentLVCCAllowListPayload), SetupComponentLVCCAllowListPayload.class);
 

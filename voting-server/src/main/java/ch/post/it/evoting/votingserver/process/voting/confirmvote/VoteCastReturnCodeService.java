@@ -282,7 +282,7 @@ public class VoteCastReturnCodeService {
 			try {
 				isSignatureValid = signatureKeystoreService.verifySignature(Alias.getControlComponentByNodeId(nodeId), payload, additionalContextData,
 						signature.signatureContents());
-			} catch (final SignatureException e) {
+			} catch (final SignatureException _) {
 				throw new IllegalStateException(
 						String.format("Could not verify the signature of the Control Component lVCC Share payload. [nodeId: %s, contextIds: %s]",
 								nodeId, contextIds));

@@ -24,15 +24,15 @@ export class PasswordValidators {
 			isLowerCharValid &&
 			isUpperCharValid;
 
-		return !isPasswordValid
-			? {
+		return isPasswordValid
+			? null
+			: {
 				length: !isLengthValid,
 				digit: !isDigitValid,
 				specialChar: !isSpecialCharValid,
 				lowerCaseChar: !isLowerCharValid,
 				uppercaseChar: !isUpperCharValid,
-			}
-			: null;
+			};
 	}
 
 	static confirm(control: AbstractControl): ValidationErrors | null {
@@ -49,6 +49,6 @@ export class PasswordValidators {
 		}
 
 		const {password, confirmation} = control.value;
-		return password !== confirmation ? {confirmation: true} : null;
+		return password === confirmation ? null : { confirmation: true };
 	}
 }
