@@ -27,7 +27,7 @@ class VoteSummaryTest {
 	void setUp() {
 		final SummaryGenerator summaryGenerator = new SummaryGenerator();
 		final VoteSummary voteSummary = summaryGenerator.generateVoteSummary();
-		voteId = voteSummary.voteId();
+		voteId = voteSummary.voteIdentification();
 		votePosition = voteSummary.votePosition();
 		voteDescription = voteSummary.voteDescription();
 		domainOfInfluence = voteSummary.domainOfInfluence();
@@ -42,7 +42,7 @@ class VoteSummaryTest {
 	}
 
 	@Test
-	@DisplayName("should throw exception when voteId is null")
+	@DisplayName("should throw exception when voteIdentification is null")
 	void shouldThrowExceptionWhenVoteIdIsNull() {
 		assertThrows(NullPointerException.class,
 				() -> new VoteSummary(null, votePosition, voteDescription, domainOfInfluence, authorizations, ballots));
