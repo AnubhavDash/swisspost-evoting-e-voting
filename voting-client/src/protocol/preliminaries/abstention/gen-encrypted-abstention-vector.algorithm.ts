@@ -3,6 +3,8 @@
  */
 
 import {GqGroup} from "crypto-primitives-ts/lib/esm/math/gq_group";
+import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 import {HashService} from "crypto-primitives-ts/lib/esm/hashing/hash_service";
 import {Base64Service} from "crypto-primitives-ts/lib/esm/math/base64_service";
@@ -29,13 +31,13 @@ const SALT_LENGTH_BYTES: number = 16;
  * so it can be stored by the server and recovered upon re-login.
  *
  * @param {GenEncryptedAbstentionVectorContext} context - the algorithm context.
- * @param {ZqElement[]} abstentionVector - a = (a_0, ..., a_{&eta;-1}) &isin; &Zopf;_2^&eta;, the abstention vector as a list of ZqElements. Must be not null and non-empty.
+ * @param {GroupVector<ZqElement, ZqGroup>} abstentionVector - a = (a_0, ..., a_{&eta;-1}) &isin; &Zopf;_2^&eta;, the abstention vector. Must be not null and non-empty.
  * @param {ZqElement} verificationCardSecretKey - k_id, the verification card secret key. Must be not null.
  * @returns {Promise<string>} - ct_a_id, the encrypted abstention vector as a base64-encoded string.
  */
 export async function genEncryptedAbstentionVector(
 	context: GenEncryptedAbstentionVectorContext,
-	abstentionVector: ZqElement[],
+	abstentionVector: GroupVector<ZqElement, ZqGroup>,
 	verificationCardSecretKey: ZqElement
 ): Promise<string> {
 	// Context.
@@ -49,10 +51,9 @@ export async function genEncryptedAbstentionVector(
 	const pk_CCR: ElGamalMultiRecipientPublicKey = checkNotNull(context.choiceReturnCodesEncryptionPublicKey);
 
 	// Input.
-	const a: ZqElement[] = checkNotNull(abstentionVector);
-	checkArgument(a.length > 0, "The abstention vector must not be empty.");
-	checkArgument(a.every(a_i => a_i.group.q.equals(ImmutableBigInteger.TWO)),
-		"All elements of the abstention vector must belong to a group of order 2.");
+	const a: GroupVector<ZqElement, ZqGroup> = checkNotNull(abstentionVector);
+	checkArgument(a.size > 0, "The abstention vector must not be empty.");
+	checkArgument(a.group.hasSameOrderAs(new ZqGroup(ImmutableBigInteger.TWO)), "The abstention vector group must be of order 2.");
 	const k_id: ZqElement = checkNotNull(verificationCardSecretKey);
 
 	const hashService: HashService = new HashService();
@@ -73,7 +74,7 @@ export async function genEncryptedAbstentionVector(
 
 	const sk: ImmutableUint8Array = hashService.recursiveHash("AbstentionVector", ee, vcs, vc_id, ct_a_id_salt, k_id.value);
 
-	const b: ImmutableUint8Array = concat(...a.map(
+	const b: ImmutableUint8Array = concat(...a.elements.map(
 		a_i => integerToFixedLengthByteArray(a_i.value, 1)
 	));
 

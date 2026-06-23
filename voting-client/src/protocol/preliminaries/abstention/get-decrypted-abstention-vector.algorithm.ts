@@ -7,6 +7,7 @@ import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
 import {HashService} from "crypto-primitives-ts/lib/esm/hashing/hash_service";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 import {SymmetricService} from "crypto-primitives-ts/lib/esm/symmetric/symmetric_service";
 import {ImmutableUint8Array} from "crypto-primitives-ts/lib/esm/immutable_uint8Array";
 import {checkArgument, checkNotNull} from "crypto-primitives-ts/lib/esm/validation/preconditions";
@@ -27,13 +28,13 @@ import {validateBase64String, validateUUID} from "../../../domain/validations/va
  * @param {GetDecryptedAbstentionVectorContext} context - the algorithm context.
  * @param {string} encryptedAbstentionVector - ct_a_id, the encrypted abstention vector as a base64-encoded string. Must be not null and a valid base64 string.
  * @param {ZqElement} verificationCardSecretKey - k_id, the verification card secret key. Must be not null.
- * @returns {Promise<ZqElement[]>} - a = (a_0, ..., a_{&eta;-1}) &isin; &Zopf;_2^&eta;, the abstention vector as a list of ZqElements.
+ * @returns {Promise<GroupVector<ZqElement, ZqGroup>>} - a = (a_0, ..., a_{&eta;-1}) &isin; &Zopf;_2^&eta;, the abstention vector.
  */
 export async function getDecryptedAbstentionVector(
 	context: GetDecryptedAbstentionVectorContext,
 	encryptedAbstentionVector: string,
 	verificationCardSecretKey: ZqElement
-): Promise<ZqElement[]> {
+): Promise<GroupVector<ZqElement, ZqGroup>> {
 	// Context.
 	checkNotNull(context);
 	const p_q_g: GqGroup = checkNotNull(context.encryptionGroup);
@@ -61,7 +62,7 @@ export async function getDecryptedAbstentionVector(
 	// @ts-ignore
 	const i_aux: ImmutableArray<string> = ImmutableArray.of("AbstentionVector", getHashContext(p_q_g, ee, vcs, pTable, EL_pk, pk_CCR));
 
-	const { ciphertext: ct_a_id_ciphertext, nonce: ct_a_id_nonce, salt: ct_a_id_salt } = symmetricService.getSymmetricCiphertextParts(ct_a_id);
+	const {ciphertext: ct_a_id_ciphertext, nonce: ct_a_id_nonce, salt: ct_a_id_salt} = symmetricService.getSymmetricCiphertextParts(ct_a_id);
 
 	const sk: ImmutableUint8Array = hashService.recursiveHash("AbstentionVector", ee, vcs, vc_id, ct_a_id_salt, k_id.value);
 
@@ -74,5 +75,5 @@ export async function getDecryptedAbstentionVector(
 	}
 
 	// Output.
-	return a;
+	return GroupVector.from(a);
 }

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {ElectionAnswers, ElectionTexts, PresentationGroupAnswers, VoterAnswers} from "e-voting-libraries-ui-kit";
+import {ElectionAnswers, ElectionTexts, PresentationGroupAnswers} from "e-voting-libraries-ui-kit";
 import {getSelectedWriteIns} from "../../../src/domain/election/selected-write-ins-builder";
 
 import authenticateVoterResponseJson from "../../tools/data/authenticate-voter-response.json";
@@ -37,6 +37,7 @@ describe('Selected write-ins builder', function (): void {
 
 		const presentationGroupAnswers: PresentationGroupAnswers[] = [{
 			presentationGroupIdentification: "presentationGroupIdentification",
+			position: 1,
 			abstention: false,
 			voteAnswers: [],
 			electionAnswers: electionAnswers
@@ -73,6 +74,7 @@ describe('Selected write-ins builder', function (): void {
 
 		const presentationGroupAnswers: PresentationGroupAnswers[] = [{
 			presentationGroupIdentification: "presentationGroupIdentification",
+			position: 1,
 			abstention: false,
 			voteAnswers: [],
 			electionAnswers: electionAnswers

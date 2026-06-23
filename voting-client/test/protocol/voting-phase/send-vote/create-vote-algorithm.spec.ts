@@ -10,6 +10,7 @@ import {GqElement} from "crypto-primitives-ts/lib/esm/math/gq_element";
 import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 import {createVote} from "../../../../src/protocol/voting-phase/send-vote/create-vote.algorithm";
 import {getGqGroup} from "../../../tools/data/group-test-data";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 import {LATIN_ALPHABET} from "../../../../src/domain/latin-alphabet";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
 import {GqGroupGenerator} from "../../../tools/generators/gq-group-generator";
@@ -82,7 +83,7 @@ describe("Create vote algorithm", function (): void {
 			},
 			testParameters.selectedVotingOptions || getSelectedVotingOptions(actualVotingOptions, psi),
 			testParameters.selectedWriteIns || ImmutableArray.of("Eins Hans"),
-			testParameters.abstentionVector || [ZqElement.create(0, zq2)],
+			testParameters.selectedAbstentions || GroupVector.of(ZqElement.create(0, zq2)),
 			testParameters.verificationCardSecretKey || verificationCardSecretKey
 		);
 	}
@@ -172,7 +173,7 @@ interface TestParameters {
 	verificationCardId?: string;
 	selectedVotingOptions?: ImmutableArray<string>;
 	selectedWriteIns?: ImmutableArray<string>;
-	abstentionVector?: ZqElement[];
+	selectedAbstentions?: GroupVector<ZqElement, ZqGroup>;
 	electionPublicKey?: ElGamalMultiRecipientPublicKey;
 	choiceReturnCodesEncryptionPublicKey?: ElGamalMultiRecipientPublicKey;
 	verificationCardSecretKey?: ZqElement;

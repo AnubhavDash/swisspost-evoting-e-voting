@@ -150,6 +150,7 @@ export class SharedStateEffects {
 						const electionIds = new Set(pg.electionsTexts.map(e => e.electionGroupIdentification));
 						return {
 							presentationGroupIdentification: pg.presentationGroupIdentification,
+							position: pg.position,
 							abstention: pg.abstentionAllowed, // temporary hardcoded selection
 							voteAnswers: answers.voteAnswers?.filter(v => voteIds.has(v.voteIdentification)),
 							electionAnswers: answers.electionAnswers?.filter(e => electionIds.has(e.electionGroupIdentification)),

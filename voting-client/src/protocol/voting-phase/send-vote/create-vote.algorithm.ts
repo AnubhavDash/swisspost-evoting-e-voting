@@ -44,7 +44,7 @@ const l_w: number = MAXIMUM_WRITE_IN_OPTION_LENGTH;
  * @param {CreateVoteContext} context - the createVote context.
  * @param {ImmutableArray<string>} selectedActualVotingOptions - v_id_hat, the vector of selected actual voting options.
  * @param {ImmutableArray<string>} selectedWriteIns - s_id_hat, the vector of selected write-ins.
- * @param {ZqElement[]} abstentionVector - a, the abstention vector consisting of 1s and 0s, where 1 means that the voter abstained.
+ * @param {GroupVector<ZqElement, ZqGroup>} selectedAbstentions - a_id_hat, the vector of selected abstentions consisting of 1s and 0s, where 1 means that the voter abstained.
  * @param {ZqElement} verificationCardSecretKey - k_id, the verification card secret key.
  * @returns {Vote} - the vote object.
  */
@@ -52,7 +52,8 @@ export async function createVote(
 	context: CreateVoteContext,
 	selectedActualVotingOptions: ImmutableArray<string>,
 	selectedWriteIns: ImmutableArray<string>,
-	abstentionVector: ZqElement[],
+	selectedAbstentions
+	: GroupVector<ZqElement, ZqGroup>,
 	verificationCardSecretKey: ZqElement
 ): Promise<Vote> {
 	// Context.
@@ -70,11 +71,12 @@ export async function createVote(
 	// Input.
 	const v_id_hat: ImmutableArray<string> = checkNotNull(selectedActualVotingOptions).map(selectedActualVotingOption => validateActualVotingOption(selectedActualVotingOption));
 	const s_id_hat: ImmutableArray<string> = checkNotNull(selectedWriteIns);
-	const a: ZqElement[] = checkNotNull(abstentionVector);
 	checkArgument(s_id_hat.every(s_i_hat => !s_i_hat.includes(LATIN_ALPHABET.get(0))),
 		`All selected write-in options must not contain the rank 0 character. [rank 0 character: ${LATIN_ALPHABET.get(0)}]`);
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.split('').every(char => LATIN_ALPHABET.includes(char))),
 		"All characters in each selected write-in option must be in A_latin alphabet.");
+	const a_id_hat: GroupVector<ZqElement, ZqGroup> = checkNotNull(selectedAbstentions);
+	checkArgument(a_id_hat.group.hasSameOrderAs(new ZqGroup(ImmutableBigInteger.TWO)), "The selected abstentions group must be of order 2.");
 	const k_id: ZqElement = checkNotNull(verificationCardSecretKey);
 
 	const randomService: RandomService = new RandomService();
@@ -142,7 +144,7 @@ export async function createVote(
 		electionPublicKey: EL_pk,
 		choiceReturnCodesEncryptionPublicKey: pk_CCR
 	};
-	const ct_a_id = await genEncryptedAbstentionVector(genEncryptedAbstentionVectorContext, a, k_id)
+	const ct_a_id = await genEncryptedAbstentionVector(genEncryptedAbstentionVectorContext, a_id_hat, k_id)
 
 	const i_aux: ImmutableArray<string> = ImmutableArray.of("CreateVote", vc_id, getHashContext(p_q_g, ee, vcs, pTable, EL_pk, pk_CCR),
 		integerToString(E1.gamma.value), ...E1.phis.elements.map(phi_1_i => integerToString(phi_1_i.value)),

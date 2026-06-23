@@ -24,7 +24,7 @@
 		<crypto-primitives.version>1.6.0.0-b11</crypto-primitives.version>
 		<direct-trust-tool.version>${project.version}</direct-trust-tool.version>
 		<domain.version>${project.version}</domain.version>
-		<e-voting-libraries.version>1.6.0.0-b47</e-voting-libraries.version>
+		<e-voting-libraries.version>1.6.0.0-b50</e-voting-libraries.version>
 		<file-cryptor.version>${project.version}</file-cryptor.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
 		<testdata.version>1.6.0.0-b31</testdata.version>

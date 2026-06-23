@@ -5,8 +5,8 @@
 			{
 				"presentationGroupIdentification": "e807942d-fb33-3b7c-bf15-6aac20821a8a",
 				"position": 1,
-				"abstention": true,
-				"presentationGroupDescription": {
+				"abstentionAllowed": true,
+				"presentationGroupDescriptions": {
 					"RM": "votaziun d'exempel",
 					"FR": "Votation d'exemple",
 					"DE": "Beispielabstimmung",
@@ -251,8 +251,8 @@
 			{
 				"presentationGroupIdentification": "714e123f-0c42-3b3d-9437-95568c257b62",
 				"position": 2,
-				"abstention": true,
-				"presentationGroupDescription": {
+				"abstentionAllowed": true,
+				"presentationGroupDescriptions": {
 					"RM": "Elecziuns d'exempel cun glistas",
 					"FR": "Election d'exemple avec listes",
 					"DE": "Beispielwahl mit Listen",
@@ -1006,8 +1006,8 @@
 			{
 				"presentationGroupIdentification": "25295b7d-a01d-3374-9316-03ecdf09bb21",
 				"position": 3,
-				"abstention": true,
-				"presentationGroupDescription": {
+				"abstentionAllowed": true,
+				"presentationGroupDescriptions": {
 					"RM": "Elecziuns d'exempel cun Write-Ins",
 					"FR": "Election d'exemple avec Write-Ins",
 					"DE": "Beispielwahl mit Write-Ins",

@@ -8,7 +8,6 @@ import {validateUUID} from "../domain/validations/validations";
 import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
 import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
-import {ImmutableBigInteger} from "crypto-primitives-ts/lib/esm/immutable_big_integer";
 import {SessionService} from "../session.service";
 import {PrimitivesParams} from "../domain/primitives-params.types";
 import {VotingServerService} from "./voting-server.service";
@@ -30,6 +29,8 @@ import {getSelectedWriteIns} from "../domain/election/selected-write-ins-builder
 import {getShortChoiceReturnCodes} from "../domain/short-choice-return-code-builder";
 import {validateSendVoteResponsePayload} from "../domain/validations/send-vote-validation";
 import {ExtendedAuthenticationFactor} from "../domain/extended-authentication-factor";
+import {getSelectedAbstentions} from "../domain/election/selected-abstentions-builder";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 
 export class SendVoteProcess {
 	private readonly sessionService: SessionService;
@@ -60,8 +61,7 @@ export class SendVoteProcess {
 
 		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(presentationGroupsAnswers, primesMappingTable);
 		const selectedWriteIns: ImmutableArray<string> = getSelectedWriteIns(presentationGroupsAnswers);
-
-		const abstentionVector: ZqElement[] = [ZqElement.create(0, new ZqGroup(ImmutableBigInteger.fromNumber(2)))];
+		const selectedAbstentions: GroupVector<ZqElement, ZqGroup> = getSelectedAbstentions(presentationGroupsAnswers);
 
 		// Call CreateVote algorithm
 		const createVoteOutput: Vote = await createVote(
@@ -76,7 +76,7 @@ export class SendVoteProcess {
 			},
 			selectedActualVotingOptions,
 			selectedWriteIns,
-			abstentionVector,
+			selectedAbstentions,
 			this.sessionService.verificationCardSecretKey()
 		);
 

@@ -18,47 +18,44 @@ import {genEncryptedAbstentionVector} from "../../../../src/protocol/preliminari
 import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 import {buildAbstentionContext, differentGroup, differentGroupGenerator, zq2, zqGroupGenerator} from "./abstention-test-fixtures";
 
-async function encryptAbstentionVector(abstentionVector: ZqElement[], verificationCardSecretKey: ZqElement): Promise<string> {
+async function encryptAbstentionVector(abstentionVector: GroupVector<ZqElement, ZqGroup>, verificationCardSecretKey: ZqElement): Promise<string> {
 	return genEncryptedAbstentionVector(buildAbstentionContext(), abstentionVector, verificationCardSecretKey);
 }
 
 describe("getDecryptedAbstentionVector", () => {
 
+	const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
+	const abstentionVector: GroupVector<ZqElement, ZqGroup> = GroupVector.of(ZqElement.create(0, zq2), ZqElement.create(1, zq2));
+
 	describe("encrypt-then-decrypt roundtrip", () => {
 
 		test.each([
-			{description: "single-element [0]", vector: [ZqElement.create(0, zq2)]},
-			{description: "single-element [1]", vector: [ZqElement.create(1, zq2)]},
+			{description: "single-element [0]", vector: GroupVector.of(ZqElement.create(0, zq2))},
+			{description: "single-element [1]", vector: GroupVector.of(ZqElement.create(1, zq2))},
 			{
 				description: "multi-element mixed",
-				vector: [ZqElement.create(1, zq2), ZqElement.create(0, zq2), ZqElement.create(1, zq2), ZqElement.create(0, zq2), ZqElement.create(1, zq2)]
+				vector: GroupVector.of(ZqElement.create(1, zq2), ZqElement.create(0, zq2), ZqElement.create(1, zq2), ZqElement.create(0, zq2), ZqElement.create(1, zq2))
 			},
 			{
 				description: "all-zeros",
-				vector: [ZqElement.create(0, zq2), ZqElement.create(0, zq2), ZqElement.create(0, zq2), ZqElement.create(0, zq2)]
+				vector: GroupVector.of(ZqElement.create(0, zq2), ZqElement.create(0, zq2), ZqElement.create(0, zq2), ZqElement.create(0, zq2))
 			},
 			{
 				description: "all-ones",
-				vector: [ZqElement.create(1, zq2), ZqElement.create(1, zq2), ZqElement.create(1, zq2), ZqElement.create(1, zq2)]
+				vector: GroupVector.of(ZqElement.create(1, zq2), ZqElement.create(1, zq2), ZqElement.create(1, zq2), ZqElement.create(1, zq2))
 			},
-		])("should recover a $description abstention vector", async ({vector}) => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-
+		])("should recover a $description abstention vector", async ({vector}: { description: string, vector: GroupVector<ZqElement, ZqGroup> }) => {
 			const encrypted: string = await encryptAbstentionVector(vector, verificationCardSecretKey);
-			const decrypted: ZqElement[] = await getDecryptedAbstentionVector(buildAbstentionContext(), encrypted, verificationCardSecretKey);
+			const decrypted: GroupVector<ZqElement, ZqGroup> = await getDecryptedAbstentionVector(buildAbstentionContext(), encrypted, verificationCardSecretKey);
 
-			expect(decrypted.length).toBe(vector.length);
-			decrypted.forEach((elem, i) => {
-				expect(elem.equals(vector[i])).toBe(true);
-			});
+			expect(decrypted.equals(vector)).toBe(true);
 		});
 	});
 
 	describe("with null arguments", () => {
 
 		test("should throw NullPointerError when context is null", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			await expect(getDecryptedAbstentionVector(null, encrypted, verificationCardSecretKey))
 				.rejects.toThrow(NullPointerError);
@@ -73,23 +70,19 @@ describe("getDecryptedAbstentionVector", () => {
 			{field: "electionPublicKey"},
 			{field: "choiceReturnCodesEncryptionPublicKey"},
 		] as { field: keyof GetDecryptedAbstentionVectorContext }[])("should throw NullPointerError when $field is null", async ({field}) => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext({[field]: null}), encrypted, verificationCardSecretKey))
 				.rejects.toThrow(NullPointerError);
 		});
 
 		test("should throw NullPointerError when encryptedAbstentionVector is null", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext(), null, verificationCardSecretKey))
 				.rejects.toThrow(NullPointerError);
 		});
 
 		test("should throw NullPointerError when verificationCardSecretKey is null", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext(), encrypted, null))
 				.rejects.toThrow(NullPointerError);
@@ -105,16 +98,13 @@ describe("getDecryptedAbstentionVector", () => {
 		] as {
 			field: keyof GetDecryptedAbstentionVectorContext
 		}[])("should throw FailedValidationError when $field is not a valid UUID", async ({field}) => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext({[field]: "nonUUID"}), encrypted, verificationCardSecretKey))
 				.rejects.toThrow(FailedValidationError);
 		});
 
 		test("should throw when encryptedAbstentionVector is not a valid Base64 string", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext(), "not-valid-base64!!!", verificationCardSecretKey))
 				.rejects.toThrow();
 		});
@@ -123,8 +113,7 @@ describe("getDecryptedAbstentionVector", () => {
 	describe("with inconsistent groups", () => {
 
 		test("should throw IllegalArgumentError when primesMappingTable group differs from encryptionGroup", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			const actualVotingOption: string = "question-id|answer-id";
 			const encodedVotingOption: PrimeGqElement = PrimeGqElement.fromValue(7, differentGroup);
@@ -136,8 +125,7 @@ describe("getDecryptedAbstentionVector", () => {
 		});
 
 		test("should throw IllegalArgumentError when electionPublicKey group differs from encryptionGroup", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 			const differentElectionPublicKey: ElGamalMultiRecipientPublicKey = new ElGamalMultiRecipientPublicKey(differentGroupGenerator.genRandomGqElements(2));
 
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext({electionPublicKey: differentElectionPublicKey}), encrypted, verificationCardSecretKey))
@@ -145,8 +133,7 @@ describe("getDecryptedAbstentionVector", () => {
 		});
 
 		test("should throw IllegalArgumentError when choiceReturnCodesEncryptionPublicKey group differs from encryptionGroup", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 			const differentPkCCR: ElGamalMultiRecipientPublicKey = new ElGamalMultiRecipientPublicKey(differentGroupGenerator.genRandomGqElements(2));
 
 			await expect(getDecryptedAbstentionVector(buildAbstentionContext({choiceReturnCodesEncryptionPublicKey: differentPkCCR}), encrypted, verificationCardSecretKey))
@@ -154,8 +141,7 @@ describe("getDecryptedAbstentionVector", () => {
 		});
 
 		test("should throw IllegalArgumentError when verificationCardSecretKey group order differs from encryptionGroup", async () => {
-			const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-			const encrypted: string = await encryptAbstentionVector([ZqElement.create(0, zq2), ZqElement.create(1, zq2)], verificationCardSecretKey);
+			const encrypted: string = await encryptAbstentionVector(abstentionVector, verificationCardSecretKey);
 
 			const differentZqGroup: ZqGroup = ZqGroup.sameOrderAs(differentGroup);
 			const differentZqGroupGenerator: ZqGroupGenerator = new ZqGroupGenerator(differentZqGroup);
