@@ -7,17 +7,16 @@ import java.net.InetSocketAddress;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.reactor.netty.NettyReactiveWebServerFactory;
-import org.springframework.boot.web.server.WebServerFactoryCustomizer;
-import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
-
 import io.netty.channel.ChannelOption;
 import io.netty.channel.epoll.Epoll;
 import io.netty.channel.epoll.EpollChannelOption;
 import io.netty.channel.socket.nio.NioChannelOption;
 import jdk.net.ExtendedSocketOptions;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.reactor.netty.NettyReactiveWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactoryCustomizer;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 import reactor.netty.http.HttpProtocol;
 import reactor.netty.http.server.ConnectionInformation;
 import reactor.netty.http.server.logging.AccessLog;
@@ -51,7 +50,6 @@ public class NettyWebServerConfig implements WebServerFactoryCustomizer<NettyRea
 
 	@Override
 	public void customize(final NettyReactiveWebServerFactory factory) {
-
 
 		factory.addServerCustomizers(httpServer -> {
 					// Enable HTTP/2 cleartext (h2c) and HTTP/1.1 protocols for request smuggling prevention

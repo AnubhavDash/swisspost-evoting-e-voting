@@ -3,8 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.process.configuration.compute;
 
-import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static com.google.common.base.Preconditions.checkArgument;
+
+import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

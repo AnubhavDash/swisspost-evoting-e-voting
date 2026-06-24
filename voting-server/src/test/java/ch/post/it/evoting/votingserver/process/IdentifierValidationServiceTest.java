@@ -3,7 +3,6 @@
  */
 package ch.post.it.evoting.votingserver.process;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -13,15 +12,16 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+
 import java.util.Optional;
 
+import com.google.common.base.Throwables;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import tools.jackson.databind.json.JsonMapper;
-import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -64,8 +64,9 @@ class IdentifierValidationServiceTest {
 		final BallotBoxService ballotBoxService = spy(
 				new BallotBoxService(mapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 		final VerificationCardStateService verificationCardStateService = new VerificationCardStateService(verificationCardStateRepository);
-		final VerificationCardService verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService,
-				ballotBoxService);
+		final VerificationCardService verificationCardService = new VerificationCardService(ballotBoxService, verificationCardRepository,
+				verificationCardStateService
+		);
 		identifierValidationService = new IdentifierValidationService(verificationCardService);
 	}
 

@@ -28,11 +28,11 @@ import ch.post.it.evoting.votingserver.process.voting.VoterAuthenticationData;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record AuthenticateVoterResponsePayload(VerificationCardState verificationCardState,
-											   VoterMaterial voterMaterial,
-											   VoterAuthenticationData voterAuthenticationData,
-											   VerificationCardKeystore verificationCardKeystore,
-											   VotingClientPublicKeys votingClientPublicKeys,
-											   PrimesMappingTable primesMappingTable) {
+                                               VoterMaterial voterMaterial,
+                                               VoterAuthenticationData voterAuthenticationData,
+                                               VerificationCardKeystore verificationCardKeystore,
+                                               VotingClientPublicKeys votingClientPublicKeys,
+                                               PrimesMappingTable primesMappingTable) {
 
 	/**
 	 * @throws NullPointerException if {@code verificationCardState} or {@code voterMaterial} is null, or if any other is null when the state is

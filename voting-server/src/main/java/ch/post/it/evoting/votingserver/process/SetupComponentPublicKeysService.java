@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.votingserver.process;
 
-import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
+
+import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
 import java.security.SignatureException;
 
@@ -14,6 +15,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -34,9 +37,6 @@ import ch.post.it.evoting.votingserver.messaging.MessageHandler;
 import ch.post.it.evoting.votingserver.messaging.ResponseCompletionCompletableFuture;
 import ch.post.it.evoting.votingserver.messaging.ResponseCompletionService;
 import ch.post.it.evoting.votingserver.messaging.Serializer;
-
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.json.JsonMapper;
 
 @Service
 public class SetupComponentPublicKeysService {
@@ -168,8 +168,8 @@ public class SetupComponentPublicKeysService {
 				.withAttribute(GROUP, encryptionGroup)
 				.readValue(setupComponentPublicKeysEntity.getElectionPublicKey().elements());
 		final ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey = jsonMapper.readerFor(ElGamalMultiRecipientPublicKey.class)
-					.withAttribute(GROUP, encryptionGroup)
-					.readValue(setupComponentPublicKeysEntity.getChoiceReturnCodesEncryptionPublicKey().elements());
+				.withAttribute(GROUP, encryptionGroup)
+				.readValue(setupComponentPublicKeysEntity.getChoiceReturnCodesEncryptionPublicKey().elements());
 
 		LOGGER.info("Voting client public keys recovered. [electionEventId: {}]", electionEventId);
 		return new VotingClientPublicKeys(encryptionGroup, electionPublicKey, choiceReturnCodesEncryptionPublicKey);

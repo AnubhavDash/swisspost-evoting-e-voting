@@ -3,8 +3,9 @@
  */
 package ch.post.it.evoting.votingserver.process.voting.authenticatevoter;
 
-import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static com.google.common.base.Preconditions.checkNotNull;
+
+import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
 import tools.jackson.databind.annotation.JsonDeserialize;
 

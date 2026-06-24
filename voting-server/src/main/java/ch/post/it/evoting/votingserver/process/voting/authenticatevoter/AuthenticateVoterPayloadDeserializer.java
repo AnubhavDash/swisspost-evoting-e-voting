@@ -6,12 +6,12 @@ package ch.post.it.evoting.votingserver.process.voting.authenticatevoter;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.JsonSchemaValidation.validate;
 import static ch.post.it.evoting.votingserver.process.voting.JsonSchemaConstants.AUTHENTICATE_VOTER_PAYLOAD_SCHEMA;
 
-import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
-
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ValueDeserializer;
+
+import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
 
 public class AuthenticateVoterPayloadDeserializer extends ValueDeserializer<AuthenticateVoterPayload> {
 

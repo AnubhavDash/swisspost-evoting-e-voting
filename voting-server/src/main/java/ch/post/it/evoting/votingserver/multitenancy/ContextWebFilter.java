@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.votingserver.multitenancy;
 
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.TenantIdValidation.validateTenantId;
 import static ch.post.it.evoting.votingserver.process.Constants.DUMMY_ELECTION_EVENT_ID;
-import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.Optional;
 
@@ -25,16 +26,15 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import reactor.util.context.Context;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
-
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-import reactor.util.context.Context;
-import tools.jackson.databind.json.JsonMapper;
 
 @Component
 public class ContextWebFilter implements WebFilter {
@@ -123,9 +123,9 @@ public class ContextWebFilter implements WebFilter {
 						dataBuffer.read(bytes);
 						DataBufferUtils.release(dataBuffer);
 
-							final ElectionEventContextPayload electionEventContextPayload = jsonMapper.readValue(bytes,
-										ElectionEventContextPayload.class);
-							final String tenantId = electionEventContextPayload.getTenantId();
+						final ElectionEventContextPayload electionEventContextPayload = jsonMapper.readValue(bytes,
+								ElectionEventContextPayload.class);
+						final String tenantId = electionEventContextPayload.getTenantId();
 
 						checkTenantValidity(tenantId);
 						contextHolder.setValue(TENANT_ID, tenantId);

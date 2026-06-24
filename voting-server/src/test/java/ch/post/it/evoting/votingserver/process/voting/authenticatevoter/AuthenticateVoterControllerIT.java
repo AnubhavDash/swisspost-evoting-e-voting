@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.votingserver.process.voting.authenticatevoter;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
-import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,6 +11,9 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
+
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
 
 import java.math.BigInteger;
 import java.time.Instant;
@@ -32,6 +33,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -65,12 +69,9 @@ import ch.post.it.evoting.votingserver.process.voting.ConfirmationKeyInvalidExce
 import ch.post.it.evoting.votingserver.process.voting.CredentialIdNotFoundException;
 import ch.post.it.evoting.votingserver.process.voting.VerifyAuthenticationChallengeException;
 import ch.post.it.evoting.votingserver.process.voting.VoterAuthenticationData;
+import ch.post.it.evoting.votingserver.process.voting.sendvote.EncryptedAbstentionVector;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput.VerifyAuthenticationChallengeStatus;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeService;
-
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.databind.node.ObjectNode;
 
 @WebFluxTest(value = AuthenticateVoterController.class)
 @AutoConfigureWebTestClient
@@ -79,6 +80,8 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 	private static final Random random = RandomFactory.createRandom();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
+	// Must be a multiple of 4 to be a valid base64 string when generating a random string.
+	private static final int ENCRYPTED_ABSTENTION_VECTOR_LENGTH = 52;
 
 	private String electionEventId;
 	private String credentialId;
@@ -261,8 +264,10 @@ class AuthenticateVoterControllerIT extends TestGroupSetup {
 		final VoteTexts voteTexts = ElectionEventContextPayloadGenerator.generateVoteTexts();
 		final PresentationGroup presentationGroup = new PresentationGroup("PG1", voteTexts.voteDescription(), 1, false,
 				ImmutableList.of(voteTexts), ImmutableList.emptyList());
+		final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+		final EncryptedAbstentionVector encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
 		final VoterMaterial voterMaterial = new VoterMaterial(ImmutableList.of(presentationGroup), ImmutableList.of("1111", "2222", "3333", "4444"),
-				"55555555");
+				encryptedAbstentionVector, "55555555");
 
 		final VoterAuthenticationData voterAuthenticationData = new VoterAuthenticationData(electionEventId,
 				uuidGenerator.generate(),

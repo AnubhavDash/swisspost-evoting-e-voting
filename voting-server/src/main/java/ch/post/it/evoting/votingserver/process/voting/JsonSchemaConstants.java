@@ -4,8 +4,8 @@
 package ch.post.it.evoting.votingserver.process.voting;
 
 import com.networknt.schema.Schema;
-import com.networknt.schema.SchemaRegistry;
 import com.networknt.schema.SchemaLocation;
+import com.networknt.schema.SchemaRegistry;
 import com.networknt.schema.dialect.Dialects;
 
 public final class JsonSchemaConstants {

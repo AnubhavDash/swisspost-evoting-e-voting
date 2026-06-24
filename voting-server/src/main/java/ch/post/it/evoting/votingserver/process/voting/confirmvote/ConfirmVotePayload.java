@@ -26,9 +26,9 @@ import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
  */
 @JsonDeserialize(using = ConfirmVotePayloadDeserializer.class)
 public record ConfirmVotePayload(ContextIds contextIds,
-								 GqGroup encryptionGroup,
-								 GqElement confirmationKey,
-								 AuthenticationChallenge authenticationChallenge) implements HashableList {
+                                 GqGroup encryptionGroup,
+                                 GqElement confirmationKey,
+                                 AuthenticationChallenge authenticationChallenge) implements HashableList {
 
 	/**
 	 * @throws NullPointerException     if any parameter is null.

@@ -92,11 +92,13 @@ export interface VotingClientPublicKeys {
 /**
  * @property {PresentationGroup[]} presentationGroups - the presentation groups containing texts for the voter.
  * @property {string[]} [shortChoiceReturnCodes] - the short choice return codes.
+ * @property {string} [encryptedAbstentionVector] - the encrypted abstention vector.
  * @property {string} [shortVoteCastReturnCode] - the short vote cast return code.
  */
 export interface VoterMaterial {
 	presentationGroups: PresentationGroup[];
 	shortChoiceReturnCodes?: string[];
+	encryptedAbstentionVector?: string;
 	shortVoteCastReturnCode?: string;
 }
 

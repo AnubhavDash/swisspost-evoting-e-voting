@@ -28,7 +28,8 @@ public class TenantLookupService {
 		validateUUID(electionEventId);
 		for (final Tenant tenant : tenantService.getTenants()) {
 			final JdbcTemplate jdbc = new JdbcTemplate(tenant.dataSource());
-			final Integer count = jdbc.queryForObject("select count(*) from ELECTION_EVENT where ELECTION_EVENT_ID = ?", Integer.class, electionEventId);
+			final Integer count = jdbc.queryForObject("select count(*) from ELECTION_EVENT where ELECTION_EVENT_ID = ?", Integer.class,
+					electionEventId);
 			final boolean exist = count != null && count > 0;
 			if (exist) {
 				return Optional.of(tenant);

@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import com.google.common.base.Throwables;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,8 +24,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import com.google.common.base.Throwables;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -34,8 +34,6 @@ import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.domain.configuration.VerificationCardKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
-
-import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("SetupComponentVerificationCardKeystoreService")
 @ExtendWith(MockitoExtension.class)
@@ -67,8 +65,7 @@ class SetupComponentVerificationCardKeystoreServiceTest {
 
 	@ParameterizedTest
 	@MethodSource("loadVerificationCardKeystoreDoesNotThrowIfInValidPeriodProvider")
-	void loadVerificationCardKeystoreDoesNotThrowIfInValidPeriod(final LocalDateTime now, final LocalDateTime start, final LocalDateTime finish)
-			{
+	void loadVerificationCardKeystoreDoesNotThrowIfInValidPeriod(final LocalDateTime now, final LocalDateTime start, final LocalDateTime finish) {
 		setupCommonMocks(start, finish);
 		final String electionEventId = uuidGenerator.generate();
 		final String verificationCardSetId = uuidGenerator.generate();

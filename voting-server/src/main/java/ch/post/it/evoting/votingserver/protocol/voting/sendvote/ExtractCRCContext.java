@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.votingserver.protocol.voting.sendvote;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
-import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
+
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
+import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
@@ -24,7 +25,7 @@ import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationEx
  * </ul>
  */
 public record ExtractCRCContext(GqGroup encryptionGroup, String electionEventId, String verificationCardId,
-								ImmutableList<CorrectnessInformation> blankCorrectnessInformation) {
+                                ImmutableList<CorrectnessInformation> blankCorrectnessInformation) {
 
 	/**
 	 * @throws NullPointerException      if any of the fields is null or {@code blankCorrectnessInformation} contains any null.

@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.votingserver.process.voting.confirmvote;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_CHOICE_RETURN_CODE_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -18,6 +16,9 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_CHOICE_RETURN_CODE_LENGTH;
+
 import java.security.SignatureException;
 import java.util.Optional;
 
@@ -25,6 +26,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
@@ -75,11 +77,10 @@ import ch.post.it.evoting.votingserver.process.VerificationCardStateRepository;
 import ch.post.it.evoting.votingserver.process.VerificationCardStateService;
 import ch.post.it.evoting.votingserver.process.voting.ConfirmationKeyInvalidException;
 import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTableSupplier;
+import ch.post.it.evoting.votingserver.process.voting.sendvote.EncryptedAbstentionVector;
 import ch.post.it.evoting.votingserver.protocol.voting.confirmvote.ExtractVCCAlgorithm;
 import ch.post.it.evoting.votingserver.protocol.voting.confirmvote.ExtractVCCService;
 import ch.post.it.evoting.votingserver.shelf.WorkflowShelfService;
-
-import tools.jackson.databind.json.JsonMapper;
 
 class VoteCastReturnCodeServiceTest {
 
@@ -89,6 +90,9 @@ class VoteCastReturnCodeServiceTest {
 	private static final Serializer serializer = new Serializer(jsonMapper);
 	private static final String FIRST_CORRELATION_ID = "1234567788990";
 	private static final String SECOND_CORRELATION_ID = "9876543210";
+	// Must be a multiple of 4 to be a valid base64 string when generating a random string.
+	private static final int ENCRYPTED_ABSTENTION_VECTOR_LENGTH = 52;
+
 	private static VoteCastReturnCodeService voteCastReturnCodeService;
 	private static SignatureKeystore<Alias> signatureKeystoreService;
 	private static ElectionEventRepository electionEventRepository;
@@ -99,8 +103,8 @@ class VoteCastReturnCodeServiceTest {
 	private static ReturnCodesMappingTableRepository returnCodesMappingTableRepository;
 	private static MessageHandler messageHandler;
 	private static InProgressMessageService inProgressMessageService;
-
 	private static VerificationCardStateService verificationCardStateService;
+
 	private ContextIds contextIds;
 	private GqElement confirmationKey;
 
@@ -116,7 +120,7 @@ class VoteCastReturnCodeServiceTest {
 				verificationCardSetRepository);
 		final BallotBoxRepository ballotBoxRepository = mock(BallotBoxRepository.class);
 		ballotBoxService = spy(new BallotBoxService(jsonMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
-		verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService, ballotBoxService);
+		verificationCardService = new VerificationCardService(ballotBoxService, verificationCardRepository, verificationCardStateService);
 		signatureKeystoreService = mock(SignatureKeystore.class);
 
 		returnCodesMappingTableRepository = mock(ReturnCodesMappingTableRepository.class);
@@ -179,7 +183,7 @@ class VoteCastReturnCodeServiceTest {
 		final ControlComponenthlVCCSharePayload controlComponenthlVCCSharePayload3 = getControlComponenthlVCCPayload(3, encryptionGroup);
 		final ControlComponenthlVCCSharePayload controlComponenthlVCCSharePayload4 = getControlComponenthlVCCPayload(4, encryptionGroup);
 
-		when(messageHandler.sendMessage(any(), eq(FIRST_CORRELATION_ID))).then(onCall -> {
+		when(messageHandler.sendMessage(any(), eq(FIRST_CORRELATION_ID))).then(_ -> {
 			voteCastReturnCodeService.onResponseLongVoteCastReturnCodesShareHash(FIRST_CORRELATION_ID,
 					ImmutableList.of(controlComponenthlVCCSharePayload1,
 							controlComponenthlVCCSharePayload2,
@@ -241,7 +245,7 @@ class VoteCastReturnCodeServiceTest {
 
 		when(signatureKeystoreService.verifySignature(any(), any(), any(), any())).thenReturn(true);
 
-		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(onCall -> {
+		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(_ -> {
 			voteCastReturnCodeService.onResponseLongVoteCastReturnCodesShareVerify(SECOND_CORRELATION_ID, ImmutableList.of(
 					controlComponentlVCCSharePayload1,
 					controlComponentlVCCSharePayload2,
@@ -257,7 +261,10 @@ class VoteCastReturnCodeServiceTest {
 						controlComponentlVCCSharePayload4));
 
 		final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(4, 5);
-		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+		final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+		final EncryptedAbstentionVector encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
+
 		final IllegalStateException exception = assertThrows(IllegalStateException.class,
 				() -> voteCastReturnCodeService.retrieveShortVoteCastCode(contextIds, confirmationKey));
 		final String expectedErrorMessage = String.format(
@@ -299,7 +306,7 @@ class VoteCastReturnCodeServiceTest {
 				new ConfirmationKey(contextIds, confirmationKey), true,
 				new CryptoPrimitivesSignature(ImmutableByteArray.EMPTY));
 
-		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(onCall -> {
+		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(_ -> {
 			voteCastReturnCodeService.onResponseLongVoteCastReturnCodesShareVerify(SECOND_CORRELATION_ID,
 					ImmutableList.of(controlComponentlVCCSharePayload1,
 							controlComponentlVCCSharePayload2,
@@ -315,7 +322,9 @@ class VoteCastReturnCodeServiceTest {
 						controlComponentlVCCSharePayload4));
 
 		final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH, 5);
-		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+		final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+		final EncryptedAbstentionVector encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 
 		doReturn(0).when(verificationCardStateService).getNextConfirmationAttemptId(anyString());
 
@@ -366,7 +375,7 @@ class VoteCastReturnCodeServiceTest {
 
 		doReturn(Optional.empty()).when(returnCodesMappingTableRepository).findByHashedLongReturnCode(eq(verificationCardSetId), anyString());
 
-		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(onCall -> {
+		when(messageHandler.sendMessage(any(), eq(SECOND_CORRELATION_ID))).then(_ -> {
 			voteCastReturnCodeService.onResponseLongVoteCastReturnCodesShareVerify(SECOND_CORRELATION_ID, ImmutableList.of(
 					controlComponentlVCCSharePayload1,
 					controlComponentlVCCSharePayload2,
@@ -383,7 +392,9 @@ class VoteCastReturnCodeServiceTest {
 						controlComponentlVCCSharePayload4));
 
 		final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(4, 5);
-		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+		final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+		final EncryptedAbstentionVector encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+		verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 
 		doReturn(0).when(verificationCardStateService).getNextConfirmationAttemptId(anyString());
 

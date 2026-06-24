@@ -21,7 +21,7 @@ import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTable;
  * </ul>
  */
 public record ExtractVCCInput(GroupVector<GqElement, GqGroup> longVoteCastReturnCodeShares,
-							  ReturnCodesMappingTable returnCodesMappingTable) {
+                              ReturnCodesMappingTable returnCodesMappingTable) {
 
 	/**
 	 * @param longVoteCastReturnCodeShares (lVCC<sub>1,id</sub>, lVCC<sub>2,id</sub>, lVCC<sub>3,id</sub>, lVCC<sub>4,id</sub>) ∈

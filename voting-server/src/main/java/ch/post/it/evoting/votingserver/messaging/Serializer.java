@@ -5,10 +5,10 @@ package ch.post.it.evoting.votingserver.messaging;
 
 import org.springframework.stereotype.Service;
 
-import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
-
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
+
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 
 @Service
 public class Serializer {

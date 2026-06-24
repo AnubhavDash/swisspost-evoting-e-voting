@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.votingserver.process;
 
-import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
+
+import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 
 import java.io.UncheckedIOException;
 import java.security.SignatureException;
@@ -140,11 +141,6 @@ public class ElectionEventContextService {
 	}
 
 	/**
-	 * Encapsulates the {@link VoteTexts} and {@link ElectionTexts} lists.
-	 */
-	public record VotesElectionsTexts(ImmutableList<VoteTexts> votesTexts, ImmutableList<ElectionTexts> electionsTexts) {}
-
-	/**
 	 * Gets the election event context entity.
 	 *
 	 * @param electionEventEntity the related election event entity. Must be non-null.
@@ -212,5 +208,10 @@ public class ElectionEventContextService {
 			throw new InvalidPayloadSignatureException(ElectionEventContextPayload.class, String.format("[electionEventId: %s]", electionEventId));
 		}
 	}
+
+	/**
+	 * Encapsulates the {@link VoteTexts} and {@link ElectionTexts} lists.
+	 */
+	public record VotesElectionsTexts(ImmutableList<VoteTexts> votesTexts, ImmutableList<ElectionTexts> electionsTexts) {}
 
 }

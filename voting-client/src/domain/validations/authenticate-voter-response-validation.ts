@@ -2,7 +2,8 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {
-	AuthenticateVoterResponsePayload, PresentationGroup,
+	AuthenticateVoterResponsePayload,
+	PresentationGroup,
 	VerificationCardKeystore,
 	VerificationCardState,
 	VoterAuthenticationData,
@@ -53,20 +54,21 @@ function validateVoterMaterial(voterMaterial: VoterMaterial, verificationCardSta
 	checkNotNull(voterMaterial);
 	switch (verificationCardState) {
 		case VerificationCardState.INITIAL:
-			checkArgument(voterMaterial.presentationGroups.length !== 0, "There must be at least one presentationGroup.");
 			validatePresentationGroup(voterMaterial.presentationGroups);
 			checkArgument(voterMaterial.shortChoiceReturnCodes === undefined);
+			checkArgument(voterMaterial.encryptedAbstentionVector === undefined);
 			checkArgument(voterMaterial.shortVoteCastReturnCode === undefined);
 			break;
 		case VerificationCardState.SENT:
-			checkArgument(voterMaterial.presentationGroups.length !== 0, "There must be at least one presentationGroup.");
 			validatePresentationGroup(voterMaterial.presentationGroups);
 			validateShortChoiceReturnCodes(voterMaterial.shortChoiceReturnCodes);
+			validateEncryptedAbstentionVector(voterMaterial.encryptedAbstentionVector);
 			checkArgument(voterMaterial.shortVoteCastReturnCode === undefined);
 			break;
 		case VerificationCardState.CONFIRMED:
 			checkArgument(voterMaterial.presentationGroups.length === 0, "There must be no presentationGroup.");
 			checkArgument(voterMaterial.shortChoiceReturnCodes === undefined);
+			checkArgument(voterMaterial.encryptedAbstentionVector === undefined);
 			validateShortVoteCastReturnCodes(voterMaterial.shortVoteCastReturnCode);
 			break;
 		default:
@@ -74,10 +76,17 @@ function validateVoterMaterial(voterMaterial: VoterMaterial, verificationCardSta
 }
 
 function validatePresentationGroup(presentationGroups: PresentationGroup[]): void {
+	checkNotNull(presentationGroups);
+	checkArgument(presentationGroups.length !== 0, "There must be at least one presentationGroup.");
+
 	presentationGroups.forEach(presentationGroups => {
 		presentationGroups.votesTexts.forEach(votesTexts => validateVoteTexts(votesTexts));
 		presentationGroups.electionsTexts.forEach(electionTexts => validateElectionTexts(electionTexts));
 	})
+}
+
+function validateEncryptedAbstentionVector(encryptedAbstentionVector: string): void {
+	checkNotNull(encryptedAbstentionVector);
 }
 
 function validateVoterAuthenticationData(voterAuthenticationData: VoterAuthenticationData): void {

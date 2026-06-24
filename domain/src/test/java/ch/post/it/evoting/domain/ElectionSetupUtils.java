@@ -25,7 +25,7 @@ public class ElectionSetupUtils {
 
 	public static ImmutableList<CorrectnessInformation> genBlankCorrectnessInformation(final int psi) {
 		return IntStream.range(0, psi)
-				.mapToObj(i -> random.genRandomString(ID_LENGTH, base16Alphabet))
+				.mapToObj(_ -> random.genRandomString(ID_LENGTH, base16Alphabet))
 				.map(CorrectnessInformation::new)
 				.collect(toImmutableList());
 	}
@@ -34,7 +34,7 @@ public class ElectionSetupUtils {
 		final UsabilityBase32Alphabet usabilityBase32Alphabet = UsabilityBase32Alphabet.getInstance();
 		final int alphabetSize = usabilityBase32Alphabet.size();
 		return IntStream.range(0, Constants.START_VOTING_KEY_LENGTH)
-				.mapToObj(i -> random.genRandomInteger(alphabetSize))
+				.mapToObj(_ -> random.genRandomInteger(alphabetSize))
 				.map(usabilityBase32Alphabet::get)
 				.collect(Collectors.joining());
 	}

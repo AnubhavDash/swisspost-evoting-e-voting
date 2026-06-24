@@ -22,6 +22,7 @@ import ch.post.it.evoting.votingserver.process.SetupComponentVoterAuthentication
 import ch.post.it.evoting.votingserver.process.VerificationCardService;
 import ch.post.it.evoting.votingserver.process.VotingClientPublicKeys;
 import ch.post.it.evoting.votingserver.process.voting.VoterAuthenticationData;
+import ch.post.it.evoting.votingserver.process.voting.sendvote.EncryptedAbstentionVector;
 
 @Service
 public class AuthenticateVoterService {
@@ -77,7 +78,8 @@ public class AuthenticateVoterService {
 
 		return switch (verificationCardState) {
 			case INITIAL -> {
-				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId, verificationCardSetId);
+				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId,
+						verificationCardSetId);
 				final VoterMaterial voterMaterial = new VoterMaterial(presentationGroups);
 
 				final VerificationCardKeystore verificationCardKeystore = setupComponentVerificationCardKeystoreService.loadVerificationCardKeystore(
@@ -91,9 +93,11 @@ public class AuthenticateVoterService {
 						votingClientPublicKeys, primesMappingTable);
 			}
 			case SENT -> {
-				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId, verificationCardSetId);
+				final ImmutableList<PresentationGroup> presentationGroups = electionEventContextService.getVerificationCardSetTexts(electionEventId,
+						verificationCardSetId);
 				final ImmutableList<String> shortChoiceReturnCodes = verificationCardService.getShortChoiceReturnCodes(credentialId);
-				final VoterMaterial voterMaterial = new VoterMaterial(presentationGroups, shortChoiceReturnCodes);
+				final EncryptedAbstentionVector encryptedAbstentionVector = verificationCardService.getEncryptedAbstentionVector(credentialId);
+				final VoterMaterial voterMaterial = new VoterMaterial(presentationGroups, shortChoiceReturnCodes, encryptedAbstentionVector);
 
 				final VerificationCardKeystore verificationCardKeystore = setupComponentVerificationCardKeystoreService.loadVerificationCardKeystore(
 						electionEventId, verificationCardSetId, verificationCardId);

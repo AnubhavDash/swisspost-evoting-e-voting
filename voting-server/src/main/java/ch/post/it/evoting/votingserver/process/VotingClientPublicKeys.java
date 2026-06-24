@@ -12,7 +12,7 @@ import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
  * Represents the voting client public keys.
  */
 public record VotingClientPublicKeys(GqGroup encryptionParameters, ElGamalMultiRecipientPublicKey electionPublicKey,
-									 ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey) {
+                                     ElGamalMultiRecipientPublicKey choiceReturnCodesEncryptionPublicKey) {
 
 	public VotingClientPublicKeys {
 		checkNotNull(encryptionParameters);

@@ -18,6 +18,9 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
@@ -33,10 +36,6 @@ import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
 import ch.post.it.evoting.votingserver.idempotence.IdempotentExecution;
 import ch.post.it.evoting.votingserver.idempotence.IdempotentExecutionRepository;
 import ch.post.it.evoting.votingserver.process.ReturnCodesMappingTableService;
-
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("UploadReturnCodesMappingTableController")
 class UploadReturnCodesMappingTableControllerTest {

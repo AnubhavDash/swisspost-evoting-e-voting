@@ -6,8 +6,10 @@ package ch.post.it.evoting.votingserver;
 import java.time.Duration;
 import java.util.Optional;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+import io.rsocket.frame.decoder.PayloadDecoder;
 import jakarta.jms.ConnectionFactory;
-
 import org.flywaydb.core.Flyway;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.ObjectProvider;
@@ -39,9 +41,9 @@ import org.springframework.jms.listener.DefaultMessageListenerContainer;
 import org.springframework.jms.support.converter.MessageConverter;
 import org.springframework.jms.support.destination.DestinationResolver;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
-
-import com.zaxxer.hikari.HikariConfig;
-import com.zaxxer.hikari.HikariDataSource;
+import reactor.core.publisher.Hooks;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.dataformat.cbor.CBORMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.cryptoprimitives.hashing.Argon2;
@@ -69,11 +71,6 @@ import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.configurati
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.votingserver.messaging.MessageErrorHandler;
-
-import io.rsocket.frame.decoder.PayloadDecoder;
-import reactor.core.publisher.Hooks;
-import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.dataformat.cbor.CBORMapper;
 
 @Configuration
 @EnableJpaRepositories

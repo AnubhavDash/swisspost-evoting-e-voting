@@ -3,13 +3,14 @@
  */
 package ch.post.it.evoting.votingserver.process.votingcardmanagement;
 
-import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.votingserver.multitenancy.ContextWebFilter.HEADER_TENANT_ID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
+
+import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
+import static ch.post.it.evoting.votingserver.multitenancy.ContextWebFilter.HEADER_TENANT_ID;
 
 import java.time.LocalDateTime;
 import java.util.stream.IntStream;
@@ -29,6 +30,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.util.UriComponentsBuilder;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
@@ -41,9 +44,6 @@ import ch.post.it.evoting.votingserver.multitenancy.TenantLookupService;
 import ch.post.it.evoting.votingserver.process.ElectionEventContextService;
 import ch.post.it.evoting.votingserver.process.ElectionEventService;
 import ch.post.it.evoting.votingserver.process.VerificationCardService;
-
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("Given request to the Voting Card Manager API to")
 @WebFluxTest(value = VotingCardManagerController.class)
@@ -84,6 +84,17 @@ class VotingCardManagerControllerIT {
 	@BeforeEach
 	void setUp() {
 		when(tenantService.existTenant(TENANT_ID)).thenReturn(true);
+	}
+
+	@TestConfiguration
+	static class Configuration {
+
+		@Bean
+		@Primary
+		JsonMapper jsonMapper() {
+			// Override default object mapper instantiated when using WebTestClient.
+			return DomainJsonMapper.getNewInstance();
+		}
 	}
 
 	@DisplayName("search for a voting card")
@@ -493,17 +504,6 @@ class VotingCardManagerControllerIT {
 			});
 
 			assertTrue(retrievedElectionEvents.isEmpty());
-		}
-	}
-
-	@TestConfiguration
-	static class Configuration {
-
-		@Bean
-		@Primary
-		JsonMapper jsonMapper() {
-			// Override default object mapper instantiated when using WebTestClient.
-			return DomainJsonMapper.getNewInstance();
 		}
 	}
 }

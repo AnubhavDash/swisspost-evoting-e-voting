@@ -3,13 +3,15 @@
  */
 package ch.post.it.evoting.votingserver.process.voting;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.math.BigInteger;
 
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
@@ -17,8 +19,6 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
-
-import tools.jackson.databind.json.JsonMapper;
 
 class AuthenticationChallengeTest {
 

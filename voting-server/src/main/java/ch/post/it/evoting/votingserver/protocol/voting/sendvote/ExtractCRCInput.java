@@ -3,11 +3,12 @@
  */
 package ch.post.it.evoting.votingserver.protocol.voting.sendvote;
 
+import static com.google.common.base.Preconditions.checkArgument;
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 import static ch.post.it.evoting.cryptoprimitives.utils.Validations.allEqual;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_SELECTIONS;
-import static com.google.common.base.Preconditions.checkArgument;
-import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.function.Function;
 
@@ -28,7 +29,7 @@ import ch.post.it.evoting.votingserver.process.voting.ReturnCodesMappingTable;
  * </ul>
  */
 public record ExtractCRCInput(ImmutableList<GroupVector<GqElement, GqGroup>> longChoiceReturnCodeShares,
-							  ReturnCodesMappingTable returnCodesMappingTable) {
+                              ReturnCodesMappingTable returnCodesMappingTable) {
 
 	/**
 	 * @param longChoiceReturnCodeShares (lCC<sub>1,id</sub>, lCC<sub>2,id</sub>, lCC<sub>3,id</sub>, lCC<sub>4,id</sub>) ∈

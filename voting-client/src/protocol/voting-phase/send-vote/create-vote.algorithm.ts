@@ -165,9 +165,9 @@ export async function createVote(
 	return {
 		encryptedVote: E1,
 		encryptedPartialChoiceReturnCodes: E2,
-		encryptedAbstentionVector: ct_a_id,
 		exponentiatedEncryptedVote: E1_tilde,
 		exponentiationProof: pi_Exp,
-		plaintextEqualityProof: pi_EqEnc
+		plaintextEqualityProof: pi_EqEnc,
+		encryptedAbstentionVector: ct_a_id
 	};
 }

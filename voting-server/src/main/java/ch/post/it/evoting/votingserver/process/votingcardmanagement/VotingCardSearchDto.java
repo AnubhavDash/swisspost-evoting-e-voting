@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 
 public record VotingCardSearchDto(ImmutableList<VotingCardDto> votingCards,
-								  @JsonProperty("_metadata")
+                                  @JsonProperty("_metadata")
 								  Metadata metadata) {
 
 	public VotingCardSearchDto {

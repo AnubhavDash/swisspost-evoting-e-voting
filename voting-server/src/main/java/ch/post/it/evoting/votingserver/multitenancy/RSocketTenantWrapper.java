@@ -7,13 +7,12 @@ import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
 import org.springframework.stereotype.Component;
-
-import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
-import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.util.context.Context;
+
+import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
+import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 
 @Component
 public class RSocketTenantWrapper {

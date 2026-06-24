@@ -7,10 +7,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.domain.configuration.SetupComponentVoterAuthenticationData;
-
-import tools.jackson.databind.json.JsonMapper;
 
 @Converter
 public class VoterAuthenticationDataConverter implements AttributeConverter<SetupComponentVoterAuthenticationData, byte[]> {

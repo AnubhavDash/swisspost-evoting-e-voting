@@ -3,9 +3,6 @@
  */
 package ch.post.it.evoting.votingserver.process;
 
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_CHOICE_RETURN_CODE_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_VOTE_CAST_RETURN_CODE_LENGTH;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -13,6 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
+
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_CHOICE_RETURN_CODE_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.SHORT_VOTE_CAST_RETURN_CODE_LENGTH;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +24,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.Alphabet;
@@ -34,12 +36,11 @@ import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardState;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.votingserver.process.voting.VerifyAuthenticationChallengeException;
+import ch.post.it.evoting.votingserver.process.voting.sendvote.EncryptedAbstentionVector;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.InvalidVerificationCardStateException;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VerificationCardNotFoundException;
 import ch.post.it.evoting.votingserver.process.votingcardmanagement.VotingCardSearchDto;
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeOutput;
-
-import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("VerificationCardService calling")
 class VerificationCardServiceTest {
@@ -48,6 +49,8 @@ class VerificationCardServiceTest {
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final Alphabet base64Alphabet = Base64Alphabet.getInstance();
 	private static final int NUMBER_OF_RETURN_CODES = 5;
+	// Must be a multiple of 4 to be a valid base64 string when generating a random string.
+	private static final int ENCRYPTED_ABSTENTION_VECTOR_LENGTH = 52;
 
 	private static VerificationCardRepository verificationCardRepository;
 	private static VerificationCardStateRepository verificationCardStateRepository;
@@ -71,8 +74,7 @@ class VerificationCardServiceTest {
 		final BallotBoxService ballotBoxService = spy(
 				new BallotBoxService(jsonMapper, ballotBoxRepository, electionEventService, verificationCardSetService));
 
-		verificationCardService = new VerificationCardService(verificationCardRepository, verificationCardStateService,
-				ballotBoxService);
+		verificationCardService = new VerificationCardService(ballotBoxService, verificationCardRepository, verificationCardStateService);
 	}
 
 	@BeforeEach
@@ -108,9 +110,21 @@ class VerificationCardServiceTest {
 	@DisplayName("incrementConfirmationAttempts")
 	class IncrementConfirmationAttemptsTest {
 
+		private ImmutableList<String> shortChoiceReturnCodes;
+		private EncryptedAbstentionVector encryptedAbstentionVector;
+
+		@BeforeEach
+		void setUp() {
+			shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
+					NUMBER_OF_RETURN_CODES);
+
+			final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+			encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+		}
+
 		@Test
 		@DisplayName("when voting card state is AUTHENTICATION_ATTEMPTS_EXCEEDED then throws IllegalStateException")
-		void incrementConfirmationAttemptsWhenStateAuthenticationAtemptsExceededThrows() {
+		void incrementConfirmationAttemptsWhenStateAuthenticationAttemptsExceededThrows() {
 			verificationCardService.incrementAuthenticationAttempts(credentialId);
 			verificationCardService.incrementAuthenticationAttempts(credentialId);
 			verificationCardService.incrementAuthenticationAttempts(credentialId);
@@ -139,9 +153,8 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("when voting card state is SENT then throws IllegalStateException")
 		void incrementConfirmationAttemptsWhenStateSentThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
+
 			final IllegalStateException exception = assertThrows(IllegalStateException.class,
 					() -> verificationCardService.incrementConfirmationAttempts(verificationCardId));
 			final String expectedErrorMessage = String.format(
@@ -153,9 +166,7 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("when voting card state is CONFIRMING then increments confirmation attempts by 1")
 		void incrementConfirmationAttemptsWhenStateConfirmingIncrements() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			verificationCardService.saveConfirmingState(verificationCardId);
 			final Integer confirmationAttempts = assertDoesNotThrow(() -> verificationCardService.incrementConfirmationAttempts(verificationCardId));
 			assertEquals(1, confirmationAttempts);
@@ -164,12 +175,12 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("when voting card state is CONFIRMED then throws IllegalStateException")
 		void incrementConfirmationAttemptsWhenStateConfirmedThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			verificationCardService.saveConfirmingState(verificationCardId);
+
 			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode);
+
 			final IllegalStateException exception = assertThrows(IllegalStateException.class,
 					() -> verificationCardService.incrementConfirmationAttempts(verificationCardId));
 			final String expectedErrorMessage = String.format(
@@ -183,6 +194,21 @@ class VerificationCardServiceTest {
 	@DisplayName("saveConfirmedState")
 	class SaveConfirmedStateTest {
 
+		private ImmutableList<String> shortChoiceReturnCodes;
+		private EncryptedAbstentionVector encryptedAbstentionVector;
+		private String shortVoteCastReturnCode;
+
+		@BeforeEach
+		void setUp() {
+			shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
+					NUMBER_OF_RETURN_CODES);
+
+			final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+			encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+
+			shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
+		}
+
 		@Test
 		@DisplayName("with state AUTHENTICATION_ATTEMPTS_EXCEEDED throws a VerifyAuthenticationChallengeException")
 		void saveConfirmedStateWhenCurrentStateIsAuthenticationAttemptsExceededThrows() {
@@ -192,7 +218,6 @@ class VerificationCardServiceTest {
 			verificationCardService.incrementAuthenticationAttempts(credentialId);
 			verificationCardService.incrementAuthenticationAttempts(credentialId);
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			final VerifyAuthenticationChallengeException exception = assertThrows(
 					VerifyAuthenticationChallengeException.class,
 					() -> verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode));
@@ -206,11 +231,8 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state SENT saves CONFIRMED state")
 		void saveConfirmedStateWhenCurrentStateIsSentChangesStateToConfirming() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			assertDoesNotThrow(() -> verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode));
 
 			final VerificationCardState verificationCardState = verificationCardService.getVerificationCardEntity(verificationCardId)
@@ -221,12 +243,9 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state CONFIRMING saves CONFIRMED state")
 		void saveConfirmedStateWhenCurrentStateIsConfirmingChangesStateToConfirmed() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			verificationCardService.saveConfirmingState(verificationCardId);
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			assertDoesNotThrow(() -> verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode));
 
 			final VerificationCardState verificationCardState = verificationCardService.getVerificationCardEntity(verificationCardId)
@@ -237,12 +256,9 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state CONFIRMED throws a VerifyAuthenticationChallengeException")
 		void saveConfirmedStateWhenCurrentStateIsConfirmedThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			verificationCardService.saveConfirmingState(verificationCardId);
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode);
 
 			final VerifyAuthenticationChallengeException exception = assertThrows(VerifyAuthenticationChallengeException.class,
@@ -260,7 +276,6 @@ class VerificationCardServiceTest {
 		void saveConfirmedStateWhenCurrentStateIsBlockedThrows() {
 			verificationCardService.blockVotingCard(votingCardId);
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			final VerifyAuthenticationChallengeException exception = assertThrows(VerifyAuthenticationChallengeException.class,
 					() -> verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode));
 			assertEquals(VerifyAuthenticationChallengeOutput.VerifyAuthenticationChallengeStatus.VOTING_CARD_BLOCKED, exception.getErrorStatus());
@@ -273,16 +288,13 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state CONFIRMATION_ATTEMPTS_EXCEEDED throws a VerifyAuthenticationChallengeException")
 		void saveConfirmedStateWhenCurrentStateIsConfirmationAttemptsExceededThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 
 			for (int i = 0; i < NUMBER_OF_RETURN_CODES; i++) {
 				verificationCardService.saveConfirmingState(verificationCardId);
 				verificationCardService.incrementConfirmationAttempts(verificationCardId);
 			}
 
-			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			final VerifyAuthenticationChallengeException exception = assertThrows(VerifyAuthenticationChallengeException.class,
 					() -> verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode));
 			assertEquals(VerifyAuthenticationChallengeOutput.VerifyAuthenticationChallengeStatus.VOTING_CARD_BLOCKED, exception.getErrorStatus());
@@ -296,6 +308,18 @@ class VerificationCardServiceTest {
 	@Nested
 	@DisplayName("blockVotingCard")
 	class BlockVotingCardTest {
+
+		private ImmutableList<String> shortChoiceReturnCodes;
+		private EncryptedAbstentionVector encryptedAbstentionVector;
+
+		@BeforeEach
+		void setUp() {
+			shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
+					NUMBER_OF_RETURN_CODES);
+
+			final String abstentionVectorValue = random.genRandomString(ENCRYPTED_ABSTENTION_VECTOR_LENGTH, base64Alphabet);
+			encryptedAbstentionVector = new EncryptedAbstentionVector(abstentionVectorValue);
+		}
 
 		@Test
 		@DisplayName("when VerificationCardEntity not found throws a VerificationCardNotFoundException ")
@@ -323,9 +347,7 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state CONFIRMING throws an InvalidVerificationCardStateException")
 		void blockVotingCardWhenStateIsConfirmingThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			verificationCardService.saveConfirmingState(verificationCardId);
 
 			final InvalidVerificationCardStateException exception = assertThrows(InvalidVerificationCardStateException.class,
@@ -339,9 +361,7 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state CONFIRMED throws an InvalidVerificationCardStateException")
 		void blockVotingCardWhenStateIsConfirmedThrows() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 			final String shortVoteCastReturnCode = random.genUniqueDecimalStrings(SHORT_VOTE_CAST_RETURN_CODE_LENGTH, 1).get(0);
 			verificationCardService.saveConfirmedState(verificationCardId, shortVoteCastReturnCode);
 
@@ -362,9 +382,7 @@ class VerificationCardServiceTest {
 		@Test
 		@DisplayName("with state SENT blocks the voting card")
 		void blockVotingCardWhenStateIsSentBlocksTheVotingCard() {
-			final ImmutableList<String> shortChoiceReturnCodes = random.genUniqueDecimalStrings(SHORT_CHOICE_RETURN_CODE_LENGTH,
-					NUMBER_OF_RETURN_CODES);
-			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes);
+			verificationCardService.saveSentState(verificationCardId, shortChoiceReturnCodes, encryptedAbstentionVector);
 
 			assertDoesNotThrow(() -> verificationCardService.blockVotingCard(votingCardId));
 		}

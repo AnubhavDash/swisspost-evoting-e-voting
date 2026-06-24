@@ -142,6 +142,7 @@ export class SendVoteProcess {
 				exponentiationProof: JSON.parse(serializedExponentiationProof),
 				plaintextEqualityProof: JSON.parse(serializedPlaintextEqualityProof)
 			},
+			encryptedAbstentionVector: createVoteOutput.encryptedAbstentionVector,
 			authenticationChallenge: {
 				derivedVoterIdentifier: authenticationChallengeOutput.derivedVoterIdentifier,
 				derivedAuthenticationChallenge: authenticationChallengeOutput.derivedAuthenticationChallenge,
