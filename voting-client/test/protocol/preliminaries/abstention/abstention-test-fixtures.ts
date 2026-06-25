@@ -14,13 +14,16 @@ import {GqGroupGenerator} from "../../../tools/generators/gq-group-generator";
 import {ZqGroupGenerator} from "../../../tools/generators/zq-group-generator";
 
 import authenticateVoterResponseJson from "../../../tools/data/authenticate-voter-response.json";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
+import {ZqElement} from "crypto-primitives-ts/lib/esm/math/zq_element";
 
-interface AbstentionContext {
+export interface AbstentionContext {
 	encryptionGroup: GqGroup;
 	electionEventId: string;
 	verificationCardSetId: string;
 	verificationCardId: string;
 	primesMappingTable: PrimesMappingTable;
+	abstentionGroups: GroupVector<ZqElement, ZqGroup>
 	electionPublicKey: ElGamalMultiRecipientPublicKey;
 	choiceReturnCodesEncryptionPublicKey: ElGamalMultiRecipientPublicKey;
 }
@@ -39,6 +42,9 @@ const primitivesParams = parsePrimitivesParams(
 
 export const encryptionGroup: GqGroup = primitivesParams.encryptionGroup;
 export const primesMappingTable: PrimesMappingTable = primitivesParams.primesMappingTable;
+export const abstentionGroups: GroupVector<ZqElement, ZqGroup> = GroupVector.from([...authenticateVoterResponseJson.voterMaterial.presentationGroups]
+	.sort((a, b) => Number(a.position) - Number(b.position))
+	.map(presentationGroup => ZqElement.create(presentationGroup.abstentionAllowed ? 1 : 0, new ZqGroup(ImmutableBigInteger.TWO))));
 export const electionPublicKey: ElGamalMultiRecipientPublicKey = primitivesParams.electionPublicKey;
 export const choiceReturnCodesEncryptionPublicKey: ElGamalMultiRecipientPublicKey = primitivesParams.choiceReturnCodesEncryptionPublicKey;
 
@@ -61,6 +67,7 @@ export function buildAbstentionContext(overrides: Partial<AbstentionContext> = {
 		verificationCardSetId,
 		verificationCardId,
 		primesMappingTable,
+		abstentionGroups,
 		electionPublicKey,
 		choiceReturnCodesEncryptionPublicKey,
 		...overrides,

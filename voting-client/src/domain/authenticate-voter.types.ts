@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 
-import {ElectionTexts, TranslatableText, VoteTexts} from "e-voting-libraries-ui-kit";
+import {PresentationGroup} from "e-voting-libraries-ui-kit";
 import {ShortChoiceReturnCode} from "./short-choice-return-code.types";
 
 /**
@@ -100,15 +100,6 @@ export interface VoterMaterial {
 	shortChoiceReturnCodes?: string[];
 	encryptedAbstentionVector?: string;
 	shortVoteCastReturnCode?: string;
-}
-
-export interface PresentationGroup {
-	presentationGroupIdentification: string;
-	position: number;
-	abstention: boolean;
-	presentationGroupDescription: TranslatableText;
-	votesTexts: VoteTexts[];
-	electionsTexts: ElectionTexts[];
 }
 
 /**

@@ -17,13 +17,14 @@ import {ZqGroupGenerator} from "../../../tools/generators/zq-group-generator";
 import {GenEncryptedAbstentionVectorContext} from "../../../../src/protocol/preliminaries/abstention/gen-encrypted-abstention-vector.types";
 import {genEncryptedAbstentionVector} from "../../../../src/protocol/preliminaries/abstention/gen-encrypted-abstention-vector.algorithm";
 import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
-import {buildAbstentionContext, differentGroup, differentGroupGenerator, zq2, zqGroupGenerator} from "./abstention-test-fixtures";
+import {AbstentionContext, buildAbstentionContext, differentGroup, differentGroupGenerator, zq2, zqGroupGenerator} from "./abstention-test-fixtures";
 
 describe("genEncryptedAbstentionVector", () => {
 
 	const base64: Base64Service = new Base64Service();
+	const abstentionContext: AbstentionContext = buildAbstentionContext();
 	const verificationCardSecretKey: ZqElement = zqGroupGenerator.genRandomZqElementMember();
-	const abstentionVector: GroupVector<ZqElement, ZqGroup> = GroupVector.of(ZqElement.create(0, zq2), ZqElement.create(1, zq2));
+	const abstentionVector: GroupVector<ZqElement, ZqGroup> = abstentionContext.abstentionGroups;
 
 	describe("with valid arguments", () => {
 
@@ -39,7 +40,7 @@ describe("genEncryptedAbstentionVector", () => {
 			description: string,
 			vector: GroupVector<ZqElement, ZqGroup>
 		}) => {
-			const result: string = await genEncryptedAbstentionVector(buildAbstentionContext(), vector, verificationCardSecretKey);
+			const result: string = await genEncryptedAbstentionVector(buildAbstentionContext({abstentionGroups: vector}), vector, verificationCardSecretKey);
 
 			expect(result).toBeDefined();
 			expect(result.length).toBeGreaterThan(0);
@@ -110,7 +111,7 @@ describe("genEncryptedAbstentionVector", () => {
 			const wrongVector: GroupVector<ZqElement, ZqGroup> = GroupVector.of(ZqElement.create(0, wrongGroup), ZqElement.create(1, wrongGroup));
 
 			await expect(genEncryptedAbstentionVector(buildAbstentionContext(), wrongVector, verificationCardSecretKey))
-				.rejects.toThrow(new IllegalArgumentError("The abstention vector group must be of order 2."));
+				.rejects.toThrow(new IllegalArgumentError("The abstention vector's elements must be in Z_2."));
 		});
 	});
 

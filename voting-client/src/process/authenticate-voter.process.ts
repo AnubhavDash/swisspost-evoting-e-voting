@@ -27,6 +27,10 @@ import {serializeImmutableBigInteger} from "../domain/primitives-serializer";
 import {ExtendedAuthenticationFactor} from "../domain/extended-authentication-factor";
 import {checkArgument} from "../../vendor/crypto-primitives-ts/src/validation/preconditions";
 import {ExtendedAuthenticationFactorType} from "../domain/extended-authentication-factor-type";
+import {PresentationGroup} from "e-voting-libraries-ui-kit";
+import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
+import {ImmutableBigInteger} from "crypto-primitives-ts/lib/esm/immutable_big_integer";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
 
 export class AuthenticateVoterProcess {
 
@@ -127,8 +131,25 @@ export class AuthenticateVoterProcess {
 			// Store the verification card secret key in session.
 			this.sessionService.verificationCardSecretKey(verificationCardSecretKey);
 
+			// Store the presentation groups.
+			const sortedPresentationGroups: PresentationGroup[] = [...authenticateVoterResponsePayload.voterMaterial.presentationGroups]
+				.sort((a, b) => Number(a.position) - Number(b.position));
+			const presentationGroups: ImmutableArray<number> = ImmutableArray.from(sortedPresentationGroups
+				.flatMap(presentationGroup => Array.from(
+					{length: presentationGroup.votesTexts.length + presentationGroup.electionsTexts.length},
+					() => presentationGroup.position - 1)) // Due to zero-indexing.
+			);
+			this.sessionService.presentationGroups(presentationGroups);
+
+			// Store the abstention groups.
+			const abstentionGroups: GroupVector<ZqElement, ZqGroup> = GroupVector.from(sortedPresentationGroups
+				.map(presentationGroup => presentationGroup.abstentionAllowed)
+				.map(abstention => abstention ? 1 : 0)
+				.map(element => ZqElement.create(element, new ZqGroup(ImmutableBigInteger.TWO))));
+			this.sessionService.abstentionGroups(abstentionGroups);
+
 			// Add the vote texts, the election texts and the write-ins alphabet.
-			authenticateVoterResponse.presentationGroups = authenticateVoterResponsePayload.voterMaterial.presentationGroups;
+			authenticateVoterResponse.presentationGroups = sortedPresentationGroups;
 			authenticateVoterResponse.writeInAlphabet = LATIN_ALPHABET.join("");
 
 			// In the SENT state, we also have the Choice Return Codes to return.

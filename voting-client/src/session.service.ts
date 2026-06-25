@@ -7,6 +7,9 @@ import {PrimitivesParams} from "./domain/primitives-params.types";
 import {VoterAuthenticationData} from "./domain/authenticate-voter.types";
 import {ExtendedAuthenticationFactor} from "./domain/extended-authentication-factor";
 import {ExtendedAuthenticationFactorType} from "./domain/extended-authentication-factor-type";
+import {ImmutableArray} from "crypto-primitives-ts/lib/esm/immutable_array";
+import {GroupVector} from "crypto-primitives-ts/lib/esm/group_vector";
+import {ZqGroup} from "crypto-primitives-ts/lib/esm/math/zq_group";
 
 export class SessionService {
 	private static instance: SessionService;
@@ -79,6 +82,26 @@ export class SessionService {
 	 */
 	public verificationCardSecretKey(value?: ZqElement): ZqElement {
 		return this.session("verificationCardSecretKey", value);
+	}
+
+	/**
+	 * Get / Set the presentation groups.
+	 * @param {ImmutableArray<number>} [value] - the presentation groups.
+	 *
+	 * @returns {ImmutableArray<number>} - the presentation groups.
+	 */
+	public presentationGroups(value?: ImmutableArray<number>): ImmutableArray<number> {
+		return this.session("presentationGroups", value);
+	}
+
+	/**
+	 * Get / Set the abstention groups
+	 * @param {GroupVector<ZqElement, ZqGroup>} [value] - the abstention groups.
+	 *
+	 * @returns {GroupVector<ZqElement, ZqGroup>} - the abstention groups.
+	 */
+	public abstentionGroups(value?: GroupVector<ZqElement, ZqGroup>): GroupVector<ZqElement, ZqGroup> {
+		return this.session("abstentionGroups", value);
 	}
 
 	/**

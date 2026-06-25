@@ -3,7 +3,6 @@
  */
 import {
 	AuthenticateVoterResponsePayload,
-	PresentationGroup,
 	VerificationCardKeystore,
 	VerificationCardState,
 	VoterAuthenticationData,
@@ -11,11 +10,12 @@ import {
 	VotingClientPublicKeys
 } from "../authenticate-voter.types";
 import {checkArgument, checkNotNull} from "crypto-primitives-ts/lib/esm/validation/preconditions";
-import {validateBase64String, validateUUID} from "./validations";
+import {validateBase64String, validateTranslatableText, validateUUID, validateXsToken} from "./validations";
 import {validateShortChoiceReturnCodes} from "./short-choice-return-code-validation";
 import {validateShortVoteCastReturnCodes} from "./short-vote-cast-return-code-validation";
 import {validateVoteTexts} from "./vote-texts-validation";
 import {validateElectionTexts} from "./election-texts-validation";
+import {PresentationGroup} from "e-voting-libraries-ui-kit";
 
 /**
  * Validates the authenticate voter response payload.
@@ -79,9 +79,12 @@ function validatePresentationGroup(presentationGroups: PresentationGroup[]): voi
 	checkNotNull(presentationGroups);
 	checkArgument(presentationGroups.length !== 0, "There must be at least one presentationGroup.");
 
-	presentationGroups.forEach(presentationGroups => {
-		presentationGroups.votesTexts.forEach(votesTexts => validateVoteTexts(votesTexts));
-		presentationGroups.electionsTexts.forEach(electionTexts => validateElectionTexts(electionTexts));
+	presentationGroups.forEach(presentationGroup => {
+		validateXsToken(presentationGroup.presentationGroupIdentification)
+		checkArgument(presentationGroup.position > 0, "The presentation group position must be strictly positive.");
+		validateTranslatableText(presentationGroup.presentationGroupDescriptions);
+		presentationGroup.votesTexts.forEach(votesTexts => validateVoteTexts(votesTexts));
+		presentationGroup.electionsTexts.forEach(electionTexts => validateElectionTexts(electionTexts));
 	})
 }
 

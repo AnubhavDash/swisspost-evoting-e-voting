@@ -18,6 +18,7 @@ import {GetDecryptedAbstentionVectorContext} from "./get-decrypted-abstention-ve
 import {getHashContext} from "../agreement-algorithms/get-hash-context.algorithm";
 import {PrimesMappingTable} from "../../../domain/election/primes-mapping-table";
 import {validateBase64String, validateUUID} from "../../../domain/validations/validations";
+import {IllegalStateError} from "../../../../vendor/crypto-primitives-ts/src/error/illegal_state_error";
 
 /**
  * Implements the GetDecryptedAbstentionVector algorithm described in the specification.
@@ -42,6 +43,9 @@ export async function getDecryptedAbstentionVector(
 	const vcs: string = validateUUID(context.verificationCardSetId);
 	const vc_id: string = validateUUID(context.verificationCardId);
 	const pTable: PrimesMappingTable = checkNotNull(context.primesMappingTable);
+	const ag: GroupVector<ZqElement, ZqGroup> = checkNotNull(context.abstentionGroups);
+	const Z_2: ZqGroup = new ZqGroup(ImmutableBigInteger.TWO);
+	checkArgument(ag.group.hasSameOrderAs(Z_2), "The abstention groups' elements must be in Z_2.");
 	const EL_pk: ElGamalMultiRecipientPublicKey = checkNotNull(context.electionPublicKey);
 	const pk_CCR: ElGamalMultiRecipientPublicKey = checkNotNull(context.choiceReturnCodesEncryptionPublicKey);
 
@@ -68,10 +72,13 @@ export async function getDecryptedAbstentionVector(
 
 	const pt: ImmutableUint8Array = await symmetricService.getPlaintextSymmetric(sk, ct_a_id_ciphertext, ct_a_id_nonce, i_aux);
 
-	const zq2: ZqGroup = new ZqGroup(ImmutableBigInteger.TWO);
 	const a: ZqElement[] = [];
 	for (let i = 0; i < pt.length; i++) {
-		a[i] = ZqElement.create(byteArrayToInteger(ImmutableUint8Array.from([pt.get(i)])), zq2);
+		a[i] = ZqElement.create(byteArrayToInteger(ImmutableUint8Array.from([pt.get(i)])), Z_2);
+	}
+
+	if (a.length !== ag.size) {
+		throw new IllegalStateError("The abstention vector must be of size eta.");
 	}
 
 	// Output.

@@ -58,6 +58,8 @@ export class SendVoteProcess {
 		const primitivesParams: PrimitivesParams = this.sessionService.primitivesParams();
 		const primesMappingTable: PrimesMappingTable = primitivesParams.primesMappingTable;
 		const voterAuthenticationData: VoterAuthenticationData = this.sessionService.voterAuthenticationData();
+		const presentationGroups: ImmutableArray<number> = this.sessionService.presentationGroups();
+		const abstentionGroups: GroupVector<ZqElement, ZqGroup> = this.sessionService.abstentionGroups();
 
 		const selectedActualVotingOptions: ImmutableArray<string> = getSelectedActualVotingOptions(presentationGroupsAnswers, primesMappingTable);
 		const selectedWriteIns: ImmutableArray<string> = getSelectedWriteIns(presentationGroupsAnswers);
@@ -70,7 +72,9 @@ export class SendVoteProcess {
 				electionEventId: validateUUID(voterAuthenticationData.electionEventId),
 				verificationCardSetId: validateUUID(voterAuthenticationData.verificationCardSetId),
 				verificationCardId: validateUUID(voterAuthenticationData.verificationCardId),
-				primesMappingTable: primitivesParams.primesMappingTable,
+				primesMappingTable: primesMappingTable,
+				presentationGroups: presentationGroups,
+				abstentionGroups: abstentionGroups,
 				electionPublicKey: primitivesParams.electionPublicKey,
 				choiceReturnCodesEncryptionPublicKey: primitivesParams.choiceReturnCodesEncryptionPublicKey,
 			},

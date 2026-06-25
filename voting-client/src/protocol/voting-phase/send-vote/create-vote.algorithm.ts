@@ -35,6 +35,10 @@ import {validateUUID} from "../../../domain/validations/validations";
 import {getActualVotingOptions} from "../../preliminaries/electoral-model/primes-mapping-table/get-actual-voting-options.algorithm";
 import {validateActualVotingOption} from "../../../domain/validations/primes-mapping-table-entry-validation";
 import {genEncryptedAbstentionVector} from "../../preliminaries/abstention/gen-encrypted-abstention-vector.algorithm";
+import {
+	getAbstentionActualVotingOptions
+} from "../../preliminaries/electoral-model/primes-mapping-table/get-abstention-actual-voting-options.algorithm";
+import {GenEncryptedAbstentionVectorContext} from "../../preliminaries/abstention/gen-encrypted-abstention-vector.types";
 
 const l_w: number = MAXIMUM_WRITE_IN_OPTION_LENGTH;
 
@@ -63,6 +67,11 @@ export async function createVote(
 	const vcs: string = validateUUID(context.verificationCardSetId);
 	const vc_id: string = validateUUID(context.verificationCardId);
 	const pTable: PrimesMappingTable = checkNotNull(context.primesMappingTable);
+	const pg_vector: ImmutableArray<number> = checkNotNull(context.presentationGroups);
+	pg_vector.forEach(pg => checkArgument(pg >= 0, "All presentation group must be positive."));
+	const ag: GroupVector<ZqElement, ZqGroup> = checkNotNull(context.abstentionGroups);
+	const Z_2: ZqGroup = new ZqGroup(ImmutableBigInteger.TWO);
+	checkArgument(ag.group.hasSameOrderAs(Z_2), "The abstention groups' elements must be in Z_2.");
 	const EL_pk: ElGamalMultiRecipientPublicKey = checkNotNull(context.electionPublicKey);
 	const pk_CCR: ElGamalMultiRecipientPublicKey = checkNotNull(context.choiceReturnCodesEncryptionPublicKey);
 	const psi: number = getPsi(pTable);
@@ -76,7 +85,7 @@ export async function createVote(
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.split('').every(char => LATIN_ALPHABET.includes(char))),
 		"All characters in each selected write-in option must be in A_latin alphabet.");
 	const a_id_hat: GroupVector<ZqElement, ZqGroup> = checkNotNull(selectedAbstentions);
-	checkArgument(a_id_hat.group.hasSameOrderAs(new ZqGroup(ImmutableBigInteger.TWO)), "The selected abstentions group must be of order 2.");
+	checkArgument(a_id_hat.group.hasSameOrderAs(Z_2), "The selected abstentions group must be of order 2.");
 	const k_id: ZqElement = checkNotNull(verificationCardSecretKey);
 
 	const randomService: RandomService = new RandomService();
@@ -93,11 +102,19 @@ export async function createVote(
 		"The encryption group of the context must equal the encryption group of the choice return codes encryption public key.");
 	checkArgument(p_q_g.hasSameOrderAs(k_id.group),
 		"The encryption group of the context must equal the order of the verification card secret key.");
-	checkArgument(v_id_hat.length === psi, "The number of selected actual voting options must be equal to psi.")
+	checkArgument(v_id_hat.length === psi, "The number of selected actual voting options must be equal to psi.");
+	const eta: number = ag.size;
+	checkArgument(a_id_hat.size === eta, "The size of the selected abstentions must be equal to eta.")
 
 	// Require.
 	checkArgument(JSON.stringify(getBlankCorrectnessInformation(pTable)) === JSON.stringify(getCorrectnessInformation(pTable, v_id_hat)),
-		"A decrypted vote contains an invalid combination of voting options.");
+		"The selected actual voting options contain an invalid combination of voting options.");
+	checkArgument(pg_vector.every(pg => {
+		const v_a: ImmutableArray<string> = getAbstentionActualVotingOptions(pTable, pg);
+		const v_id_hat_intersection_v_a: ImmutableArray<string> = v_id_hat.filter(v_id_hat_i => v_a.includes(v_id_hat_i));
+		return JSON.stringify(v_id_hat_intersection_v_a) === JSON.stringify(ImmutableArray.of()) ||
+			JSON.stringify(v_id_hat_intersection_v_a) === JSON.stringify(v_a);
+	}), "The selected actual voting options contain an invalid combination of abstention voting options.");
 	const k: number = s_id_hat.length;
 	checkArgument(k <= delta - 1, `There must be at most delta - 1 selected write-ins. [k: ${k}, delta: ${delta}]`);
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.length < l_w), "All selected write-in options must be strictly smaller than l_w.")
@@ -135,12 +152,13 @@ export async function createVote(
 
 	const K_id: GqElement = p_q_g.generator.exponentiate(k_id);
 
-	const genEncryptedAbstentionVectorContext = {
+	const genEncryptedAbstentionVectorContext: GenEncryptedAbstentionVectorContext = {
 		encryptionGroup: p_q_g,
 		electionEventId: ee,
 		verificationCardSetId: vcs,
 		verificationCardId: vc_id,
 		primesMappingTable: pTable,
+		abstentionGroups: ag,
 		electionPublicKey: EL_pk,
 		choiceReturnCodesEncryptionPublicKey: pk_CCR
 	};

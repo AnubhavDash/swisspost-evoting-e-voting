@@ -68,6 +68,8 @@ describe("Create vote algorithm", function (): void {
 	}
 
 	const zq2: ZqGroup = new ZqGroup(ImmutableBigInteger.fromNumber(2));
+	const abstentionGroups: GroupVector<ZqElement, ZqGroup> = GroupVector.from(authenticateVoterResponseJson.voterMaterial.presentationGroups
+		.map(presentationGroup => ZqElement.create(presentationGroup.abstentionAllowed ? 1 : 0, zq2)));
 
 	async function runCreateVote(testParameters: TestParameters = {}): Promise<Vote> {
 		return createVote(
@@ -77,13 +79,17 @@ describe("Create vote algorithm", function (): void {
 				verificationCardSetId: testParameters.verificationCardSetId || authenticateVoterResponseJson.voterAuthenticationData.verificationCardSetId,
 				verificationCardId: testParameters.verificationCardId || authenticateVoterResponseJson.verificationCardKeystore.verificationCardId,
 				primesMappingTable: primesMappingTable,
+				presentationGroups: ImmutableArray.from(authenticateVoterResponseJson.voterMaterial.presentationGroups.flatMap(presentationGroup => Array.from(
+					{length: presentationGroup.votesTexts.length + presentationGroup.electionsTexts.length},
+					() => presentationGroup.position - 1))),
+				abstentionGroups: abstentionGroups,
 				electionPublicKey: testParameters.electionPublicKey || electionPublicKey,
 				choiceReturnCodesEncryptionPublicKey: testParameters.choiceReturnCodesEncryptionPublicKey || choiceReturnCodesEncryptionPublicKey,
 
 			},
 			testParameters.selectedVotingOptions || getSelectedVotingOptions(actualVotingOptions, psi),
 			testParameters.selectedWriteIns || ImmutableArray.of("Eins Hans"),
-			testParameters.selectedAbstentions || GroupVector.of(ZqElement.create(0, zq2)),
+			testParameters.selectedAbstentions || GroupVector.from(abstentionGroups.elements.map(_ => ZqElement.create(0, zq2))),
 			testParameters.verificationCardSecretKey || verificationCardSecretKey
 		);
 	}

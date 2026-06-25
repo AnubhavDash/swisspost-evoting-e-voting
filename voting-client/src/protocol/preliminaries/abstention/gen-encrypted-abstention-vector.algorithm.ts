@@ -47,13 +47,16 @@ export async function genEncryptedAbstentionVector(
 	const vcs: string = validateUUID(context.verificationCardSetId);
 	const vc_id: string = validateUUID(context.verificationCardId);
 	const pTable: PrimesMappingTable = checkNotNull(context.primesMappingTable);
+	const ag: GroupVector<ZqElement, ZqGroup> = checkNotNull(context.abstentionGroups);
+	const Z_2: ZqGroup = new ZqGroup(ImmutableBigInteger.TWO);
+	checkArgument(ag.group.hasSameOrderAs(Z_2), "The abstention groups' elements must be in Z_2.");
 	const EL_pk: ElGamalMultiRecipientPublicKey = checkNotNull(context.electionPublicKey);
 	const pk_CCR: ElGamalMultiRecipientPublicKey = checkNotNull(context.choiceReturnCodesEncryptionPublicKey);
 
 	// Input.
 	const a: GroupVector<ZqElement, ZqGroup> = checkNotNull(abstentionVector);
 	checkArgument(a.size > 0, "The abstention vector must not be empty.");
-	checkArgument(a.group.hasSameOrderAs(new ZqGroup(ImmutableBigInteger.TWO)), "The abstention vector group must be of order 2.");
+	checkArgument(a.group.hasSameOrderAs(Z_2), "The abstention vector's elements must be in Z_2.");
 	const k_id: ZqElement = checkNotNull(verificationCardSecretKey);
 
 	const hashService: HashService = new HashService();
@@ -62,10 +65,14 @@ export async function genEncryptedAbstentionVector(
 	const randomService: RandomService = new RandomService();
 
 	// Cross-checks.
-	checkArgument(p_q_g.equals(pTable.pTable.group), "The primes mapping table group must equal the context encryption group.");
-	checkArgument(p_q_g.equals(EL_pk.group), "The election public key group must equal the context encryption group.");
-	checkArgument(p_q_g.equals(pk_CCR.group), "The choice return codes encryption public key group must equal the context encryption group.");
+	checkArgument(p_q_g.hasSameOrderAs(pTable.pTable.group), "The primes mapping table group must equal the context encryption group.");
+	checkArgument(p_q_g.hasSameOrderAs(EL_pk.group), "The election public key group must equal the context encryption group.");
+	checkArgument(p_q_g.hasSameOrderAs(pk_CCR.group), "The choice return codes encryption public key group must equal the context encryption group.");
 	checkArgument(p_q_g.hasSameOrderAs(k_id.group), "The order of the verification card secret key must equal the context encryption group.");
+	checkArgument(ag.size === a.size, "The size of the abstention groups must equal the size of the abstention vector.");
+
+	// Require.
+	checkArgument(a.elements.every((a_i, i) => a_i.value.compareTo(ag.get(i).value) <= 0), "For all i in [0, eta), a_i must be smaller than or equal to ag_i.");
 
 	// Operation.
 	// @ts-ignore
