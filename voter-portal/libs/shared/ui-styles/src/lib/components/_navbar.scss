@@ -58,4 +58,12 @@
   .navbar .container {
     padding: 0;
   }
+
+  ev-external-header .container:not(.flex-row-reverse) .navbar-brand img {
+    margin-left: map.get(app.$spacers, 3);
+  }
+
+  ev-external-header .container.flex-row-reverse .navbar-brand img {
+    margin-right: map.get(app.$spacers, 3);
+  }
 }
