@@ -82,8 +82,8 @@ import tools.jackson.databind.json.JsonMapper;
 @DisplayName("MixOffline with")
 class MixOfflineTest {
 
-	private static final String PASSWORD_ELECTORAL_BOARD_1 = "LongPassword_ElectoralBoard_1";
-	private static final String PASSWORD_ELECTORAL_BOARD_2 = "LongPassword_ElectoralBoard_1";
+	private static final String PASSWORD_ELECTORAL_BOARD_1 = "Password_ElectoralBoard1";
+	private static final String PASSWORD_ELECTORAL_BOARD_2 = "Password_ElectoralBoard2";
 	private static String electionEventId;
 	private static String ballotBoxId;
 	private static ElectionEventContextPayload electionEventContextPayload;
@@ -203,7 +203,7 @@ class MixOfflineTest {
 		}
 
 		passwords.forEach(pw -> assertArrayEquals(
-				new char[] { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' },
+				new char[] { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' },
 				pw.get()));
 		verify(tallyComponentShufflePayloadFileRepository, times(1)).savePayload(any(), any(), any());
 		verify(tallyComponentVotesService, times(1)).save(any());
@@ -219,7 +219,7 @@ class MixOfflineTest {
 		final ImmutableList<VerificationCardSetContext> verificationCardSetContexts = electionEventContextPayload.getElectionEventContext()
 				.verificationCardSetContexts();
 		// The test files controlComponentBallotBoxPayloads and controlComponentShufflePayloads corresponds to this id.
-		ballotBoxId = verificationCardSetContexts.get(3).getBallotBoxId();
+		ballotBoxId = verificationCardSetContexts.get(0).getBallotBoxId();
 
 		final InputStream setupComponentPublicKeysPayloadInputStream = MixOfflineFacadeTest.class.getResourceAsStream(
 				"/" + MixOfflineFacadeTest.class.getSimpleName() + "/setupComponentPublicKeysPayload.json");
