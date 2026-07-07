@@ -5008,19 +5008,19 @@
 		105607
 	],
 	"electionEventContext": {
-		"electionEventId": "B66B55E21C3B0E5D7B60FC46BBE2B148",
+		"electionEventId": "57B5E9249B83F931DAD322766181685B",
 		"electionEventAlias": "Post_E2E_DEV",
 		"electionEventDescription": "Urnengang Template",
 		"verificationCardSetContexts": [
 			{
-				"verificationCardSetId": "13248B3C6FD5FC81CE6FF4C3C2EDE56D",
-				"verificationCardSetAlias": "vcs_516e2551-ee42-3401-9988-7dfebd0ac0c0",
-				"verificationCardSetDescription": "CH_Testurne1",
-				"ballotBoxId": "C046F22CBAD8ADB724E0981B5DEEF030",
+				"verificationCardSetId": "15B167BC9055CEA852AEC1C7DF170B85",
+				"verificationCardSetAlias": "vcs_ec1ce02e-9b9b-3756-8d99-5bfd68678f6b",
+				"verificationCardSetDescription": "CH_Testurne2",
+				"ballotBoxId": "DD2C9FFC0467522E834B1F161236E43F",
 				"ballotBoxStartTime": "2023-12-06T07:00:00",
 				"ballotBoxFinishTime": "2027-11-25T23:00:00",
 				"testBallotBox": true,
-				"numberOfEligibleVoters": 1,
+				"numberOfEligibleVoters": 5,
 				"gracePeriod": 900,
 				"primesMappingTable": {
 					"pTable": [
@@ -5467,25 +5467,7 @@
 							"encodedVotingOption": 919,
 							"semanticInformation": "ABSTENTION|PRESENTATION_GROUP_POSITION-2|ABSTENTION_POSITION-7",
 							"correctnessInformation": "C|nrw_test"
-						}
-					]
-				},
-				"domainsOfInfluence": [
-					"doid-ch1-mu"
-				]
-			},
-			{
-				"verificationCardSetId": "5898B90761A296F24EF00F324CF413D3",
-				"verificationCardSetAlias": "vcs_7228df42-9812-3434-a123-7af149a88672",
-				"verificationCardSetDescription": "CH_Testurne3",
-				"ballotBoxId": "08D4C5C020EDA1E17152186615070CFA",
-				"ballotBoxStartTime": "2023-12-06T07:00:00",
-				"ballotBoxFinishTime": "2027-11-25T23:00:00",
-				"testBallotBox": true,
-				"numberOfEligibleVoters": 5,
-				"gracePeriod": 900,
-				"primesMappingTable": {
-					"pTable": [
+						},
 						{
 							"actualVotingOption": "majorz_test|9bfe1f69-6d35-4966-b281-a5dc39655e3a|0",
 							"encodedVotingOption": 929,
@@ -5518,15 +5500,33 @@
 						}
 					]
 				},
-				"domainsOfInfluence": [
-					"doid-ct1-mu"
-				]
+				"electoralModelContext": {
+					"numberOfSelectionsVector": [
+						4,
+						7,
+						1
+					],
+					"domainsOfInfluence": [
+						"doid-ch1-mu",
+						"doid-ct1-mu"
+					],
+					"presentationGroupsVector": [
+						0,
+						1,
+						2
+					],
+					"abstentionGroupsVector": [
+						"AQ==",
+						"AQ==",
+						"AQ=="
+					]
+				}
 			},
 			{
-				"verificationCardSetId": "B0ACF003647E47BB541CBB2C3852E67D",
+				"verificationCardSetId": "45DD70B7D46D6A6F1ADAB3C18A68584B",
 				"verificationCardSetAlias": "vcs_88ac0932-b73a-3d2b-b04a-44a16176a5e9",
 				"verificationCardSetDescription": "CH_Testurne4",
-				"ballotBoxId": "AA1420F58DC4095CC560F1FB5CC20E3C",
+				"ballotBoxId": "E4E6E11B3624DA24ABB10C8EAB9BF96F",
 				"ballotBoxStartTime": "2023-12-06T07:00:00",
 				"ballotBoxFinishTime": "2027-11-25T23:00:00",
 				"testBallotBox": true,
@@ -5980,19 +5980,33 @@
 						}
 					]
 				},
-				"domainsOfInfluence": [
-					"doid-ch1-mu"
-				]
+				"electoralModelContext": {
+					"numberOfSelectionsVector": [
+						4,
+						7
+					],
+					"domainsOfInfluence": [
+						"doid-ch1-mu"
+					],
+					"presentationGroupsVector": [
+						0,
+						1
+					],
+					"abstentionGroupsVector": [
+						"AQ==",
+						"AQ=="
+					]
+				}
 			},
 			{
-				"verificationCardSetId": "FC39C716852886B0FDC09728C424BB28",
-				"verificationCardSetAlias": "vcs_ec1ce02e-9b9b-3756-8d99-5bfd68678f6b",
-				"verificationCardSetDescription": "CH_Testurne2",
-				"ballotBoxId": "7EEB0CD56CD54050DAD288D66460FFA7",
+				"verificationCardSetId": "93FF4C8FCAA9FD4E56B8A97C745375AB",
+				"verificationCardSetAlias": "vcs_516e2551-ee42-3401-9988-7dfebd0ac0c0",
+				"verificationCardSetDescription": "CH_Testurne1",
+				"ballotBoxId": "AA86C2AEF2A3B572AA1041A353147FC7",
 				"ballotBoxStartTime": "2023-12-06T07:00:00",
 				"ballotBoxFinishTime": "2027-11-25T23:00:00",
 				"testBallotBox": true,
-				"numberOfEligibleVoters": 5,
+				"numberOfEligibleVoters": 1,
 				"gracePeriod": 900,
 				"primesMappingTable": {
 					"pTable": [
@@ -6439,7 +6453,39 @@
 							"encodedVotingOption": 919,
 							"semanticInformation": "ABSTENTION|PRESENTATION_GROUP_POSITION-2|ABSTENTION_POSITION-7",
 							"correctnessInformation": "C|nrw_test"
-						},
+						}
+					]
+				},
+				"electoralModelContext": {
+					"numberOfSelectionsVector": [
+						4,
+						7
+					],
+					"domainsOfInfluence": [
+						"doid-ch1-mu"
+					],
+					"presentationGroupsVector": [
+						0,
+						1
+					],
+					"abstentionGroupsVector": [
+						"AQ==",
+						"AQ=="
+					]
+				}
+			},
+			{
+				"verificationCardSetId": "DB60B3E2E9765EE3283F532CEF897ED7",
+				"verificationCardSetAlias": "vcs_7228df42-9812-3434-a123-7af149a88672",
+				"verificationCardSetDescription": "CH_Testurne3",
+				"ballotBoxId": "190FC5091885B965748F688253271767",
+				"ballotBoxStartTime": "2023-12-06T07:00:00",
+				"ballotBoxFinishTime": "2027-11-25T23:00:00",
+				"testBallotBox": true,
+				"numberOfEligibleVoters": 5,
+				"gracePeriod": 900,
+				"primesMappingTable": {
+					"pTable": [
 						{
 							"actualVotingOption": "majorz_test|9bfe1f69-6d35-4966-b281-a5dc39655e3a|0",
 							"encodedVotingOption": 929,
@@ -6472,10 +6518,20 @@
 						}
 					]
 				},
-				"domainsOfInfluence": [
-					"doid-ch1-mu",
-					"doid-ct1-mu"
-				]
+				"electoralModelContext": {
+					"numberOfSelectionsVector": [
+						1
+					],
+					"domainsOfInfluence": [
+						"doid-ct1-mu"
+					],
+					"presentationGroupsVector": [
+						0
+					],
+					"abstentionGroupsVector": [
+						"AQ=="
+					]
+				}
 			}
 		],
 		"startTime": "2023-12-06T07:00:00",
@@ -7682,6 +7738,6 @@
 	},
 	"tenantId": "it",
 	"signature": {
-		"signatureContents": "a2Fmxq8UDGV+wee6cHQSjOyuS07lGg2r7bXQb9xdfgjnEiHKLjar/o/QD7rL+tuQdbHGRE64QIKE2U9oZSMc1J6FpDfl0wZxj8IJpA2IqNOVhSx+KM281XEckBQRTip/wA28CyaceaOKIjnWgftpxU4lyDrg01FUFp3N9VqrFlrk6CmTF6noNMhye2zyPIAxzMGAUWXrbdMtQdqDpsOSO8lhXu2E4rkQoSgqwkeAt+CyAH/ZlFyNbsqV0BEJBvw43ckD5EVxI3pCOw4ivciWIYocImYDBMVYW3HMFDoFQYIbfnDJQ5XXiIt6WetomDktUSgdiTZmAeMtRUTz9Njc7vRgcb6jrc9slTU76R3X+qrT7GLtyE/FILhKihztzGM51PUyecgIU1fyZ0kirRBbLu9d9uz94ZGvS0KFELXmvpy6eMv4ULZWAMl5v4qbL/Yb+96Z0+eUVL1K0DdWScBmQviSN41oSNo6qLZwT2NRCb5S/iEIh7ihh7r44xnFr6aT"
+		"signatureContents": "IbCGQcATvpNXnQ5W6oeh0kLCJ4xxRQ2d6dnm+w/MDkIHebqRVTA0UJS5tUUmFZ7J1Kv81pSlr3mR2CXZbwMymZLfEE7+iZuuR/UUVx1ziEklRblnCTFt+RAMa18BfQwmznY0NLccOOIP3opPVmpA3Z77oZqVOwJZ537nEy94LY5XRDVOGxMFM+k7zIzDBplz603TGJPvSNeJwJy6fVFR6JE+L1LMZQH0C7Hm0haOdjaZ1QU0agItRSw/8Y8teMirppRH5Hw7tREYT6h9Qm7XEyMLcHPhbcvcthIYSkxURBe7AzTpvOIV3wCrPDW8YwSCZQM09dP784xW/AS6TJk9p6v7JWzMnhDwTwOUw5d++skX/8PgOrQm7ePHrmSPyAS0j8W2S3GmHdSXNdDvoBEkaFkY0O6/05o405dzXvGpIcrunvVPVBOJtEyVfdLljpDteAe8EpZ3f9obrrm7ytbv/qZr/N+Kh4aqUqy9xiRM/LudIVDroCnGp7HrwxcngWwD"
 	}
 }
