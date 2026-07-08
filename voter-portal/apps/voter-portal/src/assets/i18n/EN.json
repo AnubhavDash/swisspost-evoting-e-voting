@@ -262,6 +262,7 @@
 	"candidateselection.candidateresult.selected": "Selected",
 	"candidateselection.candidateresult.selectedinanotherlist": "Selected in another list",
 	"candidateselection.candidateresult.selectionfull": "Maximum number of candidates already selected",
+	"candidateselection.candidateresult.preselected": "The candidate is already selected",
 	"candidateselection.candidateresult.noteligible": "Not selected in primary election",
 	"candidateselection.candidateresult.notselectable": "Not selectable",
 	"candidateselection.confirmation": "Confirm",

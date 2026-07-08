@@ -79,6 +79,8 @@ export class ChooseElectionComponent implements AfterContentInit {
 	readonly answerChanged = output<ElectionInformationAnswers>();
 
 	readonly candidates = signal<Candidate[]>([]);
+	readonly newCandidates = signal<Set<Candidate>>(new Set());
+	readonly newAccumulatedIndex = signal<number | null>(null);
 	readonly writeIns = signal<FormControl<string | null>[]>([]);
 
 	readonly emptyPositions = computed<EmptyPosition[]>(() =>
@@ -149,10 +151,22 @@ export class ChooseElectionComponent implements AfterContentInit {
 		this.focusElement('.btn-delete', '.btn-add');
 	}
 
+	markCandidateAnimated(candidate: Candidate, index: number): void {
+		this.newCandidates.update((set) => {
+			const next = new Set(set);
+			next.delete(candidate);
+			return next;
+		});
+		if (this.newAccumulatedIndex() === index) {
+			this.newAccumulatedIndex.set(null);
+		}
+	}
+
 	accumulateCandidate(index: number): void {
 		this.updateChosenCandidates((chosenCandidates) => {
 			chosenCandidates.splice(index, 0, chosenCandidates[index]);
 		});
+		this.newAccumulatedIndex.set(index);
 	}
 
 	deleteCandidate(index: number): void {
@@ -177,6 +191,9 @@ export class ChooseElectionComponent implements AfterContentInit {
 
 		componentInstance.electionInformation = this.electionInformation();
 		componentInstance.allowedCandidateIds = this.allowedCandidateIds();
+		componentInstance.alreadySelectedCandidates = new Set(
+			this.candidates().map((c) => c.candidateIdentification),
+		);
 
 		componentInstance.accumulationByCandidate.set(
 			this.candidates().reduce((map, candidate) => {
@@ -200,6 +217,8 @@ export class ChooseElectionComponent implements AfterContentInit {
 	 * Fills the candidate positions from the array of selected candidates
 	 */
 	applySelectedCandidates(candidates: Candidate[]): void {
+		const previousCandidates = new Set(this.candidates());
+
 		const emptyPositions = this.electionInformation().emptyList.emptyPositions;
 		const newChosenCandidates: ChosenCandidate[] = emptyPositions.map(
 			(_, index) => {
@@ -215,6 +234,11 @@ export class ChooseElectionComponent implements AfterContentInit {
 		this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
 			newChosenCandidates,
 		);
+
+		const newlyAdded = new Set(
+			this.candidates().filter((c) => !previousCandidates.has(c)),
+		);
+		this.newCandidates.set(newlyAdded);
 	}
 
 	private updateChosenCandidates(

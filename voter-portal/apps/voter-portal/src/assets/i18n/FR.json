@@ -261,6 +261,7 @@
 	"candidateselection.candidateresult.selected": "Sélectionné(e)",
 	"candidateselection.candidateresult.selectedinanotherlist": "Sélectionné(e) dans une autre liste",
 	"candidateselection.candidateresult.selectionfull": "Nombre maximal de candidats ou candidates sélectionnés atteint",
+	"candidateselection.candidateresult.preselected": "Ce candidat ou cette candidate est déjà sélectionné",
 	"candidateselection.candidateresult.noteligible": "Pas sélectionné dans l’élection principale",
 	"candidateselection.candidateresult.notselectable": "Pas sélectionable",
 	"candidateselection.confirmation": "Confirmer",
