@@ -203,6 +203,7 @@
 	"listandcandidates.chooselist.displaylistunions": "Mostra connessioni",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Scegliere una candidata o un candidato per la posizione {{positionOnList}}.",
 	"listandcandidates.change": "Modificare",
+	"listandcandidates.changelist": "Modificare la lista",
 	"listandcandidates.clear": "Cancellare",
 	"listandcandidates.changelistquestion.text": "Se cambia lista, l’attuale selezione dei candidati sarà annullata.",
 	"listandcandidates.changelistquestion.yes": "Cambia Lista",

@@ -203,6 +203,7 @@
 	"listandcandidates.chooselist.displaylistunions": "Show connections",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Choose candidate for position {{positionOnList}}",
 	"listandcandidates.change": "Change",
+	"listandcandidates.changelist": "Change list",
 	"listandcandidates.clear": "Clear",
 	"listandcandidates.changelistquestion.text": "If you change the list, all selected candidates will be cleared",
 	"listandcandidates.changelistquestion.yes": "Change List",

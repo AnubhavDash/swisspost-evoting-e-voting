@@ -89,6 +89,8 @@ export class ChooseElectionComponent implements AfterContentInit {
 		),
 	);
 
+	hasSelectedList = signal(false);
+
 	readonly candidateById = computed(() =>
 		this.electionInformation().candidates.reduce((map, candidate) => {
 			return map.set(candidate.candidateIdentification, candidate);
@@ -116,6 +118,8 @@ export class ChooseElectionComponent implements AfterContentInit {
 				this.electionInformation(),
 			);
 
+		this.hasSelectedList.set(this.electionInformation().lists.length === 0);
+
 		this.electionInformationAnswerFormGroup.valueChanges
 			.pipe(
 				startWith(this.electionInformationAnswerFormGroup.value),
@@ -129,13 +133,36 @@ export class ChooseElectionComponent implements AfterContentInit {
 
 				this.syncSelectionStateFromAnswer(electionInformationAnswer);
 			});
+
+		const chosenListControl =
+			this.electionInformationAnswerFormGroup.controls.chosenList;
+		if (chosenListControl) {
+			let isInitialEmission = true;
+			chosenListControl.controls.listIdentification.valueChanges
+				.pipe(
+					startWith(chosenListControl.controls.listIdentification.value),
+					takeUntilDestroyed(this.destroyRef),
+				)
+				.subscribe((listId) => {
+					if (
+						isInitialEmission &&
+						listId === this.electionInformation().emptyList.listIdentification
+					) {
+						this.hasSelectedList.set(false);
+					} else {
+						this.hasSelectedList.set(!!listId);
+					}
+
+					isInitialEmission = false;
+				});
+		}
 	}
 
 	showWriteInsFAQ(): void {
 		this.faqService.showFAQ(FAQSection.HowToUseWriteIns);
 	}
 
-	selectList(list: List | EmptyList | undefined): void {
+	selectList(list: List | EmptyList): void {
 		const { chosenList, chosenCandidates } =
 			this.electionInformationAnswerFormGroup.controls;
 
