@@ -2,7 +2,10 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
-<vp-answer [isActive]="!!chosenList()">
+<vp-answer
+	[isActive]="!!chosenList()"
+	[class.border-dashed]="!chosenListName()"
+>
 	<div class="row g-3 align-items-center justify-content-between">
 		<div class="col-12 col-sm-5">
 			<p class="mb-0 fs-inherit">
@@ -49,7 +52,11 @@
 		>
 			<button
 				(click)="openListSelectionModal()"
-				class="btn btn-link text-decoration-none"
+				class="btn"
+				[ngClass]="{
+					'btn-outline-dark': !chosenListName(),
+					'btn-link text-decoration-none': chosenListName(),
+				}"
 				type="button"
 			>
 				@if (chosenList()) {

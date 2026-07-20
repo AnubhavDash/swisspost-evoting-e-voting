@@ -22,6 +22,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
 	AccordionElectionComponent,
+	AnswerComponent,
 	ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
 import {
@@ -40,7 +41,6 @@ import { FAQSection } from 'libs/voter-portal/util-types/src/lib/faq-section';
 import { FormGroupFrom } from 'libs/voter-portal/util-types/src/lib/forms';
 import { startWith } from 'rxjs';
 import { ChooseElectionCandidateComponent } from '../choose-election-candidate/choose-election-candidate.component';
-import { ChooseElectionEmptyPositionComponent } from '../choose-election-empty-position/choose-election-empty-position.component';
 import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
 import { ChooseElectionWriteInComponent } from '../choose-election-write-in/choose-election-write-in.component';
 import { ChooseFormService } from '../choose-form.service';
@@ -51,6 +51,7 @@ import { ChooseFormService } from '../choose-form.service';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	providers: [ChooseFormService],
 	imports: [
+		AnswerComponent,
 		ReactiveFormsModule,
 		TranslatePipe,
 		TranslateTextPipe,
@@ -58,7 +59,6 @@ import { ChooseFormService } from '../choose-form.service';
 		AccordionElectionComponent,
 		ChooseElectionListComponent,
 		ChooseElectionCandidateComponent,
-		ChooseElectionEmptyPositionComponent,
 		ElectionCandidateGroupDirective,
 		ChooseElectionWriteInComponent,
 	],

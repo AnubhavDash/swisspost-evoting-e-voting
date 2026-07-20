@@ -69,12 +69,6 @@
 				@if (candidateGroups().length > 0) {
 					@for (group of candidateGroups(); track $index; let isLast = $last) {
 						@if (group.items().length > 0) {
-							@if (group.title(); as title) {
-								<p class="bg-body-secondary px-3 py-2 mt-3 mb-2 rounded fs-small">
-									{{ group.title() }}
-								</p>
-							}
-
 							<ng-container
 								[ngTemplateOutlet]="candidateGroupTemplate"
 								[ngTemplateOutletContext]="{

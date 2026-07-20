@@ -34,14 +34,16 @@
 				<div>
 					<!-- Placeholder for future "reinitiate to original list" button -->
 				</div>
-				<button
-					(click)="openCandidateSelectionModal()"
-					class="btn btn-link text-decoration-none"
-					type="button"
-				>
-					<vp-icon name="person-fill"></vp-icon>
-					{{ 'candidateselection.title' | translate }}
-				</button>
+				@if (emptyPositions().length > 0) {
+					<button
+						(click)="openCandidateSelectionModal()"
+						class="btn btn-link text-decoration-none"
+						type="button"
+					>
+						<vp-icon name="person-fill"></vp-icon>
+						{{ 'candidateselection.button' | translate }}
+					</button>
+				}
 			</div>
 		</ng-template>
 
@@ -53,7 +55,9 @@
 		>
 			<vp-choose-election-candidate
 				[candidate]="candidate"
-				[isNew]="newCandidates().has(candidate) || newAccumulatedIndex() === index"
+				[isNew]="
+					newCandidates().has(candidate) || newAccumulatedIndex() === index
+				"
 				[chosenCandidates]="candidates()"
 				[filledPositionCount]="filledPositionCount()"
 				[electionInformation]="electionInformation()"
@@ -78,17 +82,23 @@
 			/>
 		</ng-template>
 
-		<ng-template
-			vpElectionCandidateGroup
-			[title]="'listandcandidates.emptypositions.grouptitle' | translate"
-			[items]="emptyPositions()"
-			let-emptyPosition="item"
-		>
-			<vp-choose-election-empty-position
-				[emptyPosition]="emptyPosition"
-				[electionInformation]="electionInformation()"
-				(selectionRequested)="openCandidateSelectionModal()"
-			/>
-		</ng-template>
+		@if (emptyPositions().length > 0) {
+			<vp-answer class="d-flex border-dashed flex-row align-items-center">
+				<p class="flex-fill mb-0">
+					{{
+						'listandcandidates.emptypositions.availablecount'
+							| translate: { count: emptyPositions().length }
+					}}
+				</p>
+				<button
+					class="btn btn-outline-dark btn-add flex-shrink-0"
+					(click)="openCandidateSelectionModal()"
+					type="button"
+				>
+					<vp-icon name="person-plus-fill" />
+					{{ 'candidateselection.button' | translate }}
+				</button>
+			</vp-answer>
+		}
 	}
 </vp-accordion-election>
