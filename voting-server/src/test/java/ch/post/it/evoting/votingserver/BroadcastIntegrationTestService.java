@@ -148,4 +148,12 @@ public class BroadcastIntegrationTestService {
 			}
 		}
 	}
+
+	/**
+	 * Clears the queue of pending broadcast correlation ids. Used to isolate tests, as the correlation ids of a test that does not await all its
+	 * broadcasts (for example the mixing test that does not await the mix decrypt online broadcasts) would otherwise leak into the following tests.
+	 */
+	public void clearCorrelationQueue() {
+		correlationQueue.clear();
+	}
 }
