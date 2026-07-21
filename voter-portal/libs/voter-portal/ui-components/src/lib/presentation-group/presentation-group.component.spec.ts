@@ -12,7 +12,7 @@ import {
     HEADING_LEVEL,
     provideHeadingLevel,
 } from '@vp/shared-ui-components';
-import { mockTranslateText } from '@vp/shared-util-testing';
+import { mockTranslateText, MockStoreProvider } from '@vp/shared-util-testing';
 import {
     ElectionAnswers,
     PresentationGroup,
@@ -156,7 +156,7 @@ describe('PresentationGroupComponent', () => {
 				MockPipe(TranslateTextPipe, mockTranslateText),
 			],
 			imports: [MockDirective(NgbCollapse), NgTemplateOutlet],
-			providers: [provideHeadingLevel(3)],
+			providers: [provideHeadingLevel(3), MockStoreProvider()],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(TestingHost);
@@ -452,4 +452,3 @@ describe('PresentationGroupComponent', () => {
 		});
 	});
 });
-

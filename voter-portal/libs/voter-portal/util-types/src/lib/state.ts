@@ -8,6 +8,7 @@ import {
 import { BackendError } from './backend-error';
 import { ShortChoiceReturnCode } from './short-choice-return-code';
 import { VoterPortalConfig } from './voter-portal-config';
+import { AbstentionChoiceReturnCode } from './abstention-choice-return-codes';
 
 export const SHARED_FEATURE_KEY = 'sharedState';
 
@@ -22,6 +23,7 @@ export interface SharedState {
 	presentationGroups?: PresentationGroup[] | null;
 	writeInAlphabet?: string | null;
 	presentationGroupAnswers?: PresentationGroupAnswers[] | null;
+	abstentionChoiceReturnCodes?: AbstentionChoiceReturnCode[] | null;
 	shortChoiceReturnCodes?: ShortChoiceReturnCode[] | null;
 	confirmationKey?: string | null;
 	voteCastReturnCode?: string | null;

@@ -71,6 +71,7 @@ const stateReducer = createReducer(
 		isAuthenticated: false,
 		presentationGroups: null,
 		writeInAlphabet: null,
+		abstentionChoiceReturnCodes: null,
 		shortChoiceReturnCodes: null,
 		voteSentButNotCastInPreviousSession: false,
 		voteCastInPreviousSession: false,
@@ -94,15 +95,16 @@ const stateReducer = createReducer(
 	),
 	// Authentication, verification card state is SENT
 	on(
-		StartVotingActions.shortChoiceReturnCodesLoaded,
+		StartVotingActions.choiceReturnCodesLoaded,
 		(
 			state,
-			{ shortChoiceReturnCodes, presentationGroups, writeInAlphabet },
+			{ abstentionChoiceReturnCodes, shortChoiceReturnCodes, presentationGroups, writeInAlphabet },
 		) => ({
 			...state,
 			presentationGroups,
 			writeInAlphabet,
 			isAuthenticated: true,
+			abstentionChoiceReturnCodes,
 			shortChoiceReturnCodes,
 			presentationGroupAnswers: null,
 			error: null,
@@ -158,18 +160,21 @@ const stateReducer = createReducer(
 	})),
 	on(ReviewActions.sealVoteClicked, (state) => ({
 		...state,
+		abstentionChoiceReturnCodes: null,
 		shortChoiceReturnCodes: null,
 		loading: true,
 		error: null,
 	})),
-	on(ReviewActions.sealedVoteLoaded, (state, { shortChoiceReturnCodes }) => ({
+	on(ReviewActions.sealedVoteLoaded, (state, { shortChoiceReturnCodes, abstentionChoiceReturnCodes }) => ({
 		...state,
+		abstentionChoiceReturnCodes,
 		shortChoiceReturnCodes,
 		loading: false,
 		error: null,
 	})),
 	on(ReviewActions.sealedVoteLoadFailed, (state, { error }) => ({
 		...state,
+		abstentionChoiceReturnCodes: null,
 		shortChoiceReturnCodes: null,
 		loading: false,
 		error: error,
@@ -184,6 +189,7 @@ const stateReducer = createReducer(
 		voteCastReturnCode,
 		presentationGroups: null,
 		writeInAlphabet: null,
+		abstentionChoiceReturnCodes: null,
 		shortChoiceReturnCodes: null,
 		presentationGroupAnswers: null,
 		loading: false,

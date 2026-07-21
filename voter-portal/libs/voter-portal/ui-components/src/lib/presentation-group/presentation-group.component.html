@@ -2,6 +2,9 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
+@if (abstentionChoiceReturnCode()) {
+	<div>Abstention choice return code: {{abstentionChoiceReturnCode()}}</div>
+}
 @if (hasTitle()) {
 	<div
 		class="presentation-group-title"

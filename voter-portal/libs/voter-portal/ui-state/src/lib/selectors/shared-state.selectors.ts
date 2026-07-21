@@ -3,6 +3,7 @@
  */
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import {
+	AbstentionChoiceReturnCode,
 	CandidateShortChoiceReturnCode,
 	SHARED_FEATURE_KEY,
 	SharedState,
@@ -148,6 +149,11 @@ export const getShortChoiceReturnCodes = createSelector(
 	(state: SharedState) => state.shortChoiceReturnCodes,
 );
 
+export const getAbstentionChoiceReturnCodes = createSelector(
+	getSharedState,
+	(state: SharedState) => state.abstentionChoiceReturnCodes,
+);
+
 export const getVoteShortChoiceReturnCode = (questionIdentification: string) =>
 	createSelector(getShortChoiceReturnCodes, (shortChoiceReturnCodes) =>
 		shortChoiceReturnCodes
@@ -163,6 +169,24 @@ export const getVoteShortChoiceReturnCode = (questionIdentification: string) =>
 				(shortChoiceReturnCode) =>
 					shortChoiceReturnCode.questionIdentification ===
 					questionIdentification,
+			),
+	);
+
+export const getVoteAbstentionChoiceReturnCode = (presentationGroupIdentification: string) =>
+	createSelector(getAbstentionChoiceReturnCodes, (abstentionChoiceReturnCodes) =>
+		abstentionChoiceReturnCodes
+			?.filter(
+				(abstentionChoiceReturnCode) =>
+					'presentationGroupIdentification' in abstentionChoiceReturnCode,
+			)
+			.map(
+				(abstentionChoiceReturnCode) =>
+					abstentionChoiceReturnCode as AbstentionChoiceReturnCode,
+			)
+			.find(
+				(abstentionChoiceReturnCode) =>
+					abstentionChoiceReturnCode.presentationGroupIdentification ===
+					presentationGroupIdentification,
 			),
 	);
 

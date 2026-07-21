@@ -27,6 +27,8 @@ import { FormGroupFrom } from 'libs/voter-portal/util-types/src/lib/forms';
 import { of, switchMap } from 'rxjs';
 import { ABSTENTION_CONTROL } from '../abstention-control.token';
 import { AbstentionSwitchComponent } from '../abstention-switch/abstention-switch.component';
+import { getVoteAbstentionChoiceReturnCode } from '@vp/voter-portal-ui-state';
+import {Store} from "@ngrx/store";
 
 @Component({
 	selector: 'vp-presentation-group',
@@ -53,6 +55,7 @@ import { AbstentionSwitchComponent } from '../abstention-switch/abstention-switc
 export class PresentationGroupComponent {
 	private readonly parentLevel = inject(HEADING_LEVEL, { skipSelf: true });
 	private readonly level = inject(HEADING_LEVEL) as WritableSignal<number>;
+	private readonly store = inject(Store);
 
 	readonly group = input.required<PresentationGroup>();
 	readonly answers = input<FormGroupFrom<PresentationGroupAnswers>>();
@@ -78,6 +81,10 @@ export class PresentationGroupComponent {
 		),
 		{ initialValue: false },
 	);
+
+	readonly abstentionChoiceReturnCode = computed(() => this.store.selectSignal(
+		getVoteAbstentionChoiceReturnCode(this.group().presentationGroupIdentification),
+	)()?.abstentionChoiceReturnCode)
 
 	isContentHidden = false;
 

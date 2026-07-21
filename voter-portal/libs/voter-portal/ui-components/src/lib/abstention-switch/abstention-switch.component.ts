@@ -90,6 +90,7 @@ export class AbstentionSwitchComponent {
 
 		modalRef.result
 			.then(() => {
+				this.control().parent?.reset();
 				this.control().setValue(true);
 			})
 			.catch(() => {

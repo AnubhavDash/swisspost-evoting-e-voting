@@ -3,6 +3,7 @@
  */
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import {
+	AbstentionChoiceReturnCode,
 	BackendError,
 	ShortChoiceReturnCode,
 	Voter,
@@ -45,9 +46,10 @@ export const StartVotingActions = createActionGroup({
 			presentationGroups: PresentationGroup[];
 			writeInAlphabet: string;
 		}>(),
-		'Short Choice Return Codes Loaded': props<{
-			shortChoiceReturnCodes: ShortChoiceReturnCode[];
+		'Choice Return Codes Loaded': props<{
+			abstentionChoiceReturnCodes: AbstentionChoiceReturnCode[];
 			presentationGroups: PresentationGroup[];
+			shortChoiceReturnCodes: ShortChoiceReturnCode[];
 			writeInAlphabet: string;
 		}>(),
 		'Vote Cast Return Code Loaded': props<{ voteCastReturnCode: string }>(),
@@ -70,6 +72,7 @@ export const ReviewActions = createActionGroup({
 		'Seal Vote Canceled': emptyProps(),
 		'Sealed Vote Loaded': props<{
 			shortChoiceReturnCodes: ShortChoiceReturnCode[];
+			abstentionChoiceReturnCodes: AbstentionChoiceReturnCode[];
 		}>(),
 		'Sealed Vote Load Failed': props<{ error: BackendError }>(),
 	},

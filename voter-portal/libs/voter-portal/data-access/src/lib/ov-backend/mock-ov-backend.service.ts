@@ -3,16 +3,18 @@
  */
 import {RandomInt} from '@vp/shared-util-testing';
 import {
+	AbstentionChoiceReturnCode,
 	AuthenticateVoterResponse,
 	BackendError,
 	ErrorStatus,
+	SendVoteResponse,
 	ShortChoiceReturnCode,
 	VerificationCardState,
 	Voter,
 	VoterPortalConfig,
 } from '@vp/voter-portal-util-types';
-import {firstValueFrom, of} from 'rxjs';
-import {delay, map} from 'rxjs/operators';
+import {firstValueFrom, map, of} from 'rxjs';
+import {delay} from 'rxjs/operators';
 import {BackendService} from '@vp/voter-portal-data-access';
 import * as mockPresentationGroups from './mock-presentation-groups.json';
 import * as mockVoteTexts from './mock-vote-texts.json';
@@ -39,18 +41,21 @@ function throwBackendError(errorProperties: object) {
 
 class MockOvBackendService implements BackendService {
 	get presentationGroups(): PresentationGroup[] {
-		const presentationGroups = Array.from(mockPresentationGroups).map(pg => ({...pg})) as PresentationGroup[];
+		const presentationGroups = Array.from(mockPresentationGroups).map((pg) => ({
+			...pg,
+		})) as PresentationGroup[];
 		presentationGroups[0].votesTexts = Array.from(mockVoteTexts) as VoteTexts[];
 		presentationGroups[1].electionsTexts = Array.from(mockElectionTexts) as ElectionTexts[];
-		return presentationGroups as PresentationGroup[];
+		return presentationGroups;
 	}
 
 	get shortChoiceReturnCodes(): ShortChoiceReturnCode[] {
 		const shortChoiceReturnCodes: ShortChoiceReturnCode[] = [];
+		const presentationGroups = this.presentationGroups;
 
 		const texts: (VoteTexts | ElectionTexts)[] = [
-			...(this.presentationGroups?.flatMap(presentationGroup => presentationGroup.votesTexts) ?? []),
-			...(this.presentationGroups?.flatMap(presentationGroup => presentationGroup.electionsTexts) ?? []),
+			...presentationGroups.flatMap((presentationGroup) => presentationGroup.votesTexts),
+			...presentationGroups.flatMap((presentationGroup) => presentationGroup.electionsTexts),
 		];
 		texts.forEach((text) => {
 			if (isVoteTexts(text)) {
@@ -100,6 +105,27 @@ class MockOvBackendService implements BackendService {
 		return shortChoiceReturnCodes;
 	}
 
+	abstentionChoiceReturnCodes(presentationGroupAnswers?: PresentationGroupAnswers[]): AbstentionChoiceReturnCode[] {
+		// Use voter selection.
+		if (presentationGroupAnswers) {
+			return presentationGroupAnswers
+				.filter((presentationGroupAnswer) => presentationGroupAnswer.abstention)
+				.map((presentationGroupAnswer) => ({
+					presentationGroupIdentification: presentationGroupAnswer.presentationGroupIdentification,
+					abstentionChoiceReturnCode: generateId(6),
+				}));
+		}
+
+		// Randomly generate abstention choice return code when presentation group allows abstention.
+		return this.presentationGroups
+			.filter((presentationGroup) => presentationGroup.abstentionAllowed)
+			.filter(() => RandomInt(1) === 1)
+			.map((presentationGroup) => ({
+				presentationGroupIdentification: presentationGroup.presentationGroupIdentification,
+				abstentionChoiceReturnCode: generateId(6),
+			}));
+	}
+
 	get writeInAlphabet(): string {
 		return "# '(),-./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ¢ŠšŽžŒœŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ";
 	}
@@ -115,6 +141,7 @@ class MockOvBackendService implements BackendService {
 				presentationGroups: this.presentationGroups,
 				writeInAlphabet: this.writeInAlphabet,
 				shortChoiceReturnCodes: this.shortChoiceReturnCodes,
+				abstentionChoiceReturnCodes: this.abstentionChoiceReturnCodes(),
 			}).pipe(delay(500));
 
 			return firstValueFrom(verifyResponse$);
@@ -162,16 +189,13 @@ class MockOvBackendService implements BackendService {
 		return firstValueFrom(chooseResponse$);
 	}
 
-	async sendVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<ShortChoiceReturnCode[]> {
-		console.log(presentationGroupsAnswers);
-		const shortChoiceReturnCodes$ = of(this.shortChoiceReturnCodes).pipe(
-			delay(3000),
-			map((sendVoteResponse) => {
-				return sendVoteResponse;
-			}),
+	async sendVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<SendVoteResponse> {
+		return firstValueFrom(
+			of({
+				shortChoiceReturnCodes: this.shortChoiceReturnCodes,
+				abstentionChoiceReturnCodes: this.abstentionChoiceReturnCodes(presentationGroupsAnswers),
+			}).pipe(delay(3000)),
 		);
-
-		return firstValueFrom(shortChoiceReturnCodes$);
 	}
 
 	confirmVote(confirmationKey: string): Promise<string> {
