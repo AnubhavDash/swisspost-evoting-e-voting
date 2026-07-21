@@ -32,7 +32,16 @@
 		<ng-template #candidateHeaderTemplate>
 			<div class="d-flex justify-content-between">
 				<div>
-					<!-- Placeholder for future "reinitiate to original list" button -->
+					@if (canRestoreOriginalList()) {
+						<button
+							(click)="restoreOriginalList()"
+							class="btn btn-link text-decoration-none"
+							type="button"
+						>
+							<vp-icon name="arrow-counterclockwise"></vp-icon>
+							{{ 'listandcandidates.restoreoriginallist' | translate }}
+						</button>
+					}
 				</div>
 				@if (emptyPositions().length > 0) {
 					<button

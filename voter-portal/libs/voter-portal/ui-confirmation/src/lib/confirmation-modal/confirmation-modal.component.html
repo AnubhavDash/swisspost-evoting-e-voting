@@ -14,8 +14,8 @@
 <div class="modal-body">
 	@for (text of content; track text) {
 		<p
-				*vpTranslationList="text; key as paragraph"
-				[innerHTML]="paragraph | translate | richText"
+			*vpTranslationList="text; key as paragraph"
+			[innerHTML]="paragraph | translate | richText"
 		></p>
 	}
 </div>
@@ -35,5 +35,7 @@
 		{{ confirmLabel | translate }}
 	</button>
 
-	<button (click)="activeModal.close(false)" class="btn btn-link">{{ cancelLabel | translate }}</button>
+	<button (click)="activeModal.close(false)" class="btn btn-outline-dark">
+		{{ cancelLabel | translate }}
+	</button>
 </div>

@@ -18,8 +18,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
-import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
-import { FormGroupFrom } from '@vp/voter-portal-util-types';
+import { FormGroupFrom, ListSelectionMode } from '@vp/voter-portal-util-types';
 import {
 	ChosenList,
 	ElectionInformation,
@@ -29,7 +28,8 @@ import {
 	TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { startWith } from 'rxjs';
-import { filter } from 'rxjs/operators';
+import { ModalListChangeConfirmComponent } from '../modal-list-change-confirm/modal-list-change-confirm.component';
+import { ModalListSelectionModeComponent } from '../modal-list-selection-mode/modal-list-selection-mode.component';
 import { ModalListComponent } from '../modal-list/modal-list.component';
 
 @Component({
@@ -69,21 +69,53 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
 	private readonly modalService: NgbModal = inject(NgbModal);
 	private readonly destroyRef: DestroyRef = inject(DestroyRef);
-	private readonly confirmationService: ConfirmationService =
-		inject(ConfirmationService);
 
 	ngAfterContentInit(): void {
 		this.observeChosenListChange();
 	}
 
-	selectList(list: List | EmptyList): void {
+	selectList(
+		list: List | EmptyList,
+		listSelectionMode?: ListSelectionMode,
+	): void {
 		this.chosenListFormGroup().controls.listIdentification.setValue(
 			list.listIdentification,
 		);
-		this.listSelected.emit(list);
+
+		const preserveCandidates =
+			listSelectionMode === ListSelectionMode.AssignEmptyVotes;
+		if (!preserveCandidates) {
+			this.listSelected.emit(list);
+		}
 	}
 
 	openListSelectionModal(): void {
+		if (this.shouldOpenListSelectionModeModal()) {
+			this.openListSelectionModeModal();
+			return;
+		}
+
+		this.openListModal(undefined);
+	}
+
+	private openListSelectionModeModal(): void {
+		const modalRef = this.modalService.open(ModalListSelectionModeComponent, {
+			centered: true,
+			size: 'md',
+		});
+
+		modalRef.result
+			.then((listSelectionMode: ListSelectionMode) => {
+				this.openListModal(listSelectionMode);
+			})
+			.catch(() => {
+				/* do nothing when modal is dismissed */
+			});
+	}
+
+	private openListModal(
+		listSelectionMode: ListSelectionMode | undefined,
+	): void {
 		const modalOptions = {
 			fullscreen: 'lg',
 			size: 'lg',
@@ -99,12 +131,15 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
 		modalRef.result
 			.then((chosenList: List | EmptyList) => {
+				const skipConfirmModal =
+					listSelectionMode === ListSelectionMode.AssignEmptyVotes;
 				const showConfirmModal: boolean =
-					this.chosenList() !== undefined || this.filledPositionCount() > 0;
+					!skipConfirmModal &&
+					(this.chosenList() !== undefined || this.filledPositionCount() > 0);
 				if (showConfirmModal) {
 					this.confirmListChange(chosenList);
 				} else {
-					this.selectList(chosenList);
+					this.selectList(chosenList, listSelectionMode);
 				}
 			})
 			.catch(() => {
@@ -112,17 +147,38 @@ export class ChooseElectionListComponent implements AfterContentInit {
 			});
 	}
 
-	private confirmListChange(newList: List | EmptyList): void {
-		const changeModalConfig = {
-			content: 'listandcandidates.changelistquestion.text',
-			confirmLabel: 'listandcandidates.changelistquestion.yes',
-		};
+	private shouldOpenListSelectionModeModal(): boolean {
+		const { election } = this.electionInformation();
+		const hasSelectedList = this.chosenList() !== undefined;
+		// List selection mode should only appear if candidate spots open + election is proportional
+		return (
+			hasSelectedList &&
+			election.typeOfElection === 1 &&
+			this.filledPositionCount() < election.numberOfMandates
+		);
+	}
 
-		this.confirmationService
-			.confirm(changeModalConfig)
-			.pipe(filter((changeConfirmed) => changeConfirmed))
-			.subscribe(() => {
-				this.selectList(newList);
+	private confirmListChange(newList: List | EmptyList): void {
+		const modalRef = this.modalService.open(ModalListChangeConfirmComponent, {
+			centered: true,
+			size: 'md',
+		});
+
+		const listName =
+			'displayListLine1' in newList
+				? newList.displayListLine1
+				: newList.listDescription;
+
+		modalRef.componentInstance.listName = listName;
+
+		modalRef.result
+			.then((changeConfirmed: boolean) => {
+				if (changeConfirmed) {
+					this.selectList(newList);
+				}
+			})
+			.catch(() => {
+				/* do nothing when modal is dismissed */
 			});
 	}
 

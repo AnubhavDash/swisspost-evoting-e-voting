@@ -11,6 +11,7 @@ export * from './lib/faq-section';
 export * from './lib/cancel-mode';
 export * from './lib/forms';
 export * from './lib/header-config';
+export * from './lib/list-selection-mode';
 export * from './lib/nullable';
 export * from './lib/ov-api';
 export * from './lib/paths';

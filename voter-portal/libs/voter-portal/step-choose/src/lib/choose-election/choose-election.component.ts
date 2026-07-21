@@ -20,6 +20,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
+import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
 import {
 	AccordionElectionComponent,
 	AnswerComponent,
@@ -69,6 +70,7 @@ export class ChooseElectionComponent implements AfterContentInit {
 	});
 
 	private readonly chooseFormService = inject(ChooseFormService);
+	private readonly confirmationService = inject(ConfirmationService);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly faqService = inject(FAQService);
 	private readonly modalService = inject(NgbModal);
@@ -81,6 +83,8 @@ export class ChooseElectionComponent implements AfterContentInit {
 	readonly candidates = signal<Candidate[]>([]);
 	readonly newCandidates = signal<Set<Candidate>>(new Set());
 	readonly newAccumulatedIndex = signal<number | null>(null);
+	readonly selectedActualList = signal<List | EmptyList | undefined>(undefined);
+	readonly canRestoreOriginalList = signal(false);
 	readonly writeIns = signal<FormControl<string | null>[]>([]);
 
 	readonly emptyPositions = computed<EmptyPosition[]>(() =>
@@ -132,6 +136,7 @@ export class ChooseElectionComponent implements AfterContentInit {
 				this.answerChanged.emit(electionInformationAnswer);
 
 				this.syncSelectionStateFromAnswer(electionInformationAnswer);
+				this.syncSelectedListState(electionInformationAnswer);
 			});
 
 		const chosenListControl =
@@ -169,7 +174,31 @@ export class ChooseElectionComponent implements AfterContentInit {
 		chosenList?.reset(list);
 		if (list && 'candidatePositions' in list) {
 			chosenCandidates.reset(list?.candidatePositions);
+		} else {
+			// If empty list is selected, delete all chosen candidates
+			chosenCandidates.reset();
 		}
+	}
+
+	restoreOriginalList(): void {
+		const selectedActualList = this.selectedActualList();
+		if (!selectedActualList) return;
+
+		this.confirmationService
+			.confirm({
+				title: 'listandcandidates.restoreoriginallistquestion.title',
+				content: [
+					'listandcandidates.restoreoriginallistquestion.text',
+					'listandcandidates.restoreoriginallistquestion.confirm',
+				],
+				confirmLabel: 'listandcandidates.restoreoriginallistquestion.yes',
+				cancelLabel: 'common.cancel',
+			})
+			.subscribe((confirmed) => {
+				if (confirmed) {
+					this.selectList(selectedActualList);
+				}
+			});
 	}
 
 	removeWriteIn(writeIn: FormControl<string | null>): void {
@@ -319,6 +348,55 @@ export class ChooseElectionComponent implements AfterContentInit {
 		});
 
 		this.candidates.set(candidates);
+	}
+
+	private syncSelectedListState(
+		electionInformationAnswer: ElectionInformationAnswers,
+	): void {
+		const listId = electionInformationAnswer.chosenList?.listIdentification;
+		const electionInformation = this.electionInformation();
+		const selectedActualList =
+			listId === electionInformation.emptyList.listIdentification
+				? electionInformation.emptyList
+				: electionInformation.lists.find(
+						(list) => list.listIdentification === listId,
+					);
+
+		this.selectedActualList.set(selectedActualList);
+		// Show restore button only when a selected list exists and candidates differ from that list baseline.
+		this.canRestoreOriginalList.set(
+			!!selectedActualList &&
+				!this.hasSameCandidatesAsSelectedList(
+					selectedActualList,
+					electionInformationAnswer.chosenCandidates,
+				),
+		);
+	}
+
+	// Compare selected candidates with the selected list, considering order
+	private hasSameCandidatesAsSelectedList(
+		list: List | EmptyList,
+		chosenCandidates: ChosenCandidate[],
+	): boolean {
+		if ('candidatePositions' in list) {
+			const listCandidateIds = list.candidatePositions.map(
+				(candidatePosition) => candidatePosition.candidateIdentification,
+			);
+			const chosenCandidateIds = chosenCandidates
+				.map((chosenCandidate) => chosenCandidate.candidateIdentification)
+				.filter((candidateId): candidateId is string => !!candidateId);
+
+			if (listCandidateIds.length !== chosenCandidateIds.length) return false;
+
+			return listCandidateIds.every(
+				(candidateId, index) => chosenCandidateIds[index] === candidateId,
+			);
+		}
+
+		// For empty list, candidates match only if no candidate is selected
+		return chosenCandidates.every(
+			(chosenCandidate) => !chosenCandidate.candidateIdentification,
+		);
 	}
 
 	private focusElement(selector: string, fallbackSelector: string) {
