@@ -203,6 +203,7 @@
 	"listandcandidates.cleardisallowed.screenreader": "Las suandantas candidatas e ils suandants candidats èn vegnids allontanads da las elecziuns secundaras {{electionDescription}} perquai ch'els n'èn betg pli tschernids en las elecziuns primarias:",
 	"listandcandidates.chooselist.display": "Vista",
 	"listandcandidates.chooselist.displaylistunions": "Mussar colliaziuns",
+	"listandcandidates.chooselist.selected": "Actualmain tschernida",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Tscherner ina candidata u in candidat per la posiziun {{positionOnList}}.",
 	"listandcandidates.change": "Modifitgar",
 	"listandcandidates.changelist": "Modifitgar la glista",

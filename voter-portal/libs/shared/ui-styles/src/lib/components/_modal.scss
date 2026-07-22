@@ -28,6 +28,8 @@
 }
 
 .selection-modal {
+	max-width: 1700px;
+
 	@include app.media-breakpoint-up(lg) {
 		--ev-modal-margin: 1.5rem;
 		--ev-modal-width: calc(100vw - (2 * (var(--ev-modal-margin))));

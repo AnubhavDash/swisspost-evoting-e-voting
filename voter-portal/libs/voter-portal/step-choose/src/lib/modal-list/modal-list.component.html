@@ -128,40 +128,44 @@
 
 				<ul class="list-group list-group-flush">
 					@if (effectiveEmptyListPosition === 'START') {
-						<ng-container [ngTemplateOutlet]="emptyListTemplate"></ng-container>
+						<ng-container
+							[ngTemplateOutlet]="listTemplate"
+							[ngTemplateOutletContext]="{ list: emptyList }"
+						/>
 					}
 
 					@for (
 						list of filteredLists | sortBy: 'listOrderOfPrecedence';
 						track list.listIdentification
 					) {
+						<ng-container
+							[ngTemplateOutlet]="listTemplate"
+							[ngTemplateOutletContext]="{ list }"
+						/>
+					}
+
+					@if (effectiveEmptyListPosition === 'END') {
+						<ng-container
+							[ngTemplateOutlet]="listTemplate"
+							[ngTemplateOutletContext]="{ list: emptyList }"
+						/>
+					}
+
+					<ng-template #listTemplate let-list="list">
+						@let isSelected =
+							list.listIdentification === chosenList?.listIdentification;
+						@let wasPreviouslySelected =
+							list.listIdentification ===
+							previouslySelectedList?.listIdentification;
+
 						<li class="list-group-item">
 							<vp-modal-list-selector
 								[candidates]="candidates"
 								[list]="list"
 								[showDetails]="showDetails"
-								[isSelected]="
-									list.listIdentification === chosenList?.listIdentification
-								"
-								(selectedChange)="changeSelection(list)"
-							/>
-						</li>
-					}
-
-					@if (effectiveEmptyListPosition === 'END') {
-						<ng-container [ngTemplateOutlet]="emptyListTemplate"></ng-container>
-					}
-					<ng-template #emptyListTemplate>
-						<li class="list-group-item">
-							<vp-modal-list-selector
-								[candidates]="candidates"
-								[list]="emptyList"
-								[showDetails]="showDetails"
-								[isSelected]="
-									emptyList.listIdentification ===
-									chosenList?.listIdentification
-								"
-								(selectedChange)="changeSelection(emptyList)"
+								[isSelected]="isSelected"
+								[wasPreviouslySelected]="wasPreviouslySelected"
+								(selectedChange)="chosenList = list"
 							/>
 						</li>
 					</ng-template>
@@ -185,11 +189,7 @@
 	>
 		{{ 'common.cancel' | translate }}
 	</button>
-	<button
-		(click)="activeModal.close(chosenList)"
-		[disabled]="!chosenList"
-		class="btn btn-dark"
-	>
+	<button (click)="closeModal()" [disabled]="!chosenList" class="btn btn-dark">
 		{{ 'listselection.listresult.select' | translate }}
 	</button>
 </div>

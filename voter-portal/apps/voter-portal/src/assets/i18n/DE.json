@@ -203,6 +203,7 @@
 	"listandcandidates.cleardisallowed.screenreader": "Die folgenden Kandidatinnen bzw. Kandidaten wurden aus der Nebenwahl {{electionDescription}} entfernt, da sie in der Hauptwahl nicht mehr ausgewählt sind:",
 	"listandcandidates.chooselist.display": "Ansicht",
 	"listandcandidates.chooselist.displaylistunions": "Verbindungen anzeigen",
+	"listandcandidates.chooselist.selected": "Aktuell ausgewählt",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Einen Kandidaten oder eine Kandidatin an der Position {{positionOnList}} wählen.",
 	"listandcandidates.change": "Ändern",
 	"listandcandidates.changelist": "Liste ändern",

@@ -203,6 +203,7 @@
 	"listandcandidates.cleardisallowed.screenreader": "The following candidates were removed from the secondary election {{electionDescription}} since they are no longer selected in the primary election:",
 	"listandcandidates.chooselist.display": "View",
 	"listandcandidates.chooselist.displaylistunions": "Show connections",
+	"listandcandidates.chooselist.selected": "Currently selected",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Choose candidate for position {{positionOnList}}",
 	"listandcandidates.change": "Change",
 	"listandcandidates.changelist": "Change list",

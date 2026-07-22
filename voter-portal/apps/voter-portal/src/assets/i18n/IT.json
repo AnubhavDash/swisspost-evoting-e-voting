@@ -203,6 +203,7 @@
 	"listandcandidates.cleardisallowed.screenreader": "I/Le seguenti candidati/candidate sono stati/e rimossi/e dall'elezione secondaria {{electionDescription}} perché non sono più selezionati/e nell'elezione principale:",
 	"listandcandidates.chooselist.display": "Vista",
 	"listandcandidates.chooselist.displaylistunions": "Mostra connessioni",
+	"listandcandidates.chooselist.selected": "Attualmente selezionata",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Scegliere una candidata o un candidato per la posizione {{positionOnList}}.",
 	"listandcandidates.change": "Modificare",
 	"listandcandidates.changelist": "Modificare la lista",

@@ -202,6 +202,7 @@
 	"listandcandidates.cleardisallowed.screenreader": "Les candidat(e)s suivant(e)s ont été supprimé(e)s de l'élection secondaire {{electionDescription}} car ils/elles ne sont plus sélectionné(e)s dans l'élection principale :",
 	"listandcandidates.chooselist.display": "Vue",
 	"listandcandidates.chooselist.displaylistunions": "Afficher les connexions",
+	"listandcandidates.chooselist.selected": "Actuellement sélectionnée",
 	"listandcandidates.noteligibleinsecondary.screenreader": "Choisir un candidat ou une candidate pour la position {{positionOnList}}",
 	"listandcandidates.change": "Modifier",
 	"listandcandidates.changelist": "Modifier la liste",
