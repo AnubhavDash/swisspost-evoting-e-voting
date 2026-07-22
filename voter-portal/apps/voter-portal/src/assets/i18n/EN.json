@@ -109,6 +109,8 @@
 	"backenderror.BALLOT_BOX_ENDED.2": "Please contact {{config:support}} for further details.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.1": "Sorry, the Election has not started yet",
 	"backenderror.BALLOT_BOX_NOT_STARTED.2": "Please contact {{config:support}} for further details.",
+	"backenderror.BALLOT_BOX_MIXED.1": "The ballot box is already mixed.",
+	"backenderror.BALLOT_BOX_MIXED.2": "Please contact {{config:support}} in case of questions.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthdate": "Incorrect. You have {{retries}} attempts left. Review the key provided in your Voting Card and the date of birth and try again.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthyear": "Incorrect. You have {{retries}} attempts left. Review the key provided in your Voting Card and the year of birth and try again.",
 	"backenderror.EXTENDED_FACTOR_INVALID.egovtoken": "An authentication error has occurred. Please verify that you are using the correct voting card, then restart the voting process. If the problem persists, contact {{config:support}}.",

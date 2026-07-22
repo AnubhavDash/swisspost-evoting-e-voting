@@ -31,7 +31,7 @@
 	"abstentionSwitch.confirmation.selectionwillbelost": "Quai annullescha tut las selecziuns che vus avais fatgas.",
 	"abstentionSwitch.confirmation.doyouconfirm": "Vulais Vus propi confirmar questa non-participaziun?",
 	"abstentionSwitch.confirmation.content": "Quai annullescha tut vos sezs. Vulais Vus propi betg participar?",
-	"stepper.votingprogress": "Process da votaziun"
+	"stepper.votingprogress": "Process da votaziun",
 	"stepper.init": "Portal dad e-voting",
 	"stepper.legal-terms": "Disposiziuns legalas",
 	"stepper.start-voting": "Cumenzar cun la votaziun",
@@ -109,6 +109,8 @@
 	"backenderror.BALLOT_BOX_ENDED.2": "Contactai p.pl. {{config:support}} per ulteriurs detagls.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.1": "Perstgisai, il scrutini n’è betg anc averta",
 	"backenderror.BALLOT_BOX_NOT_STARTED.2": "Contactai p.pl. {{config:support}} per ulteriurs detagls.",
+	"backenderror.BALLOT_BOX_MIXED.1": "L’urna electronica è gia vegnida maschadada.",
+	"backenderror.BALLOT_BOX_MIXED.2": "Contactai p.pl. {{config:support}} en cas da dumondas.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthdate": "La data da naschientscha n’è betg correcta. Vus avais {{retries}} ulteriuras emprovas. La verifitgai p.pl. ed empruvai anc ina giada.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthyear": "L’onn da naschientscha n’è betg correct. Vus avais {{retries}} ulteriuras emprovas. Al verifitgai p.pl. ed empruvai anc ina giada.",
 	"backenderror.EXTENDED_FACTOR_INVALID.egovtoken": "Ina errur d’autentificaziun è succedida. Verifitgai p.pl. che Vus utilisais il correct attest da votar e recumenzai il process da votaziun. Sche il problem persista, contactai {{config:support}}.",

@@ -109,6 +109,8 @@
 	"backenderror.BALLOT_BOX_ENDED.2": "Bitte kontaktieren Sie {{config:support}} für weitere Details.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.1": "Der elektronische Urnengang ist noch nicht geöffnet.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.2": "Bitte kontaktieren Sie {{config:support}} für weitere Details.",
+	"backenderror.BALLOT_BOX_MIXED.1": "Die elektronische Urne wurde bereits gemischt.",
+	"backenderror.BALLOT_BOX_MIXED.2": "Bitte kontaktieren Sie {{config:support}} bei Fragen.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthdate": "Falsche Eingabe des Geburtsdatums. Sie haben noch {{retries}} Versuch(e). Überprüfen Sie Ihre Eingabe und versuchen Sie es erneut.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthyear": "Falsche Eingabe des Geburtsjahrs. Sie haben {{retries}} Versuch(e) übrig. Überprüfen Sie Ihre Eingabe und versuchen Sie es erneut.",
 	"backenderror.EXTENDED_FACTOR_INVALID.egovtoken": "Ein Authentifizierungsfehler ist aufgetreten. Bitte überprüfen Sie, ob Sie den richtigen Stimmrechtsausweis verwenden, und starten Sie den Stimmabgabeprozess erneut. Falls das Problem weiterhin besteht, kontaktieren Sie {{config:support}}.",

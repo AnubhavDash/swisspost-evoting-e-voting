@@ -108,6 +108,8 @@
 	"backenderror.BALLOT_BOX_ENDED.2": "Veuillez contacter {{config:support}} pour plus de détails.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.1": "L’urne électronique n’est pas encore ouverte.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.2": "Veuillez contacter {{config:support}} pour plus de détails.",
+	"backenderror.BALLOT_BOX_MIXED.1": "L’urne électronique a déjà été mélangée.",
+	"backenderror.BALLOT_BOX_MIXED.2": "Veuillez contacter {{config:support}} en cas de questions.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthdate": "Saisie incorrecte de votre date de naissance. Il vous reste {{retries}} tentatives. Veuillez la contrôler et réessayer.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthyear": "Saisie incorrecte de votre année de naissance. Il vous reste {{retries}} tentative(s). Veuillez la contrôler et réessayez.",
 	"backenderror.EXTENDED_FACTOR_INVALID.egovtoken": "Une erreur d’authentification est survenue. Veuillez vérifier que vous utilisez la bonne carte de vote, puis recommencer la procédure de vote. Si le problème persiste, contactez le {{config:support}}.",

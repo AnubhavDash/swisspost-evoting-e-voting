@@ -109,6 +109,8 @@
 	"backenderror.BALLOT_BOX_ENDED.2": "La preghiamo di contattare {{config:support}} per maggiori dettagli.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.1": "L’urna elettronica non è ancora aperta.",
 	"backenderror.BALLOT_BOX_NOT_STARTED.2": "La preghiamo di contattare {{config:support}} per maggiori dettagli.",
+	"backenderror.BALLOT_BOX_MIXED.1": "L’urna elettronica è già stata mescolata.",
+	"backenderror.BALLOT_BOX_MIXED.2": "La preghiamo di contattare {{config:support}} in caso di domande.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthdate": "Data di nascita errata. Ha a disposizione altri {{retries}} tentativi. La preghiamo di verificare i dati inseriti e riprovare.",
 	"backenderror.EXTENDED_FACTOR_INVALID.birthyear": "Anno di nascita errato. Ha ancora {{retries}} tentativo(i). La preghiamo di verificare i dati inseriti e riprovare.",
 	"backenderror.EXTENDED_FACTOR_INVALID.egovtoken": "Si è verificato un errore di autenticazione. Verifichi di utilizzare la carta di legittimazione corretta, poi riavvii la procedura di voto. Se il problema persiste, contatti {{config:support}}.",
