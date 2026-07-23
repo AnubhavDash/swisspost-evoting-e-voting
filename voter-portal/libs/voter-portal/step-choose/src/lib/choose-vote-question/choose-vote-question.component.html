@@ -1,7 +1,7 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-<h4
+<div
 	[id]="'question-' + question().questionIdentification"
 	[innerHTML]="
 		question().ballotQuestion.question
@@ -11,7 +11,7 @@
 	class="d-inline fs-inherit"
 >
 	This content will be replaced.
-</h4>
+</div>
 
 @if (chosenAnswerFormGroup) {
 	<div
