@@ -24,7 +24,7 @@
 		<crypto-primitives.version>1.6.0.1</crypto-primitives.version>
 		<direct-trust-tool.version>${project.version}</direct-trust-tool.version>
 		<domain.version>${project.version}</domain.version>
-		<e-voting-libraries.version>1.6.0.1</e-voting-libraries.version>
+		<e-voting-libraries.version>1.6.0.2-b1</e-voting-libraries.version>
 		<file-cryptor.version>${project.version}</file-cryptor.version>
 		<secure-data-manager.version>${project.version}</secure-data-manager.version>
 		<testdata.version>1.6.0.1</testdata.version>
@@ -35,7 +35,7 @@
 		<!-- PROD properties -->
 		<!-- version used to patch artemis brought in spring-boot-starter-artemis. Must be aligned with the message broker activemq-artemis version. -->
 		<artemis-jakarta-client.version>2.55.0</artemis-jakarta-client.version>
-		<bouncycastle.version>1.84</bouncycastle.version>
+		<bouncycastle.version>1.85</bouncycastle.version>
 		<caffeine.version>3.2.4</caffeine.version>
 		<flyway-core.version>12.11.0</flyway-core.version>
 		<guava.version>33.6.0-jre</guava.version>
