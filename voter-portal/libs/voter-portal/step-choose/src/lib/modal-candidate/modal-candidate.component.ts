@@ -23,6 +23,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import {
 	Candidate,
 	ElectionInformation,
@@ -222,9 +223,9 @@ export class ModalCandidateComponent implements AfterContentInit {
 
 				const matchesDisplayCandidateFilter =
 					!displayCandidateLine1 ||
-					candidateText
-						.toLowerCase()
-						.includes(displayCandidateLine1.toLowerCase());
+					normalizeForSearch(candidateText).includes(
+						normalizeForSearch(displayCandidateLine1),
+					);
 				const matchesOnlyChosenCandidatesFilter =
 					!chosenCandidatesOnly || candidateAccumulation > 0;
 

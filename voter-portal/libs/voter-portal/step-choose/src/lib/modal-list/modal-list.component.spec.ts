@@ -8,11 +8,11 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
-    MockElectionInformation,
-    MockList,
-    mockSortBy,
-    mockTranslateText,
-    RandomItem,
+	MockElectionInformation,
+	MockList,
+	mockSortBy,
+	mockTranslateText,
+	RandomItem,
 } from '@vp/shared-util-testing';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
@@ -86,6 +86,23 @@ describe('ModalListComponent', () => {
 		component.lists = [...component.lists, newList];
 
 		component.filter.controls.displayListLine1.setValue('Partei 01');
+
+		fixture.detectChanges();
+
+		expect(component.filteredLists.length).toEqual(1);
+	});
+
+	it('should filter lists ignoring accents and diacritics', () => {
+		const newList: List = MockList();
+		newList.displayListLine1 = {
+			DE: 'Grüne Søren',
+			FR: 'Grüne Søren',
+			IT: 'Grüne Søren',
+			RM: 'Grüne Søren',
+		};
+		component.lists = [newList];
+
+		component.filter.controls.displayListLine1.setValue('Grune Soren');
 
 		fixture.detectChanges();
 

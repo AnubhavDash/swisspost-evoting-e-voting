@@ -24,6 +24,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import { EmptyListPosition } from '@vp/voter-portal-util-types';
 import {
 	Candidate,
@@ -120,10 +121,9 @@ export class ModalListComponent implements OnInit {
 		this.filteredLists = this.lists.filter(
 			(list) =>
 				!displayListLine1 ||
-				this.translateTextPipe
-					.transform(list.displayListLine1)
-					.toLowerCase()
-					.includes(displayListLine1.toLowerCase()),
+				normalizeForSearch(
+					this.translateTextPipe.transform(list.displayListLine1),
+				).includes(normalizeForSearch(displayListLine1)),
 		);
 	}
 

@@ -125,6 +125,19 @@ describe('ModalCandidateComponent', () => {
 			expect(component.filteredCandidates()).toEqual([johnDoe]);
 		});
 
+		it('should filter candidates ignoring accents and diacritics', () => {
+			const gregoire = MockCandidate({
+				displayCandidateLine1: 'Grégoire Søren',
+			});
+			(component as any).sortedCandidates = [johnDoe, janeSmith, gregoire];
+
+			component.filters.controls.displayCandidateLine1.setValue(
+				'gregoire soren',
+			);
+
+			expect(component.filteredCandidates()).toEqual([gregoire]);
+		});
+
 		it('should filter candidates based on chosenCandidatesOnly', () => {
 			component.accumulationByCandidate.set(new Map([[johnDoe, 1]]));
 
