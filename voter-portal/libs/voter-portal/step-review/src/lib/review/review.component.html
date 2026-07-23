@@ -60,7 +60,7 @@
 				key as warningParagraph
 			"
 		>
-			<p [innerHTML]="warningParagraph | translate | richText"></p>
+			<p [innerHTML]="warningParagraph | translate | richText: { allowLinks: true }"></p>
 		</ng-container>
 	</div>
 </div>

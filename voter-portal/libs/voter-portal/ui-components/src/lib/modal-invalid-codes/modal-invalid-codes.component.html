@@ -9,7 +9,7 @@
 <div class="modal-body">
 	<p
 		*vpTranslationList="message; key as paragraph"
-		[innerHTML]="paragraph | translate | richText"
+		[innerHTML]="paragraph | translate | richText: { allowLinks: true }"
 	></p>
 </div>
 <div

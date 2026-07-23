@@ -15,7 +15,7 @@
 	@for (text of content; track text) {
 		<p
 			*vpTranslationList="text; key as paragraph"
-			[innerHTML]="paragraph | translate | richText"
+			[innerHTML]="paragraph | translate | richText: { allowLinks: true }"
 		></p>
 	}
 </div>

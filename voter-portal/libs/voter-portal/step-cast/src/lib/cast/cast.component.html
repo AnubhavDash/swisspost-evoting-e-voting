@@ -104,7 +104,7 @@
 					'cast.main.warning.voteiscast';
 					key as infoParagraph
 				"
-				[innerHTML]="infoParagraph | translate | richText"
+				[innerHTML]="infoParagraph | translate | richText: { allowLinks: true }"
 			></p>
 		</div>
 	</div>
