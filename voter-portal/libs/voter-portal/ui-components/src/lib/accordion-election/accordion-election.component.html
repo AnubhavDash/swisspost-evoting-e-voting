@@ -6,11 +6,11 @@
 <vp-accordion [disabled]="hasUserAbstained" [collapsed]="hasUserAbstained">
 	<ng-container title>
 		<span data-test="title">
-			<span class="fs-6 mb-1">
+			<span>
 				{{ electionInformation().election.electionDescription | translateText }}
 			</span>
 			@if (filledPositionCount() !== undefined) {
-				<small>
+				<small class="fs-6 fw-normal">
 					{{
 						'choose.candidates.subtitle'
 							| translate

@@ -10,7 +10,6 @@ vp-answer {
 	padding: map.get(app.$spacers, 3);
 	border: app.$input-border-width app.$border-style app.$input-border-color;
 	border-radius: app.$border-radius;
-	line-height: app.$line-height-sm;
 	user-select: none;
 
 	&,

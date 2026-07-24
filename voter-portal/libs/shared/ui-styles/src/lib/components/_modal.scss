@@ -1,6 +1,7 @@
 /*!
  * (c) Copyright 2026 Swiss Post Ltd.
  */
+@use 'sass:map';
 @use '../bootstrap-overrides' as app;
 @import 'bootstrap/scss/functions';
 
@@ -74,6 +75,8 @@
 	}
 
 	.selection-modal-filter-title {
+		display: flex;
+		align-items: center;
 		padding-block: 0.5rem;
 		font-size: 1rem;
 		margin-block: 0.5rem 1.25rem;
@@ -95,14 +98,18 @@
 	}
 
 	.selection-modal-filter-subtitle {
-		margin-block: 1.25rem 0.5rem;
+		margin-block: 1.5rem 0.75rem;
 		font-weight: app.$font-weight-bold;
 		font-size: 0.875rem;
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 
 		vp-icon {
 			margin-inline-end: 0.5rem;
+		}
+
+		label {
+			margin: 0;
 		}
 	}
 
@@ -150,6 +157,12 @@
 			flex: 1 1 auto;
 			height: auto;
 			min-height: 0;
+		}
+
+		h3 {
+			font-size: map.get(app.$font-sizes, 5);
+			font-weight: app.$font-weight-normal;
+			margin-block-start: app.$spacer;
 		}
 	}
 }

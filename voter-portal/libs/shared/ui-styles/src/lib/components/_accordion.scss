@@ -28,6 +28,8 @@
 
 .accordion-button {
 	color: app.$body-color !important;
+	font-size: map.get(app.$font-sizes, 4);
+	font-weight: app.$font-weight-bold;
 
 	&:not(.collapsed) {
 		box-shadow: none;

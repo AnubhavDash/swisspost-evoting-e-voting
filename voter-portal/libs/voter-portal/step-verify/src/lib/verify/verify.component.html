@@ -1,7 +1,7 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-<h1 class="mb-4 fs-inherit d-flex align-items-center">
+<h1 class="mb-4 fs-5 d-flex align-items-center">
 	<span aria-hidden="true" class="stepper-indicator">5</span>
 	{{ 'verify.main.verifyverificationcodes' | translate }}
 </h1>
@@ -15,13 +15,10 @@
 <h2>
 	{{ 'verify.main.checkcodes' | translate }}
 </h2>
-<p>
-	{{ 'verify.main.checkagainstvotingcard' | translate }}
-</p>
 
 <div class="section-title">
 	<vp-icon class="voting-card-symbol" name="voting-card-diamond" />
-	<h3 class="flex-fill m-0">{{ 'verify.main.choicecodes' | translate }}</h3>
+	<h3 class="flex-fill">{{ 'verify.main.choicecodes' | translate }}</h3>
 	<button
 		(click)="showFAQ(FAQSection.WhatAreChoiceReturnCodes)"
 		class="btn btn-link btn-faq"

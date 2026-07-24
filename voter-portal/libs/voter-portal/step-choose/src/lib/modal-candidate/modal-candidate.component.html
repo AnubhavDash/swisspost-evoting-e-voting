@@ -53,55 +53,49 @@
 								{{ 'candidateselection.namefilter.label' | translate }}
 							</label>
 
-							<div class="input-group mb-3">
-								<vp-clearable-input
-									buttonLabel="candidateselection.namefilter.clear"
-								>
-									<input
-										#searchInput="ngModel"
-										[ngModelOptions]="{ standalone: true }"
-										class="form-control"
-										id="candidate-search--term"
-										(input)="displayCandidateLine1.setValue(searchInput.value)"
-										(keydown.enter)="$event.stopPropagation()"
-										ngModel
-										placeholder="{{
-											'candidateselection.namefilter.search' | translate
-										}}"
-										type="text"
-									/>
-								</vp-clearable-input>
-							</div>
+							<vp-clearable-input
+								buttonLabel="candidateselection.namefilter.clear"
+							>
+								<input
+									#searchInput="ngModel"
+									[ngModelOptions]="{ standalone: true }"
+									class="form-control"
+									id="candidate-search--term"
+									(input)="displayCandidateLine1.setValue(searchInput.value)"
+									(keydown.enter)="$event.stopPropagation()"
+									ngModel
+									placeholder="{{
+										'candidateselection.namefilter.search' | translate
+									}}"
+									type="text"
+								/>
+							</vp-clearable-input>
 						</div>
 
 						<ng-container [formGroup]="filters">
 							@if (electionInformation.lists.length > 0) {
 								<div class="col-5 col-lg-12">
-									<div class="mb-3">
-										<label
-											class="selection-modal-filter-subtitle form-label"
-											for="candidate-filter--list"
-										>
-											<vp-icon name="list"></vp-icon>
-											{{ 'candidateselection.listfilter.label' | translate }}
-										</label>
-										<select
-											class="form-select"
-											formControlName="listIdentification"
-											id="candidate-filter--list"
-										>
-											<option [ngValue]="null">
-												{{
-													'candidateselection.listfilter.alllists' | translate
-												}}
+									<label
+										class="selection-modal-filter-subtitle form-label"
+										for="candidate-filter--list"
+									>
+										<vp-icon name="list"></vp-icon>
+										{{ 'candidateselection.listfilter.label' | translate }}
+									</label>
+									<select
+										class="form-select"
+										formControlName="listIdentification"
+										id="candidate-filter--list"
+									>
+										<option [ngValue]="null">
+											{{ 'candidateselection.listfilter.alllists' | translate }}
+										</option>
+										@for (list of electionInformation.lists; track list) {
+											<option [ngValue]="list.listIdentification">
+												{{ list.displayListLine1 | translateText }}
 											</option>
-											@for (list of electionInformation.lists; track list) {
-												<option [ngValue]="list.listIdentification">
-													{{ list.displayListLine1 | translateText }}
-												</option>
-											}
-										</select>
-									</div>
+										}
+									</select>
 								</div>
 							}
 
@@ -114,7 +108,7 @@
 										</span>
 									</h3>
 
-									<div class="form-check form-switch mb-3">
+									<div class="form-check form-switch my-3 my-lg-0">
 										<input
 											class="form-check-input"
 											formControlName="chosenCandidatesOnly"
@@ -161,7 +155,9 @@
 						@if (displayCandidateLine1.value) {
 							{{ 'candidateselection.searchresults.title' | translate }}
 						} @else {
-							{{ 'candidateselection.searchresults.title.nosearch' | translate }}
+							{{
+								'candidateselection.searchresults.title.nosearch' | translate
+							}}
 						}
 					</h2>
 
@@ -170,7 +166,7 @@
 							group of filteredCandidatesByList;
 							track group.list.listIdentification
 						) {
-							<h3 class="fw-normal mt-3">
+							<h3>
 								{{ group.list.displayListLine1 | translateText }}
 							</h3>
 							<ul class="list-group list-group-flush">

@@ -30,12 +30,12 @@
 
 	@if (hasSelectedList()) {
 		<ng-template #candidateHeaderTemplate>
-			<div class="d-flex justify-content-between">
+			<div class="d-flex justify-content-between mb-2">
 				<div>
 					@if (canRestoreOriginalList()) {
 						<button
 							(click)="restoreOriginalList()"
-							class="btn btn-link text-decoration-none"
+							class="btn btn-link text-decoration-none py-1"
 							type="button"
 						>
 							<vp-icon name="arrow-counterclockwise"></vp-icon>
@@ -46,7 +46,7 @@
 				@if (emptyPositions().length > 0) {
 					<button
 						(click)="openCandidateSelectionModal()"
-						class="btn btn-link text-decoration-none"
+						class="btn btn-link text-decoration-none py-1"
 						type="button"
 					>
 						<vp-icon name="person-fill"></vp-icon>

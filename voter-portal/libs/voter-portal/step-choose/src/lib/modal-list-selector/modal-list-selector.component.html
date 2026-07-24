@@ -1,45 +1,39 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-<vp-answer
-	class="d-flex gap-3 align-items-center"
-	[class.highlighted]="wasPreviouslySelected()"
->
-	<input
-		[checked]="isSelected()"
-		(change)="selectList()"
-		class="form-check-input flex-shrink-0 mt-1"
-		id="list-item--{{ list().listIdentification }}"
-		type="checkbox"
-	/>
+<vp-answer class="d-flex gap-3 align-items-center" [class.highlighted]="wasPreviouslySelected()">
+    <input
+        [checked]="isSelected()"
+        (change)="selectList()"
+        class="form-check-input flex-shrink-0 mt-1"
+        id="list-item--{{ list().listIdentification }}"
+        type="checkbox"
+    />
 
-	<div class="flex-fill">
-		<label
-			class="form-check-label"
-			for="list-item--{{ list().listIdentification }}"
-		>
-			{{ displayLabel() | translateText }}
-		</label>
+    <div class="flex-fill">
+        <label class="form-check-label" for="list-item--{{ list().listIdentification }}">
+            {{ displayLabel() | translateText }}
+        </label>
 
-		@if (regularList(); as regularList) {
-			<ul
-				class="list-unstyled text-muted m-0"
-				#collapse="ngbCollapse"
-				[ngbCollapse]="!showDetails()"
-			>
-				@if (regularList.displayListLine2; as displayListLine2) {
-					<li>{{ displayListLine2 | translateText }}</li>
-				}
-				@if (regularList.displayListLine3; as displayListLine3) {
-					<li>{{ displayListLine3 | translateText }}</li>
-				}
-			</ul>
-		}
-	</div>
+        @if (regularList(); as regularList) {
+            <ul
+                class="list-unstyled text-muted m-0"
+                #collapse="ngbCollapse"
+                [ngbCollapse]="!showDetails()"
+            >
+                @if (regularList.displayListLine2; as displayListLine2) {
+                    <li>{{ displayListLine2 | translateText }}</li>
+                }
+                @if (regularList.displayListLine3; as displayListLine3) {
+                    <li>{{ displayListLine3 | translateText }}</li>
+                }
+            </ul>
+        }
+    </div>
 
-	@if (wasPreviouslySelected()) {
-		<span class="badge badge-sm badge-previously-selected flex-shrink-0">
-			{{ 'listandcandidates.chooselist.selected' | translate }}
-		</span>
-	}
+    @if (wasPreviouslySelected()) {
+        <span class="badge badge-sm badge-previously-selected flex-shrink-0">
+            {{ 'listandcandidates.chooselist.selected' | translate }}
+        </span>
+    }
 </vp-answer>

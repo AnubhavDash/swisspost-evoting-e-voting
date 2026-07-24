@@ -22,7 +22,7 @@ import {
 
 @Component({
 	selector: 'vp-abstention-switch',
-	host: { class: 'form-check form-switch form-check-reverse fs-small mb-0' },
+	host: { class: 'form-check form-switch form-check-reverse m-0' },
 	imports: [ReactiveFormsModule, TranslatePipe, TranslateTextPipe],
 	templateUrl: './abstention-switch.component.html',
 })
