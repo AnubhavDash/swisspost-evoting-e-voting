@@ -64,7 +64,7 @@ export const MockElectionInformation = (
 		listUnions: [],
 		writeInPositions: writeInPositions,
 		implicitWriteInCandidates,
-		abstentionPositions: []
+		abstentionPositions: [],
 	};
 };
 
@@ -148,6 +148,7 @@ export const MockList = (
 export const MockCandidate = (
 	props: {
 		eligibility?: Eligibility;
+		position?: number;
 		displayCandidateLine1?: string;
 		displayCandidateLine2?: string;
 		displayCandidateLine3?: string;
@@ -160,6 +161,7 @@ export const MockCandidate = (
 		candidateIdentification: `candidateIdentification-${candidatePosition}`,
 		familyName: 'familyName',
 		callName: 'callName',
+		position: props.position ?? candidatePosition,
 		eligibility: props.eligibility ?? Eligibility.IMPLICIT,
 		displayCandidateLine1: props.displayCandidateLine1
 			? MockTranslatableText({ value: props.displayCandidateLine1 })

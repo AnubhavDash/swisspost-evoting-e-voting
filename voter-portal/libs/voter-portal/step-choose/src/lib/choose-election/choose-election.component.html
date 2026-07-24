@@ -64,15 +64,12 @@
 		>
 			<vp-choose-election-candidate
 				[candidate]="candidate"
-				[isNew]="
-					newCandidates().has(candidate) || newAccumulatedIndex() === index
-				"
 				[chosenCandidates]="candidates()"
 				[filledPositionCount]="filledPositionCount()"
 				[electionInformation]="electionInformation()"
+				[animatedEntry]="shouldAnimateCandidateEntry()"
 				(deleted)="deleteCandidate(index)"
 				(accumulated)="accumulateCandidate(index)"
-				(entryAnimated)="markCandidateAnimated(candidate, index)"
 			/>
 		</ng-template>
 

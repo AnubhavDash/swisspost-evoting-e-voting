@@ -20,12 +20,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
-import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
 import {
 	AccordionElectionComponent,
 	AnswerComponent,
 	ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
+import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
 import {
 	Candidate,
 	ChosenCandidate,
@@ -45,6 +45,16 @@ import { ChooseElectionCandidateComponent } from '../choose-election-candidate/c
 import { ChooseElectionListComponent } from '../choose-election-list/choose-election-list.component';
 import { ChooseElectionWriteInComponent } from '../choose-election-write-in/choose-election-write-in.component';
 import { ChooseFormService } from '../choose-form.service';
+
+function isInViewport(element: HTMLElement): boolean {
+	const rect = element.getBoundingClientRect();
+	return (
+		rect.top >= 0 &&
+		rect.left >= 0 &&
+		rect.bottom <= window.innerHeight &&
+		rect.right <= window.innerWidth
+	);
+}
 
 @Component({
 	selector: 'vp-choose-election',
@@ -81,19 +91,17 @@ export class ChooseElectionComponent implements AfterContentInit {
 	readonly answerChanged = output<ElectionInformationAnswers>();
 
 	readonly candidates = signal<Candidate[]>([]);
-	readonly newCandidates = signal<Set<Candidate>>(new Set());
-	readonly newAccumulatedIndex = signal<number | null>(null);
 	readonly selectedActualList = signal<List | EmptyList | undefined>(undefined);
 	readonly canRestoreOriginalList = signal(false);
 	readonly writeIns = signal<FormControl<string | null>[]>([]);
+	readonly shouldAnimateCandidateEntry = signal<boolean>(false);
+	readonly hasSelectedList = signal(false);
 
 	readonly emptyPositions = computed<EmptyPosition[]>(() =>
 		this.electionInformation().emptyList.emptyPositions.filter(
 			(_, index) => index >= this.filledPositionCount(),
 		),
 	);
-
-	hasSelectedList = signal(false);
 
 	readonly candidateById = computed(() =>
 		this.electionInformation().candidates.reduce((map, candidate) => {
@@ -192,7 +200,6 @@ export class ChooseElectionComponent implements AfterContentInit {
 					'listandcandidates.restoreoriginallistquestion.confirm',
 				],
 				confirmLabel: 'listandcandidates.restoreoriginallistquestion.yes',
-				cancelLabel: 'common.cancel',
 			})
 			.subscribe((confirmed) => {
 				if (confirmed) {
@@ -207,22 +214,10 @@ export class ChooseElectionComponent implements AfterContentInit {
 		this.focusElement('.btn-delete', '.btn-add');
 	}
 
-	markCandidateAnimated(candidate: Candidate, index: number): void {
-		this.newCandidates.update((set) => {
-			const next = new Set(set);
-			next.delete(candidate);
-			return next;
-		});
-		if (this.newAccumulatedIndex() === index) {
-			this.newAccumulatedIndex.set(null);
-		}
-	}
-
 	accumulateCandidate(index: number): void {
 		this.updateChosenCandidates((chosenCandidates) => {
 			chosenCandidates.splice(index, 0, chosenCandidates[index]);
 		});
-		this.newAccumulatedIndex.set(index);
 	}
 
 	deleteCandidate(index: number): void {
@@ -230,10 +225,20 @@ export class ChooseElectionComponent implements AfterContentInit {
 			chosenCandidates.splice(index, 1);
 		});
 
+		if (this.filledPositionCount() === 0) {
+			this.selectList(this.electionInformation().emptyList);
+		}
+
 		this.focusElement('.btn-delete', '.btn-add');
 	}
 
 	openCandidateSelectionModal() {
+		const { chosenCandidates } =
+			this.electionInformationAnswerFormGroup.controls;
+		const readonlyCandidates = chosenCandidates
+			.getRawValue()
+			.filter((c) => !!c.candidateIdentification);
+
 		const modalOptions = {
 			fullscreen: 'lg',
 			size: 'lg',
@@ -247,54 +252,31 @@ export class ChooseElectionComponent implements AfterContentInit {
 
 		componentInstance.electionInformation = this.electionInformation();
 		componentInstance.allowedCandidateIds = this.allowedCandidateIds();
-		componentInstance.alreadySelectedCandidates = new Set(
-			this.candidates().map((c) => c.candidateIdentification),
-		);
-
-		componentInstance.accumulationByCandidate.set(
-			this.candidates().reduce((map, candidate) => {
-				const numberOfMandates = map.get(candidate) ?? 0;
-				return map.set(candidate, numberOfMandates + 1);
-			}, new Map()),
-		);
+		componentInstance.readonlyCandidates = readonlyCandidates;
 
 		result
-			.then((selectedCandidates: Candidate[]) => {
-				if (selectedCandidates) {
-					this.applySelectedCandidates(selectedCandidates);
-				}
+			.then((addedCandidates: ChosenCandidate[]) => {
+				this.shouldAnimateCandidateEntry.set(true);
+				chosenCandidates.reset([...readonlyCandidates, ...addedCandidates]);
+
+				setTimeout(() => {
+					this.showNewCandidate();
+					this.shouldAnimateCandidateEntry.set(false);
+				});
 			})
 			.catch(() => {
 				/* do nothing when modal is dismissed */
 			});
 	}
 
-	/**
-	 * Fills the candidate positions from the array of selected candidates
-	 */
-	applySelectedCandidates(candidates: Candidate[]): void {
-		const previousCandidates = new Set(this.candidates());
-
-		const emptyPositions = this.electionInformation().emptyList.emptyPositions;
-		const newChosenCandidates: ChosenCandidate[] = emptyPositions.map(
-			(_, index) => {
-				const candidate = candidates[index];
-				return candidate
-					? {
-							candidateIdentification: candidate.candidateIdentification,
-						}
-					: ({} as ChosenCandidate);
-			},
+	private showNewCandidate(): void {
+		const animatedEl = this.electionAccordion()?.nativeElement.querySelector(
+			'.candidate-entry-animated',
 		);
 
-		this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
-			newChosenCandidates,
-		);
-
-		const newlyAdded = new Set(
-			this.candidates().filter((c) => !previousCandidates.has(c)),
-		);
-		this.newCandidates.set(newlyAdded);
+		if (animatedEl && !isInViewport(animatedEl)) {
+			animatedEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
 	}
 
 	private updateChosenCandidates(
