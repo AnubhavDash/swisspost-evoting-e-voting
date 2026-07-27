@@ -9,88 +9,98 @@ import {
 	inject,
 	input,
 	output,
-	signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
-import {
-	Candidate,
-	ElectionInformation,
-	TranslateTextPipe,
-} from 'e-voting-libraries-ui-kit';
+import { Candidate, ElectionInformation, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { ConfirmationService } from 'libs/voter-portal/ui-confirmation/src/lib/confirmation.service';
 
 @Component({
-	selector: 'vp-choose-election-candidate',
-	templateUrl: './choose-election-candidate.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [AnswerComponent, TranslateTextPipe, IconComponent, TranslatePipe],
+    selector: 'vp-choose-election-candidate',
+    templateUrl: './choose-election-candidate.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [AnswerComponent, TranslateTextPipe, IconComponent, TranslatePipe],
 })
 export class ChooseElectionCandidateComponent {
-	readonly electionInformation = input.required<ElectionInformation>();
-	readonly filledPositionCount = input.required<number>();
-	readonly chosenCandidates = input.required<Candidate[]>();
-	readonly candidate = input.required<Candidate>();
+    private readonly confirmationService = inject(ConfirmationService);
+    private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef, {
+        self: true,
+    });
 
-	readonly deleted = output<void>();
-	readonly accumulated = output<void>();
+    readonly electionInformation = input.required<ElectionInformation>();
+    readonly filledPositionCount = input.required<number>();
+    readonly chosenCandidates = input.required<Candidate[]>();
+    readonly candidate = input.required<Candidate>();
+    readonly animatedEntry = input.required<boolean>();
 
-	isStrikeAnimating = signal(false);
-	private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+    readonly deleted = output<void>();
+    readonly accumulated = output<void>();
 
-	readonly isAtMandateLimit = computed(() => {
-		return (
-			this.filledPositionCount() >=
-			this.electionInformation().election.numberOfMandates
-		);
-	});
+    readonly isAtMandateLimit = computed(() => {
+        return this.filledPositionCount() >= this.electionInformation().election.numberOfMandates;
+    });
 
-	readonly isAtAccumulationLimit = computed(() => {
-		const candidateAccumulation = this.chosenCandidates().filter(
-			(candidate) =>
-				candidate.candidateIdentification ===
-				this.candidate().candidateIdentification,
-		);
+    readonly isAtAccumulationLimit = computed(() => {
+        const candidateAccumulation = this.chosenCandidates().filter(
+            candidate =>
+                candidate.candidateIdentification === this.candidate().candidateIdentification,
+        );
 
-		return (
-			candidateAccumulation.length >=
-			this.electionInformation().election.candidateAccumulation
-		);
-	});
+        return (
+            candidateAccumulation.length >=
+            this.electionInformation().election.candidateAccumulation
+        );
+    });
 
-	readonly canAccumulateCandidate = computed(() => {
-		return !this.isAtMandateLimit() && !this.isAtAccumulationLimit();
-	});
+    readonly canAccumulateCandidate = computed(() => {
+        const isAccumulationAllowed = this.electionInformation().election.candidateAccumulation > 1;
+        return isAccumulationAllowed && !this.isAtMandateLimit() && !this.isAtAccumulationLimit();
+    });
 
-	readonly disabledAccumulationFeedback = computed(() => {
-		if (this.canAccumulateCandidate()) return null;
-		return {
-			id:
-				this.electionInformation().election.electionIdentification +
-				this.candidate().candidateIdentification +
-				'-accumulation-disabled-feedback',
-			text: this.isAtMandateLimit()
-				? 'listandcandidates.nomoreavailableseat.screenreader'
-				: 'listandcandidates.maxcumulreached.screenreader',
-		};
-	});
+    readonly disabledAccumulationFeedback = computed(() => {
+        if (this.canAccumulateCandidate()) return null;
+        return {
+            id:
+                this.electionInformation().election.electionIdentification +
+                this.candidate().candidateIdentification +
+                '-accumulation-disabled-feedback',
+            text: this.isAtMandateLimit()
+                ? 'listandcandidates.nomoreavailableseat.screenreader'
+                : 'listandcandidates.maxcumulreached.screenreader',
+        };
+    });
 
-	unselectCandidate() {
-		this.isStrikeAnimating.set(true);
+    unselectCandidate() {
+        if (
+            this.filledPositionCount() !==
+            this.electionInformation().election.minimalCandidateSelectionInList
+        ) {
+            this.emitDeletion();
+            return;
+        }
 
-		requestAnimationFrame(() => {
-			const strikable =
-				this.elementRef.nativeElement.querySelector<HTMLElement>(
-					'.strike-animation',
-				);
-			const animations = strikable?.getAnimations?.({ subtree: true }) ?? [];
+        this.confirmationService
+            .confirm({
+                title: 'listandcandidates.clearconfirm.title',
+                content: ['listandcandidates.clearconfirm.message'],
+                confirmLabel: 'listandcandidates.clearconfirm.confirm',
+            })
+            .subscribe(confirmed => {
+                if (confirmed) this.emitDeletion();
+            });
+    }
 
-			Promise.allSettled(animations.map((a: Animation) => a.finished)).then(
-				() => {
-					this.isStrikeAnimating.set(false);
-					this.deleted.emit();
-				},
-			);
-		});
-	}
+    private emitDeletion() {
+        const el = this.elementRef.nativeElement;
+        el.classList.add('candidate-exit-animated');
+        el.setAttribute('inert', '');
+
+        const animations = el.getAnimations();
+        Promise.allSettled(animations.map(a => a.finished)).then(() => {
+            el.classList.remove('candidate-exit-animated');
+            el.removeAttribute('inert');
+            this.deleted.emit();
+        });
+    }
 }
