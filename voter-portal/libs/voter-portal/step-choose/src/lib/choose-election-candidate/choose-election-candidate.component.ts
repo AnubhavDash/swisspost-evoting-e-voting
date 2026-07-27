@@ -54,7 +54,8 @@ export class ChooseElectionCandidateComponent {
     });
 
     readonly canAccumulateCandidate = computed(() => {
-        return !this.isAtMandateLimit() && !this.isAtAccumulationLimit();
+        const isAccumulationAllowed = this.electionInformation().election.candidateAccumulation > 1;
+        return isAccumulationAllowed && !this.isAtMandateLimit() && !this.isAtAccumulationLimit();
     });
 
     readonly disabledAccumulationFeedback = computed(() => {

@@ -5,20 +5,20 @@
 @use '../bootstrap-overrides' as app;
 
 .section-title {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: app.$spacer;
-	margin-bottom: app.$spacer;
-	padding: app.$spacer;
-	background-color: app.$gray-200;
-	border-radius: app.$border-radius;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: app.$spacer;
+    margin-bottom: app.$spacer;
+    padding: app.$accordion-button-padding-y app.$accordion-button-padding-x;
+    background-color: app.$gray-200;
+    border-radius: app.$border-radius;
 }
 
 .section-title > h3,
 h3:has(> .section-title) {
-	margin: 0;
-	font-size: map.get(app.$font-sizes, 5);
-	font-weight: app.$font-weight-normal;
+    margin: 0;
+    font-size: map.get(app.$font-sizes, 5);
+    font-weight: app.$font-weight-normal;
 }
