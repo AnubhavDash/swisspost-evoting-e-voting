@@ -3,7 +3,7 @@
  */
 
 import { AsyncPipe, UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
@@ -33,7 +33,12 @@ import { map, tap } from 'rxjs/operators';
 	],
 })
 export class HeaderComponent {
+	private static readonly MOBILE_MAX_WIDTH = 767.98;
+
 	readonly configuration = inject(ConfigurationService);
+	readonly navbarNav = viewChild.required('navbarNav', {
+		read: ElementRef<HTMLElement>,
+	});
 	private readonly store = inject(Store);
 	private readonly translate = inject(TranslateService);
 	private readonly faqService = inject(FAQService);
@@ -77,5 +82,33 @@ export class HeaderComponent {
 
 	showFAQ(): void {
 		this.faqService.showFAQ();
+	}
+
+	toggleNavigation(): void {
+		if (!this.isMobileViewport()) {
+			this.configuration.setMobileHeaderExpansion(0);
+			this.isCollapsed = !this.isCollapsed;
+			return;
+		}
+
+		const willOpen = this.isCollapsed;
+
+		if (willOpen) {
+			this.isCollapsed = false;
+
+			// Read target height after collapse classes are applied.
+			requestAnimationFrame(() => {
+				this.configuration.setMobileHeaderExpansion(
+					this.navbarNav().nativeElement.scrollHeight,
+				);
+			});
+		} else {
+			this.configuration.setMobileHeaderExpansion(0);
+			this.isCollapsed = true;
+		}
+	}
+
+	private isMobileViewport(): boolean {
+		return window.innerWidth <= HeaderComponent.MOBILE_MAX_WIDTH;
 	}
 }

@@ -6,7 +6,10 @@
 	<div
 		aria-hidden="true"
 		class="d-md-none"
-		[style]="{ height: configuration.headerHeight.mobile + 'px' }"
+		[style]="{
+			height: configuration.headerHeight.mobile + 'px',
+			transition: 'height 350ms ease-in-out',
+		}"
 	></div>
 	<div
 		aria-hidden="true"

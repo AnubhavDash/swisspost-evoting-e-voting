@@ -40,7 +40,7 @@
 			}
 		</div>
 		<button
-			(click)="isCollapsed = !isCollapsed"
+			(click)="toggleNavigation()"
 			[attr.aria-expanded]="!isCollapsed"
 			[attr.aria-label]="
 				(isCollapsed ? 'common.shownavigation' : 'common.hidenavigation')
@@ -54,6 +54,7 @@
 		</button>
 		<div
 			[(ngbCollapse)]="isCollapsed"
+			#navbarNav
 			class="navbar-collapse flex-grow-0"
 			id="navbarNav"
 		>
