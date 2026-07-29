@@ -156,7 +156,7 @@
 				"goTo": {
 					"1": "Go to Online-PC",
 					"2": "Go to Setup-PC",
-					"3": "Go to Online-PC",
+					"3": "Continue with the verification of the CCR proofs.",
 					"4": "Go to Online-PC",
 					"5": "Go to Tally-PC"
 				},
@@ -261,6 +261,8 @@
 			"verify": "Verify",
 			"instruction": "Please start the verification.",
 			"inProgress": "Verification in progress...",
+			"continueReady": "As soon as the verification has started, go to Online-PC.",
+			"continueProgress": "During the verification, you can continue the process in parallel.",
 			"processCompleted": "CCR exponentiation proofs have been successfully verified!",
 			"error": {
 				"DEFAULT": "The verification of the CCR exponentiation proofs has failed. Please try again."

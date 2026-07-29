@@ -10,6 +10,9 @@
 		<p onReady>
 			{{ 'verifyCcrExponentiationProofs.pageActions.instruction' | translate }}
 		</p>
+		<p onReady>
+			{{ 'verifyCcrExponentiationProofs.pageActions.continueReady' | translate }}
+		</p>
 		<button (click)="verify()" class="btn btn-primary" onReady type="button">
 			<i aria-hidden="true" class="bi bi-arrow-right-circle"></i>
 			{{ 'verifyCcrExponentiationProofs.pageActions.verify' | translate }}
@@ -24,6 +27,9 @@
 		<p onProgress>
 			{{ 'verifyCcrExponentiationProofs.pageActions.inProgress' | translate }}
 		</p>
+		<p onProgress>
+			{{ 'verifyCcrExponentiationProofs.pageActions.continueProgress' | translate }}
+		</p>
 		<p onError>
 			{{ 'verifyCcrExponentiationProofs.pageActions.error.' + pageActionsComponent.errorFeedbackCode | translate }}
 		</p>
@@ -36,4 +42,9 @@
 	</sdm-page-actions>
 
 	<sdm-progress/>
+	@if (isInProgress) {
+		<div class="my-5">
+			<img alt="Export and import" class="w-50 mx-auto d-block" src="assets/setup-online.gif">
+		</div>
+	}
 </sdm-page-title>

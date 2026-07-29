@@ -156,7 +156,7 @@
 				"goTo": {
 					"1": "Vai a Online-PC",
 					"2": "Vai a Setup-PC",
-					"3": "Vai a Online-PC",
+					"3": "Continuare con la verifica delle prove CCR.",
 					"4": "Vai a Online-PC",
 					"5": "Vai a Tally-PC"
 				},
@@ -261,6 +261,8 @@
 			"verify": "Verificare",
 			"instruction": "Si prega di avviare la verifica.",
 			"inProgress": "Verifica in corso...",
+			"continueReady": "Non appena la verifica è iniziata, andare a Online-PC.",
+			"continueProgress": "Durante la verifica, è possibile continuare il processo in parallelo.",
 			"processCompleted": "Le prove di esponenziazione CCR sono state verificate con successo!",
 			"error": {
 				"DEFAULT": "La verifica delle prove di esponenziazione CCR non è riuscita. Riprovare."

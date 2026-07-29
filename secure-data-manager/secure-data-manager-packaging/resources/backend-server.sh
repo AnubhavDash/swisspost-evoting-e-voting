@@ -78,5 +78,6 @@ elif [[ "$ACTION" == "shutdown" ]]; then
     kill -9 $PID
     if [[ "$USE_WINDOW" == "true" ]]; then
         pkill -f "xterm -e $STARTUP"
+        pkill -f "secure-data-manager-backend-runnable.jar"
     fi
 fi

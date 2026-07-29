@@ -50,7 +50,7 @@
 	<sdm-progress [displayMetrics]="false"/>
 </sdm-page-title>
 
-@if (isComplete) {
+@if (isComplete && exchangeIndex !== '3') {
 	<div class="my-5">
 		<img [src]="importToExportLaptop()" alt="Export and import" class="w-50 mx-auto d-block">
 	</div>

@@ -156,7 +156,7 @@
 				"goTo": {
 					"1": "Aller à Online-PC",
 					"2": "Aller à Setup-PC",
-					"3": "Aller à Online-PC",
+					"3": "Continuez avec la vérification des preuves CCR.",
 					"4": "Aller à Online-PC",
 					"5": "Aller à Tally-PC"
 				},
@@ -261,6 +261,8 @@
 			"verify": "Vérifier",
 			"instruction": "Veuillez démarrer la vérification.",
 			"inProgress": "Vérification en cours...",
+			"continueReady": "Dès que la vérification a démarré, allez à Online-PC.",
+			"continueProgress": "Pendant la vérification, vous pouvez continuer le processus en parallèle.",
 			"processCompleted": "Les preuves d'exponentiation CCR ont été vérifiées avec succès !",
 			"error": {
 				"DEFAULT": "La vérification des preuves d'exponentiation CCR a échoué. Veuillez réessayer."

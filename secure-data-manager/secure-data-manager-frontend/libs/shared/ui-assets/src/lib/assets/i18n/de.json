@@ -156,7 +156,7 @@
 				"goTo": {
 					"1": "Gehen Sie zum Online-PC",
 					"2": "Gehen Sie zum Setup-PC",
-					"3": "Gehen Sie zum Online-PC",
+					"3": "Fahren Sie mit der Überprüfung der CCR-Beweise fort.",
 					"4": "Gehen Sie zum Online-PC",
 					"5": "Gehen Sie zum Tally-PC"
 				},
@@ -261,6 +261,8 @@
 			"verify": "Überprüfen",
 			"instruction": "Bitte starten Sie die Überprüfung.",
 			"inProgress": "Überprüfung läuft...",
+			"continueReady": "Sobald die Überprüfung gestartet wurde, gehen Sie zum Online-PC.",
+			"continueProgress": "Während der Überprüfung können Sie den Prozess parallel fortsetzen.",
 			"processCompleted": "Die CCR-Exponentiationsbeweise wurden erfolgreich überprüft!",
 			"error": {
 				"DEFAULT": "Die Überprüfung der CCR-Exponentiationsbeweise ist fehlgeschlagen. Bitte versuchen Sie es erneut."
