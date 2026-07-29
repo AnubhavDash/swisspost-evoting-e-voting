@@ -5,10 +5,6 @@
 	"description": "Send vote request payload sent by the voting-client.",
 	"type": "object",
 	"properties": {
-		"contextIds": {
-			"$ref": "https://evoting.ch/evotinglibraries/common/ContextIds.schema.json",
-			"description": "The identifiers of the verification card's election event context."
-		},
 		"encryptionGroup": {
 			"$ref": "https://evoting.ch/evotinglibraries/mixnet/GqGroup.schema.json",
 			"description": "The encryption group of the election event."
@@ -28,7 +24,6 @@
 		}
 	},
 	"required": [
-		"contextIds",
 		"encryptionGroup",
 		"encryptedVerifiableVote",
 		"encryptedAbstentionVector",

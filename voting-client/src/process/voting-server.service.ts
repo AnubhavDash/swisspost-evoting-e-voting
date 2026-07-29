@@ -45,10 +45,10 @@ export class VotingServerService {
 
 		// Prepare endpoint
 		const sendVoteEndpoint: string = this.getSendVoteEndpoint(
-			sendVoteRequestPayload.contextIds.electionEventId,
-			sendVoteRequestPayload.contextIds.verificationCardSetId,
+			sendVoteRequestPayload.encryptedVerifiableVote.contextIds.electionEventId,
+			sendVoteRequestPayload.encryptedVerifiableVote.contextIds.verificationCardSetId,
 			sendVoteRequestPayload.authenticationChallenge.derivedVoterIdentifier,
-			sendVoteRequestPayload.contextIds.verificationCardId
+			sendVoteRequestPayload.encryptedVerifiableVote.contextIds.verificationCardId
 		);
 
 		return this.postRequest(sendVoteEndpoint, sendVoteRequestPayload);

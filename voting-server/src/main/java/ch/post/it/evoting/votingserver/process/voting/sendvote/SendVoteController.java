@@ -76,7 +76,7 @@ public class SendVoteController {
 		validateUUID(verificationCardId);
 		checkNotNull(sendVotePayload);
 
-		final ContextIds contextIds = sendVotePayload.contextIds();
+		final ContextIds contextIds = sendVotePayload.encryptedVerifiableVote().contextIds();
 		LOGGER.debug("Received request to retrieve short Choice Return Codes. [contextIds: {}, credentialId: {}]", contextIds, credentialId);
 
 		// Cross validate ids.

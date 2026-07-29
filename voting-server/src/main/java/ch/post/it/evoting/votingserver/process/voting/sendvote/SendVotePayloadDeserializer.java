@@ -12,7 +12,6 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ValueDeserializer;
 
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
 import ch.post.it.evoting.evotinglibraries.domain.mapper.EncryptionGroupUtils;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
@@ -23,8 +22,6 @@ public class SendVotePayloadDeserializer extends ValueDeserializer<SendVotePaylo
 	public SendVotePayload deserialize(final JsonParser jsonParser, final DeserializationContext deserializationContext) {
 
 		final JsonNode node = validate(jsonParser.readValueAsTree(), SEND_VOTE_PAYLOAD_SCHEMA);
-
-		final ContextIds contextIds = deserializationContext.readTreeAsValue(node.get("contextIds"), ContextIds.class);
 
 		final JsonNode encryptionGroupNode = node.get("encryptionGroup");
 		final GqGroup encryptionGroup = EncryptionGroupUtils.getEncryptionGroup(deserializationContext, encryptionGroupNode);
@@ -39,7 +36,7 @@ public class SendVotePayloadDeserializer extends ValueDeserializer<SendVotePaylo
 		final AuthenticationChallenge authenticationChallenge = deserializationContext.readTreeAsValue(node.get("authenticationChallenge"),
 				AuthenticationChallenge.class);
 
-		return new SendVotePayload(contextIds, encryptionGroup, encryptedVerifiableVote, encryptedAbstentionVector, authenticationChallenge);
+		return new SendVotePayload(encryptionGroup, encryptedVerifiableVote, encryptedAbstentionVector, authenticationChallenge);
 	}
 
 }

@@ -50,14 +50,12 @@ export interface EncryptedVerifiableVote {
 }
 
 /**
- * @property {ContextIds} contextIds - the context identifiers.
  * @property {string} encryptionGroup - the serialized encryption group.
  * @property {EncryptedVerifiableVote} encryptedVerifiableVote - the encrypted verifiable vote.
  * @property {string} encryptedAbstentionVector - the encrypted abstention vector.
  * @property {AuthenticationChallenge} authenticationChallenge - the authentication challenge.
  */
 export interface SendVoteRequestPayload {
-	contextIds: ContextIds;
 	encryptionGroup: string;
 	encryptedVerifiableVote: EncryptedVerifiableVote;
 	encryptedAbstentionVector: string

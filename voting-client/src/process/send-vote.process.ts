@@ -134,11 +134,6 @@ export class SendVoteProcess {
 		const voterAuthenticationData: VoterAuthenticationData = this.sessionService.voterAuthenticationData();
 
 		return {
-			contextIds: {
-				electionEventId: voterAuthenticationData.electionEventId,
-				verificationCardSetId: voterAuthenticationData.verificationCardSetId,
-				verificationCardId: voterAuthenticationData.verificationCardId
-			},
 			encryptionGroup: JSON.parse(serializedEncryptionGroup),
 			encryptedVerifiableVote: {
 				contextIds: {

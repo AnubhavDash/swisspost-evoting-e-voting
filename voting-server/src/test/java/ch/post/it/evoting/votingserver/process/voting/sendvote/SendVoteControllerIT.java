@@ -265,7 +265,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 		final AuthenticationChallenge authenticationChallenge = new AuthenticationChallenge(credentialId, derivedAuthenticationChallenge,
 				authenticationNonce);
 
-		return new SendVotePayload(contextIds, gqGroup, encryptedVerifiableVote, encryptedAbstentionVector, authenticationChallenge);
+		return new SendVotePayload(gqGroup, encryptedVerifiableVote, encryptedAbstentionVector, authenticationChallenge);
 	}
 
 	private EncryptedVerifiableVote genEncryptedVerifiableVote(final ElGamalGenerator elGamalGenerator, final ContextIds contextIds) {
