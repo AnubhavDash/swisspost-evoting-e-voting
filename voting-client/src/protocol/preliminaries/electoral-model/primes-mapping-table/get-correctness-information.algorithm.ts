@@ -35,8 +35,8 @@ export function getCorrectnessInformation(primesMappingTable: PrimesMappingTable
 	const n: number = pTable.size;
 
 	// Require.
-	checkArgument(0 <= m_prime, `The size of the actual voting options must be greater than or equal to zero. [m_prime: ${m_prime}]`);
-	checkArgument(m_prime <= n, `The size of the actual voting options must be smaller or equal to the size of the primes mapping table. [m_prime: ${m_prime}, n: ${n}]`);
+	checkArgument(0 <= m_prime, () => `The size of the actual voting options must be greater than or equal to zero. [m_prime: ${m_prime}]`);
+	checkArgument(m_prime <= n, () => `The size of the actual voting options must be smaller or equal to the size of the primes mapping table. [m_prime: ${m_prime}, n: ${n}]`);
 	const pTable_v_vector: string[] = pTable.elements.map(entry => entry.actualVotingOption);
 	checkArgument(v_prime_vector.every(elem => pTable_v_vector.includes(elem)), "Each actual voting option must be part of the pTable.");
 	checkArgument(new Set(v_prime_vector).size === m_prime, "All actual voting options must be distinct.");

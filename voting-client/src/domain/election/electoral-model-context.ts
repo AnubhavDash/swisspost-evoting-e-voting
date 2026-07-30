@@ -48,15 +48,15 @@ export class ElectoralModelContext {
 
 		const t: number = numberOfSelectionsVector.size;
 		checkArgument(t == presentationGroupsVector.size,
-			`The size of the number of selections vector and the size of the presentation groups vector must be equal. [numberOfSelectionsVectorSize: ${t}, presentationGroupsVectorSize: ${presentationGroupsVector.size}]`,);
+			() => `The size of the number of selections vector and the size of the presentation groups vector must be equal. [numberOfSelectionsVectorSize: ${t}, presentationGroupsVectorSize: ${presentationGroupsVector.size}]`,);
 		checkArgument(domainsOfInfluence.length <= t,
-			`The size of the domains of influence must be smaller or equal to t. [domainsOfInfluenceSize: ${domainsOfInfluence.length}, t: ${t}].`);
+			() => `The size of the domains of influence must be smaller or equal to t. [domainsOfInfluenceSize: ${domainsOfInfluence.length}, t: ${t}].`);
 		checkArgument(domainsOfInfluence.length > 0, "The domains of influence must not be empty.");
 
 		const eta: number = abstentionGroupsVector.size;
 		const lastElement = presentationGroupsVector.values.get(presentationGroupsVector.size -1);
 		checkArgument(eta - 1 == lastElement,
-			`The last element of the presentation groups vector must be equal to the size of the abstention groups vector - 1. [presentationGroupsLastElement: ${lastElement}, abstentionGroupsVectorSize - 1: ${eta - 1}]`);
+			() => `The last element of the presentation groups vector must be equal to the size of the abstention groups vector - 1. [presentationGroupsLastElement: ${lastElement}, abstentionGroupsVectorSize - 1: ${eta - 1}]`);
 	}
 
 	get numberOfSelectionsVector(): NumberOfSelectionsVector {

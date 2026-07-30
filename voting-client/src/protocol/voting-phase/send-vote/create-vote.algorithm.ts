@@ -81,7 +81,7 @@ export async function createVote(
 	const v_id_hat: ImmutableArray<string> = checkNotNull(selectedActualVotingOptions).map(selectedActualVotingOption => validateActualVotingOption(selectedActualVotingOption));
 	const s_id_hat: ImmutableArray<string> = checkNotNull(selectedWriteIns);
 	checkArgument(s_id_hat.every(s_i_hat => !s_i_hat.includes(LATIN_ALPHABET.get(0))),
-		`All selected write-in options must not contain the rank 0 character. [rank 0 character: ${LATIN_ALPHABET.get(0)}]`);
+        () => `All selected write-in options must not contain the rank 0 character. [rank 0 character: ${LATIN_ALPHABET.get(0)}]`);
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.split('').every(char => LATIN_ALPHABET.includes(char))),
 		"All characters in each selected write-in option must be in A_latin alphabet.");
 	const a_id_hat: GroupVector<ZqElement, ZqGroup> = checkNotNull(selectedAbstentions);
@@ -117,7 +117,7 @@ export async function createVote(
 			JSON.stringify(v_id_hat_intersection_v_a) === JSON.stringify(v_a);
 	}), "The selected actual voting options contain an invalid combination of abstention voting options.");
 	const k: number = s_id_hat.length;
-	checkArgument(k <= delta - 1, `There must be at most delta - 1 selected write-ins. [k: ${k}, delta: ${delta}]`);
+	checkArgument(k <= delta - 1, () => `There must be at most delta - 1 selected write-ins. [k: ${k}, delta: ${delta}]`);
 	checkArgument(s_id_hat.every(s_i_hat => s_i_hat.length < l_w), "All selected write-in options must be strictly smaller than l_w.")
 
 	// Operation.

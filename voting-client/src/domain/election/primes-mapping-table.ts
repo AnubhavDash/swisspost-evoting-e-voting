@@ -28,7 +28,7 @@ export class PrimesMappingTable {
 		this.pTableInternal = checkNotNull(pTable);
 		checkArgument(this.pTableInternal.size !== 0, "The primes mapping table cannot be empty.");
 		checkArgument(this.pTableInternal.size <= MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS,
-			`The primes mapping table cannot have more elements than the maximum supported number of voting options. [n: ${this.pTableInternal.size}, n_sup: ${MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS}]`
+            () => `The primes mapping table cannot have more elements than the maximum supported number of voting options. [n: ${this.pTableInternal.size}, n_sup: ${MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS}]`
 		);
 	}
 

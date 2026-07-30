@@ -53,7 +53,7 @@ export function validateActualVotingOption(actualVotingOption: string): string {
 
 	const identifications: string[] = actualVotingOption.split(ACTUAL_VOTING_OPTION_DELIMITER, -1);
 	checkArgument(identifications.length === 2 || identifications.length === 3,
-		`The actual voting option should be either two or three identifications concatenated using ${ACTUAL_VOTING_OPTION_DELIMITER}.`);
+        () => `The actual voting option should be either two or three identifications concatenated using ${ACTUAL_VOTING_OPTION_DELIMITER}.`);
 	identifications.forEach(identification => validateXsToken(identification));
 	if (identifications.length === 3) {
 		const candidateAccumulation: number = Number(identifications[2]);
@@ -84,12 +84,12 @@ export function validateSemanticInformation(semanticInformation: string): string
 	validateNonBlankUCS(semanticInformation);
 
 	const information: string[] = semanticInformation.split(SEMANTIC_INFORMATION_DELIMITER, -1);
-	checkArgument(information.length >= 2, `The semantic information should be at least 2 strings concatenated using ${SEMANTIC_INFORMATION_DELIMITER}.`);
+	checkArgument(information.length >= 2, () => `The semantic information should be at least 2 strings concatenated using ${SEMANTIC_INFORMATION_DELIMITER}.`);
 
 	const isValidPrefix: boolean = Object.values(VotingOptionType)
 		.filter(votingOptionType => information[0] === votingOptionType)
 		.length === 1
-	checkArgument(isValidPrefix, `The semantic information prefix is not valid. [semanticInformation: ${semanticInformation}]`)
+	checkArgument(isValidPrefix, () => `The semantic information prefix is not valid. [semanticInformation: ${semanticInformation}]`)
 	information.forEach(i => validateNonBlankUCS(i));
 
 	validateSemanticInformationFormat(semanticInformation, information);
@@ -113,12 +113,12 @@ export function validateCorrectnessInformation(correctnessInformation: string): 
 
 	const identifications: string[] = correctnessInformation.split(CORRECTNESS_INFORMATION_DELIMITER, -1);
 	checkArgument(identifications.length === 1 || identifications.length === 2,
-		`The correctness information should be either one identification or one prefix and one identification concatenated using ${CORRECTNESS_INFORMATION_DELIMITER}.`);
+        () => `The correctness information should be either one identification or one prefix and one identification concatenated using ${CORRECTNESS_INFORMATION_DELIMITER}.`);
 
 	if (identifications.length === 2) {
 		const prefix: string = identifications[0];
 		checkArgument(prefix === CORRECTNESS_INFORMATION_LIST_PREFIX || prefix === CORRECTNESS_INFORMATION_CANDIDATE_PREFIX,
-			`The correctness information must have either ${CORRECTNESS_INFORMATION_LIST_PREFIX} or ${CORRECTNESS_INFORMATION_CANDIDATE_PREFIX} as prefix. [prefix: ${prefix}]`);
+            () => `The correctness information must have either ${CORRECTNESS_INFORMATION_LIST_PREFIX} or ${CORRECTNESS_INFORMATION_CANDIDATE_PREFIX} as prefix. [prefix: ${prefix}]`);
 	}
 
 	identifications.forEach(identification => validateXsToken(identification));
@@ -148,18 +148,18 @@ function validateSemanticInformationFormat(semanticInformation: string, informat
 	const isAbstention: boolean = prefix == VotingOptionType.ABSTENTION && information.length == abstentionInformationLength;
 
 	checkArgument(isNonBlankList || isBlankList || isCandidate || isBlankPosition || isWriteInPosition || isNonBlankAnswer || isBlankAnswer || isAbstention,
-		`The semantic information does not conform to any of the expected formats. [semanticInformation: ${semanticInformation}]`);
+        () => `The semantic information does not conform to any of the expected formats. [semanticInformation: ${semanticInformation}]`);
 
 	if (isBlankPosition) {
 		checkArgument(new RegExp(EMPTY_CANDIDATE_POSITION_REGEX).test(information[1]),
-			`The semantic information of a blank candidate position should be in the format ${VotingOptionType.BLANK}${SEMANTIC_INFORMATION_DELIMITER}${EMPTY_CANDIDATE_POSITION}[position number].`);
+            () => `The semantic information of a blank candidate position should be in the format ${VotingOptionType.BLANK}${SEMANTIC_INFORMATION_DELIMITER}${EMPTY_CANDIDATE_POSITION}[position number].`);
 	}
 	if (isWriteInPosition) {
 		checkArgument(new RegExp(WRITE_IN_POSITION_REGEX).test(information[1]),
-			`The semantic information of a write-in position should be in the format ${VotingOptionType.WRITE_IN}${SEMANTIC_INFORMATION_DELIMITER}${WRITE_IN_POSITION}[position number].`);
+            () => `The semantic information of a write-in position should be in the format ${VotingOptionType.WRITE_IN}${SEMANTIC_INFORMATION_DELIMITER}${WRITE_IN_POSITION}[position number].`);
 	}
 	if (isAbstention) {
 		checkArgument(new RegExp(PRESENTATION_GROUP_POSITION_REGEX).test(information[1]) && new RegExp(ABSTENTION_POSITION_REGEX).test(information[2]),
-			`The semantic information of an abstention position should be in the format ${VotingOptionType.ABSTENTION}${SEMANTIC_INFORMATION_DELIMITER}${PRESENTATION_GROUP_POSITION}[position number]${SEMANTIC_INFORMATION_DELIMITER}${ABSTENTION_POSITION}[position number].`);
+            () => `The semantic information of an abstention position should be in the format ${VotingOptionType.ABSTENTION}${SEMANTIC_INFORMATION_DELIMITER}${PRESENTATION_GROUP_POSITION}[position number]${SEMANTIC_INFORMATION_DELIMITER}${ABSTENTION_POSITION}[position number].`);
 	}
 }

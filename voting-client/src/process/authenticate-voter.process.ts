@@ -215,7 +215,7 @@ export class AuthenticateVoterProcess {
 		const extendedAuthenticationFactor: ExtendedAuthenticationFactor = new ExtendedAuthenticationFactor(eaf, extendedAuthenticationFactorType);
 
 		checkArgument(extendedAuthenticationFactorType.equals(extendedAuthenticationFactor.type),
-			`The extended authentication factor type does not match the expected type. [expected: ${extendedAuthenticationFactorType.toString()}, received: ${extendedAuthenticationFactor.type.toString()}]`);
+            () => `The extended authentication factor type does not match the expected type. [expected: ${extendedAuthenticationFactorType.toString()}, received: ${extendedAuthenticationFactor.type.toString()}]`);
 
 		return extendedAuthenticationFactor;
 	}

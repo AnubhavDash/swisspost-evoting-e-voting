@@ -41,7 +41,7 @@ export class ConfigureVoterPortalProcess {
 		}
 
 		checkArgument(electionEventId === configureVoterPortalResponsePayload.electionEventId,
-			`The election event id in the response does not match the request. [expected: ${electionEventId}, received: ${configureVoterPortalResponsePayload.electionEventId}]`);
+            () => `The election event id in the response does not match the request. [expected: ${electionEventId}, received: ${configureVoterPortalResponsePayload.electionEventId}]`);
 
 		const extendedAuthenticationFactorType = ExtendedAuthenticationFactorType.from(config.extendedAuthenticationFactorType);
 		this.sessionService.extendedAuthenticationFactorType(extendedAuthenticationFactorType);

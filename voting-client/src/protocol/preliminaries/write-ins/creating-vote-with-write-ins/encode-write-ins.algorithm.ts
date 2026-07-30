@@ -30,7 +30,7 @@ export function encodeWriteIns(
 	const p_q_g: GqGroup = checkNotNull(context.encryptionGroup);
 	const delta: number = context.numberOfAllowedWriteInsPlusOne;
 	checkArgument(delta <= MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS + 1,
-		`The number of allowed write-ins + 1 must be smaller or equal to the maximum supported number of write-ins + 1. [delta: ${delta}, delta_sup: ${MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS + 1}]`)
+        () => `The number of allowed write-ins + 1 must be smaller or equal to the maximum supported number of write-ins + 1. [delta: ${delta}, delta_sup: ${MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS + 1}]`)
 
 	// Input.
 	const s_hat: ImmutableArray<string> = checkNotNull(selectedWriteIns);
@@ -39,7 +39,7 @@ export function encodeWriteIns(
 
 	// Require.
 	const k: number = s_hat.length;
-	checkArgument(k <= delta - 1, `There must be at most delta - 1 selected write-ins. [k: ${k}, delta: ${delta}]`);
+	checkArgument(k <= delta - 1, () => `There must be at most delta - 1 selected write-ins. [k: ${k}, delta: ${delta}]`);
 
 	// Operation.
 	let w: GqElement[] = [];
