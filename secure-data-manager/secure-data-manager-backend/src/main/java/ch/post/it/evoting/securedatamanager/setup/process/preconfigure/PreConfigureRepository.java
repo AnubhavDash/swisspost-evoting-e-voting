@@ -3,13 +3,15 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.process.preconfigure;
 
-import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap.toImmutableMap;
 import static com.google.common.base.Preconditions.checkState;
+
+import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap.toImmutableMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
@@ -71,6 +73,7 @@ public class PreConfigureRepository {
 	 *
 	 * @return the generated election event id.
 	 */
+	@Transactional
 	public String createDatabaseEntities() {
 		LOGGER.debug("Creating the database entities using the configuration-anonymized...");
 

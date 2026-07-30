@@ -12,8 +12,8 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ValueDeserializer;
 
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.evotinglibraries.domain.caching.GqGroupCache;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.EncryptionGroupUtils;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
 
 public class SendVotePayloadDeserializer extends ValueDeserializer<SendVotePayload> {
@@ -24,7 +24,7 @@ public class SendVotePayloadDeserializer extends ValueDeserializer<SendVotePaylo
 		final JsonNode node = validate(jsonParser.readValueAsTree(), SEND_VOTE_PAYLOAD_SCHEMA);
 
 		final JsonNode encryptionGroupNode = node.get("encryptionGroup");
-		final GqGroup encryptionGroup = EncryptionGroupUtils.getEncryptionGroup(deserializationContext, encryptionGroupNode);
+		final GqGroup encryptionGroup = GqGroupCache.getInstance().getGqGroupFromContext(deserializationContext, encryptionGroupNode);
 
 		final EncryptedVerifiableVote encryptedVerifiableVote = deserializationContext
 				.setAttribute("group", encryptionGroup)

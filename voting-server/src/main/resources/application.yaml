@@ -39,6 +39,9 @@ voting-server:
   fixed-based-optimisation:
     # The desired block width for the BigIntegerExponentiationOptimizer.
     block-width: BIG
+  warmup:
+    deserialization-cache-enabled: true
+    vmgj-cache-enabled: false
   heartbeat:
     cron: 0 0/30 * * * *
   jms:

@@ -44,7 +44,9 @@ class BallotBoxServiceIT {
 
 	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 	private static final String BAD_ID = "Bad Id";
+
 	private static PrimesMappingTable primesMappingTable;
+	private static GqGroup encryptionGroup;
 
 	@Autowired
 	private BallotBoxService ballotBoxService;
@@ -65,7 +67,6 @@ class BallotBoxServiceIT {
 	private String ballotBoxId;
 	private String electionEventId;
 	private String verificationCardSetId;
-	private GqGroup encryptionGroup;
 	private boolean testBallotBox;
 	private LocalDateTime ballotBoxStartTime;
 	private LocalDateTime ballotBoxFinishTime;
@@ -75,6 +76,7 @@ class BallotBoxServiceIT {
 	static void setupAll() {
 		final PrimesMappingTableGenerator primesMappingTableGenerator = new PrimesMappingTableGenerator();
 		primesMappingTable = primesMappingTableGenerator.generate(5);
+		encryptionGroup = primesMappingTable.getEncryptionGroup();
 	}
 
 	@BeforeEach
@@ -85,8 +87,6 @@ class BallotBoxServiceIT {
 		ballotBoxId = uuidGenerator.generate();
 		electionEventId = uuidGenerator.generate();
 		verificationCardSetId = uuidGenerator.generate();
-
-		encryptionGroup = primesMappingTable.getEncryptionGroup();
 
 		testBallotBox = SECURE_RANDOM.nextBoolean();
 

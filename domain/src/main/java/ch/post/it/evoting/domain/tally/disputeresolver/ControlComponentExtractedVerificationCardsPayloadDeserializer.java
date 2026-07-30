@@ -6,16 +6,16 @@ package ch.post.it.evoting.domain.tally.disputeresolver;
 import static ch.post.it.evoting.domain.voting.JsonSchemaConstants.CONTROL_COMPONENT_EXTRACTED_VERIFICATION_CARDS_PAYLOAD_SCHEMA;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.JsonSchemaValidation.validate;
 
-import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
-import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
-import ch.post.it.evoting.evotinglibraries.domain.extractedelectionevent.ExtractedVerificationCard;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.EncryptionGroupUtils;
-import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
-
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ValueDeserializer;
+
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.evotinglibraries.domain.caching.GqGroupCache;
+import ch.post.it.evoting.evotinglibraries.domain.extractedelectionevent.ExtractedVerificationCard;
+import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 
 public class ControlComponentExtractedVerificationCardsPayloadDeserializer
 		extends ValueDeserializer<ControlComponentExtractedVerificationCardsPayload> {
@@ -26,7 +26,7 @@ public class ControlComponentExtractedVerificationCardsPayloadDeserializer
 		final JsonNode node = validate(parser.readValueAsTree(), CONTROL_COMPONENT_EXTRACTED_VERIFICATION_CARDS_PAYLOAD_SCHEMA);
 
 		final JsonNode encryptionGroupNode = node.get("encryptionGroup");
-		final GqGroup encryptionGroup = EncryptionGroupUtils.getEncryptionGroup(deserializationContext, encryptionGroupNode);
+		final GqGroup encryptionGroup = GqGroupCache.getInstance().getGqGroupFromContext(deserializationContext, encryptionGroupNode);
 
 		final String electionEventId = node.get("electionEventId").asString();
 

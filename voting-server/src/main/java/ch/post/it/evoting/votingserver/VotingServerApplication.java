@@ -29,7 +29,7 @@ public class VotingServerApplication {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(VotingServerApplication.class);
 
-	public static void main(final String[] args) {
+	static void main() {
 		Security.addProvider(new BouncyCastleProvider());
 		SpringApplication.run(VotingServerApplication.class);
 		logJarHash();

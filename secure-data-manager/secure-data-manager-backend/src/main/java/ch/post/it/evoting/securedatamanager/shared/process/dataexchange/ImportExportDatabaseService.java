@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.securedatamanager.shared.process.dataexchange;
 
-import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
-import static ch.post.it.evoting.securedatamanager.shared.Constants.DBDUMP_FILE_NAME;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.nio.file.Files.readAllBytes;
+
+import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
+import static ch.post.it.evoting.securedatamanager.shared.Constants.DBDUMP_FILE_NAME;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,15 +18,18 @@ import java.util.Optional;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
+import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.domain.tally.BallotBoxStatus;
+import ch.post.it.evoting.evotinglibraries.domain.caching.GqGroupCacheWarmer;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+import ch.post.it.evoting.securedatamanager.caching.GqGroupCacheWarmUpProperties;
 import ch.post.it.evoting.securedatamanager.shared.Constants;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxEntity;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxStateEntity;
@@ -42,8 +46,6 @@ import ch.post.it.evoting.securedatamanager.shared.process.VerificationCardSetSt
 import ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowLog;
 import ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowLogRepository;
 
-import tools.jackson.databind.json.JsonMapper;
-
 @Service
 public class ImportExportDatabaseService {
 
@@ -56,6 +58,7 @@ public class ImportExportDatabaseService {
 	private final ElectionEventRepository electionEventRepository;
 	private final BallotBoxStateRepository ballotBoxStateRepository;
 	private final ElectoralBoardRepository electoralBoardRepository;
+	private final GqGroupCacheWarmUpProperties gqGroupCacheWarmUpProperties;
 	private final VerificationCardSetRepository verificationCardSetRepository;
 	private final VerificationCardSetStateRepository verificationCardSetStateRepository;
 
@@ -69,6 +72,7 @@ public class ImportExportDatabaseService {
 			final ElectionEventRepository electionEventRepository,
 			final BallotBoxStateRepository ballotBoxStateRepository,
 			final ElectoralBoardRepository electoralBoardRepository,
+			final GqGroupCacheWarmUpProperties gqGroupCacheWarmUpProperties,
 			final VerificationCardSetRepository verificationCardSetRepository,
 			final VerificationCardSetStateRepository verificationCardSetStateRepository) {
 		this.jsonMapper = jsonMapper;
@@ -76,6 +80,7 @@ public class ImportExportDatabaseService {
 		this.electionEventRepository = electionEventRepository;
 		this.ballotBoxStateRepository = ballotBoxStateRepository;
 		this.electoralBoardRepository = electoralBoardRepository;
+		this.gqGroupCacheWarmUpProperties = gqGroupCacheWarmUpProperties;
 		this.verificationCardSetRepository = verificationCardSetRepository;
 		this.verificationCardSetStateRepository = verificationCardSetStateRepository;
 	}
@@ -156,6 +161,14 @@ public class ImportExportDatabaseService {
 		// Election event.
 		final ElectionEventEntity electionEventEntity = jsonMapper.readValue(databaseDump.electionEvent().elements(), ElectionEventEntity.class);
 		entityManager.merge(electionEventEntity);
+
+		// Put Gq group in the caches.
+		final GqGroup encryptionGroup = electionEventEntity.getEncryptionGroup();
+		final boolean deserializationCacheEnabled = gqGroupCacheWarmUpProperties.deserializationCacheEnabled();
+		final boolean vmgjCacheEnabled = gqGroupCacheWarmUpProperties.vmgjCacheEnabled();
+
+		GqGroupCacheWarmer.warmUpCaches(encryptionGroup, deserializationCacheEnabled, vmgjCacheEnabled);
+		LOGGER.info("Warmed up Gq group caches if needed.");
 
 		// Verification card sets and ballot boxes.
 		final List<VerificationCardSetEntity> verificationCardSetEntities = Arrays.asList(
@@ -239,7 +252,7 @@ public class ImportExportDatabaseService {
 	}
 
 	private record DatabaseDump(ImmutableByteArray electionEvent, ImmutableByteArray verificationCardSets, ImmutableByteArray ballotBoxStates,
-								ImmutableByteArray verificationCardSetStates, ImmutableByteArray electoralBoard,
-								ImmutableByteArray workflowLogs) {
+	                            ImmutableByteArray verificationCardSetStates, ImmutableByteArray electoralBoard,
+	                            ImmutableByteArray workflowLogs) {
 	}
 }

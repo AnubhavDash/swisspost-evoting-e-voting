@@ -13,8 +13,8 @@ import tools.jackson.databind.ValueDeserializer;
 
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
+import ch.post.it.evoting.evotinglibraries.domain.caching.GqGroupCache;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
-import ch.post.it.evoting.evotinglibraries.domain.mapper.EncryptionGroupUtils;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
 
 public class ConfirmVotePayloadDeserializer extends ValueDeserializer<ConfirmVotePayload> {
@@ -27,7 +27,7 @@ public class ConfirmVotePayloadDeserializer extends ValueDeserializer<ConfirmVot
 		final ContextIds contextIds = deserializationContext.readTreeAsValue(node.get("contextIds"), ContextIds.class);
 
 		final JsonNode encryptionGroupNode = node.get("encryptionGroup");
-		final GqGroup encryptionGroup = EncryptionGroupUtils.getEncryptionGroup(deserializationContext, encryptionGroupNode);
+		final GqGroup encryptionGroup = GqGroupCache.getInstance().getGqGroupFromContext(deserializationContext, encryptionGroupNode);
 
 		final GqElement confirmationKey = deserializationContext
 				.setAttribute("group", encryptionGroup)

@@ -155,6 +155,9 @@ sdm:
   fixed-based-optimisation:
     # The desired block width for the BigIntegerExponentiationOptimizer for the Gq groups.
     block-width: BIG
+  warmup:
+    deserialization-cache-enabled: true
+    vmgj-cache-enabled: true
 
   process:
     precompute:

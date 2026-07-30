@@ -14,7 +14,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.json.JsonMapper;
 
+import ch.post.it.evoting.controlcomponent.caching.GqGroupCacheWarmUpProperties;
 import ch.post.it.evoting.controlcomponent.process.ElectionEventContextService;
 import ch.post.it.evoting.controlcomponent.process.ElectionEventService;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
@@ -22,6 +24,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
+import ch.post.it.evoting.evotinglibraries.domain.caching.GqGroupCacheWarmer;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.configuration.ControlComponentPublicKeysPayload;
 import ch.post.it.evoting.evotinglibraries.domain.election.ControlComponentPublicKeys;
@@ -30,32 +33,34 @@ import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPay
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.domain.signature.CryptoPrimitivesSignature;
 
-import tools.jackson.databind.json.JsonMapper;
-
 @Service
 public class GenerateCcKeysProcessor {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(GenerateCcKeysProcessor.class);
 
 	private final JsonMapper jsonMapper;
-	private final GenerateCcKeysService generateCcKeysService;
 	private final ElectionEventService electionEventService;
-	private final ElectionEventContextService electionEventContextService;
+	private final GenerateCcKeysService generateCcKeysService;
 	private final SignatureKeystore<Alias> signatureKeystoreService;
+	private final ElectionEventContextService electionEventContextService;
+	private final GqGroupCacheWarmUpProperties gqGroupCacheWarmUpProperties;
 
 	@Value("${nodeID}")
 	private int nodeId;
 
-	GenerateCcKeysProcessor(final JsonMapper jsonMapper,
-			final GenerateCcKeysService generateCcKeysService,
+	GenerateCcKeysProcessor(
+			final JsonMapper jsonMapper,
 			final ElectionEventService electionEventService,
+			final GenerateCcKeysService generateCcKeysService,
+			final SignatureKeystore<Alias> signatureKeystoreService,
 			final ElectionEventContextService electionEventContextService,
-			final SignatureKeystore<Alias> signatureKeystoreService) {
+			final GqGroupCacheWarmUpProperties gqGroupCacheWarmUpProperties) {
 		this.jsonMapper = jsonMapper;
-		this.generateCcKeysService = generateCcKeysService;
 		this.electionEventService = electionEventService;
-		this.electionEventContextService = electionEventContextService;
+		this.generateCcKeysService = generateCcKeysService;
 		this.signatureKeystoreService = signatureKeystoreService;
+		this.electionEventContextService = electionEventContextService;
+		this.gqGroupCacheWarmUpProperties = gqGroupCacheWarmUpProperties;
 	}
 
 	@Transactional
@@ -71,6 +76,13 @@ public class GenerateCcKeysProcessor {
 		final GqGroup encryptionGroup = electionEventContextPayload.getEncryptionGroup();
 		electionEventService.save(electionEventId, encryptionGroup);
 		LOGGER.info("Saved encryption parameters. [electionEventId: {}, nodeId: {}]", electionEventId, nodeId);
+
+		// Put Gq group in the caches.
+		final boolean deserializationCacheEnabled = gqGroupCacheWarmUpProperties.deserializationCacheEnabled();
+		final boolean vmgjCacheEnabled = gqGroupCacheWarmUpProperties.vmgjCacheEnabled();
+
+		GqGroupCacheWarmer.warmUpCaches(encryptionGroup, deserializationCacheEnabled, vmgjCacheEnabled);
+		LOGGER.info("Warmed up Gq group caches if needed.");
 
 		// Save the election event context.
 		electionEventContextService.save(electionEventContext);

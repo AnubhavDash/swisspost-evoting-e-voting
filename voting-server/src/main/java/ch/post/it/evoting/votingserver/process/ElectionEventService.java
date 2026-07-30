@@ -12,6 +12,7 @@ import java.util.Optional;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
@@ -85,6 +86,12 @@ public class ElectionEventService {
 		return electionEventEntity
 				.orElseThrow(() -> new IllegalStateException(String.format("Election event not found. [electionEventId: %s]", electionEventId)))
 				.getEncryptionGroup();
+	}
+
+	public ImmutableList<GqGroup> getAllGqGroups() {
+		return electionEventRepository.findAll().stream()
+				.map(ElectionEventEntity::getEncryptionGroup)
+				.collect(ImmutableList.toImmutableList());
 	}
 
 }

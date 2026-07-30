@@ -29,25 +29,30 @@ import ch.post.it.evoting.cryptoprimitives.test.tools.data.GroupTestData;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
+import ch.post.it.evoting.securedatamanager.caching.GqGroupCacheWarmUpProperties;
 import ch.post.it.evoting.securedatamanager.setup.process.SetupKeyPairService;
 import ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting.GenSetupDataOutput;
 import ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting.GenSetupDataService;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventContextPayloadService;
+import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventService;
 
 @DisplayName("An electionEventService")
 @ExtendWith(MockitoExtension.class)
 class ElectionEventConfigServiceTest {
 
-	public static final String SEED = "NE_20231124_TT05";
+	private static final String SEED = "NE_20231124_TT05";
 	private static final Random random = RandomFactory.createRandom();
 	private static final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 	private static final String ELECTION_EVENT_ID = uuidGenerator.generate();
+
 	private static GenSetupDataOutput genSetupDataOutput;
 
 	@Mock
 	private GenSetupDataService genSetupDataService;
 	@Mock
 	private SetupKeyPairService setupKeyPairService;
+	@Mock
+	private ElectionEventService electionEventService;
 	@Mock
 	private ElectionEventContextPayloadBuilder electionEventContextPayloadBuilder;
 	@Mock
@@ -57,8 +62,9 @@ class ElectionEventConfigServiceTest {
 
 	@BeforeEach
 	void setUp() {
-		electionEventConfigService = new ElectionEventConfigService(SEED, genSetupDataService, setupKeyPairService,
-				electionEventContextPayloadBuilder, electionEventContextPayloadService);
+		final GqGroupCacheWarmUpProperties gqGroupCacheWarmUpProperties = new GqGroupCacheWarmUpProperties(false, false);
+		electionEventConfigService = new ElectionEventConfigService(SEED, genSetupDataService, setupKeyPairService, electionEventService,
+				gqGroupCacheWarmUpProperties, electionEventContextPayloadBuilder, electionEventContextPayloadService);
 	}
 
 	@BeforeAll

@@ -32,7 +32,7 @@ public class ControlComponentsApplication {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ControlComponentsApplication.class);
 
-	public static void main(final String[] args) {
+	static void main() {
 		Security.addProvider(new BouncyCastleProvider());
 		SpringApplication.run(ControlComponentsApplication.class);
 		logJarHash();
