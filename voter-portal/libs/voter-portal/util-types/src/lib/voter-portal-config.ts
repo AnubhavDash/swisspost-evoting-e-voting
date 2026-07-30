@@ -19,6 +19,7 @@ export interface VoterPortalConfig {
 	eGovTokenRedirectUrl?: string;
 	maxExtendedFactorAttempts?: number;
 	emptyListPosition?: EmptyListPosition;
+	landingPageRedirectUrl?: string;
 }
 
 export enum EmptyListPosition {

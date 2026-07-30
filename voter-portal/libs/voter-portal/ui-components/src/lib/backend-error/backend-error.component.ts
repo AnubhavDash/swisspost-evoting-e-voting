@@ -42,7 +42,8 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 		Object.values(ErrorStatus),
 	);
 	readonly alertId = input<string>();
-	loading$: Observable<boolean> = this.store.select(getLoading);
+	readonly isStartBlocked = input<boolean>(false);
+    loading$: Observable<boolean> = this.store.select(getLoading);
 	error: Nullable<BackendError>;
 	private subscription$!: Subscription;
 
@@ -94,17 +95,22 @@ export class BackendErrorComponent implements OnInit, OnDestroy {
 		const factorType = this.configuration.extendedAuthenticationFactorType;
 
 		if (factorType === ExtendedAuthenticationFactorType.EGovToken) {
-			return `backenderror.${errorStatus}.${factorType.toLowerCase()}`;
+			return this.isStartBlocked() ?
+				`backenderror.${errorStatus}.${factorType.toLowerCase()}.blocked` :
+				`backenderror.${errorStatus}.${factorType.toLowerCase()}`;
 		}
 
 		const attemptsSuffix = this.getAttemptsSuffix(
 			this.error?.numberOfRemainingAttempts,
+			this.isStartBlocked()
 		);
 		return `backenderror.${errorStatus}.${factorType.toLowerCase()}.${attemptsSuffix}`;
 	}
 
-	private getAttemptsSuffix(remainingAttempts: number | undefined): string {
-		if (remainingAttempts === 4) {
+	private getAttemptsSuffix(remainingAttempts: number | undefined, isStartBlocked: boolean | undefined): string {
+		if (isStartBlocked) {
+			return 'blocked';
+		} else if (remainingAttempts === 4) {
 			return '1';
 		} else if (remainingAttempts !== undefined && remainingAttempts >= 1) {
 			return '2';

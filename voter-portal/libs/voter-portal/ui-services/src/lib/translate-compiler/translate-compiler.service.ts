@@ -60,6 +60,12 @@ export class SwpTranslateCompiler implements TranslateCompiler {
 				return placeholders[placeholderKey][lang as keyof TranslatableText] ?? "";
 			}
 
+			// Add landingPageRedirectUrl in the placeholders
+			const landingPageRedirectUrl = this.config()?.landingPageRedirectUrl;
+			if (landingPageRedirectUrl && placeholderKey === 'landingPageRedirectUrl') {
+				return landingPageRedirectUrl;
+			}
+
 			return match ?? "";
 		};
 }

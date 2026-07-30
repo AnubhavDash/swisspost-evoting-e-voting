@@ -65,6 +65,7 @@ export class ExtendedFactorComponent implements AfterViewInit {
 		viewChild<ElementRef<HTMLInputElement>>('dateOfBirthInput');
 	readonly voterForm = input.required<FormGroup>();
 	readonly formSubmitted = input(false);
+	readonly isStartBlocked = input(false);
 	datepickerMinDate: NgbDateStruct;
 	datepickerMaxDate: NgbDateStruct;
 	datepickerDefaultDate: NgbDateStruct;

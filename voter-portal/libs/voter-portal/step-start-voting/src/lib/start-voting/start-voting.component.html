@@ -109,7 +109,8 @@
 		class="mt-3"
 	/>
 
-	<vp-extended-factor [formSubmitted]="formSubmitted" [voterForm]="voterForm" />
+	<vp-extended-factor [formSubmitted]="formSubmitted" [isStartBlocked]="(isStartBlocked$ | async) === true"
+		[voterForm]="voterForm" />
 
 	<vp-footer>
 		<section aria-live="polite" class="visually-hidden">
