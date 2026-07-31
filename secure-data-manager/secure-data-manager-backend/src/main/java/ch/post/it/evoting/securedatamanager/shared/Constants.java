@@ -69,6 +69,7 @@ public final class Constants {
 	public static final String GET_STATUS_UNSUCCESSFUL_MESSAGE = "Get status unsuccessful.";
 	public static final String START_ONLINE_MIXING_FAILED_MESSAGE = "Failed to start online mixing.";
 	public static final String MIX_BALLOT_BOX_FAILED_MESSAGE = "Failed to mix ballot box.";
+	public static final String MIXING_FAILED_MESSAGE = "Mixing failed.";
 	public static final String TOO_SMALL_CHUNK_SIZE_MESSAGE = "The chunk size must be strictly positive.";
 	public static final String UNSUCCESSFUL_RESPONSE_MESSAGE = "Unsuccessful response";
 	public static final String UPLOAD_ELECTION_EVENT_CONTEXT_FAILED_MESSAGE = "Upload Election Event Context and request for the Control Components keys failed.";

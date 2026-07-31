@@ -18,7 +18,8 @@
 	"error": {
 		"generic": "Something went wrong. Please contact support.",
 		"TIME_OUT": "The operation has timed out. Please try again.",
-		"CONNECTION_ERROR": "The connection to the server has failed. Please check the connection and try again."
+		"CONNECTION_ERROR": "The connection to the server has failed. Please check the connection and try again.",
+		"BALLOT_BOX_MIXING_ERROR": "Ballot box mixing failed due to a dispute. Please resolve the dispute and retry."
 	},
 	"progress": {
 		"estimatedRemaining": "~{{minutes}} min remaining"
@@ -486,7 +487,8 @@
 			"error": {
 				"DEFAULT": "Error",
 				"TIME_OUT": "Timed out",
-				"CONNECTION_ERROR": "Connection error"
+				"CONNECTION_ERROR": "Connection error",
+				"BALLOT_BOX_MIXING_ERROR": "Mixing failed"
 			}
 		},
 		"results": "Results"

@@ -16,11 +16,13 @@ import static ch.post.it.evoting.securedatamanager.shared.Constants.IMPORT_CONTE
 import static ch.post.it.evoting.securedatamanager.shared.Constants.IMPORT_CONTENT_NOT_MATCH_CURRENT_IMPORT_STEP_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.IMPORT_STEP_NOT_EXIST_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.MIX_BALLOT_BOX_FAILED_MESSAGE;
+import static ch.post.it.evoting.securedatamanager.shared.Constants.MIXING_FAILED_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.PAYLOAD_SIGNATURE_IS_INVALID;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.START_ONLINE_MIXING_FAILED_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.UNSUCCESSFUL_RESPONSE_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.UPLOAD_ELECTION_EVENT_CONTEXT_FAILED_MESSAGE;
 import static ch.post.it.evoting.securedatamanager.shared.Constants.USB_DIRECTORY_NOT_A_DIRECTORY_MESSAGE;
+import static ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowExceptionCode.BALLOT_BOX_MIXING_ERROR;
 import static ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowExceptionCode.BALLOT_BOX_NOT_CLOSED;
 import static ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowExceptionCode.CHECK_ZIP_PASSWORD;
 import static ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowExceptionCode.CONFIGURATION_ANONYMIZED_MISSING;
@@ -68,9 +70,8 @@ public class WorkflowExceptionHandler {
 			case GENERATE_PRINT_FILE -> handleGeneratePrintFileException(toCheck);
 			case CONFIGURE_VOTER_PORTAL -> handleInvalidConfigureVoterPortalException(toCheck);
 			case UPLOAD_CONFIGURATION_1, UPLOAD_CONFIGURATION_2 -> handleConnectionException(toCheck, UNSUCCESSFUL_RESPONSE_MESSAGE);
-			// case CONSTITUTE_ELECTORAL_BOARD treated in default
-			case MIX_DOWNLOAD -> handleMixDownloadException(toCheck);
-			case MIX_BALLOT_BOX -> handleConnectionException(toCheck, MIX_BALLOT_BOX_FAILED_MESSAGE);
+			case MIX_DOWNLOAD -> handleMixBallotBoxException(toCheck);
+			case MIX_BALLOT_BOX -> handleMixBallotBoxException(toCheck);
 			case DECRYPT -> handleDecryptException(toCheck);
 			default -> DEFAULT;
 		};
@@ -140,8 +141,11 @@ public class WorkflowExceptionHandler {
 		};
 	}
 
-	private WorkflowExceptionCode handleMixDownloadException(final Throwable toCheck) {
-		return handleConnectionException(toCheck, START_ONLINE_MIXING_FAILED_MESSAGE);
+	private WorkflowExceptionCode handleMixBallotBoxException(final Throwable toCheck) {
+		return switch (toCheck) {
+			case final IllegalStateException e when e.getMessage().startsWith(MIXING_FAILED_MESSAGE) -> BALLOT_BOX_MIXING_ERROR;
+			default -> handleConnectionException(toCheck, START_ONLINE_MIXING_FAILED_MESSAGE);
+		};
 	}
 
 	private WorkflowExceptionCode handleDecryptException(final Throwable toCheck) {
