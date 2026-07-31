@@ -139,11 +139,7 @@ export class ChooseElectionDirect implements OnInit {
             ),
         );
 
-        this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
-            this.selectedCandidates().map(candidate => ({
-                candidateIdentification: candidate.candidateIdentification,
-            })),
-        );
+        this.resetFormPositionAligned();
     }
 
     toggleWriteIn(index: number, shouldSelect: boolean): void {
@@ -153,11 +149,7 @@ export class ChooseElectionDirect implements OnInit {
             ),
         );
 
-        this.electionInformationAnswerFormGroup.controls.chosenWriteIns?.reset(
-            this.selectedWriteIns().map(writeIn => ({
-                writeIn: writeIn,
-            })),
-        );
+        this.resetFormPositionAligned();
     }
 
     addWriteInOption(writeInControl: NgModel): void {
@@ -204,11 +196,7 @@ export class ChooseElectionDirect implements OnInit {
             ),
         );
 
-        this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
-            this.selectedCandidates().map(candidate => ({
-                candidateIdentification: candidate.candidateIdentification,
-            })),
-        );
+        this.resetFormPositionAligned();
     }
 
     private removeDisallowedWriteIns(allowedWriteIns: Set<string>): void {
@@ -220,11 +208,52 @@ export class ChooseElectionDirect implements OnInit {
             selectedWriteIns.filter(writeIn => allowedWriteIns.has(writeIn)),
         );
 
-        chosenWriteIns.reset(
-            this.selectedWriteIns().map(writeIn => ({
-                writeIn: writeIn,
-            })),
+        this.resetFormPositionAligned();
+    }
+
+    /**
+     * Resets chosenCandidates and chosenWriteIns form arrays with position-aligned values.
+     * Candidates fill positions from the start, write-ins fill subsequent positions.
+     * This ensures the index in chosenCandidates aligns with chosenWriteIns, as expected
+     * by the voting-client's getSelectedActualVotingOptionsCandidates algorithm.
+     */
+    private resetFormPositionAligned(): void {
+        const candidates = this.selectedCandidates();
+        const writeIns = this.selectedWriteIns();
+        const positionCount =
+            this.electionInformation().emptyList.emptyPositions.length;
+
+        const chosenCandidates = Array.from(
+            { length: positionCount },
+            (_, i) => ({
+                candidateIdentification:
+                    i < candidates.length
+                        ? candidates[i].candidateIdentification
+                        : null,
+            }),
         );
+
+        this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
+            chosenCandidates,
+        );
+
+        const { chosenWriteIns } = this.electionInformationAnswerFormGroup.controls;
+        if (chosenWriteIns) {
+            const writeInValues = Array.from(
+                { length: chosenWriteIns.length },
+                (_, i) => {
+                    const writeInIndex = i - candidates.length;
+                    return {
+                        writeIn:
+                            writeInIndex >= 0 && writeInIndex < writeIns.length
+                                ? writeIns[writeInIndex]
+                                : null,
+                    };
+                },
+            );
+
+            chosenWriteIns.reset(writeInValues);
+        }
     }
 
     private syncSelectionStateFromAnswer(answer: ElectionInformationAnswers): void {

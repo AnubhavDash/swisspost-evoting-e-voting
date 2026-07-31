@@ -230,5 +230,62 @@ describe('ChooseElectionDirect', () => {
 				],
 			).toBeUndefined();
 		});
+
+		it('should position-align write-ins after candidates in the form arrays', fakeAsync(() => {
+			createComponent({ writeInsAllowed: true });
+
+			const writeInModel = {
+				invalid: false,
+				value: 'Jane Doe',
+				reset: jest.fn(),
+			} as unknown as NgModel;
+
+			// Select a candidate first
+			component.toggleCandidate(0, true);
+			flushMicrotasks();
+
+			// Then add a write-in
+			component.writeInValue.set('Jane Doe');
+			component.addWriteInOption(writeInModel);
+			flushMicrotasks();
+
+			const formValue =
+				component.electionInformationAnswerFormGroup.getRawValue();
+			const chosenWriteIns = formValue.chosenWriteIns ?? [];
+			expect(chosenWriteIns.length).toBeGreaterThan(1);
+
+			// Candidate should be at index 0
+			expect(
+				formValue.chosenCandidates[0].candidateIdentification,
+			).toBe(electionInformation.candidates[0].candidateIdentification);
+
+			// Index 0 in chosenWriteIns should NOT have the write-in (that's the candidate position)
+			expect(chosenWriteIns[0].writeIn).toBeNull();
+
+			// Index 1 in chosenWriteIns should have the write-in (first position after candidates)
+			expect(chosenWriteIns[1].writeIn).toBe('Jane Doe');
+		}));
+
+		it('should place write-in at index 0 when no candidates are selected', fakeAsync(() => {
+			createComponent({ writeInsAllowed: true });
+
+			const writeInModel = {
+				invalid: false,
+				value: 'Jane Doe',
+				reset: jest.fn(),
+			} as unknown as NgModel;
+
+			component.writeInValue.set('Jane Doe');
+			component.addWriteInOption(writeInModel);
+			flushMicrotasks();
+
+			const formValue =
+				component.electionInformationAnswerFormGroup.getRawValue();
+			const chosenWriteIns = formValue.chosenWriteIns ?? [];
+			expect(chosenWriteIns.length).toBeGreaterThan(0);
+
+			// No candidates selected, so write-in starts at index 0
+			expect(chosenWriteIns[0].writeIn).toBe('Jane Doe');
+		}));
 	});
 });
