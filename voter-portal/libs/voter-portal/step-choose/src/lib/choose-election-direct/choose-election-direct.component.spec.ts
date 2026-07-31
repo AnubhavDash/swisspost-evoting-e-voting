@@ -221,6 +221,31 @@ describe('ChooseElectionDirect', () => {
 			expect(component.writeInOptions()).toEqual([]);
 		}));
 
+		it('should only remove the targeted write-in when deleting from the middle', fakeAsync(() => {
+			createComponent({ writeInsAllowed: true });
+
+			component.writeInOptions.set(['Alpha', 'Bravo', 'Charlie']);
+			component.selectedWriteIns.set(['Alpha', 'Bravo', 'Charlie']);
+			component.electionInformationAnswerFormGroup.controls.chosenWriteIns?.reset([
+				{ writeIn: 'Alpha' },
+				{ writeIn: 'Bravo' },
+				{ writeIn: 'Charlie' },
+			]);
+			flushMicrotasks();
+
+			component.removeWriteInOption(1);
+			flushMicrotasks();
+
+			expect(component.writeInOptions()).toEqual(['Alpha', 'Charlie']);
+			expect(component.selectedWriteIns()).toEqual(['Alpha', 'Charlie']);
+			expect(
+				component.electionInformationAnswerFormGroup.controls.chosenWriteIns
+					?.getRawValue()
+					.map((entry) => entry.writeIn)
+					.filter((writeIn): writeIn is string => !!writeIn),
+			).toEqual(['Alpha', 'Charlie']);
+		}));
+
 		it('should not create chosen write-ins when writeInsAllowed is false', () => {
 			createComponent();
 

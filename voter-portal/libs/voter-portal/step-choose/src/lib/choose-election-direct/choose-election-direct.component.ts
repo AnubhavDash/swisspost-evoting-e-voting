@@ -174,7 +174,6 @@ export class ChooseElectionDirect implements OnInit {
 
     removeWriteInOption(index: number): void {
         this.toggleWriteIn(index, false);
-        this.writeInOptions.update(options => options.filter((_, i) => i !== index));
     }
 
     modifyWriteInOption(index: number): void {
