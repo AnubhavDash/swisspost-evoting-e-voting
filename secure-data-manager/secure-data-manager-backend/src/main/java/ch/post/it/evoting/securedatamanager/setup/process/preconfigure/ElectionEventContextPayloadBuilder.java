@@ -33,6 +33,7 @@ import ch.post.it.evoting.cryptoprimitives.math.PrimeGqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
+import ch.post.it.evoting.domain.electoralmodel.PresentationGroupsFilter;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.election.AbstentionGroupsVector;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
@@ -184,23 +185,31 @@ public class ElectionEventContextPayloadBuilder {
 				.collect(toImmutableList());
 	}
 
+	/**
+	 * Builds the {@link ElectoralModelContext} of the given verification card set, i.e. the {@code numberOfSelectionsVector},
+	 * {@code presentationGroupsVector} and {@code abstentionGroupsVector}, filtered and re-indexed according to that verification card set's domains
+	 * of influence.
+	 *
+	 * @param presentationGroups  all presentation groups of the election event, in their original relative order. Must be non-null.
+	 * @param verificationCardSet the verification card set to build the electoral model context for. Must be non-null.
+	 * @return the electoral model context of the verification card set.
+	 */
 	private ElectoralModelContext buildElectoralModelContext(final ImmutableList<PresentationGroup> presentationGroups,
 			final VerificationCardSetEntity verificationCardSet) {
 		final ImmutableList<String> domainsOfInfluence = verificationCardSet.getDomainsOfInfluence();
 
-		final ImmutableList<PresentationGroup> filteredPresentationGroups = presentationGroups.stream()
-				.filter(presentationGroup ->
-						presentationGroup.votesTexts().stream().anyMatch(voteTexts -> domainsOfInfluence.contains(voteTexts.domainOfInfluence()))
-								|| presentationGroup.electionsTexts().stream()
-								.anyMatch(electionTexts -> domainsOfInfluence.contains(electionTexts.domainOfInfluence())))
-				.sorted(Comparator.comparing(PresentationGroup::position))
-				.collect(toImmutableList());
+		final ImmutableList<PresentationGroup> filteredPresentationGroups =
+				PresentationGroupsFilter.filterAndReindexByDomainOfInfluence(presentationGroups, domainsOfInfluence);
 
 		final ImmutableList<Texts> texts = filteredPresentationGroups.stream()
 				.flatMap(presentationGroup -> Stream.concat(
-						presentationGroup.votesTexts().stream().map(voteTexts -> new Texts(presentationGroup.position(), voteTexts)),
-						presentationGroup.electionsTexts().stream().map(electionTexts -> new Texts(presentationGroup.position(), electionTexts)))
-				)
+								presentationGroup.votesTexts().stream()
+										.map(voteTexts -> new Texts(presentationGroup.position(), voteTexts.votePosition(), voteTexts)),
+								presentationGroup.electionsTexts().stream()
+										.map(electionTexts -> new Texts(presentationGroup.position(), electionTexts.electionGroupPosition(),
+												electionTexts)))
+						// sorted by the electionGroup position / vote position, which forms a contiguous sequence by contract.
+						.sorted(Comparator.comparingInt(Texts::textPosition)))
 				.collect(toImmutableList());
 
 		final NumberOfSelectionsVector numberOfSelectionsVector = buildNumberOfSelectionsVector(texts);
@@ -273,5 +282,5 @@ public class ElectionEventContextPayloadBuilder {
 		return new CryptoPrimitivesSignature(signature);
 	}
 
-	private record Texts(int presentationGroupPosition, Object voteOrElectionTexts) {}
+	private record Texts(int presentationGroupPosition, int textPosition, Object voteOrElectionTexts) {}
 }

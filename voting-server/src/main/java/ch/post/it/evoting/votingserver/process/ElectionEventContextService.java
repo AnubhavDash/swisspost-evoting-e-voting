@@ -11,7 +11,6 @@ import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImm
 
 import java.io.UncheckedIOException;
 import java.security.SignatureException;
-import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +21,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.domain.InvalidPayloadSignatureException;
+import ch.post.it.evoting.domain.electoralmodel.PresentationGroupsFilter;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.common.ChannelSecurityContextData;
 import ch.post.it.evoting.evotinglibraries.domain.election.ElectionEventContext;
@@ -93,6 +93,14 @@ public class ElectionEventContextService {
 		ballotBoxService.saveAllFromContexts(verificationCardSetContexts);
 	}
 
+	/**
+	 * Gets the presentation groups, votes texts and elections texts a given verification card set is eligible for, filtered and re-indexed according
+	 * to that verification card set's domains of influence.
+	 *
+	 * @param electionEventId       the election event id. Must be non-null and a valid UUID.
+	 * @param verificationCardSetId the verification card set id. Must be non-null.
+	 * @return the filtered and re-indexed presentation groups.
+	 */
 	public ImmutableList<PresentationGroup> getPresentationGroups(final String electionEventId, final String verificationCardSetId) {
 		final ElectionEventContextEntity electionEventContextEntity = electionEventContextRepository.findById(electionEventId)
 				.orElseThrow(() -> new IllegalStateException(
@@ -101,43 +109,7 @@ public class ElectionEventContextService {
 		final ElectoralModelContext electoralModelContext = verificationCardSetService.getElectoralModelContext(verificationCardSetId);
 		final ImmutableList<String> domainsOfInfluence = electoralModelContext.domainsOfInfluence();
 
-		return electionEventContextEntity.getPresentationGroups().stream()
-				.map(presentationGroup -> filterByDomainsOfInfluence(presentationGroup, domainsOfInfluence))
-				.filter(Optional::isPresent)
-				.map(Optional::get)
-				.collect(ImmutableList.toImmutableList());
-	}
-
-	/**
-	 * Filters the votes texts and elections texts of the given presentation group by the provided domains of influence.
-	 * <p>
-	 * A {@link PresentationGroup} requires at least one votes texts or elections texts, hence a new presentation group is only created when at least
-	 * one of the two filtered lists is non-empty. Otherwise, an empty {@link Optional} is returned, so the presentation group is dropped.
-	 *
-	 * @param presentationGroup  the presentation group to filter.
-	 * @param domainsOfInfluence the domains of influence to keep.
-	 * @return an {@link Optional} containing the filtered presentation group, or an empty {@link Optional} if nothing remains after filtering.
-	 */
-	private static Optional<PresentationGroup> filterByDomainsOfInfluence(final PresentationGroup presentationGroup,
-			final ImmutableList<String> domainsOfInfluence) {
-		final ImmutableList<VoteTexts> filteredVotesTexts = presentationGroup.votesTexts().stream()
-				.filter(voteTexts -> domainsOfInfluence.contains(voteTexts.domainOfInfluence()))
-				.collect(toImmutableList());
-		final ImmutableList<ElectionTexts> filteredElectionsTexts = presentationGroup.electionsTexts().stream()
-				.filter(electionTexts -> domainsOfInfluence.contains(electionTexts.domainOfInfluence()))
-				.collect(toImmutableList());
-
-		if (filteredVotesTexts.isEmpty() && filteredElectionsTexts.isEmpty()) {
-			return Optional.empty();
-		}
-
-		return Optional.of(new PresentationGroup(
-				presentationGroup.presentationGroupIdentification(),
-				presentationGroup.presentationGroupDescriptions(),
-				presentationGroup.position(),
-				presentationGroup.abstentionAllowed(),
-				filteredVotesTexts,
-				filteredElectionsTexts));
+		return PresentationGroupsFilter.filterAndReindexByDomainOfInfluence(electionEventContextEntity.getPresentationGroups(), domainsOfInfluence);
 	}
 
 	/**
