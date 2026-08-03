@@ -6,7 +6,9 @@ import {
 	AfterContentInit,
 	Component,
 	ContentChildren,
+	EventEmitter,
 	Input,
+	Output,
 	QueryList,
 	signal,
 	TemplateRef,
@@ -28,6 +30,7 @@ import {
 import {
 	ElectionInformation,
 	ElectionInformationAnswers,
+	EmptyPosition,
 } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockProvider } from 'ng-mocks';
 import { ReviewElectionComponent } from './review-election.component';
@@ -36,7 +39,7 @@ import { ReviewElectionComponent } from './review-election.component';
 	selector: 'vp-accordion-election',
 	template: `
 		@for (t of templates(); track $index) {
-			<ng-container *ngTemplateOutlet="t; context: { emptyPosition }" />
+			<ng-container *ngTemplateOutlet="t; context: { emptyPosition, item: emptyPosition }" />
 		}
 	`,
 	imports: [NgTemplateOutlet],
@@ -49,6 +52,10 @@ class MockAccordionElectionComponent implements AfterContentInit {
 	readonly emptyPosition = MockEmptyPosition();
 
 	@Input() electionInformation?: ElectionInformation;
+	@Input() candidateSortEnabled?: boolean;
+	@Input() selectedCandidatesCount?: number;
+	@Input() sortedEmptyPositions?: EmptyPosition[];
+	@Output() candidateSortChanged = new EventEmitter<string>();
 
 	ngAfterContentInit() {
 		this.templates.set(this.templateQueryList.toArray());
@@ -113,6 +120,13 @@ describe('ReviewElectionComponent', () => {
 		expect(electionAccordion).toBeTruthy();
 		expect(electionAccordion.componentInstance.electionInformation).toEqual(
 			component.electionInformation(),
+		);
+		expect(electionAccordion.componentInstance.candidateSortEnabled).toBe(true);
+		expect(electionAccordion.componentInstance.selectedCandidatesCount).toBe(
+			component.selectedCandidatesCount,
+		);
+		expect(electionAccordion.componentInstance.sortedEmptyPositions).toEqual(
+			component.sortedEmptyPositions(),
 		);
 	});
 

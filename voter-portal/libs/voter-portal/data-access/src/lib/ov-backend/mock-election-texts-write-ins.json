@@ -36,7 +36,9 @@
 							"FR": "29.11.1961, Wil",
 							"IT": "29.11.1961, Wil",
 							"RM": "29.11.1961, Wil"
-						}
+						},
+						"familyName": "Rot",
+						"callName": "Partei"
 					},
 					{
 						"candidateIdentification": "b5c605ec-9398-41d9-b934-006c548381c3",
@@ -53,7 +55,9 @@
 							"FR": "29.11.1954, Wil",
 							"IT": "29.11.1954, Wil",
 							"RM": "29.11.1954, Wil"
-						}
+						},
+						"familyName": "Gelb",
+						"callName": "Partei"
 					}
 				],
 				"lists": [],

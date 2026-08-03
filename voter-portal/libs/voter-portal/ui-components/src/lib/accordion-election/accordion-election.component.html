@@ -47,13 +47,42 @@
             @if (showCandidates()) {
                 <!-- Candidates -->
                 <vp-dynamic-heading class="fw-bold mb-2">
-                    <vp-icon name="person-fill" class="me-2" />
-                    {{ 'listandcandidates.candidates' | translate }}
-                    @if (filledPositionCount() !== undefined) {
-                        <span class="fw-normal">
-                            ({{ filledPositionCount() }}/{{ numberOfMandates() }})
-                        </span>
-                    }
+                    <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                        <div>
+                            <vp-icon name="person-fill" class="me-2" />
+                            {{ 'listandcandidates.candidates' | translate }}
+                            @if (filledPositionCount() !== undefined) {
+                                <span class="fw-normal">
+                                    ({{ filledPositionCount() }}/{{ numberOfMandates() }})
+                                </span>
+                            }
+                        </div>
+
+                        @if (canShowCandidateSort()) {
+                            <fieldset class="btn-group m-0 border-0 p-0">
+                                <legend class="visually-hidden">
+                                    {{ 'listandcandidates.sort.ariaLabel' | translate }}
+                                </legend>
+                                @for (option of candidateSortOptions; track option.mode) {
+                                    @let name = 'candidate-sort-' + this.electionInformation().election.electionIdentification;
+                                    @let inputId = name + '-' + option.mode;
+
+                                    <input
+                                        type="radio"
+                                        class="btn-check"
+                                        [attr.name]="name"
+                                        [id]="inputId"
+                                        autocomplete="off"
+                                        [checked]="candidateSortMode() === option.mode"
+                                        (change)="onCandidateSortChange(option.mode)"
+                                    />
+                                    <label class="btn btn-outline-secondary" [for]="inputId">
+                                        {{ option.labelKey | translate }}
+                                    </label>
+                                }
+                            </fieldset>
+                        }
+                    </div>
                 </vp-dynamic-heading>
 
                 @if (candidateHeaderTemplate(); as candidateHeaderTemplate) {
@@ -74,12 +103,15 @@
                         }
                     }
                 } @else if (positionTemplate(); as positionTemplate) {
+                    @let positionsForDisplay =
+                        sortedEmptyPositions() ??
+                        (electionInformation().emptyList.emptyPositions
+                            | sortBy: 'positionOnList');
+
                     <ng-container
                         [ngTemplateOutlet]="candidateGroupTemplate"
                         [ngTemplateOutletContext]="{
-                            items:
-                                electionInformation().emptyList.emptyPositions
-                                | sortBy: 'positionOnList',
+                            items: positionsForDisplay,
                             templateRef: positionTemplate,
                         }"
                     />

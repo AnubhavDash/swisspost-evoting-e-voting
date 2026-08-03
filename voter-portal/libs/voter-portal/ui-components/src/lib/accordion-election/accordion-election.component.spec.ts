@@ -29,6 +29,9 @@ import { AccordionElectionComponent } from './accordion-election.component';
 		<vp-accordion-election
 			[electionInformation]="electionInformation"
 			[filledPositionCount]="filledPositionCount"
+			[candidateSortEnabled]="candidateSortEnabled"
+			[selectedCandidatesCount]="selectedCandidatesCount"
+			(candidateSortChanged)="onCandidateSortChanged($event)"
 		>
 			<ng-template #listTemplate>
 				<span data-test="list-template"></span>
@@ -47,6 +50,13 @@ class TestingHost {
 		hasLists: true,
 	});
 	filledPositionCount?: number;
+	candidateSortEnabled = false;
+	selectedCandidatesCount = 0;
+	candidateSortChanged?: string;
+
+	onCandidateSortChanged(mode: string): void {
+		this.candidateSortChanged = mode;
+	}
 }
 
 describe('AccordionElectionComponent', () => {
@@ -151,5 +161,49 @@ describe('AccordionElectionComponent', () => {
 				emptyPosition.emptyPositionIdentification,
 			);
 		});
+	});
+
+	it('should not render candidate sort buttons by default', () => {
+		const candidateSortInputs = fixture.debugElement.queryAll(By.css('.btn-group .btn-check'));
+		expect(candidateSortInputs.length).toBe(0);
+	});
+
+	it('should render candidate sort buttons when sorting is enabled', () => {
+		component.candidateSortEnabled = true;
+		component.selectedCandidatesCount = 2;
+
+		fixture.detectChanges();
+
+		const candidateSortInputs = fixture.debugElement.queryAll(By.css('.btn-group .btn-check'));
+		expect(candidateSortInputs.length).toBe(3);
+	});
+
+	it('should emit selected sort mode', () => {
+		component.candidateSortEnabled = true;
+		component.selectedCandidatesCount = 2;
+
+		fixture.detectChanges();
+
+		const alphabeticalInput: HTMLInputElement = fixture.debugElement.queryAll(
+			By.css('.btn-group .btn-check'),
+		)[2].nativeElement;
+		alphabeticalInput.click();
+
+		expect(component.candidateSortChanged).toBe('alphabetical');
+	});
+
+	it('should check selection sort mode by default', () => {
+		component.candidateSortEnabled = true;
+		component.selectedCandidatesCount = 2;
+
+		fixture.detectChanges();
+
+		const candidateSortInputs: HTMLInputElement[] = fixture.debugElement
+			.queryAll(By.css('.btn-group .btn-check'))
+			.map((debugElement) => debugElement.nativeElement as HTMLInputElement);
+
+		expect(candidateSortInputs[0].checked).toBe(true);
+		expect(candidateSortInputs[1].checked).toBe(false);
+		expect(candidateSortInputs[2].checked).toBe(false);
 	});
 });

@@ -10,6 +10,9 @@ import {
 	contentChildren,
 	inject,
 	input,
+	output,
+	WritableSignal,
+	signal,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,6 +29,8 @@ import {
 } from 'e-voting-libraries-ui-kit';
 import { ABSTENTION_INFO } from '../presentation-group/abstention-info.token';
 import { ElectionCandidateGroupDirective } from './election-candidate-group.directive';
+
+export type CandidateSortMode = 'selection' | 'position' | 'alphabetical';
 
 @Component({
     selector: 'vp-accordion-election',
@@ -56,8 +61,45 @@ export class AccordionElectionComponent {
     readonly electionInformation = input.required<ElectionInformation>();
     readonly filledPositionCount = input<number>();
     readonly showCandidates = input(true);
+    readonly candidateSortEnabled = input(false);
+    readonly selectedCandidatesCount = input(0);
+    readonly sortedEmptyPositions = input<EmptyPosition[] | undefined>();
+    candidateSortMode: WritableSignal<CandidateSortMode> = signal('selection');
+
+    readonly candidateSortChanged = output<CandidateSortMode>();
+
+    readonly candidateSortOptions: ReadonlyArray<{
+        mode: CandidateSortMode;
+        labelKey: string;
+    }> = [
+        {
+            mode: 'selection',
+            labelKey: 'listandcandidates.sort.selection',
+        },
+        {
+            mode: 'position',
+            labelKey: 'listandcandidates.sort.position',
+        },
+        {
+            mode: 'alphabetical',
+            labelKey: 'listandcandidates.sort.alphabetical',
+        },
+    ];
 
     readonly numberOfMandates = computed(
         () => this.electionInformation().election.numberOfMandates,
     );
+
+    readonly canShowCandidateSort = computed(
+        () =>
+            this.candidateSortEnabled() &&
+            this.showCandidates() &&
+            this.electionInformation().lists.length > 0 &&
+            this.selectedCandidatesCount() > 1,
+    );
+
+    onCandidateSortChange(mode: CandidateSortMode): void {
+        this.candidateSortMode.set(mode);
+        this.candidateSortChanged.emit(mode);
+    }
 }
