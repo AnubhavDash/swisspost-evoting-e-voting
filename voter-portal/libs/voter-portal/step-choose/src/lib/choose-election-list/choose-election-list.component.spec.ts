@@ -39,7 +39,9 @@ describe('ChooseElectionListComponent', () => {
                 MockProvider(TranslateService, {
                     getCurrentLang: jest.fn().mockReturnValue('FR'),
                     getDefaultLang: jest.fn().mockReturnValue('FR'),
+                    instant: jest.fn((key: string) => key),
                 }),
+                MockProvider(TranslateTextPipe, { transform: mockTranslateText }),
                 MockStoreProvider({ explicitListSelections: new Set<string>() }),
                 MockProvider(ConfirmationService),
                 { provide: NgbModal, useValue: modalService },
@@ -54,6 +56,7 @@ describe('ChooseElectionListComponent', () => {
                         MockPipe(TranslateTextPipe, mockTranslateText),
                         MockPipe(TranslatePipe, (value: string) => value),
                     ],
+                    providers: [MockProvider(TranslateTextPipe, { transform: mockTranslateText })],
                 },
             })
             .compileComponents();

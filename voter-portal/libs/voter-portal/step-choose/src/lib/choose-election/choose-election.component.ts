@@ -18,7 +18,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
     AccordionElectionComponent,
@@ -60,7 +60,7 @@ function isInViewport(element: HTMLElement): boolean {
     selector: 'vp-choose-election',
     templateUrl: './choose-election.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ChooseFormService],
+    providers: [ChooseFormService, TranslateTextPipe],
     imports: [
         AnswerComponent,
         ReactiveFormsModule,
@@ -84,6 +84,8 @@ export class ChooseElectionComponent implements AfterContentInit {
     private readonly destroyRef = inject(DestroyRef);
     private readonly faqService = inject(FAQService);
     private readonly modalService = inject(NgbModal);
+    private readonly translateService = inject(TranslateService);
+    private readonly translateTextPipe = inject(TranslateTextPipe);
 
     readonly electionInformation = input.required<ElectionInformation>();
     readonly allowedCandidateIds = input.required<Set<string> | undefined>();
@@ -96,6 +98,7 @@ export class ChooseElectionComponent implements AfterContentInit {
     readonly writeIns = signal<FormControl<string | null>[]>([]);
     readonly shouldAnimateCandidateEntry = signal<boolean>(false);
     readonly hasSelectedList = signal(false);
+    readonly liveAnnouncement = signal('');
 
     readonly emptyPositions = computed<EmptyPosition[]>(() =>
         this.electionInformation().emptyList.emptyPositions.filter(
@@ -199,6 +202,9 @@ export class ChooseElectionComponent implements AfterContentInit {
             .subscribe(confirmed => {
                 if (confirmed) {
                     this.selectList(selectedActualList);
+                    this.announce(
+                        this.translateService.instant('listandcandidates.liveregion.listrestored'),
+                    );
                 }
             });
     }
@@ -210,12 +216,24 @@ export class ChooseElectionComponent implements AfterContentInit {
     }
 
     accumulateCandidate(index: number): void {
+        const candidateName = this.translateTextPipe.transform(
+            this.candidates()[index].displayCandidateLine1,
+        );
+
         this.updateChosenCandidates(chosenCandidates => {
             chosenCandidates.splice(index, 0, chosenCandidates[index]);
         });
+
+        this.announce(
+            `${this.translateService.instant('listandcandidates.accumulationcomplete.screenreader')} ${candidateName}`,
+        );
     }
 
     deleteCandidate(index: number): void {
+        const candidateName = this.translateTextPipe.transform(
+            this.candidates()[index].displayCandidateLine1,
+        );
+
         this.updateChosenCandidates(chosenCandidates => {
             chosenCandidates.splice(index, 1);
         });
@@ -223,6 +241,10 @@ export class ChooseElectionComponent implements AfterContentInit {
         if (this.filledPositionCount() === 0) {
             this.selectList(this.electionInformation().emptyList);
         }
+
+        this.announce(
+            `${this.translateService.instant('listandcandidates.clearcomplete.screenreader')} ${candidateName}`,
+        );
 
         this.focusElement('.btn-delete', '.btn-add');
     }
@@ -252,6 +274,21 @@ export class ChooseElectionComponent implements AfterContentInit {
             .then((addedCandidates: ChosenCandidate[]) => {
                 this.shouldAnimateCandidateEntry.set(true);
                 chosenCandidates.reset([...readonlyCandidates, ...addedCandidates]);
+
+                const candidateNames = addedCandidates
+                    .map(
+                        c =>
+                            c.candidateIdentification &&
+                            this.candidateById().get(c.candidateIdentification),
+                    )
+                    .filter((c): c is Candidate => !!c)
+                    .map(c => this.translateTextPipe.transform(c.displayCandidateLine1));
+
+                if (candidateNames.length > 0) {
+                    this.announce(
+                        `${this.translateService.instant('listandcandidates.choosecomplete.screenreader')} ${candidateNames.join(', ')}`,
+                    );
+                }
 
                 setTimeout(() => {
                     this.showNewCandidate();
@@ -365,6 +402,11 @@ export class ChooseElectionComponent implements AfterContentInit {
 
         // For empty list, candidates match only if no candidate is selected
         return chosenCandidates.every(chosenCandidate => !chosenCandidate.candidateIdentification);
+    }
+
+    private announce(message: string): void {
+        this.liveAnnouncement.set('');
+        setTimeout(() => this.liveAnnouncement.set(message));
     }
 
     private focusElement(selector: string, fallbackSelector: string) {

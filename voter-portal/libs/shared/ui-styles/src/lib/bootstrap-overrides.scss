@@ -35,8 +35,8 @@ $font-family-monospace: 'Roboto Mono', ui-monospace, monospace;
 $input-padding-y-lg: 1rem;
 $input-padding-x-lg: 1rem;
 $input-font-size-lg: 1rem;
-$form-check-input-width: 1.5em;
-$form-switch-width: 2.5em;
+$form-check-input-width: 1.75em;
+$form-switch-width: 2.85em;
 
 // Buttons
 $input-btn-padding-y: 0.625rem;
@@ -129,6 +129,10 @@ $modal-footer-border-color: transparent;
 $spinner-border-width: 0.75em;
 $spinner-border-width-sm: 0.125em;
 $spinner-animation-speed: 1.5s;
+
+// Close
+$btn-close-opacity: 0.7;
+$btn-close-hover-opacity: 1;
 
 @import 'bootstrap/scss/maps';
 @import 'bootstrap/scss/mixins';

@@ -44,6 +44,10 @@ vp-answer {
         input:focus {
             box-shadow: none !important;
         }
+
+        :focus-visible {
+            outline: none !important;
+        }
     }
 
     &.active,

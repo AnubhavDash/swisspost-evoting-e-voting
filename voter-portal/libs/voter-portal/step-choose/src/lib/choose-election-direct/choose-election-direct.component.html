@@ -82,15 +82,20 @@
             </label>
             <button
                 type="button"
-                class="btn btn-link link-body-emphasis link-opacity-75-hover py-0"
+                class="btn btn-link link-body-emphasis link-opacity-75-hover py-0 px-1 mx-2"
                 [ngbTooltip]="writeInTooltip"
                 placement="bottom"
             >
                 <vp-icon name="info-circle" />
+                <span class="visually-hidden">
+                    {{ 'listandcandidates.writein.info' | translate }}
+                </span>
             </button>
         </div>
 
         <div class="d-flex align-items-start flex-column flex-sm-row column-gap-3 row-gap-2">
+            @let isWriteInConfirmDisabled = !writeInValue() || isAtMandateLimit();
+
             <vp-write-in-input
                 #writeIn="ngModel"
                 [ngModel]="writeInValue()"
@@ -109,11 +114,15 @@
             <button
                 type="button"
                 class="btn btn-dark"
-                [class.disabled]="!writeInValue() || isAtMandateLimit()"
-                [attr.aria-disabled]="!writeInValue() || isAtMandateLimit()"
+                [disabled]="isWriteInConfirmDisabled"
                 (click)="addWriteInOption(writeIn)"
             >
-                {{ 'listandcandidates.writein.confirm' | translate }}
+                {{
+                    (isWriteInConfirmDisabled
+                        ? 'listandcandidates.writein.confirm.disabled'
+                        : 'listandcandidates.writein.confirm'
+                    ) | translate
+                }}
             </button>
         </div>
 

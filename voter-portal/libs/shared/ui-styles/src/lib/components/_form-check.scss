@@ -101,3 +101,7 @@
         }
     }
 }
+
+.form-switch .form-check-input:focus-visible {
+    @include outline.outer;
+}

@@ -9,6 +9,7 @@ import {
     ElementRef,
     inject,
     input,
+    OnDestroy,
     viewChild,
 } from '@angular/core';
 import { NgbAccordionDirective, NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
@@ -23,7 +24,7 @@ type NgClass = string | string[] | Set<string> | { [className: string]: any };
     templateUrl: './accordion.component.html',
     providers: [provideNextHeadingLevel()],
 })
-export class AccordionComponent implements AfterViewInit {
+export class AccordionComponent implements AfterViewInit, OnDestroy {
     readonly accordion = viewChild.required(NgbAccordionDirective);
     readonly accordionElement = viewChild.required(NgbAccordionDirective, {
         read: ElementRef,
@@ -58,6 +59,10 @@ export class AccordionComponent implements AfterViewInit {
             childList: true,
             subtree: true,
         });
+    }
+
+    public ngOnDestroy(): void {
+        this.mutationObserver.disconnect();
     }
 
     private handleInvalidInput() {

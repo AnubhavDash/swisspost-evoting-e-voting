@@ -6,6 +6,7 @@
         {{ 'listselection.title' | translate }}
     </h1>
     <button
+        #closeButton
         (click)="activeModal.dismiss()"
         [attr.aria-label]="'common.close' | translate"
         class="btn-close me-1"

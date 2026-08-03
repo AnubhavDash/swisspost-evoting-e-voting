@@ -3,31 +3,31 @@
  */
 import { NgClass } from '@angular/common';
 import {
-	AfterContentInit,
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	DestroyRef,
-	inject,
-	input,
-	output,
-	signal,
+    AfterContentInit,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    DestroyRef,
+    inject,
+    input,
+    output,
+    signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import { ChooseActions, isListPristine } from '@vp/voter-portal-ui-state';
 import { FormGroupFrom, ListSelectionMode } from '@vp/voter-portal-util-types';
 import {
-	ChosenList,
-	ElectionInformation,
-	EmptyList,
-	List,
-	TranslatableText,
-	TranslateTextPipe,
+    ChosenList,
+    ElectionInformation,
+    EmptyList,
+    List,
+    TranslatableText,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { startWith } from 'rxjs';
 import { ModalListChangeConfirmComponent } from '../modal-list-change-confirm/modal-list-change-confirm.component';
@@ -38,6 +38,7 @@ import { ModalListComponent } from '../modal-list/modal-list.component';
     selector: 'vp-choose-election-list',
     templateUrl: './choose-election-list.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [TranslateTextPipe],
     imports: [AnswerComponent, NgClass, IconComponent, TranslatePipe, TranslateTextPipe],
 })
 export class ChooseElectionListComponent implements AfterContentInit {
@@ -47,6 +48,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
     readonly listSelected = output<List | EmptyList>();
 
     readonly chosenList = signal<List | EmptyList | undefined>(undefined);
+    readonly liveAnnouncement = signal('');
 
     readonly chosenListName = computed((): TranslatableText | undefined => {
         const chosenList = this.chosenList();
@@ -64,6 +66,8 @@ export class ChooseElectionListComponent implements AfterContentInit {
     private readonly modalService: NgbModal = inject(NgbModal);
     private readonly destroyRef: DestroyRef = inject(DestroyRef);
     private readonly store = inject(Store);
+    private readonly translateService = inject(TranslateService);
+    private readonly translateTextPipe = inject(TranslateTextPipe);
 
     ngAfterContentInit(): void {
         this.restoreDirtyState();
@@ -83,6 +87,8 @@ export class ChooseElectionListComponent implements AfterContentInit {
         if (!preserveCandidates) {
             this.listSelected.emit(list);
         }
+
+        this.announceListChange(list, listSelectionMode);
     }
 
     openListSelectionModal(): void {
@@ -207,5 +213,25 @@ export class ChooseElectionListComponent implements AfterContentInit {
                 electionInformation.lists.find(list => list.listIdentification === listId),
             );
         }
+    }
+
+    private announceListChange(
+        list: List | EmptyList,
+        listSelectionMode?: ListSelectionMode,
+    ): void {
+        const listName = this.translateTextPipe.transform(
+            'displayListLine1' in list ? list.displayListLine1 : list.listDescription,
+        );
+        const messageKey =
+            listSelectionMode === ListSelectionMode.AssignEmptyVotes
+                ? 'listandcandidates.liveregion.listchanged.emptypositionsassigned'
+                : 'listandcandidates.liveregion.listchanged.candidatesadapted';
+
+        this.announce(this.translateService.instant(messageKey, { listName }));
+    }
+
+    private announce(message: string): void {
+        this.liveAnnouncement.set('');
+        setTimeout(() => this.liveAnnouncement.set(message));
     }
 }

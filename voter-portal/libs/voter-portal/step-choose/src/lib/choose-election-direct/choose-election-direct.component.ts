@@ -2,18 +2,18 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	DestroyRef,
-	effect,
-	inject,
-	input,
-	OnInit,
-	output,
-	signal,
-	untracked,
-	viewChild,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    DestroyRef,
+    effect,
+    inject,
+    input,
+    OnInit,
+    output,
+    signal,
+    untracked,
+    viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
@@ -21,16 +21,16 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
-	AccordionElectionComponent,
-	AnswerComponent,
-	ElectionCandidateGroupDirective,
+    AccordionElectionComponent,
+    AnswerComponent,
+    ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
 import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
 import {
-	Candidate,
-	ElectionInformation,
-	ElectionInformationAnswers,
+    Candidate,
+    ElectionInformation,
+    ElectionInformationAnswers,
 } from 'e-voting-libraries-ui-kit';
 import { startWith } from 'rxjs';
 import { ChooseElectionDirectCandidate } from '../choose-election-direct-candidate/choose-election-direct-candidate.component';
@@ -174,6 +174,7 @@ export class ChooseElectionDirect implements OnInit {
 
     removeWriteInOption(index: number): void {
         this.toggleWriteIn(index, false);
+        setTimeout(() => this.writeInInput().focus());
     }
 
     modifyWriteInOption(index: number): void {

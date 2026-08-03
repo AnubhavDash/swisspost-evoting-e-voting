@@ -9,7 +9,6 @@
         role="switch"
         [attr.aria-checked]="abstentionControl().value"
         (click)="confirmAbstention($event)"
-        (keydown.enter)="confirmAbstention($event)"
     />
 
     <label class="form-check-label" [for]="id">

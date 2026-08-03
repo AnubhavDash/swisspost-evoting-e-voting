@@ -32,45 +32,42 @@
                         </span>
                     </h2>
 
-                    <div
-                        class="col-lg-12"
-                        [ngClass]="electionInformation.lists.length > 0 ? 'col-7' : 'col-12'"
-                    >
-                        <label
-                            class="selection-modal-filter-subtitle form-label"
-                            for="candidate-search--term"
-                        >
-                            <vp-icon name="search"></vp-icon>
-                            {{ 'candidateselection.namefilter.label' | translate }}
-                        </label>
-
-                        <vp-clearable-input buttonLabel="candidateselection.namefilter.clear">
-                            <input
-                                #searchInput="ngModel"
-                                [ngModelOptions]="{ standalone: true }"
-                                class="form-control"
-                                id="candidate-search--term"
-                                (input)="filters.patchValue({ name: searchInput.value })"
-                                (keydown.enter)="$event.stopPropagation()"
-                                ngModel
-                                placeholder="{{
-                                    'candidateselection.namefilter.search' | translate
-                                }}"
-                                type="text"
-                            />
-                        </vp-clearable-input>
-                    </div>
-
                     <ng-container [formGroup]="filters">
+                        <div
+                            class="col-lg-12"
+                            [ngClass]="electionInformation.lists.length > 0 ? 'col-7' : 'col-12'"
+                        >
+                            <h3 class="selection-modal-filter-subtitle">
+                                <vp-icon name="search"></vp-icon>
+                                <label class="form-label" for="candidate-search--term">
+                                    {{ 'candidateselection.namefilter.label' | translate }}
+                                </label>
+                            </h3>
+                            <vp-clearable-input buttonLabel="candidateselection.namefilter.clear">
+                                <input
+                                    #searchInput="ngModel"
+                                    [ngModelOptions]="{ standalone: true }"
+                                    class="form-control"
+                                    id="candidate-search--term"
+                                    (input)="filters.patchValue({ name: searchInput.value })"
+                                    (keydown.enter)="$event.stopPropagation()"
+                                    ngModel
+                                    placeholder="{{
+                                        'candidateselection.namefilter.search' | translate
+                                    }}"
+                                    type="text"
+                                />
+                            </vp-clearable-input>
+                        </div>
+
                         @if (electionInformation.lists.length > 0) {
                             <div class="col-5 col-lg-12">
-                                <label
-                                    class="selection-modal-filter-subtitle form-label"
-                                    for="candidate-filter--list"
-                                >
+                                <h3 class="selection-modal-filter-subtitle">
                                     <vp-icon name="list"></vp-icon>
-                                    {{ 'candidateselection.listfilter.label' | translate }}
-                                </label>
+                                    <label class="form-label" for="candidate-filter--list">
+                                        {{ 'candidateselection.listfilter.label' | translate }}
+                                    </label>
+                                </h3>
                                 <select
                                     class="form-select"
                                     formControlName="list"

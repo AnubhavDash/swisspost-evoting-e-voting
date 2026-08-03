@@ -2,11 +2,15 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
+@let messageId = 'selector-disabled-message-' + candidateId();
+
 <vp-answer class="d-flex gap-3 align-items-center" [class.readonly]="isReadonly()">
     <input
         [checked]="isSelected()"
         [disabled]="!isEnabled()"
-        [attr.aria-describedby]="!isEnabled() ? 'selector-disabled-message-' + candidateId() : null"
+        [attr.aria-describedby]="
+            isReadonly() || !isEnabled() || isSelectionFull() ? messageId : null
+        "
         (change)="selectedChange.emit()"
         class="form-check-input flex-shrink-0 mt-1"
         id="candidate-item--{{ candidateId() }}"
@@ -22,11 +26,14 @@
                 <span class="text-muted"> ({{ displayCandidateLine3 | translateText }}) </span>
             }
             @if (accumulationCount() > 1) {
-                <small
-                    aria-hidden="true"
-                    class="d-inline-block badge lh-sm text-bg-primary rounded-circle mx-2 my-n2"
-                >
-                    {{ accumulationCount() }}
+                <small class="d-inline-block badge lh-sm text-bg-primary rounded-circle mx-2 my-n2">
+                    <span aria-hidden="true">{{ accumulationCount() }}</span>
+                    <span class="visually-hidden">
+                        {{
+                            'candidateselection.candidateresult.accumulationcount'
+                                | translate: { count: accumulationCount() }
+                        }}
+                    </span>
                 </small>
             }
         </p>
@@ -42,17 +49,19 @@
     </div>
 
     @if (isReadonly()) {
-        <p class="m-0 text-muted fs-small">
+        <p class="m-0 text-muted fs-small" [id]="messageId + '-already-selected'">
             {{ 'candidateselection.candidateresult.alreadyselected' | translate }}
         </p>
     } @else {
-        @if (!isEnabled()) {
-            <p class="visually-hidden" [id]="'selector-disabled-message-' + candidateId()">
-                @if (!isEligible()) {
-                    {{ 'candidateselection.candidateresult.noteligible' | translate }}
-                } @else {
-                    {{ 'candidateselection.candidateresult.selectionfull' | translate }}
-                }
+        @if (!isEligible()) {
+            <p class="visually-hidden" [id]="messageId + '-not-eligible'">
+                {{ 'candidateselection.candidateresult.noteligible' | translate }}
+            </p>
+        }
+
+        @if (isSelectionFull()) {
+            <p class="visually-hidden" [id]="messageId + '-selection-full'">
+                {{ 'candidateselection.candidateresult.selectionfull' | translate }}
             </p>
         }
 
