@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.6.1
+
+Release 1.6.1 includes the following functionalities and improvements:
+
+* [Voter Portal] Reworked the candidate and list selection pages, including a new selection modal, previously-selected-list handling, and updated actions on the select page.
+* [Voter Portal] Reworked display of abstention Choice Return Codes.
+* [Voter Portal] Blocked voter authentication when the ballot box has already been mixed.
+* [Voter Portal] Various UX Improvements and bug fixes.
+* [Secure Data Manager] Rearranged the VerifyCCRExponentiationProofs algorithm.
+* [Secure Data Manager] Improved performance with fixed-base exponentiations in the GenCMTable and VerifyCCRExponentiationProofs algorithms.
+* [Secure Data Manager] Minor UX improvements.
+* [Voting Server] Removed VMGJ cache support.
+* [Control Components] Hardened the GqGroup cache.
+* [Control Components] Improved the Dispute Resolution process.
+* [Voting Client] Made message interpolation in checkArgument lazy for improved performance.
+* Various small improvements and bug fixes.
+* Updated dependencies and third-party libraries.
+
 ## Release 1.6.0
 
 Release 1.6.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
