@@ -78,6 +78,7 @@
             "choosePassword": "Passwort wählen",
             "confirmPassword": "Passwort bestätigen",
             "setPassword": "Passwort festlegen",
+            "backupConfirmation": "Ich bestätige, dass ich Backups dieses Passworts erstellt und sicher gespeichert habe.",
             "passwordPolicy": {
                 "instruction": "Das Passwort muss mindestens folgende Anforderungen erfüllen:",
                 "length": "Eine Länge zwischen 24 und 64 Zeichen.",
@@ -91,6 +92,7 @@
         "validation": {
             "password": "Passwort eingeben",
             "validate": "Überprüfen",
+            "backupConfirmation": "Ich bestätige, dass meine Backups dieses Passworts verfügbar und wiederherstellbar sind.",
             "error": {
                 "required": "Bitte geben Sie ein Passwort ein.",
                 "invalid": "Das eingegebene Passwort ist ungültig."

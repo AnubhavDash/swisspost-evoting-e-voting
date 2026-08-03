@@ -78,6 +78,7 @@
             "choosePassword": "Choose password",
             "confirmPassword": "Confirm password",
             "setPassword": "Set Password",
+            "backupConfirmation": "I confirm that I have created and securely stored backups of this password.",
             "passwordPolicy": {
                 "instruction": "The password must at least satisfy this policy:",
                 "length": "A length between 24 and 64 characters.",
@@ -91,6 +92,7 @@
         "validation": {
             "password": "Enter password",
             "validate": "Validate",
+            "backupConfirmation": "I confirm that my backups of this password are accessible and recoverable.",
             "error": {
                 "required": "Please enter a password.",
                 "invalid": "The password you entered is invalid."

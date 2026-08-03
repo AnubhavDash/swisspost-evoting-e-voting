@@ -33,6 +33,7 @@ export class AuthoriseDecryptComponent {
 	passwords: string[] = [];
 	areAllPasswordsSet = false;
 	cannotValidatePassword = false;
+	readonly isPartialDecrypt: boolean = history.state['isPartialDecrypt'] ?? false;
 
 	constructor(
 		private readonly authoriseDecryptService: AuthoriseDecryptService,

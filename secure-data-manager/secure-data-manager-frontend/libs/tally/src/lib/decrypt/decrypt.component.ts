@@ -73,9 +73,14 @@ export class DecryptComponent implements OnInit {
 
 	decrypt() {
 		if (this.selectedBallotBoxes.length === 0) return;
+		const isPartialDecrypt =
+			this.exportableBallotBoxes.size + this.selectedBallotBoxes.length < this.ballotBoxById.size;
 		this.router.navigate(['./authorise'], {
 			relativeTo: this.route,
-			state: {ballotBoxesToDecrypt: this.selectedBallotBoxes},
+			state: {
+				ballotBoxesToDecrypt: this.selectedBallotBoxes,
+				isPartialDecrypt: isPartialDecrypt,
+			},
 		});
 	}
 

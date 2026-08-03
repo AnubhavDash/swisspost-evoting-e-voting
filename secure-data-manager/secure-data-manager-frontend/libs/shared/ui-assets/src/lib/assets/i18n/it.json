@@ -78,6 +78,7 @@
             "choosePassword": "Scegli password",
             "confirmPassword": "Conferma password",
             "setPassword": "Imposta password",
+            "backupConfirmation": "Confermo di aver creato e conservato in modo sicuro delle copie di backup di questa password.",
             "passwordPolicy": {
                 "instruction": "La password deve soddisfare almeno questa politica:",
                 "length": "Una lunghezza tra 24 e 64 caratteri.",
@@ -87,10 +88,11 @@
                 "uppercaseChar": "Deve contenere almeno 1 lettera maiuscola.",
                 "confirmed": "Deve corrispondere alla password \"Conferma\" inserita."
             }
-ed        },
+    ed    },
         "validation": {
             "password": "Inserisci password",
             "validate": "Convalida",
+            "backupConfirmation": "Confermo che i backup di questa password sono accessibili e ne consentono il recupero.",
             "error": {
                 "required": "Si prega di inserire una password.",
                 "invalid": "La password inserita non è valida."

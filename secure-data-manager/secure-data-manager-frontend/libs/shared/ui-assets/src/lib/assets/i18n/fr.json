@@ -78,6 +78,7 @@
             "choosePassword": "Choisissez un mot de passe",
             "confirmPassword": "Confirmez le mot de passe",
             "setPassword": "Définir le mot de passe",
+            "backupConfirmation": "Je confirme avoir créé et conservé en lieu sûr des copies de sauvegarde de ce mot de passe.",
             "passwordPolicy": {
                 "instruction": "Le mot de passe doit au moins satisfaire à cette politique :",
                 "length": "Une longueur entre 24 et 64 caractères.",
@@ -91,6 +92,7 @@
         "validation": {
             "password": "Entrez le mot de passe",
             "validate": "Valider",
+            "backupConfirmation": "Je confirme que mes sauvegardes de ce mot de passe sont accessibles et permettent sa récupération.",
             "error": {
                 "required": "Veuillez entrer un mot de passe.",
                 "invalid": "Le mot de passe que vous avez saisi est invalide."
