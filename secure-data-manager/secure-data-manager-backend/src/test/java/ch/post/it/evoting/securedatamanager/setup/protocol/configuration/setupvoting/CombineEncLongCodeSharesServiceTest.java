@@ -3,17 +3,19 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
-import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory.createElGamal;
-import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
-import static ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory.createBase64;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
+import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory.createElGamal;
+import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
+import static ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory.createBase64;
+
 import java.util.stream.Stream;
 
+import com.google.common.base.Throwables;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -21,8 +23,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
-import com.google.common.base.Throwables;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;

@@ -84,7 +84,7 @@ public class SecureDataManagerConfig {
 
 	@Bean
 	public BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer(
-			@Value("${sdm.fixed-based-optimisation.block-width}")
+			@Value("${sdm.big-integer-exponentiation-optimizer.block-width.indefinite.gqgroup}")
 			final BigIntegersOptimizations.BlockWidth gqGroupBlockWidth) {
 		return new BigIntegerExponentiationOptimizer(gqGroupBlockWidth);
 	}

@@ -22,6 +22,7 @@ import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.IntStream;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +37,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.cryptoprimitives.math.Base10Alphabet;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -51,6 +53,7 @@ import ch.post.it.evoting.evotinglibraries.domain.election.ActualVotingOption;
 import ch.post.it.evoting.evotinglibraries.domain.election.CorrectnessInformation;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 
 /**
  * Implements the GenCMTable algorithm.
@@ -69,6 +72,8 @@ public class GenCMTableAlgorithm {
 	private final Symmetric symmetric;
 	private final KeyDerivation keyDerivation;
 	private final PrimesMappingTableAlgorithms primesMappingTableAlgorithms;
+	private final BigIntegersOptimizations.BlockWidth blockWidth;
+	private final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer;
 
 	public GenCMTableAlgorithm(
 			final Hash hash,
@@ -77,7 +82,10 @@ public class GenCMTableAlgorithm {
 			final ElGamal elGamal,
 			final Symmetric symmetric,
 			final KeyDerivation keyDerivation,
-			final PrimesMappingTableAlgorithms primesMappingTableAlgorithms) {
+			final PrimesMappingTableAlgorithms primesMappingTableAlgorithms,
+			@Value("${sdm.big-integer-exponentiation-optimizer.block-width.operation-wise.gen-cm-table}")
+			final BigIntegersOptimizations.BlockWidth blockWidth,
+			final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer) {
 		this.hash = hash;
 		this.base64 = base64;
 		this.random = random;
@@ -85,6 +93,8 @@ public class GenCMTableAlgorithm {
 		this.symmetric = symmetric;
 		this.keyDerivation = keyDerivation;
 		this.primesMappingTableAlgorithms = primesMappingTableAlgorithms;
+		this.blockWidth = blockWidth;
+		this.bigIntegerExponentiationOptimizer = bigIntegerExponentiationOptimizer;
 	}
 
 	/**
@@ -113,6 +123,7 @@ public class GenCMTableAlgorithm {
 		checkArgument(context.getEncryptionGroup().equals(input.getGroup()), "The context and input must have the same group.");
 
 		// Context.
+		final GqGroup p_q_g = context.getEncryptionGroup();
 		final String ee = context.getElectionEventId();
 		final ImmutableList<String> vc = context.getVerificationCardIds();
 		final ImmutableList<CorrectnessInformation> tau = context.getCorrectnessInformation();
@@ -145,10 +156,14 @@ public class GenCMTableAlgorithm {
 		record VoterReturnCodes(ImmutableList<String> CC_id, String VCC, ImmutableList<String> ACC) {
 		}
 
-		final ImmutableList<VoterReturnCodes> voterReturnCodes = IntStream.range(0, N_E).parallel()
+		final ImmutableList<VoterReturnCodes> voterReturnCodes = IntStream.range(0, N_E)
+				.parallel()
 				.mapToObj(id -> {
 					final ImmutableList<String> CC_id = random.genUniqueDecimalStrings(L_CC, n);
-					final ElGamalMultiRecipientMessage pC_id = elGamal.getMessage(c_pC.get(id), sk_setup);
+
+					final ElGamalMultiRecipientCiphertext c_pC_id = c_pC.get(id);
+					final ElGamalMultiRecipientMessage pC_id = bigIntegerExponentiationOptimizer.processWithOptimization(
+							() -> elGamal.getMessage(c_pC_id, sk_setup), c_pC_id.getGamma(), p_q_g, blockWidth);
 
 					final String vc_id = vc.get(id);
 

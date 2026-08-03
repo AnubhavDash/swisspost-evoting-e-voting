@@ -33,6 +33,7 @@ import ch.post.it.evoting.cryptoprimitives.collection.ImmutableSet;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.evotinglibraries.domain.LocalDateTimeUtils;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
@@ -45,6 +46,7 @@ import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxService;
 import ch.post.it.evoting.securedatamanager.shared.process.ControlComponentBallotBoxPayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.shared.process.ControlComponentShufflePayloadFileRepository;
@@ -129,9 +131,13 @@ class MixOfflineFacadeTest {
 					getMixnetInitialCiphertextsAlgorithm);
 			final ProcessPlaintextsService processPlaintextsService = mock(ProcessPlaintextsService.class);
 			final MixDecOfflineService mixDecOfflineService = mock(MixDecOfflineService.class);
+			final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer = new BigIntegerExponentiationOptimizer(
+					BigIntegersOptimizations.BlockWidth.MICRO);
+			final PrimesMappingTableAlgorithms primesMappingTableAlgorithms = new PrimesMappingTableAlgorithms();
 			final VerifyMixOfflineService verifyMixOfflineService = new VerifyMixOfflineService(signatureKeystoreSdmTallyService,
 					verifyMixDecOfflineService, identifierValidationService, verifyVotingClientProofsService, getMixnetInitialCiphertextsService,
-					setupComponentTallyDataPayloadService, setupComponentPublicKeysPayloadService, controlComponentShufflePayloadFileRepository,
+					setupComponentTallyDataPayloadService, setupComponentPublicKeysPayloadService, BigIntegersOptimizations.BlockWidth.MICRO,
+					bigIntegerExponentiationOptimizer, primesMappingTableAlgorithms, controlComponentShufflePayloadFileRepository,
 					controlComponentBallotBoxPayloadFileRepository);
 
 			mixFacade = new MixOfflineFacade(ballotBoxService, mixDecOfflineService, verifyMixOfflineService, processPlaintextsService,

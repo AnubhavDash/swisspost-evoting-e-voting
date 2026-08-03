@@ -3,6 +3,15 @@
  */
 package ch.post.it.evoting.controlcomponent.process.voting.sendvote;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.when;
+
 import static ch.post.it.evoting.controlcomponent.TestKeyStoreInitializer.KEYSTORE_FILENAME_PATH;
 import static ch.post.it.evoting.controlcomponent.TestKeyStoreInitializer.KEYSTORE_PASSWORD_FILENAME_PATH;
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
@@ -18,14 +27,6 @@ import static ch.post.it.evoting.domain.SharedQueue.VOTING_SERVER_ADDRESS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_WRITE_INS;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.reset;
-import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.security.SignatureException;
@@ -36,17 +37,16 @@ import java.util.UUID;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import com.google.common.collect.Streams;
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
-
-import com.google.common.collect.Streams;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.controlcomponent.ArtemisSupport;
 import ch.post.it.evoting.controlcomponent.TestDatabaseCleanUpService;
@@ -134,8 +134,6 @@ import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEven
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.SetupComponentPublicKeysPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.signature.Alias;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
-
-import tools.jackson.databind.json.JsonMapper;
 
 /**
  * This test evaluates the functionality of the LCCShareProcessor by examining both valid and invalid scenarios. Initially, the test focuses on the
@@ -239,7 +237,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 		final GroupVector<GqElement, GqGroup> partialChoiceReturnCodes = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS - 1);
 		final GroupVector<GqElement, GqGroup> pCC = partialChoiceReturnCodes.append(partialChoiceReturnCodes.getFirst());
-		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any());
+		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any(), any());
 		// Selected voting options: Q1_NO, Q2_YES, B
 		final byte[] combinedCCPartialDecryptPayloadBytes = prepareRequestPayload(voteData, 1, 3, 7).elements();
 
@@ -269,7 +267,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 	void tooFewPartialChoiceReturnCodes() throws JMSException {
 		final GroupVector<GqElement, GqGroup> pCC = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS - 1);
-		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any());
+		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any(), any());
 		// Selected voting options: Q1_EMPTY, Q2_YES, A
 		final byte[] combinedCCPartialDecryptPayloadBytes = prepareRequestPayload(voteData, 2, 3, 6).elements();
 
@@ -299,7 +297,7 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 	void tooManyPartialChoiceReturnCodes() throws JMSException {
 		final GroupVector<GqElement, GqGroup> pCC = gqGroupGenerator.genRandomGqElementVector(
 				NUMBER_OF_VOTING_OPTIONS + 1);
-		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any());
+		doReturn(pCC).when(decryptPCCService).decryptPCC(any(), any(), any(), any());
 		// Selected voting options: Q1_YES, Q2_EMPTY, A
 		final byte[] combinedCCPartialDecryptPayloadBytes = prepareRequestPayload(voteData, 0, 5, 6).elements();
 
@@ -756,16 +754,16 @@ class LongChoiceReturnCodeShareProcessorIT extends ArtemisSupport {
 	}
 
 	record VoteData(ContextIds contextIds,
-					PrimesMappingTable primesMappingTable,
-					GroupVector<PrimeGqElement, GqGroup> encodedVotingOptions,
-					ImmutableList<ElGamalMultiRecipientKeyPair> ccrEncryptionKeyPairs,
-					VerificationData verificationData) {
+	                PrimesMappingTable primesMappingTable,
+	                GroupVector<PrimeGqElement, GqGroup> encodedVotingOptions,
+	                ImmutableList<ElGamalMultiRecipientKeyPair> ccrEncryptionKeyPairs,
+	                VerificationData verificationData) {
 
 	}
 
 	record VerificationData(ImmutableList<String> verificationCardIds, GroupVector<GqElement, GqGroup> partialChoiceReturnCodes,
-							ImmutableList<String> pccAllowList,
-							GroupVector<ZqElement, ZqGroup> verificationCardSecretKeys) {
+	                        ImmutableList<String> pccAllowList,
+	                        GroupVector<ZqElement, ZqGroup> verificationCardSecretKeys) {
 
 	}
 

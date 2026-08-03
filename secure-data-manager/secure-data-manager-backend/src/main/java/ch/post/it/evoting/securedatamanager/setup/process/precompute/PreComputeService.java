@@ -9,7 +9,6 @@ import static ch.post.it.evoting.securedatamanager.shared.workflow.WorkflowStep.
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Objects;
 import java.util.stream.IntStream;
 
 import org.slf4j.Logger;
@@ -21,7 +20,6 @@ import org.springframework.stereotype.Service;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPublicKey;
 import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
-import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizationsCacheKey;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.PrimeGqElement;
@@ -44,7 +42,7 @@ public class PreComputeService {
 
 	private final WorkflowStepRunner workflowStepRunner;
 	private final SetupKeyPairService setupKeyPairService;
-	private final BigIntegersOptimizations.BlockWidth desiredBlockWidth;
+	private final BigIntegersOptimizations.BlockWidth blockWidth;
 	private final VerificationCardSetService verificationCardSetService;
 	private final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer;
 	private final ElectionEventContextPayloadService electionEventContextPayloadService;
@@ -53,15 +51,15 @@ public class PreComputeService {
 	public PreComputeService(
 			final WorkflowStepRunner workflowStepRunner,
 			final SetupKeyPairService setupKeyPairService,
-			@Value("${sdm.process.precompute.fixed-based-optimisation.block-width}")
-			final BigIntegersOptimizations.BlockWidth desiredBlockWidth,
+			@Value("${sdm.big-integer-exponentiation-optimizer.block-width.step-wise.precompute}")
+			final BigIntegersOptimizations.BlockWidth blockWidth,
 			final VerificationCardSetService verificationCardSetService,
 			final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer,
 			final ElectionEventContextPayloadService electionEventContextPayloadService,
 			final VerificationCardSetPreComputeService verificationCardSetPreComputeService) {
 		this.workflowStepRunner = workflowStepRunner;
 		this.setupKeyPairService = setupKeyPairService;
-		this.desiredBlockWidth = desiredBlockWidth;
+		this.blockWidth = blockWidth;
 		this.verificationCardSetService = verificationCardSetService;
 		this.bigIntegerExponentiationOptimizer = bigIntegerExponentiationOptimizer;
 		this.electionEventContextPayloadService = electionEventContextPayloadService;
@@ -83,12 +81,15 @@ public class PreComputeService {
 
 		LOGGER.debug("Pre-computing the election event... [electionEventId: {}]", electionEventId);
 
-		// Get values for fixed-base optimizations.
-		final PreComputeCacheKeys preComputeCacheKeys = getPreComputeCacheKeys(electionEventId, desiredBlockWidth);
+		// Get parameters for optimizations.
+		final ElectionEventContextPayload electionEventContextPayload = electionEventContextPayloadService.load(electionEventId);
+		final GqGroup encryptionGroup = electionEventContextPayload.getEncryptionGroup();
+		final GroupVector<PrimeGqElement, GqGroup> smallPrimes = electionEventContextPayload.getSmallPrimes();
+		final ElGamalMultiRecipientPublicKey setupPublicKey = setupKeyPairService.load(electionEventId).getPublicKey();
 
 		// Preparation work done before the actual pre-computation.
 		final PreWorkflowTask<Void> preWorkflowTask = new PreWorkflowTask<>(() -> {
-			performPreWorkflowTask(preComputeCacheKeys, desiredBlockWidth);
+			addOptimizations(encryptionGroup, smallPrimes, setupPublicKey);
 			return null;
 		});
 
@@ -113,23 +114,18 @@ public class PreComputeService {
 		workflowStepRunner.run(PRE_COMPUTE, preWorkflowTask, workflowTasks);
 	}
 
-	private void performPreWorkflowTask(final PreComputeCacheKeys preComputeCacheKeys, final BigIntegersOptimizations.BlockWidth desiredBlockWidth) {
+	private void addOptimizations(final GqGroup encryptionGroup, final GroupVector<PrimeGqElement, GqGroup> smallPrimes,
+			final ElGamalMultiRecipientPublicKey setupPublicKey) {
 
-		if (Objects.isNull(preComputeCacheKeys)) {
-			return;
-		}
-
-		final Duration duration = Duration.ofMinutes(120);
+		LOGGER.debug("Preparing pre-compute fixed-base optimizations if supported...");
 
 		final Instant startTime = Instant.now();
-		IntStream.range(0, preComputeCacheKeys.setupPublicKeyCacheKeys.size())
+		// The protocol ensures that the size of small primes is bigger or equal to the size of the setup public key.
+		IntStream.range(0, setupPublicKey.size())
 				.forEach(i -> {
-					bigIntegerExponentiationOptimizer.putInCache(preComputeCacheKeys.smallPrimesCacheKeys().get(i), duration, desiredBlockWidth);
-					bigIntegerExponentiationOptimizer.putInCache(preComputeCacheKeys.setupPublicKeyCacheKeys().get(i), duration, desiredBlockWidth);
+					bigIntegerExponentiationOptimizer.addOptimization(smallPrimes.get(i), encryptionGroup, blockWidth);
+					bigIntegerExponentiationOptimizer.addOptimization(setupPublicKey.get(i), encryptionGroup, blockWidth);
 				});
-		IntStream.range(preComputeCacheKeys.setupPublicKeyCacheKeys.size(), preComputeCacheKeys.smallPrimesCacheKeys.size())
-				.forEach(i -> bigIntegerExponentiationOptimizer.putInCache(preComputeCacheKeys.smallPrimesCacheKeys().get(i), duration,
-						desiredBlockWidth));
 		final Instant endTime = Instant.now();
 
 		LOGGER.info("Prepared pre-compute fixed-base optimizations if supported. [durationInMilliseconds: {}]",
@@ -142,40 +138,4 @@ public class PreComputeService {
 
 		verificationCardSetPreComputeService.preComputeVerificationCardSet(precomputeContext);
 	}
-
-	private PreComputeCacheKeys getPreComputeCacheKeys(final String electionEventId, final BigIntegersOptimizations.BlockWidth desiredBlockWidth) {
-
-		final long numberOfPreComputeCacheKeys = bigIntegerExponentiationOptimizer.calculatePossibleNumberOfCacheKeys(desiredBlockWidth);
-		if (numberOfPreComputeCacheKeys == 0) {
-			return null;
-		}
-
-		final ElectionEventContextPayload electionEventContextPayload = electionEventContextPayloadService.load(electionEventId);
-		final GqGroup encryptionGroup = electionEventContextPayload.getEncryptionGroup();
-		final GroupVector<PrimeGqElement, GqGroup> smallPrimes = electionEventContextPayload.getSmallPrimes();
-		final ElGamalMultiRecipientPublicKey setupPublicKey = setupKeyPairService.load(electionEventId).getPublicKey();
-
-		final long numberOfSetupPublicKeyElements =
-				setupPublicKey.size() < numberOfPreComputeCacheKeys / 2 ? setupPublicKey.size() : numberOfPreComputeCacheKeys / 2;
-		final long numberOfSmallPrimes = numberOfPreComputeCacheKeys - numberOfSetupPublicKeyElements;
-
-		LOGGER.debug("Preparing pre-compute fixed-base optimizations if supported... [ numberOfSetupPublicKeyElements: {}, numberOfSmallPrimes: {}]",
-				numberOfSetupPublicKeyElements, numberOfSmallPrimes);
-
-		return new PreComputeCacheKeys(
-				smallPrimes.stream()
-						.limit(numberOfSetupPublicKeyElements)
-						.map(smallPrime -> new BigIntegersOptimizationsCacheKey(smallPrime.getValue(), encryptionGroup.getP()))
-						.collect(toImmutableList()),
-				setupPublicKey.stream()
-						.limit(numberOfSmallPrimes)
-						.map(setupPublicKeyElement -> new BigIntegersOptimizationsCacheKey(setupPublicKeyElement.getValue(), encryptionGroup.getP()))
-						.collect(toImmutableList())
-		);
-	}
-
-	private record PreComputeCacheKeys(ImmutableList<BigIntegersOptimizationsCacheKey> smallPrimesCacheKeys,
-	                                   ImmutableList<BigIntegersOptimizationsCacheKey> setupPublicKeyCacheKeys) {
-	}
-
 }

@@ -3,19 +3,21 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import static ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalFactory.createElGamal;
 import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
 import static ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory.createBase64;
 import static ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricFactory.createSymmetric;
 import static ch.post.it.evoting.cryptoprimitives.utils.KeyDerivationFactory.createKeyDerivation;
 import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.BASE64_ENCODED_HASH_OUTPUT_LENGTH;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.util.stream.Stream;
 
+import com.google.common.base.Throwables;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -24,13 +26,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.google.common.base.Throwables;
-
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamal;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientCiphertext;
 import ch.post.it.evoting.cryptoprimitives.elgamal.ElGamalMultiRecipientPrivateKey;
 import ch.post.it.evoting.cryptoprimitives.math.Base64Alphabet;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -47,6 +48,7 @@ import ch.post.it.evoting.evotinglibraries.domain.election.VerificationCardSetCo
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.ElectionEventContextPayload;
 import ch.post.it.evoting.evotinglibraries.domain.mixnet.generators.ElectionEventContextPayloadGenerator;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.securedatamanager.shared.process.ElectionEventService;
 
 @DisplayName("genCMTable called with")
@@ -70,8 +72,11 @@ class GenCMTableServiceTest {
 	@BeforeAll
 	static void setUpAll() {
 		final ElGamal elGamal = createElGamal();
+		final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer = new BigIntegerExponentiationOptimizer(
+				BigIntegersOptimizations.BlockWidth.MICRO);
 		final GenCMTableAlgorithm genCMTableAlgorithm = new GenCMTableAlgorithm(createHash(), createBase64(), random, elGamal, createSymmetric(),
-				createKeyDerivation(), new PrimesMappingTableAlgorithms());
+				createKeyDerivation(), new PrimesMappingTableAlgorithms(), BigIntegersOptimizations.BlockWidth.MICRO,
+				bigIntegerExponentiationOptimizer);
 		genCMTableService = new GenCMTableService(genCMTableAlgorithm);
 
 		final ElectionEventContextPayloadGenerator electionEventContextPayloadGenerator = new ElectionEventContextPayloadGenerator();
@@ -134,9 +139,11 @@ class GenCMTableServiceTest {
 						combineEncLongCodeSharesOutput),
 				Arguments.of(electionEventContextPayload, correctnessInformation, verificationCardSetId, verificationCardIds, null, setupSecretKey,
 						combineEncLongCodeSharesOutput),
-				Arguments.of(electionEventContextPayload, correctnessInformation, verificationCardSetId, verificationCardIds, primesMappingTable, null,
+				Arguments.of(electionEventContextPayload, correctnessInformation, verificationCardSetId, verificationCardIds, primesMappingTable,
+						null,
 						combineEncLongCodeSharesOutput),
-				Arguments.of(electionEventContextPayload, correctnessInformation, verificationCardSetId, verificationCardIds, primesMappingTable, setupSecretKey, null)
+				Arguments.of(electionEventContextPayload, correctnessInformation, verificationCardSetId, verificationCardIds, primesMappingTable,
+						setupSecretKey, null)
 		);
 	}
 

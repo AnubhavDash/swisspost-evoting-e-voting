@@ -3,8 +3,6 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
-import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -12,12 +10,16 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import static ch.post.it.evoting.cryptoprimitives.math.GroupVector.toGroupVector;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
@@ -27,6 +29,7 @@ import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCo
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeSharesPayload;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationData;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.SetupComponentVerificationDataPayload;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 
 @DisplayName("VerifyCCRExponentiationProofsAlgorithm")
 class VerifyCCRExponentiationProofsAlgorithmTest {
@@ -51,7 +54,11 @@ class VerifyCCRExponentiationProofsAlgorithmTest {
 
 			verifyPCCAlgorithm = mock(VerifyEncryptedPCCExponentiationProofsAlgorithm.class);
 			verifyCKAlgorithm = mock(VerifyEncryptedCKExponentiationProofsAlgorithm.class);
-			algorithm = new VerifyCCRExponentiationProofsAlgorithm(verifyPCCAlgorithm, verifyCKAlgorithm);
+
+			final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer = new BigIntegerExponentiationOptimizer(
+					BigIntegersOptimizations.BlockWidth.MICRO);
+			algorithm = new VerifyCCRExponentiationProofsAlgorithm(BigIntegersOptimizations.BlockWidth.MICRO, bigIntegerExponentiationOptimizer,
+					verifyPCCAlgorithm, verifyCKAlgorithm);
 
 			when(verifyPCCAlgorithm.verifyEncryptedPCCExponentiationProofs(any(), any(), any())).thenReturn(true);
 			when(verifyCKAlgorithm.verifyEncryptedCKExponentiationProofs(any(), any(), any())).thenReturn(true);

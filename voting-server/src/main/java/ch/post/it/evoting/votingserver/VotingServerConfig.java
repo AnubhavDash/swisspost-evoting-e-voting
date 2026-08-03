@@ -53,7 +53,6 @@ import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
-import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.symmetric.Symmetric;
 import ch.post.it.evoting.cryptoprimitives.symmetric.SymmetricFactory;
 import ch.post.it.evoting.cryptoprimitives.utils.KeyDerivation;
@@ -69,20 +68,12 @@ import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantRouti
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.configuration.TenantProperties;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
-import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.votingserver.messaging.MessageErrorHandler;
 
 @Configuration
 @EnableJpaRepositories
 @EnableCaching
 public class VotingServerConfig {
-
-	@Bean
-	public BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer(
-			@Value("${voting-server.fixed-based-optimisation.block-width}")
-			final BigIntegersOptimizations.BlockWidth gqGroupBlockWidth) {
-		return new BigIntegerExponentiationOptimizer(gqGroupBlockWidth);
-	}
 
 	@Bean
 	public JsonMapper jsonMapper() {

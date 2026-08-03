@@ -38,6 +38,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.internal.securitylevel.SecurityLevelConfig;
 import ch.post.it.evoting.cryptoprimitives.internal.securitylevel.SecurityLevelInternal;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
 import ch.post.it.evoting.cryptoprimitives.math.ZqElement;
 import ch.post.it.evoting.cryptoprimitives.math.ZqGroup;
@@ -69,6 +70,7 @@ import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.ProcessPlaintextsAlgorithm;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixoffline.VerifyVotingClientProofsAlgorithm;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.tally.mixonline.GetMixnetInitialCiphertextsAlgorithm;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 import ch.post.it.evoting.securedatamanager.shared.process.BallotBoxService;
 import ch.post.it.evoting.securedatamanager.shared.process.ControlComponentBallotBoxPayloadFileRepository;
 import ch.post.it.evoting.securedatamanager.shared.process.ControlComponentShufflePayloadFileRepository;
@@ -328,9 +330,13 @@ class MixOfflineTest {
 		final SetupComponentPublicKeysPayloadService setupComponentPublicKeysPayloadService = mock(SetupComponentPublicKeysPayloadService.class);
 		when(setupComponentPublicKeysPayloadService.load(electionEventId)).thenReturn(setupComponentPublicKeysPayload);
 
+		final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer = new BigIntegerExponentiationOptimizer(
+				BigIntegersOptimizations.BlockWidth.MICRO);
+
 		verifyMixOfflineService = new VerifyMixOfflineService(signatureKeystore, verifyMixDecOfflineService, identifierValidationService,
 				verifyVotingClientProofsService, getMixnetInitialCiphertextsService, setupComponentTallyDataPayloadService,
-				setupComponentPublicKeysPayloadService, controlComponentShufflePayloadFileRepository, controlComponentBallotBoxPayloadFileRepository);
+				setupComponentPublicKeysPayloadService, BigIntegersOptimizations.BlockWidth.MICRO, bigIntegerExponentiationOptimizer,
+				primesMappingTableAlgorithms, controlComponentShufflePayloadFileRepository, controlComponentBallotBoxPayloadFileRepository);
 	}
 
 	private void setUpMixDecOffline() {

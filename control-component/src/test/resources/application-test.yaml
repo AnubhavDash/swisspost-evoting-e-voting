@@ -49,15 +49,10 @@ multitenancy:
         password-location: ${DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION}
 
 control-component:
-  fixed-based-optimisation:
-    # The desired block width for the BigIntegerExponentiationOptimizer for the Gq groups.
-    block-width: STANDARD
-  process:
-    send-vote:
-      fixed-based-optimisation:
-        # The desired block width for the BigIntegerExponentiationOptimizer during the partial decrypt.
-        block-width: STANDARD
-    mix-decrypt:
-      fixed-based-optimisation:
-        # The desired block width for the BigIntegerExponentiationOptimizer during the mix dec online.
-        block-width: STANDARD
+  big-integer-exponentiation-optimizer:
+    block-width:
+      indefinite:
+        gqgroup: STANDARD
+        election-public-key-zero: STANDARD
+        ccr-public-key-tilde: STANDARD
+        election-public-key-bar: SMALL

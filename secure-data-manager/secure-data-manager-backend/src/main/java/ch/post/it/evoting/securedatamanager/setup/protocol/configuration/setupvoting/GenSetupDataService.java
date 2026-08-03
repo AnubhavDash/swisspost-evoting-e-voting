@@ -51,7 +51,6 @@ public class GenSetupDataService {
 		final Configuration configuration = evotingConfigService.load();
 
 		final ImmutableMap<String, ImmutableList<PartialPrimesMappingTableEntry>> optionsInformationPerVerificationCardSetId = verificationCardSetEntities.stream()
-				.parallel()
 				.collect(toImmutableMap(
 						VerificationCardSetEntity::getVerificationCardSetId,
 						verificationCardSet -> PartialPrimesMappingTableEntryBuilder.create(configuration,

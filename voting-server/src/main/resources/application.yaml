@@ -36,9 +36,6 @@ spring:
           batch_versioned_data: true
 
 voting-server:
-  fixed-based-optimisation:
-    # The desired block width for the BigIntegerExponentiationOptimizer.
-    block-width: BIG
   warmup:
     deserialization-cache-enabled: true
     vmgj-cache-enabled: false

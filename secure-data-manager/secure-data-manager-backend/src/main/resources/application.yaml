@@ -152,18 +152,22 @@ sdm:
     # Defines where the voter-portal config files are located. Default is empty and must be set.
     voter-portal-configuration:
 
-  fixed-based-optimisation:
-    # The desired block width for the BigIntegerExponentiationOptimizer for the Gq groups.
-    block-width: BIG
+  big-integer-exponentiation-optimizer:
+    block-width:
+      indefinite:
+        gqgroup: BIG
+      step-wise:
+        precompute: TINY
+        decrypt: SMALL
+      operation-wise:
+        gen-cm-table: SMALL
+        verify-ccr-proofs: MICRO
   warmup:
     deserialization-cache-enabled: true
     vmgj-cache-enabled: true
 
   process:
     precompute:
-      fixed-based-optimisation:
-        # The desired block width for the BigIntegerExponentiationOptimizer.
-        block-width: TINY
       # Maximum number of voting cards for each chunk during pre-computation.
       # Set to 0 to auto-calculate based on the maximum number of voting options. Default is 0.
       genVerDat-chunk-size: 0
@@ -210,7 +214,3 @@ sdm:
         max-request-size: 26214400
         # Defines the split concurrency applied to the flux when downloading. Default is 3.
         split-concurrency: 3
-    decrypt:
-      fixed-based-optimisation:
-        # The desired block width for the BigIntegerExponentiationOptimizer.
-        block-width: STANDARD

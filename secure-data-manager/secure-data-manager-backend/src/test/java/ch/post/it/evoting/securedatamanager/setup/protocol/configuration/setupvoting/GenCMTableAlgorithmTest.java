@@ -3,11 +3,12 @@
  */
 package ch.post.it.evoting.securedatamanager.setup.protocol.configuration.setupvoting;
 
-import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.MAXIMUM_SUPPORTED_NUMBER_OF_VOTING_OPTIONS;
 
 import java.math.BigInteger;
 import java.util.Map;
@@ -30,6 +31,7 @@ import ch.post.it.evoting.cryptoprimitives.hashing.HashFactory;
 import ch.post.it.evoting.cryptoprimitives.internal.math.TestRandomService;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.cryptoprimitives.math.BaseEncodingFactory;
+import ch.post.it.evoting.cryptoprimitives.math.BigIntegersOptimizations;
 import ch.post.it.evoting.cryptoprimitives.math.GqElement;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.cryptoprimitives.math.GroupVector;
@@ -53,10 +55,12 @@ import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTable;
 import ch.post.it.evoting.evotinglibraries.domain.election.PrimesMappingTableEntry;
 import ch.post.it.evoting.evotinglibraries.domain.election.generators.PrimesMappingTableGenerator;
 import ch.post.it.evoting.evotinglibraries.protocol.algorithms.preliminaries.electoralmodel.PrimesMappingTableAlgorithms;
+import ch.post.it.evoting.evotinglibraries.toolbox.BigIntegerExponentiationOptimizer;
 
 @DisplayName("GenCMTableAlgorithm calling genCMTable with")
 class GenCMTableAlgorithmTest {
 	protected static final TestRandomService randomService = new TestRandomService();
+	private static final Random random = RandomFactory.createRandom();
 	protected static GqGroup gqGroup;
 	protected static GqGroupGenerator gqGroupGenerator;
 	protected static ElGamalGenerator elGamalGenerator;
@@ -65,6 +69,9 @@ class GenCMTableAlgorithmTest {
 	protected static ElGamalGenerator otherGroupElGamalGenerator;
 	protected static ZqGroup zqGroup;
 	protected static ZqGroupGenerator zqGroupGenerator;
+	private static GenCMTableAlgorithm genCMTableAlgorithm;
+	private GenCMTableInput genCMTableInput;
+	private GenCMTableContext genCMTableContext;
 
 	@BeforeAll
 	static void testGroupSetup() {
@@ -77,12 +84,6 @@ class GenCMTableAlgorithmTest {
 		zqGroup = ZqGroup.sameOrderAs(gqGroup);
 		zqGroupGenerator = new ZqGroupGenerator(zqGroup);
 	}
-	private static final Random random = RandomFactory.createRandom();
-
-	private static GenCMTableAlgorithm genCMTableAlgorithm;
-
-	private GenCMTableInput genCMTableInput;
-	private GenCMTableContext genCMTableContext;
 
 	@BeforeAll
 	static void setUpAll() {
@@ -92,8 +93,11 @@ class GenCMTableAlgorithmTest {
 		final Symmetric symmetric = SymmetricFactory.createSymmetric();
 		final KeyDerivation keyDerivation = KeyDerivationFactory.createKeyDerivation();
 		final PrimesMappingTableAlgorithms primesMappingTableAlgorithms = new PrimesMappingTableAlgorithms();
+		final BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer = new BigIntegerExponentiationOptimizer(
+				BigIntegersOptimizations.BlockWidth.MICRO);
 
-		genCMTableAlgorithm = new GenCMTableAlgorithm(hash, base64, random, elGamal, symmetric, keyDerivation, primesMappingTableAlgorithms);
+		genCMTableAlgorithm = new GenCMTableAlgorithm(hash, base64, random, elGamal, symmetric, keyDerivation, primesMappingTableAlgorithms,
+				BigIntegersOptimizations.BlockWidth.MICRO, bigIntegerExponentiationOptimizer);
 	}
 
 	@BeforeEach

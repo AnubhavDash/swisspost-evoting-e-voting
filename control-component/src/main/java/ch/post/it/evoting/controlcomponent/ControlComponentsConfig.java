@@ -67,7 +67,7 @@ public class ControlComponentsConfig {
 
 	@Bean
 	public BigIntegerExponentiationOptimizer bigIntegerExponentiationOptimizer(
-			@Value("${control-component.fixed-based-optimisation.block-width}")
+			@Value("${control-component.big-integer-exponentiation-optimizer.block-width.indefinite.gqgroup}")
 			final BigIntegersOptimizations.BlockWidth gqGroupBlockWidth) {
 		return new BigIntegerExponentiationOptimizer(gqGroupBlockWidth);
 	}
