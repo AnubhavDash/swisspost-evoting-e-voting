@@ -22,7 +22,13 @@
         "BALLOT_BOX_MIXING_ERROR": "Urne konnte nicht gemischt werden. Ein Konflikt wurde erkannt. Bitte lösen Sie den Konflikt und versuchen Sie es erneut."
     },
     "progress": {
-        "estimatedRemaining": "~{{minutes}} Min. verbleibend"
+        "estimatedRemaining": "Noch ca. {{minutes}} Min.",
+        "elapsedTime": "Dauer",
+        "processedOperations": "Verarbeitete Operationen",
+        "started": "Gestartet",
+        "ended": "Beendet",
+        "cpuUsage": "CPU-Auslastung",
+        "memory": "Arbeitsspeicher"
     },
     "header": {
         "votingServerConnection": {

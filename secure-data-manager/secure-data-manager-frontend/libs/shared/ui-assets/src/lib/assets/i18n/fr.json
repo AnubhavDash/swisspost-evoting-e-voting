@@ -22,7 +22,13 @@
         "BALLOT_BOX_MIXING_ERROR": "Le brassage de l’urne a échoué en raison d’un conflit. Veuillez résoudre le conflit et réessayer."
     },
     "progress": {
-        "estimatedRemaining": "~{{minutes}} min restantes"
+        "estimatedRemaining": "Env. {{minutes}} min restantes",
+        "elapsedTime": "Durée",
+        "processedOperations": "Opérations traitées",
+        "started": "Démarré",
+        "ended": "Terminé",
+        "cpuUsage": "Utilisation du processeur",
+        "memory": "Mémoire"
     },
     "header": {
         "votingServerConnection": {

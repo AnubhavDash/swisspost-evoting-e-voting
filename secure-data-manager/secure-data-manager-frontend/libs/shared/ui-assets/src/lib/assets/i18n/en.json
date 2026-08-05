@@ -22,7 +22,13 @@
         "BALLOT_BOX_MIXING_ERROR": "Ballot box mixing failed due to a dispute. Please resolve the dispute and retry."
     },
     "progress": {
-        "estimatedRemaining": "~{{minutes}} min remaining"
+        "estimatedRemaining": "Approx. {{minutes}} min remaining",
+        "elapsedTime": "Duration",
+        "processedOperations": "Processed operations",
+        "started": "Started",
+        "ended": "Ended",
+        "cpuUsage": "CPU usage",
+        "memory": "Memory"
     },
     "header": {
         "votingServerConnection": {

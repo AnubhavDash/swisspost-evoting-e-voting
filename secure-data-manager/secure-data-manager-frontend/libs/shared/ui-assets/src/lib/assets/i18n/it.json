@@ -22,7 +22,13 @@
         "BALLOT_BOX_MIXING_ERROR": "Il mescolamento dell'urna è fallito a causa di una controversia. Si prega di risolvere la controversia e riprovare."
     },
     "progress": {
-        "estimatedRemaining": "~{{minutes}} min rimanenti"
+        "estimatedRemaining": "Ancora ca. {{minutes}} min",
+        "elapsedTime": "Durata",
+        "processedOperations": "Operazioni elaborate",
+        "started": "Avviato",
+        "ended": "Terminato",
+        "cpuUsage": "Utilizzo della CPU",
+        "memory": "Memoria"
     },
     "header": {
         "votingServerConnection": {
