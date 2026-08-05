@@ -122,6 +122,20 @@ export class StartVotingComponent implements OnInit {
 		}
 	}
 
+	onStartVotingKeyFocus(event: FocusEvent): void {
+		const target = event.target;
+		if (
+			!(target instanceof HTMLTextAreaElement) &&
+			!(target instanceof HTMLInputElement)
+		) {
+			return;
+		}
+
+		if ((this.startVotingKey.value ?? '') !== '') return;
+
+		setTimeout(() => target.setSelectionRange(0, 0));
+	}
+
 	start(): void {
 		this.formSubmitted = true;
 		if (this.voterForm.invalid) {
