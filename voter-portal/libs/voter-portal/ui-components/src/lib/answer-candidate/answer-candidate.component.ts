@@ -77,12 +77,8 @@ export class AnswerCandidateComponent implements AfterContentInit {
 
         const { chosenCandidates, chosenWriteIns } = electionInformationAnswers;
 
-        const chosenCandidatesFiltered: ChosenCandidate[] = chosenCandidates.filter(
-            ({ candidateIdentification }) => !!candidateIdentification,
-        );
-
         const chosenCandidatesOrWriteIns: (ChosenCandidate | ChosenWriteIn)[] = [
-            ...chosenCandidatesFiltered,
+            ...chosenCandidates.filter(({ candidateIdentification }) => !!candidateIdentification),
             ...(chosenWriteIns ?? []).filter(({ writeIn }) => !!writeIn),
         ];
 
@@ -97,10 +93,7 @@ export class AnswerCandidateComponent implements AfterContentInit {
             );
         } else {
             this.writeIn = chosenCandidateOrWriteIn.writeIn!;
-            this.writeInPosition =
-                this.electionInformation().writeInPositions[
-                    positionOnList - chosenCandidatesFiltered.length - 1
-                ];
+            this.writeInPosition = this.electionInformation().writeInPositions[positionOnList - 1];
         }
     }
 }
