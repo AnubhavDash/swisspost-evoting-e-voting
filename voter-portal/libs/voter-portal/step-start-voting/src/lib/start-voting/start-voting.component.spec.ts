@@ -168,19 +168,6 @@ describe('StartVotingComponent', () => {
 				expect(getValidationError()).toBeTruthy();
 			});
 		});
-
-		it('should place caret at start on focus when start voting key is empty', () => {
-			jest.useFakeTimers();
-			const textarea = document.createElement('textarea');
-			const setSelectionRangeSpy = jest.spyOn(textarea, 'setSelectionRange');
-
-			component.startVotingKey.setValue('');
-			component.onStartVotingKeyFocus({ target: textarea } as unknown as FocusEvent);
-
-			jest.runAllTimers();
-			expect(setSelectionRangeSpy).toHaveBeenCalledWith(0, 0);
-			jest.useRealTimers();
-		});
 	});
 
 	describe('information messages', () => {

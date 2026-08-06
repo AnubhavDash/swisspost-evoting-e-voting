@@ -38,6 +38,7 @@ import {
 import {
 	focusBackendErrorMessage,
 	focusFirstInvalidControl,
+	moveCaretToStartOnFocus,
 } from '@vp/voter-portal-util-helpers';
 import {
 	BackendError,
@@ -125,17 +126,7 @@ export class StartVotingComponent implements OnInit {
 	}
 
 	onStartVotingKeyFocus(event: FocusEvent): void {
-		const target = event.target;
-		if (
-			!(target instanceof HTMLTextAreaElement) &&
-			!(target instanceof HTMLInputElement)
-		) {
-			return;
-		}
-
-		if ((this.startVotingKey.value ?? '') !== '') return;
-
-		setTimeout(() => target.setSelectionRange(0, 0));
+		moveCaretToStartOnFocus(event, this.startVotingKey.value);
 	}
 
 	start(): void {
