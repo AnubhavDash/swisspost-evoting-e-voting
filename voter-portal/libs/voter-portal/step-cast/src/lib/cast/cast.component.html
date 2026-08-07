@@ -48,6 +48,7 @@
 	<vp-clearable-input buttonLabel="cast.confirmationkey.clear">
 		<textarea
 			(focus)="onConfirmationKeyFocus($event)"
+			(keydown.enter)="$event.preventDefault(); keyForm.ngSubmit.emit()"
 			[class.is-invalid]="
 				(keyForm.submitted && confirmationKey?.invalid) ||
 				confirmationKeyInvalidBackendError.error ||

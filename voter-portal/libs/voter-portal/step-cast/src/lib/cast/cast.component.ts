@@ -115,10 +115,10 @@ export class CastComponent {
 
 	private focusFirstInvalidControl(): void {
 		setTimeout(() => {
-			const firstInvalid = document.querySelector<HTMLInputElement>(
+			const firstInvalid = document.querySelector<HTMLTextAreaElement>(
 				'.form-control.is-invalid',
 			);
-			firstInvalid?.click();
+			firstInvalid?.focus();
 		});
 	}
 
