@@ -149,6 +149,13 @@ export class ChooseElectionListComponent implements AfterContentInit {
     private shouldOpenListSelectionModeModal(): boolean {
         const { election } = this.electionInformation();
         const hasSelectedList = this.chosenList() !== undefined;
+
+        // If minimalCandidateSelectionInList equals 1 and no candidates are selected,
+        // don't show the modal (would allow selecting list without candidates).
+        if (election.minimalCandidateSelectionInList === 1 && this.filledPositionCount() === 0) {
+            return false;
+        }
+
         // List selection mode should only appear if candidate spots open + election is proportional
         return (
             hasSelectedList &&

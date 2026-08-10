@@ -236,7 +236,12 @@ export class ChooseElectionComponent implements AfterContentInit {
             chosenCandidates.splice(index, 1);
         });
 
-        if (this.filledPositionCount() === 0) {
+        // If minimalCandidateSelectionInList equals 1 and no candidates are selected,
+        // set selected list to empty list.
+        if (
+            this.electionInformation().election.minimalCandidateSelectionInList === 1 &&
+            this.filledPositionCount() === 0
+        ) {
             this.selectList(this.electionInformation().emptyList);
         }
 
