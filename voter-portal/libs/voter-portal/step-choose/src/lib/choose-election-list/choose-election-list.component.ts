@@ -8,10 +8,12 @@ import {
     Component,
     computed,
     DestroyRef,
+    ElementRef,
     inject,
     input,
     output,
     signal,
+    viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -61,6 +63,10 @@ export class ChooseElectionListComponent implements AfterContentInit {
     readonly chosenActualList = computed((): List | undefined => {
         const chosenList = this.chosenList();
         return chosenList && 'displayListLine1' in chosenList ? chosenList : undefined;
+    });
+
+    private readonly changeListButton = viewChild('changeListButton', {
+        read: ElementRef,
     });
 
     private readonly modalService: NgbModal = inject(NgbModal);
@@ -143,6 +149,9 @@ export class ChooseElectionListComponent implements AfterContentInit {
             })
             .catch(() => {
                 /* do nothing when modal is dismissed */
+            })
+            .finally(() => {
+                this.focusChangeListButton();
             });
     }
 
@@ -183,7 +192,14 @@ export class ChooseElectionListComponent implements AfterContentInit {
             })
             .catch(() => {
                 /* do nothing when modal is dismissed */
+            })
+            .finally(() => {
+                this.focusChangeListButton();
             });
+    }
+
+    private focusChangeListButton(): void {
+        setTimeout(() => this.changeListButton()?.nativeElement.focus());
     }
 
     private restoreDirtyState(): void {
