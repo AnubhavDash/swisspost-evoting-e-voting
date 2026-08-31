@@ -5,6 +5,7 @@
         "outOf": "{{count}} di {{total}}",
         "loading": "Caricamento",
         "previous": "Precedente",
+        "back": "Indietro",
         "next": "Avanti",
         "finish": "Termina",
         "cancel": "Annulla",
@@ -103,6 +104,9 @@
                 "required": "Si prega di inserire una password.",
                 "invalid": "La password inserita non è valida."
             }
+        },
+        "backup": {
+            "warningTitle": "Attenzione: questa password non può essere recuperata se persa"
         }
     },
     "components": {

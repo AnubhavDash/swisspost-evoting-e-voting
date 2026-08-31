@@ -5,6 +5,7 @@
         "outOf": "{{count}} von {{total}}",
         "loading": "Wird geladen",
         "previous": "Zurück",
+        "back": "Zurück",
         "next": "Weiter",
         "finish": "Beenden",
         "cancel": "Abbrechen",
@@ -103,6 +104,9 @@
                 "required": "Bitte geben Sie ein Passwort ein.",
                 "invalid": "Das eingegebene Passwort ist ungültig."
             }
+        },
+        "backup": {
+            "warningTitle": "Achtung: Dieses Passwort kann bei Verlust nicht wiederhergestellt werden"
         }
     },
     "components": {

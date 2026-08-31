@@ -5,6 +5,7 @@
         "outOf": "{{count}} sur {{total}}",
         "loading": "Chargement",
         "previous": "Précédent",
+        "back": "Retour",
         "next": "Suivant",
         "finish": "Terminer",
         "cancel": "Annuler",
@@ -103,6 +104,9 @@
                 "required": "Veuillez entrer un mot de passe.",
                 "invalid": "Le mot de passe que vous avez saisi est invalide."
             }
+        },
+        "backup": {
+            "warningTitle": "Attention : ce mot de passe ne peut pas être récupéré en cas de perte"
         }
     },
     "components": {

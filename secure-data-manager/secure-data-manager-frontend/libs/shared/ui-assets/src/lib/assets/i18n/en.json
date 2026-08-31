@@ -5,6 +5,7 @@
         "outOf": "{{count}} out of {{total}}",
         "loading": "Loading",
         "previous": "Previous",
+        "back": "Back",
         "next": "Next",
         "finish": "Finish",
         "cancel": "Cancel",
@@ -103,6 +104,9 @@
                 "required": "Please enter a password.",
                 "invalid": "The password you entered is invalid."
             }
+        },
+        "backup": {
+            "warningTitle": "Attention: this password cannot be recovered if lost"
         }
     },
     "components": {
