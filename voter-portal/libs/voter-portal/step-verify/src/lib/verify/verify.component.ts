@@ -2,13 +2,10 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {
-    AfterViewInit,
     Component,
     computed,
-    ElementRef,
     inject,
     Signal,
-    viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -63,7 +60,7 @@ import { VerifyVoteQuestionComponent } from '../verify-vote-question/verify-vote
         SortByPipe,
     ],
 })
-export class VerifyComponent implements AfterViewInit {
+export class VerifyComponent {
     private readonly store = inject(Store);
     private readonly faqService = inject(FAQService);
 
@@ -73,20 +70,12 @@ export class VerifyComponent implements AfterViewInit {
     protected readonly isElectionTexts = isElectionTexts;
 
     private readonly modalService = inject(NgbModal);
-    private readonly showFaqChoiceCodesButton = viewChild('showFaqChoiceCodesButton', {
-        read: ElementRef,
-    });
-
     presentationGroups: Signal<PresentationGroup[]> =
         this.store.selectSignal(getPresentationGroups);
     isLoading: Signal<boolean> = this.store.selectSignal(getLoading);
     voteSentButNotCastInPreviousSession: Signal<boolean> = this.store.selectSignal(
         getVoteSentButNotCastInPreviousSession,
     );
-
-    ngAfterViewInit(): void {
-        setTimeout(() => this.showFaqChoiceCodesButton()?.nativeElement.focus());
-    }
 
     readonly abstentionCodeByGroup = computed(() => {
         const abstentionCodes = this.store.selectSignal(getAbstentionChoiceReturnCodes)() ?? [];

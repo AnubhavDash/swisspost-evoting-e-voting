@@ -28,6 +28,7 @@ import {
 	LanguageSelectorActions,
 	SharedActions,
 } from '@vp/voter-portal-ui-state';
+import { focusFirstFocusableElement } from '@vp/voter-portal-util-helpers';
 import { VotingRoutePath } from '@vp/voter-portal-util-types';
 import { Observable, partition } from 'rxjs';
 import { filter, map, take } from 'rxjs/operators';
@@ -111,6 +112,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 			this.childRouteSnapshot = this.routerOutlet().activatedRoute.snapshot;
 			this.showHeaderOnly = !!this.childRouteSnapshot.data['headerOnly'];
 			this.noHeader = !!this.childRouteSnapshot.data['noHeader'];
+			focusFirstFocusableElement();
 		});
 	}
 

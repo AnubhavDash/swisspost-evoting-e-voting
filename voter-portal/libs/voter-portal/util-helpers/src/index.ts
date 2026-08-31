@@ -2,6 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 export * from './lib/answer-type-checkers';
+export * from './lib/focus-first-focusable-element';
 export * from './lib/focus-first-invalid-control';
 export * from './lib/focus-backend-error-message';
 export * from './lib/get-accumulation';
