@@ -40,11 +40,12 @@ export const MockElectionInformation = (
         writeInsAllowed?: boolean;
         hasLists?: boolean;
         minimumCandidateAccumulation?: number;
+        minimumEmptyPositions?: number;
     } = {},
 ): ElectionInformation => {
     electionInformationPosition++;
 
-    const emptyList = MockEmptyList();
+    const emptyList = MockEmptyList({ minimumEmptyPositions: options.minimumEmptyPositions });
 
     let writeInPositions: WriteInPosition[] = [];
     let implicitWriteInCandidates: string[] = [];
@@ -89,6 +90,7 @@ export const MockElection = (options: {
 export const MockEmptyList = (
     props: {
         listDescription?: string;
+        minimumEmptyPositions?: number;
     } = {},
 ): EmptyList => {
     emptyListPosition++;
@@ -100,7 +102,7 @@ export const MockEmptyList = (
                   key: 'listDescription',
                   position: emptyListPosition,
               }),
-        emptyPositions: RandomArray(MockEmptyPosition, 100, 2),
+        emptyPositions: RandomArray(MockEmptyPosition, 100, props.minimumEmptyPositions ?? 2),
     };
 };
 
