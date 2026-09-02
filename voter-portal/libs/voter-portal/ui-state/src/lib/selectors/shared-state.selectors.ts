@@ -5,7 +5,7 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 import {
     CandidateShortChoiceReturnCode,
     SHARED_FEATURE_KEY,
-    SharedState
+    SharedState,
 } from '@vp/voter-portal-util-types';
 import { ElectionInformation, PresentationGroup, VoterAnswers } from 'e-voting-libraries-ui-kit';
 

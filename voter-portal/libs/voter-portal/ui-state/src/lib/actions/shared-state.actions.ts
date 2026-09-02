@@ -3,11 +3,11 @@
  */
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import {
-	AbstentionChoiceReturnCode,
-	BackendError,
-	ShortChoiceReturnCode,
-	Voter,
-	VoterPortalConfig,
+    AbstentionChoiceReturnCode,
+    BackendError,
+    ShortChoiceReturnCode,
+    Voter,
+    VoterPortalConfig,
 } from '@vp/voter-portal-util-types';
 import { ElectionInformation, PresentationGroup, VoterAnswers } from 'e-voting-libraries-ui-kit';
 
@@ -69,6 +69,8 @@ export const ChooseActions = createActionGroup({
 export const ReviewActions = createActionGroup({
     source: 'Review Page',
     events: {
+        'Prepare Vote Succeeded': emptyProps(),
+        'Prepare Vote Failed': props<{ error: BackendError }>(),
         'Seal Vote Clicked': emptyProps(),
         'Seal Vote Canceled': emptyProps(),
         'Sealed Vote Loaded': props<{

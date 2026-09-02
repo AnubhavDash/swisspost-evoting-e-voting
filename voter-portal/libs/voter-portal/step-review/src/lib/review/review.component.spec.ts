@@ -24,6 +24,7 @@ import { of } from 'rxjs';
 import { ReviewElectionGroupComponent } from '../review-election-group/review-election-group.component';
 import { ReviewVoteQuestionComponent } from '../review-vote-question/review-vote-question.component';
 import { ReviewComponent } from './review.component';
+import { ReviewActions } from '@vp/voter-portal-ui-state';
 
 describe('ReviewComponent', () => {
     let component: ReviewComponent;
@@ -53,6 +54,7 @@ describe('ReviewComponent', () => {
             providers: [
                 MockProvider(Store, {
                     selectSignal: <K>() => signal(<K>null) as Signal<K>,
+                    dispatch: jest.fn(),
                 }),
                 MockProvider(ConfirmationService, { confirm: () => of(true) }),
                 MockProvider(NgbModal, {
@@ -94,6 +96,18 @@ describe('ReviewComponent', () => {
             fixture.detectChanges();
 
             expect(confirmationService.confirm).toHaveBeenCalled();
+        });
+
+        it('should cancel the prepared vote when the back button is clicked', () => {
+            const store = TestBed.inject(Store);
+            const buttonElement = fixture.debugElement.query(
+                By.css('#btn_back_to_choose'),
+            ).nativeElement;
+
+            buttonElement.click();
+            fixture.detectChanges();
+
+            expect(store.dispatch).toHaveBeenCalledWith(ReviewActions.sealVoteCanceled());
         });
     });
 });

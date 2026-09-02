@@ -189,6 +189,17 @@ class MockOvBackendService implements BackendService {
         return firstValueFrom(chooseResponse$);
     }
 
+    async prepareVote(
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        presentationGroupsAnswers: PresentationGroupAnswers[],
+    ): Promise<void> {
+        return;
+    }
+
+    async cancelPreparedVote(): Promise<void> {
+        return;
+    }
+
     async sendVote(
         presentationGroupsAnswers: PresentationGroupAnswers[],
     ): Promise<SendVoteResponse> {

@@ -2,7 +2,6 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { Component, computed, inject, Signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -49,7 +48,6 @@ import { SendVoteModalComponent } from '../send-vote-modal/send-vote-modal.compo
         FooterComponentComponent,
         PresentationGroupComponent,
         ConditionallyDescribedByDirective,
-        RouterLink,
         TranslatePipe,
         ConcatPipe,
         SortByPipe,
@@ -93,6 +91,10 @@ export class ReviewComponent {
 
         sealingConfirmed$.subscribe(() => this.seal());
         sealingRejected$.subscribe(() => this.store.dispatch(ReviewActions.sealVoteCanceled()));
+    }
+
+    goBackToChoose(): void {
+        this.store.dispatch(ReviewActions.sealVoteCanceled());
     }
 
     private seal(): void {

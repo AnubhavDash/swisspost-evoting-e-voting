@@ -3,19 +3,19 @@
  */
 import { Action, createReducer, on } from '@ngrx/store';
 import {
-	ChooseActions,
-	InitializationActions,
-	LanguageSelectorActions,
-	LegalTermsActions,
-	ReviewActions,
-	SharedActions,
-	StartVotingActions,
-	VerifyActions,
+    ChooseActions,
+    InitializationActions,
+    LanguageSelectorActions,
+    LegalTermsActions,
+    ReviewActions,
+    SharedActions,
+    StartVotingActions,
+    VerifyActions,
 } from '@vp/voter-portal-ui-state';
 import {
-	ErrorStatus,
-	ExtendedAuthenticationFactorType,
-	SharedState,
+    ErrorStatus,
+    ExtendedAuthenticationFactorType,
+    SharedState,
 } from '@vp/voter-portal-util-types';
 
 export const initialState: SharedState = {

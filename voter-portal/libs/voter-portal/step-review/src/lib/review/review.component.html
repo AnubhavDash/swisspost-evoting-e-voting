@@ -87,7 +87,7 @@
         {{ 'review.main.sealballot' | translate }}
     </button>
 
-    <button class="btn btn-link" id="btn_back_to_choose" routerLink="/choose" type="button">
+    <button (click)="goBackToChoose()" [disabled]="isLoading()" class="btn btn-link" id="btn_back_to_choose" type="button">
         <vp-icon name="pencil-fill" />
         <span>{{ 'review.main.changechoices' | translate }}</span>
     </button>

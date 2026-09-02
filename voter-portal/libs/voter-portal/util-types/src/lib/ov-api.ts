@@ -1,27 +1,33 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {AuthenticateVoterResponse} from './authenticate-voter-response';
-import {PresentationGroupAnswers} from 'e-voting-libraries-ui-kit';
-import {SendVoteResponse} from './send-vote-response';
-import {VoterPortalConfig} from './voter-portal-config';
+import { AuthenticateVoterResponse } from './authenticate-voter-response';
+import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
+import { SendVoteResponse } from './send-vote-response';
+import { VoterPortalConfig } from './voter-portal-config';
 
 export interface OvApi {
-	authenticateVoter(
-		electionEventId: string,
-		svk: string,
-		extendedFactor?: string,
-	): Promise<AuthenticateVoterResponse>;
+    authenticateVoter(
+        electionEventId: string,
+        svk: string,
+        extendedFactor?: string,
+    ): Promise<AuthenticateVoterResponse>;
 
-	sendVote(
-		presentationGroupsAnswers: PresentationGroupAnswers[],
-	): Promise<SendVoteResponse>;
+    prepareVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<void>;
 
-	confirmVote(confirmationKey: string): Promise<{ voteCastReturnCode: string }>;
+    cancelPreparedVote(): Promise<void>;
 
-	isBrowserCompatible(): Promise<boolean>;
+    sendVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<SendVoteResponse>;
 
-	configureVoterPortal(electionEventId: string, requestId?: string, eGovToken?: string): Promise<VoterPortalConfig>;
+    confirmVote(confirmationKey: string): Promise<{ voteCastReturnCode: string }>;
 
-	cleanSessionService(): void;
+    isBrowserCompatible(): Promise<boolean>;
+
+    configureVoterPortal(
+        electionEventId: string,
+        requestId?: string,
+        eGovToken?: string,
+    ): Promise<VoterPortalConfig>;
+
+    cleanSessionService(): void;
 }
