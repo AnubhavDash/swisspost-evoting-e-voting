@@ -10,11 +10,11 @@ import { IconComponent } from '@vp/shared-ui-components';
 import { MockCandidate, MockElectionInformation, mockTranslateText } from '@vp/shared-util-testing';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import {
-	Candidate,
-	CandidatePosition,
-	Eligibility,
-	List,
-	TranslateTextPipe,
+    Candidate,
+    CandidatePosition,
+    Eligibility,
+    List,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
@@ -294,6 +294,44 @@ describe('ModalCandidateComponent', () => {
             expect(component.addedCandidates().map(c => c.candidateIdentification)).toEqual([
                 first.candidateIdentification,
                 first.candidateIdentification,
+            ]);
+        });
+    });
+
+    describe('write-in selection', () => {
+        it('should toggle duplicate write-ins independently', () => {
+            component.addWriteInOption('Jane Doe');
+            component.addWriteInOption('Jane Doe');
+
+            component.toggleWriteIn(0, false);
+
+            expect(component.writeInOptions()).toEqual([
+                { text: 'Jane Doe', selected: false },
+                { text: 'Jane Doe', selected: true },
+            ]);
+        });
+
+        it('should confirm only selected write-ins including duplicates', () => {
+            const close = jest.spyOn(component.activeModal, 'close');
+            component.addWriteInOption('Jane Doe');
+            component.addWriteInOption('Jane Doe');
+            component.toggleWriteIn(1, false);
+
+            component.confirmSelection();
+
+            expect(close).toHaveBeenCalledWith([{ writeIn: 'Jane Doe' }]);
+        });
+
+        it('should remove only the targeted duplicate write-in', () => {
+            component.addWriteInOption('Alpha');
+            component.addWriteInOption('Alpha');
+            component.addWriteInOption('Bravo');
+
+            component.removeWriteInOption(1);
+
+            expect(component.writeInOptions()).toEqual([
+                { text: 'Alpha', selected: true },
+                { text: 'Bravo', selected: true },
             ]);
         });
     });

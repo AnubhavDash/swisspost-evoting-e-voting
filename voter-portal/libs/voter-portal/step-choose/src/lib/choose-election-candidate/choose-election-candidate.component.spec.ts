@@ -142,19 +142,24 @@ describe('ChooseElectionCandidateComponent', () => {
             });
         });
 
-        it('should emit deleted when confirmation is accepted', fakeAsync(() => {
+        it('should emit minimalCandidateSelectionReached when confirmation is accepted', fakeAsync(() => {
             fixture.componentRef.setInput('filledPositionCount', 1);
             fixture.detectChanges();
             confirmationService.confirm.mockReturnValue(of(true));
 
             const deletedSpy = jest.fn();
+            const minimalCandidateSelectionReachedSpy = jest.fn();
             component.deleted.subscribe(deletedSpy);
+            component.minimalCandidateSelectionReached.subscribe(
+                minimalCandidateSelectionReachedSpy,
+            );
 
             fixture.debugElement.query(By.css('.btn-delete')).nativeElement.click();
 
             tick(16);
 
-            expect(deletedSpy).toHaveBeenCalledTimes(1);
+            expect(minimalCandidateSelectionReachedSpy).toHaveBeenCalledTimes(1);
+            expect(deletedSpy).not.toHaveBeenCalled();
         }));
 
         it('should not emit deleted when confirmation is cancelled', fakeAsync(() => {

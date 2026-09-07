@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks } from '@angular/core/testing';
-import { FormBuilder, FormsModule, NgModel } from '@angular/forms';
+import { FormBuilder, FormsModule } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
@@ -85,8 +85,9 @@ describe('ChooseElectionDirect', () => {
         it('should emit when a candidate is selected', () => {
             createComponent();
             const emitSpy = jest.spyOn(component.answerChanged, 'emit');
+            const candidate = electionInformation.candidates[0] as Candidate;
 
-            component.toggleCandidate(0, true);
+            component.toggleCandidate(candidate, true);
 
             expect(emitSpy).toHaveBeenCalledTimes(1);
         });
@@ -94,8 +95,9 @@ describe('ChooseElectionDirect', () => {
         it('should emit the current form value', () => {
             createComponent();
             const emitSpy = jest.spyOn(component.answerChanged, 'emit');
+            const candidate = electionInformation.candidates[0] as Candidate;
 
-            component.toggleCandidate(0, true);
+            component.toggleCandidate(candidate, true);
 
             const emittedAnswers = emitSpy.mock.calls[0][0];
             expect(emittedAnswers.electionIdentification).toBe(
@@ -109,7 +111,7 @@ describe('ChooseElectionDirect', () => {
             createComponent();
             const candidate = electionInformation.candidates[0] as Candidate;
 
-            component.toggleCandidate(0, true);
+            component.toggleCandidate(candidate, true);
             flushMicrotasks();
 
             expect(component.selectedCandidates().map(c => c.candidateIdentification)).toEqual([
@@ -119,9 +121,10 @@ describe('ChooseElectionDirect', () => {
 
         it('should remove candidate when deselecting', fakeAsync(() => {
             createComponent();
+            const candidate = electionInformation.candidates[0] as Candidate;
 
-            component.toggleCandidate(0, true);
-            component.toggleCandidate(0, false);
+            component.toggleCandidate(candidate, true);
+            component.toggleCandidate(candidate, false);
             flushMicrotasks();
 
             expect(component.selectedCandidates()).toEqual([]);
@@ -131,7 +134,9 @@ describe('ChooseElectionDirect', () => {
     describe('isAtMandateLimit', () => {
         it('should be false when fewer candidates than positions are selected', () => {
             createComponent();
-            component.toggleCandidate(0, true);
+            const candidate = electionInformation.candidates[0] as Candidate;
+
+            component.toggleCandidate(candidate, true);
 
             expect(component.isAtMandateLimit()).toBe(false);
         });
@@ -153,108 +158,43 @@ describe('ChooseElectionDirect', () => {
             fixture.componentRef.setInput('allowedWriteIns', undefined);
             fixture.detectChanges();
 
-            fillablePositions.forEach((_: unknown, index: number) =>
-                component.toggleCandidate(index, true),
-            );
+            fillablePositions.forEach((_: unknown, index: number) => {
+                const candidate = electionInformation.candidates[index] as Candidate;
+                component.toggleCandidate(candidate, true);
+            });
 
             expect(component.isAtMandateLimit()).toBe(true);
         });
     });
 
     describe('write-ins', () => {
-        it('should expose disabled confirmation text only as aria description when confirm is disabled', () => {
-            createComponent({ writeInsAllowed: true });
-
-            const confirmButton: HTMLButtonElement =
-                fixture.nativeElement.querySelector('button.btn-dark');
-            const disabledDescription: HTMLElement = fixture.nativeElement.querySelector(
-                '.visually-hidden[id$="-confirm-disabled-description"]',
-            );
-
-            expect(confirmButton.getAttribute('aria-describedby')).toBe(
-                `${electionInformation.election.electionIdentification}-write-in-confirm-disabled-description`,
-            );
-            expect(confirmButton.getAttribute('aria-label')).toBeNull();
-            expect(disabledDescription).toBeTruthy();
-        });
-
-        it('should remove disabled confirmation aria description when confirm is enabled', () => {
-            createComponent({ writeInsAllowed: true });
-            component.writeInValue.set('Jane Doe');
-            fixture.detectChanges();
-
-            const confirmButton: HTMLButtonElement =
-                fixture.nativeElement.querySelector('button.btn-dark');
-            const disabledDescription = fixture.nativeElement.querySelector(
-                '.visually-hidden[id$="-confirm-disabled-description"]',
-            );
-
-            expect(confirmButton.getAttribute('aria-describedby')).toBeNull();
-            expect(disabledDescription).toBeNull();
-        });
-
         it('should add and auto-select write-in when space is available', fakeAsync(() => {
             createComponent({ writeInsAllowed: true });
 
-            const writeInModel = {
-                invalid: false,
-                value: 'Jane Doe',
-                reset: jest.fn(),
-            } as unknown as NgModel;
-
-            component.writeInValue.set('Jane Doe');
-            component.addWriteInOption(writeInModel);
+            component.addWriteInOption('Jane Doe');
             flushMicrotasks();
 
-            expect(component.writeInOptions()).toEqual(['Jane Doe']);
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: true }]);
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
         }));
 
         it('should keep write-in option visible when deselected', fakeAsync(() => {
             createComponent({ writeInsAllowed: true });
 
-            const writeInModel = {
-                invalid: false,
-                value: 'Jane Doe',
-                reset: jest.fn(),
-            } as unknown as NgModel;
-
-            component.writeInValue.set('Jane Doe');
-            component.addWriteInOption(writeInModel);
+            component.addWriteInOption('Jane Doe');
             flushMicrotasks();
 
             component.toggleWriteIn(0, false);
             flushMicrotasks();
 
-            expect(component.writeInOptions()).toEqual(['Jane Doe']);
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: false }]);
             expect(component.selectedWriteIns()).toEqual([]);
-            expect(
-                component.electionInformationAnswerFormGroup.controls.chosenWriteIns
-                    ?.getRawValue()
-                    .every(entry => entry.writeIn === null),
-            ).toBe(true);
         }));
-
-        it('should show errors and not add invalid write-in', () => {
-            createComponent({ writeInsAllowed: true });
-
-            const writeInModel = {
-                invalid: true,
-                value: 'x',
-                reset: jest.fn(),
-            } as unknown as NgModel;
-
-            component.writeInValue.set('x');
-            component.addWriteInOption(writeInModel);
-
-            expect(component.showWriteInErrors()).toBe(true);
-            expect(component.writeInOptions()).toEqual([]);
-        });
 
         it('should remove write-in from signals and form array', fakeAsync(() => {
             createComponent({ writeInsAllowed: true });
 
-            component.writeInOptions.set(['Jane Doe']);
-            component.toggleWriteIn(0, true);
+            component.addWriteInOption('Jane Doe');
             flushMicrotasks();
 
             component.removeWriteInOption(0);
@@ -266,57 +206,43 @@ describe('ChooseElectionDirect', () => {
         it('should only remove the targeted write-in when deleting from the middle', fakeAsync(() => {
             createComponent({ writeInsAllowed: true, minimumEmptyPositions: 3 });
 
-            component.writeInOptions.set(['Alpha', 'Bravo', 'Charlie']);
-            component.selectedWriteIns.set(['Alpha', 'Bravo', 'Charlie']);
-            component.electionInformationAnswerFormGroup.controls.chosenWriteIns?.reset([
-                { writeIn: 'Alpha' },
-                { writeIn: 'Bravo' },
-                { writeIn: 'Charlie' },
-            ]);
+            component.addWriteInOption('Alpha');
+            component.addWriteInOption('Bravo');
+            component.addWriteInOption('Charlie');
             flushMicrotasks();
 
             component.removeWriteInOption(1);
             flushMicrotasks();
 
-            expect(component.writeInOptions()).toEqual(['Alpha', 'Charlie']);
+            expect(component.writeInOptions()).toEqual([
+                { text: 'Alpha', selected: true },
+                { text: 'Charlie', selected: true },
+            ]);
             expect(component.selectedWriteIns()).toEqual(['Alpha', 'Charlie']);
-            expect(
-                component.electionInformationAnswerFormGroup.controls.chosenWriteIns
-                    ?.getRawValue()
-                    .map(entry => entry.writeIn)
-                    .filter((writeIn): writeIn is string => !!writeIn),
-            ).toEqual(['Alpha', 'Charlie']);
         }));
 
         it('should not create chosen write-ins when writeInsAllowed is false', () => {
             createComponent();
 
-            expect(
-                component.electionInformationAnswerFormGroup.controls[
-                    'chosenWriteIns' as keyof typeof component.electionInformationAnswerFormGroup.controls
-                ],
-            ).toBeUndefined();
+            component.addWriteInOption('Jane Doe');
+
+            expect(component.selectedWriteIns()).toEqual([]);
         });
 
         it('should position-align write-ins after candidates in the form arrays', fakeAsync(() => {
             createComponent({ writeInsAllowed: true });
-
-            const writeInModel = {
-                invalid: false,
-                value: 'Jane Doe',
-                reset: jest.fn(),
-            } as unknown as NgModel;
+            const emitSpy = jest.spyOn(component.answerChanged, 'emit');
+            const candidate = electionInformation.candidates[0] as Candidate;
 
             // Select a candidate first
-            component.toggleCandidate(0, true);
+            component.toggleCandidate(candidate, true);
             flushMicrotasks();
 
             // Then add a write-in
-            component.writeInValue.set('Jane Doe');
-            component.addWriteInOption(writeInModel);
+            component.addWriteInOption('Jane Doe');
             flushMicrotasks();
 
-            const formValue = component.electionInformationAnswerFormGroup.getRawValue();
+            const formValue = emitSpy.mock.calls[emitSpy.mock.calls.length - 1][0];
             const chosenWriteIns = formValue.chosenWriteIns ?? [];
             expect(chosenWriteIns.length).toBeGreaterThan(1);
 
@@ -334,18 +260,12 @@ describe('ChooseElectionDirect', () => {
 
         it('should place write-in at index 0 when no candidates are selected', fakeAsync(() => {
             createComponent({ writeInsAllowed: true });
+            const emitSpy = jest.spyOn(component.answerChanged, 'emit');
 
-            const writeInModel = {
-                invalid: false,
-                value: 'Jane Doe',
-                reset: jest.fn(),
-            } as unknown as NgModel;
-
-            component.writeInValue.set('Jane Doe');
-            component.addWriteInOption(writeInModel);
+            component.addWriteInOption('Jane Doe');
             flushMicrotasks();
 
-            const formValue = component.electionInformationAnswerFormGroup.getRawValue();
+            const formValue = emitSpy.mock.calls[emitSpy.mock.calls.length - 1][0];
             const chosenWriteIns = formValue.chosenWriteIns ?? [];
             expect(chosenWriteIns.length).toBeGreaterThan(0);
 

@@ -3,9 +3,9 @@
   -->
 
 <vp-accordion-election
-    [formGroup]="electionInformationAnswerFormGroup"
-    [filledPositionCount]="hasSelectedList() ? filledPositionCount() : undefined"
-    [showCandidates]="hasSelectedList()"
+    [formGroup]="electionInformationForm"
+    [filledPositionCount]="showCandidates() ? filledPositions().length : undefined"
+    [showCandidates]="showCandidates()"
     [electionInformation]="electionInformation()"
 >
     @if (electionInformation().election.electionRulesExplanation; as electionRulesExplanation) {
@@ -18,19 +18,19 @@
         <vp-choose-election-list
             (listSelected)="selectList($event)"
             [electionInformation]="electionInformation()"
-            [filledPositionCount]="filledPositionCount()"
-            [chosenListFormGroup]="electionInformationAnswerFormGroup.controls.chosenList!"
+            [filledPositionCount]="filledPositions().length"
+            [chosenListFormGroup]="electionInformationForm.controls.chosenList!"
         />
     </ng-template>
 
-    @if (hasSelectedList()) {
+    @if (showCandidates()) {
         <ng-template #candidateHeaderTemplate>
-            @if (canRestoreOriginalList() || emptyPositions().length > 0) {
+            @if (canRestoreList() || emptyPositionCount() > 0) {
                 <div class="d-flex justify-content-between mb-2">
                     <div>
-                        @if (canRestoreOriginalList()) {
+                        @if (canRestoreList()) {
                             <button
-                                (click)="restoreOriginalList()"
+                                (click)="restoreList()"
                                 class="btn btn-link text-decoration-none py-1"
                                 type="button"
                             >
@@ -39,10 +39,9 @@
                             </button>
                         }
                     </div>
-                    @if (emptyPositions().length > 0) {
+                    @if (emptyPositionCount() > 0) {
                         <button
-                            (click)="openCandidateSelectionModal()"
-                            #selectCandidatesButton
+                            (click)="openCandidateSelection()"
                             class="btn btn-link text-decoration-none py-1"
                             type="button"
                         >
@@ -56,47 +55,47 @@
 
         <ng-template
             vpElectionCandidateGroup
-            [items]="candidates()"
-            let-candidate="item"
+            [items]="filledPositions()"
+            let-filledPosition="item"
             let-index="index"
         >
-            <vp-choose-election-candidate
-                [candidate]="candidate"
-                [chosenCandidates]="candidates()"
-                [filledPositionCount]="filledPositionCount()"
-                [electionInformation]="electionInformation()"
-                [animatedEntry]="shouldAnimateCandidateEntry()"
-                (deleted)="deleteCandidate(index)"
-                (accumulated)="accumulateCandidate(index)"
-            />
+            @let candidateId = filledPosition.candidateIdentification;
+            @let candidate = candidateId && candidateById().get(candidateId);
+
+            @if (candidate) {
+                <vp-choose-election-candidate
+                    [candidate]="candidate"
+                    [chosenCandidates]="selectedCandidates()"
+                    [filledPositionCount]="filledPositions().length"
+                    [electionInformation]="electionInformation()"
+                    [animatedEntry]="shouldAnimateCandidateEntry()"
+                    (deleted)="deleteCandidate(index)"
+                    (accumulated)="accumulateCandidate(index)"
+                    (minimalCandidateSelectionReached)="resetEmptyList()"
+                />
+            } @else {
+                <vp-write-in-selector
+                    [writeIn]="filledPosition.writeIn"
+                    [allowedWriteIns]="allowedWriteIns()"
+                    [isModificationAllowed]="false"
+                    [isAtMandateLimit]="filledPositions().length === 0"
+                    [isEntryAnimated]="shouldAnimateCandidateEntry()"
+                    (deleted)="deleteCandidate(index)"
+                />
+            }
         </ng-template>
 
-        <ng-template
-            vpElectionCandidateGroup
-            [items]="writeIns()"
-            let-writeIn="item"
-            let-index="index"
-        >
-            <vp-choose-election-write-in
-                [writeInControl]="writeIn"
-                [positionOnList]="index + 1"
-                [electionInformation]="electionInformation()"
-                [allowedWriteIns]="allowedWriteIns()"
-                (deleted)="removeWriteIn(writeIn)"
-            />
-        </ng-template>
-
-        @if (emptyPositions().length > 0) {
+        @if (emptyPositionCount() > 0) {
             <vp-answer class="d-flex border-dashed flex-row align-items-center flex-wrap gap-2">
                 <p class="flex-fill mb-0">
                     {{
                         'listandcandidates.emptypositions.availablecount'
-                            | translate: { count: emptyPositions().length }
+                            | translate: { count: emptyPositionCount() }
                     }}
                 </p>
                 <button
                     class="btn btn-outline-dark btn-add flex-shrink-0"
-                    (click)="openCandidateSelectionModal()"
+                    (click)="openCandidateSelection()"
                     type="button"
                 >
                     <vp-icon name="person-plus-fill" />
@@ -106,5 +105,19 @@
         }
     }
 
-    <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</p>
+    @if (screenReaderFeedback(); as screenReaderFeedback) {
+        <p class="visually-hidden" aria-live="polite" aria-atomic="true">
+            {{ screenReaderFeedback.key | translate }}
+            @for (position of screenReaderFeedback.positions; track $index) {
+                @if (isChosenCandidate(position)) {
+                    @let candidateId = position.candidateIdentification;
+                    @let candidate = candidateId && candidateById().get(candidateId);
+                    {{ candidate ? (candidate.displayCandidateLine1 | translateText) : '' }}
+                } @else {
+                    {{ position.writeIn }}
+                }
+                {{ $last ? '.' : ', ' }}
+            }
+        </p>
+    }
 </vp-accordion-election>

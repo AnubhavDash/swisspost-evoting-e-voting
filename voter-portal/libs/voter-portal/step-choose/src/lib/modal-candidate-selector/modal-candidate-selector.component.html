@@ -15,7 +15,10 @@
 
     <div class="flex-fill">
         <p class="m-0">
-            <label class="form-check-label" for="candidate-item--{{ candidateId() }}">
+            <label
+                class="form-check-label answer-text-label"
+                for="candidate-item--{{ candidateId() }}"
+            >
                 {{ candidate().displayCandidateLine1 | translateText }}
             </label>
             @if (candidate().displayCandidateLine3; as displayCandidateLine3) {
@@ -33,7 +36,7 @@
                 </small>
             }
         </p>
-        <p class="m-0 text-muted fs-small">
+        <p class="answer-text-meta">
             {{ candidate().displayCandidateLine2 | translateText }}
             @if (candidate().displayCandidateLine4; as displayCandidateLine4) {
                 , {{ displayCandidateLine4 | translateText }}

@@ -2,276 +2,273 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-	MockElectionInformation,
-	MockTranslateServiceProvider,
-} from '@vp/shared-util-testing';
+import { MockElectionInformation, MockTranslateServiceProvider } from '@vp/shared-util-testing';
 import { FAQService } from '@vp/voter-portal-feature-faq';
 import { FAQSection } from '@vp/voter-portal-util-types';
 import { MockProvider } from 'ng-mocks';
 import { WriteInInputComponent } from './write-in-input.component';
 
 describe('WriteInInputComponent', () => {
-	let component: WriteInInputComponent;
-	let fixture: ComponentFixture<WriteInInputComponent>;
-	let faqService: FAQService;
+    let component: WriteInInputComponent;
+    let fixture: ComponentFixture<WriteInInputComponent>;
+    let faqService: FAQService;
 
-	beforeEach(async () => {
-		await TestBed.configureTestingModule({
-			imports: [WriteInInputComponent],
-			providers: [
-				provideMockStore({
-					initialState: {
-						sharedState: {
-							writeInAlphabet: ' abcdefghijklmnopqrstuvwxyz',
-						},
-					},
-				}),
-				MockProvider(FAQService, { showFAQ: jest.fn() }),
-				MockTranslateServiceProvider({}),
-			],
-		}).compileComponents();
-	});
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [WriteInInputComponent],
+            providers: [
+                provideMockStore({
+                    initialState: {
+                        sharedState: {
+                            writeInAlphabet: ' abcdefghijklmnopqrstuvwxyz',
+                        },
+                    },
+                }),
+                MockProvider(FAQService, { showFAQ: jest.fn() }),
+                MockTranslateServiceProvider({}),
+            ],
+        }).compileComponents();
+    });
 
-	function createComponent({
-		allowedWriteIns,
-		implicitWriteInCandidates = [],
-		showErrors = false,
-	}: {
-		allowedWriteIns?: Set<string>;
-		implicitWriteInCandidates?: string[];
-		showErrors?: boolean;
-	} = {}) {
-		fixture = TestBed.createComponent(WriteInInputComponent);
-		component = fixture.componentInstance;
-		faqService = TestBed.inject(FAQService);
+    function createComponent({
+        allowedWriteIns,
+        implicitWriteInCandidates = [],
+    }: {
+        allowedWriteIns?: Set<string>;
+        implicitWriteInCandidates?: string[];
+    } = {}) {
+        fixture = TestBed.createComponent(WriteInInputComponent);
+        component = fixture.componentInstance;
+        faqService = TestBed.inject(FAQService);
 
-		const electionInformation = MockElectionInformation({
-			writeInsAllowed: true,
-		});
-		electionInformation.implicitWriteInCandidates = implicitWriteInCandidates;
+        const electionInformation = MockElectionInformation({
+            writeInsAllowed: true,
+        });
+        electionInformation.implicitWriteInCandidates = implicitWriteInCandidates;
 
-		fixture.componentRef.setInput('electionInformation', electionInformation);
-		fixture.componentRef.setInput('allowedWriteIns', allowedWriteIns);
-		fixture.componentRef.setInput('showErrors', showErrors);
-		fixture.componentRef.setInput('isAtMandateLimit', false);
-		fixture.componentRef.setInput('inputId', 'write-in-input');
-		fixture.componentRef.setInput('ariaLabel', 'Write-in input');
-		fixture.detectChanges();
-	}
+        fixture.componentRef.setInput('electionInformation', electionInformation);
+        fixture.componentRef.setInput('allowedWriteIns', allowedWriteIns);
+        fixture.componentRef.setInput('isAtMandateLimit', false);
+        fixture.detectChanges();
+    }
 
-	function setRenderedValue(value: string) {
-		const input: HTMLInputElement = fixture.debugElement.query(
-			By.css('input'),
-		).nativeElement;
+    function setRenderedValue(value: string) {
+        const input: HTMLInputElement = fixture.debugElement.query(By.css('input')).nativeElement;
 
-		input.value = value;
-		input.dispatchEvent(new Event('input'));
-		fixture.detectChanges();
-	}
+        input.value = value;
+        input.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+    }
 
-	it('should create', () => {
-		createComponent();
+    it('should create', () => {
+        createComponent();
 
-		expect(component).toBeTruthy();
-	});
+        expect(component).toBeTruthy();
+    });
 
-	it('should write a value without emitting a change event', () => {
-		createComponent();
-		const onChange = jest.fn();
+    it('should prefill the write-in value', () => {
+        createComponent();
 
-		component.registerOnChange(onChange);
-		component.writeValue('john doe');
+        component.setValue('  john   doe  ');
 
-		expect(component.writeInFormControl.value).toBe('john doe');
-		expect(onChange).not.toHaveBeenCalled();
-	});
+        expect(component.formControl.value).toBe('  john   doe  ');
+    });
 
-	it('should normalize the input value and propagate changes', () => {
-		createComponent();
-		const onChange = jest.fn();
+    it('should normalize the value on confirmation', () => {
+        createComponent();
+        const normalizeWriteIn = (component as any).normalizeWriteIn as (value: string) => string;
 
-		component.registerOnChange(onChange);
-		component.onInput('  john    doe   ');
+        expect(normalizeWriteIn('john    doe   ')).toBe('john doe');
+    });
 
-		expect(component.writeInFormControl.value).toBe('john doe');
-		expect(onChange).toHaveBeenCalledWith('john doe');
-	});
+    it('should focus the rendered input', () => {
+        createComponent();
+        const input = fixture.debugElement.query(By.css('input')).nativeElement;
+        const focusSpy = jest.spyOn(input, 'focus');
 
-	it('should notify when the input is blurred', () => {
-		createComponent();
-		const onTouched = jest.fn();
+        component.focus();
 
-		component.registerOnTouched(onTouched);
-		component.onBlur();
+        expect(focusSpy).toHaveBeenCalledTimes(1);
+    });
 
-		expect(onTouched).toHaveBeenCalledTimes(1);
-	});
+    it('should prevent form submission on enter', () => {
+        createComponent();
 
-	it('should toggle the disabled state of the form control', () => {
-		createComponent();
+        expect(component.preventFormSubmission()).toBe(false);
+    });
 
-		component.setDisabledState(true);
-		expect(component.writeInFormControl.disabled).toBe(true);
+    it('should expose the disabled confirmation description until a value is entered', () => {
+        createComponent();
 
-		component.setDisabledState(false);
-		expect(component.writeInFormControl.disabled).toBe(false);
-	});
+        const confirmButton: HTMLButtonElement = fixture.debugElement.query(
+            By.css('button.btn-dark'),
+        ).nativeElement;
+        const description = fixture.debugElement.query(
+            By.css('.visually-hidden[id$="-confirm-disabled-description"]'),
+        );
 
-	it('should focus the rendered input', () => {
-		createComponent();
-		const input = fixture.debugElement.query(By.css('input')).nativeElement;
-		const focusSpy = jest.spyOn(input, 'focus');
+        expect(confirmButton.getAttribute('aria-describedby')).toBe(
+            'electionIdentification-6-write-in-confirm-disabled-description',
+        );
+        expect(description).toBeTruthy();
+    });
 
-		component.focus();
+    it('should emit confirmation payload and clear input when write-in is valid', () => {
+        createComponent();
+        const confirmed = jest.fn<void, [string]>();
+        component.confirmed.subscribe(confirmed);
 
-		expect(focusSpy).toHaveBeenCalledTimes(1);
-	});
+        component.formControl.setValue('john doe');
+        component.confirm();
 
-	it('should prevent form submission on enter', () => {
-		createComponent();
+        expect(confirmed).toHaveBeenCalledWith('john doe');
+        expect(component.formControl.value).toBe('');
+    });
 
-		expect(component.preventFormSubmission()).toBe(false);
-	});
+    it('should show validation errors after invalid confirmation and hide them when typing', () => {
+        createComponent();
 
-	it('should report incorrect format validation errors', () => {
-		createComponent();
+        setRenderedValue('johndoe');
+        component.confirm();
+        fixture.detectChanges();
 
-		component.writeInFormControl.setValue('johndoe');
-		component.writeInFormControl.updateValueAndValidity();
+        expect(component.showErrors()).toBe(true);
+        expect(fixture.debugElement.query(By.css('p.text-warning'))).toBeTruthy();
 
-		expect(component.validate(new FormControl(''))).toEqual(
-			expect.objectContaining({ incorrectFormat: true }),
-		);
-	});
+        setRenderedValue('john doe');
+        expect(component.showErrors()).toBe(false);
+    });
 
-	it('should report incorrect character validation errors', () => {
-		createComponent();
+    it('should report incorrect format validation errors on the control', () => {
+        createComponent();
 
-		component.writeInFormControl.setValue('john doe!');
-		component.writeInFormControl.updateValueAndValidity();
+        component.formControl.setValue('johndoe');
+        component.formControl.updateValueAndValidity();
 
-		expect(component.validate(new FormControl(''))).toEqual(
-			expect.objectContaining({ incorrectCharacters: true }),
-		);
-	});
+        expect(component.formControl.errors).toEqual(
+            expect.objectContaining({ incorrectFormat: true }),
+        );
+    });
 
-	it('should reject write-ins that were not selected in the primary election', () => {
-		createComponent({ allowedWriteIns: new Set(['john roe']) });
+    it('should report incorrect character validation errors on the control', () => {
+        createComponent();
 
-		component.writeInFormControl.setValue('john doe');
-		component.writeInFormControl.updateValueAndValidity();
+        component.formControl.setValue('john doe!');
+        component.formControl.updateValueAndValidity();
 
-		expect(component.validate(new FormControl(''))).toEqual(
-			expect.objectContaining({ notSelectedInPrimary: true }),
-		);
-	});
+        expect(component.formControl.errors).toEqual(
+            expect.objectContaining({ incorrectCharacters: true }),
+        );
+    });
 
-	it('should accept implicit write-ins', () => {
-		createComponent({
-			allowedWriteIns: new Set(['john roe']),
-			implicitWriteInCandidates: ['john doe'],
-		});
+    it('should reject write-ins that were not selected in the primary election', () => {
+        createComponent({ allowedWriteIns: new Set(['john roe']) });
 
-		component.writeInFormControl.setValue('john doe');
-		component.writeInFormControl.updateValueAndValidity();
+        component.formControl.setValue('john doe');
+        component.formControl.updateValueAndValidity();
 
-		expect(component.validate(new FormControl(''))).toBeNull();
-	});
+        expect(component.formControl.errors).toEqual(
+            expect.objectContaining({ notSelectedInPrimary: true }),
+        );
+    });
 
-	it('should notify when validators change', () => {
-		createComponent();
-		const onValidatorChange = jest.fn();
+    it('should accept implicit write-ins', () => {
+        createComponent({
+            allowedWriteIns: new Set(['john roe']),
+            implicitWriteInCandidates: ['john doe'],
+        });
 
-		component.registerOnValidatorChange(onValidatorChange);
-		fixture.componentRef.setInput('allowedWriteIns', new Set(['john roe']));
-		fixture.detectChanges();
+        component.formControl.setValue('john doe');
+        component.formControl.updateValueAndValidity();
 
-		expect(onValidatorChange).toHaveBeenCalled();
-	});
+        expect(component.formControl.errors).toBeNull();
+    });
 
-	it('should render the invalid format message', () => {
-		createComponent({ showErrors: true });
+    it('should render the invalid format message', () => {
+        createComponent();
 
-		setRenderedValue('johndoe');
+        setRenderedValue('johndoe');
+        component.confirm();
+        fixture.detectChanges();
 
-		const alert = fixture.debugElement.query(By.css('p.text-warning'));
+        const alert = fixture.debugElement.query(By.css('p.text-warning'));
 
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.invalidformat',
-		);
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.invalidformat.seeinfo',
-		);
-	});
+        expect(alert.nativeElement.textContent).toContain(
+            'listandcandidates.writein.invalidformat',
+        );
+        expect(alert.nativeElement.textContent).toContain(
+            'listandcandidates.writein.invalidformat.seeinfo',
+        );
+    });
 
-	it('should render the invalid characters message', () => {
-		createComponent({ showErrors: true });
+    it('should render the invalid characters message', () => {
+        createComponent();
 
-		setRenderedValue('john doe!');
+        setRenderedValue('john doe!');
+        component.confirm();
+        fixture.detectChanges();
 
-		const alert = fixture.debugElement.query(By.css('p.text-warning'));
+        const alert = fixture.debugElement.query(By.css('p.text-warning'));
 
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.invalidcharacters',
-		);
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.invalidcharacters.seevalidones',
-		);
-	});
+        expect(alert.nativeElement.textContent).toContain(
+            'listandcandidates.writein.invalidcharacters',
+        );
+        expect(alert.nativeElement.textContent).toContain(
+            'listandcandidates.writein.invalidcharacters.seevalidones',
+        );
+    });
 
-	it('should render the primary-election message without implicit write-ins', () => {
-		createComponent({
-			allowedWriteIns: new Set(['john roe']),
-			showErrors: true,
-		});
+    it('should render the primary-election message without implicit write-ins', () => {
+        createComponent({
+            allowedWriteIns: new Set(['john roe']),
+        });
 
-		setRenderedValue('john doe');
+        setRenderedValue('john doe');
+        component.confirm();
+        fixture.detectChanges();
 
-		const alert = fixture.debugElement.query(By.css('p.text-warning'));
+        const alert = fixture.debugElement.query(By.css('p.text-warning'));
 
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.notinprimary',
-		);
-	});
+        expect(alert.nativeElement.textContent).toContain('listandcandidates.writein.notinprimary');
+    });
 
-	it('should render the implicit write-ins in the primary-election message', () => {
-		createComponent({
-			allowedWriteIns: new Set(['john roe']),
-			implicitWriteInCandidates: ['john doe', 'jane roe'],
-			showErrors: true,
-		});
+    it('should render the implicit write-ins in the primary-election message', () => {
+        createComponent({
+            allowedWriteIns: new Set(['john roe']),
+            implicitWriteInCandidates: ['john doe', 'jane roe'],
+        });
 
-		setRenderedValue('jack black');
+        setRenderedValue('jack black');
+        component.confirm();
+        fixture.detectChanges();
 
-		const alert = fixture.debugElement.query(By.css('p.text-warning'));
+        const alert = fixture.debugElement.query(By.css('p.text-warning'));
 
-		expect(alert.nativeElement.textContent).toContain(
-			'listandcandidates.writein.notinprimaryandnotimplicit',
-		);
-		expect(alert.nativeElement.textContent).toContain('john doe, jane roe');
-	});
+        expect(alert.nativeElement.textContent).toContain(
+            'listandcandidates.writein.notinprimaryandnotimplicit',
+        );
+        expect(alert.nativeElement.textContent).toContain('john doe, jane roe');
+    });
 
-	it('should delegate FAQ opening from the rendered error action', () => {
-		createComponent({ showErrors: true });
+    it('should delegate FAQ opening from the rendered error action', () => {
+        createComponent();
 
-		setRenderedValue('johndoe');
+        setRenderedValue('johndoe');
+        component.confirm();
+        fixture.detectChanges();
 
-		fixture.debugElement.query(By.css('.btn-faq')).nativeElement.click();
+        fixture.debugElement.query(By.css('.btn-faq')).nativeElement.click();
 
-		expect(faqService.showFAQ).toHaveBeenCalledWith(
-			FAQSection.HowToUseWriteIns,
-		);
-	});
+        expect(faqService.showFAQ).toHaveBeenCalledWith(FAQSection.HowToUseWriteIns);
+    });
 
-	it('should clear validators on destroy', () => {
-		createComponent();
+    it('should clear validators on destroy', () => {
+        createComponent();
 
-		component.ngOnDestroy();
+        component.ngOnDestroy();
 
-		expect(component.writeInFormControl.validator).toBeNull();
-	});
+        expect(component.formControl.validator).toBeNull();
+    });
 });

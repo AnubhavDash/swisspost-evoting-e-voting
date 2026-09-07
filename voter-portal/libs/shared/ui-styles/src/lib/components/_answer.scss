@@ -81,6 +81,22 @@ vp-answer {
             border-color: app.$gray-800;
         }
     }
+
+    .answer-text-label {
+        font-weight: app.$font-weight-bold;
+        margin-bottom: 0;
+    }
+
+    .answer-text-detail {
+        font-size: app.$small-font-size;
+        margin-bottom: 0;
+    }
+
+    .answer-text-meta {
+        color: app.$text-muted;
+        font-size: app.$small-font-size;
+        margin-bottom: 0;
+    }
 }
 
 .list-group-item:has(vp-answer) {
@@ -94,6 +110,15 @@ vp-answer {
 
         &:not(.readonly):where(.active, :has(input:checked)) {
             background-color: app.$bg-primary-subtle;
+        }
+
+        .answer-text-label {
+            font-weight: normal;
+        }
+
+        .answer-text-detail {
+            font-size: inherit;
+            color: app.$text-muted;
         }
     }
 }

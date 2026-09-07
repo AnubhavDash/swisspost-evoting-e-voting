@@ -11,13 +11,16 @@
     />
 
     <div class="flex-fill">
-        <label class="form-check-label" for="list-item--{{ list().listIdentification }}">
+        <label
+            class="form-check-label answer-text-label"
+            for="list-item--{{ list().listIdentification }}"
+        >
             {{ displayLabel() | translateText }}
         </label>
 
         @if (regularList(); as regularList) {
             <ul
-                class="list-unstyled text-muted m-0"
+                class="answer-text-detail list-unstyled"
                 #collapse="ngbCollapse"
                 [ngbCollapse]="!showDetails()"
             >

@@ -16,19 +16,15 @@ import {
     viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
-import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslatePipe } from '@ngx-translate/core';
-import { IconComponent } from '@vp/shared-ui-components';
+import { ReactiveFormsModule } from '@angular/forms';
 import {
     AccordionElectionComponent,
-    AnswerComponent,
     ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
-import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
 import {
     Candidate,
+    ChosenWriteIn,
     ElectionInformation,
     ElectionInformationAnswers,
 } from 'e-voting-libraries-ui-kit';
@@ -36,6 +32,7 @@ import { startWith } from 'rxjs';
 import { ChooseElectionDirectCandidate } from '../choose-election-direct-candidate/choose-election-direct-candidate.component';
 import { ChooseFormService } from '../choose-form.service';
 import { WriteInInputComponent } from '../write-in-input/write-in-input.component';
+import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector.component';
 
 @Component({
     selector: 'vp-choose-election-direct',
@@ -43,24 +40,16 @@ import { WriteInInputComponent } from '../write-in-input/write-in-input.componen
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [ChooseFormService],
     imports: [
-        FormsModule,
         ReactiveFormsModule,
         AccordionElectionComponent,
         ElectionCandidateGroupDirective,
         ChooseElectionDirectCandidate,
         WriteInInputComponent,
-        TranslatePipe,
-        NgbTooltip,
-        IconComponent,
-        TranslationListDirective,
-        AnswerComponent,
+        WriteInSelectorComponent,
     ],
 })
 export class ChooseElectionDirect implements OnInit {
-    readonly writeInInput = viewChild.required('writeIn', {
-        read: WriteInInputComponent,
-    });
-
+    private readonly writeInInput = viewChild(WriteInInputComponent);
     private readonly chooseFormService = inject(ChooseFormService);
     private readonly destroyRef = inject(DestroyRef);
 
@@ -69,17 +58,33 @@ export class ChooseElectionDirect implements OnInit {
     readonly allowedWriteIns = input.required<Set<string> | undefined>();
     readonly answerChanged = output<ElectionInformationAnswers>();
 
-    readonly selectedCandidates = signal<Candidate[]>([]);
+    private electionInformationForm!: FormGroupFrom<ElectionInformationAnswers>;
+    private readonly electionInformationAnswers = signal<ElectionInformationAnswers | null>(null);
 
-    readonly writeInOptions = signal<string[]>([]);
-    readonly selectedWriteIns = signal<string[]>([]);
-    readonly showWriteInErrors = signal<boolean>(false);
+    readonly writeInOptions = signal<{ text: string; selected: boolean }[]>([]);
 
     readonly candidateById = computed(() =>
         this.electionInformation().candidates.reduce((map, candidate) => {
             return map.set(candidate.candidateIdentification, candidate);
         }, new Map<string, Candidate>()),
     );
+
+    readonly selectedCandidates = computed(() => {
+        const chosenCandidates = this.electionInformationAnswers()?.chosenCandidates ?? [];
+        return chosenCandidates
+            .map(candidate => {
+                const candidateId = candidate.candidateIdentification;
+                return candidateId ? this.candidateById().get(candidateId) : undefined;
+            })
+            .filter((candidate): candidate is Candidate => !!candidate);
+    });
+
+    readonly selectedWriteIns = computed(() => {
+        const chosenWriteIns = this.electionInformationAnswers()?.chosenWriteIns ?? [];
+        return chosenWriteIns
+            .map(({ writeIn }) => writeIn)
+            .filter((writeIn): writeIn is string => !!writeIn);
+    });
 
     readonly filledPositionCount = computed(
         () => this.selectedCandidates().length + this.selectedWriteIns().length,
@@ -91,14 +96,11 @@ export class ChooseElectionDirect implements OnInit {
         );
     });
 
-    electionInformationAnswerFormGroup!: FormGroupFrom<ElectionInformationAnswers>;
-    readonly writeInValue = signal('');
-
     constructor() {
         effect(() => {
             const allowedCandidateIds = this.allowedCandidateIds();
             untracked(() => {
-                if (allowedCandidateIds && this.electionInformationAnswerFormGroup) {
+                if (allowedCandidateIds && this.electionInformationForm) {
                     this.removeDisallowedCandidates(allowedCandidateIds);
                 }
             });
@@ -107,7 +109,7 @@ export class ChooseElectionDirect implements OnInit {
         effect(() => {
             const allowedWriteIns = this.allowedWriteIns();
             untracked(() => {
-                if (allowedWriteIns && this.electionInformationAnswerFormGroup) {
+                if (allowedWriteIns && this.electionInformationForm) {
                     this.removeDisallowedWriteIns(allowedWriteIns);
                 }
             });
@@ -115,196 +117,113 @@ export class ChooseElectionDirect implements OnInit {
     }
 
     ngOnInit(): void {
-        this.electionInformationAnswerFormGroup =
-            this.chooseFormService.buildElectionInformationAnswers(this.electionInformation());
+        this.electionInformationForm = this.chooseFormService.buildElectionInformationAnswers(
+            this.electionInformation(),
+        );
 
-        this.electionInformationAnswerFormGroup.valueChanges
+        this.electionInformationForm.valueChanges
             .pipe(
-                startWith(this.electionInformationAnswerFormGroup.value),
+                startWith(this.electionInformationForm.value),
                 takeUntilDestroyed(this.destroyRef),
             )
             .subscribe(() => {
-                const answer = this.electionInformationAnswerFormGroup.getRawValue();
+                const answers = this.electionInformationForm.getRawValue();
 
-                this.answerChanged.emit(answer);
-                this.syncSelectionStateFromAnswer(answer);
-                this.hideWriteInErrors();
+                this.electionInformationAnswers.set(answers);
+                this.answerChanged.emit(answers);
             });
     }
 
-    toggleCandidate(index: number, shouldSelect: boolean) {
-        this.selectedCandidates.update(selectedCandidates =>
-            this.electionInformation().candidates.filter((candidate, i) =>
-                i === index ? shouldSelect : selectedCandidates.includes(candidate),
-            ),
-        );
+    toggleCandidate(candidate: Candidate, shouldSelect: boolean): void {
+        const { chosenCandidates } = this.electionInformationForm.controls;
 
-        this.resetFormPositionAligned();
+        const candidateId = candidate.candidateIdentification;
+        const currentSelection = chosenCandidates
+            .getRawValue()
+            .filter(({ candidateIdentification }) => candidateIdentification !== null);
+        const newSelection = shouldSelect
+            ? [...currentSelection, { candidateIdentification: candidateId }]
+            : currentSelection.filter(c => c.candidateIdentification !== candidateId);
+
+        chosenCandidates.reset(newSelection, { emitEvent: false });
+
+        this.updateChosenWriteIns();
     }
 
     toggleWriteIn(index: number, shouldSelect: boolean): void {
-        const writeIn = this.writeInOptions()[index];
-        if (!writeIn) {
-            return;
-        }
+        this.writeInOptions.update(options =>
+            options.map((option, i) =>
+                i === index ? { ...option, selected: shouldSelect } : option,
+            ),
+        );
 
-        this.selectedWriteIns.update(selectedWriteIns => {
-            if (shouldSelect) {
-                return selectedWriteIns.includes(writeIn)
-                    ? selectedWriteIns
-                    : [...selectedWriteIns, writeIn];
-            }
-
-            return selectedWriteIns.filter((selectedWriteIn) => selectedWriteIn !== writeIn);
-        });
-
-        this.resetFormPositionAligned();
+        this.updateChosenWriteIns();
     }
 
-    addWriteInOption(writeInControl: NgModel): void {
-        if (!this.writeInValue()) return;
-
-        if (this.isAtMandateLimit()) {
-            this.showWriteInErrors.set(true);
-            return;
-        }
-
-        if (writeInControl.invalid) {
-            this.showWriteInErrors.set(true);
-            this.writeInInput().focus();
-            return;
-        }
-
-        this.writeInOptions.update(options => [...options, this.writeInValue()]);
-        this.writeInValue.set('');
-
-        this.toggleWriteIn(this.writeInOptions().length - 1, true);
+    addWriteInOption(text: string): void {
+        this.writeInOptions.update(options => [...options, { text, selected: true }]);
+        this.updateChosenWriteIns();
     }
 
     removeWriteInOption(index: number): void {
-        const writeInToRemove = this.writeInOptions()[index];
-        if (!writeInToRemove) {
-            return;
-        }
-
         this.writeInOptions.update(options => options.filter((_, i) => i !== index));
-        this.selectedWriteIns.update(selectedWriteIns =>
-            selectedWriteIns.filter(writeIn => writeIn !== writeInToRemove),
-        );
-        this.resetFormPositionAligned();
-        setTimeout(() => this.writeInInput().focus());
+        this.updateChosenWriteIns();
+
+        this.writeInInput()?.focus();
     }
 
     modifyWriteInOption(index: number): void {
         const writeIn = this.writeInOptions()[index];
-        this.writeInValue.set(writeIn);
+        this.writeInInput()?.setValue(writeIn?.text);
+
         this.removeWriteInOption(index);
     }
 
-    hideWriteInErrors(): void {
-        if (this.showWriteInErrors()) {
-            this.showWriteInErrors.set(false);
+    private removeDisallowedWriteIns(allowedWriteIns: Set<string>): void {
+        this.writeInOptions.update(writeInOptions =>
+            writeInOptions.filter(option => allowedWriteIns.has(option.text)),
+        );
+
+        this.updateChosenWriteIns();
+    }
+
+    private updateChosenWriteIns() {
+        const { chosenCandidates, chosenWriteIns } = this.electionInformationForm.controls;
+
+        if (!chosenWriteIns) {
+            // emit changes anyways
+            this.electionInformationForm.updateValueAndValidity({ emitEvent: true });
+            return;
         }
+
+        // leave positions for already chosen candidates
+        const numberOfPositionFilledByCandidates = chosenCandidates
+            .getRawValue()
+            .filter(position => position.candidateIdentification !== null).length;
+
+        const unavailablePositions: Partial<ChosenWriteIn>[] = Array.from(
+            { length: numberOfPositionFilledByCandidates },
+            () => ({ writeIn: null }),
+        );
+
+        const writeInValues = this.writeInOptions()
+            .filter(option => option.selected)
+            .map(option => ({ writeIn: option.text }));
+
+        chosenWriteIns.reset([...unavailablePositions, ...writeInValues]);
     }
 
     private removeDisallowedCandidates(allowedCandidateIds: Set<string>): void {
-        this.selectedCandidates.update(selectedCandidates =>
-            selectedCandidates.filter(candidate =>
-                allowedCandidateIds.has(candidate.candidateIdentification),
-            ),
+        const { chosenCandidates } = this.electionInformationForm.controls;
+
+        const currentSelection = chosenCandidates.getRawValue();
+        const newSelection = currentSelection.filter(
+            position =>
+                position.candidateIdentification &&
+                allowedCandidateIds.has(position.candidateIdentification),
         );
+        chosenCandidates.reset(newSelection, { emitEvent: false });
 
-        this.resetFormPositionAligned();
-    }
-
-    private removeDisallowedWriteIns(allowedWriteIns: Set<string>): void {
-        const { chosenWriteIns } = this.electionInformationAnswerFormGroup.controls;
-
-        if (!chosenWriteIns) return;
-
-        this.writeInOptions.update(writeInOptions =>
-            writeInOptions.filter(writeIn => allowedWriteIns.has(writeIn)),
-        );
-        this.selectedWriteIns.update(selectedWriteIns =>
-            selectedWriteIns.filter(writeIn => allowedWriteIns.has(writeIn)),
-        );
-
-        this.resetFormPositionAligned();
-    }
-
-    /**
-     * Resets chosenCandidates and chosenWriteIns form arrays with position-aligned values.
-     * Candidates fill positions from the start, write-ins fill subsequent positions.
-     * This ensures the index in chosenCandidates aligns with chosenWriteIns, as expected
-     * by the voting-client's getSelectedActualVotingOptionsCandidates algorithm.
-     */
-    private resetFormPositionAligned(): void {
-        const candidates = this.selectedCandidates();
-        const writeIns = this.selectedWriteIns();
-        const positionCount =
-            this.electionInformation().emptyList.emptyPositions.length;
-
-        const chosenCandidates = Array.from(
-            { length: positionCount },
-            (_, i) => ({
-                candidateIdentification:
-                    i < candidates.length
-                        ? candidates[i].candidateIdentification
-                        : null,
-            }),
-        );
-
-        this.electionInformationAnswerFormGroup.controls.chosenCandidates.reset(
-            chosenCandidates,
-            { emitEvent: false },
-        );
-
-        const { chosenWriteIns } = this.electionInformationAnswerFormGroup.controls;
-        if (chosenWriteIns) {
-            const writeInValues = Array.from(
-                { length: chosenWriteIns.length },
-                (_, i) => {
-                    const writeInIndex = i - candidates.length;
-                    return {
-                        writeIn:
-                            writeInIndex >= 0 && writeInIndex < writeIns.length
-                                ? writeIns[writeInIndex]
-                                : null,
-                    };
-                },
-            );
-
-            chosenWriteIns.reset(writeInValues, { emitEvent: false });
-        }
-
-        this.electionInformationAnswerFormGroup.updateValueAndValidity({
-            emitEvent: true,
-        });
-    }
-
-    private syncSelectionStateFromAnswer(answer: ElectionInformationAnswers): void {
-        const candidates: Candidate[] = [];
-
-        answer.chosenCandidates.forEach(chosenCandidate => {
-            const candidateId = chosenCandidate.candidateIdentification;
-            const candidate = candidateId && this.candidateById().get(candidateId);
-            if (candidate) candidates.push(candidate);
-        });
-
-        this.selectedCandidates.set(candidates);
-
-        if (answer.chosenWriteIns) {
-            const selectedWriteIns = answer.chosenWriteIns
-                .map(({ writeIn }) => writeIn)
-                .filter((writeIn): writeIn is string => !!writeIn);
-
-            this.selectedWriteIns.set(selectedWriteIns);
-            this.writeInOptions.update(writeInOptions => {
-                const selectedWriteInsToAdd = selectedWriteIns.filter(
-                    selectedWriteIn => !writeInOptions.includes(selectedWriteIn),
-                );
-                return [...writeInOptions, ...selectedWriteInsToAdd];
-            });
-        }
+        this.updateChosenWriteIns();
     }
 }

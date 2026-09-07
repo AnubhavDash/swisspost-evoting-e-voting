@@ -3,13 +3,14 @@
  */
 import { CommonModule } from '@angular/common';
 import {
-	AfterContentInit,
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	inject,
-	signal,
-	WritableSignal,
+    AfterContentInit,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    inject,
+    signal,
+    viewChild,
+    WritableSignal
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -19,15 +20,18 @@ import { IconComponent } from '@vp/shared-ui-components';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import {
-	Candidate,
-	ChosenCandidate,
-	ElectionInformation,
-	Eligibility,
-	List,
-	TranslateTextPipe,
+    Candidate,
+    ChosenCandidate,
+    ChosenWriteIn,
+    ElectionInformation,
+    Eligibility,
+    List,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { map } from 'rxjs/operators';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
+import { WriteInInputComponent } from '../write-in-input/write-in-input.component';
+import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector.component';
 
 @Component({
     selector: 'vp-modal-candidate',
@@ -41,11 +45,14 @@ import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/mod
         ClearableInputComponent,
         IconComponent,
         ModalCandidateSelectorComponent,
+        WriteInInputComponent,
+        WriteInSelectorComponent,
         TranslatePipe,
         TranslateTextPipe,
     ],
 })
 export class ModalCandidateComponent implements AfterContentInit {
+    private readonly writeInInput = viewChild(WriteInInputComponent);
     readonly activeModal = inject(NgbActiveModal);
     readonly filters = new FormGroup({
         name: new FormControl<string>('', { nonNullable: true }),
@@ -58,9 +65,12 @@ export class ModalCandidateComponent implements AfterContentInit {
     // modal inputs
     electionInformation!: ElectionInformation;
     allowedCandidateIds!: Set<string> | undefined;
+    allowedWriteIns: Set<string> | undefined;
     readonlyCandidates: ChosenCandidate[] = [];
+    readonlyWriteIns: (ChosenWriteIn & { writeIn: string })[] = [];
 
     addedCandidates: WritableSignal<ChosenCandidate[]> = signal([]);
+    readonly writeInOptions = signal<{ text: string; selected: boolean }[]>([]);
 
     private candidatesByList?: Map<List, ChosenCandidate[]>;
     private sortedCandidates: ChosenCandidate[] = [];
@@ -75,9 +85,17 @@ export class ModalCandidateComponent implements AfterContentInit {
         return [...this.readonlyCandidates, ...this.addedCandidates()];
     });
 
+    readonly addedWriteIns = computed(() => {
+        return this.writeInOptions().filter(option => option.selected);
+    });
+
+    readonly allChosenWriteIns = computed(() => {
+        return [...this.readonlyWriteIns, ...this.addedWriteIns()];
+    });
+
     readonly numberOfMandates = computed(() => {
         const total = this.electionInformation.election.numberOfMandates;
-        const filled = this.allChosenCandidates().length;
+        const filled = this.allChosenCandidates().length + this.allChosenWriteIns().length;
 
         return { total, filled, remaining: total - filled };
     });
@@ -129,12 +147,9 @@ export class ModalCandidateComponent implements AfterContentInit {
     }
 
     toggleCandidate(candidate: ChosenCandidate): void {
-
         this.addedCandidates.update(candidates => {
             const candidateId = candidate.candidateIdentification;
-            const isSelected = candidates.some(
-                c => c.candidateIdentification === candidateId,
-            );
+            const isSelected = candidates.some(c => c.candidateIdentification === candidateId);
 
             if (isSelected) {
                 return candidates.filter(c => c.candidateIdentification !== candidateId);
@@ -160,8 +175,43 @@ export class ModalCandidateComponent implements AfterContentInit {
         });
     }
 
+    toggleWriteIn(index: number, shouldSelect: boolean): void {
+        this.writeInOptions.update(options =>
+            options.map((option, i) =>
+                i === index ? { ...option, selected: shouldSelect } : option,
+            ),
+        );
+    }
+
+    addWriteInOption(writeInValue: string): void {
+        this.writeInOptions.update(options => [...options, { text: writeInValue, selected: true }]);
+
+        setTimeout(() => {
+            document
+                .querySelector<HTMLElement>('li:has(> vp-write-in-selector):last-child input')
+                ?.focus();
+        });
+    }
+
+    removeWriteInOption(index: number): void {
+        this.writeInOptions.update(options => options.filter((_, i) => i !== index));
+
+        this.writeInInput()?.focus();
+    }
+
+    modifyWriteInOption(index: number): void {
+        const writeIn = this.writeInOptions()[index];
+        this.writeInInput()?.setValue(writeIn?.text);
+
+        this.removeWriteInOption(index);
+    }
+
     confirmSelection(): void {
-        this.activeModal.close(this.addedCandidates());
+        const writeIns = this.writeInOptions()
+            .filter(option => option.selected)
+            .map(option => ({ writeIn: option.text }));
+
+        this.activeModal.close([...this.addedCandidates(), ...writeIns]);
     }
 
     private matchesNameFilter(candidate: ChosenCandidate, name: string): boolean {

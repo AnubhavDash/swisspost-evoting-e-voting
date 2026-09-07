@@ -6,16 +6,8 @@ import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks, tick } from '@an
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FAQService } from '@vp/voter-portal-feature-faq';
 import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
-import { FAQSection } from '@vp/voter-portal-util-types';
-import {
-	Candidate,
-	ElectionInformation,
-	ElectionInformationAnswers,
-	List,
-	TranslateTextPipe,
-} from 'e-voting-libraries-ui-kit';
+import { Candidate, ElectionInformation, List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 import { ChooseFormService } from '../choose-form.service';
@@ -128,7 +120,6 @@ function createElectionAnswersFormGroup(
 describe('ChooseElectionComponent', () => {
     let component: ChooseElectionComponent;
     let fixture: ComponentFixture<ChooseElectionComponent>;
-    let faqService: FAQService;
     let electionInformation: ElectionInformation;
     let electionInformationAnswerFormGroup: FormGroup;
     let createElectionInformationAnswersFormGroup: jest.Mock;
@@ -149,7 +140,6 @@ describe('ChooseElectionComponent', () => {
         await TestBed.configureTestingModule({
             imports: [ChooseElectionComponent],
             providers: [
-                MockProvider(FAQService, { showFAQ: jest.fn() }),
                 MockProvider(ConfirmationService, { confirm: jest.fn(() => of(true)) }),
                 MockProvider(NgbModal, { open: modalOpen }),
                 MockProvider(TranslateService, { instant: jest.fn((key: string) => key) }),
@@ -174,7 +164,6 @@ describe('ChooseElectionComponent', () => {
 
         fixture = TestBed.createComponent(ChooseElectionComponent);
         component = fixture.componentInstance;
-        faqService = TestBed.inject(FAQService);
         confirmationService = TestBed.inject(ConfirmationService);
 
         fixture.componentRef.setInput('electionInformation', electionInformation);
@@ -198,13 +187,10 @@ describe('ChooseElectionComponent', () => {
         ]);
 
         expect(answerChangedSpy).toHaveBeenCalled();
-        expect(component.candidates()).toEqual([electionInformation.candidates[0] as Candidate]);
-        expect(component.filledPositionCount()).toBe(1);
-    });
-
-    it('should delegate write-ins FAQ display to FAQ service', () => {
-        component.showWriteInsFAQ();
-        expect(faqService.showFAQ).toHaveBeenCalledWith(FAQSection.HowToUseWriteIns);
+        expect(component.selectedCandidates()).toEqual([
+            electionInformation.candidates[0] as Candidate,
+        ]);
+        expect(component.filledPositions()).toHaveLength(1);
     });
 
     it('should select a regular list then switch to the empty list', () => {
@@ -224,13 +210,13 @@ describe('ChooseElectionComponent', () => {
                 candidateListIdentification: null,
             },
         ]);
-        expect(component.hasSelectedList()).toBe(true);
+        expect(component.selectedList()).toEqual(list);
 
         component.selectList(electionInformation.emptyList);
         expect(electionInformationAnswerFormGroup.controls['chosenList'].value).toEqual({
             listIdentification: electionInformation.emptyList.listIdentification,
         });
-        expect(component.hasSelectedList()).toBe(true);
+        expect(component.selectedList()).toEqual(electionInformation.emptyList);
         expect(electionInformationAnswerFormGroup.controls['chosenCandidates'].value).toEqual([
             {
                 candidateIdentification: null,
@@ -248,17 +234,17 @@ describe('ChooseElectionComponent', () => {
         const confirmSpy = jest.spyOn(confirmationService, 'confirm');
 
         component.selectList(list);
-        expect(component.canRestoreOriginalList()).toBe(false);
+        expect(component.canRestoreList()).toBe(false);
 
         electionInformationAnswerFormGroup.controls['chosenCandidates'].patchValue([
             { candidateIdentification: 'candidate-2' },
             { candidateIdentification: null },
         ]);
 
-        expect(component.selectedActualList()).toEqual(list);
-        expect(component.canRestoreOriginalList()).toBe(true);
+        expect(component.selectedList()).toEqual(list);
+        expect(component.canRestoreList()).toBe(true);
 
-        component.restoreOriginalList();
+        component.restoreList();
         expect(confirmSpy).toHaveBeenCalledWith({
             title: 'listandcandidates.restoreoriginallistquestion.title',
             content: [
@@ -268,7 +254,7 @@ describe('ChooseElectionComponent', () => {
             confirmLabel: 'listandcandidates.restoreoriginallistquestion.yes',
         });
 
-        expect(component.canRestoreOriginalList()).toBe(false);
+        expect(component.canRestoreList()).toBe(false);
         expect(electionInformationAnswerFormGroup.controls['chosenCandidates'].value).toEqual([
             {
                 candidateIdentification: list.candidatePositions[0].candidateIdentification,
@@ -291,9 +277,9 @@ describe('ChooseElectionComponent', () => {
             { candidateIdentification: null },
         ]);
 
-        component.restoreOriginalList();
+        component.restoreList();
 
-        expect(component.canRestoreOriginalList()).toBe(true);
+        expect(component.canRestoreList()).toBe(true);
         expect(electionInformationAnswerFormGroup.controls['chosenCandidates'].value).toEqual([
             {
                 candidateIdentification: 'candidate-2',
@@ -314,8 +300,8 @@ describe('ChooseElectionComponent', () => {
             { candidateIdentification: null },
         ]);
 
-        expect(component.selectedActualList()).toEqual(electionInformation.emptyList);
-        expect(component.canRestoreOriginalList()).toBe(true);
+        expect(component.selectedList()).toEqual(electionInformation.emptyList);
+        expect(component.canRestoreList()).toBe(true);
     });
 
     it('should allow restoring when selected list changes but candidates are kept', () => {
@@ -323,14 +309,14 @@ describe('ChooseElectionComponent', () => {
         const secondList = electionInformation.lists[1] as List;
 
         component.selectList(firstList);
-        expect(component.canRestoreOriginalList()).toBe(false);
+        expect(component.canRestoreList()).toBe(false);
 
         electionInformationAnswerFormGroup.controls['chosenList'].patchValue({
             listIdentification: secondList.listIdentification,
         });
 
-        expect(component.selectedActualList()).toEqual(secondList);
-        expect(component.canRestoreOriginalList()).toBe(true);
+        expect(component.selectedList()).toEqual(secondList);
+        expect(component.canRestoreList()).toBe(true);
     });
 
     it('should allow restoring when same candidates are selected in different order', () => {
@@ -346,19 +332,20 @@ describe('ChooseElectionComponent', () => {
             },
         ]);
 
-        expect(component.selectedActualList()).toEqual(list);
-        expect(component.canRestoreOriginalList()).toBe(true);
+        expect(component.selectedList()).toEqual(list);
+        expect(component.canRestoreList()).toBe(true);
     });
 
-    it('should remove write-ins from the component state', fakeAsync(() => {
-        const writeInControl = new FormControl<string | null>('  Jane   Doe  ');
-        component.writeIns.set([writeInControl]);
+    it('should remove write-ins from the component state', () => {
+        electionInformationAnswerFormGroup.controls['chosenWriteIns'].patchValue([
+            { writeIn: '  Jane   Doe  ' },
+            { writeIn: null },
+        ]);
 
-        component.removeWriteIn(writeInControl);
-        tick();
+        component.deleteCandidate(0);
 
-        expect(component.writeIns()).toHaveLength(0);
-    }));
+        expect(component.filledPositions().filter(component.isChosenWriteIn)).toHaveLength(0);
+    });
 
     it('should accumulate and delete candidates in chosenCandidates', fakeAsync(() => {
         const selectedCandidate = electionInformation.candidates[0] as Candidate;
@@ -392,27 +379,21 @@ describe('ChooseElectionComponent', () => {
     }));
 
     it('should reset to empty list when deleting the last candidate and minimalCandidateSelectionInList = 1', fakeAsync(() => {
-        const testElectionInformation = createElectionInformation();
-        testElectionInformation.election.minimalCandidateSelectionInList = 1;
-        
-        fixture.componentRef.setInput('electionInformation', testElectionInformation);
-        fixture.detectChanges();
-        flushMicrotasks();
-        
-        const selectedCandidate = testElectionInformation.candidates[0] as Candidate;
+        const selectedCandidate = electionInformation.candidates[0] as Candidate;
 
+        component.selectList(electionInformation.lists[0] as List);
         electionInformationAnswerFormGroup.controls['chosenCandidates'].patchValue([
             { candidateIdentification: selectedCandidate.candidateIdentification },
             { candidateIdentification: null },
         ]);
         flushMicrotasks();
 
-        component.deleteCandidate(0);
+        component.resetEmptyList();
         flushMicrotasks();
 
         const chosenList = electionInformationAnswerFormGroup.controls['chosenList'] as FormGroup;
         expect(chosenList.controls['listIdentification'].value).toBe(
-            testElectionInformation.emptyList.listIdentification,
+            electionInformation.emptyList.listIdentification,
         );
         expect(
             electionInformationAnswerFormGroup.controls['chosenCandidates'].value.every(
@@ -435,7 +416,9 @@ describe('ChooseElectionComponent', () => {
         ]);
         flushMicrotasks();
 
-        const listIdBefore = (electionInformationAnswerFormGroup.controls['chosenList'] as FormGroup).controls['listIdentification'].value;
+        const listIdBefore = (
+            electionInformationAnswerFormGroup.controls['chosenList'] as FormGroup
+        ).controls['listIdentification'].value;
 
         component.deleteCandidate(0);
         flushMicrotasks();
@@ -491,10 +474,7 @@ describe('ChooseElectionComponent', () => {
 
     it('should not throw when focusElement is called without delete buttons', fakeAsync(() => {
         const addFocus = jest.fn();
-        const host = {
-            querySelectorAll: jest.fn().mockReturnValue([]),
-            querySelector: jest.fn().mockReturnValue({ focus: addFocus }),
-        };
+        const host = { querySelector: jest.fn().mockReturnValue({ focus: addFocus }) };
 
         (
             component as unknown as {
@@ -502,21 +482,17 @@ describe('ChooseElectionComponent', () => {
             }
         ).electionAccordion = () => ({ nativeElement: host });
 
-        component['focusElement']();
+        component['focusElement']('.btn');
         tick();
         expect(addFocus).toHaveBeenCalledTimes(1);
     }));
 
-    it('should focus closest delete button and clamp to previous when deleting last', fakeAsync(() => {
-        const firstDeleteFocus = jest.fn();
-        const secondDeleteFocus = jest.fn();
-        const remainingDeleteFocus = jest.fn();
+    it('should focus fallback element when primary focus target is missing', fakeAsync(() => {
+        const fallbackFocus = jest.fn();
         const host = {
-            querySelectorAll: jest
-                .fn()
-                .mockReturnValueOnce([{ focus: firstDeleteFocus }, { focus: secondDeleteFocus }])
-                .mockReturnValueOnce([{ focus: remainingDeleteFocus }]),
-            querySelector: jest.fn(),
+            querySelector: jest.fn((selector: string) =>
+                selector === '.candidate:last-child .btn-delete' ? { focus: fallbackFocus } : null,
+            ),
         };
 
         (
@@ -525,13 +501,9 @@ describe('ChooseElectionComponent', () => {
             }
         ).electionAccordion = () => ({ nativeElement: host });
 
-        component['focusElement'](1);
+        component['focusElement']('.btn-add', '.candidate:last-child .btn-delete');
         tick();
-        expect(secondDeleteFocus).toHaveBeenCalledTimes(1);
-
-        component['focusElement'](1);
-        tick();
-        expect(remainingDeleteFocus).toHaveBeenCalledTimes(1);
+        expect(fallbackFocus).toHaveBeenCalledTimes(1);
     }));
 
     it('should leave candidates unchanged when all are allowed', fakeAsync(() => {
@@ -559,8 +531,7 @@ describe('ChooseElectionComponent', () => {
             { candidateIdentification: null },
         ]);
 
-        expect(component.emptyPositions()).toHaveLength(1);
-        expect(component.emptyPositions()[0].emptyPositionIdentification).toBe('ep-2');
+        expect(component.emptyPositionCount()).toBe(1);
     });
 
     it('should keep focus logic safe when accordion host is missing', fakeAsync(() => {
@@ -570,49 +541,32 @@ describe('ChooseElectionComponent', () => {
         expect(() => {
             (
                 component as unknown as {
-                    focusElement: (previousFocusedIndex?: number) => void;
+                    focusElement: (selector: string, fallbackSelector?: string) => void;
                 }
-            ).focusElement();
+            ).focusElement('.btn');
             tick();
         }).not.toThrow();
     }));
 
     it('should keep only known candidates when syncing from answers', () => {
-        (
-            component as unknown as {
-                syncSelectionStateFromAnswer: (
-                    electionInformationAnswer: ElectionInformationAnswers,
-                ) => void;
-            }
-        ).syncSelectionStateFromAnswer({
-            electionIdentification: 'election-1',
-            chosenCandidates: [
-                { candidateIdentification: 'candidate-1' },
-                { candidateIdentification: 'unknown' },
-                { candidateIdentification: null },
-            ],
-        } as ElectionInformationAnswers);
+        electionInformationAnswerFormGroup.controls['chosenCandidates'].patchValue([
+            { candidateIdentification: 'candidate-1' },
+            { candidateIdentification: 'unknown' },
+        ]);
 
-        expect(component.candidates()).toEqual([electionInformation.candidates[0] as Candidate]);
+        expect(component.selectedCandidates()).toEqual([
+            electionInformation.candidates[0] as Candidate,
+        ]);
     });
 
     describe('candidate selection modal', () => {
-        beforeEach(() => {
-            const chosenCandidateFormGroups = component
-                .electionInformation()
-                .emptyList.emptyPositions.map(
-                    () =>
-                        new FormGroup({
-                            candidateIdentification: new FormControl<string | null>(null),
-                        }),
-                );
-            component.electionInformationAnswerFormGroup.controls.chosenCandidates = new FormArray(
-                chosenCandidateFormGroups,
-            );
-        });
-
         it('should open ModalCandidateComponent', () => {
-            component.openCandidateSelectionModal();
+            modalOpen.mockReturnValueOnce({
+                componentInstance: {},
+                result: Promise.resolve([]),
+            });
+
+            component.openCandidateSelection();
 
             expect(modalOpen).toHaveBeenCalledWith(ModalCandidateComponent, expect.any(Object));
         });
@@ -622,16 +576,72 @@ describe('ChooseElectionComponent', () => {
                 candidateIdentification: 'test-candidate-id',
             } as Candidate;
             modalOpen.mockReturnValueOnce({
-                componentInstance: { accumulationByCandidate: signal(new Map()) },
+                componentInstance: {},
                 result: Promise.resolve([mockCandidate]),
             });
 
-            component.openCandidateSelectionModal();
+            component.openCandidateSelection();
             tick();
 
             expect(
-                component.electionInformationAnswerFormGroup.controls.chosenCandidates.at(0).value,
-            ).toEqual({ candidateIdentification: 'test-candidate-id' });
+                (component.electionInformationForm.controls.chosenCandidates as FormArray).at(0)
+                    .value,
+            ).toEqual({
+                candidateIdentification: 'test-candidate-id',
+                candidateListIdentification: null,
+            });
+        }));
+
+        it('should animate and announce added write-ins', fakeAsync(() => {
+            modalOpen.mockReturnValueOnce({
+                componentInstance: {},
+                result: Promise.resolve([{ writeIn: 'Jane Doe' }]),
+            });
+
+            component.openCandidateSelection();
+            flushMicrotasks();
+
+            expect(component.shouldAnimateCandidateEntry()).toBe(true);
+            expect(component.filledPositions().filter(component.isChosenWriteIn)).toEqual([
+                { writeIn: 'Jane Doe', writeInPositionIdentification: null },
+            ]);
+
+            tick();
+
+            expect(component.screenReaderFeedback()).toEqual({
+                key: 'listandcandidates.choosecomplete.screenreader',
+                positions: [{ writeIn: 'Jane Doe' }],
+            });
+            expect(component.shouldAnimateCandidateEntry()).toBe(false);
+        }));
+
+        it('should focus the fallback delete button when the add button is gone', fakeAsync(() => {
+            const deleteFocus = jest.fn();
+            const host = {
+                querySelector: jest.fn((selector: string) =>
+                    selector === '.candidate:last-child .btn-delete'
+                        ? { focus: deleteFocus }
+                        : null,
+                ),
+            };
+            (
+                component as unknown as {
+                    electionAccordion: () => { nativeElement: unknown };
+                }
+            ).electionAccordion = () => ({ nativeElement: host });
+            electionInformationAnswerFormGroup.controls['chosenWriteIns'].patchValue([
+                { writeIn: 'Existing write-in' },
+                { writeIn: null },
+            ]);
+            modalOpen.mockReturnValueOnce({
+                componentInstance: {},
+                result: Promise.resolve([{ writeIn: 'Jane Doe' }]),
+            });
+
+            component.openCandidateSelection();
+            tick();
+
+            expect(deleteFocus).toHaveBeenCalledTimes(1);
         }));
     });
 });

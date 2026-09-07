@@ -36,6 +36,7 @@ export class ChooseElectionCandidateComponent {
 
     readonly deleted = output<void>();
     readonly accumulated = output<void>();
+    readonly minimalCandidateSelectionReached = output<void>();
 
     readonly isAtMandateLimit = computed(() => {
         return this.filledPositionCount() >= this.electionInformation().election.numberOfMandates;
@@ -94,7 +95,7 @@ export class ChooseElectionCandidateComponent {
                 confirmLabel: 'listandcandidates.clearconfirm.confirm',
             })
             .subscribe(confirmed => {
-                if (confirmed) this.emitDeletion();
+                if (confirmed) this.minimalCandidateSelectionReached.emit();
             });
     }
 
