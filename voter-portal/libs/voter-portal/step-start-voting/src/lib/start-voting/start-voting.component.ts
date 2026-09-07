@@ -27,6 +27,7 @@ import {
 import {
 	ConditionallyDescribedByDirective,
 	MultilineInputDirective,
+	VpMaskDirective,
 } from '@vp/voter-portal-ui-directives';
 import {
 	CancelState,
@@ -51,7 +52,6 @@ import {
 	ExtendedAuthenticationFactorType,
 	FAQSection,
 } from '@vp/voter-portal-util-types';
-import { NgxMaskDirective } from 'ngx-mask';
 import { filter, Observable, take } from 'rxjs';
 import { ExtendedFactorComponent } from '../extended-factor/extended-factor.component';
 
@@ -63,7 +63,7 @@ import { ExtendedFactorComponent } from '../extended-factor/extended-factor.comp
 		IconComponent,
 		ReactiveFormsModule,
 		ClearableInputComponent,
-		NgxMaskDirective,
+		VpMaskDirective,
 		MultilineInputDirective,
 		ConditionallyDescribedByDirective,
 		ExtendedFactorComponent,

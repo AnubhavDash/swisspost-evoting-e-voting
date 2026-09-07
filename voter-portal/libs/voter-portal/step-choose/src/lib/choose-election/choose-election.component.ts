@@ -78,6 +78,9 @@ export class ChooseElectionComponent implements AfterContentInit {
     private readonly electionAccordion = viewChild(AccordionElectionComponent, {
         read: ElementRef,
     });
+    private readonly selectCandidatesButton = viewChild('selectCandidatesButton', {
+        read: ElementRef,
+    });
 
     private readonly chooseFormService = inject(ChooseFormService);
     private readonly confirmationService = inject(ConfirmationService);
@@ -210,9 +213,7 @@ export class ChooseElectionComponent implements AfterContentInit {
                         if (this.candidates().length > 0) {
                             this.focusFirstNewCandidate(0);
                         } else {
-                            const host: HTMLElement = this.electionAccordion()?.nativeElement;
-                            const id = `select-candidates-btn-${this.electionInformation().election.electionIdentification}`;
-                            host?.querySelector<HTMLElement>(`#${id}`)?.focus();
+                            this.selectCandidatesButton()?.nativeElement.focus();
                         }
                     });
                 }

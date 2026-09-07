@@ -20,11 +20,11 @@ import {
 import {
     ConditionallyDescribedByDirective,
     MultilineInputDirective,
+    VpMaskDirective,
 } from '@vp/voter-portal-ui-directives';
 import { VerifyActions } from '@vp/voter-portal-ui-state';
 import { RichTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockDirective, MockPipe, MockProvider } from 'ng-mocks';
-import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { CastComponent } from './cast.component';
 
 describe('CastComponent', () => {
@@ -37,13 +37,13 @@ describe('CastComponent', () => {
             imports: [
                 ReactiveFormsModule,
                 RouterTestingModule,
-                NgxMaskDirective,
                 RouterLink,
                 CastComponent,
                 MockComponent(BackendErrorComponent),
                 MockComponent(IconComponent),
                 MockComponent(ClearableInputComponent),
                 MockComponent(FooterComponentComponent),
+                MockDirective(VpMaskDirective),
                 MockDirective(MultilineInputDirective),
                 MockDirective(ConditionallyDescribedByDirective),
                 MockPipe(TranslatePipe),
@@ -53,7 +53,6 @@ describe('CastComponent', () => {
                 MockStoreProvider({ loading: false }),
                 MockProvider(FAQService),
                 MockProvider(TranslateService),
-                provideNgxMask(),
             ],
         }).compileComponents();
 
@@ -83,12 +82,7 @@ describe('CastComponent', () => {
 
         describe('validators', () => {
             const setInputValue = (value: string) => {
-                const confirmationKeyInputElement = fixture.debugElement.query(
-                    By.css('#confirmationKey'),
-                ).nativeElement;
-                confirmationKeyInputElement.value = value;
-                confirmationKeyInputElement.dispatchEvent(new Event('input'));
-
+                component.confirmationKey.setValue(value);
                 fixture.detectChanges();
             };
 

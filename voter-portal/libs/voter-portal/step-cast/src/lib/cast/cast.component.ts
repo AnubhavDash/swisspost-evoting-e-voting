@@ -22,11 +22,11 @@ import {
 import {
     ConditionallyDescribedByDirective,
     MultilineInputDirective,
+    VpMaskDirective,
 } from '@vp/voter-portal-ui-directives';
 import { getBackendError, getLoading, VerifyActions } from '@vp/voter-portal-ui-state';
 import { CancelMode, ErrorStatus, FAQSection } from '@vp/voter-portal-util-types';
 import { isElectionTexts, isVoteTexts, RichTextPipe } from 'e-voting-libraries-ui-kit';
-import { NgxMaskDirective } from 'ngx-mask';
 import { take } from 'rxjs/operators';
 import { moveCaretToStartOnFocus } from '@vp/voter-portal-util-helpers';
 
@@ -38,7 +38,7 @@ import { moveCaretToStartOnFocus } from '@vp/voter-portal-util-helpers';
         ReactiveFormsModule,
         IconComponent,
         ClearableInputComponent,
-        NgxMaskDirective,
+        VpMaskDirective,
         MultilineInputDirective,
         ConditionallyDescribedByDirective,
         FooterComponentComponent,
