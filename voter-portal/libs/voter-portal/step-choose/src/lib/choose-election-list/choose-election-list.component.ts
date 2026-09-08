@@ -49,20 +49,20 @@ export class ChooseElectionListComponent implements AfterContentInit {
     readonly chosenListFormGroup = input.required<FormGroupFrom<ChosenList>>();
     readonly listSelected = output<List | EmptyList>();
 
-    readonly chosenList = signal<List | EmptyList | undefined>(undefined);
+    readonly selectedList = signal<List | EmptyList | undefined>(undefined);
     readonly liveAnnouncement = signal('');
 
     readonly chosenListName = computed((): TranslatableText | undefined => {
-        const chosenList = this.chosenList();
-        if (!chosenList) return undefined;
-        return 'displayListLine1' in chosenList
-            ? chosenList.displayListLine1
-            : chosenList.listDescription;
+        const selectedList = this.selectedList();
+        if (!selectedList) return undefined;
+        return 'displayListLine1' in selectedList
+            ? selectedList.displayListLine1
+            : selectedList.listDescription;
     });
 
     readonly chosenActualList = computed((): List | undefined => {
-        const chosenList = this.chosenList();
-        return chosenList && 'displayListLine1' in chosenList ? chosenList : undefined;
+        const selectedList = this.selectedList();
+        return selectedList && 'displayListLine1' in selectedList ? selectedList : undefined;
     });
 
     private readonly changeListButton = viewChild('changeListButton', {
@@ -127,24 +127,25 @@ export class ChooseElectionListComponent implements AfterContentInit {
             size: 'lg',
             modalDialogClass: 'selection-modal',
         };
-        const modalRef = this.modalService.open(ModalListComponent, modalOptions);
-        Object.assign(modalRef.componentInstance, {
-            lists: this.electionInformation().lists,
-            candidates: this.electionInformation().candidates,
-            chosenList: this.chosenList(),
-            emptyList: this.electionInformation().emptyList,
-        });
 
-        modalRef.result
-            .then((chosenList: List | EmptyList) => {
+        const { componentInstance, result } = this.modalService.open(
+            ModalListComponent,
+            modalOptions,
+        );
+
+        componentInstance.electionInformation = this.electionInformation();
+        componentInstance.currentList = this.selectedList();
+
+        result
+            .then((newList: List | EmptyList) => {
                 const skipConfirmModal = listSelectionMode === ListSelectionMode.AssignEmptyVotes;
                 const showConfirmModal: boolean =
                     !skipConfirmModal &&
-                    (this.chosenList() !== undefined || this.filledPositionCount() > 0);
+                    (this.selectedList() !== undefined || this.filledPositionCount() > 0);
                 if (showConfirmModal) {
-                    this.confirmListChange(chosenList);
+                    this.confirmListChange(newList);
                 } else {
-                    this.selectList(chosenList, listSelectionMode);
+                    this.selectList(newList, listSelectionMode);
                 }
             })
             .catch(() => {
@@ -157,7 +158,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
     private shouldOpenListSelectionModeModal(): boolean {
         const { election } = this.electionInformation();
-        const hasSelectedList = this.chosenList() !== undefined;
+        const hasSelectedList = this.selectedList() !== undefined;
 
         // If minimalCandidateSelectionInList equals 1 and no candidates are selected,
         // don't show the modal (would allow selecting list without candidates).
@@ -218,7 +219,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
                     listIdentification.pristine &&
                     listId === this.electionInformation().emptyList.listIdentification
                 ) {
-                    this.chosenList.set(undefined);
+                    this.selectedList.set(undefined);
                 } else {
                     this.syncChosenListFromId(listId);
                 }
@@ -228,11 +229,11 @@ export class ChooseElectionListComponent implements AfterContentInit {
     private syncChosenListFromId(listId: string | null): void {
         const electionInformation = this.electionInformation();
         if (!listId) {
-            this.chosenList.set(undefined);
+            this.selectedList.set(undefined);
         } else if (listId === electionInformation.emptyList.listIdentification) {
-            this.chosenList.set(electionInformation.emptyList);
+            this.selectedList.set(electionInformation.emptyList);
         } else {
-            this.chosenList.set(
+            this.selectedList.set(
                 electionInformation.lists.find(list => list.listIdentification === listId),
             );
         }

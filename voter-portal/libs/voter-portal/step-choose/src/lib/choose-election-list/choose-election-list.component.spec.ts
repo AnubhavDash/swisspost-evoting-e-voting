@@ -108,10 +108,10 @@ describe('ChooseElectionListComponent', () => {
 
     it('should update chosenList when listIdentification value changes', () => {
         component.selectList(list);
-        expect(component.chosenList()).toEqual(list);
+        expect(component.selectedList()).toEqual(list);
 
         component.selectList(component.electionInformation().emptyList);
-        expect(component.chosenList()).toEqual(component.electionInformation().emptyList);
+        expect(component.selectedList()).toEqual(component.electionInformation().emptyList);
     });
 
     it('should open the selection mode modal first for proportional elections with available spots', async () => {
@@ -126,7 +126,7 @@ describe('ChooseElectionListComponent', () => {
         component
             .chosenListFormGroup()
             .controls.listIdentification.setValue(selectedList.listIdentification);
-        expect(component.chosenList()).toEqual(selectedList);
+        expect(component.selectedList()).toEqual(selectedList);
 
         const selectionModeModalRef = {
             componentInstance: {},

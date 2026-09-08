@@ -1,143 +1,225 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { DestroyRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
-	MockElectionInformation,
-	MockList,
-	mockSortBy,
-	mockTranslateText,
-	RandomItem,
+    MockElectionInformation,
+    MockList,
+    mockSortBy,
+    mockTranslateText,
+    RandomItem,
 } from '@vp/shared-util-testing';
 import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
-import { EmptyListPosition } from '@vp/voter-portal-util-types';
 import { List, SortByPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ModalListSelectorComponent } from '../modal-list-selector/modal-list-selector.component';
 import { ModalListComponent } from './modal-list.component';
 
 describe('ModalListComponent', () => {
-	let component: ModalListComponent;
-	let fixture: ComponentFixture<ModalListComponent>;
+    let component: ModalListComponent;
+    let fixture: ComponentFixture<ModalListComponent>;
 
-	beforeEach(async () => {
-		await TestBed.configureTestingModule({
-			declarations: [
-				ModalListComponent,
-				MockComponent(ClearableInputComponent),
-				MockComponent(ModalListSelectorComponent),
-				MockPipe(TranslateTextPipe, mockTranslateText),
-				MockPipe(TranslatePipe),
-				MockPipe(SortByPipe, mockSortBy),
-			],
-			imports: [FormsModule, ReactiveFormsModule, MockComponent(IconComponent)],
-			providers: [
-				MockProvider(DestroyRef),
-				MockProvider(NgbActiveModal),
-				MockProvider(ConfigurationService),
-			],
-		})
-			.overrideComponent(ModalListComponent, {
-				set: {
-					providers: [
-						MockProvider(TranslateTextPipe, { transform: mockTranslateText }),
-					],
-				},
-			})
-			.compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [ModalListComponent],
+            providers: [MockProvider(NgbActiveModal), MockProvider(ConfigurationService)],
+        })
+            .overrideComponent(ModalListComponent, {
+                set: {
+                    imports: [
+                        CommonModule,
+                        FormsModule,
+                        MockComponent(IconComponent),
+                        MockComponent(ClearableInputComponent),
+                        MockComponent(ModalListSelectorComponent),
+                        MockPipe(TranslateTextPipe, mockTranslateText),
+                        MockPipe(TranslatePipe),
+                        MockPipe(SortByPipe, mockSortBy),
+                    ],
+                    providers: [MockProvider(TranslateTextPipe, { transform: mockTranslateText })],
+                },
+            })
+            .compileComponents();
 
-		fixture = TestBed.createComponent(ModalListComponent);
-		component = fixture.componentInstance;
+        fixture = TestBed.createComponent(ModalListComponent);
+        component = fixture.componentInstance;
 
-		const mockElectionInformation = MockElectionInformation({ hasLists: true });
-		component.lists = mockElectionInformation.lists;
-		component.candidates = mockElectionInformation.candidates;
-		component.emptyList = mockElectionInformation.emptyList;
-		component.emptyListPosition = EmptyListPosition.Start;
-		component.chosenList = RandomItem(mockElectionInformation.lists as List[]);
+        const mockElectionInformation = MockElectionInformation({ hasLists: true });
+        const currentList = RandomItem(mockElectionInformation.lists as List[]);
+        Object.assign(component, {
+            electionInformation: mockElectionInformation,
+            currentList,
+        });
+        component.newList = currentList;
 
-		fixture.detectChanges();
-	});
+        fixture.detectChanges();
+    });
 
-	it('should create', () => {
-		expect(component).toBeTruthy();
-	});
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 
-	it('should display all candidates when no search term is provided', () => {
-		component.filter.controls.displayListLine1.setValue('');
+    function getRenderedListSelectors(): any[] {
+        return fixture.debugElement
+            .queryAll(By.directive(ModalListSelectorComponent))
+            .map(debugElement => debugElement.componentInstance as any);
+    }
 
-		expect(component.filteredLists.length).toEqual(component.lists.length);
-	});
+    it('should display all lists when no search term is provided', () => {
+        component.searchTerm.set('');
 
-	it('should filter candidates based on displayCandidateLine1', () => {
-		const newList: List = MockList();
-		newList.displayListLine1 = {
-			DE: 'Partei 01',
-			FR: 'Partei 01',
-			IT: 'Partei 01',
-			RM: 'Partei 01',
-		};
-		component.lists = [...component.lists, newList];
+        expect(component.filteredLists().length).toEqual(
+            component.electionInformation.lists.length,
+        );
+    });
 
-		component.filter.controls.displayListLine1.setValue('Partei 01');
+    it('should set isSelected to false for all selectors when no current list is provided', () => {
+        Object.assign(component, {
+            currentList: undefined,
+            newList: undefined,
+        });
 
-		fixture.detectChanges();
+        fixture.detectChanges();
 
-		expect(component.filteredLists.length).toEqual(1);
-	});
+        const selectors = getRenderedListSelectors();
 
-	it('should filter lists ignoring accents and diacritics', () => {
-		const newList: List = MockList();
-		newList.displayListLine1 = {
-			DE: 'Grüne Søren',
-			FR: 'Grüne Søren',
-			IT: 'Grüne Søren',
-			RM: 'Grüne Søren',
-		};
-		component.lists = [newList];
+        expect(selectors.length).toBeGreaterThan(0);
+        expect(selectors.every(selector => selector.isSelected === false)).toBe(true);
+    });
 
-		component.filter.controls.displayListLine1.setValue('Grune Soren');
+    it('should set isSelected to true only for the currently selected list', () => {
+        const selectedList = component.electionInformation.lists[0];
 
-		fixture.detectChanges();
+        Object.assign(component, {
+            currentList: selectedList,
+            newList: selectedList,
+        });
+        component.ngOnInit();
 
-		expect(component.filteredLists.length).toEqual(1);
-	});
+        fixture.detectChanges();
 
-	describe('closeModal', () => {
-		it('should dismiss modal when chosenList has not changed', () => {
-			const activeModal = TestBed.inject(NgbActiveModal);
-			jest.spyOn(activeModal, 'dismiss');
+        const selectors = getRenderedListSelectors();
+        const selected = selectors.filter(selector => selector.isSelected === true);
 
-			component.closeModal();
+        expect(selected.length).toBe(1);
+        expect(selected[0].list.listIdentification).toBe(selectedList.listIdentification);
+        expect(
+            selectors
+                .filter(
+                    selector =>
+                        selector.list.listIdentification !== selectedList.listIdentification,
+                )
+                .every(selector => selector.isSelected === false),
+        ).toBe(true);
+    });
 
-			expect(activeModal.dismiss).toHaveBeenCalled();
-		});
+    it('should filter lists based on displayListLine1', () => {
+        const newList: List = MockList();
+        newList.displayListLine1 = {
+            DE: 'Partei 01',
+            FR: 'Partei 01',
+            IT: 'Partei 01',
+            RM: 'Partei 01',
+        };
+        component.electionInformation.lists = [...component.electionInformation.lists, newList];
 
-		it('should close modal with the new chosenList when it differs from the previously selected list', () => {
-			const activeModal = TestBed.inject(NgbActiveModal);
-			jest.spyOn(activeModal, 'close');
-			const newList: List = MockList();
-			component.chosenList = newList;
+        component.searchTerm.set('Partei 01');
 
-			component.closeModal();
+        fixture.detectChanges();
 
-			expect(activeModal.close).toHaveBeenCalledWith(newList);
-		});
+        expect(component.filteredLists().length).toEqual(1);
+    });
 
-		it('should close modal with undefined when chosenList is cleared', () => {
-			const activeModal = TestBed.inject(NgbActiveModal);
-			jest.spyOn(activeModal, 'close');
-			component.chosenList = undefined;
+    it('should filter lists ignoring accents and diacritics', () => {
+        const newList: List = MockList();
+        newList.displayListLine1 = {
+            DE: 'Grüne Søren',
+            FR: 'Grüne Søren',
+            IT: 'Grüne Søren',
+            RM: 'Grüne Søren',
+        };
+        component.electionInformation.lists = [newList];
 
-			component.closeModal();
+        component.searchTerm.set('Grune Soren');
 
-			expect(activeModal.close).toHaveBeenCalledWith(undefined);
-		});
-	});
+        fixture.detectChanges();
+
+        expect(component.filteredLists().length).toEqual(1);
+    });
+
+    it('should hide the list unions filter when no list unions exist', () => {
+        Object.assign(component, {
+            electionInformation: {
+                ...component.electionInformation,
+                listUnions: [],
+            },
+        });
+        fixture.detectChanges();
+
+        expect(fixture.debugElement.query(By.css('#list-search--show-connections'))).toBeNull();
+    });
+
+    it('should show the list unions filter when list unions exist', () => {
+        Object.assign(component, {
+            electionInformation: {
+                ...component.electionInformation,
+                listUnions: [
+                    {
+                        listUnionIdentification: 'union-1',
+                        listUnionDescription: {
+                            DE: 'Union',
+                            FR: 'Union',
+                            IT: 'Union',
+                            RM: 'Union',
+                        },
+                        listUnionType: 1,
+                        referencedList: [],
+                    },
+                ],
+            },
+        });
+        fixture.detectChanges();
+
+        expect(fixture.debugElement.query(By.css('#list-search--show-connections'))).toBeTruthy();
+    });
+
+    describe('closeModal', () => {
+        it('should dismiss modal when newList has not changed', () => {
+            const activeModal = TestBed.inject(NgbActiveModal);
+            jest.spyOn(activeModal, 'dismiss');
+            component.newList = component.currentList;
+
+            component.closeModal();
+
+            expect(activeModal.dismiss).toHaveBeenCalled();
+        });
+
+        it('should close modal with the new list when it differs from the previously selected list', () => {
+            const activeModal = TestBed.inject(NgbActiveModal);
+            jest.spyOn(activeModal, 'close');
+            const newList: List = MockList();
+            component.newList = newList;
+
+            component.closeModal();
+
+            expect(activeModal.close).toHaveBeenCalledWith(newList);
+        });
+
+        it('should close modal with undefined when newList is cleared', () => {
+            const activeModal = TestBed.inject(NgbActiveModal);
+            jest.spyOn(activeModal, 'close');
+            component.newList = undefined;
+
+            component.closeModal();
+
+            expect(activeModal.close).toHaveBeenCalledWith(undefined);
+        });
+    });
 });
