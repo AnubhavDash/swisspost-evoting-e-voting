@@ -202,6 +202,10 @@ sdm:
       # Defines the maximum number of bytes that a request can contain when asking the voting server to compute. Default is 25MiB.
       max-request-size: 26214400
 
+    upload:
+      # Defines the maximum number of bytes that a request can contain when uploading the CM tables to the voting-server. Default is 25MiB.
+      max-request-size: 26214400
+
     download:
       # Defines if the GenEncLongCodeShares are downloaded sequentially or in parallel. Default is true which downloads sequentially.
       sequential: true

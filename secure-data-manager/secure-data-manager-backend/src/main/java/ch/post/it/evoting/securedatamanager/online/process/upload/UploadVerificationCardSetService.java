@@ -33,8 +33,7 @@ public class UploadVerificationCardSetService {
 			final VerificationCardSetService verificationCardSetService,
 			final UploadReturnCodesMappingTableService uploadReturnCodesMappingTableService,
 			final UploadVoterAuthenticationDataService uploadVoterAuthenticationDataService,
-			final UploadLongVoteCastReturnCodesAllowListService uploadLongVoteCastReturnCodesAllowListService
-	) {
+			final UploadLongVoteCastReturnCodesAllowListService uploadLongVoteCastReturnCodesAllowListService) {
 		this.verificationCardSetService = verificationCardSetService;
 		this.uploadReturnCodesMappingTableService = uploadReturnCodesMappingTableService;
 		this.uploadVoterAuthenticationDataService = uploadVoterAuthenticationDataService;
@@ -59,7 +58,7 @@ public class UploadVerificationCardSetService {
 					verificationCardSetId);
 			uploadVoterAuthenticationDataService.upload(electionEventId, verificationCardSetId);
 
-			LOGGER.debug("Uploading return codes mapping table... [electionEventId: {}, verificationCardSetId: {}]", electionEventId,
+			LOGGER.debug("Uploading return codes mapping tables... [electionEventId: {}, verificationCardSetId: {}]", electionEventId,
 					verificationCardSetId);
 			uploadReturnCodesMappingTableService.upload(electionEventId, verificationCardSetId);
 

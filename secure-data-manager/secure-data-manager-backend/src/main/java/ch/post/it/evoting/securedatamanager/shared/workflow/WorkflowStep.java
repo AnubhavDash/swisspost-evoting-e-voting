@@ -3,10 +3,11 @@
  */
 package ch.post.it.evoting.securedatamanager.shared.workflow;
 
+import static com.google.common.base.Preconditions.checkArgument;
+
 import static ch.post.it.evoting.securedatamanager.shared.workflow.ServerMode.SERVER_MODE_ONLINE;
 import static ch.post.it.evoting.securedatamanager.shared.workflow.ServerMode.SERVER_MODE_SETUP;
 import static ch.post.it.evoting.securedatamanager.shared.workflow.ServerMode.SERVER_MODE_TALLY;
-import static com.google.common.base.Preconditions.checkArgument;
 
 public enum WorkflowStep {
 	PRE_CONFIGURE(SERVER_MODE_SETUP),
@@ -76,10 +77,12 @@ public enum WorkflowStep {
 	}
 
 	public static WorkflowStep getUploadConfigurationStep(final int day) {
-		checkArgument(day == 1 || day == 2, "Day value must be 1 or 2");
+		checkArgument(day == 1 || day == 2, "Day value must be 1 or 2. [day: %s]", day);
+
 		if (day == 1) {
 			return UPLOAD_CONFIGURATION_1;
 		}
+
 		return UPLOAD_CONFIGURATION_2;
 	}
 
