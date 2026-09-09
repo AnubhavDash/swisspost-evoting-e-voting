@@ -2,6 +2,8 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import {ElectionAnswers, ElectionTexts, PresentationGroupAnswers} from "e-voting-libraries-ui-kit";
+import {IllegalArgumentError} from "crypto-primitives-ts/lib/esm/error/illegal_argument_error";
+import {LATIN_ALPHABET} from "../../../src/domain/latin-alphabet";
 import {getSelectedWriteIns} from "../../../src/domain/election/selected-write-ins-builder";
 
 import authenticateVoterResponseJson from "../../tools/data/authenticate-voter-response.json";
@@ -81,5 +83,53 @@ describe('Selected write-ins builder', function (): void {
 		}];
 
 		expect(getSelectedWriteIns(presentationGroupAnswers).length).toBe(0);
+	});
+
+	test('with a selected write-in containing the rank 0 character should throw', function (): void {
+		const presentationGroupAnswers: PresentationGroupAnswers[] = [{
+			presentationGroupIdentification: "presentationGroupIdentification",
+			position: 1,
+			abstention: false,
+			voteAnswers: [],
+			electionAnswers: [{
+				electionGroupIdentification: "electionGroupIdentification",
+				electionGroupPosition: 1,
+				electionsInformation: [{
+					electionIdentification: "electionIdentification",
+					chosenCandidates: [],
+					emptyListIds: {listIdentification: "listIdentification", emptyPositionIds: []},
+					chosenWriteIns: [{
+						writeInPositionIdentification: "writeInPositionIdentification",
+						writeIn: `${LATIN_ALPHABET.get(0)}InvalidWriteIn`
+					}]
+				}]
+			}]
+		}];
+
+		expect(() => getSelectedWriteIns(presentationGroupAnswers)).toThrow(IllegalArgumentError);
+	});
+
+	test('with a selected write-in containing a character outside the latin alphabet should throw', function (): void {
+		const presentationGroupAnswers: PresentationGroupAnswers[] = [{
+			presentationGroupIdentification: "presentationGroupIdentification",
+			position: 1,
+			abstention: false,
+			voteAnswers: [],
+			electionAnswers: [{
+				electionGroupIdentification: "electionGroupIdentification",
+				electionGroupPosition: 1,
+				electionsInformation: [{
+					electionIdentification: "electionIdentification",
+					chosenCandidates: [],
+					emptyListIds: {listIdentification: "listIdentification", emptyPositionIds: []},
+					chosenWriteIns: [{
+						writeInPositionIdentification: "writeInPositionIdentification",
+						writeIn: "WriteIn\u00F7" // U+00F7 (division sign) is not part of LATIN_ALPHABET
+					}]
+				}]
+			}]
+		}];
+
+		expect(() => getSelectedWriteIns(presentationGroupAnswers)).toThrow(IllegalArgumentError);
 	});
 });
