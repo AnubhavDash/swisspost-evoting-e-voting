@@ -9,7 +9,7 @@
 <div class="modal-body">
     <p
         *vpTranslationList="message; key as paragraph"
-        [innerHTML]="paragraph | translate | richText: { allowLinks: true }"
+        [innerHTML]="paragraph | translate | richText: { allowLinks: true, allowBlocks: true }"
     ></p>
 </div>
 <div class="modal-footer flex-column flex-sm-row-reverse align-items-stretch justify-content-start">
