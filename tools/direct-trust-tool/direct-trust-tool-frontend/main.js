@@ -4,11 +4,8 @@
 const {app, BrowserWindow, Menu, dialog} = require('electron');
 const {spawn} = require('child_process');
 const net = require('net');
-const http = require('http');
 const url = require('url');
 const path = require('path');
-
-const READINESS_INTERVAL_MS = 3000;
 
 let child = null;
 let mainWindow = null;
@@ -31,7 +28,7 @@ if (!gotTheLock) {
     try {
       await startBackend();
       prepareWindow();
-      waitForBackend();
+      loadRenderer();
     } catch (err) {
       console.error('Failed to start backend', err);
       dialog.showErrorBox('Startup failure', 'Unable to start the backend process.');
@@ -98,31 +95,6 @@ function prepareWindow() {
       ]
     }
   ]));
-}
-
-function waitForBackend() {
-  setTimeout(() => {
-    const req = http.get(`http://localhost:${backendPort}/actuator/health`, res => {
-      let data = '';
-      res.on('data', chunk => (data += chunk));
-      res.on('end', () => {
-        try {
-          if (res.statusCode === 200 && JSON.parse(data).status === 'UP') {
-            console.log('info', 'Backend server is ready.');
-            loadRenderer();
-            return;
-          }
-        } catch (_) {
-        }
-        console.log('info', 'Waiting for the server start...');
-        waitForBackend();
-      });
-    });
-    req.on('error', () => {
-      console.log('info', 'Waiting for the server start...');
-      waitForBackend();
-    });
-  }, READINESS_INTERVAL_MS);
 }
 
 function loadRenderer() {

@@ -16,7 +16,8 @@ export class AppComponent {
 
   protected readonly Phase = Phase;
 
-  constructor(protected session: SessionService, private readonly configuration: ConfigurationService) {
+  constructor(protected session: SessionService, protected readonly configuration: ConfigurationService) {
+    this.configuration.loadConfiguration().subscribe();
   }
 
   get resetDataDisable() {

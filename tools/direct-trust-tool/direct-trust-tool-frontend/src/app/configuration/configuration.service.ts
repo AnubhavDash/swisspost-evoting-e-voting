@@ -4,7 +4,7 @@
 import {computed, inject, Injectable, signal} from "@angular/core";
 import {API_BASE_PATH, EvotingComponents} from "../app.module";
 import {HttpClient} from "@angular/common/http";
-import {map, Observable, retry, tap} from "rxjs";
+import {map, Observable, retry, shareReplay, tap} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -20,18 +20,22 @@ export class ConfigurationService {
     .sort((a, b) => a.localeCompare(b)) || []);
   public readonly resetButtonModeSignal = computed(() => this.frontendConfigurationSignal()?.resetMode || ResetMode.NEVER_ENABLED);
   public readonly certificateDefaultValueSignal = computed(() => this.frontendConfigurationSignal()?.certificateDefaultValue);
+  public readonly configurationLoadedSignal = computed(() => this.frontendConfigurationSignal() !== undefined);
+  private readonly configuration$: Observable<FrontendConfigurationDto>;
 
   constructor(private readonly http: HttpClient) {
-  }
-
-  loadConfiguration(): Observable<FrontendConfigurationDto> {
-    return this.http.get(`${this.apiBasePath}/configuration`).pipe(
+    this.configuration$ = this.http.get(`${this.apiBasePath}/configuration`).pipe(
       retry({delay: 100}),
       map(value => <FrontendConfigurationDto>value),
       tap(fcd => fcd.availableStates = fcd.availableStates.sort((a, b) => a.localeCompare(b))),
       tap(fcd => fcd.availableComponents = fcd.availableComponents.sort((a, b) => a.localeCompare(b))),
-      tap(fcd => this.frontendConfigurationSignal.set(fcd))
+      tap(fcd => this.frontendConfigurationSignal.set(fcd)),
+      shareReplay({bufferSize: 1, refCount: false})
     );
+  }
+
+  loadConfiguration(): Observable<FrontendConfigurationDto> {
+    return this.configuration$;
   }
 }
 
