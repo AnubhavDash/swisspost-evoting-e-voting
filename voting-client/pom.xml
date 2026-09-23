@@ -20,7 +20,7 @@
 	<properties>
 		<skipTests>false</skipTests>
 		<sonar.sources>src,test</sonar.sources>
-		<crypto-primitives-ts.version>1.6.1.1</crypto-primitives-ts.version>
+		<crypto-primitives-ts.version>1.6.1.1-b0</crypto-primitives-ts.version>
 		<hash-generator.skip>true</hash-generator.skip>
 	</properties>
 
