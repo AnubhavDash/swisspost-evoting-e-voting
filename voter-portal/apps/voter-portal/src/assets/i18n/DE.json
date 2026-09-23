@@ -1,5 +1,5 @@
 {
-    "common.pageTitle": "Wahl- und Abstimmungsportal",
+    "common.pageTitle": "{{config:page_title}}",
     "common.logoTitle": "{{config:logo_title}}",
     "common.skipLink": "Direkt zum Hauptinhalt.",
     "common.shownavigation": "Navigation anzeigen",

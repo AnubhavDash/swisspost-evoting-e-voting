@@ -1,5 +1,5 @@
 {
-    "common.pageTitle": "Portale di voto",
+    "common.pageTitle": "{{config:page_title}}",
     "common.logoTitle": "{{config:logo_title}}",
     "common.skipLink": "Passare direttamente al contenuto principale.",
     "common.shownavigation": "Mostra barra di navigazione",

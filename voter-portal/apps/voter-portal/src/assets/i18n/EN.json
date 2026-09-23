@@ -1,5 +1,5 @@
 {
-    "common.pageTitle": "Voter Portal",
+    "common.pageTitle": "{{config:page_title}}",
     "common.logoTitle": "{{config:logo_title}}",
     "common.skipLink": "Skip to main content",
     "common.shownavigation": "Show navigation bar",

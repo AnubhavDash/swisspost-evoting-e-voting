@@ -1,5 +1,5 @@
 {
-    "common.pageTitle": "Portal dad e-voting",
+    "common.pageTitle": "{{config:page_title}}",
     "common.logoTitle": "{{config:logo_title}}",
     "common.skipLink": "Ir directamain al cuntegn principal.",
     "common.shownavigation": "Mussar la barra da navigaziun",
