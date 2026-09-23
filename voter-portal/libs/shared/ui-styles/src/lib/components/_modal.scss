@@ -28,6 +28,11 @@
     background-color: app.$bg-primary-subtle;
 }
 
+.modal-title[tabindex='-1']:focus {
+    // the title receives focus when the modal opens, without showing a focus ring
+    outline: 0;
+}
+
 .selection-modal {
     max-width: 1700px;
 

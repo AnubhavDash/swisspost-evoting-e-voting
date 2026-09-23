@@ -17,7 +17,7 @@
 
     <ng-template #modal let-modal>
         <div class="modal-header">
-            <h1 class="h4 modal-title">
+            <h1 class="h4 modal-title" ngbAutofocus tabindex="-1">
                 {{ 'abstentionSwitch.confirmation.title' | translate }}
             </h1>
             <button
@@ -69,7 +69,7 @@
         <div
             class="modal-footer flex-column flex-sm-row-reverse align-items-stretch justify-content-start"
         >
-            <button (click)="modal.close()" class="btn btn-dark" ngbAutofocus type="button">
+            <button (click)="modal.close()" class="btn btn-dark" type="button">
                 {{ 'common.confirm' | translate }}
             </button>
 

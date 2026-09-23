@@ -1,14 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {
-	AfterViewInit,
-	Component,
-	ElementRef,
-	inject,
-	OnInit,
-	viewChild,
-} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BootstrapIconName, IconComponent } from '@vp/shared-ui-components';
@@ -31,9 +24,8 @@ function checkContents(contents: string | string[]) {
 		RichTextPipe,
 	],
 })
-export class ConfirmationModalComponent implements OnInit, AfterViewInit {
+export class ConfirmationModalComponent implements OnInit {
 	readonly activeModal = inject(NgbActiveModal);
-	private readonly confirmButton = viewChild('confirmButton', { read: ElementRef });
 
 	title!: string;
 	confirmIcon?: BootstrapIconName;
@@ -53,9 +45,5 @@ export class ConfirmationModalComponent implements OnInit, AfterViewInit {
 
 	ngOnInit() {
 		checkContents(this._content);
-	}
-
-	ngAfterViewInit(): void {
-		setTimeout(() => this.confirmButton()?.nativeElement.focus());
 	}
 }

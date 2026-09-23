@@ -57,6 +57,13 @@ describe('ModalCandidateComponent', () => {
         expect(component).toBeTruthy();
     });
 
+    it('should let the modal title receive the initial focus', () => {
+        const modalTitle: HTMLElement = fixture.nativeElement.querySelector('.modal-title');
+
+        expect(modalTitle.getAttribute('tabindex')).toBe('-1');
+        expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
+    });
+
     it('should sort candidates by position then eligibility when there are no lists', () => {
         const explicitPos1 = MockCandidate({
             eligibility: Eligibility.EXPLICIT,

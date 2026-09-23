@@ -49,7 +49,6 @@ export class ModalListComponent implements OnInit {
     private readonly configurationService: ConfigurationService = inject(ConfigurationService);
 
     private readonly scrollboxRef = viewChild<ElementRef<HTMLElement>>('scrollbox');
-    private readonly closeButtonRef = viewChild<ElementRef<HTMLElement>>('closeButton');
 
     // modal inputs
     readonly currentList?: List | EmptyList;
@@ -91,10 +90,6 @@ export class ModalListComponent implements OnInit {
             setTimeout(() => {
                 this.showDownArrow.set(scrollCont.scrollHeight > scrollCont.clientHeight);
             });
-        });
-
-        setTimeout(() => {
-            this.closeButtonRef()?.nativeElement.focus();
         });
     }
 

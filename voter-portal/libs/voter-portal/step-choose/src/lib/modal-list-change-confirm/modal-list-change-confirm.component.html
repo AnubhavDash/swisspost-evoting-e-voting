@@ -2,7 +2,7 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <div class="modal-header">
-    <h1 class="h4 modal-title">
+    <h1 class="h4 modal-title" ngbAutofocus tabindex="-1">
         {{ 'listandcandidates.changelistquestion.title' | translate }}
     </h1>
     <button
@@ -25,13 +25,7 @@
 </div>
 
 <div class="modal-footer flex-column flex-sm-row-reverse align-items-stretch justify-content-start">
-    <button
-        #changeListButton
-        (click)="activeModal.close(true)"
-        class="btn btn-dark"
-        ngbAutofocus
-        type="button"
-    >
+    <button (click)="activeModal.close(true)" class="btn btn-dark" type="button">
         {{ 'listandcandidates.changelistquestion.yes' | translate }}
     </button>
 

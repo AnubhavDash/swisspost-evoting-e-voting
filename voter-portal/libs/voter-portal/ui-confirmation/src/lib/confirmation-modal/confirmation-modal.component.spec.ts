@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -77,6 +77,11 @@ describe('ConfirmationModalComponent', () => {
 
 			expect(modalTitle.textContent).toBe(title);
 		});
+
+		it('should receive the initial focus when the modal opens', () => {
+			expect(modalTitle.getAttribute('tabindex')).toBe('-1');
+			expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
+		});
 	});
 
 	describe('buttons', () => {
@@ -106,22 +111,6 @@ describe('ConfirmationModalComponent', () => {
 
 			expect(confirmButton.textContent.trim()).toBe(confirmLabel);
 		});
-
-		it('should focus the confirm button on open', fakeAsync(() => {
-			const focusFixture = TestBed.createComponent(ConfirmationModalComponent);
-			const focusComponent = focusFixture.componentInstance;
-			focusComponent.content = 'Content';
-
-			focusFixture.detectChanges();
-
-			const focusConfirmButton = focusFixture.debugElement.query(
-				By.css('#confirm-button'),
-			).nativeElement;
-
-			tick();
-
-			expect(document.activeElement).toBe(focusConfirmButton);
-		}));
 
 		it('should properly show provided cancel label', () => {
 			const cancelLabel = (component.cancelLabel = 'Cancel');

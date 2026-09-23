@@ -3,7 +3,7 @@
  */
 import { NgClass } from '@angular/common';
 import { DestroyRef } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -114,7 +114,7 @@ describe('ChooseElectionListComponent', () => {
         expect(component.selectedList()).toEqual(component.electionInformation().emptyList);
     });
 
-    it('should open the selection mode modal first for proportional elections with available spots', async () => {
+    it('should open the selection mode modal first for proportional elections with available spots', fakeAsync(() => {
         const electionInformation = MockElectionInformation({ hasLists: true });
         const selectedList = electionInformation.lists[0] as List;
         electionInformation.election.typeOfElection = 1;
@@ -134,14 +134,14 @@ describe('ChooseElectionListComponent', () => {
         };
         const listModalRef = {
             componentInstance: {},
-            result: Promise.reject('dismissed'),
+            result: new Promise(() => undefined),
         };
 
         modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
         modalService.open.mockReturnValueOnce(listModalRef as never);
 
         component.openListSelectionModal();
-        await fixture.whenStable();
+        tick();
 
         expect(modalService.open.mock.calls[0]).toEqual([
             ModalListSelectionModeComponent,
@@ -151,7 +151,7 @@ describe('ChooseElectionListComponent', () => {
             },
         ]);
         expect(modalService.open.mock.calls[1][0]).toBe(ModalListComponent);
-    });
+    }));
 
     it('should open the list modal directly on first list selection', () => {
         const electionInformation = MockElectionInformation({ hasLists: true });

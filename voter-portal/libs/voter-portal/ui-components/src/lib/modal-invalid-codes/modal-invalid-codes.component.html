@@ -2,7 +2,7 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <div class="modal-header">
-    <h4 class="modal-title" id="invalid-codes-modal-title">
+    <h4 class="modal-title" id="invalid-codes-modal-title" ngbAutofocus tabindex="-1">
         {{ title | translate }}
     </h4>
 </div>
@@ -13,7 +13,7 @@
     ></p>
 </div>
 <div class="modal-footer flex-column flex-sm-row-reverse align-items-stretch justify-content-start">
-    <button ngbAutofocus (click)="quit()" class="btn btn-dark" type="button">
+    <button (click)="quit()" class="btn btn-dark" type="button">
         <vp-icon name="box-arrow-in-right" />
         <span>{{ 'common.cancelprocess' | translate }}</span>
     </button>

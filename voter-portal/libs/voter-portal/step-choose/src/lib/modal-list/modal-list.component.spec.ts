@@ -66,6 +66,13 @@ describe('ModalListComponent', () => {
         expect(component).toBeTruthy();
     });
 
+    it('should let the modal title receive the initial focus', () => {
+        const modalTitle: HTMLElement = fixture.nativeElement.querySelector('.modal-title');
+
+        expect(modalTitle.getAttribute('tabindex')).toBe('-1');
+        expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
+    });
+
     function getRenderedListSelectors(): any[] {
         return fixture.debugElement
             .queryAll(By.directive(ModalListSelectorComponent))

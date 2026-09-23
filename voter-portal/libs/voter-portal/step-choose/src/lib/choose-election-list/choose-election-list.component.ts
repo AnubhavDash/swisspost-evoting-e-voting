@@ -114,7 +114,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
         modalRef.result
             .then((listSelectionMode: ListSelectionMode) => {
-                this.openListModal(listSelectionMode);
+                setTimeout(() => this.openListModal(listSelectionMode));
             })
             .catch(() => {
                 /* do nothing when modal is dismissed */
@@ -142,17 +142,16 @@ export class ChooseElectionListComponent implements AfterContentInit {
                 const showConfirmModal: boolean =
                     !skipConfirmModal &&
                     (this.selectedList() !== undefined || this.filledPositionCount() > 0);
+
                 if (showConfirmModal) {
-                    this.confirmListChange(newList);
+                    setTimeout(() => this.confirmListChange(newList));
                 } else {
                     this.selectList(newList, listSelectionMode);
+                    this.focusChangeListButton();
                 }
             })
             .catch(() => {
                 /* do nothing when modal is dismissed */
-            })
-            .finally(() => {
-                this.focusChangeListButton();
             });
     }
 

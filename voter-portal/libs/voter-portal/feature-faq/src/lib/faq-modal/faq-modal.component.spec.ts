@@ -1,17 +1,17 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NgbAccordionModule, NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
-import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
-import { ConfigurationService } from '@vp/voter-portal-ui-services';
 import {
     MockTranslateServiceProvider,
     RandomElectionEventId,
     RandomKey,
 } from '@vp/shared-util-testing';
+import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
 import {
     ExtendedAuthenticationFactorType,
     FAQSection,
@@ -83,6 +83,13 @@ describe('FAQModalComponent', () => {
             );
             expect(accordionContents.length).toBe(0);
         });
+
+        it('should let the modal title receive the initial focus', () => {
+            const modalTitle: HTMLElement = fixture.nativeElement.querySelector('.modal-title');
+
+            expect(modalTitle.getAttribute('tabindex')).toBe('-1');
+            expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
+        });
     });
 
     describe('with an active section', () => {
@@ -107,16 +114,17 @@ describe('FAQModalComponent', () => {
             );
         });
 
-        it("should focus on the active section's accordion header button", () => {
+        it("should focus on the active section's accordion header button", fakeAsync(() => {
             const activeSectionButton: HTMLElement = fixture.debugElement.query(
                 By.css(`#${activeSection}-header > button`),
             ).nativeElement;
             jest.spyOn(activeSectionButton, 'focus');
 
             component.ngAfterViewInit();
+            tick();
 
             expect(activeSectionButton.focus).toHaveBeenCalled();
-        });
+        }));
     });
 
     describe('with "How do I start?" section active', () => {
