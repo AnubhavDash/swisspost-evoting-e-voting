@@ -3,6 +3,7 @@
   -->
 
 <h1 class="mb-4 fs-5 d-flex align-items-center">
+    <span class="visually-hidden">{{ 'stepper.stepindex' | translate: { index: 1 } }}</span>
     <span aria-hidden="true" class="stepper-indicator">1</span>
     @if (configuration.explanationSection) {
         {{ configuration.explanationSection.mainTitle | translateText }}
