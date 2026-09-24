@@ -5,7 +5,7 @@ package ch.post.it.evoting.securedatamanager.online.process.upload;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -89,8 +89,7 @@ class UploadReturnCodesMappingTableServiceTest {
 	}
 
 	private UploadReturnCodesMappingTableService createService(final long maxRequestBodySize) {
-		return new UploadReturnCodesMappingTableService(maxRequestBodySize, setupComponentCMTablePayloadService,
-				uploadReturnCodesMappingTableRepository);
+		return new UploadReturnCodesMappingTableService(maxRequestBodySize, setupComponentCMTablePayloadService, uploadReturnCodesMappingTableRepository);
 	}
 
 	private void mockPayloads(final int chunkCount, final long payloadSize) {
@@ -100,9 +99,6 @@ class UploadReturnCodesMappingTableServiceTest {
 				.then(invocation -> generatePayload(electionEventId, verificationCardSetId, invocation.getArgument(2)));
 	}
 
-	/**
-	 * Returns the chunk ids of each uploaded batch, the batches being sorted by their first chunk id since they are uploaded concurrently.
-	 */
 	private List<List<Integer>> captureUploadedChunkIds(final int expectedBatchCount) {
 		@SuppressWarnings("unchecked")
 		final ArgumentCaptor<ImmutableList<SetupComponentCMTablePayload>> captor = ArgumentCaptor.forClass(ImmutableList.class);
@@ -111,7 +107,7 @@ class UploadReturnCodesMappingTableServiceTest {
 
 		final List<List<Integer>> uploadedChunkIds = new ArrayList<>();
 		captor.getAllValues().forEach(batch -> uploadedChunkIds.add(batch.stream().map(SetupComponentCMTablePayload::getChunkId).toList()));
-		uploadedChunkIds.sort(Comparator.comparingInt(chunkIds -> chunkIds.get(0)));
+		uploadedChunkIds.sort(Comparator.comparingInt(List::getFirst));
 
 		return uploadedChunkIds;
 	}
@@ -164,7 +160,7 @@ class UploadReturnCodesMappingTableServiceTest {
 
 		final UploadReturnCodesMappingTableService uploadReturnCodesMappingTableService = createService(MAX_REQUEST_BODY_SIZE);
 
-		assertThrows(IllegalStateException.class,
+		assertThrowsExactly(IllegalStateException.class,
 				() -> uploadReturnCodesMappingTableService.upload(electionEventId, verificationCardSetId));
 	}
 
@@ -174,8 +170,8 @@ class UploadReturnCodesMappingTableServiceTest {
 		final UploadReturnCodesMappingTableService uploadReturnCodesMappingTableService = createService(MAX_REQUEST_BODY_SIZE);
 
 		assertAll(
-				() -> assertThrows(NullPointerException.class, () -> uploadReturnCodesMappingTableService.upload(null, verificationCardSetId)),
-				() -> assertThrows(NullPointerException.class, () -> uploadReturnCodesMappingTableService.upload(electionEventId, null))
+				() -> assertThrowsExactly(NullPointerException.class, () -> uploadReturnCodesMappingTableService.upload(null, verificationCardSetId)),
+				() -> assertThrowsExactly(NullPointerException.class, () -> uploadReturnCodesMappingTableService.upload(electionEventId, null))
 		);
 
 		verifyNoInteractions(setupComponentCMTablePayloadService, uploadReturnCodesMappingTableRepository);
@@ -187,9 +183,9 @@ class UploadReturnCodesMappingTableServiceTest {
 		final UploadReturnCodesMappingTableService uploadReturnCodesMappingTableService = createService(MAX_REQUEST_BODY_SIZE);
 
 		assertAll(
-				() -> assertThrows(FailedValidationException.class, () -> uploadReturnCodesMappingTableService.upload(INVALID_ID,
+				() -> assertThrowsExactly(FailedValidationException.class, () -> uploadReturnCodesMappingTableService.upload(INVALID_ID,
 						verificationCardSetId)),
-				() -> assertThrows(FailedValidationException.class, () -> uploadReturnCodesMappingTableService.upload(electionEventId, INVALID_ID))
+				() -> assertThrowsExactly(FailedValidationException.class, () -> uploadReturnCodesMappingTableService.upload(electionEventId, INVALID_ID))
 		);
 
 		verifyNoInteractions(setupComponentCMTablePayloadService, uploadReturnCodesMappingTableRepository);

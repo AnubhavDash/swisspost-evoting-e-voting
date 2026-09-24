@@ -5,8 +5,9 @@ package ch.post.it.evoting.securedatamanager.online.process.upload;
 
 import static ch.post.it.evoting.cryptoprimitives.collection.ImmutableList.toImmutableList;
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
+import static ch.post.it.evoting.securedatamanager.online.FluxSplitter.splitFluxBySize;
 
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.LongSupplier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +17,6 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 
-import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 import ch.post.it.evoting.securedatamanager.shared.process.SetupComponentCMTablePayloadService;
 
@@ -59,10 +59,11 @@ public class UploadReturnCodesMappingTableService {
 		LOGGER.debug("Uploading setup component CMTable payloads... [electionEventId: {}, verificationCardSetId: {}, chunkCount: {}]",
 				electionEventId, verificationCardSetId, chunkCount);
 
-		final AtomicLong consumedBytes = new AtomicLong(0);
+		final LongSupplier setupComponentCMTablePayloadSizeSupplier = () -> setupComponentCMTablePayloadService.getPayloadSize(electionEventId,
+				verificationCardSetId);
 
 		Flux.range(0, chunkCount)
-				.transform(flux -> splitFluxBySize(flux, electionEventId, verificationCardSetId, consumedBytes, maxRequestBodySize))
+				.transform(flux -> splitFluxBySize(flux, setupComponentCMTablePayloadSizeSupplier, maxRequestBodySize))
 				.publishOn(Schedulers.boundedElastic())
 				.flatMap(chunkIdList ->
 						Flux.fromIterable(chunkIdList)
@@ -84,22 +85,6 @@ public class UploadReturnCodesMappingTableService {
 								"Successfully uploaded setup component CMTable payloads. [electionEventId: {}, verificationCardSetId: {}, chunkCount: {}]",
 								electionEventId, verificationCardSetId, chunkCount))
 				.blockLast();
-	}
-
-	private Flux<ImmutableList<Integer>> splitFluxBySize(final Flux<Integer> flux, final String electionEventId, final String verificationCardSetId,
-			final AtomicLong consumedBytes, final long maxSize) {
-
-		return flux.bufferUntil(_ -> {
-			final long payloadSize = setupComponentCMTablePayloadService.getPayloadSize(electionEventId, verificationCardSetId);
-			final long actualConsumption = consumedBytes.addAndGet(payloadSize);
-			if (actualConsumption > maxSize) {
-				LOGGER.debug("size limit reached, cutting the flux after this element [actualConsumption: {}, limit: {}]", actualConsumption,
-						maxSize);
-				consumedBytes.set(0);
-				return true;
-			}
-			return false;
-		}, false).map(ImmutableList::from);
 	}
 
 }
