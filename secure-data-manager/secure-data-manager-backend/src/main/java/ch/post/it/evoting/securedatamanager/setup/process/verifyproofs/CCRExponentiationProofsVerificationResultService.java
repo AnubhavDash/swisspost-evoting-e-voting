@@ -19,6 +19,7 @@ import com.google.common.collect.MoreCollectors;
 
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableMap;
 import ch.post.it.evoting.cryptoprimitives.hashing.Hash;
 import ch.post.it.evoting.cryptoprimitives.math.Base64;
 import ch.post.it.evoting.evotinglibraries.domain.returncodes.ControlComponentCodeSharesPayload;
@@ -108,36 +109,61 @@ public class CCRExponentiationProofsVerificationResultService {
 	 *     <li>The hash is recomputed from the stored result and the reloaded payloads, and compared to the stored hash.</li>
 	 *     <li>The result is confirmed to be {@code true}.</li>
 	 * </ol>
+	 * <p>
+	 * The stored results are verified in parallel and the verification fails fast. When more than one stored result is invalid, which
+	 * one is reported is unspecified, because it depends on the order in which the results happen to be verified.
 	 *
 	 * @param electionEventId the election event id. Must be non-null and a valid UUID.
-	 * @throws IllegalStateException if no results are found, if any hash or result check fails, or if the corresponding payload files cannot be
-	 *                               found.
+	 * @throws IllegalStateException if
+	 *                               <ul>
+	 *                                   <li>no results are found, or their number does not match the expected chunk count,</li>
+	 *                                   <li>a stored result references a verification card set for which no control component code
+	 *                                   shares payloads can be found,</li>
+	 *                                   <li>a recomputed hash does not match its stored hash,</li>
+	 *                                   <li>a stored result is {@code false}.</li>
+	 *                               </ul>
 	 */
 	public void verifyAllResults(final String electionEventId) {
 		validateUUID(electionEventId);
 
 		final List<CCRExponentiationProofsVerificationResultEntity> entities = repository.findByElectionEventId(electionEventId);
 
-		final int expectedChunkCount = computeExpectedChunkCount(electionEventId);
+		final ImmutableMap<String, ImmutableList<Path>> chunkPathsByVerificationCardSetId = verificationCardSetService
+				.getVerificationCardSetIds(electionEventId).stream()
+				.collect(ImmutableMap.toImmutableMap(verificationCardSetId -> verificationCardSetId,
+						verificationCardSetId -> controlComponentCodeSharesPayloadService.findAllPathsOrderedByChunkId(electionEventId,
+								verificationCardSetId)));
+
+		final int expectedChunkCount = chunkPathsByVerificationCardSetId.values().stream()
+				.mapToInt(ImmutableList::size)
+				.sum();
 		checkState(entities.size() == expectedChunkCount,
 				"Incomplete verification results. [expected: %s, actual: %s, electionEventId: %s]",
 				expectedChunkCount, entities.size(), electionEventId);
 
-		LOGGER.debug("Verifying CCR exponentiation proofs verification results... [electionEventId: {}, size: {}]", electionEventId, entities.size());
+		LOGGER.debug("Verifying CCR exponentiation proofs verification results... [electionEventId: {}, size: {}]",
+				electionEventId, entities.size());
 
-		entities.forEach(this::verifyEntity);
+		entities.stream()
+				.parallel()
+				.forEach(entity -> verifyEntity(entity, chunkPathsByVerificationCardSetId.get(entity.getVerificationCardSetId())));
 
 		LOGGER.info("All CCR exponentiation proofs verification results successfully verified. [electionEventId: {}, size: {}]", electionEventId,
 				entities.size());
 	}
 
-	private void verifyEntity(final CCRExponentiationProofsVerificationResultEntity entity) {
+	private void verifyEntity(final CCRExponentiationProofsVerificationResultEntity entity,
+			final ImmutableList<Path> chunkPaths) {
 		final String electionEventId = entity.getElectionEventId();
 		final String verificationCardSetId = entity.getVerificationCardSetId();
 		final int chunkId = entity.getChunkId();
 
+		checkState(chunkPaths != null,
+				"No control component code shares payloads found. [electionEventId: %s, verificationCardSetId: %s, chunkId: %s]",
+				electionEventId, verificationCardSetId, chunkId);
+
 		// Reload the control component code shares payloads from disk (CC signatures are verified on load).
-		final ImmutableList<ControlComponentCodeSharesPayload> payloads = loadPayloadsForChunk(electionEventId, verificationCardSetId, chunkId);
+		final ImmutableList<ControlComponentCodeSharesPayload> payloads = loadPayloadsForChunk(chunkPaths, chunkId);
 
 		// Recompute the hash from the stored result and the reloaded payloads.
 		final CCRExponentiationProofsVerificationResultPayload payload =
@@ -158,22 +184,8 @@ public class CCRExponentiationProofsVerificationResultService {
 				electionEventId, verificationCardSetId, chunkId);
 	}
 
-	/**
-	 * Computes the total number of expected verification result entries for the given election event by summing the chunk counts across all
-	 * verification card sets.
-	 */
-	private int computeExpectedChunkCount(final String electionEventId) {
-		return verificationCardSetService.getVerificationCardSetIds(electionEventId).stream()
-				.mapToInt(vcsId -> controlComponentCodeSharesPayloadService.findAllPathsOrderedByChunkId(electionEventId, vcsId).size())
-				.sum();
-	}
-
-	private ImmutableList<ControlComponentCodeSharesPayload> loadPayloadsForChunk(final String electionEventId,
-			final String verificationCardSetId, final int chunkId) {
-		final ImmutableList<Path> allPaths = controlComponentCodeSharesPayloadService
-				.findAllPathsOrderedByChunkId(electionEventId, verificationCardSetId);
-
-		final Path chunkPath = allPaths.stream()
+	private ImmutableList<ControlComponentCodeSharesPayload> loadPayloadsForChunk(final ImmutableList<Path> chunkPaths, final int chunkId) {
+		final Path chunkPath = chunkPaths.stream()
 				.filter(path -> controlComponentCodeSharesPayloadService.getChunkId(path) == chunkId)
 				.collect(MoreCollectors.onlyElement());
 
