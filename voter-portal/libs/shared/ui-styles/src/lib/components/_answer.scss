@@ -8,7 +8,7 @@
 vp-answer {
     display: block;
     padding: map.get(app.$spacers, 3);
-    border: app.$input-border-width app.$border-style app.$input-border-color;
+    border: app.$input-border-width app.$border-style app.$gray-500;
     border-radius: app.$border-radius;
     user-select: none;
 
