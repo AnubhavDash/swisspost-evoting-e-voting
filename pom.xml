@@ -64,7 +64,10 @@
 		<sonar.javascript.lcov.reportPaths>${project.basedir}/coverage/lcov.info</sonar.javascript.lcov.reportPaths>
 		<sonar.java.source>${maven.compiler.release}</sonar.java.source>
 		<sonar.java.target>${maven.compiler.release}</sonar.java.target>
-		<skip.it>false</skip.it>
+
+		<!-- Tests -->
+		<skipTests>false</skipTests>
+		<skipITs>${skipTests}</skipITs>
 	</properties>
 
 	<build>
@@ -144,9 +147,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<version>${maven-failsafe-plugin.version}</version>
-				<configuration>
-					<skip>${skip.it}</skip>
-				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
