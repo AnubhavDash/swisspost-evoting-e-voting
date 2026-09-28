@@ -1,7 +1,7 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-<h1 class="mb-4 fs-5 d-flex align-items-center">
+<h1 class="mb-4 fs-5 d-flex align-items-center" tabindex="-1">
     <span class="visually-hidden">{{ 'stepper.stepindex' | translate: { index: 4 } }}</span>
     <span aria-hidden="true" class="stepper-indicator">4</span>
     {{ 'review.main.reviewandseal' | translate }}
@@ -88,7 +88,13 @@
         {{ 'review.main.sealballot' | translate }}
     </button>
 
-    <button (click)="goBackToChoose()" [disabled]="isLoading()" class="btn btn-link" id="btn_back_to_choose" type="button">
+    <button
+        (click)="goBackToChoose()"
+        [disabled]="isLoading()"
+        class="btn btn-link"
+        id="btn_back_to_choose"
+        type="button"
+    >
         <vp-icon name="pencil-fill" />
         <span>{{ 'review.main.changechoices' | translate }}</span>
     </button>

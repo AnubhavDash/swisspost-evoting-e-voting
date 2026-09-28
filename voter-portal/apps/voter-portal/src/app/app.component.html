@@ -2,58 +2,57 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 @if (!noHeader) {
-	<vp-header class="position-fixed top-0 w-100" />
-	<div
-		aria-hidden="true"
-		class="d-md-none"
-		[style]="{
-			height: configuration.headerHeight.mobile + 'px',
-			transition: 'height 350ms ease-in-out',
-		}"
-	></div>
-	<div
-		aria-hidden="true"
-		class="d-none d-md-block"
-		[style]="{ height: configuration.headerHeight.desktop + 'px' }"
-	></div>
+    <vp-header class="position-fixed top-0 w-100" />
+    <div
+        aria-hidden="true"
+        class="d-md-none"
+        [style]="{
+            height: configuration.headerHeight.mobile + 'px',
+            transition: 'height 350ms ease-in-out',
+        }"
+    ></div>
+    <div
+        aria-hidden="true"
+        class="d-none d-md-block"
+        [style]="{ height: configuration.headerHeight.desktop + 'px' }"
+    ></div>
 }
 
 @if (showHeaderOnly || noHeader) {
-	<vp-compatibility-check />
+    <vp-compatibility-check />
 }
 
 <div class="container-md d-flex flex-column flex-md-row gap-5">
-	<!-- Mobile Stepper -->
-	<aside
-		[attr.aria-label]="'stepper.votingprogress' | translate"
-		[class.d-none]="showHeaderOnly || noHeader"
-		class="d-block d-md-none pt-3 px-sm-4 px-3"
-	>
-		<ng-container [ngTemplateOutlet]="stepper" />
-	</aside>
+    <!-- Mobile Stepper -->
+    <aside
+        [attr.aria-label]="'stepper.votingprogress' | translate"
+        [class.d-none]="showHeaderOnly || noHeader"
+        class="d-block d-md-none pt-3 px-sm-4 px-3"
+    >
+        <ng-container [ngTemplateOutlet]="stepper" />
+    </aside>
 
-	<!-- Desktop Stepper -->
-	<aside
-		[attr.aria-label]="'stepper.votingprogress' | translate"
-		[class.invisible]="showHeaderOnly || noHeader"
-		[style]="{
-			height: 'calc(100vh - ' + configuration.headerHeight.desktop + 'px)',
-			top: configuration.headerHeight.desktop + 'px',
-		}"
-		class="d-none d-md-block position-sticky pt-4"
-	>
-		<ng-container [ngTemplateOutlet]="stepper" />
-	</aside>
+    <!-- Desktop Stepper -->
+    <aside
+        [attr.aria-label]="'stepper.votingprogress' | translate"
+        [class.invisible]="showHeaderOnly || noHeader"
+        [style]="{
+            height: 'calc(100vh - ' + configuration.headerHeight.desktop + 'px)',
+            top: configuration.headerHeight.desktop + 'px',
+        }"
+        class="d-none d-md-block position-sticky pt-4"
+    >
+        <ng-container [ngTemplateOutlet]="stepper" />
+    </aside>
 
-	<ng-template #stepper>
-		<vp-stepper [childRouteSnapshot]="childRouteSnapshot" />
-	</ng-template>
+    <ng-template #stepper>
+        <vp-stepper [childRouteSnapshot]="childRouteSnapshot" />
+    </ng-template>
 
-	<main
-		class="flex-fill bg-white rounded shadow mx-lg-5 mb-5 mt-md-5 p-3 p-sm-4 h-content"
-		id="main"
-		tabindex="-1"
-	>
-		<router-outlet />
-	</main>
+    <main
+        class="flex-fill bg-white rounded shadow mx-lg-5 mb-5 mt-md-5 p-3 p-sm-4 h-content"
+        id="main"
+    >
+        <router-outlet />
+    </main>
 </div>
