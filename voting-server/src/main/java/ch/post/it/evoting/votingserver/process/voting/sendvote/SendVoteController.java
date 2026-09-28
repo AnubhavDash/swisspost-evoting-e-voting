@@ -8,8 +8,12 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations.validateUUID;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
+import ch.post.it.evoting.votingserver.idempotence.IdempotenceContext;
+import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
+import ch.post.it.evoting.votingserver.idempotence.IdempotentResult;
 import ch.post.it.evoting.votingserver.process.Constants;
 import ch.post.it.evoting.votingserver.process.IdentifierValidationService;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
@@ -34,16 +42,19 @@ public class SendVoteController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(SendVoteController.class);
 
-	private final ChoiceReturnCodesService choiceReturnCodesService;
+	private final SendVoteService sendVoteService;
 	private final IdentifierValidationService identifierValidationService;
+	private final IdempotenceService<IdempotenceContext> idempotenceService;
 	private final VerifyAuthenticationChallengeService verifyAuthenticationChallengeService;
 
 	public SendVoteController(
-			final ChoiceReturnCodesService choiceReturnCodesService,
+			final SendVoteService sendVoteService,
 			final IdentifierValidationService identifierValidationService,
+			final IdempotenceService<IdempotenceContext> idempotenceService,
 			final VerifyAuthenticationChallengeService verifyAuthenticationChallengeService) {
-		this.choiceReturnCodesService = choiceReturnCodesService;
+		this.sendVoteService = sendVoteService;
 		this.identifierValidationService = identifierValidationService;
+		this.idempotenceService = idempotenceService;
 		this.verifyAuthenticationChallengeService = verifyAuthenticationChallengeService;
 	}
 
@@ -68,7 +79,8 @@ public class SendVoteController {
 			@PathVariable(Constants.PARAMETER_VALUE_VERIFICATION_CARD_ID)
 			final String verificationCardId,
 			@RequestBody
-			final SendVotePayload sendVotePayload) {
+			final SendVotePayload sendVotePayload,
+			final ServerHttpResponse response) {
 
 		validateUUID(electionEventId);
 		validateUUID(verificationCardSetId);
@@ -98,17 +110,33 @@ public class SendVoteController {
 		// Verify authentication challenge.
 		verifyAuthenticationChallengeService.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, authenticationChallenge);
 
+		// Prepare idempotency context.
+		final String executionKey = String.format("%s-%s-%s-%s", contextIds.electionEventId(), contextIds.verificationCardSetId(),
+				contextIds.verificationCardId(), credentialId);
+
+		final Supplier<CompletableFuture<ImmutableList<String>>> execution =
+				() -> sendVoteService.retrieveShortChoiceReturnCodes(contextIds, credentialId, sendVotePayload.encryptedVerifiableVote(),
+						sendVotePayload.encryptedAbstentionVector());
+
+		final Supplier<CompletableFuture<ImmutableList<String>>> getter =
+				() -> sendVoteService.getShortChoiceReturnCodes(contextIds, credentialId);
+
 		// Retrieve short Choice Return Codes.
 		return Mono.just(1)
 				.subscribeOn(Schedulers.boundedElastic())
-				.map(_ ->
-						choiceReturnCodesService.retrieveShortChoiceReturnCodes(contextIds, credentialId, sendVotePayload.encryptedVerifiableVote(),
-										sendVotePayload.encryptedAbstentionVector())
-								.thenApply(shortChoiceReturnCodes -> {
-									LOGGER.info("Short Choice Return Codes retrieved successfully. [contextIds: {}, credentialId: {}]", contextIds,
-											credentialId);
-									return new SendVoteResponsePayload(shortChoiceReturnCodes);
-								}))
+				.map(_ -> {
+					final IdempotentResult<CompletableFuture<ImmutableList<String>>> result =
+							idempotenceService.execute(IdempotenceContext.SEND_VOTE, executionKey, sendVotePayload, execution, getter);
+					final boolean bypassed = result.bypassed();
+
+					return result.value()
+							.thenApply(shortChoiceReturnCodes -> {
+								LOGGER.info("Short Choice Return Codes retrieved successfully. [contextIds: {}, credentialId: {}]", contextIds,
+										credentialId);
+								response.getHeaders().add("X-Idempotent-Response", String.valueOf(bypassed));
+								return new SendVoteResponsePayload(shortChoiceReturnCodes);
+							});
+				})
 				.flatMap(Mono::fromFuture);
 	}
 

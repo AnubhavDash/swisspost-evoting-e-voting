@@ -4,6 +4,7 @@
 import { AbstentionChoiceReturnCode, ShortChoiceReturnCode } from '@vp/voter-portal-util-types';
 
 export interface SendVoteResponse {
-	shortChoiceReturnCodes: ShortChoiceReturnCode[];
-	abstentionChoiceReturnCodes: AbstentionChoiceReturnCode[];
+    shortChoiceReturnCodes: ShortChoiceReturnCode[];
+    abstentionChoiceReturnCodes: AbstentionChoiceReturnCode[];
+    idempotentResponse: boolean;
 }

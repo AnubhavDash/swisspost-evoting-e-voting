@@ -166,6 +166,7 @@
     "verify.codesdonotmatch.message.1": "Sche Vus essas segir:a che almain in code da controlla visualisà na correspunda betg a quels {{config:voting_card_2}}, As drizzai immediatamain al {{config:support}}. Las infurmaziuns da contact chattais Vus er {{config:voting_card_2}}.",
     "verify.codesdonotmatch.message.2": "{{config:voting_card_remark_3}}",
     "verify.warning.abandonedprocess": "Vus avevas bandunà en quest pass il process da votaziun. Cuntinuar cun la votaziun.",
+    "verify.warning.votealreadysent": "Ils codes da verificaziun mussads èn gia vegnids calculads en in emprim empruvament da trametter vossa vusch. Perquai ch'ina vusch po vegnir tramessa mo ina giada, vegnan vus a mussar ils codes da verificaziun originals.",
     "cast.main.enterverificationcode": "Inserir il code da conferma",
     "cast.main.entercodeandcast": "Endatai Voss code da conferma",
     "cast.confirmationkey.required": "Endatai p.pl. il code da conferma ch’è inditgà {{config:voting_card_2}}.",
@@ -378,6 +379,7 @@
     "finalization.thankyou": "Grazia fitg che Vus avais votà",
     "finalization.votingprocesssuccessful": "Il process da votar è vegnì terminà cun success. Vus pudais serrar Voss navigatur.",
     "finalization.votealreadyregistered": "Vossa vusch è gia vegnida registrada.",
+    "finalization.warning.votealreadycast": "Quest code da finalisaziun è vegnì calculà tar ina conferma pli baud da Vossa vusch.",
     "finalization.checkcode": "Sut vesais Voss code da finalisaziun. Quel sto correspunder al code {{config:voting_card_2}},\n\nSche ils codes na correspundan betg, contactai per plaschair {{config:support}}.",
     "finalization.clearbrowsercacherecommanded": "Nus cussegliain a Vus da svidar il cache dal navigatur suenter mintga scrutini per stizzar tut las datas en connex cun Vossa votaziun. In’instrucziun chattais Vus <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/rm/readme.md#stizzar-la-cronologia-dal-navigatur\">qua</a>."
 }

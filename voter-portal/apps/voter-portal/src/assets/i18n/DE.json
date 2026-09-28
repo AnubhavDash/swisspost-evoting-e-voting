@@ -166,6 +166,7 @@
     "verify.codesdonotmatch.message.1": "Wenn Sie sicher sind, dass mindestens einer der angezeigten Prüfcodes nicht mit den Prüfcodes {{config:voting_card_2}} übereinstimmt, wenden Sie sich umgehend an {{config:support}}. Die Kontaktinformationen finden Sie auch {{config:voting_card_2}}.",
     "verify.codesdonotmatch.message.2": "{{config:voting_card_remark_3}}",
     "verify.warning.abandonedprocess": "Sie hatten den Prozess der Stimmabgabe in diesem Schritt verlassen. Bitte geben Sie den Bestätigungscode ein, um Ihre Stimme definitiv abzugeben.",
+    "verify.warning.votealreadysent": "Die angezeigten Prüfcodes wurden bereits bei einem früheren Versuch, die Stimme zu übermitteln, berechnet. Da eine Stimme nur einmal übermittelt werden kann, werden Ihnen die ursprünglichen Prüfcodes angezeigt.",
     "cast.main.enterverificationcode": "Bestätigungscode eingeben",
     "cast.main.entercodeandcast": "Geben Sie Ihren Bestätigungscode ein",
     "cast.confirmationkey.required": "Bitte geben Sie den Bestätigungscode ein, der {{config:voting_card_2}} angegeben ist.",
@@ -378,6 +379,7 @@
     "finalization.thankyou": "Vielen Dank für Ihre Stimmabgabe",
     "finalization.votingprocesssuccessful": "Die Stimmabgabe wurde erfolgreich abgeschlossen. Sie können Ihren Browser schliessen.",
     "finalization.votealreadyregistered": "Ihre Stimme wurde bereits registriert.",
+    "finalization.warning.votealreadycast": "Dieser Finalisierungscode wurde bereits bei einer früheren Bestätigung Ihrer Stimme berechnet.",
     "finalization.checkcode": "Unten sehen Sie Ihren Finalisierungscode. Er sollte mit dem Code {{config:voting_card_2}} übereinstimmen. Wenn der Code nicht stimmt, wenden Sie sich bitte an {{config:support}}.",
     "finalization.clearbrowsercacherecommanded": "Als zusätzliche Sicherheitsmassnahme empfehlen wir Ihnen, den Browsercache zu löschen, damit keine Rückschlüsse auf Ihre Stimmabgabe möglich sind. Eine Anleitung dafür finden Sie <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/de/readme.md#browserverlauf-l%C3%B6schen\">hier</a>."
 }

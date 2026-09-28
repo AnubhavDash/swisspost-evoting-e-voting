@@ -7,6 +7,12 @@
 	{{ 'confirm.main.votecast' | translate }}
 </h1>
 
+@if (voteCastMultipleTimes()) {
+    <p class="alert alert-warning" id="warningSentMultipleTimes" role="alert">
+        {{ 'finalization.warning.votealreadycast' | translate }}
+    </p>
+}
+
 <h2>
 	{{ 'confirm.main.matchcodes' | translate }}
 </h2>

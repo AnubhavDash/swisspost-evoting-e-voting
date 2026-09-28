@@ -4,6 +4,7 @@
 import { TestBed } from '@angular/core/testing';
 import {
     BackendError,
+    ConfirmVoteResponse,
     OvApi,
     SendVoteResponse,
     Voter,
@@ -92,6 +93,7 @@ describe('BackendService', () => {
                         abstentionChoiceReturnCode: 'mockAbstentionChoiceReturnCode',
                     },
                 ],
+                idempotentResponse: false,
             };
 
             mockOvApi.sendVote.mockReturnValueOnce(mockSendVoteResponse);
@@ -146,10 +148,14 @@ describe('BackendService', () => {
 
             mockOvApi.confirmVote.mockReturnValueOnce({
                 voteCastReturnCode: mockVoteCastReturnCode,
+                idempotentResponse: false,
             });
-            const confirmVoteResponse = await backendService.confirmVote('');
+            const confirmVoteResponse: ConfirmVoteResponse = await backendService.confirmVote('');
 
-            expect(confirmVoteResponse).toBe(mockVoteCastReturnCode);
+            expect(confirmVoteResponse).toStrictEqual({
+                voteCastReturnCode: mockVoteCastReturnCode,
+                idempotentResponse: false,
+            });
         });
 
         it('should throw a backend error if the OvApi throws an error', async () => {

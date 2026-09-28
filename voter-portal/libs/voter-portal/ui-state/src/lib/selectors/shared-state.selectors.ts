@@ -196,9 +196,19 @@ export const getVoteSentButNotCastInPreviousSession = createSelector(
     (state: SharedState) => state.voteSentButNotCastInPreviousSession,
 );
 
+export const getVoteSentMultipleTimes = createSelector(
+    getSharedState,
+    (state: SharedState) => state.voteSentMultipleTimes,
+);
+
 export const getVoteCastInPreviousSession = createSelector(
     getSharedState,
     (state: SharedState) => state.voteCastInPreviousSession,
+);
+
+export const getVoteCastMultipleTimes = createSelector(
+    getSharedState,
+    (state: SharedState) => state.voteCastMultipleTimes,
 );
 
 export const getWriteInAlphabet = createSelector(

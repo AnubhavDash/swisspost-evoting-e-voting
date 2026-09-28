@@ -166,6 +166,7 @@
     "verify.codesdonotmatch.message.1": "Si vous avez la certitude qu’au moins un des codes de vérification affichés ne correspond pas aux codes de vérification figurant {{config:voting_card_2}}, adressez-vous immédiatement à {{config:support}}. Vous trouverez également les informations de contact {{config:voting_card_2}}.",
     "verify.codesdonotmatch.message.2": "{{config:voting_card_remark_3}}",
     "verify.warning.abandonedprocess": "Vous aviez quitté le processus de vote à ce stade. Veuillez saisir le code de confirmation pour enregistrer votre vote de manière définitive.",
+    "verify.warning.votealreadysent": "Les codes de vérification affichés ont déjà été calculés lors d'une tentative précédente de transmission du vote. Un vote ne pouvant être transmis qu'une seule fois, ce sont les codes de vérification originaux qui vous sont affichés.",
     "cast.main.enterverificationcode": "Saisir le code de confirmation",
     "cast.main.entercodeandcast": "Saisissez votre code de confirmation",
     "cast.confirmationkey.required": "Veuillez saisir le code de confirmation inscrit {{config:voting_card_2}}.",
@@ -378,6 +379,7 @@
     "finalization.thankyou": "Merci d’avoir voté",
     "finalization.votingprocesssuccessful": "Le processus de vote est terminé. Vous pouvez fermer votre navigateur.",
     "finalization.votealreadyregistered": "Votre vote a déjà été enregistré.",
+    "finalization.warning.votealreadycast": "Ce code de finalisation a été calculé lors d'une confirmation précédente de votre vote.",
     "finalization.checkcode": "Vous trouverez ci-dessous votre code de finalisation. Il doit correspondre au code figurant {{config:voting_card_2}},\n\nS’il ne correspond pas, veuillez contacter {{config:support}}.",
     "finalization.clearbrowsercacherecommanded": "Comme mesure de sécurité complémentaire, nous vous recommandons de vider le cache de votre navigateur pour empêcher que toutes déductions de données relatives à votre vote soient possibles. Vous trouverez des instructions à ce sujet <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/fr/readme.md#effacer-lhistorique-de-votre-navigateur\">ici</a>."
 }

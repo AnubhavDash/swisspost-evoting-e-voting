@@ -26,7 +26,9 @@ export interface SharedState {
     voteCastReturnCode?: string | null;
     loading: boolean;
     voteSentButNotCastInPreviousSession: boolean; //User sent vote in last session.
+    voteSentMultipleTimes: boolean; //User sent vote multiple times.
     voteCastInPreviousSession: boolean; //User cast vote in last session
+    voteCastMultipleTimes: boolean; //User cast vote multiple times.
     eGovTokenBlocked: boolean; // eGov token rejected, user must restart from eGov portal
     extendedFactorBlocked: boolean; // too many failed birthDate/birthYear attempts
     extendedFactorFailedAttempts: number; // consecutive failed extended factor attempts

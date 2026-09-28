@@ -39,9 +39,6 @@ describe('Prepared vote cache', function (): void {
             preparedVote,
         );
         expect(fallback).not.toHaveBeenCalled();
-
-        await expect(preparedVoteCache.consume('same-fingerprint', fallback)).resolves.toEqual({});
-        expect(fallback).toHaveBeenCalledTimes(1);
     });
 
     test('should fall back when the fingerprint differs', async function (): Promise<void> {

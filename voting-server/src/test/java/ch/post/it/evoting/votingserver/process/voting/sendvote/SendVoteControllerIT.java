@@ -5,7 +5,10 @@ package ch.post.it.evoting.votingserver.process.voting.sendvote;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
@@ -16,6 +19,7 @@ import static ch.post.it.evoting.votingserver.process.Constants.TWO_POW_256;
 
 import java.math.BigInteger;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 import javax.sql.DataSource;
 
@@ -57,7 +61,9 @@ import ch.post.it.evoting.evotinglibraries.domain.mapper.DomainJsonMapper;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.KeystoreRepository;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
-import ch.post.it.evoting.votingserver.messaging.ResponseCompletionCompletableFuture;
+import ch.post.it.evoting.votingserver.idempotence.IdempotenceContext;
+import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
+import ch.post.it.evoting.votingserver.idempotence.IdempotentResult;
 import ch.post.it.evoting.votingserver.multitenancy.TenantLookupService;
 import ch.post.it.evoting.votingserver.process.IdentifierValidationService;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
@@ -69,6 +75,7 @@ import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyA
 import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyAuthenticationChallengeService;
 
 @WebFluxTest(value = SendVoteController.class)
+@DisplayName("SendVoteController")
 class SendVoteControllerIT extends TestGroupSetup {
 
 	private static final Random random = RandomFactory.createRandom();
@@ -99,7 +106,10 @@ class SendVoteControllerIT extends TestGroupSetup {
 	private VerifyAuthenticationChallengeService verifyAuthenticationChallengeService;
 
 	@MockitoBean
-	private ChoiceReturnCodesService choiceReturnCodesService;
+	private SendVoteService sendVoteService;
+
+	@MockitoBean
+	private IdempotenceService<IdempotenceContext> idempotenceService;
 
 	@MockitoBean
 	private ContextHolder contextHolder;
@@ -112,7 +122,7 @@ class SendVoteControllerIT extends TestGroupSetup {
 
 	@BeforeEach
 	void setup() {
-		reset(identifierValidationService, verifyAuthenticationChallengeService, choiceReturnCodesService);
+		reset(identifierValidationService, verifyAuthenticationChallengeService, idempotenceService);
 
 		final UUIDGenerator uuidGenerator = UUIDGenerator.getInstance();
 		electionEventId = uuidGenerator.generate();
@@ -137,16 +147,14 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, sendVotePayload.authenticationChallenge());
 
 		final ImmutableList<String> shortChoiceReturnCodes = ImmutableList.of("1111", "2222", "3333", "4444");
-		final ResponseCompletionCompletableFuture<ImmutableList<String>> future = new ResponseCompletionCompletableFuture<>(120);
-		future.complete(shortChoiceReturnCodes);
+		final CompletableFuture<ImmutableList<String>> future = CompletableFuture.completedFuture(shortChoiceReturnCodes);
 
-		when(choiceReturnCodesService.retrieveShortChoiceReturnCodes(contextIds, credentialId, sendVotePayload.encryptedVerifiableVote(),
-				sendVotePayload.encryptedAbstentionVector()))
-				.thenReturn(future);
+		doReturn(new IdempotentResult<>(future, false))
+				.when(idempotenceService)
+				.execute(eq(IdempotenceContext.SEND_VOTE), any(), any(), any(), any());
 
-		final String targetUrl = String.format(
-				"/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s",
-				electionEventId, verificationCardSetId, credentialId, verificationCardId);
+		final String targetUrl = "/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
 		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
@@ -159,6 +167,41 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.bodyValue(sendVotePayloadBytes)
 				.exchange()
 				.expectStatus().isOk()
+				.expectHeader().valueEquals("X-Idempotent-Response", "false")
+				.expectBody().json(jsonMapper.writeValueAsString(sendVoteResponsePayload));
+	}
+
+	@Test
+	@DisplayName("returns 200 with X-Idempotent-Response header set to true when execution is bypassed")
+	void bypassedIdempotentExecution() {
+		doNothing().when(identifierValidationService).validateContextIdsAndCredentialId(contextIds, credentialId);
+
+		doNothing()
+				.when(verifyAuthenticationChallengeService)
+				.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, sendVotePayload.authenticationChallenge());
+
+		final ImmutableList<String> shortChoiceReturnCodes = ImmutableList.of("1111", "2222", "3333", "4444");
+		final CompletableFuture<ImmutableList<String>> future = CompletableFuture.completedFuture(shortChoiceReturnCodes);
+
+		doReturn(new IdempotentResult<>(future, true))
+				.when(idempotenceService)
+				.execute(eq(IdempotenceContext.SEND_VOTE), any(), any(), any(), any());
+
+		final String targetUrl = "/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
+
+		// Request payload.
+		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
+
+		// Expected response payload.
+		final SendVoteResponsePayload sendVoteResponsePayload = new SendVoteResponsePayload(shortChoiceReturnCodes);
+
+		webTestClient.post().uri(targetUrl)
+				.contentType(MediaType.APPLICATION_JSON)
+				.bodyValue(sendVotePayloadBytes)
+				.exchange()
+				.expectStatus().isOk()
+				.expectHeader().valueEquals("X-Idempotent-Response", "true")
 				.expectBody().json(jsonMapper.writeValueAsString(sendVoteResponsePayload));
 	}
 
@@ -171,9 +214,8 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.when(verifyAuthenticationChallengeService)
 				.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, sendVotePayload.authenticationChallenge());
 
-		final String targetUrl = String.format(
-				"/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s",
-				electionEventId, verificationCardSetId, credentialId, verificationCardId);
+		final String targetUrl = "/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
 		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
@@ -206,9 +248,8 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.when(verifyAuthenticationChallengeService)
 				.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, sendVotePayload.authenticationChallenge());
 
-		final String targetUrl = String.format(
-				"/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s",
-				electionEventId, verificationCardSetId, credentialId, verificationCardId);
+		final String targetUrl = "/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
 		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);
@@ -234,9 +275,8 @@ class SendVoteControllerIT extends TestGroupSetup {
 				.when(verifyAuthenticationChallengeService)
 				.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.SEND_VOTE, sendVotePayload.authenticationChallenge());
 
-		final String targetUrl = String.format(
-				"/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s",
-				electionEventId, verificationCardSetId, credentialId, verificationCardId);
+		final String targetUrl = "/api/v1/processor/voting/sendvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		// Request payload.
 		final byte[] sendVotePayloadBytes = jsonMapper.writeValueAsBytes(sendVotePayload);

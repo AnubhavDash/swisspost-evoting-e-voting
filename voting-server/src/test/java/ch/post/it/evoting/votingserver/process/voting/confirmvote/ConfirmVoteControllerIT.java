@@ -56,10 +56,12 @@ import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.Tenant;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceContext;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
+import ch.post.it.evoting.votingserver.idempotence.IdempotentResult;
 import ch.post.it.evoting.votingserver.multitenancy.TenantLookupService;
 import ch.post.it.evoting.votingserver.process.IdentifierValidationService;
 import ch.post.it.evoting.votingserver.process.VerificationCardService;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
+import ch.post.it.evoting.votingserver.process.voting.AuthenticationStep;
 import ch.post.it.evoting.votingserver.process.voting.ConfirmationKeyInvalidException;
 import ch.post.it.evoting.votingserver.process.voting.CredentialIdNotFoundException;
 import ch.post.it.evoting.votingserver.process.voting.VerifyAuthenticationChallengeException;
@@ -78,6 +80,7 @@ import ch.post.it.evoting.votingserver.protocol.voting.authenticatevoter.VerifyA
 		VerifyAuthenticationChallengeService.class
 })
 @Import(ConfirmVoteControllerIT.TestConfig.class)
+@DisplayName("ConfirmVoteController")
 class ConfirmVoteControllerIT extends TestGroupSetup {
 
 	private static final Random random = RandomFactory.createRandom();
@@ -120,9 +123,8 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 		contextIds = new ContextIds(electionEventId, verificationCardSetId, verificationCardId);
 		confirmVotePayload = confirmVotePayload();
 
-		targetUrl = String.format(
-				"/api/v1/processor/voting/confirmvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s",
-				electionEventId, verificationCardSetId, credentialId, verificationCardId);
+		targetUrl = "/api/v1/processor/voting/confirmvote/electionevent/%s/verificationcardset/%s/credentialId/%s/verificationcard/%s"
+				.formatted(electionEventId, verificationCardSetId, credentialId, verificationCardId);
 
 		when(tenantLookupService.lookupTenantFromElectionEventId(electionEventId))
 				.thenReturn(Optional.of(new Tenant(TenantConstants.TEST_TENANT_ID, mock(DataSource.class), mock(KeystoreRepository.class))));
@@ -140,7 +142,7 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 		final String shortVoteCastReturnCode = "55555555";
 		final CompletableFuture<String> future = CompletableFuture.completedFuture(shortVoteCastReturnCode);
 
-		doReturn(future)
+		doReturn(new IdempotentResult<>(future, false))
 				.when(idempotenceService)
 				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
 
@@ -155,6 +157,32 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 				.bodyValue(confirmVotePayloadBytes)
 				.exchange()
 				.expectStatus().isOk()
+				.expectHeader().valueEquals("X-Idempotent-Response", "false")
+				.expectBody().json(jsonMapper.writeValueAsString(confirmVoteResponsePayload));
+	}
+
+	@Test
+	@DisplayName("returns 200 with X-Idempotent-Response header set to true when execution is bypassed")
+	void bypassedIdempotentExecution() throws Exception {
+		final String shortVoteCastReturnCode = "55555555";
+		final CompletableFuture<String> future = CompletableFuture.completedFuture(shortVoteCastReturnCode);
+
+		doReturn(new IdempotentResult<>(future, true))
+				.when(idempotenceService)
+				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
+
+		// Request payload.
+		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
+
+		// Expected response payload.
+		final ConfirmVoteResponsePayload confirmVoteResponsePayload = new ConfirmVoteResponsePayload(shortVoteCastReturnCode);
+
+		webTestClient.post().uri(targetUrl)
+				.contentType(MediaType.APPLICATION_JSON)
+				.bodyValue(confirmVotePayloadBytes)
+				.exchange()
+				.expectStatus().isOk()
+				.expectHeader().valueEquals("X-Idempotent-Response", "true")
 				.expectBody().json(jsonMapper.writeValueAsString(confirmVoteResponsePayload));
 	}
 
@@ -162,8 +190,9 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 	@DisplayName("returns 401 when verification of authentication challenge fails")
 	void verifyAuthenticationChallengeFails() throws Exception {
 		doThrow(new VerifyAuthenticationChallengeException(VerifyAuthenticationChallengeStatus.EXTENDED_FACTOR_INVALID, 3, "errorMessage"))
-				.when(idempotenceService)
-				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
+				.when(verifyAuthenticationChallengeService)
+				.verifyAuthenticationChallenge(contextIds.electionEventId(), AuthenticationStep.CONFIRM_VOTE,
+						confirmVotePayload.authenticationChallenge());
 
 		// Request payload.
 		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
@@ -193,8 +222,9 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 	@DisplayName("returns 401 when verification corresponding to credential id is not found")
 	void credentialIdNotFound() throws Exception {
 		doThrow(new CredentialIdNotFoundException("Not found"))
-				.when(idempotenceService)
-				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
+				.when(verifyAuthenticationChallengeService)
+				.verifyAuthenticationChallenge(contextIds.electionEventId(), AuthenticationStep.CONFIRM_VOTE,
+						confirmVotePayload.authenticationChallenge());
 
 		// Request payload.
 		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
@@ -215,8 +245,9 @@ class ConfirmVoteControllerIT extends TestGroupSetup {
 	@DisplayName("returns 401 when confirmation key is invalid")
 	void invalidConfirmationKey() throws Exception {
 		doThrow(new ConfirmationKeyInvalidException("Invalid confirmation key.", 4))
-				.when(idempotenceService)
-				.execute(eq(IdempotenceContext.CONFIRM_VOTE), any(), any(), any(), any());
+				.when(verifyAuthenticationChallengeService)
+				.verifyAuthenticationChallenge(contextIds.electionEventId(), AuthenticationStep.CONFIRM_VOTE,
+						confirmVotePayload.authenticationChallenge());
 		// Request payload.
 		final byte[] confirmVotePayloadBytes = jsonMapper.writeValueAsBytes(confirmVotePayload);
 

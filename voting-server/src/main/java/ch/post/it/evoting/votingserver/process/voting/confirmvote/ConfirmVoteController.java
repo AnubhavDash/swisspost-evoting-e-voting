@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +25,7 @@ import reactor.core.scheduler.Schedulers;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextIds;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceContext;
 import ch.post.it.evoting.votingserver.idempotence.IdempotenceService;
+import ch.post.it.evoting.votingserver.idempotence.IdempotentResult;
 import ch.post.it.evoting.votingserver.process.Constants;
 import ch.post.it.evoting.votingserver.process.IdentifierValidationService;
 import ch.post.it.evoting.votingserver.process.VerificationCardService;
@@ -80,7 +82,8 @@ public class ConfirmVoteController {
 			@PathVariable(Constants.PARAMETER_VALUE_VERIFICATION_CARD_ID)
 			final String verificationCardId,
 			@RequestBody
-			final ConfirmVotePayload confirmVotePayload) {
+			final ConfirmVotePayload confirmVotePayload,
+			final ServerHttpResponse response) {
 
 		validateUUID(electionEventId);
 		validateUUID(verificationCardSetId);
@@ -107,31 +110,37 @@ public class ConfirmVoteController {
 		identifierValidationService.validateContextIdsAndCredentialId(contextIds, credentialId);
 		LOGGER.debug("Validated context ids. [contextIds: {}, credentialId: {}]", contextIds, credentialId);
 
+		// Verify authentication challenge.
+		verifyAuthenticationChallengeService.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.CONFIRM_VOTE, authenticationChallenge);
+
 		// Prepare idempotency context.
 		final int attemptId = verificationCardService.getNextConfirmationAttemptId(verificationCardId);
 		final String executionKey = String.format("%s-%s-%s-%s-%s", contextIds.electionEventId(), contextIds.verificationCardSetId(),
 				contextIds.verificationCardId(), credentialId, attemptId);
-		final Supplier<CompletableFuture<String>> execution = () -> {
-			// Verify authentication challenge.
-			verifyAuthenticationChallengeService.verifyAuthenticationChallenge(electionEventId, AuthenticationStep.CONFIRM_VOTE,
-					authenticationChallenge);
 
-			return confirmVoteService.retrieveShortVoteCastCode(contextIds, confirmVotePayload.confirmationKey());
-		};
+		final Supplier<CompletableFuture<String>> execution = () -> confirmVoteService.retrieveShortVoteCastCode(contextIds,
+				confirmVotePayload.confirmationKey());
+
 		final Supplier<CompletableFuture<String>> getter = () ->
-				// Here we don't need to verify the challenge again because we will bypass the execution.
 				confirmVoteService.getShortVoteCastReturnCode(contextIds, credentialId);
 
 		// Retrieve short Vote Cast Return Code.
 		return Mono.just(1)
 				.subscribeOn(Schedulers.boundedElastic())
-				.map(integer ->
-						idempotenceService.execute(IdempotenceContext.CONFIRM_VOTE, executionKey, confirmVotePayload, execution, getter)
-								.thenApply(shortVoteCastReturnCode -> {
-									LOGGER.info("Short Vote Cast Return Code retrieved successfully. [contextIds: {}, credentialId: {}]", contextIds,
-											credentialId);
-									return new ConfirmVoteResponsePayload(shortVoteCastReturnCode);
-								}))
+				.map(_ ->
+				{
+					final IdempotentResult<CompletableFuture<String>> idempotentResult =
+							idempotenceService.execute(IdempotenceContext.CONFIRM_VOTE, executionKey, confirmVotePayload, execution, getter);
+					final boolean bypassed = idempotentResult.bypassed();
+
+					return idempotentResult.value()
+							.thenApply(shortVoteCastReturnCode -> {
+								LOGGER.info("Short Vote Cast Return Code retrieved successfully. [contextIds: {}, credentialId: {}]", contextIds,
+										credentialId);
+								response.getHeaders().add("X-Idempotent-Response", String.valueOf(bypassed));
+								return new ConfirmVoteResponsePayload(shortVoteCastReturnCode);
+							});
+				})
 				.flatMap(Mono::fromFuture);
 	}
 

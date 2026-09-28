@@ -57,10 +57,11 @@ export class PreparedVoteCache {
      */
     public async consume(fingerprint: string, fallback: () => Promise<Vote>): Promise<Vote> {
         const preparedVote: PreparedVoteEntry | undefined = this.preparedVote;
-        this.preparedVote = undefined;
 
         if (preparedVote?.fingerprint === fingerprint) {
             return await preparedVote.votePromise;
+        } else {
+            this.preparedVote = undefined;
         }
 
         return await fallback();

@@ -76,6 +76,7 @@ export const ReviewActions = createActionGroup({
         'Sealed Vote Loaded': props<{
             shortChoiceReturnCodes: ShortChoiceReturnCode[];
             abstentionChoiceReturnCodes: AbstentionChoiceReturnCode[];
+            idempotentResponse: boolean;
         }>(),
         'Sealed Vote Load Failed': props<{ error: BackendError }>(),
     },
@@ -85,7 +86,10 @@ export const VerifyActions = createActionGroup({
     source: 'Verify Page',
     events: {
         'Cast Vote Clicked': props<{ confirmationKey: string }>(),
-        'Cast Vote Loaded': props<{ voteCastReturnCode: string }>(),
+        'Cast Vote Loaded': props<{
+            voteCastReturnCode: string;
+            idempotentResponse: boolean;
+        }>(),
         'Cast Vote Load Failed': props<{ error: BackendError }>(),
     },
 });

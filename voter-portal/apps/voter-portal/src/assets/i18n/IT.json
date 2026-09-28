@@ -166,6 +166,7 @@
     "verify.codesdonotmatch.message.1": "Se ha la certezza che almeno uno dei codici di verifica riportati non corrisponde a quelli indicati {{config:voting_card_2}}, contatti immediatamente il {{config:support}}. Le informazioni di contatto sono riportate {{config:voting_card_2}}.",
     "verify.codesdonotmatch.message.2": "{{config:voting_card_remark_3}}",
     "verify.warning.abandonedprocess": "Lei aveva interrotto la procedura di voto in questa fase. La preghiamo di immettere il codice di conferma per esprimere il Suo voto in modo definitivo.",
+    "verify.warning.votealreadysent": " I codici di verifica visualizzati sono già stati calcolati durante un precedente tentativo di invio del voto. Poiché un voto può essere inviato una sola volta, Le vengono mostrati i codici di verifica originali.\n",
     "cast.main.enterverificationcode": "Inserisci il codice di conferma",
     "cast.main.entercodeandcast": "Inserisca il Suo codice di conferma",
     "cast.confirmationkey.required": "La preghiamo di inserire il codice di conferma riportato {{config:voting_card_2}}.",
@@ -378,6 +379,7 @@
     "finalization.thankyou": "Grazie per aver votato",
     "finalization.votingprocesssuccessful": "La procedura di voto è terminata con successo. Può chiudere il Suo browser.",
     "finalization.votealreadyregistered": "Il Suo voto è già stato registrato.",
+    "finalization.warning.votealreadycast": "Questo codice di finalizzazione è stato calcolato durante una precedente conferma del Suo voto.",
     "finalization.checkcode": "Qui sotto trova il Suo codice di finalizzazione. Esso deve corrispondere al codice presente {{config:voting_card_2}}. Se i codici non corrispondono, la preghiamo di contattare {{config:support}}.",
     "finalization.clearbrowsercacherecommanded": "Consigliamo di svuotare la cache del browser dopo ogni procedura di voto, per far sì che non si possa in alcun modo risalire ai dati del Suo voto. Le istruzioni sono disponibili <a target=\"_blank\" href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/it/readme.md#cancellare-la-cronologia-delle-esplorazioni\">qui</a>."
 }

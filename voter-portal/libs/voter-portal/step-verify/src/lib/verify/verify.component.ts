@@ -1,12 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {
-    Component,
-    computed,
-    inject,
-    Signal,
-} from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
@@ -28,6 +23,7 @@ import {
     getLoading,
     getPresentationGroups,
     getVoteSentButNotCastInPreviousSession,
+    getVoteSentMultipleTimes,
 } from '@vp/voter-portal-ui-state';
 import { CancelMode, FAQSection } from '@vp/voter-portal-util-types';
 import {
@@ -76,6 +72,7 @@ export class VerifyComponent {
     voteSentButNotCastInPreviousSession: Signal<boolean> = this.store.selectSignal(
         getVoteSentButNotCastInPreviousSession,
     );
+    voteSentMultipleTimes: Signal<boolean> = this.store.selectSignal(getVoteSentMultipleTimes);
 
     readonly abstentionCodeByGroup = computed(() => {
         const abstentionCodes = this.store.selectSignal(getAbstentionChoiceReturnCodes)() ?? [];

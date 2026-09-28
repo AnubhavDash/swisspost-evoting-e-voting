@@ -5,6 +5,7 @@ import { AuthenticateVoterResponse } from './authenticate-voter-response';
 import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
 import { SendVoteResponse } from './send-vote-response';
 import { VoterPortalConfig } from './voter-portal-config';
+import { ConfirmVoteResponse } from './confirm-vote-response';
 
 export interface OvApi {
     authenticateVoter(
@@ -19,7 +20,7 @@ export interface OvApi {
 
     sendVote(presentationGroupsAnswers: PresentationGroupAnswers[]): Promise<SendVoteResponse>;
 
-    confirmVote(confirmationKey: string): Promise<{ voteCastReturnCode: string }>;
+    confirmVote(confirmationKey: string): Promise<ConfirmVoteResponse>;
 
     isBrowserCompatible(): Promise<boolean>;
 

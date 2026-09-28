@@ -166,6 +166,7 @@
     "verify.codesdonotmatch.message.1": "If you are sure that at least one of the displayed verification codes does not match the codes on your voting card, please contact {{config:support}}. The contact information can also be found on your voting card.",
     "verify.codesdonotmatch.message.2": "{{config:voting_card_remark_3}}",
     "verify.warning.abandonedprocess": "You abandoned the process in this step. Continue voting.",
+    "verify.warning.votealreadysent": "The Choice Return Codes shown were already calculated during an earlier attempt to send your vote. As a vote can only be sent once, you are shown the original Choice Return Codes.",
     "cast.main.enterverificationcode": "Enter Confirmation Key",
     "cast.main.entercodeandcast": "Enter your Confirmation Key",
     "cast.confirmationkey.required": "Please introduce the Confirmation Key provided {{config:voting_card_2}}",
@@ -378,6 +379,7 @@
     "finalization.thankyou": "Thanks for voting",
     "finalization.votingprocesssuccessful": "The voting process has been successfully completed. You may now close your browser.",
     "finalization.votealreadyregistered": "Your vote has already been registered.",
+    "finalization.warning.votealreadycast": "This Vote Cast Return Code was calculated during an earlier confirmation of your vote.",
     "finalization.checkcode": "Below you will find your finalisation code. It should match the code on your voting card. If the codes do not match, please contact the support.",
     "finalization.clearbrowsercacherecommanded": "For additional security, we recommend you to clear your browser cache to remove any data related to your vote. You can find an instruction <a href=\"https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/en/readme.md\">here</a>"
 }

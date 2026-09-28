@@ -15,11 +15,7 @@ import { VotingServerService } from './voting-server.service';
 import { AuthenticationChallengeOutput } from '../protocol/voting-phase/authenticate-voter/get-authentication-challenge.types';
 import { VoterAuthenticationData } from '../domain/authenticate-voter.types';
 import { getAuthenticationChallenge } from '../protocol/voting-phase/authenticate-voter/get-authentication-challenge.algorithm';
-import {
-    SendVoteRequestPayload,
-    SendVoteResponse,
-    SendVoteResponsePayload,
-} from '../domain/send-vote.types';
+import { SendVoteRequestPayload, SendVoteResponse } from '../domain/send-vote.types';
 import {
     serializeElGamalCiphertext,
     serializeExponentiationProof,
@@ -147,10 +143,11 @@ export class SendVoteProcess {
             createVoteOutput,
             authenticationChallengeOutput,
         );
-        const sendVoteResponsePayload: SendVoteResponsePayload =
+
+        const { responsePayload, idempotentResponse } =
             await this.votingServerService.sendVote(sendVoteRequestPayload);
 
-        validateSendVoteResponsePayload(sendVoteResponsePayload);
+        validateSendVoteResponsePayload(responsePayload);
 
         const primitivesParams: PrimitivesParams = this.sessionService.primitivesParams();
         const primesMappingTable: PrimesMappingTable = primitivesParams.primesMappingTable;
@@ -162,14 +159,15 @@ export class SendVoteProcess {
         return {
             shortChoiceReturnCodes: getShortChoiceReturnCodes(
                 primesMappingTable,
-                ImmutableArray.from(sendVoteResponsePayload.shortChoiceReturnCodes),
+                ImmutableArray.from(responsePayload.shortChoiceReturnCodes),
             ),
             abstentionChoiceReturnCodes: getAbstentionChoiceReturnCodes(
                 presentationGroupsAnswers,
                 electoralModelContext,
-                ImmutableArray.from(sendVoteResponsePayload.shortChoiceReturnCodes),
+                ImmutableArray.from(responsePayload.shortChoiceReturnCodes),
                 selectedAbstentions,
             ),
+            idempotentResponse,
         };
     }
 

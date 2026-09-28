@@ -8,6 +8,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import tools.jackson.databind.annotation.JsonDeserialize;
 
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
+import ch.post.it.evoting.cryptoprimitives.hashing.Hashable;
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableList;
 import ch.post.it.evoting.cryptoprimitives.math.GqGroup;
 import ch.post.it.evoting.evotinglibraries.domain.common.EncryptedVerifiableVote;
 import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
@@ -22,9 +25,9 @@ import ch.post.it.evoting.votingserver.process.voting.AuthenticationChallenge;
  */
 @JsonDeserialize(using = SendVotePayloadDeserializer.class)
 public record SendVotePayload(GqGroup encryptionGroup,
-                              EncryptedVerifiableVote encryptedVerifiableVote,
-                              EncryptedAbstentionVector encryptedAbstentionVector,
-                              AuthenticationChallenge authenticationChallenge) {
+							  EncryptedVerifiableVote encryptedVerifiableVote,
+							  EncryptedAbstentionVector encryptedAbstentionVector,
+							  AuthenticationChallenge authenticationChallenge) implements HashableList {
 
 	/**
 	 * @throws NullPointerException     if any parameter is null.
@@ -38,6 +41,11 @@ public record SendVotePayload(GqGroup encryptionGroup,
 
 		checkArgument(encryptionGroup.equals(encryptedVerifiableVote.encryptedVote().getGroup()),
 				"The encryption group must match the encrypted verifiable vote's group.");
+	}
+
+	@Override
+	public ImmutableList<Hashable> toHashableForm() {
+		return ImmutableList.of(encryptionGroup, encryptedVerifiableVote, encryptedAbstentionVector);
 	}
 
 }

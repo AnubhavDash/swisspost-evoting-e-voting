@@ -7,12 +7,13 @@ import static ch.post.it.evoting.evotinglibraries.domain.validations.Validations
 
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import ch.post.it.evoting.cryptoprimitives.hashing.HashableString;
 import ch.post.it.evoting.evotinglibraries.domain.validations.FailedValidationException;
 
 /**
  * Holds the base64 encoded value of the encrypted abstention vector.
  */
-public record EncryptedAbstentionVector(@JsonValue String value) {
+public record EncryptedAbstentionVector(@JsonValue String value) implements HashableString {
 
 	/**
 	 * Constructs an encrypted abstention vector with the given {@code value}.
@@ -23,6 +24,11 @@ public record EncryptedAbstentionVector(@JsonValue String value) {
 	 */
 	public EncryptedAbstentionVector {
 		validateBase64Encoded(value);
+	}
+
+	@Override
+	public String toHashableForm() {
+		return value;
 	}
 
 }

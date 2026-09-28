@@ -3,6 +3,7 @@
  */
 import {
     AuthenticateVoterResponse,
+    ConfirmVoteResponse,
     SendVoteResponse,
     Voter,
     VoterPortalConfig,
@@ -26,7 +27,7 @@ export abstract class BackendService {
         presentationGroupAnswers: PresentationGroupAnswers[],
     ): Promise<SendVoteResponse>;
 
-    abstract confirmVote(confirmationKey: string): Promise<string>;
+    abstract confirmVote(confirmationKey: string): Promise<ConfirmVoteResponse>;
 
     abstract isBrowserCompatible(): Promise<boolean>;
 

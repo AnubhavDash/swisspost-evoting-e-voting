@@ -5,6 +5,7 @@ import { Injectable } from '@angular/core';
 import {
     AuthenticateVoterResponse,
     BackendError,
+    ConfirmVoteResponse,
     OvApi,
     SendVoteResponse,
     Voter,
@@ -70,10 +71,9 @@ export class OvBackendService implements BackendService {
         }
     }
 
-    async confirmVote(confirmationKey: string): Promise<string> {
+    async confirmVote(confirmationKey: string): Promise<ConfirmVoteResponse> {
         try {
-            const { voteCastReturnCode } = await this.ovApi.confirmVote(confirmationKey);
-            return voteCastReturnCode;
+            return await this.ovApi.confirmVote(confirmationKey);
         } catch (error) {
             throw new BackendError(error);
         }

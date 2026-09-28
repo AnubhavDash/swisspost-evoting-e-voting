@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Injectable, inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
@@ -14,7 +14,7 @@ import {
     SharedState,
     VerificationCardState,
 } from '@vp/voter-portal-util-types';
-import { from, merge, of, EMPTY } from 'rxjs';
+import { EMPTY, from, merge, of } from 'rxjs';
 import { catchError, exhaustMap, filter, map, share, switchMap, takeUntil } from 'rxjs/operators';
 import {
     ChooseActions,
@@ -176,11 +176,17 @@ export class SharedStateEffects {
             concatLatestFrom(() => [this.store.pipe(SharedOperators.getDefinedAnswers)]),
             exhaustMap(([_action, voterAnswers]) =>
                 from(this.backendService.sendVote(voterAnswers.presentationGroupAnswers)).pipe(
-                    map(({ shortChoiceReturnCodes, abstentionChoiceReturnCodes }) =>
-                        ReviewActions.sealedVoteLoaded({
+                    map(
+                        ({
                             shortChoiceReturnCodes,
                             abstentionChoiceReturnCodes,
-                        }),
+                            idempotentResponse,
+                        }) =>
+                            ReviewActions.sealedVoteLoaded({
+                                shortChoiceReturnCodes,
+                                abstentionChoiceReturnCodes,
+                                idempotentResponse,
+                            }),
                     ),
                     catchConnectionError(this.configuration.requestTimeout.sendVote),
                     catchError(error => of(ReviewActions.sealedVoteLoadFailed({ error }))),
@@ -193,7 +199,12 @@ export class SharedStateEffects {
             ofType(VerifyActions.castVoteClicked),
             exhaustMap(action =>
                 from(this.backendService.confirmVote(action.confirmationKey)).pipe(
-                    map(voteCastReturnCode => VerifyActions.castVoteLoaded({ voteCastReturnCode })),
+                    map(({ voteCastReturnCode, idempotentResponse }) =>
+                        VerifyActions.castVoteLoaded({
+                            voteCastReturnCode,
+                            idempotentResponse,
+                        }),
+                    ),
                     catchConnectionError(this.configuration.requestTimeout.confirmVote),
                     catchError(error => of(VerifyActions.castVoteLoadFailed({ error }))),
                 ),

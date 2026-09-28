@@ -39,7 +39,9 @@ export const initialState: SharedState = {
     },
     currentLanguage: '',
     voteSentButNotCastInPreviousSession: false,
+    voteSentMultipleTimes: false,
     voteCastInPreviousSession: false,
+    voteCastMultipleTimes: false,
     eGovTokenBlocked: false,
     extendedFactorBlocked: false,
     extendedFactorFailedAttempts: 0,
@@ -170,10 +172,11 @@ const stateReducer = createReducer(
     })),
     on(
         ReviewActions.sealedVoteLoaded,
-        (state, { shortChoiceReturnCodes, abstentionChoiceReturnCodes }) => ({
+        (state, { shortChoiceReturnCodes, abstentionChoiceReturnCodes, idempotentResponse }) => ({
             ...state,
             abstentionChoiceReturnCodes,
             shortChoiceReturnCodes,
+            voteSentMultipleTimes: idempotentResponse,
             loading: false,
             error: null,
         }),
@@ -190,9 +193,10 @@ const stateReducer = createReducer(
         loading: true,
         error: null,
     })),
-    on(VerifyActions.castVoteLoaded, (state, { voteCastReturnCode }) => ({
+    on(VerifyActions.castVoteLoaded, (state, { voteCastReturnCode, idempotentResponse }) => ({
         ...state,
         voteCastReturnCode,
+        voteCastMultipleTimes: idempotentResponse,
         presentationGroups: null,
         writeInAlphabet: null,
         abstentionChoiceReturnCodes: null,

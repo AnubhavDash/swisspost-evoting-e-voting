@@ -2,6 +2,19 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 
+import { VotingServerResponse } from '../../src/domain/voting-server-response.types';
+import { SessionService } from '../../src/session.service';
+import { SendVoteProcess } from '../../src/process/send-vote.process';
+import { VotingServerService } from '../../src/process/voting-server.service';
+import { PreparedVoteCache } from '../../src/process/prepared-vote-cache';
+import { getAuthenticationChallenge } from '../../src/protocol/voting-phase/authenticate-voter/get-authentication-challenge.algorithm';
+import { getShortChoiceReturnCodes } from '../../src/domain/short-choice-return-code-builder';
+import { getAbstentionChoiceReturnCodes } from '../../src/domain/abstention-choice-return-codes-builder';
+import { validateSendVoteResponsePayload } from '../../src/domain/validations/send-vote-validation';
+import { Vote } from '../../src/protocol/voting-phase/send-vote/create-vote.types';
+import { SendVoteResponsePayload } from '../../src/domain/send-vote.types';
+import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
+
 jest.mock(
     '../../src/protocol/voting-phase/authenticate-voter/get-authentication-challenge.algorithm',
     () => ({
@@ -20,18 +33,6 @@ jest.mock('../../src/domain/abstention-choice-return-codes-builder', () => ({
 jest.mock('../../src/domain/validations/send-vote-validation', () => ({
     validateSendVoteResponsePayload: jest.fn(),
 }));
-
-import { SessionService } from '../../src/session.service';
-import { SendVoteProcess } from '../../src/process/send-vote.process';
-import { VotingServerService } from '../../src/process/voting-server.service';
-import { PreparedVoteCache } from '../../src/process/prepared-vote-cache';
-import { getAuthenticationChallenge } from '../../src/protocol/voting-phase/authenticate-voter/get-authentication-challenge.algorithm';
-import { getShortChoiceReturnCodes } from '../../src/domain/short-choice-return-code-builder';
-import { getAbstentionChoiceReturnCodes } from '../../src/domain/abstention-choice-return-codes-builder';
-import { validateSendVoteResponsePayload } from '../../src/domain/validations/send-vote-validation';
-import { Vote } from '../../src/protocol/voting-phase/send-vote/create-vote.types';
-import { SendVoteResponsePayload } from '../../src/domain/send-vote.types';
-import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
 
 function createDeferred<T>() {
     let resolve!: (value: T) => void;
@@ -57,6 +58,10 @@ describe('Send vote process', function (): void {
     } as any;
     const sendVoteResponsePayload: SendVoteResponsePayload = {
         shortChoiceReturnCodes: ['abcd'],
+    };
+    const votingServerResponse: VotingServerResponse<SendVoteResponsePayload> = {
+        responsePayload: sendVoteResponsePayload,
+        idempotentResponse: false,
     };
 
     let preparedVoteCache: PreparedVoteCache;
@@ -87,7 +92,7 @@ describe('Send vote process', function (): void {
         );
         sendVoteMock = jest
             .spyOn(VotingServerService.prototype, 'sendVote')
-            .mockResolvedValue(sendVoteResponsePayload);
+            .mockResolvedValue(votingServerResponse);
         (getAuthenticationChallenge as jest.Mock).mockResolvedValue({
             derivedVoterIdentifier: 'derived-voter',
             derivedAuthenticationChallenge: 'derived-challenge',
@@ -177,6 +182,7 @@ describe('Send vote process', function (): void {
                 },
             ],
             abstentionChoiceReturnCodes: [],
+            idempotentResponse: false,
         });
 
         expect(prepareSendVoteRequestPayloadMock).toHaveBeenCalledWith(preparedVote, {

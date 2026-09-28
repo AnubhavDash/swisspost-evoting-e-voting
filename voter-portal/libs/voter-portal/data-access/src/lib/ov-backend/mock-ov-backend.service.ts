@@ -7,6 +7,7 @@ import {
     AbstentionChoiceReturnCode,
     AuthenticateVoterResponse,
     BackendError,
+    ConfirmVoteResponse,
     ErrorStatus,
     SendVoteResponse,
     ShortChoiceReturnCode,
@@ -208,11 +209,12 @@ class MockOvBackendService implements BackendService {
                 shortChoiceReturnCodes: this.shortChoiceReturnCodes,
                 abstentionChoiceReturnCodes:
                     this.getAbstentionChoiceReturnCodes(presentationGroupsAnswers),
+                idempotentResponse: false,
             }).pipe(delay(3000)),
         );
     }
 
-    confirmVote(confirmationKey: string): Promise<string> {
+    confirmVote(confirmationKey: string): Promise<ConfirmVoteResponse> {
         const confirmationCode$ = of(generateId(8)).pipe(
             delay(500),
             map(voteCastReturnCode => {
@@ -230,7 +232,10 @@ class MockOvBackendService implements BackendService {
                         errorStatus: ErrorStatus.ConfirmationAttemptsExceeded,
                     });
                 }
-                return voteCastReturnCode;
+                return {
+                    voteCastReturnCode,
+                    idempotentResponse: false,
+                };
             }),
         );
 
