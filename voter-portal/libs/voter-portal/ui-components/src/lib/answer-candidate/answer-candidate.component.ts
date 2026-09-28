@@ -4,11 +4,7 @@
 import { AfterContentInit, Component, inject, input, Signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
-import {
-    DynamicHeadingComponent,
-    IconComponent,
-    provideNextHeadingLevel,
-} from '@vp/shared-ui-components';
+import { IconComponent } from '@vp/shared-ui-components';
 import { getCandidateShortChoiceReturnCode } from '@vp/voter-portal-ui-state';
 import { CandidateShortChoiceReturnCode } from '@vp/voter-portal-util-types';
 import {
@@ -26,14 +22,7 @@ import { AnswerComponent } from '../answer/answer.component';
 @Component({
     selector: 'vp-answer-candidate',
     templateUrl: './answer-candidate.component.html',
-    providers: [provideNextHeadingLevel()],
-    imports: [
-        AnswerComponent,
-        DynamicHeadingComponent,
-        IconComponent,
-        TranslatePipe,
-        TranslateTextPipe,
-    ],
+    imports: [AnswerComponent, IconComponent, TranslatePipe, TranslateTextPipe],
 })
 export class AnswerCandidateComponent implements AfterContentInit {
     readonly emptyPosition = input.required<EmptyPosition>();
