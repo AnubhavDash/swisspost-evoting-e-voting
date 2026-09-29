@@ -46,9 +46,9 @@
 
             @if (showCandidates()) {
                 <!-- Candidates -->
-                <vp-dynamic-heading class="fw-bold mb-2">
+                <div class="fw-bold mb-2">
                     <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
-                        <div>
+                        <vp-dynamic-heading>
                             <vp-icon name="person-fill" class="me-2" />
                             {{ 'listandcandidates.candidates' | translate }}
                             @if (filledPositionCount() !== undefined) {
@@ -56,7 +56,7 @@
                                     ({{ filledPositionCount() }}/{{ numberOfMandates() }})
                                 </span>
                             }
-                        </div>
+                        </vp-dynamic-heading>
 
                         @if (canShowCandidateSort()) {
                             <fieldset class="btn-group m-0 border-0 p-0">
@@ -64,7 +64,9 @@
                                     {{ 'listandcandidates.sort.ariaLabel' | translate }}
                                 </legend>
                                 @for (option of candidateSortOptions; track option.mode) {
-                                    @let name = 'candidate-sort-' + this.electionInformation().election.electionIdentification;
+                                    @let name =
+                                        'candidate-sort-' +
+                                        this.electionInformation().election.electionIdentification;
                                     @let inputId = name + '-' + option.mode;
 
                                     <input
@@ -83,7 +85,7 @@
                             </fieldset>
                         }
                     </div>
-                </vp-dynamic-heading>
+                </div>
 
                 @if (candidateHeaderTemplate(); as candidateHeaderTemplate) {
                     <ng-container [ngTemplateOutlet]="candidateHeaderTemplate" />
@@ -105,8 +107,7 @@
                 } @else if (positionTemplate(); as positionTemplate) {
                     @let positionsForDisplay =
                         sortedEmptyPositions() ??
-                        (electionInformation().emptyList.emptyPositions
-                            | sortBy: 'positionOnList');
+                        (electionInformation().emptyList.emptyPositions | sortBy: 'positionOnList');
 
                     <ng-container
                         [ngTemplateOutlet]="candidateGroupTemplate"
