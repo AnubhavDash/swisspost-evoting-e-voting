@@ -71,11 +71,15 @@ describe('ChooseElectionCandidateComponent', () => {
     it('should allow accumulation below mandate and accumulation limits', () => {
         expect(component.isAtMandateLimit()).toBe(false);
         expect(component.isAtAccumulationLimit()).toBe(false);
-        expect(component.canAccumulateCandidate()).toBe(true);
-        expect(component.disabledAccumulationFeedback()).toBeNull();
+
+        const button: HTMLButtonElement = fixture.debugElement.query(
+            By.css('.btn-accumulate'),
+        ).nativeElement;
+        expect(button.disabled).toBe(false);
+        expect(button.getAttribute('aria-describedby')).toBe('false');
     });
 
-    it('should block accumulation at mandate limit and expose mandate feedback', () => {
+    it('should block accumulation at mandate limit and describe the no-seats feedback', () => {
         fixture.componentRef.setInput(
             'filledPositionCount',
             electionInformation.election.numberOfMandates,
@@ -83,25 +87,33 @@ describe('ChooseElectionCandidateComponent', () => {
         fixture.detectChanges();
 
         expect(component.isAtMandateLimit()).toBe(true);
-        expect(component.canAccumulateCandidate()).toBe(false);
-        expect(component.disabledAccumulationFeedback()).toEqual({
-            id: 'election-1candidate-1-accumulation-disabled-feedback',
-            text: 'listandcandidates.nomoreavailableseat.screenreader',
-        });
+        expect(component.isAtAccumulationLimit()).toBe(false);
+
+        const button: HTMLButtonElement = fixture.debugElement.query(
+            By.css('.btn-accumulate'),
+        ).nativeElement;
+        expect(button.disabled).toBe(true);
+        expect(button.getAttribute('aria-describedby')).toBe('no-seats-available');
     });
 
-    it('should block accumulation at candidate accumulation limit and expose accumulation feedback', () => {
+    it('should block accumulation at candidate accumulation limit and describe the max-cumul feedback', () => {
         fixture.componentRef.setInput('filledPositionCount', 0);
         fixture.componentRef.setInput('chosenCandidates', [candidate, candidate]);
         fixture.detectChanges();
 
         expect(component.isAtMandateLimit()).toBe(false);
         expect(component.isAtAccumulationLimit()).toBe(true);
-        expect(component.canAccumulateCandidate()).toBe(false);
-        expect(component.disabledAccumulationFeedback()).toEqual({
-            id: 'election-1candidate-1-accumulation-disabled-feedback',
-            text: 'listandcandidates.maxcumulreached.screenreader',
-        });
+
+        const button: HTMLButtonElement = fixture.debugElement.query(
+            By.css('.btn-accumulate'),
+        ).nativeElement;
+        expect(button.disabled).toBe(true);
+        expect(button.getAttribute('aria-describedby')).toBe('at-accumulation-limit');
+
+        const feedback: HTMLElement = fixture.debugElement.query(
+            By.css('#at-accumulation-limit'),
+        ).nativeElement;
+        expect(feedback.textContent).toContain('listandcandidates.maxcumulreached.screenreader');
     });
 
     it('should emit accumulated when clicking accumulate button', () => {

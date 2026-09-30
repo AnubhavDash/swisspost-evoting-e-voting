@@ -105,19 +105,27 @@
         }
     }
 
-    @if (screenReaderFeedback(); as screenReaderFeedback) {
-        <p class="visually-hidden" aria-live="polite" aria-atomic="true">
-            {{ screenReaderFeedback.key | translate }}
-            @for (position of screenReaderFeedback.positions; track $index) {
-                @if (isChosenCandidate(position)) {
-                    @let candidateId = position.candidateIdentification;
-                    @let candidate = candidateId && candidateById().get(candidateId);
-                    {{ candidate ? (candidate.displayCandidateLine1 | translateText) : '' }}
-                } @else {
-                    {{ position.writeIn }}
+    <div aria-live="polite" class="visually-hidden" aria-atomic="true">
+        @if (screenReaderFeedback(); as screenReaderFeedback) {
+            <p>
+                {{ screenReaderFeedback.key | translate }}
+                @for (position of screenReaderFeedback.positions; track $index) {
+                    @if (isChosenCandidate(position)) {
+                        @let candidateId = position.candidateIdentification;
+                        @let candidate = candidateId && candidateById().get(candidateId);
+                        {{ candidate ? (candidate.displayCandidateLine1 | translateText) : '' }}
+                    } @else {
+                        {{ position.writeIn }}
+                    }
+                    {{ $last ? '.' : ', ' }}
                 }
-                {{ $last ? '.' : ', ' }}
-            }
-        </p>
-    }
+            </p>
+        }
+
+        @if (emptyPositionCount() === 0) {
+            <p id="no-seats-available">
+                {{ 'listandcandidates.nomoreavailableseat.screenreader' | translate }}
+            </p>
+        }
+    </div>
 </vp-accordion-election>

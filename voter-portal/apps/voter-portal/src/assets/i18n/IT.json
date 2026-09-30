@@ -244,7 +244,7 @@
     "listandcandidates.currentcandidateis": "La Sua persona attuale è:",
     "listandcandidates.cumulate": "Cumula",
     "listandcandidates.cumulatecomplete.screenreader": "La persona è stata aggiunta con successo.",
-    "listandcandidates.maxcumulreached.screenreader": "Numero massimo di cumuli raggiunto.",
+    "listandcandidates.maxcumulreached.screenreader": "Numero massimo di cumuli raggiunto per {{ name }}.",
     "listandcandidates.nomoreavailableseat.screenreader": "Tutte le righe sono state assegnate.",
     "listandcandidates.atmandatelimit": "Numero massimo di {{limit}} persone raggiunto.",
     "listandcandidates.writeinadded.screenreader": "Ha appena aggiunto una candidatura write-in.",

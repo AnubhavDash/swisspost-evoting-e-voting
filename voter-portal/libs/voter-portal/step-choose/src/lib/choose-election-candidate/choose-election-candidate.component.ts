@@ -58,27 +58,6 @@ export class ChooseElectionCandidateComponent {
         return this.electionInformation().election.candidateAccumulation > 1;
     });
 
-    readonly canAccumulateCandidate = computed(() => {
-        return (
-            this.isAccumulationAllowed() &&
-            !this.isAtMandateLimit() &&
-            !this.isAtAccumulationLimit()
-        );
-    });
-
-    readonly disabledAccumulationFeedback = computed(() => {
-        if (this.canAccumulateCandidate()) return null;
-        return {
-            id:
-                this.electionInformation().election.electionIdentification +
-                this.candidate().candidateIdentification +
-                '-accumulation-disabled-feedback',
-            text: this.isAtMandateLimit()
-                ? 'listandcandidates.nomoreavailableseat.screenreader'
-                : 'listandcandidates.maxcumulreached.screenreader',
-        };
-    });
-
     unselectCandidate() {
         if (
             this.filledPositionCount() !==

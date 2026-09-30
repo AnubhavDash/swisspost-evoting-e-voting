@@ -244,7 +244,7 @@
     "listandcandidates.currentcandidateis": "your current candidate is:",
     "listandcandidates.cumulate": "Cumulate",
     "listandcandidates.cumulatecomplete.screenreader": "You have just cumulated the candidate.",
-    "listandcandidates.maxcumulreached.screenreader": "You reached the maximum cumulate allowed.",
+    "listandcandidates.maxcumulreached.screenreader": "Maximum number of accumulations reached for {{ name }}.",
     "listandcandidates.nomoreavailableseat.screenreader": "All positions are filled in.",
     "listandcandidates.atmandatelimit": "Maximum number of {{limit}} candidates reached.",
     "listandcandidates.writein": "Write-in candidate",

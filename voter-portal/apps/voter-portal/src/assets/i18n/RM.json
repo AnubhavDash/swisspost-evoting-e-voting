@@ -244,7 +244,7 @@
     "listandcandidates.currentcandidateis": "Vosss persuna actuala è:",
     "listandcandidates.cumulate": "Cumular",
     "listandcandidates.cumulatecomplete.screenreader": "Vus avais gist cumulà la persuna.",
-    "listandcandidates.maxcumulreached.screenreader": "Vus avais cuntanschì la cumulaziun maximala.",
+    "listandcandidates.maxcumulreached.screenreader": "Vus avais cuntanschì la cumulaziun maximala per {{ name }}.",
     "listandcandidates.nomoreavailableseat.screenreader": "Vus avais attribuì tut las posiziuns.",
     "listandcandidates.atmandatelimit": "Dumber maximal da {{limit}} persunas cuntanschì.",
     "listandcandidates.writeinadded.screenreader": "Vus avais gist agiuntà ina persuna da vota libra.",

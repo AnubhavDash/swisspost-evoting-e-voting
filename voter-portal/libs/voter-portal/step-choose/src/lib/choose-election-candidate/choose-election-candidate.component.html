@@ -31,10 +31,15 @@
 
     <div class="flex-shrink-0">
         @if (isAccumulationAllowed()) {
+            @let isDisabled = this.isAtMandateLimit() || this.isAtAccumulationLimit();
+
             <button
                 (click)="accumulated.emit()"
-                [disabled]="!canAccumulateCandidate()"
-                [attr.aria-describedby]="disabledAccumulationFeedback()?.id"
+                [disabled]="isDisabled"
+                [attr.aria-describedby]="
+                    isDisabled &&
+                    (isAtAccumulationLimit() ? 'at-accumulation-limit' : 'no-seats-available')
+                "
                 class="btn btn-link text-decoration-none btn-accumulate"
                 type="button"
             >
@@ -64,7 +69,10 @@
 </vp-answer>
 
 <div aria-live="polite" class="visually-hidden">
-    @if (disabledAccumulationFeedback(); as feedback) {
-        <p [id]="feedback.id">{{ feedback.text | translate }}</p>
+    @if (isAtAccumulationLimit()) {
+        @let name = candidate().displayCandidateLine1 | translateText;
+        <p id="at-accumulation-limit">
+            {{ 'listandcandidates.maxcumulreached.screenreader' | translate: { name } }}
+        </p>
     }
 </div>

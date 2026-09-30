@@ -244,7 +244,7 @@
     "listandcandidates.currentcandidateis": "Votre personne actuelle est :",
     "listandcandidates.cumulate": "Cumuler",
     "listandcandidates.cumulatecomplete.screenreader": "Vous venez de cumuler la personne.",
-    "listandcandidates.maxcumulreached.screenreader": "Nombre maximal de cumuls atteint.",
+    "listandcandidates.maxcumulreached.screenreader": "Nombre maximal de cumuls atteint pour {{ name }}.",
     "listandcandidates.nomoreavailableseat.screenreader": "Toutes les lignes sont attribuées.",
     "listandcandidates.atmandatelimit": "Nombre maximum de {{limit}} suffrages atteint.",
     "listandcandidates.writeinadded.screenreader": "Vous venez d’ajouter un vote manuscrit.",

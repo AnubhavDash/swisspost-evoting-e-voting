@@ -244,7 +244,7 @@
     "listandcandidates.currentcandidateis": "Ihr aktueller Kandidat ist:",
     "listandcandidates.cumulate": "Kumulieren",
     "listandcandidates.cumulatecomplete.screenreader": "Sie haben den Kandidierenden kumuliert.",
-    "listandcandidates.maxcumulreached.screenreader": "Maximal erlaubte Anzahl Kumulierungen erreicht.",
+    "listandcandidates.maxcumulreached.screenreader": "Maximal erlaubte Anzahl Kumulierungen für {{ name }} erreicht.",
     "listandcandidates.nomoreavailableseat.screenreader": "Alle Linien sind zugewiesen.",
     "listandcandidates.atmandatelimit": "Maximale Anzahl von {{limit}} Kandidierenden erreicht.",
     "listandcandidates.writeinadded.screenreader": "Sie haben soeben eine nicht genannte Person hinzugefügt.",

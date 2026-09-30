@@ -227,7 +227,7 @@ export class ChooseElectionComponent implements OnInit {
         chosenList.setValue({ listIdentification: list.listIdentification });
 
         const newCandidatePositions = this.isEmptyList(list) ? [] : list.candidatePositions;
-        chosenCandidates.reset(newCandidatePositions, { emitEvent: false });
+        chosenCandidates.reset(newCandidatePositions);
         chosenWriteIns?.reset();
     }
 
@@ -259,7 +259,7 @@ export class ChooseElectionComponent implements OnInit {
     }
 
     deleteCandidate(index: number) {
-        const filledPositions = this.filledPositions();
+        const filledPositions = [...this.filledPositions()];
         filledPositions.splice(index, 1);
 
         this.updateAnswer(filledPositions, FeedbackMessage.Removed);
@@ -268,7 +268,7 @@ export class ChooseElectionComponent implements OnInit {
     }
 
     accumulateCandidate(index: number) {
-        const filledPositions = this.filledPositions();
+        const filledPositions = [...this.filledPositions()];
         const accumulatedCandidate = filledPositions[index];
 
         filledPositions.splice(index, 0, accumulatedCandidate);
