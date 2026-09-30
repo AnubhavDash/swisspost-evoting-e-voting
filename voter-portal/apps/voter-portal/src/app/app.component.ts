@@ -10,7 +10,7 @@ import {
     RouterOutlet
 } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { environment } from '@vp/voter-portal-data-access';
 import { ConfigurationService, ProcessCancellationService } from '@vp/voter-portal-ui-services';
 import {
@@ -19,7 +19,7 @@ import {
     SharedActions,
 } from '@vp/voter-portal-ui-state';
 import { VotingRoutePath } from '@vp/voter-portal-util-types';
-import { Observable, partition } from 'rxjs';
+import { Observable } from 'rxjs';
 import { filter, map, take } from 'rxjs/operators';
 import { CompatibilityCheckComponent } from './compatibility-check/compatibility-check.component';
 import { HeaderComponent } from './header/header.component';
@@ -48,10 +48,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     readonly configuration = inject(ConfigurationService);
     private readonly route = inject(ActivatedRoute);
     private readonly store = inject(Store);
-    private readonly translate = inject(TranslateService);
     private readonly cancellationService = inject(ProcessCancellationService);
-    private readonly location = inject(LocationStrategy);
-    private readonly router = inject(Router);
+	private readonly location = inject(LocationStrategy);
+	private readonly router = inject(Router);
 
     readonly routerOutlet = viewChild.required(RouterOutlet);
     childRouteSnapshot!: ActivatedRouteSnapshot;
@@ -107,20 +106,25 @@ export class AppComponent implements OnInit, AfterViewInit {
         });
     }
 
-    @HostListener('window:beforeunload', ['$event']) beforeUnload($event: BeforeUnloadEvent) {
-        if (this.router.url === '/' + VotingRoutePath.End) return;
+    private static readonly routesWithoutUnloadPrompt: readonly VotingRoutePath[] =
+		[
+			VotingRoutePath.Init,
+			VotingRoutePath.LegalTerms,
+			VotingRoutePath.StartVoting,
+			VotingRoutePath.End,
+		];
 
-        const [isAuthenticated$, isNotAuthenticated$] = partition(
-            this.isCurrentlyAuthenticated$,
-            Boolean,
-        );
+	@HostListener('window:beforeunload', ['$event']) beforeUnload(
+		$event: BeforeUnloadEvent) {
+        const currentRoutePath = this.router.url.split(/[/?#]/)[1] ?? '';
+		if (
+			(AppComponent.routesWithoutUnloadPrompt as readonly string[]).includes(
+				currentRoutePath,
+			)
+		) {
+			return;
+        }
 
-        isAuthenticated$.subscribe(() => {
-            $event.returnValue = this.translate.instant('common.questionnavigateaway');
-        });
-
-        isNotAuthenticated$.subscribe(() => {
-            $event.preventDefault();
-        });
-    }
+		$event.preventDefault();
+	}
 }
