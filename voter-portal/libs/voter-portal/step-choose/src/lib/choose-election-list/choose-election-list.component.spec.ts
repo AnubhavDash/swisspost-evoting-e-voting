@@ -19,6 +19,7 @@ import { ConfirmationService } from '@vp/voter-portal-ui-confirmation';
 import { ListSelectionMode } from '@vp/voter-portal-util-types';
 import { List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
+import { ModalListChangeConfirmComponent } from '../modal-list-change-confirm/modal-list-change-confirm.component';
 import { ModalListSelectionModeComponent } from '../modal-list-selection-mode/modal-list-selection-mode.component';
 import { ModalListComponent } from '../modal-list/modal-list.component';
 import { ChooseElectionListComponent } from './choose-election-list.component';
@@ -90,18 +91,18 @@ describe('ChooseElectionListComponent', () => {
         );
     });
 
-    it('should not emit listSelected for "assign empty votes" mode', () => {
+    it('should not emit listSelected for "change list only" mode', () => {
         const emitSpy = jest.spyOn(component.listSelected, 'emit');
 
-        component.selectList(list, ListSelectionMode.AssignEmptyVotes);
+        component.selectList(list, ListSelectionMode.ChangeListOnly);
 
         expect(emitSpy).not.toHaveBeenCalled();
     });
 
-    it('should emit listSelected for "change list" mode', () => {
+    it('should emit listSelected for "change list and candidates" mode', () => {
         const emitSpy = jest.spyOn(component.listSelected, 'emit');
 
-        component.selectList(list, ListSelectionMode.ChangeList);
+        component.selectList(list, ListSelectionMode.ChangeListAndCandidates);
 
         expect(emitSpy).toHaveBeenCalledWith(list);
     });
@@ -130,7 +131,7 @@ describe('ChooseElectionListComponent', () => {
 
         const selectionModeModalRef = {
             componentInstance: {},
-            result: Promise.resolve(ListSelectionMode.AssignEmptyVotes),
+            result: Promise.resolve(ListSelectionMode.ChangeListOnly),
         };
         const listModalRef = {
             componentInstance: {},
@@ -261,7 +262,7 @@ describe('ChooseElectionListComponent', () => {
 
         const selectionModeModalRef = {
             componentInstance: {},
-            result: Promise.resolve(ListSelectionMode.AssignEmptyVotes),
+            result: Promise.resolve(ListSelectionMode.ChangeListOnly),
         };
         const listModalRef = {
             componentInstance: {},
@@ -299,7 +300,7 @@ describe('ChooseElectionListComponent', () => {
 
         const selectionModeModalRef = {
             componentInstance: {},
-            result: Promise.resolve(ListSelectionMode.AssignEmptyVotes),
+            result: Promise.resolve(ListSelectionMode.ChangeListOnly),
         };
         const listModalRef = {
             componentInstance: {},
@@ -319,5 +320,132 @@ describe('ChooseElectionListComponent', () => {
                 size: 'md',
             },
         ]);
+    });
+
+    describe('list selection mode variant', () => {
+        function setupProportionalWithSelectedList(
+            numberOfMandates: number,
+            filledPositionCount: number,
+        ): { newList: List } {
+            const electionInformation = MockElectionInformation({ hasLists: true });
+            const selectedList = electionInformation.lists[0] as List;
+            const newList = electionInformation.lists[1] as List;
+            electionInformation.election.typeOfElection = 1;
+            electionInformation.election.numberOfMandates = numberOfMandates;
+            electionInformation.election.minimalCandidateSelectionInList = 0;
+
+            fixture.componentRef.setInput('electionInformation', electionInformation);
+            fixture.componentRef.setInput('filledPositionCount', filledPositionCount);
+            fixture.detectChanges();
+            component
+                .chosenListFormGroup()
+                .controls.listIdentification.setValue(selectedList.listIdentification);
+
+            return { newList };
+        }
+
+        it('should mark empty positions as available when not all mandates are filled', fakeAsync(() => {
+            setupProportionalWithSelectedList(3, 1);
+
+            const selectionModeModalRef = {
+                componentInstance: {} as { hasEmptyPositions?: boolean },
+                result: new Promise(() => undefined),
+            };
+            modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
+
+            component.openListSelectionModal();
+            tick();
+
+            expect(selectionModeModalRef.componentInstance.hasEmptyPositions).toBe(true);
+        }));
+
+        it('should mark no empty positions when all mandates are filled', fakeAsync(() => {
+            setupProportionalWithSelectedList(1, 1);
+
+            const selectionModeModalRef = {
+                componentInstance: {} as { hasEmptyPositions?: boolean },
+                result: new Promise(() => undefined),
+            };
+            modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
+
+            component.openListSelectionModal();
+            tick();
+
+            expect(selectionModeModalRef.componentInstance.hasEmptyPositions).toBe(false);
+        }));
+
+        it('should skip the confirm modal and select the list directly for ChangeListOnly', fakeAsync(() => {
+            const { newList } = setupProportionalWithSelectedList(3, 1);
+
+            const selectionModeModalRef = {
+                componentInstance: {},
+                result: Promise.resolve(ListSelectionMode.ChangeListOnly),
+            };
+            const listModalRef = {
+                componentInstance: {},
+                result: Promise.resolve(newList),
+            };
+            modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
+            modalService.open.mockReturnValueOnce(listModalRef as never);
+            const selectListSpy = jest.spyOn(component, 'selectList');
+
+            component.openListSelectionModal();
+            tick();
+
+            expect(modalService.open).toHaveBeenCalledTimes(2);
+            expect(selectListSpy).toHaveBeenCalledWith(newList, ListSelectionMode.ChangeListOnly);
+        }));
+
+        it('should open the confirm modal for ChangeListAndCandidates', fakeAsync(() => {
+            const { newList } = setupProportionalWithSelectedList(3, 1);
+
+            const selectionModeModalRef = {
+                componentInstance: {},
+                result: Promise.resolve(ListSelectionMode.ChangeListAndCandidates),
+            };
+            const listModalRef = {
+                componentInstance: {},
+                result: Promise.resolve(newList),
+            };
+            const confirmModalRef = {
+                componentInstance: {},
+                result: new Promise(() => undefined),
+            };
+            modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
+            modalService.open.mockReturnValueOnce(listModalRef as never);
+            modalService.open.mockReturnValueOnce(confirmModalRef as never);
+
+            component.openListSelectionModal();
+            tick();
+
+            expect(modalService.open).toHaveBeenCalledTimes(3);
+            expect(modalService.open.mock.calls[2][0]).toBe(ModalListChangeConfirmComponent);
+        }));
+    });
+
+    describe('live region announcement', () => {
+        it('should announce that empty positions were assigned for ChangeListOnly', () => {
+            const translateService = TestBed.inject(TranslateService);
+            const instantSpy = jest.spyOn(translateService, 'instant');
+
+            component.selectList(list, ListSelectionMode.ChangeListOnly);
+
+            expect(instantSpy).toHaveBeenCalledWith(
+                'listandcandidates.liveregion.listchanged.emptypositionsassigned',
+                expect.anything(),
+            );
+        });
+
+        it('should announce that candidates were adapted for ChangeListAndCandidates', () => {
+            const translateService = TestBed.inject(TranslateService);
+            const instantSpy = jest.spyOn(translateService, 'instant');
+
+            component.selectList(list, ListSelectionMode.ChangeListAndCandidates);
+
+            expect(instantSpy).toHaveBeenCalledWith(
+                'listandcandidates.liveregion.listchanged.candidatesadapted',
+                expect.anything(),
+            );
+        });
     });
 });

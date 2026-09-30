@@ -89,7 +89,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
             ChooseActions.listSelected({ electionInformation: this.electionInformation() }),
         );
 
-        const preserveCandidates = listSelectionMode === ListSelectionMode.AssignEmptyVotes;
+        const preserveCandidates = listSelectionMode === ListSelectionMode.ChangeListOnly;
         if (!preserveCandidates) {
             this.listSelected.emit(list);
         }
@@ -111,6 +111,9 @@ export class ChooseElectionListComponent implements AfterContentInit {
             centered: true,
             size: 'md',
         });
+
+        modalRef.componentInstance.hasEmptyPositions =
+            this.filledPositionCount() < this.electionInformation().election.numberOfMandates;
 
         modalRef.result
             .then((listSelectionMode: ListSelectionMode) => {
@@ -138,7 +141,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
 
         result
             .then((newList: List | EmptyList) => {
-                const skipConfirmModal = listSelectionMode === ListSelectionMode.AssignEmptyVotes;
+                const skipConfirmModal = listSelectionMode === ListSelectionMode.ChangeListOnly;
                 const showConfirmModal: boolean =
                     !skipConfirmModal &&
                     (this.selectedList() !== undefined || this.filledPositionCount() > 0);
@@ -156,21 +159,17 @@ export class ChooseElectionListComponent implements AfterContentInit {
     }
 
     private shouldOpenListSelectionModeModal(): boolean {
-        const { election } = this.electionInformation();
-        const hasSelectedList = this.selectedList() !== undefined;
+        const { minimalCandidateSelectionInList, typeOfElection } =
+            this.electionInformation().election;
 
-        // If minimalCandidateSelectionInList equals 1 and no candidates are selected,
+        // If there is a minimal candidate selection but no candidates are selected,
         // don't show the modal (would allow selecting list without candidates).
-        if (election.minimalCandidateSelectionInList === 1 && this.filledPositionCount() === 0) {
+        if (minimalCandidateSelectionInList > 0 && this.filledPositionCount() === 0) {
             return false;
         }
 
-        // List selection mode should only appear if candidate spots open + election is proportional
-        return (
-            hasSelectedList &&
-            election.typeOfElection === 1 &&
-            this.filledPositionCount() < election.numberOfMandates
-        );
+        // List selection mode should only appear if election is proportional
+        return typeOfElection === 1 && this.selectedList() !== undefined;
     }
 
     private confirmListChange(newList: List | EmptyList): void {
@@ -246,7 +245,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
             'displayListLine1' in list ? list.displayListLine1 : list.listDescription,
         );
         const messageKey =
-            listSelectionMode === ListSelectionMode.AssignEmptyVotes
+            listSelectionMode === ListSelectionMode.ChangeListOnly
                 ? 'listandcandidates.liveregion.listchanged.emptypositionsassigned'
                 : 'listandcandidates.liveregion.listchanged.candidatesadapted';
 
