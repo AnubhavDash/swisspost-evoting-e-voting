@@ -311,7 +311,7 @@
     "listselection.listresult.select": "Selecziunar",
     "cancelvote.title": "Vulais Vus propi interrumper il process da votaziun?",
     "cancelvote.note.1": "Sche Vus interrumpais Voss process da votar, va a perder Vossa selecziun.",
-    "cancelvote.note.2": "Vus pudais returnar e cumenzar da nov cun il process da la votaziun electronica u votar per correspundenza u a l’urna.",
+    "cancelvote.note.2": "Vus pudais returnar e cumenzar da nov cun il process da la votaziun electronica u votar per correspundenza u a l’urna. {{config:voting_card_remark_2}}",
     "cancelvote.yes": "Gea, interrumper la votaziun",
     "cancelvote.no": "Na, cuntinuar cun la votaziun",
     "leaveprocess.title": "Vulais Vus propi interrumper il process da votaziun?",

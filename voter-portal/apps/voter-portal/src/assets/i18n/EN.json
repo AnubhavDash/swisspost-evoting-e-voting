@@ -311,7 +311,7 @@
     "listselection.listresult.select": "Select",
     "cancelvote.title": "Are you sure you want to cancel the voting process?",
     "cancelvote.note.1": "If you cancel your voting process you will lose your choices.",
-    "cancelvote.note.2": "You can return and start the online voting process again or vote in paper.",
+    "cancelvote.note.2": "You can return and start the online voting process again or vote in paper. {{config:voting_card_remark_2}}",
     "cancelvote.yes": "Yes, cancel",
     "cancelvote.no": "No, continue voting",
     "leaveprocess.title": "Are you sure you want to leave the voting process?",

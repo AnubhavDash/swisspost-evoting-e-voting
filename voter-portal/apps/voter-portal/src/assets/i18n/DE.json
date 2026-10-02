@@ -311,7 +311,7 @@
     "listselection.listresult.select": "Auswählen",
     "cancelvote.title": "Sind Sie sicher, dass Sie den Stimmabgabeprozess abbrechen möchten?",
     "cancelvote.note.1": "Wenn Sie Ihren Stimmabgabeprozess abbrechen, geht Ihre Auswahl verloren.",
-    "cancelvote.note.2": "Sie können zurückkehren und den Prozess der elektronischen Stimmabgabe erneut starten oder die Stimme brieflich oder an der Urne abgeben.",
+    "cancelvote.note.2": "Sie können zurückkehren und den Prozess der elektronischen Stimmabgabe erneut starten oder die Stimme brieflich oder an der Urne abgeben. {{config:voting_card_remark_2}}",
     "cancelvote.yes": "Ja, Stimmabgabe abbrechen",
     "cancelvote.no": "Nein, Stimmabgabe fortsetzen",
     "leaveprocess.title": "Sind Sie sicher, dass Sie den Stimmabgabeprozess abbrechen möchten?",

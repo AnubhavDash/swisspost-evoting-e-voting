@@ -311,7 +311,7 @@
     "listselection.listresult.select": "Scegliere",
     "cancelvote.title": "Intende veramente abbandonare la procedura di voto?",
     "cancelvote.note.1": "Se abbandona la procedura di voto, le Sue scelte non saranno registrate.",
-    "cancelvote.note.2": "Può tornare all’inizio e ricominciare la procedura di voto elettronico oppure può votare per corrispondenza o alle urne.",
+    "cancelvote.note.2": "Può tornare all’inizio e ricominciare la procedura di voto elettronico oppure può votare per corrispondenza o alle urne. {{config:voting_card_remark_2}}",
     "cancelvote.yes": "Sì, abbandonare la procedura di voto",
     "cancelvote.no": "No, continuare con il voto",
     "leaveprocess.title": "Intende veramente abbandonare la procedura di voto?",
