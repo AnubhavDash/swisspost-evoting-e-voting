@@ -87,46 +87,6 @@ describe('ModalListComponent', () => {
         );
     });
 
-    it('should set isSelected to false for all selectors when no current list is provided', () => {
-        Object.assign(component, {
-            currentList: undefined,
-            newList: undefined,
-        });
-
-        fixture.detectChanges();
-
-        const selectors = getRenderedListSelectors();
-
-        expect(selectors.length).toBeGreaterThan(0);
-        expect(selectors.every(selector => selector.isSelected === false)).toBe(true);
-    });
-
-    it('should set isSelected to true only for the currently selected list', () => {
-        const selectedList = component.electionInformation.lists[0];
-
-        Object.assign(component, {
-            currentList: selectedList,
-            newList: selectedList,
-        });
-        component.ngOnInit();
-
-        fixture.detectChanges();
-
-        const selectors = getRenderedListSelectors();
-        const selected = selectors.filter(selector => selector.isSelected === true);
-
-        expect(selected.length).toBe(1);
-        expect(selected[0].list.listIdentification).toBe(selectedList.listIdentification);
-        expect(
-            selectors
-                .filter(
-                    selector =>
-                        selector.list.listIdentification !== selectedList.listIdentification,
-                )
-                .every(selector => selector.isSelected === false),
-        ).toBe(true);
-    });
-
     it('should filter lists based on displayListLine1', () => {
         const newList: List = MockList();
         newList.displayListLine1 = {

@@ -18,33 +18,42 @@
         role="radiogroup"
     >
         @for (answer of nonEmptyAnswers | sortBy: 'answerPosition'; track answer) {
+            @let inputId = 'answer-' + answer.answerIdentification;
             <vp-answer class="d-flex gap-2 my-2">
                 <input
                     [attr.name]="'answer-' + question().questionIdentification"
-                    [id]="'answer-' + answer.answerIdentification"
+                    [id]="inputId"
                     [value]="answer.answerIdentification"
                     class="form-check-input"
                     formControlName="answerIdentification"
                     type="radio"
                 />
 
-                <label [for]="'answer-' + answer.answerIdentification">
+                <label [for]="inputId">
                     {{ answer.answerInformation | translateText }}
                 </label>
+
+                @if (chosenAnswerIdentification === answer.answerIdentification) {
+                    <button
+                        (click)="resetRadioButtons(inputId)"
+                        class="btn btn-link text-decoration-none my-n3 ms-auto"
+                        id="btn_clear_{{ question().questionIdentification }}"
+                        type="button"
+                    >
+                        <vp-icon name="x-lg" />
+                        <span aria-hidden="true">{{ 'common.clear' | translate }}</span>
+                        <span class="visually-hidden">{{
+                            'choose.options.clearcurrent' | translate
+                        }}</span>
+                    </button>
+                }
             </vp-answer>
         }
     </div>
 
-    <button
-        (click)="resetRadioButtons()"
-        [disabled]="chosenAnswerIdentification === emptyAnswer?.answerIdentification"
-        aria-live="polite"
-        class="btn btn-link p-1 gap-2 justify-content-start"
-        id="btn_clear_{{ question().questionIdentification }}"
-        type="button"
-    >
-        <vp-icon name="x-lg" />
-        <span aria-hidden="true">{{ 'common.clear' | translate }}</span>
-        <span class="visually-hidden">{{ 'choose.options.clearcurrent' | translate }}</span>
-    </button>
+    <div aria-live="polite" class="visually-hidden">
+        @if (showFeedback()) {
+            <p>{{ 'choose.options.cleared.screenreader' | translate }}</p>
+        }
+    </div>
 }

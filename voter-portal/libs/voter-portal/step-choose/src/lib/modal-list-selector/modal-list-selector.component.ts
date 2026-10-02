@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
-import { EmptyList, List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
+import { ElectionInformation, EmptyList, List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 
 @Component({
     selector: 'vp-modal-list-selector',
@@ -15,8 +15,8 @@ import { EmptyList, List, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
     imports: [FormsModule, NgbCollapse, TranslatePipe, TranslateTextPipe, AnswerComponent],
 })
 export class ModalListSelectorComponent {
+    readonly electionInformation = input.required<ElectionInformation>();
     readonly list = input.required<List | EmptyList>();
-    readonly isSelected = input.required<boolean>();
     readonly showDetails = input.required<boolean>();
     readonly wasPreviouslySelected = input.required<boolean>();
 

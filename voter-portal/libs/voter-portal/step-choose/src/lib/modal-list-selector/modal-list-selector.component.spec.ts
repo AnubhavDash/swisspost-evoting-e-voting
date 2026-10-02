@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MockList, mockTranslateText } from '@vp/shared-util-testing';
+import { MockElectionInformation, MockList, mockTranslateText } from '@vp/shared-util-testing';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import { TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockModule, MockPipe } from 'ng-mocks';
@@ -36,30 +36,32 @@ describe('ModalListSelectorComponent', () => {
         fixture = TestBed.createComponent(ModalListSelectorComponent);
         component = fixture.componentInstance;
 
+        fixture.componentRef.setInput(
+            'electionInformation',
+            MockElectionInformation({ hasLists: true }),
+        );
         fixture.componentRef.setInput('list', MockList());
-        fixture.componentRef.setInput('isSelected', false);
         fixture.componentRef.setInput('showDetails', false);
         fixture.componentRef.setInput('wasPreviouslySelected', false);
 
         fixture.detectChanges();
     });
 
-    function getCheckbox() {
-        return fixture.debugElement.query(By.css('input[type="checkbox"]'));
+    function getRadio() {
+        return fixture.debugElement.query(By.css('input[type="radio"]'));
     }
 
     it('should create', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should emit selectedChange when checkbox is clicked', () => {
+    it('should emit selectedChange when radio is clicked', () => {
         const selectedChangeSpy = jest.fn();
         component.selectedChange.subscribe(selectedChangeSpy);
 
-        fixture.componentRef.setInput('isSelected', true);
         fixture.detectChanges();
 
-        getCheckbox().nativeElement.click();
+        getRadio().nativeElement.click();
         fixture.detectChanges();
 
         expect(selectedChangeSpy).toHaveBeenCalled();

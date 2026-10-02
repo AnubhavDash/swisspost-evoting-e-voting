@@ -145,15 +145,14 @@
                     }
 
                     <ng-template #listTemplate let-list="list">
-                        @let isSelected = list.listIdentification === newList?.listIdentification;
                         @let wasPreviouslySelected =
                             list.listIdentification === currentList?.listIdentification;
 
                         <li class="list-group-item">
                             <vp-modal-list-selector
+                                [electionInformation]="electionInformation"
                                 [list]="list"
                                 [showDetails]="showUnions"
-                                [isSelected]="isSelected"
                                 [wasPreviouslySelected]="wasPreviouslySelected"
                                 (selectedChange)="newList = list"
                             />

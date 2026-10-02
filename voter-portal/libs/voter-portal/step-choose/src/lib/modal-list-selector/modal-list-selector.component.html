@@ -3,11 +3,12 @@
   -->
 <vp-answer class="d-flex gap-3 align-items-center" [class.highlighted]="wasPreviouslySelected()">
     <input
-        [checked]="isSelected()"
+        [checked]="wasPreviouslySelected()"
         (change)="selectList()"
         class="form-check-input flex-shrink-0 mt-1"
         id="list-item--{{ list().listIdentification }}"
-        type="checkbox"
+        name="list--{{ electionInformation().election.electionIdentification }}"
+        type="radio"
     />
 
     <div class="flex-fill">
