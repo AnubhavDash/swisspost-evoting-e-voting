@@ -474,7 +474,7 @@
     },
     "semanticInformation": {
         "emptyCandidatePosition": "Leere Kandidatenposition",
-        "writeInPosition": "Nicht genannte Person"
+        "writeInPosition": "Andere wählbare Person"
     },
     "ballotBoxList": {
         "category": "Kategorie",
