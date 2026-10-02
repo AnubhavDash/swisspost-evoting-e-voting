@@ -104,6 +104,8 @@ export class ReviewComponent {
             size: 'lg',
             backdrop: 'static',
             keyboard: false,
+            ariaLabelledBy: 'send-vote-modal-title',
+            ariaDescribedBy: 'send-vote-modal-description',
         });
     }
 
