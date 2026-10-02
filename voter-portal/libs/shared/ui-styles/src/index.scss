@@ -25,7 +25,8 @@ body {
     z-index: $zindex-fixed;
 }
 
-main {
+main,
+vp-compatibility-check .alert {
     max-width: 900px;
 }
 

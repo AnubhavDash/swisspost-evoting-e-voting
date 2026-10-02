@@ -1,58 +1,45 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-@if (!noHeader) {
-    <vp-header class="position-fixed top-0 w-100" />
+<div class="d-flex flex-column">
+    @if (showHeader) {
+        <vp-header class="position-sticky top-0" />
+    }
+
+    @if (!showStepper) {
+        <div class="container-xxl">
+            <vp-compatibility-check />
+        </div>
+    }
+
     <div
-        aria-hidden="true"
-        class="d-md-none"
-        [style]="{
-            height: configuration.headerHeight.mobile + 'px',
-            transition: 'height 350ms ease-in-out',
-        }"
-    ></div>
-    <div
-        aria-hidden="true"
-        class="d-none d-md-block"
-        [style]="{ height: configuration.headerHeight.desktop + 'px' }"
-    ></div>
-}
-
-@if (showHeaderOnly || noHeader) {
-    <vp-compatibility-check />
-}
-
-<div class="container-md d-flex flex-column flex-md-row gap-5">
-    <!-- Mobile Stepper -->
-    <aside
-        [attr.aria-label]="'stepper.votingprogress' | translate"
-        [class.d-none]="showHeaderOnly || noHeader"
-        class="d-block d-md-none pt-3 px-sm-4 px-3"
+        class="container-xxl flex-fill d-flex flex-column flex-md-row align-items-stretch align-items-md-start justify-content-md-start column-gap-4"
     >
-        <ng-container [ngTemplateOutlet]="stepper" />
-    </aside>
+        @if (showStepper) {
+            <ng-template #stepper>
+                <vp-stepper [childRouteSnapshot]="childRouteSnapshot" />
+            </ng-template>
 
-    <!-- Desktop Stepper -->
-    <aside
-        [attr.aria-label]="'stepper.votingprogress' | translate"
-        [class.invisible]="showHeaderOnly || noHeader"
-        [style]="{
-            height: 'calc(100vh - ' + configuration.headerHeight.desktop + 'px)',
-            top: configuration.headerHeight.desktop + 'px',
-        }"
-        class="d-none d-md-block position-sticky pt-4"
-    >
-        <ng-container [ngTemplateOutlet]="stepper" />
-    </aside>
+            <!-- Mobile Stepper -->
+            <aside
+                [attr.aria-label]="'stepper.votingprogress' | translate"
+                class="d-md-none p-4 pb-0"
+            >
+                <ng-container [ngTemplateOutlet]="stepper" />
+            </aside>
 
-    <ng-template #stepper>
-        <vp-stepper [childRouteSnapshot]="childRouteSnapshot" />
-    </ng-template>
+            <!-- Desktop Stepper -->
+            <aside
+                [attr.aria-label]="'stepper.votingprogress' | translate"
+                [style]="{ top: configuration.headerHeight.desktop + 'px' }"
+                class="d-none d-md-block flex-shrink-0 position-sticky pt-4"
+            >
+                <ng-container [ngTemplateOutlet]="stepper" />
+            </aside>
+        }
 
-    <main
-        class="flex-fill bg-white rounded shadow mx-lg-5 mb-5 mt-md-5 p-3 p-sm-4 h-content"
-        id="main"
-    >
-        <router-outlet />
-    </main>
+        <main class="flex-fill bg-white rounded shadow mx-md-auto my-5 p-3 p-sm-4" id="main">
+            <router-outlet />
+        </main>
+    </div>
 </div>

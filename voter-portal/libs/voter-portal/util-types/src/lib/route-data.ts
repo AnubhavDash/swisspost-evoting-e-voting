@@ -1,19 +1,19 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import {VotingRoutePath} from "./voting-route-path";
+import { VotingRoutePath } from './voting-route-path';
 
 export interface RouteData {
-	reachablePaths?: VotingRoutePath[];
-	navigateAwayAction?: NavigateAwayAction;
-	headerOnly?: boolean;
-	noHeader?: boolean;
+    reachablePaths?: VotingRoutePath[];
+    navigateAwayAction?: NavigateAwayAction;
+    showHeader?: boolean;
+    showStepper?: boolean;
 }
 
 export enum NavigateAwayAction {
-	ShowCancelVoteDialog = 'ShowCancelDialog',
-	ShowLeaveProcessDialog = 'ShowLeaveDialog',
-	ShowQuitProcessDialog = 'ShowQuitDialog',
-	GoToStartVotingPage = 'GoToStartVotingPage',
-	GoToLegalTermsPage = 'GoToLegalTermsPage',
+    ShowCancelVoteDialog = 'ShowCancelDialog',
+    ShowLeaveProcessDialog = 'ShowLeaveDialog',
+    ShowQuitProcessDialog = 'ShowQuitDialog',
+    GoToStartVotingPage = 'GoToStartVotingPage',
+    GoToLegalTermsPage = 'GoToLegalTermsPage',
 }

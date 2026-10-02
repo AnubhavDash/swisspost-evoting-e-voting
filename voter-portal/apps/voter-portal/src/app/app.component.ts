@@ -3,12 +3,7 @@
  */
 import { LocationStrategy, NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, Component, HostListener, inject, OnInit, viewChild } from '@angular/core';
-import {
-    ActivatedRoute,
-    ActivatedRouteSnapshot,
-    Router,
-    RouterOutlet
-} from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { environment } from '@vp/voter-portal-data-access';
@@ -54,8 +49,8 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     readonly routerOutlet = viewChild.required(RouterOutlet);
     childRouteSnapshot!: ActivatedRouteSnapshot;
-    showHeaderOnly = false;
-    noHeader = false;
+    showHeader = true;
+    showStepper = true;
 
     get isCurrentlyAuthenticated$(): Observable<boolean> {
         return this.store.select(getIsAuthenticated).pipe(take(1));
@@ -96,8 +91,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     ngAfterViewInit() {
         this.routerOutlet().activateEvents.subscribe(() => {
             this.childRouteSnapshot = this.routerOutlet().activatedRoute.snapshot;
-            this.showHeaderOnly = !!this.childRouteSnapshot.data['headerOnly'];
-            this.noHeader = !!this.childRouteSnapshot.data['noHeader'];
+            this.showHeader = this.childRouteSnapshot.data['showHeader'] !== false;
+            this.showStepper = this.childRouteSnapshot.data['showStepper'] !== false;
 
             setTimeout(() => {
                 const heading = document.querySelector('h1');

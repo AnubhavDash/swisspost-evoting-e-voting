@@ -38,9 +38,9 @@
 
     @include app.media-breakpoint-up(lg) {
         --ev-modal-margin: 1.5rem;
-        --ev-modal-width: calc(100vw - (2 * (var(--ev-modal-margin))));
+        --ev-modal-width: calc(100% - (2 * (var(--ev-modal-margin))));
         height: calc(100vh - var(--ev-modal-margin));
-        margin-inline: var(--ev-modal-margin);
+        margin-inline: auto;
         margin-block-end: 0;
     }
 
@@ -59,6 +59,8 @@
         }
 
         @include app.media-breakpoint-up(lg) {
+            width: var(--ev-modal-width);
+            margin-inline: var(--ev-modal-margin);
             border-bottom-left-radius: 0;
             border-bottom-right-radius: 0;
 
