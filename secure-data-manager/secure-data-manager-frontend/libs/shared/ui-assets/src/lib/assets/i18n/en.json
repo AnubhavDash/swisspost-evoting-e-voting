@@ -200,6 +200,7 @@
             "pageActions": {
                 "import": "Import",
                 "complete": "Import has been successfully processed!",
+                "partiallyImported": "The import was processed successfully, but only <strong>{{imported}}</strong> out of <strong>{{total}}</strong> ballot boxes were imported. Please import the remaining ballot boxes using <strong>export[5]</strong>.",
                 "instruction": "Please select the requested import file.",
                 "importNumber": {
                     "1": "[1]",
@@ -463,8 +464,12 @@
             }
         },
         "tallySection": {
-            "fullTallyNotReady": "<strong>{{count}}</strong> out of <strong>{{total}}</strong> ballot boxes decrypted. To tally the election event please decrypt remaining ballot boxes.",
+            "fullTallyNotReady": "<strong>{{count}}</strong> out of <strong>{{total}}</strong> ballot boxes decrypted. You can continue the process only after all ballot boxes have been decrypted.",
             "fullTallyReady": "All ballot boxes are decrypted, please collect the Verifier tally dataset."
+        },
+        "missingSection": {
+            "description": "All ballot boxes of the election must be imported in order to continue the process.",
+            "goTo": "Go to \"Import 5\" step"
         }
     },
     "semanticInformation": {

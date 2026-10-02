@@ -200,6 +200,7 @@
             "pageActions": {
                 "import": "Importieren",
                 "complete": "Import wurde erfolgreich verarbeitet!",
+                "partiallyImported": "Der Import wurde erfolgreich verarbeitet, jedoch wurden nur <strong>{{imported}}</strong> von <strong>{{total}}</strong> Urnen importiert. Bitte importieren Sie die verbleibenden Urnen mithilfe des <strong>Export[5]</strong>.",
                 "instruction": "Bitte wählen Sie die angeforderte Importdatei aus.",
                 "importNumber": {
                     "1": "[1]",
@@ -463,8 +464,12 @@
             }
         },
         "tallySection": {
-            "fullTallyNotReady": "<strong>{{count}}</strong> von <strong>{{total}}</strong> Urnen entschlüsselt. Um mit der Auszählung fortzufahren, entschlüsseln Sie bitte die verbleibenden Urnen.",
+            "fullTallyNotReady": "<strong>{{count}}</strong> von <strong>{{total}}</strong> Urnen entschlüsselt. Sie können den Prozess erst fortsetzen, wenn alle Urnen entschlüsselt wurden.",
             "fullTallyReady": "Alle Urnen sind entschlüsselt, bitte starten Sie die Datensammlung für den Verifier."
+        },
+        "missingSection": {
+            "description": "Alle Urnen des Urnengangs müssen importiert werden, damit der Prozess fortgesetzt werden kann.",
+            "goTo": "Zum Schritt „Importieren 5“"
         }
     },
     "semanticInformation": {

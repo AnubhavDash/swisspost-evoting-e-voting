@@ -15,6 +15,7 @@ import {TranslateModule} from "@ngx-translate/core";
 })
 export class NextButtonComponent {
 	@Input() disabled = false;
+	@Input() outline = false;
 	linkToNextStep: string[] | null;
 
 	constructor(
