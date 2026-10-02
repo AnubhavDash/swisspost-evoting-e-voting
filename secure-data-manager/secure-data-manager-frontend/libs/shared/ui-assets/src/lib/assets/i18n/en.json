@@ -381,7 +381,7 @@
             "processCompleted": "Configuration has been successfully uploaded.",
             "warning": {
                 "NOT_SYNCHRONIZED": "The local configuration is not synchronized with the server configuration.",
-                "NO_CONFIGURATION": "The configuration file and/or the voting portal images are missing or corrupted."
+                "NO_CONFIGURATION": "The configuration file and/or the voter portal images are missing or corrupted."
             },
             "submit": "Upload",
             "reload": "Reload",

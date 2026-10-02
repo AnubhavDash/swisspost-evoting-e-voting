@@ -333,7 +333,7 @@
         "datasetInfo": {
             "title": "Informations sur le jeu de données",
             "targetFolder": "Dossier cible",
-            "filename": "Nom de fichier"
+            "filename": "Nom du fichier"
         },
         "tallyFileInfo": {
             "title": "Informations sur le fichier de dépouillement",
@@ -369,7 +369,7 @@
         "printInfo": {
             "title": "Informations sur le fichier d’impression",
             "targetFolder": "Dossier cible",
-            "filename": "Nom de fichier"
+            "filename": "Nom du fichier"
         }
     },
     "configureVoterPortal": {
