@@ -4,7 +4,8 @@
 
 import { AsyncPipe, UpperCasePipe } from '@angular/common';
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -18,7 +19,7 @@ import {
 	LanguageSelectorActions,
 } from '@vp/voter-portal-ui-state';
 import { Observable } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { filter, map, startWith, tap } from 'rxjs/operators';
 
 @Component({
 	selector: 'vp-header',
@@ -42,13 +43,21 @@ export class HeaderComponent {
 	private readonly store = inject(Store);
 	private readonly translate = inject(TranslateService);
 	private readonly faqService = inject(FAQService);
-	private readonly route = inject(ActivatedRoute);
 	private readonly router = inject(Router);
 	private readonly faviconService = inject(FaviconService);
 
+	// The header is rendered outside the router outlet, so the skip link must be recomputed on every navigation.
+	readonly skipLink = toSignal(
+		this.router.events.pipe(
+			filter((event) => event instanceof NavigationEnd),
+			map(() => this.currentPath()),
+			startWith(this.currentPath()),
+		),
+		{ requireSync: true },
+	);
+
 	availableLanguages = environment.availableLanguages;
 	currentLang$: Observable<string>;
-	skipLink$: Observable<string>;
 	isCollapsed = true;
 
 	constructor() {
@@ -68,12 +77,6 @@ export class HeaderComponent {
 		if (this.configuration.favicon) {
 			this.faviconService.setFavicon(this.configuration.favicon);
 		}
-
-		this.skipLink$ = this.route.fragment.pipe(
-			map((fragment) =>
-				this.router.url.replace(new RegExp(`#${fragment}$`), ''),
-			),
-		);
 	}
 
 	translateApp(lang: string) {
@@ -106,6 +109,10 @@ export class HeaderComponent {
 			this.configuration.setMobileHeaderExpansion(0);
 			this.isCollapsed = true;
 		}
+	}
+
+	private currentPath(): string {
+		return this.router.url.split('#')[0];
 	}
 
 	private isMobileViewport(): boolean {

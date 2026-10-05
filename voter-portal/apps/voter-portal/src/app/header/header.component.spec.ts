@@ -1,10 +1,10 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { DebugElement } from '@angular/core';
+import { Component, DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By, Title } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter, Router, RouterLink, Routes } from '@angular/router';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -24,10 +24,22 @@ import {
 	ExtendedAuthenticationFactorType,
 	Language,
 	VoterPortalConfig,
+	VotingRoutePath,
 } from '@vp/voter-portal-util-types';
 import { MockComponent, MockModule, MockProvider } from 'ng-mocks';
 
 import { HeaderComponent } from './header.component';
+
+@Component({ template: '' })
+class StepStubComponent {}
+
+const stepRoutes: Routes = [
+	VotingRoutePath.LegalTerms,
+	VotingRoutePath.StartVoting,
+	VotingRoutePath.Choose,
+	VotingRoutePath.Review,
+	VotingRoutePath.Verify,
+].map((path) => ({ path, component: StepStubComponent }));
 
 // Mock environment configuration
 jest.mock('@vp/voter-portal-data-access');
@@ -66,13 +78,13 @@ describe('HeaderComponent', () => {
 		};
 		await TestBed.configureTestingModule({
 			imports: [
-				RouterTestingModule,
 				TranslateModule,
 				HeaderComponent,
 				MockModule(NgbCollapseModule),
 				MockComponent(IconComponent),
 			],
 			providers: [
+				provideRouter(stepRoutes),
 				provideMockStore({ initialState: {} }),
 				MockProvider(FAQService),
 				MockProvider(Title),
@@ -85,6 +97,79 @@ describe('HeaderComponent', () => {
 	beforeEach(() => {
 		fixture = TestBed.createComponent(HeaderComponent);
 		fixture.detectChanges();
+	});
+
+	describe('skip link', () => {
+		let router: Router;
+
+		beforeEach(() => {
+			router = TestBed.inject(Router);
+		});
+
+		function getSkipLink(
+			headerFixture: ComponentFixture<HeaderComponent>,
+		): HTMLAnchorElement {
+			headerFixture.detectChanges();
+			return headerFixture.debugElement.query(By.directive(RouterLink))
+				.nativeElement;
+		}
+
+		it('should target the main content of the current step', async () => {
+			await router.navigateByUrl(`/${VotingRoutePath.Choose}`);
+
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.Choose}#main`,
+			);
+		});
+
+		it('should follow sequential navigations between steps', async () => {
+			await router.navigateByUrl(`/${VotingRoutePath.LegalTerms}`);
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.LegalTerms}#main`,
+			);
+
+			await router.navigateByUrl(`/${VotingRoutePath.StartVoting}`);
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.StartVoting}#main`,
+			);
+
+			await router.navigateByUrl(`/${VotingRoutePath.Verify}`);
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.Verify}#main`,
+			);
+		});
+
+		it('should navigate to the main content of the current step when activated', async () => {
+			await router.navigateByUrl(`/${VotingRoutePath.LegalTerms}`);
+			await router.navigateByUrl(`/${VotingRoutePath.Review}`);
+
+			getSkipLink(fixture).click();
+			await fixture.whenStable();
+
+			expect(router.url).toBe(`/${VotingRoutePath.Review}#main`);
+		});
+
+		it('should not repeat the fragment after the skip link was used', async () => {
+			await router.navigateByUrl(`/${VotingRoutePath.Choose}#main`);
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.Choose}#main`,
+			);
+
+			await router.navigateByUrl(`/${VotingRoutePath.Review}`);
+			expect(getSkipLink(fixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.Review}#main`,
+			);
+		});
+
+		it('should target the current step when the header is created after the navigation', async () => {
+			await router.navigateByUrl(`/${VotingRoutePath.Choose}`);
+
+			const recreatedFixture = TestBed.createComponent(HeaderComponent);
+
+			expect(getSkipLink(recreatedFixture).getAttribute('href')).toBe(
+				`/${VotingRoutePath.Choose}#main`,
+			);
+		});
 	});
 
 	describe('help', () => {
