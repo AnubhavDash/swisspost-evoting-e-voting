@@ -12,11 +12,12 @@ import { PresentationGroupAnswers } from 'e-voting-libraries-ui-kit';
 import { CompatibilityCheckProcess } from './process/compatibility-check.process';
 import { ConfigureVoterPortalProcess } from './process/configure-voter-portal.process';
 import { SessionService } from './session.service';
+import { PreparedVoteCache } from './process/prepared-vote-cache';
 
 /**
  * Provides an api for the worker calls.
  */
-class WorkerApi {
+export class WorkerApi {
     public static authenticateVoter(
         electionEventId: string,
         startVotingKey: string,
@@ -67,6 +68,7 @@ class WorkerApi {
 
     public static cleanSessionService(): Promise<void> {
         SessionService.getInstance().clean();
+        PreparedVoteCache.getInstance().clean();
         return Promise.resolve();
     }
 }

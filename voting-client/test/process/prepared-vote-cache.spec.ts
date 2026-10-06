@@ -67,4 +67,19 @@ describe('Prepared vote cache', function (): void {
         await expect(preparedVoteCache.consume('first-fingerprint', fallback)).resolves.toEqual({});
         expect(fallback).not.toHaveBeenCalled();
     });
+
+    test('should return the same prepared vote when consumed twice with the same fingerprint', async function (): Promise<void> {
+        const preparedVote: Vote = {} as unknown as Vote;
+        const fallback = jest.fn(() => Promise.resolve({} as unknown as Vote));
+
+        preparedVoteCache.prepare('same-fingerprint', Promise.resolve(preparedVote));
+
+        await expect(preparedVoteCache.consume('same-fingerprint', fallback)).resolves.toBe(
+            preparedVote,
+        );
+        await expect(preparedVoteCache.consume('same-fingerprint', fallback)).resolves.toBe(
+            preparedVote,
+        );
+        expect(fallback).not.toHaveBeenCalled();
+    });
 });

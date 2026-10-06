@@ -203,4 +203,76 @@ describe('Send vote process', function (): void {
         expect(getShortChoiceReturnCodes).toHaveBeenCalledTimes(1);
         expect(getAbstentionChoiceReturnCodes).toHaveBeenCalledTimes(1);
     });
+
+    test('should clear the prepared vote after a successful send', async function (): Promise<void> {
+        const preparedVote = {} as unknown as Vote;
+        jest.spyOn(process as any, 'buildVote').mockResolvedValue(preparedVote);
+        jest.spyOn(process as any, 'prepareSendVoteRequestPayload').mockReturnValue({
+            payload: 'prepared',
+        } as any);
+        const cleanIfCurrentSpy = jest.spyOn(preparedVoteCache, 'cleanIfCurrent');
+
+        const presentationGroupAnswers: PresentationGroupAnswers[] = [{ position: 1 }] as any;
+
+        await process.prepareVote(presentationGroupAnswers);
+        await process.sendVote(presentationGroupAnswers);
+
+        const fingerprint = (process as any).computeAnswersFingerprint(presentationGroupAnswers);
+        expect(cleanIfCurrentSpy).toHaveBeenCalledWith(fingerprint);
+
+        // The cache no longer holds the vote, so a subsequent consume falls back.
+        const fallback = jest.fn(() => Promise.resolve({} as unknown as Vote));
+        await preparedVoteCache.consume(fingerprint, fallback);
+        expect(fallback).toHaveBeenCalledTimes(1);
+    });
+
+    test('should keep the prepared vote when the send fails', async function (): Promise<void> {
+        const preparedVote = {} as unknown as Vote;
+        jest.spyOn(process as any, 'buildVote').mockResolvedValue(preparedVote);
+        jest.spyOn(process as any, 'prepareSendVoteRequestPayload').mockReturnValue({
+            payload: 'prepared',
+        } as any);
+        sendVoteMock.mockRejectedValue(new Error('network error'));
+        const cleanIfCurrentSpy = jest.spyOn(preparedVoteCache, 'cleanIfCurrent');
+
+        const presentationGroupAnswers: PresentationGroupAnswers[] = [{ position: 1 }] as any;
+
+        await process.prepareVote(presentationGroupAnswers);
+        await expect(process.sendVote(presentationGroupAnswers)).rejects.toThrow('network error');
+
+        expect(cleanIfCurrentSpy).not.toHaveBeenCalled();
+
+        // The prepared vote is still cached, so a consume reuses it without falling back.
+        const fingerprint = (process as any).computeAnswersFingerprint(presentationGroupAnswers);
+        const fallback = jest.fn(() => Promise.resolve({} as unknown as Vote));
+        await expect(preparedVoteCache.consume(fingerprint, fallback)).resolves.toBe(preparedVote);
+        expect(fallback).not.toHaveBeenCalled();
+    });
+
+    test('should keep the prepared vote when the response validation fails', async function (): Promise<void> {
+        const preparedVote = {} as unknown as Vote;
+        jest.spyOn(process as any, 'buildVote').mockResolvedValue(preparedVote);
+        jest.spyOn(process as any, 'prepareSendVoteRequestPayload').mockReturnValue({
+            payload: 'prepared',
+        } as any);
+        (validateSendVoteResponsePayload as jest.Mock).mockImplementation(() => {
+            throw new Error('invalid response payload');
+        });
+        const cleanIfCurrentSpy = jest.spyOn(preparedVoteCache, 'cleanIfCurrent');
+
+        const presentationGroupAnswers: PresentationGroupAnswers[] = [{ position: 1 }] as any;
+
+        await process.prepareVote(presentationGroupAnswers);
+        await expect(process.sendVote(presentationGroupAnswers)).rejects.toThrow(
+            'invalid response payload',
+        );
+
+        // The vote is cleared only after a successful validation, so a failed validation retains it.
+        expect(cleanIfCurrentSpy).not.toHaveBeenCalled();
+
+        const fingerprint = (process as any).computeAnswersFingerprint(presentationGroupAnswers);
+        const fallback = jest.fn(() => Promise.resolve({} as unknown as Vote));
+        await expect(preparedVoteCache.consume(fingerprint, fallback)).resolves.toBe(preparedVote);
+        expect(fallback).not.toHaveBeenCalled();
+    });
 });

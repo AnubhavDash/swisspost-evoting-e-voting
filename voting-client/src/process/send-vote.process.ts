@@ -149,6 +149,9 @@ export class SendVoteProcess {
 
         validateSendVoteResponsePayload(responsePayload);
 
+        // The vote has been accepted by the Voting Server, so the prepared vote is no longer needed.
+        this.preparedVoteCache.cleanIfCurrent(answersFingerprint);
+
         const primitivesParams: PrimitivesParams = this.sessionService.primitivesParams();
         const primesMappingTable: PrimesMappingTable = primitivesParams.primesMappingTable;
         const electoralModelContext: ElectoralModelContext =
