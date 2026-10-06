@@ -61,6 +61,13 @@ Release 1.6.0 includes the following functionalities and improvements:
 * Various small improvements and bug fixes.
 * Updated dependencies and third-party libraries.
 
+## Release 1.5.4.4
+
+Release 1.5.4.4 is a small patch and incorporates the following improvements (Release 1.5.4.3 was a technical release to bump the e-voting-libraries version and contains no functional changes):
+
+* [Voter Portal] Improved the browser "leave site" warning to only show while the voter is actively voting.
+* [Voter Portal] Added support for an additional configurable remark in the vote cancellation note.
+
 ## Release 1.5.4.2
 
 Release 1.5.4.2 contains the following bug fixes (Release 1.5.4.1 was an internal release for deployment reasons):
