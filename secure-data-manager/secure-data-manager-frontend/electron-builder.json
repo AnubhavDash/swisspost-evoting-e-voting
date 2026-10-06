@@ -24,7 +24,11 @@
 			"from": "electron",
 			"to": "app/electron",
 			"filter": [
-				"**/*"
+				"**/*",
+				"!**/*.spec.js",
+				"!jest.config.ts",
+				"!project.json",
+				"!tsconfig.spec.json"
 			]
 		}
 	],

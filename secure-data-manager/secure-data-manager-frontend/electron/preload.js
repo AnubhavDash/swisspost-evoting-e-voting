@@ -6,7 +6,7 @@ const path = require('path');
 const {contextBridge, ipcRenderer} = require('electron');
 const {join} = require('path');
 const {
-	convertToRawSettings, convertToUISettings, getModeConfig,
+	convertToRawSettings, convertToUISettings, getModeConfig, preparePropertyLine, validateUISettings,
 } = require('./utils');
 
 // Read the settings.json file.
@@ -69,6 +69,7 @@ function addElectionEventInfo(settings) {
 
 // Save UI settings to file based on the id. Start the SDM backend if startSDM is true.
 function saveUISettings(UISettings, startSDM) {
+	validateUISettings(UISettings);
 	const convertedRawSettings = convertToRawSettings(UISettings);
 
 	const rawSettingsList = readRawSettingsJson();
@@ -214,14 +215,6 @@ function writeApplicationProperties(rawSettings) {
 		if (err) console.log(err);
 		startupSdmBackend(rawSettings.mode, rawSettings.id, proxyFilename);
 	});
-}
-
-// Prepare a property line. If the value is a string, escape backslashes.
-function preparePropertyLine(key, value) {
-	if (typeof value === 'string') {
-		value = value.replace(/\\/g, '\\\\');
-	}
-	return key + '=' + value + '\n';
 }
 
 // Start the SDM backend.

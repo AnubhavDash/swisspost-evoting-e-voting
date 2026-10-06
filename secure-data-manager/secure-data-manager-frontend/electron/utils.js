@@ -38,6 +38,33 @@ const getModeConfig = (mode) => {
 	throw Error('Application mode is not valid.');
 };
 
+const CONTROL_CHARACTERS_PATTERN = /[\u0000-\u001F\u007F-\u009F]/;
+
+const MULTILINE_SETTINGS_KEYS = ['proxyConfig'];
+
+// Escape a property value, so that a single value can never introduce an additional property line.
+const escapePropertyValue = (value) => String(value)
+	.replace(/\\/g, '\\\\')
+	.replace(/\n/g, '\\n')
+	.replace(/\r/g, '\\r');
+
+// Prepare a property line.
+const preparePropertyLine = (key, value) => key + '=' + escapePropertyValue(value) + '\n';
+
+// Reject the settings values containing control characters.
+const validateUISettings = (UISettings) => {
+	for (const key of Object.keys(UISettings)) {
+		const value = UISettings[key];
+		if (typeof value !== 'string') {
+			continue;
+		}
+		const checkedValue = MULTILINE_SETTINGS_KEYS.includes(key) ? value.replace(/[\r\n]/g, '') : value;
+		if (CONTROL_CHARACTERS_PATTERN.test(checkedValue)) {
+			throw Error(`The settings value of '${key}' contains forbidden control characters.`);
+		}
+	}
+};
+
 // Map a raw settings to a UI settings
 const convertRawSettingsToUISettings = (rawSettings) => {
 	let directTrustLocation = '';
@@ -257,4 +284,6 @@ module.exports = {
 	getModeConfig: getModeConfig,
 	convertToUISettings: convertRawSettingsToUISettings,
 	convertToRawSettings: convertUISettingsToRawSettings,
+	preparePropertyLine: preparePropertyLine,
+	validateUISettings: validateUISettings,
 };
