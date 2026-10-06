@@ -21,9 +21,6 @@ import static org.mockito.Mockito.verify;
 import java.security.SignatureException;
 import java.util.UUID;
 
-import jakarta.jms.JMSException;
-import jakarta.jms.Message;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.DisplayName;
@@ -36,7 +33,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import ch.post.it.evoting.controlcomponent.process.CcmjElectionKeysService;
 import ch.post.it.evoting.controlcomponent.protocol.tally.mixonline.VerifyMixDecOnlineService;
-import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.cryptoprimitives.collection.ImmutableList;
 import ch.post.it.evoting.cryptoprimitives.signing.SignatureKeystore;
 import ch.post.it.evoting.domain.tally.MixDecryptOnlineRequestPayload;
@@ -79,7 +75,7 @@ class MixDecryptProcessorCC1ITCase extends MixDecryptProcessorTestBase {
 
 	@Test
 	@DisplayName("a mixDecryptOnlineRequestPayload correctly mixes")
-	void request() throws SignatureException, JMSException {
+	void request() throws SignatureException {
 		// Request payload.
 		final MixDecryptOnlineRequestPayload mixDecryptOnlineRequestPayload = new MixDecryptOnlineRequestPayload(ELECTION_EVENT_ID, ballotBoxIdToMix,
 				NODE_ID_1, controlComponentVotesHashPayloads, ImmutableList.emptyList());
@@ -97,10 +93,10 @@ class MixDecryptProcessorCC1ITCase extends MixDecryptProcessorTestBase {
 		});
 
 		// Collects the response of the processor.
-		final Message responseMessage = jmsTemplate.receive(VOTING_SERVER_ADDRESS);
+		final ReceivedMessage responseMessage = receiveMessage(VOTING_SERVER_ADDRESS);
 
 		assertNotNull(responseMessage);
-		assertEquals(correlationId, responseMessage.getJMSCorrelationID());
+		assertEquals(correlationId, responseMessage.correlationId());
 
 		verify(mixDecryptProcessor, after(5000).times(1)).onRequest(any());
 		verify(mixDecryptService).performMixDecOnline(any(), any(), any(), any());
@@ -108,7 +104,7 @@ class MixDecryptProcessorCC1ITCase extends MixDecryptProcessorTestBase {
 		verify(signatureKeystoreService, times(2)).generateSignature(any(), any());
 
 		// Saves the response so the next nodes can use it.
-		addResponseMessage(NODE_ID_1, ELECTION_EVENT_ID, ballotBoxIdToMix, new ImmutableByteArray(responseMessage.getBody(byte[].class)));
+		addResponseMessage(NODE_ID_1, ELECTION_EVENT_ID, ballotBoxIdToMix, responseMessage.body());
 	}
 
 }

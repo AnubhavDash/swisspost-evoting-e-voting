@@ -16,8 +16,10 @@ import java.util.Optional;
 
 import com.github.dockerjava.api.command.CreateContainerCmd;
 import jakarta.annotation.PostConstruct;
+import jakarta.jms.Destination;
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
+import jakarta.jms.MessageConsumer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.slf4j.Logger;
@@ -37,6 +39,7 @@ import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.images.builder.ImageFromDockerfile;
 import org.testcontainers.utility.MountableFile;
 
+import ch.post.it.evoting.cryptoprimitives.collection.ImmutableByteArray;
 import ch.post.it.evoting.domain.multitenancy.TenantConstants;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
 import ch.post.it.evoting.evotinglibraries.multitenancy.multitenancy.TenantService;
@@ -97,7 +100,7 @@ public abstract class ArtemisSupport {
 
 	@DynamicPropertySource
 	static void setup(final DynamicPropertyRegistry registry) {
-		final String additionalOptions = "?ha=true&minLargeMessageSize=5242880";
+		final String additionalOptions = "?ha=true";
 		final String brokerUrl = String.format("tcp://%s:%d%s",
 				artemisContainer.getHost(),
 				artemisContainer.getMappedPort(61616),
@@ -128,6 +131,24 @@ public abstract class ArtemisSupport {
 				LOGGER.debug("Queue is empty. [queue: {}]", queue);
 			}
 		}
+	}
+
+	// Reads the body while the session is still open, as Artemis streams the body of large messages lazily. Returns null on timeout.
+	protected ReceivedMessage receiveMessage(final String destinationName) {
+		return jmsTemplate.execute(session -> {
+			final Destination destination = jmsTemplate.getDestinationResolver()
+					.resolveDestinationName(session, destinationName, jmsTemplate.isPubSubDomain());
+			try (final MessageConsumer consumer = session.createConsumer(destination)) {
+				final Message message = consumer.receive(jmsTemplate.getReceiveTimeout());
+				if (message == null) {
+					return null;
+				}
+				return new ReceivedMessage(message.getJMSCorrelationID(), new ImmutableByteArray(message.getBody(byte[].class)));
+			}
+		}, true);
+	}
+
+	protected record ReceivedMessage(String correlationId, ImmutableByteArray body) {
 	}
 
 }

@@ -21,9 +21,6 @@ import static org.mockito.Mockito.verify;
 import java.security.SignatureException;
 import java.util.UUID;
 
-import jakarta.jms.JMSException;
-import jakarta.jms.Message;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.DisplayName;
@@ -86,7 +83,7 @@ class MixDecryptProcessorCC3ITCase extends MixDecryptProcessorTestBase {
 
 	@Test
 	@DisplayName("a mixDecryptOnlineRequestPayload correctly mixes")
-	void request() throws SignatureException, JMSException {
+	void request() throws SignatureException {
 		doReturn(true).when(signatureKeystoreService).verifySignature(any(), any(), any(), any());
 
 		final MixDecryptResponse mixDecryptResponseNode1 = getResponseMessage(1);
@@ -124,10 +121,10 @@ class MixDecryptProcessorCC3ITCase extends MixDecryptProcessorTestBase {
 		});
 
 		// Collects the response of the processor.
-		final Message responseMessage = jmsTemplate.receive(VOTING_SERVER_ADDRESS);
+		final ReceivedMessage responseMessage = receiveMessage(VOTING_SERVER_ADDRESS);
 
 		assertNotNull(responseMessage);
-		assertEquals(correlationId, responseMessage.getJMSCorrelationID());
+		assertEquals(correlationId, responseMessage.correlationId());
 
 		verify(mixDecryptProcessor, after(5000).times(1)).onRequest(any());
 		verify(mixDecryptService).performMixDecOnline(any(), any(), any(), any());
@@ -136,7 +133,7 @@ class MixDecryptProcessorCC3ITCase extends MixDecryptProcessorTestBase {
 		verify(signatureKeystoreService, times(2)).generateSignature(any(), any());
 
 		// Saves the response so the next nodes can use it.
-		addResponseMessage(NODE_ID_3, payloadElectionEventId, ballotBoxIdToMix, new ImmutableByteArray(responseMessage.getBody(byte[].class)));
+		addResponseMessage(NODE_ID_3, payloadElectionEventId, ballotBoxIdToMix, responseMessage.body());
 	}
 
 }

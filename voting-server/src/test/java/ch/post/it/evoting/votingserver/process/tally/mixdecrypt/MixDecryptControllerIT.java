@@ -31,8 +31,6 @@ import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 
-import jakarta.jms.JMSException;
-import jakarta.jms.Message;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -340,28 +338,17 @@ class MixDecryptControllerIT extends ArtemisSupport {
 
 			// Wait for request
 			final String queueName = CONTROL_COMPONENT_QUEUE + nodeId;
-			final Message requestMessage = jmsTemplate.receive(queueName);
+			final ReceivedMessage requestMessage = receiveMessage(queueName);
 
 			LOGGER.debug("Message[nodeId: {}, queueName: {}]: {}", nodeId, queueName, requestMessage);
 
 			// Check request
 			assertNotNull(requestMessage);
 
-			final String correlationId;
-			try {
-				correlationId = requestMessage.getJMSCorrelationID();
-			} catch (final JMSException e) {
-				throw new RuntimeException(e);
-			}
+			final String correlationId = requestMessage.correlationId();
 			assertNotNull(correlationId);
 
-			final byte[] body;
-			try {
-				body = requestMessage.getBody(byte[].class);
-				assertNotNull(body);
-			} catch (final JMSException e) {
-				throw new RuntimeException(e);
-			}
+			final byte[] body = requestMessage.body().elements();
 			LOGGER.debug("Message received. [correlationId: {}]", correlationId);
 
 			// Create response
