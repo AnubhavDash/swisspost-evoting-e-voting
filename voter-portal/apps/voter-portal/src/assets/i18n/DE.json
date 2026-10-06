@@ -265,7 +265,7 @@
     "listandcandidates.writein.invalidformat": "Das Format der Eingabe ist ungültig.",
     "listandcandidates.writein.invalidformat.seeinfo": "Nähere Informationen zum Eingabeformat für andere wählbare Personen.",
     "listandcandidates.writein.atmandatelimit": "Es sind bereits {{limit}} Kandidierende ausgewählt. Bitte entfernen Sie zuerst eine Person, um eine weitere hinzuzufügen.",
-    "listandcandidates.writein.notinprimary": "Kandidierende ist nicht in der zugehörigen Hauptwahl ausgewählt.",
+    "listandcandidates.notinprimary": "Kandidierende ist nicht in der zugehörigen Hauptwahl ausgewählt.",
     "listandcandidates.writein.notinprimaryandnotimplicit": "Kandidierende ist nicht in der zugehörigen Hauptwahl ausgewählt und entspricht auch nicht einer bereits gewählten Kandidatin oder Kandidaten:",
     "listandcandidates.writein.contest.invalidcharacters": "Manche Texte enthalten ungültige Zeichen oder ein ungültiges Format. Bitte überprüfen Sie die unten markierten Optionen und verwenden Sie stattdessen gültige Zeichen oder ein gültiges Format. Prüfen Sie die angezeigten Fehlermeldungen für weitere Informationen",
     "listandcandidates.instructions.howtousewriteins": "Wie kann ich Kandidierenden wählen, die nicht auf dem Wahlzettel stehen?",

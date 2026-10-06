@@ -263,7 +263,7 @@
     "listandcandidates.writein.invalidformat": "The write-in has an incorrect format.",
     "listandcandidates.writein.invalidformat.seeinfo": "More information about write-in format.",
     "listandcandidates.writein.atmandatelimit": "{{limit}} candidates are already selected. Please remove a person first to add another one.",
-    "listandcandidates.writein.notinprimary": "The write-in has no corresponding selection in the primary election.",
+    "listandcandidates.notinprimary": "The candidate has no corresponding selection in the primary election.",
     "listandcandidates.writeinadded.screenreader": "You have just added a write-in candidate.",
     "listandcandidates.writeinremoved.screenreader": "You have just removed the following write-in:",
     "listandcandidates.writein.notinprimaryandnotimplicit": "The write-in has no corresponding selection in the primary election and does not correspond to any already elected candidate:",

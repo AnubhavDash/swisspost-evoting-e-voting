@@ -265,7 +265,7 @@
     "listandcandidates.writein.invalidformat": "Il format da l’endataziun n’è betg correct.",
     "listandcandidates.writein.invalidformat.seeinfo": "Dapli infurmaziuns davart il format da l’endataziun.",
     "listandcandidates.writein.atmandatelimit": "{{limit}} persunas èn gia selecziunads. Allontanai per plaschair ina persuna per emprima per agiuntar in’autra.",
-    "listandcandidates.writein.notinprimary": "La persuna n’è betg elegìda en l’elecziun principala respectiva.",
+    "listandcandidates.notinprimary": "La persuna n’è betg elegìda en l’elecziun principala respectiva.",
     "listandcandidates.writein.notinprimaryandnotimplicit": "La persuna n’è betg elegìda en l’elecziun principala respectiva e na correspunda er betg ad ina persuna gia tschernì:",
     "listandcandidates.writein.contest.invalidcharacters": "Tscherts texts cuntegnan segns nunvalaivels u èn scrits en in format nunvalaivel. Guardai p.pl. las opziuns marcadas sutvart ed utilisai segns valaivels ed in format valaivel. Controllai il messadi d’errur per dapli infurmaziuns",
     "listandcandidates.instructions.howtousewriteins": "Co poss jau eleger persunas che n’èn betg sin la glista?",

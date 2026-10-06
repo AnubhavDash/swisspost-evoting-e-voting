@@ -44,7 +44,8 @@ describe('WriteInSelectorComponent', () => {
 
     it('should render a selected write-in', () => {
         expect(getCheckbox().checked).toBe(true);
-        expect(getCheckbox().disabled).toBe(false);
+        expect(getCheckbox().classList.contains('disabled')).toBe(false);
+        expect(getCheckbox().getAttribute('disabled')).toBeNull();
     });
 
     it('should disable unselected write-ins at mandate limit', () => {
@@ -53,7 +54,8 @@ describe('WriteInSelectorComponent', () => {
         fixture.detectChanges();
 
         expect(getCheckbox().checked).toBe(false);
-        expect(getCheckbox().disabled).toBe(true);
+        expect(getCheckbox().classList.contains('disabled')).toBe(true);
+        expect(getCheckbox().getAttribute('disabled')).toBeDefined();
     });
 
     it('should render a selected readonly write-in', () => {

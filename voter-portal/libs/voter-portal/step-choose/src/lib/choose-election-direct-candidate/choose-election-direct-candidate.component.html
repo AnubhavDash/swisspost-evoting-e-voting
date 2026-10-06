@@ -5,8 +5,8 @@
         class="form-check-input"
         [ngModel]="isSelected()"
         [ngModelOptions]="{ standalone: true }"
-        [class.disabled]="this.isDisabled()"
-        [aria-disabled]="this.isDisabled()"
+        [class.disabled]="isDisabled()"
+        [aria-disabled]="isDisabled()"
         (click)="emit($event)"
         (keydown.enter)="emit($event)"
     />
@@ -38,18 +38,3 @@
         </p>
     }
 </vp-answer>
-
-@if (showAlert()) {
-    <div class="fixed-bottom fixed-bottom d-flex justify-content-center">
-        <p role="alert" class="alert alert-warning d-flex align-items-center mb-4">
-            <vp-icon name="exclamation-circle" class="flex-shrink-0 me-2" />
-
-            @if (this.isAtMandateLimit()) {
-                @let limit = electionInformation().emptyList.emptyPositions.length;
-                {{ 'listandcandidates.atmandatelimit' | translate: { limit } }}
-            } @else {
-                {{ 'listandcandidates.writein.notinprimary' | translate }}
-            }
-        </p>
-    </div>
-}

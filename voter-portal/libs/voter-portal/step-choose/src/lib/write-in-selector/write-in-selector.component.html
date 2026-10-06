@@ -15,11 +15,14 @@
             <input
                 [attr.aria-describedby]="isReadonly() ? readonlyMessageId : null"
                 [checked]="isReadonly() || isSelected()"
-                [disabled]="isReadonly() || (isDisabled() && !isSelected())"
+                [disabled]="isReadonly()"
+                [class.disabled]="isDisabled()"
+                [aria-disabled]="isDisabled()"
                 [id]="checkboxId"
                 class="form-check-input"
                 type="checkbox"
-                (change)="toggled.emit($any($event.target).checked)"
+                (click)="emit($event)"
+                (keydown.enter)="emit($event)"
             />
         }
 

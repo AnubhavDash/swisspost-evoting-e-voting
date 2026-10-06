@@ -9,15 +9,8 @@
                 {{ electionInformation().election.electionDescription | translateText }}
             </span>
             @if (filledPositionCount() !== undefined) {
-                <small class="accordion-subtitle fs-6 fw-normal">
-                    {{
-                        'choose.candidates.subtitle'
-                            | translate
-                                : {
-                                      filledPositionCount: filledPositionCount(),
-                                      numberOfMandates: numberOfMandates(),
-                                  }
-                    }}
+                <small aria-hidden="true" class="accordion-subtitle fs-6 fw-normal">
+                    <ng-container [ngTemplateOutlet]="accordionSubtitle" />
                 </small>
             }
         </span>
@@ -30,6 +23,23 @@
     }
 
     <ng-container body>
+        @if (filledPositionCount() !== undefined) {
+            <output aria-live="polite" class="visually-hidden">
+                <ng-container [ngTemplateOutlet]="accordionSubtitle" />
+            </output>
+        }
+
+        <ng-template #accordionSubtitle>
+            {{
+                'choose.candidates.subtitle'
+                    | translate
+                        : {
+                              filledPositionCount: filledPositionCount(),
+                              numberOfMandates: numberOfMandates(),
+                          }
+            }}
+        </ng-template>
+
         <ng-content select="[instructions]" />
 
         <div class="election">

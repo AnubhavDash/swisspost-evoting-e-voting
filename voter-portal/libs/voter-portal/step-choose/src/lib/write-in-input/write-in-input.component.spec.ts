@@ -231,7 +231,7 @@ describe('WriteInInputComponent', () => {
 
         const alert = fixture.debugElement.query(By.css('p.text-warning'));
 
-        expect(alert.nativeElement.textContent).toContain('listandcandidates.writein.notinprimary');
+        expect(alert.nativeElement.textContent).toContain('listandcandidates.notinprimary');
     });
 
     it('should render the implicit write-ins in the primary-election message', () => {

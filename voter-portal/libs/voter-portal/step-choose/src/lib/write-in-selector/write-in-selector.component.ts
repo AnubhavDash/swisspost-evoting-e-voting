@@ -41,9 +41,11 @@ export class WriteInSelectorComponent {
     readonly checkboxId = `write-in-selector-${nextId++}`;
 
     readonly isDisabled = computed(() => {
+        if (this.isSelected()) return false;
+        if (this.isAtMandateLimit()) return true;
+
         const allowedWriteIns = this.allowedWriteIns();
-        const isWriteInAllowed = !allowedWriteIns || allowedWriteIns.has(this.writeIn());
-        return this.isAtMandateLimit() || !isWriteInAllowed;
+        return allowedWriteIns && !allowedWriteIns.has(this.writeIn());
     });
 
     async deleteWriteIn(): Promise<void> {
@@ -56,5 +58,13 @@ export class WriteInSelectorComponent {
         el.classList.remove('candidate-exit-animated');
         el.removeAttribute('inert');
         this.deleted.emit();
+    }
+
+    emit(e: Event) {
+        if (this.isDisabled()) {
+            e.preventDefault();
+        }
+
+        this.toggled.emit(!this.isSelected());
     }
 }

@@ -265,7 +265,7 @@
     "listandcandidates.writein.invalidformat": "Le format du vote manuscrit est incorrect.",
     "listandcandidates.writein.invalidformat.seeinfo": "Informations complémentaires sur le format du vote manuscrit.",
     "listandcandidates.writein.atmandatelimit": "{{limit}} personnes sont déjà sélectionnées. Veuillez d’abord supprimer une personne pour en ajouter une autre.",
-    "listandcandidates.writein.notinprimary": "La personne n’est pas sélectionnée dans l’élection principale associée.",
+    "listandcandidates.notinprimary": "La personne n’est pas sélectionnée dans l’élection principale associée.",
     "listandcandidates.writein.notinprimaryandnotimplicit": "La personne n’est pas sélectionnée dans l’élection principale correspondante et ne correspond pas non plus à une personne déjà élue :",
     "listandcandidates.writein.contest.invalidcharacters": "Certains textes contiennent une série de caractères ou un format non valide. Veuillez vérifier les options en surbrillance ci-dessous et utiliser des caractères et un format valides. Veuillez contrôler les erreurs affichées au-dessus de chaque entrée pour plus de détails.",
     "listandcandidates.instructions.howtousewriteins": "Comment puis-je voter pour une personne qui ne figure pas sur le bulletin de vote ?",

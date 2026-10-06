@@ -17,6 +17,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '@vp/shared-ui-components';
 import {
     AccordionElectionComponent,
     ElectionCandidateGroupDirective,
@@ -46,6 +48,8 @@ import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector
         ChooseElectionDirectCandidate,
         WriteInInputComponent,
         WriteInSelectorComponent,
+        IconComponent,
+        TranslatePipe,
     ],
 })
 export class ChooseElectionDirect implements OnInit {
@@ -62,6 +66,7 @@ export class ChooseElectionDirect implements OnInit {
     private readonly electionInformationAnswers = signal<ElectionInformationAnswers | null>(null);
 
     readonly writeInOptions = signal<{ text: string; selected: boolean }[]>([]);
+    readonly alertPosition = signal<{ x: number; y: number } | null>(null);
 
     readonly candidateById = computed(() =>
         this.electionInformation().candidates.reduce((map, candidate) => {
@@ -114,6 +119,29 @@ export class ChooseElectionDirect implements OnInit {
                 }
             });
         });
+
+        effect(onCleanup => {
+            if (!this.alertPosition()) return;
+
+            const dismiss = () => this.alertPosition.set(null);
+
+            const options = { capture: true, passive: true };
+            const interactionTimer = setTimeout(() => {
+                document.addEventListener('click', dismiss, options);
+                document.addEventListener('scroll', dismiss, options);
+                document.addEventListener('keydown', dismiss, options);
+            });
+
+            const autoDismissTimer = setTimeout(dismiss, 10_000);
+
+            onCleanup(() => {
+                clearTimeout(interactionTimer);
+                clearTimeout(autoDismissTimer);
+                document.removeEventListener('click', dismiss, options);
+                document.removeEventListener('scroll', dismiss, options);
+                document.removeEventListener('keydown', dismiss, options);
+            });
+        });
     }
 
     ngOnInit(): void {
@@ -135,6 +163,8 @@ export class ChooseElectionDirect implements OnInit {
     }
 
     toggleCandidate(candidate: Candidate, shouldSelect: boolean): void {
+        if (this.isAtMandateLimit() && shouldSelect) return;
+
         const { chosenCandidates } = this.electionInformationForm.controls;
 
         const candidateId = candidate.candidateIdentification;
@@ -151,6 +181,8 @@ export class ChooseElectionDirect implements OnInit {
     }
 
     toggleWriteIn(index: number, shouldSelect: boolean): void {
+        if (this.isAtMandateLimit() && shouldSelect) return;
+
         this.writeInOptions.update(options =>
             options.map((option, i) =>
                 i === index ? { ...option, selected: shouldSelect } : option,
@@ -177,6 +209,23 @@ export class ChooseElectionDirect implements OnInit {
         this.writeInInput()?.setValue(writeIn?.text);
 
         this.removeWriteInOption(index);
+    }
+
+    showAlert(event: PointerEvent): void {
+        const selector =
+            event.target instanceof HTMLElement &&
+            event.target.closest('vp-choose-election-direct-candidate, vp-write-in-selector');
+        if (!selector || !selector.querySelector('input:is(:disabled, .disabled)')) return;
+
+        if (event.clientX && event.clientY) {
+            this.alertPosition.set({ x: event.clientX, y: event.clientY });
+        } else {
+            const rect = selector.getBoundingClientRect();
+            this.alertPosition.set({
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+            });
+        }
     }
 
     private removeDisallowedWriteIns(allowedWriteIns: Set<string>): void {

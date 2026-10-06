@@ -98,7 +98,7 @@
                         </button>
                     } @else if ('notSelectedInPrimary' in errors) {
                         @if (implicitWriteInCandidates().length === 0) {
-                            {{ 'listandcandidates.writein.notinprimary' | translate }}
+                            {{ 'listandcandidates.notinprimary' | translate }}
                         } @else {
                             {{ 'listandcandidates.writein.notinprimaryandnotimplicit' | translate }}
                             {{ implicitWriteInCandidates().join(', ') }}.

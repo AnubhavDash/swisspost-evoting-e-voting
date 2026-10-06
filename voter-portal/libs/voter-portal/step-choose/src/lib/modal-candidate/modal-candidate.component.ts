@@ -10,7 +10,7 @@ import {
     inject,
     signal,
     viewChild,
-    WritableSignal
+    WritableSignal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -176,6 +176,8 @@ export class ModalCandidateComponent implements AfterContentInit {
     }
 
     toggleWriteIn(index: number, shouldSelect: boolean): void {
+        if (this.isSelectionFull() && shouldSelect) return;
+
         this.writeInOptions.update(options =>
             options.map((option, i) =>
                 i === index ? { ...option, selected: shouldSelect } : option,

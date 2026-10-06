@@ -265,7 +265,7 @@
     "listandcandidates.writein.invalidformat": "Il formato del write-in è errato.",
     "listandcandidates.writein.invalidformat.seeinfo": "Maggiori informazioni sul formato del write-in.",
     "listandcandidates.writein.atmandatelimit": "Sono già selezionate {{limit}} persone. Si prega di rimuovere prima una persona per aggiungerne un’altra.",
-    "listandcandidates.writein.notinprimary": "La persona non viene selezionata nell’elezione principale associata.",
+    "listandcandidates.notinprimary": "La persona non viene selezionata nell’elezione principale associata.",
     "listandcandidates.writein.notinprimaryandnotimplicit": "La persona non viene selezionata nell’elezione principale associata e non corrisponde a una persona già eletta:",
     "listandcandidates.writein.contest.invalidcharacters": "Alcuni testi contengono un set di caratteri o un formato non validi. La preghiamo di rivedere le opzioni evidenziate qui sotto e di usare dei caratteri validi e un formato valido. Vedere gli errori visualizzati sopra ogni campo per maggiori dettagli",
     "listandcandidates.instructions.howtousewriteins": "Come posso usare gli write-in?",

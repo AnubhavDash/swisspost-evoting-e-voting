@@ -3,29 +3,29 @@
  */
 import { NgTemplateOutlet } from '@angular/common';
 import {
-	Component,
-	TemplateRef,
-	computed,
-	contentChild,
-	contentChildren,
-	inject,
-	input,
-	output,
-	WritableSignal,
-	signal,
+    Component,
+    TemplateRef,
+    WritableSignal,
+    computed,
+    contentChild,
+    contentChildren,
+    inject,
+    input,
+    output,
+    signal,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
-	AccordionComponent,
-	DynamicHeadingComponent,
-	IconComponent,
+    AccordionComponent,
+    DynamicHeadingComponent,
+    IconComponent,
 } from '@vp/shared-ui-components';
 import {
-	ElectionInformation,
-	EmptyPosition,
-	SortByPipe,
-	TranslateTextPipe,
+    ElectionInformation,
+    EmptyPosition,
+    SortByPipe,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { ABSTENTION_INFO } from '../presentation-group/abstention-info.token';
 import { ElectionCandidateGroupDirective } from './election-candidate-group.directive';

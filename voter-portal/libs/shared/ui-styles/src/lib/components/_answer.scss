@@ -31,8 +31,13 @@ vp-answer {
     }
 
     &:not(.readonly):where(:has(input:is(.disabled, :disabled))) {
-        input {
-            background-color: app.$gray-200;
+        input,
+        input:active,
+        input:focus {
+            background-color: app.$input-disabled-bg;
+            border: app.$form-check-input-border;
+            opacity: app.$form-check-input-disabled-opacity;
+            filter: unset;
         }
     }
 
