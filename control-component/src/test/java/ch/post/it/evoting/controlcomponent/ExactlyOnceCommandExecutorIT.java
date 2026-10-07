@@ -3,9 +3,6 @@
  */
 package ch.post.it.evoting.controlcomponent;
 
-import static ch.post.it.evoting.domain.multitenancy.TenantConstants.TEST_TENANT_ID;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,6 +14,10 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import static ch.post.it.evoting.domain.multitenancy.TenantConstants.TEST_TENANT_ID;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.ID_LENGTH;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
+
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -25,6 +26,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Function;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.common.base.Throwables;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -35,10 +39,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
-
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.google.common.base.Throwables;
+import tools.jackson.databind.json.JsonMapper;
 
 import ch.post.it.evoting.controlcomponent.commandmessaging.CommandId;
 import ch.post.it.evoting.controlcomponent.commandmessaging.CommandService;
@@ -56,8 +57,6 @@ import ch.post.it.evoting.cryptoprimitives.math.Random;
 import ch.post.it.evoting.cryptoprimitives.math.RandomFactory;
 import ch.post.it.evoting.evotinglibraries.domain.UUIDGenerator;
 import ch.post.it.evoting.evotinglibraries.domain.common.ContextHolder;
-
-import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest
 @ContextConfiguration(initializers = TestKeyStoreInitializer.class)
@@ -206,7 +205,7 @@ class ExactlyOnceCommandExecutorIT {
 				.build();
 		final ImmutableByteArray responseBytes1 = assertDoesNotThrow(() -> processor.process(task));
 
-		verify(commandService, times(1)).save(any(), any(), any(), any(), any(), any());
+		verify(commandService, times(1)).save(any(), any(), any(), any(), any());
 		assertTrue(commandService.findIdenticalCommand(commandId).isPresent());
 		assertEquals(jsonMapper.writeValueAsString(testPayload), new String(responseBytes1.elements()));
 
@@ -316,8 +315,8 @@ class ExactlyOnceCommandExecutorIT {
 				.contains("ERROR: duplicate key value violates unique constraint \"command_uk\""));
 
 		// Verify save was indeed called for both commands.
-		verify(commandService).save(eq(commandId), any(), any(), any(), any(), any());
-		verify(commandService).save(eq(differentCommandId), any(), any(), any(), any(), any());
+		verify(commandService).save(eq(commandId), any(), any(), any(), any());
+		verify(commandService).save(eq(differentCommandId), any(), any(), any(), any());
 
 		// Exactly one command must be present.
 		final boolean commandPresent = commandService.findIdenticalCommand(commandId).isPresent();

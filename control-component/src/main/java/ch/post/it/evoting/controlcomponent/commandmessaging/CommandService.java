@@ -23,18 +23,16 @@ public class CommandService {
 	}
 
 	public CommandEntity save(final CommandId commandId, final ImmutableByteArray requestPayloadHash, final Instant requestTimestamp,
-			final ImmutableByteArray responsePayloadHash, final ImmutableByteArray responsePayload, final Instant responseTimestamp) {
+			final ImmutableByteArray responsePayloadHash, final Instant responseTimestamp) {
 		checkNotNull(commandId);
 		checkNotNull(requestPayloadHash);
 		checkNotNull(responsePayloadHash);
-		checkNotNull(responsePayload);
 
 		final CommandEntity commandEntity = CommandEntity.builder()
 				.commandId(commandId)
 				.requestPayloadHash(requestPayloadHash)
 				.requestTimestamp(requestTimestamp)
 				.responsePayloadHash(responsePayloadHash)
-				.responsePayload(responsePayload)
 				.responseTimestamp(responseTimestamp)
 				.build();
 		return commandRepository.save(commandEntity);

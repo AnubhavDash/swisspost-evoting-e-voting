@@ -3,15 +3,16 @@
  */
 package ch.post.it.evoting.controlcomponent.process.tally.disputeresolver;
 
-import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
-import static ch.post.it.evoting.domain.multitenancy.TenantConstants.TEST_TENANT_ID;
-import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
+
+import static ch.post.it.evoting.cryptoprimitives.hashing.HashFactory.createHash;
+import static ch.post.it.evoting.domain.multitenancy.TenantConstants.TEST_TENANT_ID;
+import static ch.post.it.evoting.evotinglibraries.domain.common.Constants.TENANT_ID;
 
 import java.security.SecureRandom;
 import java.security.SignatureException;
@@ -277,7 +278,7 @@ class DisputeResolverUpdateServiceIT {
 		final byte[] randomHashBytes = new byte[32];
 		new SecureRandom().nextBytes(randomHashBytes);
 		final ImmutableByteArray randomHash = new ImmutableByteArray(randomHashBytes);
-		commandService.save(getMixnetInitialCiphertextsCommandId(bbId), randomHash, Instant.now(), randomHash, randomHash, Instant.now());
+		commandService.save(getMixnetInitialCiphertextsCommandId(bbId), randomHash, Instant.now(), randomHash, Instant.now());
 	}
 
 	private DisputeResolverResolvedConfirmedVotesPayload signedPayload(final ImmutableList<ResolvedConfirmedVote> resolvedConfirmedVotes) {

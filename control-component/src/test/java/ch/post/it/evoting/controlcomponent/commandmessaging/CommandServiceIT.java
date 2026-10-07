@@ -64,10 +64,9 @@ class CommandServiceIT {
 
 		final ImmutableByteArray requestPayloadHash = new ImmutableByteArray(requestPayloadHashBytes);
 		final ImmutableByteArray responsePayloadHash = new ImmutableByteArray(responsePayloadHashBytes);
-		final ImmutableByteArray responsePayload = new ImmutableByteArray(responsePayloadBytes);
 
-		commandService.save(commandIdOneNodeOne, requestPayloadHash, Instant.now(), responsePayloadHash, responsePayload, Instant.now());
-		commandService.save(commandIdOneNodeTwo, requestPayloadHash, Instant.now(), responsePayloadHash, responsePayload, Instant.now());
+		commandService.save(commandIdOneNodeOne, requestPayloadHash, Instant.now(), responsePayloadHash, Instant.now());
+		commandService.save(commandIdOneNodeTwo, requestPayloadHash, Instant.now(), responsePayloadHash, Instant.now());
 	}
 
 	@Test
