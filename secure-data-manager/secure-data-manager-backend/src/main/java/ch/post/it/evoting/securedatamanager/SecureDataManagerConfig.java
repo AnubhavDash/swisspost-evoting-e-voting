@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -257,6 +258,15 @@ public class SecureDataManagerConfig {
 	@Bean
 	ExecutorService singleThreadExecutorService() {
 		return Executors.newSingleThreadExecutor();
+	}
+
+	@Bean(destroyMethod = "shutdownNow")
+	ScheduledExecutorService taskProgressScheduler() {
+		return Executors.newSingleThreadScheduledExecutor(runnable -> {
+			final Thread thread = new Thread(runnable, "task-progress-sse");
+			thread.setDaemon(true);
+			return thread;
+		});
 	}
 
 	@Bean
