@@ -3,6 +3,6 @@
  */
 
 export interface PrintInfo {
-  outputFolder: string;
-  filename: string;
+    outputFolder: string;
+    filename: string;
 }

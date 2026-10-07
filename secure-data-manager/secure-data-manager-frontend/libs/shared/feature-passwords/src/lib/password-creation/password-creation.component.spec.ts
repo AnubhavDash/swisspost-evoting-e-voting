@@ -2,13 +2,12 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
-import { MockComponent, MockModule } from 'ng-mocks';
+import { MockComponent } from 'ng-mocks';
 import { PasswordCreationComponent } from './password-creation.component';
 import { BoardMembersComponent } from '../board-members/board-members.component';
 import { FormBuilder } from '@angular/forms';
 import { PolicyComponent } from '@sdm/shared-ui-components';
-import { MockBoardMember, RandomArray } from '@sdm/shared-util-testing';
+import { MockBoardMember, provideTestTranslate, RandomArray } from '@sdm/shared-util-testing';
 import { DebugElement } from '@angular/core';
 import { PasswordValidators } from './password.validators';
 import { By } from '@angular/platform-browser';
@@ -24,11 +23,10 @@ describe('PasswordCreationComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 PasswordCreationComponent,
-                MockModule(TranslateModule),
                 MockComponent(BoardMembersComponent),
                 MockComponent(PolicyComponent),
             ],
-            providers: [FormBuilder],
+            providers: [FormBuilder, provideTestTranslate()],
         }).compileComponents();
 
         fixture = TestBed.createComponent(PasswordCreationComponent);

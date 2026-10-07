@@ -6,31 +6,31 @@
 @use '../bootstrap-overrides' as app;
 
 .card {
-	&-header {
-		border: none;
-	}
+    &-header {
+        border: none;
+    }
 
-	&-header,
-	&-title {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: map.get(app.$spacers, 2);
-	}
+    &-header,
+    &-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: map.get(app.$spacers, 2);
+    }
 
-	&-header > &-title {
-		margin: 0;
-		font-weight: app.$font-weight-bold;
-	}
+    &-header > &-title {
+        margin: 0;
+        font-weight: app.$font-weight-bold;
+    }
 }
 
 .legal-card {
-	border-radius: app.$border-radius;
-	border: app.$border-width app.$border-style app.$border-color;
-	padding: 1rem;
+    border-radius: app.$border-radius;
+    border: app.$border-width app.$border-style app.$border-color;
+    padding: 1rem;
 }
 
 .legal-card-highlight {
-	background-color: app.$bg-primary-subtle;
+    background-color: app.$bg-primary-subtle;
 }

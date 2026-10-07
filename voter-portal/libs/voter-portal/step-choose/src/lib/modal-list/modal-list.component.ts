@@ -11,6 +11,7 @@ import {
     OnInit,
     signal,
     viewChild,
+    ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -33,6 +34,7 @@ import { ModalListSelectorComponent } from '../modal-list-selector/modal-list-se
     selector: 'vp-modal-list',
     templateUrl: './modal-list.component.html',
     providers: [TranslateTextPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         FormsModule,
         IconComponent,

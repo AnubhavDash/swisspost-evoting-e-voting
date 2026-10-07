@@ -2,7 +2,15 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, TemplateRef, viewChild } from '@angular/core';
+import {
+    Component,
+    computed,
+    inject,
+    input,
+    TemplateRef,
+    viewChild,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { ACCORDION_STATE, DynamicHeadingComponent, HEADING_LEVEL } from '@vp/shared-ui-components';
 import { PresentationGroup, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { ABSTENTION_INFO } from './abstention-info.token';
@@ -42,6 +50,7 @@ import { ABSTENTION_INFO } from './abstention-info.token';
             },
         },
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslateTextPipe, DynamicHeadingComponent, NgTemplateOutlet],
 })
 export class PresentationGroupComponent {

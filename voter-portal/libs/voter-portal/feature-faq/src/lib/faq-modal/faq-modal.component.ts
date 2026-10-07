@@ -1,25 +1,25 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterViewInit, Component, inject } from '@angular/core';
+import { AfterViewInit, Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
-	NgbAccordionBody,
-	NgbAccordionButton,
-	NgbAccordionCollapse,
-	NgbAccordionDirective,
-	NgbAccordionHeader,
-	NgbAccordionItem,
-	NgbAccordionToggle,
-	NgbActiveModal,
-	NgbCollapse,
+    NgbAccordionBody,
+    NgbAccordionButton,
+    NgbAccordionCollapse,
+    NgbAccordionDirective,
+    NgbAccordionHeader,
+    NgbAccordionItem,
+    NgbAccordionToggle,
+    NgbActiveModal,
+    NgbCollapse,
 } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TranslationListDirective } from '@vp/voter-portal-ui-directives';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
 import {
-	ExtendedAuthenticationFactorType,
-	FAQSection,
-	FAQSectionContent,
+    ExtendedAuthenticationFactorType,
+    FAQSection,
+    FAQSectionContent,
 } from '@vp/voter-portal-util-types';
 import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { Observable } from 'rxjs';
@@ -34,6 +34,7 @@ import { Observable } from 'rxjs';
             }
         `,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         NgbAccordionDirective,
         NgbAccordionItem,

@@ -3,23 +3,23 @@
   -->
 
 <vp-accordion-election
-	[electionInformation]="electionInformation()"
-	[candidateSortEnabled]="true"
-	[selectedCandidatesCount]="selectedCandidatesCount"
-	[sortedEmptyPositions]="sortedEmptyPositions()"
-	(candidateSortChanged)="onCandidateSortChanged($event)"
+    [electionInformation]="electionInformation()"
+    [candidateSortEnabled]="true"
+    [selectedCandidatesCount]="selectedCandidatesCount"
+    [sortedEmptyPositions]="sortedEmptyPositions()"
+    (candidateSortChanged)="onCandidateSortChanged($event)"
 >
-	<ng-template #listTemplate>
-		<vp-answer-list
-			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation()"
-		/>
-	</ng-template>
-	<ng-template #positionTemplate let-emptyPosition="emptyPosition">
-		<vp-answer-candidate
-			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation()"
-			[emptyPosition]="emptyPosition"
-		/>
-	</ng-template>
+    <ng-template #listTemplate>
+        <vp-answer-list
+            [electionInformationAnswers]="electionInformationAnswers"
+            [electionInformation]="electionInformation()"
+        />
+    </ng-template>
+    <ng-template #positionTemplate let-emptyPosition="emptyPosition">
+        <vp-answer-candidate
+            [electionInformationAnswers]="electionInformationAnswers"
+            [electionInformation]="electionInformation()"
+            [emptyPosition]="emptyPosition"
+        />
+    </ng-template>
 </vp-accordion-election>

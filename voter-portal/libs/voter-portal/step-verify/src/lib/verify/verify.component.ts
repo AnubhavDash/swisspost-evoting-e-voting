@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, computed, inject, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
@@ -41,6 +41,7 @@ import { VerifyVoteQuestionComponent } from '../verify-vote-question/verify-vote
     selector: 'vp-verify',
     templateUrl: './verify.component.html',
     providers: [provideHeadingLevel(4)],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         IconComponent,
         AccordionVoteComponent,

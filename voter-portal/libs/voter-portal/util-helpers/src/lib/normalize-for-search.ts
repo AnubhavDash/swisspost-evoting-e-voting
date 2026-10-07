@@ -7,19 +7,19 @@
  * by Unicode NFD decomposition. They must be transliterated explicitly so that a search remains insensitive to accents and diacritics.
  */
 const NON_DECOMPOSABLE_CHARACTERS: Record<string, string> = {
-	ø: 'o',
-	ł: 'l',
-	đ: 'dj',
-	ð: 'd',
-	æ: 'ae',
-	œ: 'oe',
-	ß: 'ss',
-	þ: 'th',
+    ø: 'o',
+    ł: 'l',
+    đ: 'dj',
+    ð: 'd',
+    æ: 'ae',
+    œ: 'oe',
+    ß: 'ss',
+    þ: 'th',
 };
 
 const NON_DECOMPOSABLE_CHARACTERS_REGEX = new RegExp(
-	`[${Object.keys(NON_DECOMPOSABLE_CHARACTERS).join('')}]`,
-	'g',
+    `[${Object.keys(NON_DECOMPOSABLE_CHARACTERS).join('')}]`,
+    'g',
 );
 
 /**
@@ -32,12 +32,12 @@ const NON_DECOMPOSABLE_CHARACTERS_REGEX = new RegExp(
  * @returns the lower-cased, accent- and diacritic-free representation of {@link text}.
  */
 export function normalizeForSearch(text: string): string {
-	return text
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(
-			NON_DECOMPOSABLE_CHARACTERS_REGEX,
-			(character) => NON_DECOMPOSABLE_CHARACTERS[character],
-		);
+    return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(
+            NON_DECOMPOSABLE_CHARACTERS_REGEX,
+            character => NON_DECOMPOSABLE_CHARACTERS[character],
+        );
 }

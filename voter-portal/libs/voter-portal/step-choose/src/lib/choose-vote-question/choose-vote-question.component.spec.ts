@@ -7,12 +7,12 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
 import {
-	QuestionBase,
-	RichTextPipe,
-	SortByPipe,
-	StandardAnswer,
-	TieBreakAnswer,
-	TranslateTextPipe,
+    QuestionBase,
+    RichTextPipe,
+    SortByPipe,
+    StandardAnswer,
+    TieBreakAnswer,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ChooseFormService } from '../choose-form.service';

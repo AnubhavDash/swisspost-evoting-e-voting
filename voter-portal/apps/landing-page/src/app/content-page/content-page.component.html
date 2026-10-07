@@ -2,7 +2,7 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <vp-mode-element>
-	@for (contentElement of contentConfiguration | async; track $index) {
-		<vp-content-element [contentElement]="contentElement" />
-	}
+    @for (contentElement of contentConfiguration | async; track $index) {
+        <vp-content-element [contentElement]="contentElement" />
+    }
 </vp-mode-element>

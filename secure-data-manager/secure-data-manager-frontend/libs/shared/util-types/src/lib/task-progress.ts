@@ -6,8 +6,8 @@
  * Progress information for a workflow step's task.
  */
 export interface TaskProgress {
-	percentComplete: number;
-	estimatedRemainingMillis: number;
-	completedItems: number;
-	totalItems: number;
+    percentComplete: number;
+    estimatedRemainingMillis: number;
+    completedItems: number;
+    totalItems: number;
 }

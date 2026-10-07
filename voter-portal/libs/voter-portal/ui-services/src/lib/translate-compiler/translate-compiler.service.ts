@@ -3,10 +3,10 @@
  */
 import { inject, Injectable } from '@angular/core';
 import {
-	InterpolatableTranslation,
-	InterpolatableTranslationObject,
-	TranslateCompiler,
-	TranslationObject,
+    InterpolatableTranslation,
+    InterpolatableTranslationObject,
+    TranslateCompiler,
+    TranslationObject,
 } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { getConfig } from '@vp/voter-portal-ui-state';
@@ -17,55 +17,62 @@ import { TranslatableText } from 'e-voting-libraries-ui-kit';
  */
 @Injectable()
 export class SwpTranslateCompiler implements TranslateCompiler {
-	private readonly store = inject(Store);
-	private readonly config = this.store.selectSignal(getConfig);
+    private readonly store = inject(Store);
+    private readonly config = this.store.selectSignal(getConfig);
 
-	compile(value: string): InterpolatableTranslation {
-		return value;
-	}
+    compile(value: string): InterpolatableTranslation {
+        return value;
+    }
 
-	compileTranslations(
-		translations: TranslationObject,
-		lang: string,
-	): InterpolatableTranslationObject {
-		const placeholderRegex = /{{config:([^}]+)}}/g;
+    compileTranslations(
+        translations: TranslationObject,
+        lang: string,
+    ): InterpolatableTranslationObject {
+        const placeholderRegex = /{{config:([^}]+)}}/g;
 
-		const parsedTranslations: InterpolatableTranslationObject = {};
-		Object.entries(translations).forEach(([key, translation]) => {
-			if (typeof translation === 'string') {
-				parsedTranslations[key] = translation.replace(
-					placeholderRegex,
-					this.replacePlaceholder(lang.toUpperCase())
-				);
-			} else if (translation && typeof translation === 'object' && !Array.isArray(translation)) {
-				parsedTranslations[key] = this.compileTranslations(translation as TranslationObject, lang);
-			} else {
-				// For arrays, null, undefined, keep as is
-				parsedTranslations[key] = translation;
-			}
-		});
+        const parsedTranslations: InterpolatableTranslationObject = {};
+        Object.entries(translations).forEach(([key, translation]) => {
+            if (typeof translation === 'string') {
+                parsedTranslations[key] = translation.replace(
+                    placeholderRegex,
+                    this.replacePlaceholder(lang.toUpperCase()),
+                );
+            } else if (
+                translation &&
+                typeof translation === 'object' &&
+                !Array.isArray(translation)
+            ) {
+                parsedTranslations[key] = this.compileTranslations(
+                    translation as TranslationObject,
+                    lang,
+                );
+            } else {
+                // For arrays, null, undefined, keep as is
+                parsedTranslations[key] = translation;
+            }
+        });
 
-		return parsedTranslations;
-	}
+        return parsedTranslations;
+    }
 
-	private readonly replacePlaceholder =
-		(lang: string) => (match: string, placeholderKey: string) => {
-			const placeholders = this.config()?.translatePlaceholders;
+    private readonly replacePlaceholder =
+        (lang: string) => (match: string, placeholderKey: string) => {
+            const placeholders = this.config()?.translatePlaceholders;
 
-			if (
-				placeholders &&
-				placeholderKey in placeholders &&
-				lang in placeholders[placeholderKey]
-			) {
-				return placeholders[placeholderKey][lang as keyof TranslatableText] ?? "";
-			}
+            if (
+                placeholders &&
+                placeholderKey in placeholders &&
+                lang in placeholders[placeholderKey]
+            ) {
+                return placeholders[placeholderKey][lang as keyof TranslatableText] ?? '';
+            }
 
-			// Add landingPageRedirectUrl in the placeholders
-			const landingPageRedirectUrl = this.config()?.landingPageRedirectUrl;
-			if (landingPageRedirectUrl && placeholderKey === 'landingPageRedirectUrl') {
-				return landingPageRedirectUrl;
-			}
+            // Add landingPageRedirectUrl in the placeholders
+            const landingPageRedirectUrl = this.config()?.landingPageRedirectUrl;
+            if (landingPageRedirectUrl && placeholderKey === 'landingPageRedirectUrl') {
+                return landingPageRedirectUrl;
+            }
 
-			return match ?? "";
-		};
+            return match ?? '';
+        };
 }

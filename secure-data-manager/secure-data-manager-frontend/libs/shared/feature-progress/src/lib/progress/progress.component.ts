@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input } from '@angular/core';
+import { Component, DestroyRef, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbProgressbar } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -17,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     standalone: true,
     imports: [CommonModule, TranslateModule, NgbProgressbar],
     templateUrl: './progress.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './progress.component.scss',
 })
 export class ProgressComponent {

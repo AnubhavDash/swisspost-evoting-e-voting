@@ -3,12 +3,12 @@
  */
 
 export interface TenantState {
-	tenant: string;
-	activeMode?: string;
-	events: TenantStateEvent[];
+    tenant: string;
+    activeMode?: string;
+    events: TenantStateEvent[];
 }
 
 export interface TenantStateEvent {
-	id: string;
-	activePhase: string;
+    id: string;
+    activePhase: string;
 }

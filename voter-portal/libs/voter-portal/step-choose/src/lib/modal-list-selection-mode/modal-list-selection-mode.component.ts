@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ListSelectionMode } from '@vp/voter-portal-util-types';
@@ -9,6 +9,7 @@ import { ListSelectionMode } from '@vp/voter-portal-util-types';
 @Component({
     selector: 'vp-modal-list-selection-mode',
     templateUrl: './modal-list-selection-mode.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe],
 })
 export class ModalListSelectionModeComponent {

@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -38,6 +38,7 @@ const singleVoteGroup = (): PresentationGroup =>
         </vp-presentation-group>
     `,
     standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestingHost {
     group: PresentationGroup = multiContentGroup();

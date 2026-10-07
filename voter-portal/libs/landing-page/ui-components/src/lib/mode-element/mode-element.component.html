@@ -2,10 +2,10 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 @if (element) {
-	@for (contentElement of element.contentElements; track $index) {
-		<vp-content-element [contentElement]="contentElement" />
-	}
-	@if (!element.hideLandingPageContent) {
-		<ng-content />
-	}
+    @for (contentElement of element.contentElements; track $index) {
+        <vp-content-element [contentElement]="contentElement" />
+    }
+    @if (!element.hideLandingPageContent) {
+        <ng-content />
+    }
 }

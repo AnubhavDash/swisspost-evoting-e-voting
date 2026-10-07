@@ -3,19 +3,10 @@
  */
 import { Candidate, ChosenCandidate } from 'e-voting-libraries-ui-kit';
 
-export function getAccumulation(
-	candidate: Candidate,
-	chosenCandidates: ChosenCandidate[],
-) {
-	return chosenCandidates.reduce(
-		(currentCandidateAccumulation, chosenCandidate) => {
-			if (
-				chosenCandidate.candidateIdentification ===
-				candidate.candidateIdentification
-			)
-				currentCandidateAccumulation++;
-			return currentCandidateAccumulation;
-		},
-		0,
-	);
+export function getAccumulation(candidate: Candidate, chosenCandidates: ChosenCandidate[]) {
+    return chosenCandidates.reduce((currentCandidateAccumulation, chosenCandidate) => {
+        if (chosenCandidate.candidateIdentification === candidate.candidateIdentification)
+            currentCandidateAccumulation++;
+        return currentCandidateAccumulation;
+    }, 0);
 }

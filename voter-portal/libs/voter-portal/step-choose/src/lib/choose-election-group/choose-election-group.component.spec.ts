@@ -13,61 +13,61 @@ import { ChooseFormService } from '../choose-form.service';
 import { ChooseElectionGroupComponent } from './choose-election-group.component';
 
 const MockChooseFormService = {
-	buildElectionAnswers: jest.fn().mockReturnValue(new FormGroup({})),
+    buildElectionAnswers: jest.fn().mockReturnValue(new FormGroup({})),
 };
 
 describe('ChooseElectionGroupComponent', () => {
-	let component: ChooseElectionGroupComponent;
-	let fixture: ComponentFixture<ChooseElectionGroupComponent>;
+    let component: ChooseElectionGroupComponent;
+    let fixture: ComponentFixture<ChooseElectionGroupComponent>;
 
-	beforeEach(async () => {
-		await TestBed.configureTestingModule({
-			imports: [ChooseElectionGroupComponent],
-			providers: [MockProvider(ChooseFormService, MockChooseFormService)],
-		})
-			.overrideComponent(ChooseElectionGroupComponent, {
-				set: {
-					imports: [
-						ReactiveFormsModule,
-						MockPipe(SortByPipe, mockSortBy),
-						MockComponent(ChooseElectionComponent),
-						MockComponent(ChooseElectionDirect),
-					],
-				},
-			})
-			.compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [ChooseElectionGroupComponent],
+            providers: [MockProvider(ChooseFormService, MockChooseFormService)],
+        })
+            .overrideComponent(ChooseElectionGroupComponent, {
+                set: {
+                    imports: [
+                        ReactiveFormsModule,
+                        MockPipe(SortByPipe, mockSortBy),
+                        MockComponent(ChooseElectionComponent),
+                        MockComponent(ChooseElectionDirect),
+                    ],
+                },
+            })
+            .compileComponents();
 
-		fixture = TestBed.createComponent(ChooseElectionGroupComponent);
-		component = fixture.componentInstance;
+        fixture = TestBed.createComponent(ChooseElectionGroupComponent);
+        component = fixture.componentInstance;
 
-		fixture.componentRef.setInput('electionTexts', {
-			electionGroupIdentification: 'test-election-group-id',
-			electionGroupPosition: 1,
-			electionsInformation: [
-				{
-					election: { electionPosition: 1 },
-					lists: [{ listIdentification: 'list-1' }],
-				},
-				{
-					election: { electionPosition: 2 },
-					lists: [{ listIdentification: 'list-2' }],
-				},
-			],
-		} as unknown as ElectionTexts);
+        fixture.componentRef.setInput('electionTexts', {
+            electionGroupIdentification: 'test-election-group-id',
+            electionGroupPosition: 1,
+            electionsInformation: [
+                {
+                    election: { electionPosition: 1 },
+                    lists: [{ listIdentification: 'list-1' }],
+                },
+                {
+                    election: { electionPosition: 2 },
+                    lists: [{ listIdentification: 'list-2' }],
+                },
+            ],
+        } as unknown as ElectionTexts);
 
-		fixture.detectChanges();
-	});
+        fixture.detectChanges();
+    });
 
-	it('should create', () => {
-		expect(component).toBeTruthy();
-	});
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 
-	it('should render the correct number of vp-choose-election components', () => {
-		const chooseElectionComponents = fixture.debugElement.queryAll(
-			By.css('vp-choose-election'),
-		);
-		expect(chooseElectionComponents.length).toBe(
-			component.electionTexts().electionsInformation.length,
-		);
-	});
+    it('should render the correct number of vp-choose-election components', () => {
+        const chooseElectionComponents = fixture.debugElement.queryAll(
+            By.css('vp-choose-election'),
+        );
+        expect(chooseElectionComponents.length).toBe(
+            component.electionTexts().electionsInformation.length,
+        );
+    });
 });

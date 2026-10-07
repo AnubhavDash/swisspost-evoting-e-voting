@@ -4,5 +4,5 @@
 import { RandomString } from './random';
 
 export const RandomStartVotingKey = () => {
-	return RandomString(24);
+    return RandomString(24);
 };

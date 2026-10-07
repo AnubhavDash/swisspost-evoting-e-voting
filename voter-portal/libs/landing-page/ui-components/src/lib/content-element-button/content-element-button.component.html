@@ -3,17 +3,17 @@
   -->
 
 @if (!grid()) {
-	<div class="d-grid justify-content-sm-end mt-2">
-		<ng-container [ngTemplateOutlet]="buttonTemplate" />
-	</div>
+    <div class="d-grid justify-content-sm-end mt-2">
+        <ng-container [ngTemplateOutlet]="buttonTemplate" />
+    </div>
 } @else {
-	<ng-container [ngTemplateOutlet]="buttonTemplate" />
+    <ng-container [ngTemplateOutlet]="buttonTemplate" />
 }
 <ng-template #buttonTemplate>
-	<vp-content-element-link
-		[element]="element()"
-		[primary]="!secondary()"
-		[secondary]="secondary()"
-		[block]="true"
-	/>
+    <vp-content-element-link
+        [element]="element()"
+        [primary]="!secondary()"
+        [secondary]="secondary()"
+        [block]="true"
+    />
 </ng-template>

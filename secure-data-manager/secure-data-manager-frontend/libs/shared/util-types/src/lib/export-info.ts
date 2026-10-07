@@ -3,6 +3,6 @@
  */
 
 export interface ExportInfo {
-	outputFolder: string;
-	exportFilename: string;
+    outputFolder: string;
+    exportFilename: string;
 }

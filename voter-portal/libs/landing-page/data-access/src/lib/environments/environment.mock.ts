@@ -3,5 +3,5 @@
  */
 
 export const environment = {
-	environmentJsonPath: './environments/environment-mock.json'
+    environmentJsonPath: './environments/environment-mock.json',
 };

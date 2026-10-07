@@ -3,6 +3,6 @@
  */
 
 export interface AbstentionChoiceReturnCode {
-	presentationGroupIdentification: string;
-	abstentionChoiceReturnCode: string;
+    presentationGroupIdentification: string;
+    abstentionChoiceReturnCode: string;
 }

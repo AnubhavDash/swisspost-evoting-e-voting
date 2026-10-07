@@ -4,8 +4,8 @@
 let fileIndex = 0;
 
 export class MockFile extends File {
-  constructor(extension = '.png') {
-    fileIndex++;
-    super([], `file-${fileIndex}${extension}`);
-  }
+    constructor(extension = '.png') {
+        fileIndex++;
+        super([], `file-${fileIndex}${extension}`);
+    }
 }

@@ -4,5 +4,5 @@
 import { FormArray, FormControl } from '@angular/forms';
 
 export const MockFormArray = (length: number): FormArray => {
-	return new FormArray<any>(Array.from({ length }, () => new FormControl()));
+    return new FormArray<any>(Array.from({ length }, () => new FormControl()));
 };

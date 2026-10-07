@@ -1,7 +1,14 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterViewInit, Component, computed, inject, Signal } from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    computed,
+    inject,
+    Signal,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -33,6 +40,7 @@ import { ChooseVoteComponent } from '../choose-vote/choose-vote.component';
     selector: 'vp-choose',
     templateUrl: './choose.component.html',
     providers: [ChooseFormService, provideHeadingLevel(3)],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         ReactiveFormsModule,
         ChooseVoteComponent,

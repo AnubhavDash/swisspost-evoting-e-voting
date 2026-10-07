@@ -1,7 +1,14 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterContentInit, Component, inject, input, Signal } from '@angular/core';
+import {
+    AfterContentInit,
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    input,
+    Signal,
+} from '@angular/core';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
@@ -22,6 +29,7 @@ import { AnswerComponent } from '../answer/answer.component';
 @Component({
     selector: 'vp-answer-candidate',
     templateUrl: './answer-candidate.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [AnswerComponent, IconComponent, TranslatePipe, TranslateTextPipe],
 })
 export class AnswerCandidateComponent implements AfterContentInit {

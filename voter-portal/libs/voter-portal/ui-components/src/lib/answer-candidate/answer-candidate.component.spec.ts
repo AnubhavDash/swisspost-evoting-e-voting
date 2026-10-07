@@ -6,17 +6,17 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
-	DynamicHeadingComponent,
-	IconComponent,
-	provideHeadingLevel,
+    DynamicHeadingComponent,
+    IconComponent,
+    provideHeadingLevel,
 } from '@vp/shared-ui-components';
 import {
-	MockCandidate,
-	MockElectionInformation,
-	mockTranslateText,
-	RandomArray,
-	RandomItem,
-	RandomString,
+    MockCandidate,
+    MockElectionInformation,
+    mockTranslateText,
+    RandomArray,
+    RandomItem,
+    RandomString,
 } from '@vp/shared-util-testing';
 import { AnswerCandidateComponent, AnswerComponent } from '@vp/voter-portal-ui-components';
 import { CandidateShortChoiceReturnCode } from '@vp/voter-portal-util-types';

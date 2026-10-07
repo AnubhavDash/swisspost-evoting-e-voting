@@ -9,13 +9,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AccordionComponent } from '@vp/shared-ui-components';
 import { mockConcat, mockSortBy, mockTranslateText, MockVoteTexts } from '@vp/shared-util-testing';
 import {
-	ConcatPipe,
-	SortByPipe,
-	StandardBallot,
-	StandardQuestion,
-	TieBreakQuestion,
-	TranslateTextPipe,
-	VariantBallot,
+    ConcatPipe,
+    SortByPipe,
+    StandardBallot,
+    StandardQuestion,
+    TieBreakQuestion,
+    TranslateTextPipe,
+    VariantBallot,
 } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe } from 'ng-mocks';
 import { AccordionVoteComponent } from './accordion-vote.component';

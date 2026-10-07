@@ -3,7 +3,7 @@
  */
 
 export interface ConfigurationFile {
-	alias: string;
-	date: string;
-	descriptions: { [language: string]: string };
+    alias: string;
+    date: string;
+    descriptions: { [language: string]: string };
 }

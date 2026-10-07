@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
     FormBuilder,
     FormControl,
@@ -28,6 +28,7 @@ import { PasswordValidators } from './password.validators';
         BoardMembersComponent,
         PolicyComponent,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './password-creation.component.html',
 })
 export class PasswordCreationComponent extends PasswordAbstractComponent {

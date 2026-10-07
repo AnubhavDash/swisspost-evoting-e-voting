@@ -2,8 +2,8 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { TranslateModule } from '@ngx-translate/core';
 import {
     NextButtonComponent,
@@ -21,13 +21,13 @@ import { WorkflowStatus } from '@sdm/shared-util-types';
     selector: 'sdm-verify-ccr-exponentiation-proofs',
     standalone: true,
     imports: [
-        CommonModule,
         TranslateModule,
         ProgressComponent,
         PageActionsComponent,
         NextButtonComponent,
         PageTitleComponent,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './verify-ccr-exponentiation-proofs.component.html',
 })
 export class VerifyCcrExponentiationProofsComponent {

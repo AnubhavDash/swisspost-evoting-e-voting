@@ -3,12 +3,12 @@
  */
 
 export interface Environment {
-	production: boolean;
-	captcha?: CaptchaConfig
+    production: boolean;
+    captcha?: CaptchaConfig;
 }
 
 interface CaptchaConfig {
-	url: string;
-	responseParameterName: string;
-	siteKey: string;
+    url: string;
+    responseParameterName: string;
+    siteKey: string;
 }

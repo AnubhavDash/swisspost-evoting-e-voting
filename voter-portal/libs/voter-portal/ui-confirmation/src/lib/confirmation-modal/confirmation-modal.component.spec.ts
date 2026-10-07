@@ -12,133 +12,122 @@ import { MockDirective, MockProvider } from 'ng-mocks';
 import { ConfirmationModalComponent } from './confirmation-modal.component';
 
 describe('ConfirmationModalComponent', () => {
-	let component: ConfirmationModalComponent;
-	let fixture: ComponentFixture<ConfirmationModalComponent>;
-	let dismiss: jest.Mock<() => void>;
-	let close: jest.Mock<() => void>;
+    let component: ConfirmationModalComponent;
+    let fixture: ComponentFixture<ConfirmationModalComponent>;
+    let dismiss: jest.Mock<() => void>;
+    let close: jest.Mock<() => void>;
 
-	beforeEach(async () => {
-		dismiss = jest.fn();
-		close = jest.fn();
+    beforeEach(async () => {
+        dismiss = jest.fn();
+        close = jest.fn();
 
-		await TestBed.configureTestingModule({
-			imports: [TranslateModule],
-			declarations: [
-				ConfirmationModalComponent,
-				MockDirective(TranslationListDirective),
-			],
-			providers: [
-				MockProvider(NgbActiveModal, { dismiss, close }),
-				MockTranslateServiceProvider({}),
-			],
-		}).compileComponents();
-	});
+        await TestBed.configureTestingModule({
+            imports: [TranslateModule],
+            declarations: [ConfirmationModalComponent, MockDirective(TranslationListDirective)],
+            providers: [
+                MockProvider(NgbActiveModal, { dismiss, close }),
+                MockTranslateServiceProvider({}),
+            ],
+        }).compileComponents();
+    });
 
-	beforeEach(() => {
-		fixture = TestBed.createComponent(ConfirmationModalComponent);
-		component = fixture.componentInstance;
-	});
+    beforeEach(() => {
+        fixture = TestBed.createComponent(ConfirmationModalComponent);
+        component = fixture.componentInstance;
+    });
 
-	describe('content', () => {
-		let modalBody: HTMLElement;
+    describe('content', () => {
+        let modalBody: HTMLElement;
 
-		function setContent(content: string | string[]) {
-			component.content = content;
+        function setContent(content: string | string[]) {
+            component.content = content;
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			modalBody = fixture.debugElement.query(
-				By.css('.modal-body'),
-			).nativeElement;
-		}
+            modalBody = fixture.debugElement.query(By.css('.modal-body')).nativeElement;
+        }
 
-		it('should throw an error if no content is provided', () => {
-			expect(() => fixture.detectChanges()).toThrow();
-		});
-	});
+        it('should throw an error if no content is provided', () => {
+            expect(() => fixture.detectChanges()).toThrow();
+        });
+    });
 
-	describe('title', () => {
-		let modalTitle: HTMLElement;
+    describe('title', () => {
+        let modalTitle: HTMLElement;
 
-		beforeEach(() => {
-			component.content = 'Content';
+        beforeEach(() => {
+            component.content = 'Content';
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			modalTitle = fixture.debugElement.query(
-				By.css('.modal-title'),
-			).nativeElement;
-		});
+            modalTitle = fixture.debugElement.query(By.css('.modal-title')).nativeElement;
+        });
 
-		it('should properly show provided title', () => {
-			const title = (component.title = 'Title');
+        it('should properly show provided title', () => {
+            const title = (component.title = 'Title');
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			expect(modalTitle.textContent).toBe(title);
-		});
+            expect(modalTitle.textContent).toBe(title);
+        });
 
-		it('should receive the initial focus when the modal opens', () => {
-			expect(modalTitle.getAttribute('tabindex')).toBe('-1');
-			expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
-		});
-	});
+        it('should receive the initial focus when the modal opens', () => {
+            expect(modalTitle.getAttribute('tabindex')).toBe('-1');
+            expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
+        });
+    });
 
-	describe('buttons', () => {
-		let confirmButton: HTMLButtonElement;
-		let cancelButton: HTMLButtonElement;
-		let closeButton: HTMLButtonElement;
+    describe('buttons', () => {
+        let confirmButton: HTMLButtonElement;
+        let cancelButton: HTMLButtonElement;
+        let closeButton: HTMLButtonElement;
 
-		beforeEach(() => {
-			component.content = 'Content';
+        beforeEach(() => {
+            component.content = 'Content';
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			const modalButtons = fixture.debugElement.queryAll(
-				By.css('.modal-footer > button'),
-			);
-			confirmButton = modalButtons[0].nativeElement;
-			cancelButton = modalButtons[1].nativeElement;
-			closeButton = fixture.debugElement.query(
-				By.css('.btn-close'),
-			).nativeElement;
-		});
+            const modalButtons = fixture.debugElement.queryAll(By.css('.modal-footer > button'));
+            confirmButton = modalButtons[0].nativeElement;
+            cancelButton = modalButtons[1].nativeElement;
+            closeButton = fixture.debugElement.query(By.css('.btn-close')).nativeElement;
+        });
 
-		it('should properly show provided confirm label', () => {
-			const confirmLabel = (component.confirmLabel = 'Confirm');
+        it('should properly show provided confirm label', () => {
+            const confirmLabel = (component.confirmLabel = 'Confirm');
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			expect(confirmButton.textContent.trim()).toBe(confirmLabel);
-		});
+            expect(confirmButton.textContent.trim()).toBe(confirmLabel);
+        });
 
-		it('should properly show provided cancel label', () => {
-			const cancelLabel = (component.cancelLabel = 'Cancel');
+        it('should properly show provided cancel label', () => {
+            const cancelLabel = (component.cancelLabel = 'Cancel');
 
-			fixture.detectChanges();
+            fixture.detectChanges();
 
-			expect(cancelButton.textContent?.trim()).toBe(cancelLabel);
-		});
+            expect(cancelButton.textContent?.trim()).toBe(cancelLabel);
+        });
 
-		it('should call the "close" method with true when the confirm button is clicked', () => {
-			confirmButton.click();
+        it('should call the "close" method with true when the confirm button is clicked', () => {
+            confirmButton.click();
 
-			expect(close).toHaveBeenNthCalledWith(1, true);
-			expect(dismiss).not.toHaveBeenCalled();
-		});
+            expect(close).toHaveBeenNthCalledWith(1, true);
+            expect(dismiss).not.toHaveBeenCalled();
+        });
 
-		it('should call the "close" method with false when the cancel button is clicked', () => {
-			cancelButton.click();
+        it('should call the "close" method with false when the cancel button is clicked', () => {
+            cancelButton.click();
 
-			expect(close).toHaveBeenNthCalledWith(1, false);
-			expect(dismiss).not.toHaveBeenCalled();
-		});
+            expect(close).toHaveBeenNthCalledWith(1, false);
+            expect(dismiss).not.toHaveBeenCalled();
+        });
 
-		it('should call the "dismiss" method when the close button is clicked', () => {
-			closeButton.click();
+        it('should call the "dismiss" method when the close button is clicked', () => {
+            closeButton.click();
 
-			expect(close).not.toHaveBeenCalled();
-			expect(dismiss).toHaveBeenCalledTimes(1);
-		});
-	});
+            expect(close).not.toHaveBeenCalled();
+            expect(dismiss).toHaveBeenCalledTimes(1);
+        });
+    });
 });

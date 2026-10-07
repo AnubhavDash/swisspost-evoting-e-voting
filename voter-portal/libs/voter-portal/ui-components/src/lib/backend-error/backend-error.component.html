@@ -2,20 +2,20 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 @if ((loading$ | async) !== true && error) {
-	<div [id]="alertId()" class="alert alert-danger" role="alert">
-		<p
-			*vpTranslationList="getErrorMessageKey(error); key as errorParagraph"
-			[innerHTML]="
-				errorParagraph
-					| translate
-						: {
-								retries: error.numberOfRemainingAttempts,
-								httpStatus:
-									error.httpStatus ||
-									('backenderror.unknownhttpstatus' | translate),
-						  }
-					| richText : { allowBlocks:true, allowLinks:true }
-			"
-		></p>
-	</div>
+    <div [id]="alertId()" class="alert alert-danger" role="alert">
+        <p
+            *vpTranslationList="getErrorMessageKey(error); key as errorParagraph"
+            [innerHTML]="
+                errorParagraph
+                    | translate
+                        : {
+                              retries: error.numberOfRemainingAttempts,
+                              httpStatus:
+                                  error.httpStatus ||
+                                  ('backenderror.unknownhttpstatus' | translate),
+                          }
+                    | richText: { allowBlocks: true, allowLinks: true }
+            "
+        ></p>
+    </div>
 }

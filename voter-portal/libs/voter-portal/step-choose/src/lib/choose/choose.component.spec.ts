@@ -7,16 +7,16 @@ import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
-	mockConcat,
-	MockPresentationGroups,
-	mockSortBy,
-	MockStoreProvider,
-	RandomArray,
+    mockConcat,
+    MockPresentationGroups,
+    mockSortBy,
+    MockStoreProvider,
+    RandomArray,
 } from '@vp/shared-util-testing';
 import {
-	AbstentionSwitchComponent,
-	FooterComponentComponent,
-	PresentationGroupComponent,
+    AbstentionSwitchComponent,
+    FooterComponentComponent,
+    PresentationGroupComponent,
 } from '@vp/voter-portal-ui-components';
 import { ConcatPipe, PresentationGroup, SortByPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockModule, MockPipe, MockProvider } from 'ng-mocks';

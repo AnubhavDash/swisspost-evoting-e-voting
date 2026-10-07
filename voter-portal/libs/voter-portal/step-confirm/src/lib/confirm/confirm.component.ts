@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, inject, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -17,6 +17,7 @@ import { CancelMode, FAQSection } from '@vp/voter-portal-util-types';
 @Component({
     selector: 'vp-confirm',
     templateUrl: './confirm.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FinalizationCodeComponent, FooterComponentComponent, IconComponent, TranslatePipe],
 })
 export class ConfirmComponent {

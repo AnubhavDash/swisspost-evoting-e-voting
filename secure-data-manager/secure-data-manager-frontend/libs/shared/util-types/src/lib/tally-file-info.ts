@@ -3,6 +3,6 @@
  */
 
 export interface TallyFileInfo {
-	outputFolder: string;
-	filenames: string[];
+    outputFolder: string;
+    filenames: string[];
 }

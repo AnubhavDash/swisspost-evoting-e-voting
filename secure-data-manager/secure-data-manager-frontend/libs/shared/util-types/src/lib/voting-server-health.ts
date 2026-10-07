@@ -3,6 +3,6 @@
  */
 
 export interface VotingServerHealth {
-  status: boolean;
-  serverName: string;
+    status: boolean;
+    serverName: string;
 }

@@ -34,10 +34,10 @@ $progress-border-radius: var(--bs-border-radius-pill);
 // Include default map overrides here
 // More information: https://getbootstrap.com/docs/5.3/customize/sass/#maps-and-loops
 $grid-breakpoints: map-merge(
-                $grid-breakpoints,
-                (
-                        xxl: 1600px,
-                )
+    $grid-breakpoints,
+    (
+        xxl: 1600px,
+    )
 );
 
 @import 'bootstrap/scss/maps';

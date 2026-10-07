@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -39,6 +39,7 @@ import { SendVoteModalComponent } from '../send-vote-modal/send-vote-modal.compo
     selector: 'vp-review',
     templateUrl: './review.component.html',
     providers: [provideHeadingLevel(3)],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BackendErrorComponent,
         AccordionVoteComponent,

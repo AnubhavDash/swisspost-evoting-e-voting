@@ -43,10 +43,12 @@
 
         @if (abstentionCode) {
             @if (!presentationGroup.hasTitle()) {
-                @for (texts of group.votesTexts
-                    | concat: group.electionsTexts
-                    | sortBy: 'votePosition/electionGroupPosition';
-                    track $index) {
+                @for (
+                    texts of group.votesTexts
+                        | concat: group.electionsTexts
+                        | sortBy: 'votePosition/electionGroupPosition';
+                    track $index
+                ) {
                     <div class="presentation-group-title">
                         @if (isVoteTexts(texts)) {
                             <vp-dynamic-heading>
@@ -79,10 +81,12 @@
                 </p>
             </div>
         } @else {
-            @for (texts of group.votesTexts
-                | concat: group.electionsTexts
-                | sortBy: 'votePosition/electionGroupPosition';
-                track $index) {
+            @for (
+                texts of group.votesTexts
+                    | concat: group.electionsTexts
+                    | sortBy: 'votePosition/electionGroupPosition';
+                track $index
+            ) {
                 @if (isVoteTexts(texts)) {
                     <vp-accordion-vote [voteTexts]="texts">
                         <ng-template

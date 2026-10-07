@@ -3,12 +3,7 @@
   -->
 <ng-content select=".form-control" />
 
-<button
-	(click)="clearInput()"
-	[hidden]="!isButtonShown"
-	class="btn btn-clear"
-	type="button"
->
-	<vp-icon name="x-lg" />
-	<span class="visually-hidden">{{ buttonLabel() | translate }}</span>
+<button (click)="clearInput()" [hidden]="!isButtonShown" class="btn btn-clear" type="button">
+    <vp-icon name="x-lg" />
+    <span class="visually-hidden">{{ buttonLabel() | translate }}</span>
 </button>

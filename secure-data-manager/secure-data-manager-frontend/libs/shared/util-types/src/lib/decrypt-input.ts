@@ -3,6 +3,6 @@
  */
 
 export interface DecryptInput {
-	ballotBoxIds: string[];
-	electoralBoardPasswords: string[][];
+    ballotBoxIds: string[];
+    electoralBoardPasswords: string[][];
 }

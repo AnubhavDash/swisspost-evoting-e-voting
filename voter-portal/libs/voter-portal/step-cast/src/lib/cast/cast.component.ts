@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, inject, Signal } from '@angular/core';
+import { Component, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import {
     FormBuilder,
     FormControl,
@@ -33,6 +33,7 @@ import { moveCaretToStartOnFocus } from '@vp/voter-portal-util-helpers';
 @Component({
     selector: 'vp-cast',
     templateUrl: './cast.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         BackendErrorComponent,
         ReactiveFormsModule,

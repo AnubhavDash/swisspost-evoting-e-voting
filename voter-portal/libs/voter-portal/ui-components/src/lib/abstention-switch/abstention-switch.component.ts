@@ -1,4 +1,12 @@
-import { Component, computed, inject, input, TemplateRef, viewChild } from '@angular/core';
+import {
+    Component,
+    computed,
+    inject,
+    input,
+    TemplateRef,
+    viewChild,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -17,6 +25,7 @@ import { FormGroupFrom } from 'libs/voter-portal/util-types/src/lib/forms';
     selector: 'vp-abstention-switch',
     host: { class: 'form-check form-switch form-check-reverse m-0' },
     imports: [ReactiveFormsModule, TranslatePipe, TranslateTextPipe, ConcatPipe, SortByPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './abstention-switch.component.html',
 })
 export class AbstentionSwitchComponent {

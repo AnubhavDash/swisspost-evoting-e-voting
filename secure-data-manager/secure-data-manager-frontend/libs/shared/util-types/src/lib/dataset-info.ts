@@ -3,6 +3,6 @@
  */
 
 export interface DatasetInfo {
-	outputFolder: string;
-	filenames: string[];
+    outputFolder: string;
+    filenames: string[];
 }

@@ -3,7 +3,7 @@
  */
 
 /* eslint-disable */
-export default {
+module.exports = {
     displayName: 'shared-feature-passwords',
     preset: '../../../jest.preset.js',
     setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],

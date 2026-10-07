@@ -2,12 +2,13 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { HEADING_LEVEL, HeadingLevel } from '../heading-level.token';
 
 @Component({
     selector: 'vp-dynamic-heading',
     imports: [NgTemplateOutlet],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './dynamic-heading.component.html',
 })
 export class DynamicHeadingComponent {

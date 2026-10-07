@@ -11,6 +11,7 @@ import {
     input,
     OnDestroy,
     viewChild,
+    ChangeDetectionStrategy,
 } from '@angular/core';
 import { NgbAccordionDirective, NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { ACCORDION_STATE } from 'libs/shared/ui-components/src/lib/accordion/accordion-state.token';
@@ -22,6 +23,7 @@ type NgClass = string | string[] | Set<string> | { [className: string]: any };
     selector: 'vp-accordion',
     imports: [CommonModule, NgbAccordionModule],
     templateUrl: './accordion.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [provideNextHeadingLevel()],
 })
 export class AccordionComponent implements AfterViewInit, OnDestroy {

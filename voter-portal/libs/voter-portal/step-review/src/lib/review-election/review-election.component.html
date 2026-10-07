@@ -2,21 +2,21 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 <vp-accordion-election
-	[electionInformation]="electionInformation()"
-	[collapsed]="hasAbstained()"
-	[disabled]="hasAbstained()"
+    [electionInformation]="electionInformation()"
+    [collapsed]="hasAbstained()"
+    [disabled]="hasAbstained()"
 >
-	<ng-template #listTemplate>
-		<vp-answer-list
-			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation()"
-		/>
-	</ng-template>
-	<ng-template #positionTemplate let-emptyPosition="emptyPosition">
-		<vp-answer-candidate
-			[electionInformationAnswers]="electionInformationAnswers"
-			[electionInformation]="electionInformation()"
-			[emptyPosition]="emptyPosition"
-		/>
-	</ng-template>
+    <ng-template #listTemplate>
+        <vp-answer-list
+            [electionInformationAnswers]="electionInformationAnswers"
+            [electionInformation]="electionInformation()"
+        />
+    </ng-template>
+    <ng-template #positionTemplate let-emptyPosition="emptyPosition">
+        <vp-answer-candidate
+            [electionInformationAnswers]="electionInformationAnswers"
+            [electionInformation]="electionInformation()"
+            [emptyPosition]="emptyPosition"
+        />
+    </ng-template>
 </vp-accordion-election>

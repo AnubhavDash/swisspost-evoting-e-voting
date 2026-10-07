@@ -1,14 +1,22 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterViewInit, Component, ElementRef, inject, input, viewChild } from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    inject,
+    input,
+    viewChild,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-	FormControl,
-	FormGroup,
-	FormsModule,
-	ReactiveFormsModule,
-	Validators,
+    FormControl,
+    FormGroup,
+    FormsModule,
+    ReactiveFormsModule,
+    Validators,
 } from '@angular/forms';
 import { NgbCalendar, NgbDateStruct, NgbInputDatepicker } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -23,6 +31,7 @@ import { InputTransformFn, NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
     selector: 'vp-extended-factor',
     templateUrl: './extended-factor.component.html',
     providers: [SwpDateAdapter, NgxMaskPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         ClearableInputComponent,
         NgxMaskDirective,

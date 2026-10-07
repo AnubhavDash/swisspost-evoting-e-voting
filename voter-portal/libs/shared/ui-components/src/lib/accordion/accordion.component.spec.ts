@@ -12,79 +12,79 @@ import { provideHeadingLevel } from '../heading-level.token';
 import { AccordionComponent } from './accordion.component';
 
 @Component({
-	standalone: false,
-	template: `
-		<vp-accordion
-			[headingLevel]="headingLevel"
-			[containerClass]="containerClass"
-			[bodyClass]="bodyClass"
-		>
-			<ng-container title>{{ title }}</ng-container>
-			<ng-container body>{{ body }}</ng-container>
-		</vp-accordion>
-	`,
+    standalone: false,
+    template: `
+        <vp-accordion
+            [headingLevel]="headingLevel"
+            [containerClass]="containerClass"
+            [bodyClass]="bodyClass"
+        >
+            <ng-container title>{{ title }}</ng-container>
+            <ng-container body>{{ body }}</ng-container>
+        </vp-accordion>
+    `,
 })
 class TestingHost {
-	headingLevel = RandomInt(6, 1);
-	containerClass = RandomString();
-	bodyClass = RandomString();
-	title = RandomString();
-	body = RandomString();
+    headingLevel = RandomInt(6, 1);
+    containerClass = RandomString();
+    bodyClass = RandomString();
+    title = RandomString();
+    body = RandomString();
 }
 
 describe('AccordionComponent', () => {
-	let component: TestingHost;
-	let fixture: ComponentFixture<TestingHost>;
+    let component: TestingHost;
+    let fixture: ComponentFixture<TestingHost>;
 
-	beforeEach(async () => {
-		await TestBed.configureTestingModule({
-			declarations: [TestingHost, AccordionComponent, MockPipe(TranslatePipe)],
-			imports: [NgbAccordionModule],
-			providers: [provideHeadingLevel(3)],
-		}).compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            declarations: [TestingHost, AccordionComponent, MockPipe(TranslatePipe)],
+            imports: [NgbAccordionModule],
+            providers: [provideHeadingLevel(3)],
+        }).compileComponents();
 
-		fixture = TestBed.createComponent(TestingHost);
-		component = fixture.componentInstance;
-		fixture.detectChanges();
-	});
+        fixture = TestBed.createComponent(TestingHost);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+    });
 
-	it('should create', () => {
-		expect(component).toBeTruthy();
-	});
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 
-	it('should render an accordion section', () => {
-		const section = fixture.debugElement.query(By.css('section.accordion'));
-		expect(section).toBeTruthy();
-	});
+    it('should render an accordion section', () => {
+        const section = fixture.debugElement.query(By.css('section.accordion'));
+        expect(section).toBeTruthy();
+    });
 
-	it('should render the correct header', () => {
-		const accordionHeader: HTMLElement = fixture.debugElement.query(
-			By.css('.accordion-header'),
-		).nativeElement;
-		expect(accordionHeader.localName).toBe(`h${component.headingLevel}`);
-	});
+    it('should render the correct header', () => {
+        const accordionHeader: HTMLElement = fixture.debugElement.query(
+            By.css('.accordion-header'),
+        ).nativeElement;
+        expect(accordionHeader.localName).toBe(`h${component.headingLevel}`);
+    });
 
-	it('should render the title in the accordion button', () => {
-		const accordionButton: HTMLElement = fixture.debugElement.query(
-			By.css('.accordion-button'),
-		).nativeElement;
-		expect(accordionButton.textContent).toContain(component.title);
-	});
+    it('should render the title in the accordion button', () => {
+        const accordionButton: HTMLElement = fixture.debugElement.query(
+            By.css('.accordion-button'),
+        ).nativeElement;
+        expect(accordionButton.textContent).toContain(component.title);
+    });
 
-	it('should render the body content in the accordion body', () => {
-		const accordionBody: HTMLElement = fixture.debugElement.query(
-			By.css('.accordion-body'),
-		).nativeElement;
-		expect(accordionBody.textContent).toContain(component.body);
-	});
+    it('should render the body content in the accordion body', () => {
+        const accordionBody: HTMLElement = fixture.debugElement.query(
+            By.css('.accordion-body'),
+        ).nativeElement;
+        expect(accordionBody.textContent).toContain(component.body);
+    });
 
-	it('should apply provided class to the container', () => {
-		const accordionItem = fixture.debugElement.query(By.css('.accordion-item'));
-		expect(accordionItem.classes[component.containerClass]).toBeTruthy();
-	});
+    it('should apply provided class to the container', () => {
+        const accordionItem = fixture.debugElement.query(By.css('.accordion-item'));
+        expect(accordionItem.classes[component.containerClass]).toBeTruthy();
+    });
 
-	it('should apply provided class to the body', () => {
-		const accordionBody = fixture.debugElement.query(By.css('.accordion-body'));
-		expect(accordionBody.classes[component.bodyClass]).toBeTruthy();
-	});
+    it('should apply provided class to the body', () => {
+        const accordionBody = fixture.debugElement.query(By.css('.accordion-body'));
+        expect(accordionBody.classes[component.bodyClass]).toBeTruthy();
+    });
 });

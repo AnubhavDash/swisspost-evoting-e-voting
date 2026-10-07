@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { ElectionInformation, EmptyList, List, TranslateTextPipe } from 'e-votin
     selector: 'vp-modal-list-selector',
     templateUrl: './modal-list-selector.component.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, NgbCollapse, TranslatePipe, TranslateTextPipe, AnswerComponent],
 })
 export class ModalListSelectorComponent {

@@ -2,7 +2,15 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { LocationStrategy, NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, Component, HostListener, inject, OnInit, viewChild } from '@angular/core';
+import {
+    AfterViewInit,
+    ChangeDetectionStrategy,
+    Component,
+    HostListener,
+    inject,
+    OnInit,
+    viewChild,
+} from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -30,6 +38,7 @@ declare global {
 @Component({
     selector: 'vp-root',
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         HeaderComponent,
         CompatibilityCheckComponent,
@@ -44,8 +53,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     private readonly route = inject(ActivatedRoute);
     private readonly store = inject(Store);
     private readonly cancellationService = inject(ProcessCancellationService);
-	private readonly location = inject(LocationStrategy);
-	private readonly router = inject(Router);
+    private readonly location = inject(LocationStrategy);
+    private readonly router = inject(Router);
 
     readonly routerOutlet = viewChild.required(RouterOutlet);
     childRouteSnapshot!: ActivatedRouteSnapshot;
@@ -101,25 +110,21 @@ export class AppComponent implements OnInit, AfterViewInit {
         });
     }
 
-    private static readonly routesWithoutUnloadPrompt: readonly VotingRoutePath[] =
-		[
-			VotingRoutePath.Init,
-			VotingRoutePath.LegalTerms,
-			VotingRoutePath.StartVoting,
-			VotingRoutePath.End,
-		];
+    private static readonly routesWithoutUnloadPrompt: readonly VotingRoutePath[] = [
+        VotingRoutePath.Init,
+        VotingRoutePath.LegalTerms,
+        VotingRoutePath.StartVoting,
+        VotingRoutePath.End,
+    ];
 
-	@HostListener('window:beforeunload', ['$event']) beforeUnload(
-		$event: BeforeUnloadEvent) {
+    @HostListener('window:beforeunload', ['$event']) beforeUnload($event: BeforeUnloadEvent) {
         const currentRoutePath = this.router.url.split(/[/?#]/)[1] ?? '';
-		if (
-			(AppComponent.routesWithoutUnloadPrompt as readonly string[]).includes(
-				currentRoutePath,
-			)
-		) {
-			return;
+        if (
+            (AppComponent.routesWithoutUnloadPrompt as readonly string[]).includes(currentRoutePath)
+        ) {
+            return;
         }
 
-		$event.preventDefault();
-	}
+        $event.preventDefault();
+    }
 }

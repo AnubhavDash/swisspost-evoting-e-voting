@@ -28,7 +28,7 @@ export const routes: Routes = [
         pathMatch: 'full',
         component: PageNotFoundComponent,
         data: {
-           showStepper: false,
+            showStepper: false,
         } as RouteData,
     },
     {

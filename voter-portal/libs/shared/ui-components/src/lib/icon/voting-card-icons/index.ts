@@ -7,8 +7,8 @@ import { votingCardStar } from './voting-card-star';
 import { votingCardTriangle } from './voting-card-triangle';
 
 export default {
-	'voting-card-triangle': votingCardTriangle,
-	'voting-card-diamond': votingCardDiamond,
-	'voting-card-pentagon': votingCardPentagon,
-	'voting-card-star': votingCardStar,
+    'voting-card-triangle': votingCardTriangle,
+    'voting-card-diamond': votingCardDiamond,
+    'voting-card-pentagon': votingCardPentagon,
+    'voting-card-star': votingCardStar,
 };

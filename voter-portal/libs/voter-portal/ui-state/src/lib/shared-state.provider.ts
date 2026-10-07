@@ -11,9 +11,9 @@ import { SharedStateEffects } from './effects/shared-state.effects';
 import * as fromSharedState from './reducer/shared-state.reducer';
 
 export function provideSharedState(): (Provider | EnvironmentProviders)[] {
-	return [
-		provideState(SHARED_FEATURE_KEY, fromSharedState.reducer),
-		provideEffects(SharedStateEffects, NavigationEffects),
-		provideBackend(),
-	];
+    return [
+        provideState(SHARED_FEATURE_KEY, fromSharedState.reducer),
+        provideEffects(SharedStateEffects, NavigationEffects),
+        provideBackend(),
+    ];
 }

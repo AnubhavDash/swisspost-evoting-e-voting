@@ -3,27 +3,27 @@
  */
 
 vp-root vp-dynamic-heading {
-	display: block;
+    display: block;
 
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		font-size: inherit;
-		font-weight: inherit;
-		display: inline;
-	}
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-size: inherit;
+        font-weight: inherit;
+        display: inline;
+    }
 }
 
 lp-root .elevated-container vp-dynamic-heading {
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		margin-block-start: 0;
-	}
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-block-start: 0;
+    }
 }

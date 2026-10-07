@@ -2,7 +2,7 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DynamicHeadingComponent, HeadingLevel, IconComponent } from '@vp/shared-ui-components';
@@ -15,6 +15,7 @@ import { AnswerComponent } from '../answer/answer.component';
 @Component({
     selector: 'vp-finalization-code',
     templateUrl: './finalization-code.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [IconComponent, AnswerComponent, AsyncPipe, TranslatePipe, DynamicHeadingComponent],
 })
 export class FinalizationCodeComponent {

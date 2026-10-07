@@ -3,20 +3,20 @@
  */
 
 lp-root {
-  .phase-UPCOMING {
-    background-color: #F0ED99;
-  }
-  .phase-OPEN {
-    background-color: #BBDFA7;
-  }
-  .phase-EVOTING-CLOSED {
-    background-color: #DFA7A7;
-  }
-  .phase-CLOSED {
-    background-color: #DFA7A7;
-  }
+    .phase-UPCOMING {
+        background-color: #f0ed99;
+    }
+    .phase-OPEN {
+        background-color: #bbdfa7;
+    }
+    .phase-EVOTING-CLOSED {
+        background-color: #dfa7a7;
+    }
+    .phase-CLOSED {
+        background-color: #dfa7a7;
+    }
 
-  samp {
-    font-size: 0.8rem;
-  }
+    samp {
+        font-size: 0.8rem;
+    }
 }

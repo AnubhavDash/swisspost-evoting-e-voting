@@ -7,14 +7,14 @@ import { FAQSection } from '@vp/voter-portal-util-types';
 import { FAQModalComponent } from './faq-modal/faq-modal.component';
 
 @Injectable({
-	providedIn: 'root',
+    providedIn: 'root',
 })
 export class FAQService {
-	private readonly modalService = inject(NgbModal);
+    private readonly modalService = inject(NgbModal);
 
-	public showFAQ(section?: FAQSection) {
-		const modalOption = { fullscreen: 'xl', size: 'xl' };
-		const modalRef = this.modalService.open(FAQModalComponent, modalOption);
-		modalRef.componentInstance.activeFAQSection = section;
-	}
+    public showFAQ(section?: FAQSection) {
+        const modalOption = { fullscreen: 'xl', size: 'xl' };
+        const modalRef = this.modalService.open(FAQModalComponent, modalOption);
+        modalRef.componentInstance.activeFAQSection = section;
+    }
 }

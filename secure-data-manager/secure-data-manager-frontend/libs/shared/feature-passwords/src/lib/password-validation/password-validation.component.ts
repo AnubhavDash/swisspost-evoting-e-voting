@@ -2,7 +2,15 @@
  * (c) Copyright 2026 Swiss Post Ltd.
  */
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import {
+    Component,
+    ElementRef,
+    EventEmitter,
+    Input,
+    Output,
+    ViewChild,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import {
     FormBuilder,
     FormControl,
@@ -27,6 +35,7 @@ import { PasswordAbstractComponent } from '../password-abstract.component';
         ReactiveFormsModule,
         TranslateModule,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './password-validation.component.html',
 })
 export class PasswordValidationComponent extends PasswordAbstractComponent {

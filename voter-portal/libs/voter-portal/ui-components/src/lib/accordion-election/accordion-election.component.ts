@@ -3,6 +3,7 @@
  */
 import { NgTemplateOutlet } from '@angular/common';
 import {
+    ChangeDetectionStrategy,
     Component,
     TemplateRef,
     WritableSignal,
@@ -35,6 +36,7 @@ export type CandidateSortMode = 'selection' | 'position' | 'alphabetical';
 @Component({
     selector: 'vp-accordion-election',
     templateUrl: './accordion-election.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         AccordionComponent,
         DynamicHeadingComponent,

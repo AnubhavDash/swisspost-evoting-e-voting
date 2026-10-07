@@ -8,30 +8,27 @@ import { filter } from 'rxjs/operators';
 import * as SharedSelectors from '../selectors/shared-state.selectors';
 
 function isDefined<T>(item: Nullable<T>): item is T {
-	return !!item;
+    return !!item;
 }
 
-export const getDefinedAnswers = pipe(
-	select(SharedSelectors.getVoterAnswers),
-	filter(isDefined),
-);
+export const getDefinedAnswers = pipe(select(SharedSelectors.getVoterAnswers), filter(isDefined));
 
 export const getDefinedWriteInAlphabet = pipe(
-	select(SharedSelectors.getWriteInAlphabet),
-	filter(isDefined),
+    select(SharedSelectors.getWriteInAlphabet),
+    filter(isDefined),
 );
 
 export const getDefinedVoteCastReturnCode = pipe(
-	select(SharedSelectors.getVoteCastReturnCode),
-	filter(isDefined),
+    select(SharedSelectors.getVoteCastReturnCode),
+    filter(isDefined),
 );
 
 export const getDefinedShortChoiceReturnCodes = pipe(
-	select(SharedSelectors.getShortChoiceReturnCodes),
-	filter(isDefined),
+    select(SharedSelectors.getShortChoiceReturnCodes),
+    filter(isDefined),
 );
 
 export const getDefinedBackendError = pipe(
-	select(SharedSelectors.getBackendError),
-	filter(isDefined),
+    select(SharedSelectors.getBackendError),
+    filter(isDefined),
 );

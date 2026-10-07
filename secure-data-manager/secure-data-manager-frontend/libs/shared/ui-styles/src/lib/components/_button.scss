@@ -6,7 +6,7 @@
 @use '../base';
 
 .btn {
-  display: inline-flex;
-  gap: map.get(base.$spacers, 2);
-  align-items: center;
+    display: inline-flex;
+    gap: map.get(base.$spacers, 2);
+    align-items: center;
 }

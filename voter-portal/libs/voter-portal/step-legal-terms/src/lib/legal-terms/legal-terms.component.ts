@@ -1,8 +1,15 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, viewChild } from '@angular/core';
+
+import {
+    Component,
+    DestroyRef,
+    inject,
+    OnInit,
+    viewChild,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -18,8 +25,8 @@ import { RichTextPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 @Component({
     selector: 'vp-legal-terms',
     templateUrl: './legal-terms.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        CommonModule,
         ReactiveFormsModule,
         FormsModule,
         AnswerComponent,
