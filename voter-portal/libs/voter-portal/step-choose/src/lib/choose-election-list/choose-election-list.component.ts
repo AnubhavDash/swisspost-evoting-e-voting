@@ -112,8 +112,9 @@ export class ChooseElectionListComponent implements AfterContentInit {
             size: 'md',
         });
 
-        modalRef.componentInstance.hasEmptyPositions =
-            this.filledPositionCount() < this.electionInformation().election.numberOfMandates;
+        const { numberOfMandates, typeOfElection } = this.electionInformation().election;
+        modalRef.componentInstance.canAssignEmptyPositions =
+            this.filledPositionCount() < numberOfMandates && typeOfElection === 1;
 
         modalRef.result
             .then((listSelectionMode: ListSelectionMode) => {
@@ -159,8 +160,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
     }
 
     private shouldOpenListSelectionModeModal(): boolean {
-        const { minimalCandidateSelectionInList, typeOfElection } =
-            this.electionInformation().election;
+        const { minimalCandidateSelectionInList } = this.electionInformation().election;
 
         // If there is a minimal candidate selection but no candidates are selected,
         // don't show the modal (would allow selecting list without candidates).
@@ -168,8 +168,7 @@ export class ChooseElectionListComponent implements AfterContentInit {
             return false;
         }
 
-        // List selection mode should only appear if election is proportional
-        return typeOfElection === 1 && this.selectedList() !== undefined;
+        return this.selectedList() !== undefined;
     }
 
     private confirmListChange(newList: List | EmptyList): void {

@@ -37,10 +37,10 @@ describe('ModalListSelectionModeComponent', () => {
             .compileComponents();
     });
 
-    function createComponent(hasEmptyPositions: boolean): void {
+    function createComponent(canAssignEmptyPositions: boolean): void {
         fixture = TestBed.createComponent(ModalListSelectionModeComponent);
         component = fixture.componentInstance;
-        Object.assign(component, { hasEmptyPositions });
+        Object.assign(component, { canAssignEmptyPositions });
         fixture.detectChanges();
     }
 

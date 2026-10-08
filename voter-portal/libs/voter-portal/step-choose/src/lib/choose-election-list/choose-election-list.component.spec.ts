@@ -182,41 +182,57 @@ describe('ChooseElectionListComponent', () => {
         expect(modalService.open.mock.calls[0][0]).toBe(ModalListComponent);
     });
 
-    it('should open the list modal directly when the election is not proportional', () => {
-        const listModalRef = {
-            componentInstance: {},
-            result: Promise.reject('dismissed'),
-        };
-
-        modalService.open.mockReturnValue(listModalRef as never);
-
-        component.openListSelectionModal();
-
-        expect(modalService.open).toHaveBeenCalledTimes(1);
-        expect(modalService.open.mock.calls[0][0]).toBe(ModalListComponent);
-    });
-
-    it('should open the list modal directly when all proportional seats are already filled', () => {
+    it('should open the selection mode modal for a majoritarian election with a selected list', fakeAsync(() => {
         const electionInformation = MockElectionInformation({ hasLists: true });
+        const selectedList = electionInformation.lists[0] as List;
         electionInformation.election.typeOfElection = 2;
-        electionInformation.election.numberOfMandates = 1;
+        electionInformation.election.numberOfMandates = 3;
+        electionInformation.election.minimalCandidateSelectionInList = 0;
 
         fixture.componentRef.setInput('electionInformation', electionInformation);
         fixture.componentRef.setInput('filledPositionCount', 1);
         fixture.detectChanges();
+        component
+            .chosenListFormGroup()
+            .controls.listIdentification.setValue(selectedList.listIdentification);
 
-        const listModalRef = {
+        const selectionModeModalRef = {
             componentInstance: {},
-            result: Promise.reject('dismissed'),
+            result: new Promise(() => undefined),
         };
-
-        modalService.open.mockReturnValue(listModalRef as never);
+        modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
 
         component.openListSelectionModal();
+        tick();
 
-        expect(modalService.open).toHaveBeenCalledTimes(1);
-        expect(modalService.open.mock.calls[0][0]).toBe(ModalListComponent);
-    });
+        expect(modalService.open.mock.calls[0][0]).toBe(ModalListSelectionModeComponent);
+    }));
+
+    it('should not allow assigning empty positions for a majoritarian election with free positions', fakeAsync(() => {
+        const electionInformation = MockElectionInformation({ hasLists: true });
+        const selectedList = electionInformation.lists[0] as List;
+        electionInformation.election.typeOfElection = 2;
+        electionInformation.election.numberOfMandates = 3;
+        electionInformation.election.minimalCandidateSelectionInList = 0;
+
+        fixture.componentRef.setInput('electionInformation', electionInformation);
+        fixture.componentRef.setInput('filledPositionCount', 1);
+        fixture.detectChanges();
+        component
+            .chosenListFormGroup()
+            .controls.listIdentification.setValue(selectedList.listIdentification);
+
+        const selectionModeModalRef = {
+            componentInstance: {} as { canAssignEmptyPositions?: boolean },
+            result: new Promise(() => undefined),
+        };
+        modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
+
+        component.openListSelectionModal();
+        tick();
+
+        expect(selectionModeModalRef.componentInstance.canAssignEmptyPositions).toBe(false);
+    }));
 
     it('should open the list modal directly when minimalCandidateSelectionInList > 0 and no candidates selected', async () => {
         const electionInformation = MockElectionInformation({ hasLists: true });
@@ -348,7 +364,7 @@ describe('ChooseElectionListComponent', () => {
             setupProportionalWithSelectedList(3, 1);
 
             const selectionModeModalRef = {
-                componentInstance: {} as { hasEmptyPositions?: boolean },
+                componentInstance: {} as { canAssignEmptyPositions?: boolean },
                 result: new Promise(() => undefined),
             };
             modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
@@ -356,14 +372,14 @@ describe('ChooseElectionListComponent', () => {
             component.openListSelectionModal();
             tick();
 
-            expect(selectionModeModalRef.componentInstance.hasEmptyPositions).toBe(true);
+            expect(selectionModeModalRef.componentInstance.canAssignEmptyPositions).toBe(true);
         }));
 
         it('should mark no empty positions when all mandates are filled', fakeAsync(() => {
             setupProportionalWithSelectedList(1, 1);
 
             const selectionModeModalRef = {
-                componentInstance: {} as { hasEmptyPositions?: boolean },
+                componentInstance: {} as { canAssignEmptyPositions?: boolean },
                 result: new Promise(() => undefined),
             };
             modalService.open.mockReturnValueOnce(selectionModeModalRef as never);
@@ -371,7 +387,7 @@ describe('ChooseElectionListComponent', () => {
             component.openListSelectionModal();
             tick();
 
-            expect(selectionModeModalRef.componentInstance.hasEmptyPositions).toBe(false);
+            expect(selectionModeModalRef.componentInstance.canAssignEmptyPositions).toBe(false);
         }));
 
         it('should skip the confirm modal and select the list directly for ChangeListOnly', fakeAsync(() => {

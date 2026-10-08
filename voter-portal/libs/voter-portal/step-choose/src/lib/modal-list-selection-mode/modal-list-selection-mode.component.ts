@@ -17,7 +17,7 @@ export class ModalListSelectionModeComponent {
     protected readonly ListSelectionMode = ListSelectionMode;
 
     // modal inputs
-    readonly hasEmptyPositions!: boolean;
+    readonly canAssignEmptyPositions!: boolean;
 
     selectMode(mode: ListSelectionMode): void {
         this.activeModal.close(mode);
