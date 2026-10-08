@@ -126,6 +126,9 @@
 		"translatePlaceholders": {
 			"type": "object",
 			"properties": {
+				"page_title": {
+					"$ref": "#/$defs/text"
+				},
 				"logo_title": {
 					"$ref": "#/$defs/text"
 				},
@@ -161,6 +164,7 @@
 				}
 			},
 			"required": [
+				"page_title",
 				"logo_title",
 				"voting_card_1",
 				"voting_card_2",
