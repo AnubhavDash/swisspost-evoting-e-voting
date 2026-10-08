@@ -1,11 +1,11 @@
 import {
+    ChangeDetectionStrategy,
     Component,
     computed,
     inject,
     input,
     TemplateRef,
     viewChild,
-    ChangeDetectionStrategy,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -40,6 +40,17 @@ export class AbstentionSwitchComponent {
 
     readonly abstentionControl = computed(() => {
         return this.presentationGroupAnswers().controls.abstention;
+    });
+
+    readonly voteAndElectionCount = computed(() => {
+        const presentationGroup = this.group();
+        const votes = presentationGroup.votesTexts?.length ?? 0;
+        const elections =
+            presentationGroup.electionsTexts?.reduce(
+                (count, electionTexts) => count + electionTexts.electionsInformation.length,
+                0,
+            ) ?? 0;
+        return { votes, elections, total: votes + elections };
     });
 
     confirmAbstention(event: Event) {

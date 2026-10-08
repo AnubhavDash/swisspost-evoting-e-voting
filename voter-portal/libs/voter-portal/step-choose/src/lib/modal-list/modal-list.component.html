@@ -82,13 +82,14 @@
                 <p aria-live="polite" class="visually-hidden" id="resultCount">
                     <!-- no search -->
                     @if (!searchResults().term) {
-                        {{ 'listselection.searchresults.nosearch' | translate: searchResults }}
+                        {{ 'listselection.searchresults.nosearch' | translate: searchResults() }}
                     }
 
                     <!-- search and results -->
                     @if (searchResults().term && searchResults().found !== 0) {
                         {{
-                            'listselection.searchresults.numberofresults' | translate: searchResults
+                            'listselection.searchresults.numberofresults'
+                                | translate: searchResults()
                         }}
                     }
 
