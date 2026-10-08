@@ -11,9 +11,8 @@ export interface RouteData {
 }
 
 export enum NavigateAwayAction {
-    ShowCancelVoteDialog = 'ShowCancelDialog',
-    ShowLeaveProcessDialog = 'ShowLeaveDialog',
-    ShowQuitProcessDialog = 'ShowQuitDialog',
-    GoToStartVotingPage = 'GoToStartVotingPage',
-    GoToLegalTermsPage = 'GoToLegalTermsPage',
+    ShowCancelVoteDialog,
+    ShowLeaveProcessDialog,
+    ShowQuitProcessDialog,
+    LogOut,
 }

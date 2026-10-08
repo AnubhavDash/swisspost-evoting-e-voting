@@ -1,13 +1,13 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Component, signal, Signal, WritableSignal } from '@angular/core';
+import { Component, signal, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, Navigation } from '@angular/router';
+import { ActivatedRouteSnapshot, Navigation, Router, RouterStateSnapshot } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProcessCancellationService } from '@vp/voter-portal-ui-services';
+import { NavigateAwayAction } from '@vp/voter-portal-util-types';
 import { MockProvider } from 'ng-mocks';
-import { NavigateAwayAction, VotingStep } from '@vp/voter-portal-util-types';
 import { confirmDeactivationIfNeeded } from './confirm-deactivation-if-needed.guard';
 
 describe('confirmDeactivationIfNeeded', () => {
@@ -145,18 +145,13 @@ describe('confirmDeactivationIfNeeded', () => {
             expect(cancellationService.quitProcess).toHaveBeenCalled();
         });
 
-        it('should go back to the start voting page', () => {
-            const deactivationUrlTree = runDeactivationGuard(
-                NavigateAwayAction.GoToStartVotingPage,
-            );
+        it('should log out', () => {
+            jest.spyOn(cancellationService, 'logOut');
 
-            expect(deactivationUrlTree).toBe(VotingStep.StartVoting);
-        });
+            const deactivationAllowed = runDeactivationGuard(NavigateAwayAction.LogOut);
 
-        it('should go back to the legal terms page', () => {
-            const deactivationUrlTree = runDeactivationGuard(NavigateAwayAction.GoToLegalTermsPage);
-
-            expect(deactivationUrlTree).toBe(VotingStep.LegalTerms);
+            expect(deactivationAllowed).toBe(false);
+            expect(cancellationService.logOut).toHaveBeenCalled();
         });
     });
 });

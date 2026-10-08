@@ -5,7 +5,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProcessCancellationService } from '@vp/voter-portal-ui-services';
-import { NavigateAwayAction, RouteData, VotingRoutePath } from '@vp/voter-portal-util-types';
+import { NavigateAwayAction, RouteData } from '@vp/voter-portal-util-types';
 
 export const confirmDeactivationIfNeeded = (
     _component: Component,
@@ -56,10 +56,9 @@ export const confirmDeactivationIfNeeded = (
         case NavigateAwayAction.ShowQuitProcessDialog:
             cancellationService.quitProcess();
             return false;
-        case NavigateAwayAction.GoToStartVotingPage:
-            return router.createUrlTree([VotingRoutePath.StartVoting]);
-        case NavigateAwayAction.GoToLegalTermsPage:
-            return router.createUrlTree([VotingRoutePath.LegalTerms]);
+        case NavigateAwayAction.LogOut:
+            cancellationService.logOut();
+            return false;
         default:
             history.pushState(null, '', location.href);
             return false;

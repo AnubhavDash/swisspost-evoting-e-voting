@@ -118,7 +118,7 @@ export const routes: Routes = [
         data: {
             showStepper: false,
             reachablePaths: [VotingRoutePath.Init],
-            navigateAwayAction: NavigateAwayAction.GoToStartVotingPage,
+            navigateAwayAction: NavigateAwayAction.LogOut,
         } as RouteData,
         canActivate: [areLegalTermsAccepted],
         canDeactivate: [confirmDeactivationIfNeeded],

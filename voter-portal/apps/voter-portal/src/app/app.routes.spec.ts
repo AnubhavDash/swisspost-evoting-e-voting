@@ -13,8 +13,7 @@ import {
     areLegalTermsAccepted,
     confirmDeactivationIfNeeded,
     isConfigLoaded,
-    isElectionEventIdValid,
-    isNotBrowserRefresh,
+    isElectionEventIdValid
 } from '@vp/voter-portal-ui-guards';
 import { VotingRoutePath } from '@vp/voter-portal-util-types';
 import { MockComponent } from 'ng-mocks';
@@ -39,9 +38,11 @@ class MockAppComponent {}
 describe('AppRoutingModule', () => {
     let router: Router;
     let location: Location;
-    // all voting route paths except 'init' which required more complex path construction.
+    // all voting route paths except 'init' (needs a composed path) and the empty
+    // error/not-found path (it has no legal-terms or deactivation guard to exercise).
     const votingRoutePaths = Object.values(VotingRoutePath).filter(
-        votingRoutePath => votingRoutePath !== VotingRoutePath.Init,
+        votingRoutePath =>
+            votingRoutePath !== VotingRoutePath.Init && votingRoutePath !== VotingRoutePath.Error,
     );
 
     beforeEach(async () => {

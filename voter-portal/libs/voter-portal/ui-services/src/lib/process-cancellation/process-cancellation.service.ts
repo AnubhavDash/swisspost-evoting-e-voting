@@ -54,7 +54,7 @@ export class ProcessCancellationService {
             .confirm(processCancellationModalConfig)
             .pipe(filter(wasCancellationConfirmed => wasCancellationConfirmed))
             .subscribe(() => {
-                this.goToStartVoting(CancelState.CANCEL_VOTE);
+                this.logOut(CancelState.CANCEL_VOTE);
             });
     }
 
@@ -73,7 +73,7 @@ export class ProcessCancellationService {
             .confirm(processExitModalConfig)
             .pipe(filter(wasExitConfirmed => wasExitConfirmed))
             .subscribe(() => {
-                this.goToStartVoting(CancelState.LEAVE_PROCESS);
+                this.logOut(CancelState.LEAVE_PROCESS);
             });
     }
 
@@ -91,16 +91,16 @@ export class ProcessCancellationService {
             .confirm(processQuitModalConfig)
             .pipe(filter(wasQuitConfirmed => wasQuitConfirmed))
             .subscribe(() => {
-                this.goToStartVoting(CancelState.QUIT);
+                this.logOut(CancelState.QUIT);
             });
+    }
+
+    public logOut(cancelState = CancelState.NO_CANCEL_VOTE_OR_LEAVE_PROCESS) {
+        this.cancelState = cancelState;
+        this.store.dispatch(SharedActions.loggedOut());
     }
 
     public reset() {
         this.cancelState = CancelState.NO_CANCEL_VOTE_OR_LEAVE_PROCESS;
-    }
-
-    private goToStartVoting(cancelState: CancelState) {
-        this.cancelState = cancelState;
-        this.store.dispatch(SharedActions.loggedOut());
     }
 }

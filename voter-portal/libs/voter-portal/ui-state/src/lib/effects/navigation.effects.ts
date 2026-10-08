@@ -4,7 +4,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { tap } from 'rxjs/operators';
 import {
     ChooseActions,
     ConfirmActions,
@@ -15,6 +14,8 @@ import {
     StartVotingActions,
     VerifyActions,
 } from '@vp/voter-portal-ui-state';
+import { VotingRoutePath } from 'libs/voter-portal/util-types/src/lib/voting-route-path';
+import { tap } from 'rxjs/operators';
 
 @Injectable()
 export class NavigationEffects {
@@ -26,7 +27,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(InitializationActions.initializationFailed),
                 tap(() => {
-                    this.navigate(['']);
+                    this.navigate(VotingRoutePath.Error);
                 }),
             ),
         { dispatch: false },
@@ -37,7 +38,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(InitializationActions.initializationLoaded),
                 tap(() => {
-                    this.navigate(['/legal-terms']);
+                    this.navigate(VotingRoutePath.LegalTerms);
                 }),
             ),
         { dispatch: false },
@@ -48,7 +49,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(SharedActions.loggedOut, LegalTermsActions.agreeClicked),
                 tap(() => {
-                    this.navigate(['/start-voting']);
+                    this.navigate(VotingRoutePath.StartVoting);
                 }),
             ),
         { dispatch: false },
@@ -59,7 +60,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(StartVotingActions.textsLoaded, ReviewActions.sealVoteCanceled),
                 tap(() => {
-                    this.navigate(['/choose']);
+                    this.navigate(VotingRoutePath.Choose);
                 }),
             ),
         { dispatch: false },
@@ -70,7 +71,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(ChooseActions.reviewClicked),
                 tap(() => {
-                    this.navigate(['/review']);
+                    this.navigate(VotingRoutePath.Review);
                 }),
             ),
         { dispatch: false },
@@ -81,7 +82,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(ReviewActions.sealedVoteLoaded, StartVotingActions.choiceReturnCodesLoaded),
                 tap(() => {
-                    this.navigate(['/verify']);
+                    this.navigate(VotingRoutePath.Verify);
                 }),
             ),
         { dispatch: false },
@@ -92,7 +93,7 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(VerifyActions.castVoteLoaded),
                 tap(() => {
-                    this.navigate(['/confirm']);
+                    this.navigate(VotingRoutePath.Confirm);
                 }),
             ),
         { dispatch: false },
@@ -103,13 +104,13 @@ export class NavigationEffects {
             this.actions$.pipe(
                 ofType(ConfirmActions.endClicked, StartVotingActions.voteCastReturnCodeLoaded),
                 tap(() => {
-                    this.navigate(['/end']);
+                    this.navigate(VotingRoutePath.End);
                 }),
             ),
         { dispatch: false },
     );
 
-    private navigate(commands: readonly any[]) {
-        this.router.navigate(commands, { info: { trusted: true } });
+    private navigate(path: VotingRoutePath) {
+        this.router.navigate([`/${path}`], { info: { trusted: true } });
     }
 }
