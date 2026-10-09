@@ -6,6 +6,10 @@
     },
     "landingPageRedirectUrl": "",
     "emptyListPosition": "START",
+    "optionalCandidateSortModes": [
+        "position",
+        "alphabetical"
+    ],
     "requestTimeout": {
         "authenticateVoter": 10000,
         "sendVote": 10000,

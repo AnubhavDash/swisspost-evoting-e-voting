@@ -5,6 +5,7 @@ import { inject, Injectable } from '@angular/core';
 import {
     AdditionalFAQs,
     ExplanationSection,
+    OptionalCandidateSortMode,
     ContestsCapabilities,
     EmptyListPosition,
     ExtendedAuthenticationFactorType,
@@ -38,6 +39,7 @@ export class ConfigurationService implements VoterPortalConfig {
     eGovTokenRedirectUrl?: string;
     maxExtendedFactorAttempts?: number;
     emptyListPosition?: EmptyListPosition;
+    optionalCandidateSortModes?: OptionalCandidateSortMode[];
     landingPageRedirectUrl?: string;
     private mobileHeaderExpansion = 0;
     private baseHeaderHeight: ResponsiveConfig<number> = {

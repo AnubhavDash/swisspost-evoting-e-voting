@@ -22,6 +22,18 @@
 			],
 			"description": "The position of the empty list in the list selection modal. Can be 'START' or 'END'. Defaults to 'END'."
 		},
+		"optionalCandidateSortModes": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"position",
+					"alphabetical"
+				]
+			},
+			"uniqueItems": true,
+			"description": "The sort modes offered to the voter, in addition to 'selection' (the order chosen by the voter) which is always available. Defaults to all of them when the property is absent. An empty array offers no sorting at all."
+		},
 		"eGovTokenRedirectUrl": {
 			"type": "string",
 			"description": "Url of the e-government portal. Used only for the eGovToken extended authentication factor type."

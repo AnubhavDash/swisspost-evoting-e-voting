@@ -4,6 +4,7 @@
 export * from './lib/abstention-choice-return-codes';
 export * from './lib/authenticate-voter-response';
 export * from './lib/backend-error';
+export * from './lib/candidate-sort-mode';
 export * from './lib/confirmation-modal-config';
 export * from './lib/environment';
 export * from './lib/error-status';

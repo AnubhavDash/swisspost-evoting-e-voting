@@ -16,8 +16,8 @@ import {
     AccordionElectionComponent,
     AnswerCandidateComponent,
     AnswerListComponent,
-    CandidateSortMode,
 } from '@vp/voter-portal-ui-components';
+import { CandidateSortMode } from '@vp/voter-portal-util-types';
 import { getElectionInformationAnswer } from '@vp/voter-portal-ui-state';
 import {
     ChosenCandidate,

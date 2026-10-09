@@ -28,10 +28,22 @@ import {
     SortByPipe,
     TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import { CandidateSortMode, OptionalCandidateSortMode } from '@vp/voter-portal-util-types';
 import { ABSTENTION_INFO } from '../presentation-group/abstention-info.token';
 import { ElectionCandidateGroupDirective } from './election-candidate-group.directive';
 
-export type CandidateSortMode = 'selection' | 'position' | 'alphabetical';
+const CANDIDATE_SORT_LABEL_KEYS: Record<CandidateSortMode, string> = {
+    selection: 'listandcandidates.sort.selection',
+    position: 'listandcandidates.sort.position',
+    alphabetical: 'listandcandidates.sort.alphabetical',
+};
+
+// Every optional sort mode is offered unless the tenant explicitly narrows the list.
+const DEFAULT_OPTIONAL_SORT_MODES: readonly OptionalCandidateSortMode[] = [
+    'position',
+    'alphabetical',
+];
 
 @Component({
     selector: 'vp-accordion-election',
@@ -52,6 +64,8 @@ export class AccordionElectionComponent {
     protected readonly abstentionInfo = inject(ABSTENTION_INFO, {
         optional: true,
     });
+
+    private readonly configuration = inject(ConfigurationService);
 
     readonly listTemplate = contentChild<TemplateRef<{}>>('listTemplate');
     readonly candidateHeaderTemplate = contentChild<TemplateRef<{}>>('candidateHeaderTemplate');
@@ -75,20 +89,15 @@ export class AccordionElectionComponent {
     readonly candidateSortOptions: ReadonlyArray<{
         mode: CandidateSortMode;
         labelKey: string;
-    }> = [
-        {
-            mode: 'selection',
-            labelKey: 'listandcandidates.sort.selection',
-        },
-        {
-            mode: 'position',
-            labelKey: 'listandcandidates.sort.position',
-        },
-        {
-            mode: 'alphabetical',
-            labelKey: 'listandcandidates.sort.alphabetical',
-        },
-    ];
+    }> = (
+        [
+            'selection',
+            ...(this.configuration.optionalCandidateSortModes ?? DEFAULT_OPTIONAL_SORT_MODES),
+        ] as const
+    ).map(mode => ({
+        mode,
+        labelKey: CANDIDATE_SORT_LABEL_KEYS[mode],
+    }));
 
     readonly numberOfMandates = computed(
         () => this.electionInformation().election.numberOfMandates,
@@ -97,6 +106,7 @@ export class AccordionElectionComponent {
     readonly canShowCandidateSort = computed(
         () =>
             this.candidateSortEnabled() &&
+            this.candidateSortOptions.length > 1 &&
             this.showCandidates() &&
             this.electionInformation().lists.length > 0 &&
             this.selectedCandidatesCount() > 1,

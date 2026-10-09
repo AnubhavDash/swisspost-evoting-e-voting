@@ -14,7 +14,8 @@ import {
     RandomInt,
 } from '@vp/shared-util-testing';
 import { ElectionInformation, SortByPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
-import { MockComponent, MockPipe } from 'ng-mocks';
+import { ConfigurationService } from '@vp/voter-portal-ui-services';
+import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { AccordionElectionComponent } from './accordion-election.component';
 
 @Component({
@@ -73,13 +74,18 @@ describe('AccordionElectionComponent', () => {
                 MockPipe(SortByPipe, mockSortBy),
             ],
             imports: [NgTemplateOutlet],
+            providers: [MockProvider(ConfigurationService)],
         }).compileComponents();
 
+        createHost();
+    });
+
+    function createHost(): void {
         fixture = TestBed.createComponent(TestingHost);
         component = fixture.componentInstance;
 
         fixture.detectChanges();
-    });
+    }
 
     it('should create', () => {
         expect(component).toBeTruthy();
@@ -160,6 +166,11 @@ describe('AccordionElectionComponent', () => {
 
         const candidateSortInputs = fixture.debugElement.queryAll(By.css('.btn-group .btn-check'));
         expect(candidateSortInputs.length).toBe(3);
+        expect(renderedSortLabels()).toEqual([
+            'listandcandidates.sort.selection',
+            'listandcandidates.sort.position',
+            'listandcandidates.sort.alphabetical',
+        ]);
     });
 
     it('should emit selected sort mode', () => {
@@ -189,5 +200,53 @@ describe('AccordionElectionComponent', () => {
         expect(candidateSortInputs[0].checked).toBe(true);
         expect(candidateSortInputs[1].checked).toBe(false);
         expect(candidateSortInputs[2].checked).toBe(false);
+    });
+
+    function renderedSortLabels(): string[] {
+        return fixture.debugElement
+            .queryAll(By.css('.btn-group label'))
+            .map(debugElement =>
+                ((debugElement.nativeElement as HTMLElement).textContent ?? '').trim(),
+            );
+    }
+
+    it('should only render the configured sort options', () => {
+        TestBed.inject(ConfigurationService).optionalCandidateSortModes = ['position'];
+        createHost();
+        component.candidateSortEnabled = true;
+        component.selectedCandidatesCount = 2;
+
+        fixture.detectChanges();
+
+        expect(renderedSortLabels()).toEqual([
+            'listandcandidates.sort.selection',
+            'listandcandidates.sort.position',
+        ]);
+    });
+
+    it('should always offer the selection sort option first', () => {
+        TestBed.inject(ConfigurationService).optionalCandidateSortModes = ['alphabetical'];
+        createHost();
+        component.candidateSortEnabled = true;
+        component.selectedCandidatesCount = 2;
+
+        fixture.detectChanges();
+
+        expect(renderedSortLabels()).toEqual([
+            'listandcandidates.sort.selection',
+            'listandcandidates.sort.alphabetical',
+        ]);
+    });
+
+    it('should not render candidate sort buttons when no optional sort mode is configured', () => {
+        TestBed.inject(ConfigurationService).optionalCandidateSortModes = [];
+        createHost();
+        component.candidateSortEnabled = true;
+        component.selectedCandidatesCount = 2;
+
+        fixture.detectChanges();
+
+        const candidateSortInputs = fixture.debugElement.queryAll(By.css('.btn-group .btn-check'));
+        expect(candidateSortInputs.length).toBe(0);
     });
 });

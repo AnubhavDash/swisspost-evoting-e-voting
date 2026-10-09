@@ -3,6 +3,7 @@
  */
 
 import { TranslatableText } from 'e-voting-libraries-ui-kit';
+import { OptionalCandidateSortMode } from './candidate-sort-mode';
 import { ExtendedAuthenticationFactorType } from './extended-authentication-factor-type';
 import { HeaderConfig } from './header-config';
 
@@ -19,6 +20,7 @@ export interface VoterPortalConfig {
     eGovTokenRedirectUrl?: string;
     maxExtendedFactorAttempts?: number;
     emptyListPosition?: EmptyListPosition;
+    optionalCandidateSortModes?: OptionalCandidateSortMode[];
     landingPageRedirectUrl?: string;
 }
 
