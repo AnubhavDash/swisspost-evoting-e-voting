@@ -50,7 +50,7 @@ describe('AppComponent', () => {
                 MockProvider(ProcessCancellationService),
                 MockProvider(ConfigurationService),
                 MockProvider(TranslateStore),
-                MockProvider(LocationStrategy, { onPopState }),
+                MockProvider(LocationStrategy, { onPopState, getBaseHref: () => '' }),
                 MockProvider(ActivatedRoute, { queryParamMap } as unknown as ActivatedRoute),
                 MockTranslateServiceProvider({}),
             ],

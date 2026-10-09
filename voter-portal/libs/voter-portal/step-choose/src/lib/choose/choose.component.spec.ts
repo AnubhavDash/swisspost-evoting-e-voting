@@ -11,6 +11,7 @@ import {
     MockPresentationGroups,
     mockSortBy,
     MockStoreProvider,
+    MockTranslateServiceProvider,
     RandomArray,
 } from '@vp/shared-util-testing';
 import {
@@ -80,7 +81,7 @@ describe('ChooseComponent', () => {
                 MockModule(TranslateModule),
                 MockComponent(IconComponent),
             ],
-            providers: [MockStoreProvider(initialState)],
+            providers: [MockStoreProvider(initialState), MockTranslateServiceProvider({})],
         })
             .overrideComponent(ChooseComponent, {
                 remove: {
@@ -121,7 +122,9 @@ describe('ChooseComponent', () => {
             By.directive(MockPresentationGroupComponent),
         );
         groupComponents.forEach((groupEl, index) => {
-            expect(groupEl.componentInstance.group).toEqual(initialState.presentationGroups[index]);
+            expect(groupEl.componentInstance.group()).toEqual(
+                initialState.presentationGroups[index],
+            );
         });
     });
 });

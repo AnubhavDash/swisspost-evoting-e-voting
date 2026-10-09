@@ -34,8 +34,8 @@ describe('ContentElementButtonComponent', () => {
         expect(component.grid()).toBeFalsy();
         const link = fixture.debugElement.query(By.directive(ContentElementLinkComponent));
         expect(link).toBeTruthy();
-        expect(link.componentInstance.primary).toBeTruthy();
-        expect(link.componentInstance.secondary).toBeFalsy();
+        expect(link.componentInstance.primary()).toBeTruthy();
+        expect(link.componentInstance.secondary()).toBeFalsy();
     });
 
     it('renders secondary button when secondary input is true', () => {
@@ -44,8 +44,8 @@ describe('ContentElementButtonComponent', () => {
         expect(component.secondary()).toBeTruthy();
         const link = fixture.debugElement.query(By.directive(ContentElementLinkComponent));
         expect(link).toBeTruthy();
-        expect(link.componentInstance.primary).toBeFalsy();
-        expect(link.componentInstance.secondary).toBeTruthy();
+        expect(link.componentInstance.primary()).toBeFalsy();
+        expect(link.componentInstance.secondary()).toBeTruthy();
     });
 
     it('renders block button when grid input is true', () => {
@@ -54,6 +54,6 @@ describe('ContentElementButtonComponent', () => {
         expect(component.grid()).toBeTruthy();
         const link = fixture.debugElement.query(By.directive(ContentElementLinkComponent));
         expect(link).toBeTruthy();
-        expect(link.componentInstance.block).toBeTruthy();
+        expect(link.componentInstance.block()).toBeTruthy();
     });
 });

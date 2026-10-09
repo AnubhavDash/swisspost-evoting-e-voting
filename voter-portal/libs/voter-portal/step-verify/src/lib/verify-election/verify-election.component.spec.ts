@@ -117,10 +117,10 @@ describe('VerifyElectionComponent', () => {
     it('should pass expected inputs to the list component', () => {
         const listChoice = fixture.debugElement.query(By.css('vp-answer-list'));
         expect(listChoice).toBeTruthy();
-        expect(listChoice.componentInstance.electionInformation).toEqual(
+        expect(listChoice.componentInstance.electionInformation()).toEqual(
             component.electionInformation(),
         );
-        expect(listChoice.componentInstance.electionInformationAnswers).toEqual(
+        expect(listChoice.componentInstance.electionInformationAnswers()).toEqual(
             electionInformationAnswers,
         );
     });
@@ -131,12 +131,12 @@ describe('VerifyElectionComponent', () => {
         ).componentInstance;
         const candidateChoice = fixture.debugElement.query(By.css('vp-answer-candidate'));
         expect(candidateChoice).toBeTruthy();
-        expect(candidateChoice.componentInstance.electionInformation).toEqual(
+        expect(candidateChoice.componentInstance.electionInformation()).toEqual(
             component.electionInformation(),
         );
-        expect(candidateChoice.componentInstance.electionInformationAnswers).toEqual(
+        expect(candidateChoice.componentInstance.electionInformationAnswers()).toEqual(
             electionInformationAnswers,
         );
-        expect(candidateChoice.componentInstance.emptyPosition).toEqual(emptyPosition);
+        expect(candidateChoice.componentInstance.emptyPosition()).toEqual(emptyPosition);
     });
 });
