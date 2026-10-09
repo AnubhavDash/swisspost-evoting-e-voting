@@ -6,11 +6,7 @@
     [instructions]="'dataExchange.import.instruction' | translate"
     [title]="'dataExchange.import.title.' + exchangeIndex | translate"
 >
-    <sdm-page-actions
-        #pageActionsComponent
-        [forceInProgress]="forceProgress"
-        [forceWarning]="isPartiallyImported"
-    >
+    <sdm-page-actions #pageActionsComponent [forceInProgress]="forceProgress">
         <i aria-hidden="true" class="bi bi-upload" onReady></i>
         <p onError>
             {{
@@ -73,30 +69,6 @@
         />
 
         <sdm-next-button onComplete></sdm-next-button>
-
-        <i aria-hidden="true" class="bi bi-exclamation-triangle" onWarning></i>
-        <p
-            onWarning
-            [innerHTML]="
-                'dataExchange.import.pageActions.partiallyImported'
-                    | translate: { imported: importedBallotBoxes, total: expectedBallotBoxes }
-            "
-        ></p>
-
-        <label class="btn btn-primary ms-auto" for="importRemainingFile" onWarning>
-            <i aria-hidden="true" class="bi bi-arrow-right-circle"></i>
-            {{ 'dataExchange.import.pageActions.import' | translate }}
-        </label>
-        <input
-            (change)="onFileSelected($event)"
-            accept=".sdm"
-            class="visually-hidden"
-            id="importRemainingFile"
-            onWarning
-            type="file"
-        />
-
-        <sdm-next-button [outline]="true" onWarning></sdm-next-button>
     </sdm-page-actions>
 
     <sdm-progress [displayMetrics]="false" />

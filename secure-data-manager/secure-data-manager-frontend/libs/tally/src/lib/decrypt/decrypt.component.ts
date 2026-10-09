@@ -4,7 +4,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { BallotBoxListComponent } from '@sdm/shared-feature-ballot-box-list';
 import {
@@ -12,7 +12,7 @@ import {
     PageActionsComponent,
     PageTitleComponent,
 } from '@sdm/shared-ui-components';
-import { RoutingService, WorkflowStateService } from '@sdm/shared-ui-services';
+import { WorkflowStateService } from '@sdm/shared-ui-services';
 import { BallotBox, WorkflowState, WorkflowStatus, WorkflowStep } from '@sdm/shared-util-types';
 import { map, merge, Observable, startWith, switchMap, tap } from 'rxjs';
 import { DecryptService } from './decrypt.service';
@@ -27,7 +27,6 @@ import { DecryptService } from './decrypt.service';
         PageActionsComponent,
         NextButtonComponent,
         PageTitleComponent,
-        RouterLink,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './decrypt.component.html',
@@ -39,19 +38,13 @@ export class DecryptComponent implements OnInit {
     decryptableBallotBoxes = new Set<BallotBox>();
     selectedBallotBoxes: BallotBox[] = [];
     ballotBoxById = new Map<BallotBox['id'], BallotBox>();
-    linkToImport: string[] | null;
-
-    private readonly importedBallotBoxes = new Set<BallotBox>();
 
     private readonly router = inject(Router);
     private readonly route = inject(ActivatedRoute);
     private readonly decryptService = inject(DecryptService);
     private readonly workflowStates = inject(WorkflowStateService);
-    private readonly routingService = inject(RoutingService);
 
     constructor() {
-        this.linkToImport = this.routingService.getLinkTo(WorkflowStep.ImportFromOnline5);
-
         this.decryptStatus$ = this.workflowStates.get(WorkflowStep.Decrypt).pipe(
             map(state => state.status),
             startWith(WorkflowStatus.Ready),
@@ -73,10 +66,6 @@ export class DecryptComponent implements OnInit {
 
     get hasSelection(): boolean {
         return this.selectedBallotBoxes.length > 0;
-    }
-
-    get hasMissingBallotBoxes(): boolean {
-        return this.importedBallotBoxes.size < this.ballotBoxById.size;
     }
 
     ngOnInit(): void {
@@ -120,11 +109,6 @@ export class DecryptComponent implements OnInit {
     private moveBallotBoxDependingOnState(state: WorkflowState) {
         const ballotBox = this.ballotBoxById.get(state.contextId ?? '');
         if (!ballotBox) return;
-
-        // any state other than Idle proves the ballot box reached this workstation
-        if (state.status !== WorkflowStatus.Idle) {
-            this.importedBallotBoxes.add(ballotBox);
-        }
 
         if (state.status === WorkflowStatus.Ready) {
             this.decryptableBallotBoxes.add(ballotBox);

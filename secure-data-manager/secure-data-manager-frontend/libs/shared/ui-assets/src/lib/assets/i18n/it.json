@@ -200,7 +200,6 @@
             "pageActions": {
                 "import": "Importa",
                 "complete": "L’importazione è stata elaborata con successo!",
-                "partiallyImported": "L’importazione è stata elaborata con successo, ma sono state importate solo <strong>{{imported}}</strong> delle <strong>{{total}}</strong> urne. Importare le urne rimanenti utilizzando l’<strong>export[5]</strong>.",
                 "instruction": "Si prega di selezionare il file di importazione richiesto.",
                 "importNumber": {
                     "1": "[1]",
@@ -464,12 +463,8 @@
             }
         },
         "tallySection": {
-            "fullTallyNotReady": "<strong>{{count}}</strong> di <strong>{{total}}</strong> urne decrittate. È possibile continuare il processo solo dopo che tutte le urne sono state decifrate.",
+            "fullTallyNotReady": "<strong>{{count}}</strong> di <strong>{{total}}</strong> urne decrittate. Per il conteggio dell’evento elettorale, si prega di decrittare le urne rimanenti.",
             "fullTallyReady": "Tutte le urne sono state decrittate, si prega di raccogliere il dataset di conteggio del verificatore."
-        },
-        "missingSection": {
-            "description": "Tutte le urne della votazione devono essere importate per poter continuare il processo.",
-            "goTo": "Passare al passaggio \"Importa 5\""
         }
     },
     "semanticInformation": {

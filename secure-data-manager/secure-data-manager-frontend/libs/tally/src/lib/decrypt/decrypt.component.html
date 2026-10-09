@@ -7,20 +7,6 @@
         [instructions]="'decrypt.instruction' | translate"
         [title]="'decrypt.title' | translate"
     ></sdm-page-title>
-    @if (hasMissingBallotBoxes) {
-        <section class="mb-5">
-            <sdm-page-actions [forceWarning]="true">
-                <i aria-hidden="true" class="bi bi-exclamation-triangle" onWarning></i>
-                <p onWarning>
-                    {{ 'decrypt.missingSection.description' | translate }}
-                </p>
-                <button [routerLink]="linkToImport" class="btn btn-primary" onWarning type="button">
-                    <i aria-hidden="true" class="bi bi-arrow-right-circle"></i>
-                    {{ 'decrypt.missingSection.goTo' | translate }}
-                </button>
-            </sdm-page-actions>
-        </section>
-    }
     @if (exportableBallotBoxes.size) {
         <section class="mb-5">
             <sdm-page-actions [forceReady]="decryptStatus !== WorkflowStatus.Complete">

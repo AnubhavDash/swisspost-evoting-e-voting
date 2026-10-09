@@ -200,7 +200,6 @@
             "pageActions": {
                 "import": "Importer",
                 "complete": "L’importation a été traitée avec succès !",
-                "partiallyImported": "L’import a été traité avec succès, mais seules <strong>{{imported}}</strong> sur <strong>{{total}}</strong> urnes ont été importées. Veuillez importer les urnes restantes à l’aide de l’<strong>export[5]</strong>.",
                 "instruction": "Veuillez sélectionner le fichier d’importation requis.",
                 "importNumber": {
                     "1": "[1]",
@@ -464,12 +463,8 @@
             }
         },
         "tallySection": {
-            "fullTallyNotReady": "<strong>{{count}}</strong> sur <strong>{{total}}</strong> urnes déchiffrées. Vous ne pouvez continuer le processus que lorsque toutes les urnes ont été déchiffrées.",
+            "fullTallyNotReady": "<strong>{{count}}</strong> sur <strong>{{total}}</strong> urnes déchiffrées. Pour dépouiller le scrutin, veuillez déchiffrer les urnes restantes.",
             "fullTallyReady": "Toutes les urnes sont déchiffrées, veuillez collecter le jeu de données de dépouillement du Verifier."
-        },
-        "missingSection": {
-            "description": "Toutes les urnes du scrutin doivent être importées afin de pouvoir continuer le processus.",
-            "goTo": "Aller à l’étape \"Importer [5]\""
         }
     },
     "semanticInformation": {

@@ -16,7 +16,6 @@ import { RoutingService } from '@sdm/shared-ui-services';
 })
 export class NextButtonComponent {
     @Input() disabled = false;
-    @Input() outline = false;
     linkToNextStep: string[] | null;
 
     constructor(readonly routingService: RoutingService) {
