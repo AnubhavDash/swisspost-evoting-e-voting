@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
-import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
 import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import { EmptyListPosition } from '@vp/voter-portal-util-types';
@@ -39,6 +39,7 @@ import { ModalListSelectorComponent } from '../modal-list-selector/modal-list-se
         FormsModule,
         IconComponent,
         CommonModule,
+        SelectionModalComponent,
         ModalListSelectorComponent,
         ClearableInputComponent,
         TranslatePipe,

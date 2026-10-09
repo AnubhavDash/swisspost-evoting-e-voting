@@ -11,7 +11,7 @@
 
     .spinner-border {
         --ev-spinner-animation-speed: 2.5s;
-        --ev-spinner-border-width: 5px;
+        --ev-spinner-border-width: 0.3125rem;
         animation-timing-function: cubic-bezier(0.6, 0.4, 0.4, 0.6);
     }
 }

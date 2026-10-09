@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { Injectable, inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ConfirmationModalConfig } from '@vp/voter-portal-util-types';
 import { from, Observable, of } from 'rxjs';
@@ -20,7 +20,7 @@ export class ConfirmationService {
         modalRef.componentInstance.content = config.content;
         modalRef.componentInstance.title = config.title ?? 'common.confirmaction';
         modalRef.componentInstance.confirmIcon = config.confirmIcon;
-        modalRef.componentInstance.confirmLabel = config.confirmLabel ?? 'common.confirm';
+        modalRef.componentInstance.confirmLabel = config.confirmLabel ?? 'common.yes';
         modalRef.componentInstance.cancelLabel = config.cancelLabel ?? 'common.cancel';
 
         return from(modalRef.result).pipe(

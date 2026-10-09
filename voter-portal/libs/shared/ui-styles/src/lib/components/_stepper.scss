@@ -17,7 +17,7 @@ $breakpoint: md;
 
 :root {
     --stepper-row-gap: #{map.get(app.$spacers, 4)};
-    --stepper-indicator-size: 28px;
+    --stepper-indicator-size: 1.75rem;
     --stepper-indicator-bg: #{app.$blue-100};
     --stepper-indicator-border: #{app.$black};
 }
@@ -120,7 +120,7 @@ vp-stepper {
 }
 
 .stepper-symbol {
-    --stepper-symbol-size: 14px;
+    --stepper-symbol-size: 0.875rem;
 
     transform: translateY(3px);
     margin-inline-end: map.get(app.$spacers, 2);

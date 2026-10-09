@@ -5,6 +5,10 @@
 @use '../bootstrap-overrides' as app;
 @import 'bootstrap/scss/functions';
 
+html:has(.modal.show) {
+    overflow-y: hidden;
+}
+
 @each $breakpoint in map-keys(app.$grid-breakpoints) {
     $infix: app.breakpoint-infix($breakpoint, app.$grid-breakpoints);
     $postfix: if($infix != '', $infix + '-down', '');
@@ -53,9 +57,20 @@
     .modal-content {
         height: 100%;
 
-        > *,
-        > * > form {
+        .modal-body,
+        :has(.modal-body) {
             height: 100%;
+        }
+
+        @include app.media-breakpoint-down(lg) {
+            :has(> .modal-body) {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .modal-body {
+                overflow-y: auto;
+            }
         }
 
         @include app.media-breakpoint-up(lg) {
@@ -64,8 +79,8 @@
             border-bottom-left-radius: 0;
             border-bottom-right-radius: 0;
 
-            > *,
-            > * > form {
+            .modal-body,
+            :has(.modal-body) {
                 display: flex;
                 flex-direction: column;
                 overflow: hidden;
@@ -83,29 +98,6 @@
     }
 
     .selection-modal-filter-title {
-        display: flex;
-        align-items: center;
-        padding-block: 0.5rem;
-        font-size: 1rem;
-        margin-block: 0.5rem 1.25rem;
-        border-block-end: 1px solid app.$gray-300;
-        color: app.$primary;
-        font-weight: app.$font-weight-normal;
-
-        vp-icon {
-            font-size: 1.25rem;
-        }
-
-        @include app.media-breakpoint-down(lg) {
-            display: none;
-        }
-
-        @include app.media-breakpoint-up(lg) {
-            margin-bottom: 1rem;
-        }
-    }
-
-    .selection-modal-filter-subtitle {
         margin-block: 1.5rem 0.75rem;
         font-weight: app.$font-weight-bold;
         font-size: 0.875rem;
@@ -121,7 +113,7 @@
         }
     }
 
-    .selection-modal-filter-subtitle,
+    .selection-modal-filter-title,
     .selection-modal-switch-label {
         @include app.media-breakpoint-down(lg) {
             @include app.visually-hidden;
@@ -129,7 +121,9 @@
     }
 
     .selection-modal-content {
-        height: 100%;
+        @include app.media-breakpoint-up(lg) {
+            height: 100%;
+        }
 
         @include app.media-breakpoint-down(lg) {
             flex-direction: column;
@@ -137,8 +131,8 @@
         }
     }
 
-    .selection-modal-filter {
-        padding-block-start: 1rem;
+    .selection-modal-filters {
+        padding-block: 1rem;
         overflow-y: auto;
 
         @include app.media-breakpoint-up(lg) {
@@ -148,16 +142,48 @@
         }
 
         @include app.media-breakpoint-down(lg) {
+            position: sticky;
+            top: 0;
+            z-index: app.$zindex-sticky;
             display: flex;
             flex-wrap: wrap;
+            background: app.$modal-content-bg;
             border-block-end: 1px solid app.$gray-300;
+            transition: transform 0.2s ease;
+
+            &.hidden {
+                transform: translateY(max(-100%, calc(-1 * var(--scroll-y))));
+                transition: unset;
+            }
         }
     }
 
-    .selection-modal-scrollbox {
+    .selection-modal-filters-toggle {
+        vp-icon[name='chevron-down'] {
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        &.open {
+            vp-icon[name='chevron-down'] {
+                transform: rotate(-180deg);
+            }
+        }
+    }
+
+    .selection-modal-search {
+        flex: 1 1 auto;
+
+        .selection-modal-filter-title {
+            margin-block-start: 0;
+        }
+    }
+
+    .selection-modal-form {
         overflow-y: auto;
         height: 100%;
         position: relative;
+        padding-block: 1rem;
 
         @include app.media-breakpoint-up(lg) {
             padding: 1.5rem;
@@ -173,6 +199,10 @@
             font-size: map.get(app.$font-sizes, 5);
             font-weight: app.$font-weight-normal;
             margin-block-start: app.$spacer;
+
+            &:first-of-type {
+                margin-block-start: 0;
+            }
         }
     }
 }

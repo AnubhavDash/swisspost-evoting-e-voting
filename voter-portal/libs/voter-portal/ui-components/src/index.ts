@@ -16,3 +16,5 @@ export * from './lib/footer/footer.component';
 export * from './lib/modal-invalid-codes/modal-invalid-codes.component';
 export * from './lib/presentation-group/abstention-info.token';
 export * from './lib/presentation-group/presentation-group.component';
+export * from './lib/selection-modal/selection-modal.component';
+

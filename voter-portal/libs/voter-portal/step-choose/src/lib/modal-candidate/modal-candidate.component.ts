@@ -17,7 +17,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
-import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
 import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import {
     Candidate,
@@ -42,6 +42,7 @@ import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector
         CommonModule,
         ReactiveFormsModule,
         FormsModule,
+        SelectionModalComponent,
         ClearableInputComponent,
         IconComponent,
         ModalCandidateSelectorComponent,

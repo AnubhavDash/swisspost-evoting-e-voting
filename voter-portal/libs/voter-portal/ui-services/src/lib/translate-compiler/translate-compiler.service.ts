@@ -15,7 +15,7 @@ import { TranslatableText } from 'e-voting-libraries-ui-kit';
 
 const CONFIG_PLACEHOLDER = /{{config:([^}]+)}}/g;
 const INTERPOLATION_PLACEHOLDER = /{{\s*([^}]+?)\s*}}/g;
-const PLURAL_BLOCK_HEADER = '\\{\\s*([A-Za-z0-9_]+)\\s*,\\s*plural\\s*,';
+const PLURAL_BLOCK_HEADER = String.raw`\{\s*(\w+)\s*,\s*plural\s*,`;
 
 const pluralRulesCache = new Map<string, Intl.PluralRules>();
 
@@ -59,7 +59,7 @@ export class SwpTranslateCompiler implements TranslateCompiler {
     }
 
     private compileValue(value: string, lang: string): InterpolatableTranslation {
-        const withConfig = value.replace(
+        const withConfig = value.replaceAll(
             CONFIG_PLACEHOLDER,
             this.replacePlaceholder(lang.toUpperCase()),
         );
@@ -124,7 +124,7 @@ function resolvePlurals(input: string, locale: string, params?: InterpolationPar
         const count = Number(params?.[header[1]]);
         const branchSource = input.slice(headerRegex.lastIndex, close);
         const branch = resolvePlurals(selectBranch(branchSource, locale, count), locale, params);
-        const resolved = Number.isFinite(count) ? branch.replace(/#/g, String(count)) : branch;
+        const resolved = Number.isFinite(count) ? branch.replaceAll('#', String(count)) : branch;
 
         result += input.slice(lastIndex, header.index) + resolved;
 
@@ -189,7 +189,7 @@ function findMatchingBrace(source: string, openIndex: number): number {
 }
 
 function interpolateParams(value: string, params?: InterpolationParameters): string {
-    return value.replace(INTERPOLATION_PLACEHOLDER, (_, key: string) => {
+    return value.replaceAll(INTERPOLATION_PLACEHOLDER, (_, key: string) => {
         const replacement = params?.[key.trim()];
         return replacement === undefined || replacement === null ? '' : String(replacement);
     });

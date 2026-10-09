@@ -8,7 +8,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import { MockCandidate, MockElectionInformation, mockTranslateText } from '@vp/shared-util-testing';
-import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
 import {
     Candidate,
     CandidatePosition,
@@ -18,6 +18,8 @@ import {
 } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
+import { WriteInInputComponent } from '../write-in-input/write-in-input.component';
+import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector.component';
 import { ModalCandidateComponent } from './modal-candidate.component';
 
 describe('ModalCandidateComponent', () => {
@@ -35,9 +37,12 @@ describe('ModalCandidateComponent', () => {
                         CommonModule,
                         ReactiveFormsModule,
                         FormsModule,
+                        MockComponent(SelectionModalComponent),
                         MockComponent(ClearableInputComponent),
                         MockComponent(IconComponent),
                         MockComponent(ModalCandidateSelectorComponent),
+                        MockComponent(WriteInInputComponent),
+                        MockComponent(WriteInSelectorComponent),
                         MockPipe(TranslatePipe, (value: string) => value),
                         MockPipe(TranslateTextPipe, mockTranslateText),
                     ],
@@ -55,13 +60,6 @@ describe('ModalCandidateComponent', () => {
 
     it('should create', () => {
         expect(component).toBeTruthy();
-    });
-
-    it('should let the modal title receive the initial focus', () => {
-        const modalTitle: HTMLElement = fixture.nativeElement.querySelector('.modal-title');
-
-        expect(modalTitle.getAttribute('tabindex')).toBe('-1');
-        expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
     });
 
     it('should sort candidates by position then eligibility when there are no lists', () => {

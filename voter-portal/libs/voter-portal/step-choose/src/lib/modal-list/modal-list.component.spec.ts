@@ -15,7 +15,7 @@ import {
     mockTranslateText,
     RandomItem,
 } from '@vp/shared-util-testing';
-import { ClearableInputComponent } from '@vp/voter-portal-ui-components';
+import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
 import { ConfigurationService } from '@vp/voter-portal-ui-services';
 import { List, SortByPipe, TranslateTextPipe } from 'e-voting-libraries-ui-kit';
 import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
@@ -36,6 +36,7 @@ describe('ModalListComponent', () => {
                     imports: [
                         CommonModule,
                         FormsModule,
+                        MockComponent(SelectionModalComponent),
                         MockComponent(IconComponent),
                         MockComponent(ClearableInputComponent),
                         MockComponent(ModalListSelectorComponent),
@@ -65,19 +66,6 @@ describe('ModalListComponent', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
-
-    it('should let the modal title receive the initial focus', () => {
-        const modalTitle: HTMLElement = fixture.nativeElement.querySelector('.modal-title');
-
-        expect(modalTitle.getAttribute('tabindex')).toBe('-1');
-        expect(modalTitle.hasAttribute('ngbAutofocus')).toBe(true);
-    });
-
-    function getRenderedListSelectors(): any[] {
-        return fixture.debugElement
-            .queryAll(By.directive(ModalListSelectorComponent))
-            .map(debugElement => debugElement.componentInstance as any);
-    }
 
     it('should display all lists when no search term is provided', () => {
         component.searchTerm.set('');

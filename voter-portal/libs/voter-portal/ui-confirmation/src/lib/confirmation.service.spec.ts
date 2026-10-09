@@ -74,7 +74,7 @@ describe('ConfirmationService', () => {
         it('should use the default label for the confirm button if none is provided in the configuration', () => {
             service.confirm(defaultConfig);
 
-            expect(modalRef.componentInstance.confirmLabel).toBe('common.confirm');
+            expect(modalRef.componentInstance.confirmLabel).toBe('common.yes');
         });
 
         it('should use the default label for the cancel button if none is provided in the configuration', () => {
