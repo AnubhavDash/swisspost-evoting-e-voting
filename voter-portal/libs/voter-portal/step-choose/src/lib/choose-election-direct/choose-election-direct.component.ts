@@ -18,9 +18,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IconComponent } from '@vp/shared-ui-components';
 import {
     AccordionElectionComponent,
+    AlertPopoverComponent,
     ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
 import { FormGroupFrom } from '@vp/voter-portal-util-types';
@@ -44,16 +44,17 @@ import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector
     imports: [
         ReactiveFormsModule,
         AccordionElectionComponent,
+        AlertPopoverComponent,
         ElectionCandidateGroupDirective,
         ChooseElectionDirectCandidate,
         WriteInInputComponent,
         WriteInSelectorComponent,
-        IconComponent,
         TranslatePipe,
     ],
 })
 export class ChooseElectionDirect implements OnInit {
     private readonly writeInInput = viewChild(WriteInInputComponent);
+    private readonly alertPopover = viewChild.required(AlertPopoverComponent);
     private readonly chooseFormService = inject(ChooseFormService);
     private readonly destroyRef = inject(DestroyRef);
 
@@ -66,7 +67,6 @@ export class ChooseElectionDirect implements OnInit {
     private readonly electionInformationAnswers = signal<ElectionInformationAnswers | null>(null);
 
     readonly writeInOptions = signal<{ text: string; selected: boolean }[]>([]);
-    readonly alertPosition = signal<{ x: number; y: number } | null>(null);
 
     readonly candidateById = computed(() =>
         this.electionInformation().candidates.reduce((map, candidate) => {
@@ -117,29 +117,6 @@ export class ChooseElectionDirect implements OnInit {
                 if (allowedWriteIns && this.electionInformationForm) {
                     this.removeDisallowedWriteIns(allowedWriteIns);
                 }
-            });
-        });
-
-        effect(onCleanup => {
-            if (!this.alertPosition()) return;
-
-            const dismiss = () => this.alertPosition.set(null);
-
-            const options = { capture: true, passive: true };
-            const interactionTimer = setTimeout(() => {
-                document.addEventListener('click', dismiss, options);
-                document.addEventListener('scroll', dismiss, options);
-                document.addEventListener('keydown', dismiss, options);
-            });
-
-            const autoDismissTimer = setTimeout(dismiss, 10_000);
-
-            onCleanup(() => {
-                clearTimeout(interactionTimer);
-                clearTimeout(autoDismissTimer);
-                document.removeEventListener('click', dismiss, options);
-                document.removeEventListener('scroll', dismiss, options);
-                document.removeEventListener('keydown', dismiss, options);
             });
         });
     }
@@ -218,10 +195,10 @@ export class ChooseElectionDirect implements OnInit {
         if (!selector || !selector.querySelector('input:is(:disabled, .disabled)')) return;
 
         if (event.clientX && event.clientY) {
-            this.alertPosition.set({ x: event.clientX, y: event.clientY });
+            this.alertPopover().showAt({ x: event.clientX, y: event.clientY });
         } else {
             const rect = selector.getBoundingClientRect();
-            this.alertPosition.set({
+            this.alertPopover().showAt({
                 x: rect.left + rect.width / 2,
                 y: rect.top + rect.height / 2,
             });

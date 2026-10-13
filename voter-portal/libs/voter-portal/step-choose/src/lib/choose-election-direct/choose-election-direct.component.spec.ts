@@ -9,6 +9,7 @@ import { IconComponent } from '@vp/shared-ui-components';
 import { MockElectionInformation, MockStoreProvider } from '@vp/shared-util-testing';
 import {
     AccordionElectionComponent,
+    AlertPopoverComponent,
     AnswerComponent,
     ElectionCandidateGroupDirective,
 } from '@vp/voter-portal-ui-components';
@@ -33,6 +34,7 @@ describe('ChooseElectionDirect', () => {
                     imports: [
                         FormsModule,
                         MockComponent(AccordionElectionComponent),
+                        MockComponent(AlertPopoverComponent),
                         MockComponent(AnswerComponent),
                         MockComponent(WriteInInputComponent),
                         MockComponent(IconComponent),

@@ -6,6 +6,7 @@ export * from './lib/abstention-switch/abstention-switch.component';
 export * from './lib/accordion-election/accordion-election.component';
 export * from './lib/accordion-election/election-candidate-group.directive';
 export * from './lib/accordion-vote/accordion-vote.component';
+export * from './lib/alert-popover/alert-popover.component';
 export * from './lib/answer-candidate/answer-candidate.component';
 export * from './lib/answer-list/answer-list.component';
 export * from './lib/answer/answer.component';
