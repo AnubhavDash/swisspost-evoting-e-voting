@@ -65,6 +65,7 @@ public final class Constants {
 	public static final String CANNOT_UNZIP_FILE_MESSAGE = "Cannot unzip the file.";
 	public static final String CONFIG_FILE_MISSING_MESSAGE = "Could not find the requested canton config file.";
 	public static final String DOWNLOAD_UNSUCCESSFUL_MESSAGE = "Download unsuccessful.";
+	public static final String ELECTION_EVENT_ALREADY_CONFIGURED_MESSAGE = "The election event is already configured, its voter portal configuration can no longer be changed.";
 	public static final String FAILED_TO_CREATE_XML_OUTPUT_FILE = "Failed to create xml output file.";
 	public static final String GET_STATUS_UNSUCCESSFUL_MESSAGE = "Get status unsuccessful.";
 	public static final String START_ONLINE_MIXING_FAILED_MESSAGE = "Failed to start online mixing.";
