@@ -126,7 +126,7 @@
     "backenderror.AUTHENTICATION_ATTEMPTS_EXCEEDED": "Sie haben die maximal erlaubte Anzahl an Versuchen, Ihren Initialisierungscode und Ihr Authentifizierungsmerkmal einzugeben, erreicht. Sie können immer noch brieflich oder an der Urne abstimmen.",
     "backenderror.VOTING_CARD_BLOCKED": "{{config:voting_card_3}}. Bitte kontaktieren Sie {{config:support}} für weitere Details.",
     "backenderror.CONNECTION_ERROR": "Die Internetverbindung wurde unterbrochen oder ist sehr langsam. Bitte versuchen Sie es später noch einmal.",
-    "backenderror.CONFIRMATION_KEY_INCORRECT": "Falscher Code. Überprüfen Sie den Code {{config:voting_card_2}} und versuchen Sie es erneut.",
+    "backenderror.CONFIRMATION_KEY_INCORRECT": "Das Format des Codes ist ungültig: Er besteht aus 9 Ziffern und darf nicht nur Nullen enthalten. Überprüfen Sie den Code {{config:voting_card_2}} und versuchen Sie es erneut.",
     "backenderror.CONFIRMATION_KEY_INVALID": "Falscher Code. Sie haben noch {retries, plural, one {# Versuch} other {# Versuche}}. Überprüfen Sie den Code {{config:voting_card_2}} und versuchen Sie es erneut.",
     "backenderror.CONFIRMATION_ATTEMPTS_EXCEEDED": "Sie haben die maximal erlaubte Anzahl an Versuchen, Ihren Code einzugeben, erreicht. Sie können immer noch brieflich oder an der Urne abstimmen.",
     "backenderror.VOTE_INVALID": "Die Stimme, die Sie abgeben möchten, ist ungültig. Bitte beginnen Sie den Stimmabgabeprozess von Neuem.",

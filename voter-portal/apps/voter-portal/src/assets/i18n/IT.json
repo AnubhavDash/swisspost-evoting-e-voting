@@ -126,7 +126,7 @@
     "backenderror.AUTHENTICATION_ATTEMPTS_EXCEEDED": "Lei ha effettuato il numero massimo di tentativi autorizzato per immettere il codice di inizializzazione e gli elementi di autenticazione. Può comunque votare per corrispondenza o alle urne.",
     "backenderror.VOTING_CARD_BLOCKED": "{{config:voting_card_3}}. La preghiamo di contattare {{config:support}} per maggiori dettagli.",
     "backenderror.CONNECTION_ERROR": "La connessione Internet è stata interrotta o è molto lenta. Si prega di riprovare più tardi.",
-    "backenderror.CONFIRMATION_KEY_INCORRECT": "Codice errato. Riprovi immettendo il codice indicato {{config:voting_card_2}}.",
+    "backenderror.CONFIRMATION_KEY_INCORRECT": "Il formato del codice non è valido: è composto da 9 cifre e non può contenere solo zeri. Riprovi immettendo il codice indicato {{config:voting_card_2}}.",
     "backenderror.CONFIRMATION_KEY_INVALID": "Codice errato. Ha ancora {retries, plural, one {# tentativo} other {# tentativi}}. Riprovi immettendo il codice indicato {{config:voting_card_2}}.",
     "backenderror.CONFIRMATION_ATTEMPTS_EXCEEDED": "Lei ha effettuato il numero massimo di tentativi autorizzato per immettere il codice. Può comunque votare per corrispondenza o alle urne.",
     "backenderror.VOTE_INVALID": "Il voto che si sta tentando di inviare non è valido. Si prega di riavviare il processo di voto.",

@@ -126,7 +126,7 @@
     "backenderror.AUTHENTICATION_ATTEMPTS_EXCEEDED": "Vus avais cuntanschì il dumber permess maximalmain d’emprovas per endatar Voss code d’inizialisaziun e Voss element d’autentificaziun. Vus pudais anc adina votar per correspundenza u a l’urna.",
     "backenderror.VOTING_CARD_BLOCKED": "{{config:voting_card_3}}. Contactai p.pl. {{config:support}} per ulteriurs detagls.",
     "backenderror.CONNECTION_ERROR": "La connexiun d’internet è interruta u è fitg lenta. Empruvai p.pl. anc ina giada pli tard.",
-    "backenderror.CONFIRMATION_KEY_INCORRECT": "Incorrect. Controllai il code {{config:voting_card_2}} ed empruvai anc ina giada.",
+    "backenderror.CONFIRMATION_KEY_INCORRECT": "Il format dal code n’è betg correct: el consista da 9 cifras e na dastga betg cuntegnair mo nullas. Controllai il code {{config:voting_card_2}} ed empruvai anc ina giada.",
     "backenderror.CONFIRMATION_KEY_INVALID": "Incorrect. Vus avais {retries, plural, one {# ulteriura emprova} other {# ulteriuras emprovas}}. Controllai il code {{config:voting_card_2}} ed empruvai anc ina giada.",
     "backenderror.CONFIRMATION_ATTEMPTS_EXCEEDED": "Vus avais cuntanschì il dumber permess maximalmain d’emprovas per endatar Voss code. Vus pudais anc adina votar per correspundenza u a l’urna.",
     "backenderror.VOTE_INVALID": "La vusch che Vus empruvais da dar giu è nunvalaivla. Reinizialisai p.pl. il process da votar.",
