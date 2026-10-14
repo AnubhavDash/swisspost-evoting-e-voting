@@ -1,7 +1,7 @@
 /*
  * (c) Copyright 2026 Swiss Post Ltd.
  */
-import { AfterContentInit, Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
+import { AfterContentInit, ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AnswerComponent } from '@vp/voter-portal-ui-components';
@@ -9,16 +9,15 @@ import { getChosenAnswer } from '@vp/voter-portal-ui-state';
 import { isEmptyAnswer } from '@vp/voter-portal-util-helpers';
 import {
     AnswerBase,
-    RichTextPipe,
     QuestionBase,
-    TranslateTextPipe,
+    TranslateTextPipe
 } from 'e-voting-libraries-ui-kit';
 
 @Component({
     selector: 'vp-review-vote-question',
     templateUrl: './review-vote-question.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [AnswerComponent, TranslatePipe, TranslateTextPipe, RichTextPipe],
+    imports: [AnswerComponent, TranslatePipe, TranslateTextPipe],
 })
 export class ReviewVoteQuestionComponent<
     TQuestion extends QuestionBase<TAnswer>,

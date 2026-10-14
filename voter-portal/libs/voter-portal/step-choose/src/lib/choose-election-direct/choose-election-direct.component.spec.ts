@@ -106,6 +106,20 @@ describe('ChooseElectionDirect', () => {
                 electionInformation.election.electionIdentification,
             );
         });
+
+        it('should emit synchronously when a write-in is added', () => {
+            createComponent({ writeInsAllowed: true });
+            const emitSpy = jest.spyOn(component.answerChanged, 'emit');
+
+            component.addWriteInOption('Jane Doe');
+
+            expect(emitSpy).toHaveBeenCalledTimes(1);
+            expect(
+                emitSpy.mock.calls[0][0].chosenWriteIns?.some(
+                    ({ writeIn }) => writeIn === 'Jane Doe',
+                ),
+            ).toBe(true);
+        });
     });
 
     describe('selectCandidate / deselectCandidate', () => {
@@ -273,6 +287,57 @@ describe('ChooseElectionDirect', () => {
 
             // No candidates selected, so write-in starts at index 0
             expect(chosenWriteIns[0].writeIn).toBe('Jane Doe');
+        }));
+
+        it('should derive write-in options from the form answers', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+
+            component['electionInformationForm'].controls.chosenWriteIns
+                ?.at(0)
+                .patchValue({ writeIn: 'Jane Doe' });
+            flushMicrotasks();
+
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: true }]);
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
+        }));
+
+        it('should ignore null write-in placeholders when deriving options', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+
+            component['electionInformationForm'].controls.chosenWriteIns
+                ?.at(0)
+                .patchValue({ writeIn: null });
+            flushMicrotasks();
+
+            expect(component.writeInOptions()).toEqual([]);
+        }));
+
+        it('should keep one option per chosen write-in, including duplicates', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true, minimumEmptyPositions: 2 });
+
+            component.addWriteInOption('Jane Doe');
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+
+            expect(component.writeInOptions()).toEqual([
+                { text: 'Jane Doe', selected: true },
+                { text: 'Jane Doe', selected: true },
+            ]);
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe', 'Jane Doe']);
+        }));
+
+        it('should keep the remaining duplicate when one identical write-in is removed', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true, minimumEmptyPositions: 2 });
+
+            component.addWriteInOption('Jane Doe');
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+
+            component.removeWriteInOption(0);
+            flushMicrotasks();
+
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: true }]);
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
         }));
     });
 });

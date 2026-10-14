@@ -1,7 +1,7 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-@if (questionTemplate(); as questionTemplate) {
+@if (answerTemplate(); as answerTemplate) {
     <vp-accordion bodyClass="p-0">
         <ng-container title>
             <span>
@@ -28,11 +28,12 @@
                                     track $index
                                 ) {
                                     <li>
-                                        <strong aria-hidden="true">
-                                            {{ question.questionNumber }}.
-                                        </strong>
                                         <ng-container
                                             [ngTemplateOutlet]="questionTemplate"
+                                            [ngTemplateOutletContext]="question"
+                                        />
+                                        <ng-container
+                                            [ngTemplateOutlet]="answerTemplate"
                                             [ngTemplateOutletContext]="{
                                                 ballotIdentification: ballot.ballotIdentification,
                                                 question,
@@ -44,9 +45,12 @@
                         </li>
                     } @else {
                         <li class="standard-ballot">
-                            <strong aria-hidden="true">{{ ballot.questionNumber }}.</strong>
                             <ng-container
                                 [ngTemplateOutlet]="questionTemplate"
+                                [ngTemplateOutletContext]="ballot"
+                            />
+                            <ng-container
+                                [ngTemplateOutlet]="answerTemplate"
                                 [ngTemplateOutletContext]="{
                                     ballotIdentification: ballot.ballotIdentification,
                                     question: ballot,
@@ -59,3 +63,19 @@
         </ng-container>
     </vp-accordion>
 }
+
+<ng-template
+    #questionTemplate
+    let-questionIdentification="questionIdentification"
+    let-questionNumber="questionNumber"
+    let-ballotQuestion="ballotQuestion"
+>
+    <div [id]="'question-' + questionIdentification" class="mb-2 d-flex gap-1">
+        <strong>{{ questionNumber }}.</strong>
+        <div
+            [innerHTML]="ballotQuestion.question | translateText | richText: { allowBlocks: true }"
+        >
+            This content will be replaced.
+        </div>
+    </div>
+</ng-template>

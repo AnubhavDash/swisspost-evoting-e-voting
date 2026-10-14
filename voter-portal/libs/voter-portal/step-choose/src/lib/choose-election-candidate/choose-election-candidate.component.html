@@ -31,15 +31,17 @@
 
     <div class="flex-shrink-0">
         @if (isAccumulationAllowed()) {
-            @let isDisabled = this.isAtMandateLimit() || this.isAtAccumulationLimit();
+            @let isDisabled = isAtMandateLimit() || isAtAccumulationLimit();
+            @let electionId = electionInformation().election.electionIdentification;
+            @let disableReason =
+                isAtAccumulationLimit()
+                    ? 'at-accumulation-limit-' + uniqueId()
+                    : 'no-seats-available-' + electionId;
 
             <button
                 (click)="accumulated.emit()"
                 [disabled]="isDisabled"
-                [attr.aria-describedby]="
-                    isDisabled &&
-                    (isAtAccumulationLimit() ? 'at-accumulation-limit' : 'no-seats-available')
-                "
+                [attr.aria-describedby]="isDisabled ? disableReason : null"
                 class="btn btn-link text-decoration-none btn-accumulate"
                 type="button"
             >
@@ -71,7 +73,7 @@
 <div aria-live="polite" class="visually-hidden">
     @if (isAtAccumulationLimit()) {
         @let name = candidate().displayCandidateLine1 | translateText;
-        <p id="at-accumulation-limit">
+        <p [id]="'at-accumulation-limit-' + uniqueId()">
             {{ 'listandcandidates.maxcumulreached.screenreader' | translate: { name } }}
         </p>
     }

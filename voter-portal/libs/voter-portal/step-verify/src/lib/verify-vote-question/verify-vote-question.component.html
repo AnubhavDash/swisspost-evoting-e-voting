@@ -2,15 +2,6 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
-<div
-    [innerHTML]="
-        question().ballotQuestion.question | translateText | richText: { allowBlocks: true }
-    "
-    class="d-inline fs-inherit"
->
-    This content will be replaced.
-</div>
-
 @if (shortChoiceReturnCode) {
     <vp-answer class="gap-2 my-2" [isActive]="!chosenAnswer || !isEmptyAnswer">
         @if (chosenAnswer) {

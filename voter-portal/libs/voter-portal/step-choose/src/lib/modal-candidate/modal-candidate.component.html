@@ -125,35 +125,42 @@
 
             <vp-list-details [list]="group.list" [showDetails]="showUnions()" />
 
-            <ng-container
-                [ngTemplateOutlet]="candidateSelectors"
-                [ngTemplateOutletContext]="{ candidates: group.candidates }"
-            />
+            <fieldset class="list-group list-group-flush">
+                <legend class="visually-hidden">
+                    {{ group.list.displayListLine1 | translateText }}
+                </legend>
+                <ng-container
+                    [ngTemplateOutlet]="candidateSelectors"
+                    [ngTemplateOutletContext]="{ candidates: group.candidates }"
+                />
+            </fieldset>
         }
     } @else {
-        <ng-container
-            [ngTemplateOutlet]="candidateSelectors"
-            [ngTemplateOutletContext]="{ candidates: filteredCandidates() }"
-        />
+        <fieldset class="list-group list-group-flush">
+            <legend class="visually-hidden">
+                {{ 'candidateselection.title' | translate }}
+            </legend>
+            <ng-container
+                [ngTemplateOutlet]="candidateSelectors"
+                [ngTemplateOutletContext]="{ candidates: filteredCandidates() }"
+            />
+        </fieldset>
     }
 
     <ng-template #candidateSelectors let-candidates="candidates">
-        <ul class="list-group list-group-flush">
-            @for (candidate of candidates; track candidate.candidateIdentification) {
-                <li class="list-group-item">
-                    <vp-modal-candidate-selector
-                        [electionInformation]="electionInformation"
-                        [candidateId]="candidate.candidateIdentification"
-                        [isSelectionFull]="isSelectionFull()"
-                        [allowedCandidateIds]="allowedCandidateIds"
-                        [allChosenCandidates]="allChosenCandidates()"
-                        [readonlyCandidates]="readonlyCandidates"
-                        (selectedChange)="toggleCandidate(candidate)"
-                        (accumulateChange)="accumulateCandidate(candidate)"
-                    />
-                </li>
-            }
-        </ul>
+        @for (candidate of candidates; track candidate.candidateIdentification) {
+            <vp-modal-candidate-selector
+                class="list-group-item"
+                [electionInformation]="electionInformation"
+                [candidateId]="candidate.candidateIdentification"
+                [isSelectionFull]="isSelectionFull()"
+                [allowedCandidateIds]="allowedCandidateIds"
+                [allChosenCandidates]="allChosenCandidates()"
+                [readonlyCandidates]="readonlyCandidates"
+                (selectedChange)="toggleCandidate(candidate)"
+                (accumulateChange)="accumulateCandidate(candidate)"
+            />
+        }
     </ng-template>
 
     @if (readonlyWriteIns.length > 0 || writeInOptions().length > 0) {
@@ -161,30 +168,32 @@
             {{ 'candidateselection.writeins.title' | translate }}
         </h3>
 
-        <ul class="list-group list-group-flush">
+        <fieldset class="list-group list-group-flush">
+            <legend class="visually-hidden">
+                {{ 'candidateselection.writeins.title' | translate }}
+            </legend>
+
             @for (writeIn of readonlyWriteIns; track writeIn.writeInPositionIdentification) {
-                <li class="list-group-item">
-                    <vp-write-in-selector
-                        [writeIn]="writeIn.writeIn"
-                        [isSelected]="true"
-                        [isReadonly]="true"
-                    />
-                </li>
+                <vp-write-in-selector
+                    class="list-group-item"
+                    [writeIn]="writeIn.writeIn"
+                    [isSelected]="true"
+                    [isReadonly]="true"
+                />
             }
 
             @for (writeIn of writeInOptions(); track $index) {
-                <li class="list-group-item">
-                    <vp-write-in-selector
-                        [writeIn]="writeIn.text"
-                        [isSelected]="writeIn.selected"
-                        [isAtMandateLimit]="isSelectionFull()"
-                        (toggled)="toggleWriteIn($index, $event)"
-                        (modified)="modifyWriteInOption($index)"
-                        (deleted)="removeWriteInOption($index)"
-                    />
-                </li>
+                <vp-write-in-selector
+                    class="list-group-item"
+                    [writeIn]="writeIn.text"
+                    [isSelected]="writeIn.selected"
+                    [isAtMandateLimit]="isSelectionFull()"
+                    (toggled)="toggleWriteIn($index, $event)"
+                    (modified)="modifyWriteInOption($index)"
+                    (deleted)="removeWriteInOption($index)"
+                />
             }
-        </ul>
+        </fieldset>
     }
 
     @if (electionInformation.election.writeInsAllowed) {

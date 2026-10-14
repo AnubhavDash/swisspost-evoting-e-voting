@@ -20,10 +20,9 @@ import {
     Ballot,
     ChosenAnswer,
     QuestionBase,
-    RichTextPipe,
     SortByPipe,
     TranslateTextPipe,
-    VoteTexts,
+    VoteTexts
 } from 'e-voting-libraries-ui-kit';
 import { ChooseFormService } from '../choose-form.service';
 
@@ -39,7 +38,6 @@ import { ChooseFormService } from '../choose-form.service';
         TranslatePipe,
         TranslateTextPipe,
         SortByPipe,
-        RichTextPipe,
     ],
 })
 export class ChooseVoteQuestionComponent<
