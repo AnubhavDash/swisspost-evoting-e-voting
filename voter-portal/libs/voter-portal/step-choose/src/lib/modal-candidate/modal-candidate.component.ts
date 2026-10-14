@@ -17,7 +17,11 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
-import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
+import {
+    ClearableInputComponent,
+    ListDetailsComponent,
+    SelectionModalComponent,
+} from '@vp/voter-portal-ui-components';
 import { normalizeForSearch } from '@vp/voter-portal-util-helpers';
 import {
     Candidate,
@@ -44,6 +48,7 @@ import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector
         FormsModule,
         SelectionModalComponent,
         ClearableInputComponent,
+        ListDetailsComponent,
         IconComponent,
         ModalCandidateSelectorComponent,
         WriteInInputComponent,
@@ -72,6 +77,7 @@ export class ModalCandidateComponent implements AfterContentInit {
 
     addedCandidates: WritableSignal<ChosenCandidate[]> = signal([]);
     readonly writeInOptions = signal<{ text: string; selected: boolean }[]>([]);
+    readonly showUnions = signal(false);
 
     private candidatesByList?: Map<List, ChosenCandidate[]>;
     private sortedCandidates: ChosenCandidate[] = [];

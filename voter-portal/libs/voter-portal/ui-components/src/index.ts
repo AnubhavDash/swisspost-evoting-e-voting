@@ -14,6 +14,7 @@ export * from './lib/backend-error/backend-error.component';
 export * from './lib/clearable-input/clearable-input.component';
 export * from './lib/finalization-code/finalization-code.component';
 export * from './lib/footer/footer.component';
+export * from './lib/list-details/list-details.component';
 export * from './lib/modal-invalid-codes/modal-invalid-codes.component';
 export * from './lib/presentation-group/abstention-info.token';
 export * from './lib/presentation-group/presentation-group.component';

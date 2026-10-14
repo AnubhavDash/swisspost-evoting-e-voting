@@ -53,11 +53,17 @@
             </select>
         }
 
-        @if (electionInformation.election.candidateAccumulation > 1) {
+        @let hasSelectedOnlySwitch = electionInformation.election.candidateAccumulation > 1;
+        @let hasListUnionsSwitch =
+            electionInformation.lists.length > 0 && electionInformation.listUnions.length > 0;
+
+        @if (hasSelectedOnlySwitch || hasListUnionsSwitch) {
             <h3 class="selection-modal-filter-title visually-hidden">
                 {{ 'listandcandidates.chooselist.display' | translate }}
             </h3>
+        }
 
+        @if (hasSelectedOnlySwitch) {
             <div class="form-check form-switch mt-2 mt-lg-4">
                 <input
                     class="form-check-input"
@@ -69,6 +75,25 @@
                 />
                 <label class="form-check-label" for="candidate-filter--selected">
                     {{ 'candidateselection.selectedonlyfilter' | translate }}
+                </label>
+            </div>
+        }
+
+        @if (hasListUnionsSwitch) {
+            <div class="form-check form-switch mt-2" [class.mt-lg-4]="!hasSelectedOnlySwitch">
+                <input
+                    class="form-check-input"
+                    id="candidate-filter--show-connections"
+                    name="candidate-filter--show-connections"
+                    role="switch"
+                    [attr.aria-checked]="showUnions()"
+                    [ngModel]="showUnions()"
+                    [ngModelOptions]="{ standalone: true }"
+                    (ngModelChange)="showUnions.set($event)"
+                    type="checkbox"
+                />
+                <label class="form-check-label" for="candidate-filter--show-connections">
+                    {{ 'listandcandidates.chooselist.displaylistunions' | translate }}
                 </label>
             </div>
         }
@@ -97,6 +122,8 @@
             <h3>
                 {{ group.list.displayListLine1 | translateText }}
             </h3>
+
+            <vp-list-details [list]="group.list" [showDetails]="showUnions()" />
 
             <ng-container
                 [ngTemplateOutlet]="candidateSelectors"

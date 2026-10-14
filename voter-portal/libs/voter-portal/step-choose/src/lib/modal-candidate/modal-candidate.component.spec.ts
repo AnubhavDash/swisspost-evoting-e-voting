@@ -5,10 +5,20 @@ import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { By } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
-import { MockCandidate, MockElectionInformation, mockTranslateText } from '@vp/shared-util-testing';
-import { ClearableInputComponent, SelectionModalComponent } from '@vp/voter-portal-ui-components';
+import {
+    MockCandidate,
+    MockElectionInformation,
+    MockList,
+    mockTranslateText,
+} from '@vp/shared-util-testing';
+import {
+    ClearableInputComponent,
+    ListDetailsComponent,
+    SelectionModalComponent,
+} from '@vp/voter-portal-ui-components';
 import {
     Candidate,
     CandidatePosition,
@@ -16,7 +26,7 @@ import {
     List,
     TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
-import { MockComponent, MockPipe, MockProvider } from 'ng-mocks';
+import { MockComponent, MockPipe, MockProvider, ngMocks } from 'ng-mocks';
 import { ModalCandidateSelectorComponent } from '../modal-candidate-selector/modal-candidate-selector.component';
 import { WriteInInputComponent } from '../write-in-input/write-in-input.component';
 import { WriteInSelectorComponent } from '../write-in-selector/write-in-selector.component';
@@ -39,6 +49,7 @@ describe('ModalCandidateComponent', () => {
                         FormsModule,
                         MockComponent(SelectionModalComponent),
                         MockComponent(ClearableInputComponent),
+                        MockComponent(ListDetailsComponent),
                         MockComponent(IconComponent),
                         MockComponent(ModalCandidateSelectorComponent),
                         MockComponent(WriteInInputComponent),
@@ -226,6 +237,71 @@ describe('ModalCandidateComponent', () => {
             expect(candidates.map(c => c.candidateIdentification)).toEqual([
                 janeSmith.candidateIdentification,
             ]);
+        });
+    });
+
+    describe('list unions', () => {
+        const listUnion = {
+            listUnionIdentification: 'union-1',
+            listUnionDescription: { DE: 'Union', FR: 'Union', IT: 'Union', RM: 'Union' },
+            listUnionType: 1,
+            referencedList: [],
+        };
+
+        function setUpElection(listUnions: unknown[]) {
+            const candidate = MockCandidate();
+            const list = MockList({ displayListLine2: 'Listenverbindung: 02a, 02b' });
+            list.candidatePositions = [
+                {
+                    candidateIdentification: candidate.candidateIdentification,
+                    positionOnList: 1,
+                } as CandidatePosition,
+            ];
+
+            component.electionInformation = {
+                ...component.electionInformation,
+                candidates: [candidate],
+                lists: [list],
+                listUnions: listUnions as never,
+            };
+
+            component.ngAfterContentInit();
+            // force the filter-driven computeds to re-evaluate with the new election data
+            component.filters.controls.name.setValue('');
+            fixture.detectChanges();
+
+            return list;
+        }
+
+        function getSwitch() {
+            return fixture.debugElement.query(By.css('#candidate-filter--show-connections'));
+        }
+
+        it('should hide the switch when no list unions exist', () => {
+            setUpElection([]);
+
+            expect(getSwitch()).toBeNull();
+        });
+
+        it('should show the switch, off by default, when list unions exist', () => {
+            setUpElection([listUnion]);
+
+            expect(getSwitch()).toBeTruthy();
+            expect(component.showUnions()).toBe(false);
+        });
+
+        it('should pass the list and the switch state to the list details', () => {
+            const list = setUpElection([listUnion]);
+
+            const listDetails = fixture.debugElement.query(By.css('vp-list-details'));
+            expect(listDetails).toBeTruthy();
+            expect(ngMocks.input(listDetails, 'list')).toBe(list);
+            expect(ngMocks.input(listDetails, 'showDetails')).toBe(false);
+
+            component.showUnions.set(true);
+            fixture.detectChanges();
+
+            expect(ngMocks.input(listDetails, 'showDetails')).toBe(true);
         });
     });
 

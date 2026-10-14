@@ -19,20 +19,7 @@
             {{ displayLabel() | translateText }}
         </label>
 
-        @if (regularList(); as regularList) {
-            <ul
-                class="answer-text-detail list-unstyled"
-                #collapse="ngbCollapse"
-                [ngbCollapse]="!showDetails()"
-            >
-                @if (regularList.displayListLine2; as displayListLine2) {
-                    <li>{{ displayListLine2 | translateText }}</li>
-                }
-                @if (regularList.displayListLine3; as displayListLine3) {
-                    <li>{{ displayListLine3 | translateText }}</li>
-                }
-            </ul>
-        }
+        <vp-list-details [list]="list()" [showDetails]="showDetails()" />
     </div>
 
     @if (wasPreviouslySelected()) {
