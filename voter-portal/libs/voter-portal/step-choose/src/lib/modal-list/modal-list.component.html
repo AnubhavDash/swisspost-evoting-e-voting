@@ -8,7 +8,7 @@
             <vp-icon name="search"></vp-icon>
 
             <label class="form-label" for="list-search--term">
-                {{ 'listselection.namefilter.search' | translate }}
+                {{ 'listselection.namefilter.label' | translate }}
             </label>
         </h3>
 
@@ -20,7 +20,7 @@
                 id="list-search--term"
                 (input)="searchTerm.set(searchTermInput.value)"
                 ngModel
-                placeholder="{{ 'listselection.namefilter.label' | translate }}"
+                placeholder="{{ 'listselection.namefilter.search' | translate }}"
                 type="text"
             />
         </vp-clearable-input>
