@@ -2,6 +2,13 @@
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
 
+<div [id]="'question-' + question().questionIdentification" class="mb-2 d-flex gap-1">
+    <strong>{{ question().questionNumber }}.</strong>
+    <div [innerHTML]="question().ballotQuestion.question | translateText | richText: { allowBlocks: true }">
+        This content will be replaced.
+    </div>
+</div>
+
 @if (chosenAnswer && !hideAnswer()) {
     <vp-answer class="my-2" [isActive]="!isEmptyAnswer">
         {{ chosenAnswer.answerInformation | translateText }}

@@ -52,7 +52,10 @@
                             <span aria-hidden="true">
                                 {{ 'common.filter' | translate }}
                                 @if (activeFilterCount(); as count) {
-                                    ({{ count }})
+                                    <span aria-hidden="true">({{ count }})</span>
+                                    <span class="visually-hidden">
+                                        {{ 'common.activefiltercount' | translate: { count } }}
+                                    </span>
                                 }
                             </span>
                             <span class="visually-hidden">{{

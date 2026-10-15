@@ -3,7 +3,7 @@
   -->
 
 @if (detailLines().length > 0) {
-    <ul class="answer-text-detail list-unstyled" [ngbCollapse]="!showDetails()">
+    <ul class="answer-text-meta list-unstyled" [ngbCollapse]="!showDetails()">
         @for (line of detailLines(); track $index) {
             <li>{{ line | translateText }}</li>
         }

@@ -15,7 +15,6 @@ import { AccordionComponent } from '@vp/shared-ui-components';
 import {
     ConcatPipe,
     isVariantBallot,
-    RichTextPipe,
     SortByPipe,
     TranslateTextPipe,
     VoteTexts,
@@ -33,7 +32,6 @@ import { ABSTENTION_INFO } from '../presentation-group/abstention-info.token';
         TranslateTextPipe,
         SortByPipe,
         ConcatPipe,
-        RichTextPipe,
     ],
 })
 export class AccordionVoteComponent {
@@ -42,7 +40,7 @@ export class AccordionVoteComponent {
     });
 
     readonly voteTexts = input.required<VoteTexts>();
-    readonly answerTemplate = contentChild(TemplateRef);
+    readonly questionTemplate = contentChild(TemplateRef);
 
     protected readonly isVariantBallot = isVariantBallot;
 }

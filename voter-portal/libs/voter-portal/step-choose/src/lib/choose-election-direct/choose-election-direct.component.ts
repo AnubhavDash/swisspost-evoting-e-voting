@@ -160,7 +160,12 @@ export class ChooseElectionDirect implements OnInit {
     }
 
     toggleCandidate(candidate: Candidate, shouldSelect: boolean): void {
-        if (this.isAtMandateLimit() && shouldSelect) return;
+        if (
+            shouldSelect &&
+            this.isSelectionBlocked(candidate.candidateIdentification, this.allowedCandidateIds())
+        ) {
+            return;
+        }
 
         const { chosenCandidates } = this.electionInformationForm.controls;
 
@@ -178,7 +183,10 @@ export class ChooseElectionDirect implements OnInit {
     }
 
     toggleWriteIn(index: number, shouldSelect: boolean): void {
-        if (this.isAtMandateLimit() && shouldSelect) return;
+        const { text } = this.writeInOptions()[index];
+        if (shouldSelect && this.isSelectionBlocked(text, this.allowedWriteIns())) {
+            return;
+        }
 
         this.writeInOptions.update(options =>
             options.map((option, i) =>
@@ -223,6 +231,10 @@ export class ChooseElectionDirect implements OnInit {
                 y: rect.top + rect.height / 2,
             });
         }
+    }
+
+    private isSelectionBlocked(value: string, allowed: Set<string> | undefined): boolean {
+        return this.isAtMandateLimit() || (!!allowed && !allowed.has(value));
     }
 
     private removeDisallowedWriteIns(allowedWriteIns: Set<string>): void {

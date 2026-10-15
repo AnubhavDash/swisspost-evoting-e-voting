@@ -54,6 +54,7 @@ const variantBallot = {
         <vp-accordion-vote [voteTexts]="voteTexts">
             <ng-template let-ballotIdentification="ballotIdentification" let-question="question">
                 <div data-test="answer-template">
+                    <strong>{{ question.questionNumber }}.</strong>
                     {{ question.questionIdentification }} {{ ballotIdentification }}
                 </div>
             </ng-template>

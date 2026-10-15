@@ -99,18 +99,10 @@
         }
     </ng-container>
 
-    <h2 class="visually-hidden">
-        @if (searchResults().term) {
-            {{ 'candidateselection.searchresults.title' | translate }}
-        } @else {
-            {{ 'candidateselection.searchresults.title.nosearch' | translate }}
-        }
-    </h2>
-
     <output aria-live="polite" class="visually-hidden" id="resultCount">
         @if (!searchResults().term) {
             {{ 'candidateselection.searchresults.nosearch' | translate: searchResults() }}
-        } @else if (searchResults().term && !filteredCandidates().length) {
+        } @else if (searchResults().term && !searchResults().found) {
             {{ 'candidateselection.searchresults.noresults' | translate }}
         } @else {
             {{ 'candidateselection.searchresults.numberofresults' | translate: searchResults() }}
@@ -118,17 +110,20 @@
     </output>
 
     @if (electionInformation.lists.length > 0) {
+        <h2 class="visually-hidden">
+            {{ 'candidateselection.searchresults.title' | translate }}
+        </h2>
+
         @for (group of filteredCandidatesByList(); track group.list.listIdentification) {
-            <h3>
-                {{ group.list.displayListLine1 | translateText }}
-            </h3>
-
-            <vp-list-details [list]="group.list" [showDetails]="showUnions()" />
-
             <fieldset class="list-group list-group-flush">
-                <legend class="visually-hidden">
-                    {{ group.list.displayListLine1 | translateText }}
+                <legend>
+                    <h3>
+                        {{ group.list.displayListLine1 | translateText }}
+                    </h3>
                 </legend>
+
+                <vp-list-details [list]="group.list" [showDetails]="showUnions()" />
+
                 <ng-container
                     [ngTemplateOutlet]="candidateSelectors"
                     [ngTemplateOutletContext]="{ candidates: group.candidates }"
@@ -138,7 +133,7 @@
     } @else {
         <fieldset class="list-group list-group-flush">
             <legend class="visually-hidden">
-                {{ 'candidateselection.title' | translate }}
+                <h2>{{ 'candidateselection.searchresults.title' | translate }}</h2>
             </legend>
             <ng-container
                 [ngTemplateOutlet]="candidateSelectors"
@@ -164,13 +159,11 @@
     </ng-template>
 
     @if (readonlyWriteIns.length > 0 || writeInOptions().length > 0) {
-        <h3 class="mt-3">
-            {{ 'candidateselection.writeins.title' | translate }}
-        </h3>
-
         <fieldset class="list-group list-group-flush">
-            <legend class="visually-hidden">
-                {{ 'candidateselection.writeins.title' | translate }}
+            <legend>
+                <h3>
+                    {{ 'candidateselection.writeins.title' | translate }}
+                </h3>
             </legend>
 
             @for (writeIn of readonlyWriteIns; track writeIn.writeInPositionIdentification) {

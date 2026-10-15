@@ -206,8 +206,20 @@ html:has(.modal.show) {
             font-weight: app.$font-weight-normal;
             margin-block-start: app.$spacer;
 
-            &:first-of-type {
+            &:is(fieldset:first-of-type *) {
                 margin-block-start: 0;
+            }
+
+            &:is(legend:has(+ vp-list-details) *) {
+                margin-block-end: 0;
+            }
+        }
+
+        legend {
+            margin: 0;
+
+            + vp-list-details {
+                margin-block-end: app.$headings-margin-bottom;
             }
         }
     }

@@ -4,8 +4,8 @@
 import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { By } from '@angular/platform-browser';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '@vp/shared-ui-components';
 import {
@@ -94,7 +94,7 @@ describe('ModalCandidateComponent', () => {
 
         // Implicit candidates first (sorted by position), then explicit (sorted by position)
         expect(
-            (component as any).sortedCandidates.map((c: any) => c.candidateIdentification),
+            (component as any).sortedCandidates().map((c: any) => c.candidateIdentification),
         ).toEqual([
             implicitPos2.candidateIdentification,
             implicitPos3.candidateIdentification,
@@ -138,7 +138,7 @@ describe('ModalCandidateComponent', () => {
 
         // Sorted by positionOnList within each list, lists in order
         expect(
-            (component as any).sortedCandidates.map((c: any) => c.candidateIdentification),
+            (component as any).sortedCandidates().map((c: any) => c.candidateIdentification),
         ).toEqual([
             candidateC.candidateIdentification,
             candidateA.candidateIdentification,
@@ -146,8 +146,11 @@ describe('ModalCandidateComponent', () => {
         ]);
     });
 
-    it('should expose search result properties', () => {
+    it('should expose search result properties', async () => {
         component.filters.controls.name.setValue('Alice');
+        fixture.detectChanges();
+        // searchResults is debounced by 1000ms, so wait for the real timer to emit
+        await new Promise(resolve => setTimeout(resolve, 1100));
 
         expect(component.searchResults()).toEqual({
             found: component.filteredCandidates().length,
@@ -204,7 +207,7 @@ describe('ModalCandidateComponent', () => {
                 displayCandidateLine1: 'Grégoire Søren',
             });
             component.electionInformation.candidates = [johnDoe, janeSmith, gregoire];
-            (component as any).sortedCandidates = [johnDoe, janeSmith, gregoire];
+            (component as any).sortedCandidates.set([johnDoe, janeSmith, gregoire]);
 
             component.filters.controls.name.setValue('gregoire soren');
 
@@ -312,7 +315,7 @@ describe('ModalCandidateComponent', () => {
         });
 
         it('should keep accumulation of existing candidates when adding a new candidate', () => {
-            const [first, second, third] = (component as any).sortedCandidates;
+            const [first, second, third] = (component as any).sortedCandidates();
             expect(first).toBeDefined();
             expect(second).toBeDefined();
             expect(third).toBeDefined();
@@ -330,7 +333,7 @@ describe('ModalCandidateComponent', () => {
         });
 
         it('should keep accumulation of another candidate when deselecting a different candidate', () => {
-            const [first, second] = (component as any).sortedCandidates;
+            const [first, second] = (component as any).sortedCandidates();
             expect(first).toBeDefined();
             expect(second).toBeDefined();
             component.addedCandidates.set([first, first, second]);
@@ -344,7 +347,7 @@ describe('ModalCandidateComponent', () => {
         });
 
         it('should keep existing accumulations when selecting another candidate through modal actions', () => {
-            const [first, second, third] = (component as any).sortedCandidates;
+            const [first, second, third] = (component as any).sortedCandidates();
             expect(first).toBeDefined();
             expect(second).toBeDefined();
             expect(third).toBeDefined();
@@ -363,7 +366,7 @@ describe('ModalCandidateComponent', () => {
         });
 
         it('should keep accumulated candidate when deselecting another candidate through modal actions', () => {
-            const [first, second] = (component as any).sortedCandidates;
+            const [first, second] = (component as any).sortedCandidates();
             expect(first).toBeDefined();
             expect(second).toBeDefined();
 

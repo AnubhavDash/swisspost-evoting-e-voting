@@ -10,14 +10,15 @@ import { isEmptyAnswer } from '@vp/voter-portal-util-helpers';
 import {
     AnswerBase,
     QuestionBase,
-    TranslateTextPipe
+    RichTextPipe,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 
 @Component({
     selector: 'vp-review-vote-question',
     templateUrl: './review-vote-question.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [AnswerComponent, TranslatePipe, TranslateTextPipe],
+    imports: [AnswerComponent, TranslatePipe, TranslateTextPipe, RichTextPipe],
 })
 export class ReviewVoteQuestionComponent<
     TQuestion extends QuestionBase<TAnswer>,

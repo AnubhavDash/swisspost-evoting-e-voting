@@ -340,4 +340,168 @@ describe('ChooseElectionDirect', () => {
             expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
         }));
     });
+
+    describe('allowed selections', () => {
+        it('should not select a candidate that is not allowed', fakeAsync(() => {
+            createComponent();
+            const [allowed, disallowed] = electionInformation.candidates as Candidate[];
+            fixture.componentRef.setInput(
+                'allowedCandidateIds',
+                new Set([allowed.candidateIdentification]),
+            );
+            fixture.detectChanges();
+
+            component.toggleCandidate(disallowed, true);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates()).toEqual([]);
+        }));
+
+        it('should select a candidate that is allowed', fakeAsync(() => {
+            createComponent();
+            const allowed = electionInformation.candidates[0] as Candidate;
+            fixture.componentRef.setInput(
+                'allowedCandidateIds',
+                new Set([allowed.candidateIdentification]),
+            );
+            fixture.detectChanges();
+
+            component.toggleCandidate(allowed, true);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates().map(c => c.candidateIdentification)).toEqual([
+                allowed.candidateIdentification,
+            ]);
+        }));
+
+        it('should allow deselecting a candidate even when it is not allowed', fakeAsync(() => {
+            createComponent();
+            const candidate = electionInformation.candidates[0] as Candidate;
+            component.toggleCandidate(candidate, true);
+            flushMicrotasks();
+
+            fixture.componentRef.setInput('allowedCandidateIds', new Set<string>());
+            fixture.detectChanges();
+
+            component.toggleCandidate(candidate, false);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates()).toEqual([]);
+        }));
+
+        it('should not select a write-in that is not allowed', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+            fixture.componentRef.setInput('allowedWriteIns', new Set(['Allowed Name']));
+            fixture.detectChanges();
+
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+            component.toggleWriteIn(0, false);
+            flushMicrotasks();
+
+            component.toggleWriteIn(0, true);
+            flushMicrotasks();
+
+            expect(component.selectedWriteIns()).toEqual([]);
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: false }]);
+        }));
+
+        it('should select a write-in that is allowed', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+            fixture.componentRef.setInput('allowedWriteIns', new Set(['Jane Doe']));
+            fixture.detectChanges();
+
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+            component.toggleWriteIn(0, false);
+            flushMicrotasks();
+
+            component.toggleWriteIn(0, true);
+            flushMicrotasks();
+
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
+        }));
+    });
+
+    describe('allowed selections', () => {
+        it('should not select a candidate that is not allowed', fakeAsync(() => {
+            createComponent();
+            const [allowed, disallowed] = electionInformation.candidates as Candidate[];
+            fixture.componentRef.setInput(
+                'allowedCandidateIds',
+                new Set([allowed.candidateIdentification]),
+            );
+            fixture.detectChanges();
+
+            component.toggleCandidate(disallowed, true);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates()).toEqual([]);
+        }));
+
+        it('should select a candidate that is allowed', fakeAsync(() => {
+            createComponent();
+            const allowed = electionInformation.candidates[0] as Candidate;
+            fixture.componentRef.setInput(
+                'allowedCandidateIds',
+                new Set([allowed.candidateIdentification]),
+            );
+            fixture.detectChanges();
+
+            component.toggleCandidate(allowed, true);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates().map(c => c.candidateIdentification)).toEqual([
+                allowed.candidateIdentification,
+            ]);
+        }));
+
+        it('should allow deselecting a candidate even when it is not allowed', fakeAsync(() => {
+            createComponent();
+            const candidate = electionInformation.candidates[0] as Candidate;
+            component.toggleCandidate(candidate, true);
+            flushMicrotasks();
+
+            fixture.componentRef.setInput('allowedCandidateIds', new Set<string>());
+            fixture.detectChanges();
+
+            component.toggleCandidate(candidate, false);
+            flushMicrotasks();
+
+            expect(component.selectedCandidates()).toEqual([]);
+        }));
+
+        it('should not select a write-in that is not allowed', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+            fixture.componentRef.setInput('allowedWriteIns', new Set(['Allowed Name']));
+            fixture.detectChanges();
+
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+            component.toggleWriteIn(0, false);
+            flushMicrotasks();
+
+            component.toggleWriteIn(0, true);
+            flushMicrotasks();
+
+            expect(component.selectedWriteIns()).toEqual([]);
+            expect(component.writeInOptions()).toEqual([{ text: 'Jane Doe', selected: false }]);
+        }));
+
+        it('should select a write-in that is allowed', fakeAsync(() => {
+            createComponent({ writeInsAllowed: true });
+            fixture.componentRef.setInput('allowedWriteIns', new Set(['Jane Doe']));
+            fixture.detectChanges();
+
+            component.addWriteInOption('Jane Doe');
+            flushMicrotasks();
+            component.toggleWriteIn(0, false);
+            flushMicrotasks();
+
+            component.toggleWriteIn(0, true);
+            flushMicrotasks();
+
+            expect(component.selectedWriteIns()).toEqual(['Jane Doe']);
+        }));
+    });
 });

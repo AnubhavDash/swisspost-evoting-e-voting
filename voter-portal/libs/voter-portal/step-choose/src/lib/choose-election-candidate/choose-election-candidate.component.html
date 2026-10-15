@@ -1,7 +1,7 @@
 <!--
   ~ (c) Copyright 2026 Swiss Post Ltd.
   -->
-
+@let candidateId = 'candidate-' + uniqueId();
 <vp-answer
     [isActive]="true"
     [animate.enter]="animatedEntry() ? 'candidate-entry-animated' : ''"
@@ -14,7 +14,7 @@
             </p>
         }
 
-        <p class="answer-text-label">
+        <p [id]="candidateId" class="answer-text-label">
             {{ candidate().displayCandidateLine1 | translateText }}
         </p>
 
@@ -39,33 +39,28 @@
                     : 'no-seats-available-' + electionId;
 
             <button
-                (click)="accumulated.emit()"
-                [disabled]="isDisabled"
-                [attr.aria-describedby]="isDisabled ? disableReason : null"
+                (click)="!isDisabled && accumulated.emit()"
+                [attr.aria-disabled]="isDisabled"
+                [class.disabled]="isDisabled"
+                [attr.aria-describedby]="
+                    isDisabled ? candidateId + ' ' + disableReason : candidateId
+                "
                 class="btn btn-link text-decoration-none btn-accumulate"
                 type="button"
             >
                 <vp-icon name="plus-lg" />
                 {{ 'listandcandidates.cumulate' | translate }}
-                <span class="visually-hidden">
-                    {{ 'listandcandidates.currentcandidateis' | translate }}
-                    {{ candidate().displayCandidateLine1 | translateText }}
-                </span>
             </button>
         }
 
         <button
             (click)="unselectCandidate()"
+            [attr.aria-describedby]="candidateId"
             class="btn btn-link text-decoration-none btn-delete"
             type="button"
         >
             <vp-icon name="x-lg" />
             {{ 'listandcandidates.clear' | translate }}
-
-            <span class="visually-hidden">
-                {{ 'listandcandidates.currentcandidateis' | translate }}
-                {{ candidate().displayCandidateLine1 | translateText }}
-            </span>
         </button>
     </div>
 </vp-answer>

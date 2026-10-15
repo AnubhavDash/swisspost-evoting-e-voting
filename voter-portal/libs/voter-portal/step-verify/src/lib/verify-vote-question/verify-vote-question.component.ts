@@ -11,14 +11,15 @@ import { isEmptyAnswer } from '@vp/voter-portal-util-helpers';
 import {
     AnswerBase,
     QuestionBase,
-    TranslateTextPipe
+    RichTextPipe,
+    TranslateTextPipe,
 } from 'e-voting-libraries-ui-kit';
 
 @Component({
     selector: 'vp-verify-vote-question',
     templateUrl: './verify-vote-question.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [AnswerComponent, IconComponent, TranslatePipe, TranslateTextPipe],
+    imports: [AnswerComponent, IconComponent, TranslatePipe, TranslateTextPipe, RichTextPipe],
 })
 export class VerifyVoteQuestionComponent<
     TQuestion extends QuestionBase<TAnswer>,

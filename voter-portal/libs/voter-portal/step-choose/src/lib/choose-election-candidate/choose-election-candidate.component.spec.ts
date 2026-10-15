@@ -71,9 +71,9 @@ describe('ChooseElectionCandidateComponent', () => {
         const button: HTMLButtonElement = fixture.debugElement.query(
             By.css('.btn-accumulate'),
         ).nativeElement;
-        expect(button.disabled).toBe(false);
+        expect(button.getAttribute('aria-disabled')).toBe('false');
 
-        expect(button.getAttribute('aria-describedby')).toBeNull();
+        expect(button.getAttribute('aria-describedby')).toBe(`candidate-${component.uniqueId()}`);
     });
 
     it('should block accumulation at mandate limit and describe the no-seats feedback', () => {
@@ -89,9 +89,9 @@ describe('ChooseElectionCandidateComponent', () => {
         const button: HTMLButtonElement = fixture.debugElement.query(
             By.css('.btn-accumulate'),
         ).nativeElement;
-        expect(button.disabled).toBe(true);
+        expect(button.getAttribute('aria-disabled')).toBe('true');
         expect(button.getAttribute('aria-describedby')).toBe(
-            `no-seats-available-${electionInformation.election.electionIdentification}`,
+            `candidate-${component.uniqueId()} no-seats-available-${electionInformation.election.electionIdentification}`,
         );
     });
 
@@ -106,9 +106,9 @@ describe('ChooseElectionCandidateComponent', () => {
         const button: HTMLButtonElement = fixture.debugElement.query(
             By.css('.btn-accumulate'),
         ).nativeElement;
-        expect(button.disabled).toBe(true);
+        expect(button.getAttribute('aria-disabled')).toBe('true');
         expect(button.getAttribute('aria-describedby')).toBe(
-            `at-accumulation-limit-${component.uniqueId()}`,
+            `candidate-${component.uniqueId()} at-accumulation-limit-${component.uniqueId()}`,
         );
 
         const feedback: HTMLElement = fixture.debugElement.query(
@@ -124,6 +124,19 @@ describe('ChooseElectionCandidateComponent', () => {
         fixture.debugElement.query(By.css('.btn-accumulate')).nativeElement.click();
 
         expect(accumulatedSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not emit accumulated when clicking the disabled accumulate button', () => {
+        fixture.componentRef.setInput('filledPositionCount', 0);
+        fixture.componentRef.setInput('chosenCandidates', [candidate, candidate]);
+        fixture.detectChanges();
+
+        const accumulatedSpy = jest.fn();
+        component.accumulated.subscribe(accumulatedSpy);
+
+        fixture.debugElement.query(By.css('.btn-accumulate')).nativeElement.click();
+
+        expect(accumulatedSpy).not.toHaveBeenCalled();
     });
 
     it('should emit deleted when clicking delete button', fakeAsync(() => {
