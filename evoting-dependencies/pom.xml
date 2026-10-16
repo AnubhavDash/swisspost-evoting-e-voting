@@ -37,7 +37,7 @@
 		<artemis-jakarta-client.version>2.57.0</artemis-jakarta-client.version>
 		<bouncycastle.version>1.86</bouncycastle.version>
 		<caffeine.version>3.3.1</caffeine.version>
-		<flyway-core.version>13.10.0</flyway-core.version>
+		<flyway-core.version>13.10.3</flyway-core.version>
 		<guava.version>33.7.2-jre</guava.version>
 		<jackson.version>3.2.3</jackson.version>
 		<jackson.annotation.version>2.20.1</jackson.annotation.version>
